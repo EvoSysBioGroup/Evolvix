@@ -38,57 +38,114 @@ options
 
 
 // Context: location and model
-char Model_part_location_where_this_part_can_be__string___mod_ptr [IdentifierLength_DEFINED];	// hand the current location over for attching to end of list.
-char Model_part_modelID_defining_this_part__string___mod_ptr [IdentifierLength_DEFINED];	// hand over the current model for attching to end of list.
 
 
-// Context: action
-char  Model_actionID_number___mod_ptr [IdentifierLength_DEFINED];
-char  Model_actionID_string___mod_ptr [IdentifierLength_DEFINED];
-char  Model_law_forwardID_string___mod_ptr [IdentifierLength_DEFINED];
-char  Model_law_forward_equation_customized_string___mod_ptr [IdentifierLength_DEFINED];
-char  Model_law_forward_function_parameterslist_string___mod_ptr [IdentifierLength_DEFINED];
-char  Model_law_backwardID_string___mod_ptr [IdentifierLength_DEFINED];
-char  Model_law_backward_equation_customized_string___mod_ptr [IdentifierLength_DEFINED];
-char  Model_law_backward_function_parameterslist_string___mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction_SingleEntry___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_Parts_List_Consumed___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_Parts_List_Modifying___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_Parts_List_Produced___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Forward_ ___cstring_mod_ptr [IdentifierLength_DEFINED];
+
+// ToDo: duplicate everything for defining reversible actions, since one evolvix actions can lead to two low level actions
+char  Evolvix_Action_Reverse_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED]; // add ".0"
+char  Evolvix_Action_Reverse_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];  // add "_Back"
+char  Evolvix_Action_Reverse_Law_Reference_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Reverse_Law_InputParametersList_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Reverse_Law_InputParametersList_AsSpecifedInAction_SingleEntry___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Reverse_Parts_List_Consumed___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Reverse_Parts_List_Modifying___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Reverse_Parts_List_Produced___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Action_Reverse_ ___cstring_mod_ptr [IdentifierLength_DEFINED];
+
+
+char  Evolvix_Part_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_Name_Short___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_Name_Short_LaTeX___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_Name_Speaking___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_Name_Speaking_LaTeX___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_Name_Graph_LaTeX___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_Count_Global_Current___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Part_ ___cstring_mod_ptr [IdentifierLength_DEFINED];
+
+char  Evolvix_Law_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Law_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_LawType_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_LawType_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Law_OutputType__cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Law_InputParametersList___cstring_mod_ptr [IdentifierLength_DEFINED];
+char  Evolvix_Law_MathFormula___cstring_mod_ptr [IdentifierLength_DEFINED];
+
+int  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
+char  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr [IdentifierLength_DEFINED];
 
 
 
-// Context: part defined or used on the fly in an action
-char Model_PartName_CurrentlyUsed____mod_ptr [IdentifierLength_DEFINED];  
 
-// Contex: arc related info
-char Model_stoichiometry_number____mod_ptr [IdentifierLength_DEFINED]; // stoichiometry (for buildling arcs)
-char Model_function_string____mod_ptr [IdentifierLength_DEFINED]; // functional identifier in equations of law and parameters associated with this part 
+//////////// below are leftovers from 2011 that should no longer be needed
 
 
-// Context: part definition
-char Model_partID_number___mod_ptr [IdentifierLength_DEFINED];
-char Model_partID_short_string___mod_ptr [IdentifierLength_DEFINED];
-char Model_part_SpeakingName___mod_ptr [IdentifierLength_DEFINED];
-char Model_part_Latex_string___mod_ptr [IdentifierLength_DEFINED];
+				// Context: location and model
+				// char Model_part_location_where_this_part_can_be__string___mod_ptr [IdentifierLength_DEFINED];	// hand the current location over for attching to end of list.
+				// char Model_part_modelID_defining_this_part__string___mod_ptr [IdentifierLength_DEFINED];	// hand over the current model for attching to end of list.
 
-char Model_part_initial_condition___mod_ptr [IdentifierLength_DEFINED];
-char Model_part_initial_count___mod_ptr [IdentifierLength_DEFINED];
+
+					// Context: action
+					// char  Model_actionID_number___mod_ptr [IdentifierLength_DEFINED];
+					// char  Model_actionID_string___mod_ptr [IdentifierLength_DEFINED];
+					// char  Model_law_forwardID_string___mod_ptr [IdentifierLength_DEFINED];
+					// char  Model_law_forward_equation_customized_string___mod_ptr [IdentifierLength_DEFINED];
+					// char  Model_law_forward_function_parameterslist_string___mod_ptr [IdentifierLength_DEFINED];
+					// char  Model_law_backwardID_string___mod_ptr [IdentifierLength_DEFINED];
+					// char  Model_law_backward_equation_customized_string___mod_ptr [IdentifierLength_DEFINED];
+					// char  Model_law_backward_function_parameterslist_string___mod_ptr [IdentifierLength_DEFINED];
+					
+				
+				
+				
+				// Context: part defined or used on the fly in an action
+					// char Model_PartName_CurrentlyUsed____mod_ptr [IdentifierLength_DEFINED];  
+					
+				// Contex: arc related info
+					//char Model_stoichiometry_number____mod_ptr [IdentifierLength_DEFINED]; // stoichiometry (for buildling arcs)
+					//char Model_function_string____mod_ptr [IdentifierLength_DEFINED]; // functional identifier in equations of law and parameters associated with this part 
+					
+				
+				// Context: part definition
+					//char Model_partID_number___mod_ptr [IdentifierLength_DEFINED];
+					//char Model_partID_short_string___mod_ptr [IdentifierLength_DEFINED];
+					//char Model_part_SpeakingName___mod_ptr [IdentifierLength_DEFINED];
+					//char Model_part_Latex_string___mod_ptr [IdentifierLength_DEFINED];
+					
+				//char Model_part_initial_condition___mod_ptr [IdentifierLength_DEFINED];
+					//char Model_part_initial_count___mod_ptr [IdentifierLength_DEFINED];
 
 
 					// not sure if needed
-					long   Internal_ID_part_definition____mod ;        	// call extra function to get this BOOST internal ID
-					long   Internal_ID_location_definition____mod  ;      	// call extra function to get this BOOST internal ID    
-					double   Model_part_initial_count____mod ;  
+				//	long   Internal_ID_part_definition____mod ;        	// call extra function to get this BOOST internal ID
+				//	long   Internal_ID_location_definition____mod  ;      	// call extra function to get this BOOST internal ID    
+				//	double   Model_part_initial_count____mod ;  
 
-					char Compiled_ODE_for_this_part_string___mod_ptr [IdentifierLength_DEFINED]; // TODO move this elsewhere.
-					char Compiled_ODE_for_this_part_Latex___mod_ptr [IdentifierLength_DEFINED];  // TODO move this elsewhere.
+				//	char Compiled_ODE_for_this_part_string___mod_ptr [IdentifierLength_DEFINED]; // TODO move this elsewhere.
+				//	char Compiled_ODE_for_this_part_Latex___mod_ptr [IdentifierLength_DEFINED];  // TODO move this elsewhere.
 
 
 					// Not sure the next two are really needed:
-					char  Model_action_Context_LocationIDs_list_string___mod_ptr [IdentifierLength_DEFINED];
-					char  Model_action_Context_ModelIDs_list_string___mod_ptr [IdentifierLength_DEFINED];
+				//	char  Model_action_Context_LocationIDs_list_string___mod_ptr [IdentifierLength_DEFINED];
+				//	char  Model_action_Context_ModelIDs_list_string___mod_ptr [IdentifierLength_DEFINED];
 
 
 
 					// local test var, remove later
-					char PartID___mod_ptr [IdentifierLength_DEFINED];
+				//	char PartID___mod_ptr [IdentifierLength_DEFINED];
+
+
+
 
 
 }
@@ -107,22 +164,31 @@ statement
 	|	part_definition      	// full spec of all details including initial conditions
 	|	law_definition		// usually predefined for now...
 	
-	|	parameter_definition	// implicit in arcs for now...
-	|	location_definition	// implicitly the same for now ...
-	|	compute_task	// implicitly the same for now ...
+//	|	parameter_definition	// implicit in arcs for now...
+//	|	location_definition	// implicitly the same for now ...
+//	|	compute_task	// implicitly the same for now ...
 	;
 	
-	part_definition 	: // not really functional at the moment
-		'part' INTEGER_COUNTER IDENTIFIER_IN_EQUATION  '{' 'ID' 
-			('short' '=' IDENTIFIER_IN_EQUATION )?
-			('long' '=' IDENTIFIER_IN_EQUATION )?
+	
+
+XXXXXXXXXX_above_is_OK 
+	:	('XXXXXXXXXX_above_is_OK' ) { };
+	
+		
+part_definition 	: // not really functional at the moment
+		'part' INTEGER_COUNTER identifier_in_equation  '{' 'ID' 
+			('short' '=' identifier_in_equation )?
+			('long' '=' identifier_in_equation )?
 			('initial' 'count' '=' FLOAT_ARBITRARY_PRECISION )?
 			('function' '=' function )?
 		'}';
-	law_definition: 'law' '{'IDENTIFIER_IN_EQUATION'}';
-	parameter_definition: 'parameter' '{'IDENTIFIER_IN_EQUATION'}';
-	location_definition: 'location' '{'IDENTIFIER_IN_EQUATION'}';
-	compute_task: 'compute' '{'IDENTIFIER_IN_EQUATION'}';
+
+law_definition: 'law' '{'identifier_in_equation'}';
+
+
+//	parameter_definition: 'parameter' '{'identifier_in_equation'}';
+//	location_definition: 'location' '{'identifier_in_equation'}';
+//	compute_task: 'compute' '{'identifier_in_equation'}';
 	
 	
 action_definition 	
@@ -311,7 +377,7 @@ action_ID_counter
 	}
 	;
 action_ID_string
-	:	IDENTIFIER_IN_EQUATION
+	:	identifier_in_equation
 	{	if ( ($action_ID_string.text->size < IdentifierLength_DEFINED ) && 
 		     ($action_ID_string.text->size > ANTLR_text_size_minimum_DEFINED  )  
 		){
@@ -532,14 +598,10 @@ Model_part_initial_count____mod = -11111111    ;
 //	| stoichiometry part_definition
 //	| part_definition
 	;
-function 
-	:	'<' part_name_and_parameters '>' ;
+
 	
-stoichiometry 
-	:	INTEGER_COUNTER   
-	;
 part_identifier
-	:	IDENTIFIER_IN_EQUATION	
+	:	identifier_in_equation	
 	;
 	
 
@@ -561,15 +623,15 @@ law_placeholder_forward
 
 
 law_name_and_parameters_forward:
-	IDENTIFIER_IN_EQUATION parameter_definition_local_list_law_associated_forward?
+	identifier_in_equation parameter_definition_local_list_law_associated_forward?
 	{   
-		if ( ($IDENTIFIER_IN_EQUATION.text->size < IdentifierLength_DEFINED ) && 
-		     ($IDENTIFIER_IN_EQUATION.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		if ( ($identifier_in_equation.text->size < IdentifierLength_DEFINED ) && 
+		     ($identifier_in_equation.text->size > ANTLR_text_size_minimum_DEFINED  )  
 		){
-			strcpy (Model_law_forwardID_string___mod_ptr , $IDENTIFIER_IN_EQUATION.text->chars );
+			strcpy (Model_law_forwardID_string___mod_ptr , $identifier_in_equation.text->chars );
 		} else {// TODO print a more comprehensive error message highlighting action/rule/etc where the problem occurred
 			printf("*** Error: Identifier length ( \%i ) out of range ( \%i  , \%i )! \n", 
-				$IDENTIFIER_IN_EQUATION.text->size , ANTLR_text_size_minimum_DEFINED , IdentifierLength_DEFINED );
+				$identifier_in_equation.text->size , ANTLR_text_size_minimum_DEFINED , IdentifierLength_DEFINED );
 		}	
  	}  
  	;
@@ -589,15 +651,15 @@ parameter_definition_local_list_law_associated_forward
 	;
 	
 law_name_and_parameters_backward:
-	IDENTIFIER_IN_EQUATION parameter_definition_local_list_law_associated_backward?
+	identifier_in_equation parameter_definition_local_list_law_associated_backward?
 	{   
-		if ( ($IDENTIFIER_IN_EQUATION.text->size < IdentifierLength_DEFINED ) && 
-		     ($IDENTIFIER_IN_EQUATION.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		if ( ($identifier_in_equation.text->size < IdentifierLength_DEFINED ) && 
+		     ($identifier_in_equation.text->size > ANTLR_text_size_minimum_DEFINED  )  
 		){
-			strcpy (Model_law_backwardID_string___mod_ptr , $IDENTIFIER_IN_EQUATION.text->chars );
+			strcpy (Model_law_backwardID_string___mod_ptr , $identifier_in_equation.text->chars );
 		} else {// TODO print a more comprehensive error message highlighting action/rule/etc where the problem occurred
 			printf("*** Error: Identifier length ( \%i ) out of range ( \%i  , \%i )! \n", 
-				$IDENTIFIER_IN_EQUATION.text->size , ANTLR_text_size_minimum_DEFINED , IdentifierLength_DEFINED );
+				$identifier_in_equation.text->size , ANTLR_text_size_minimum_DEFINED , IdentifierLength_DEFINED );
 		}	
  	}  
  	;
@@ -633,24 +695,10 @@ parameter_definition_local_list_law_associated_backward
 	
 	
 	
-	
-	
-part_name_and_parameters:
-	IDENTIFIER_IN_EQUATION ( list_separator parameter_definition_local )*
-	{   printf("part name = \%s and part_name_and_parameters = \%s \n",
- 		$IDENTIFIER_IN_EQUATION.text->chars,$part_name_and_parameters.text->chars);   
- 	}  
-	;
-list_separator	// TODO add whitespace to this list...
-	:	(',' |';' |'-' |'+' )?  // the WHITESPACE alternative is implicit (not visible to parser, since on Hidden channel)
-	; 
-parameter_definition_local
-	:	IDENTIFIER_IN_EQUATION ('=') ( FLOAT_ARBITRARY_PRECISION | INTEGER_COUNTER )
-	{ 	
-		printf("Parameter for action {\%s} part {\%s} local parameter = {\%s}\n", Model_actionID_number___mod_ptr,PartID___mod_ptr, $IDENTIFIER_IN_EQUATION.text->chars );
-		
-	}
-	;
+
+
+
+
 
 
 // TODO work through the parts definition to incorporate SBGN complexes + BNG rules + sequ-struct-funct...
@@ -664,7 +712,7 @@ parameter_definition_local
 /*  TODO: work throught the following to see that it is all covered in the other defs...	
 	
 	unit 	:	'[' 
-			IDENTIFIER_IN_EQUATION | 
+			identifier_in_equation | 
 			MULTIPLY | 
 			DIVIDE | 
 			ADD | 
@@ -900,25 +948,25 @@ arc_type_id  		// these are all types of connecting arcs that exist in SBML
 
 /*
 		//  distinguish the various IDs to allow for different actions upon reading them
-		entity_id 			:		IDENTIFIER_IN_EQUATION ;
-		parent_entity_id 		:		IDENTIFIER_IN_EQUATION ;
-		process_node_id 		:		IDENTIFIER_IN_EQUATION ;
-		arc_id 				:		IDENTIFIER_IN_EQUATION ;
-		logical_operator_id 		:		IDENTIFIER_IN_EQUATION ;
-		compartment_id			:		IDENTIFIER_IN_EQUATION ;
-		manual_equation_arc_id		:		IDENTIFIER_IN_EQUATION ;					
+		entity_id 			:		identifier_in_equation ;
+		parent_entity_id 		:		identifier_in_equation ;
+		process_node_id 		:		identifier_in_equation ;
+		arc_id 				:		identifier_in_equation ;
+		logical_operator_id 		:		identifier_in_equation ;
+		compartment_id			:		identifier_in_equation ;
+		manual_equation_arc_id		:		identifier_in_equation ;					
 					
 					
-		submap_id			:		IDENTIFIER_IN_EQUATION ;
+		submap_id			:		identifier_in_equation ;
 			// identical to submap_placeholder glyph = globally unique
-		input_terminal_port_id  	:		IDENTIFIER_IN_EQUATION ;
-		output_terminal_port_id  	:		IDENTIFIER_IN_EQUATION ;
+		input_terminal_port_id  	:		identifier_in_equation ;
+		output_terminal_port_id  	:		identifier_in_equation ;
 
 
 
-		compartment_property_id  	:		IDENTIFIER_IN_EQUATION ;
+		compartment_property_id  	:		identifier_in_equation ;
 		compartment_property_value	:		real_number ;
-		arc_property_id  		:		IDENTIFIER_IN_EQUATION ;
+		arc_property_id  		:		identifier_in_equation ;
 		arc_property_value		:		real_number ;
 					
 					
@@ -973,10 +1021,7 @@ SLASH		:'/' ;
 PLUS		:'+' ;
 MINUS	:'-' ;
 */
-IDENTIFIER_IN_EQUATION  :	('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
-	;
 
-   
 /*  PROCESS_REACTION_PROPENSITY_FUNCTION
 	: '"' ( 
 		'a'..'z' | 'A'..'Z' | '0'..'9' | '_' |  			// IDENTIFIERS
@@ -989,12 +1034,94 @@ IDENTIFIER_IN_EQUATION  :	('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_
 	   //  The empty label "" is allowed as well. 
 	;	   
 */
+
+
+	
+//part_name_and_parameters:
+//	identifier_in_equation ( list_separator parameter_definition_local )*
+//	{   printf("part name = \%s and part_name_and_parameters = \%s \n",
+// 		$identifier_in_equation.text->chars,$part_name_and_parameters.text->chars);   
+// 	}  	;
+
+    
+    
+XXXXXXXXXX_below_is_OK 
+	:	('XXXXXXXXXX_below_is_OK' ) { }
+	; 
+
+
+	
+
+
+
+action_part_parameters_list // add only after parts (consumed, modifying, produced)
+	:	'<'  ( action_part_counter_parameter_assignment ) 
+		     ( action_pure_parameters_list              )  '>' 
+	;
+
+action_pure_parameters_list  // add only after law or as part of bigger parameter lists
+	:	 ( ( SEPARATOR_PARAMETERS_LIST  )?     action_parameter_definition_local )* 
+	;
+	
+action_parameter_definition_local
+	:	identifier_in_equation ('=') ( numerical_value )
+	{ 	
+		printf("Parameter for action {\%s} part {\%s} local parameter = {\%s} has value = {\%s} \n", 
+		      Model_actionID_number___mod_ptr,  PartID___mod_ptr,  
+		      $identifier_in_equation.text->chars , $numerical_value.text->chars);
+		
+	}
+	;
+
+action_partcounter_to_parameter_assignment  // defines the link between part and law
+	:	identifier_in_equation
+	;        
+   
+    
+    
+action_part_stoichiometry 
+	:	INTEGER_COUNTER   
+	;
+  
+numerical_value
+	:	integer | double_float
+	; 
     
 integer 
 	:	INTEGER_SIGNED | INTEGER_COUNTER 
 	;
-real_number 
+double_float 
 	:	FLOAT_ARBITRARY_PRECISION 
+	;
+		
+keyword_user_index 
+	:	(INTEGER_COUNTER |'.')* 
+	;
+keyword_user_name 
+	:	IDENTIFIER_SIMPLE 
+	;
+	
+identifier_in_equation 
+	:	IDENTIFIER_SIMPLE
+	;
+	
+	
+//list_separator	// TODO add whitespace to this list...
+//	:	(',' |';' |'-' |'+' )?  // the WHITESPACE alternative is implicit (not visible to parser, since on Hidden channel)
+//	;
+	
+	
+	
+// Not sure if the following separators symbols belong here.	
+SEPARATOR_PARTS_LIST
+	:	( '+' )	// ?   // Either "+" or space to separate parts
+	;
+SEPARATOR_PARAMETERS_LIST
+	:	( ',' )	// ?   // Either "," or space to separate parts
+		;
+		
+	
+IDENTIFIER_SIMPLE  :	('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
 	;
 
 INTEGER_COUNTER 	:	('0'..'9')+ ;	
