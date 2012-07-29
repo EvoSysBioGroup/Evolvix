@@ -1242,7 +1242,7 @@ typedef boost::multi_index::multi_index_container<
 
 // The following superstructure brings it all together and includes the complete model description
 
-struct EvolvixModel_Parsed_type {
+struct Evolvix_Model_Parsed_type {
 
     EvolvixModel__Laws__ContainerMultiIndex_type                                    Laws        ;
     EvolvixModel__Actions__ContainerMultiIndex_type                                 Actions     ;
@@ -1255,7 +1255,7 @@ struct EvolvixModel_Parsed_type {
 
 // test function that checks out if the internal representation behaves as it should
 // to make sure the parser will not introduce errors into the model.
-int Evolvix_Model_Parsed_type__Test_Function_global ();   
+int Evolvix_Model_Parsed_type__TestFunction_global ();   
 
 
 
