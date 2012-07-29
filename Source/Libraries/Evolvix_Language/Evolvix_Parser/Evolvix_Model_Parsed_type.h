@@ -106,34 +106,59 @@ struct EvolvixModel__LawDefined__type { ////////////////////////////////////////
     std::string Law_MathFormula  ;      // muparser ready syntax with identifiers as only variables.
     
     
-    /// Constructor for easy initialization
+    /// 1. Constructor for easy initialization of everything
     EvolvixModel__LawDefined__type(
-                 long     EvolvixModel__Law_ID , 
-                 const    std::string &EvolvixModel__Law_UserIndex ,
-                 const    std::string &EvolvixModel__Law_UserName ,
+                                 long        Law_ID__vpar ,             
+                    const        std::string &Law_UserIndex__rpar ,   
+                    const        std::string &Law_UserName__rpar ,     
+                        
+                                 long        LawType_ID__vpar ,
+                    const        std::string &LawType_UserIndex__rpar ,
+                    const        std::string &LawType_UserName__rpar  ,
+                        
+                    const        std::string &Law_OutputType__rpar  ,
+                    const        std::string &Law_InputParametersList__rpar ,
+                    const        std::string &Law_MathFormula__rpar                 
+            ) 
+            :   
+                    Law_ID                  ( Law_ID__vpar ),
+                    Law_UserIndex           ( Law_UserIndex__rpar ) ,
+                    Law_UserName            ( Law_UserName__rpar ) ,
 
-                 long     EvolvixModel__LawType_ID , 
-                 const    std::string &EvolvixModel__LawType_UserIndex ,
-                 const    std::string &EvolvixModel__LawType_UserName ,
+                    LawType_ID              ( LawType_ID__vpar ),
+                    LawType_UserIndex       ( LawType_UserIndex__rpar ) ,
+                    LawType_UserName        ( LawType_UserName__rpar ) ,
 
-                 const    std::string &EvolvixModel__LawOutput_UserName ,
-                 const    std::string &EvolvixModel__LawInput_Collection_UserName 
-                 const    std::string &EvolvixModel__LawEquation_UserName 
-                ) 
-    :   
-    EvolvixModel__Law_ID                                ( EvolvixModel__Law_ID ),
-    EvolvixModel__Law_UserIndex                            ( EvolvixModel__Law_UserIndex ) ,
-    EvolvixModel__Law_UserName                            ( EvolvixModel__Law_UserName ) ,
-
-    EvolvixModel__LawType_ID                                ( EvolvixModel__LawType_ID ),
-    EvolvixModel__LawType_UserIndex                            ( EvolvixModel__Law_UserIndex ) ,
-    EvolvixModel__LawType_UserName                            ( EvolvixModel__LawType_UserName ) ,
-
-    EvolvixModel__LawOutput_UserName                            ( EvolvixModel__LawOutput_UserName ) ,
-    EvolvixModel__LawInput_Collection_UserName                  ( EvolvixModel__LawInput_Collection_UserName ) ,
-    EvolvixModel__LawEquation_UserName                           ( EvolvixModel__LawEquation_UserName ) 
+                    Law_OutputType          ( Law_OutputType__rpar ) ,
+                    Law_InputParametersList ( Law_InputParametersList__rpar ) ,
+                    Law_MathFormula         ( Law_MathFormula__rpar ) 
     {
     }
+    /// 2. Constructor for easy initialization of rate laws (Type = 0)
+    EvolvixModel__LawDefined__type(
+                                 long        Law_ID__vpar ,             
+                    const        std::string &Law_UserIndex__rpar ,   
+                    const        std::string &Law_UserName__rpar ,     
+                        
+                    const        std::string &Law_OutputType__rpar  ,
+                    const        std::string &Law_InputParametersList__rpar ,
+                    const        std::string &Law_MathFormula__rpar                 
+            ) 
+            :   
+                    Law_ID                  ( Law_ID__vpar ),
+                    Law_UserIndex           ( Law_UserIndex__rpar ) ,
+                    Law_UserName            ( Law_UserName__rpar ) ,
+
+                    LawType_ID              ( 0 ),
+                    LawType_UserIndex       ( "0" ) ,
+                    LawType_UserName        ( "RateLaw" ) ,
+
+                    Law_OutputType          ( Law_OutputType__rpar ) ,
+                    Law_InputParametersList ( Law_InputParametersList__rpar ) ,
+                    Law_MathFormula         ( Law_MathFormula__rpar ) 
+    {
+    }
+
 
                 // TODO elsewhere:
                     // Define the following
@@ -160,6 +185,8 @@ struct EvolvixModel__LawDefined__type { ////////////////////////////////////////
 ///  Usage:
 ///  1. Parse each action and report all details given in the action 
 ///     (incl parts list, parameter substitution lists etc).
+///     Resolve reversible actions at this point into two actions.
+///     
 ///  2. Complete the parsing of all files to make sure all law definitions etc are known.
 ///  3. Identify the Law associated with the action and store its ID in the Law_IDs.
 ///  4. Take the generic MathFormula of the associated law and substitute its generic variables 
@@ -178,15 +205,26 @@ struct EvolvixModel__Action__type { ////////////////////////////////////////////
     /// - Is the finally determined and checked internal index ID, 
     ///   as determined after searching the full list of laws after everything has ben parsed.
     /// - Used to identify MathFormula.
-    /// - The standard is all forward laws. Backreactions need to be specified explicitly ("_Reverse").
-    long            Law_ID_Forward ;     
-    long            Law_ID_Reverse ;     
+    long            Law_ID ;     
+    
+
+    /// Reverse_Action_ID //////////////////////////////////////////////////////////////////////////
+    /// - The standard is all forward laws. 
+    ///   Reversible reactions are tranformed into two separate forward laws at time of parsing.
+    ///   (This is necessary, as each need separate Action_IDs etc.
+    /// - Store Reverse_Action_ID to keep link to reversible reactions to 
+    ///   facilitate drawing nice graphics in LaTeX.
+    /// - The following values have the following meaning:
+    ///      Reverse_Action_ID = 0       // Pure forward action
+    ///      Reverse_Action_ID = >0      // Forward part of reversible action; int = +Reversible_Action_ID
+    ///      Reverse_Action_ID = <0      // Reverse part of reversible action; int = -Reversible_Action_ID
+    long            Reverse_Action_ID ;  
+    
     
     /// Law_Reference_AsSpecifedInAction ////////////////////////////////////////////////
     /// Law reference is a name or index or alias as provided by the user in the action. 
     /// Directly stored here while parsing. Match to Law has not yet been made.
-    std::string     Law_Reference_AsSpecifedInAction_Forward ;  
-    std::string     Law_Reference_AsSpecifedInAction_Reverse ;  
+    std::string     Law_Reference_AsSpecifedInAction ;  
     
     /// Law_InputParametersList_AsSpecifedInAction //////////////////////////////////////
     ///
@@ -202,12 +240,12 @@ struct EvolvixModel__Action__type { ////////////////////////////////////////////
     /// Future extensions: point to external parameter definitions that do anything from
     /// easy exchangable point estimates to pick current value from distributions to complex parameters...
     ///
-    /// Both following lists are compiled while walking over the whole action:
+    /// The following list is compiled while walking over the whole action, but dependent on whether
+    /// the action is reversible, different parts are covered:
     ///   _Forward covers sections "consumed, modifying, forward_law, produced", but not "backward_law" 
     ///   _Reverse covers sections "produced, modifying, backward_law, consumed", but not "forward_law" 
     /// In the absence of more complex parameters, these lists are all that is needed for avoiding "goto":
-    std::string     Law_InputParametersList_AsSpecifedInAction_Forward ; 
-    std::string     Law_InputParametersList_AsSpecifedInAction_Reverse ; 
+    std::string     Law_InputParametersList_AsSpecifedInAction ; 
     
     /// Law_MathFormula_AdaptedForThisAction //////////////////////////////////////////// 
     /// 
@@ -224,15 +262,13 @@ struct EvolvixModel__Action__type { ////////////////////////////////////////////
     /// These equations remain valid for rule based models, as long as the part counts are 
     /// replaced by corresponding group counts.
     ///
-    std::string     Law_MathFormula_AdaptedForThisAction_Forward        ; /// ready for muParser computing   
-    std::string     Law_MathFormula_AdaptedForThisAction_Reverse        ; /// ready for muParser computing   
-    std::string     Law_MathFormula_AdaptedForThisAction_Forward_LaTeX  ; /// ready for publishing (equation only)
-    std::string     Law_MathFormula_AdaptedForThisAction_Reverse_LaTeX  ; /// ready for publishing (equation only)  
+    std::string     Law_MathFormula_AdaptedForThisAction        ; /// ready for muParser computing   
+    std::string     Law_MathFormula_AdaptedForThisAction_LaTeX  ; /// ready for publishing (equation only)  
 
 
     /// Action_AsChemicalEquation_LaTeX ////////////////////////////////////////////////// 
     /// The following stores a pretty equation for a full blown latex description of the model
-    std::string     Law_MathFormula_AdaptedForThisAction_Reverse_LaTeX  ; /// ready for publishing with nice reaction arrows...
+    std::string     Action_Overview_GraphWithArrow_LaTeX  ; /// ready for publishing with nice reaction arrows...
 
 
     /// List of parts specified
@@ -283,52 +319,117 @@ struct EvolvixModel__Action__type { ////////////////////////////////////////////
 
 
 
-    /// Constructor for full initialization by parser
-    ee_model_action(
-                    long Internal_actionID_volng , 
-                    const std::string Model_actionID_number__vostr , 
-                    const std::string Model_actionID_string__vostr , 
-                    const std::string Model_law_forwardID_string__vostr , 
-                    const std::string Model_law_forward_equation_customized_string__vostr , 
-                    const std::string Model_law_forward_function_parameterslist_string__vostr , 
-                    const std::string Model_law_backwardID_string__vostr , 
-                    const std::string Model_law_backward_equation_customized_string__vostr , 
-                    const std::string Model_law_backward_function_parameterslist_string__vostr , 
-                    const std::string Model_action_Context_LocationIDs_list_string__vostr , 
-                    const std::string Model_action_Context_ModelIDs_list_string__vostr  
-                    ) 
-    :   
-    Internal_actionID__polng                                ( Internal_actionID_volng ),
-    Model_actionID_number__postr                            ( Model_actionID_number__vostr ), 
-    Model_actionID_string__postr                            ( Model_actionID_string__vostr ), 
-    Model_law_forwardID_string__postr                       ( Model_law_forwardID_string__vostr ), 
-    Model_law_forward_equation_customized_string__postr     ( Model_law_forward_equation_customized_string__vostr ), 
-    Model_law_forward_function_parameterslist_string__postr ( Model_law_forward_function_parameterslist_string__vostr ), 
-    Model_law_backwardID_string__postr                      ( Model_law_backwardID_string__vostr ), 
-    Model_law_backward_equation_customized_string__postr    ( Model_law_backward_equation_customized_string__vostr ), 
-    Model_law_backward_function_parameterslist_string__postr( Model_law_backward_function_parameterslist_string__vostr ), 
-    Model_action_Context_LocationIDs_list_string__postr     ( Model_action_Context_LocationIDs_list_string__vostr ), 
-    Model_action_Context_ModelIDs_list_string__postr        ( Model_action_Context_ModelIDs_list_string__vostr )
+    
+    /// 1. Constructor for easy full initialization of everything (not encountered by parser in first pass) 
+    EvolvixModel__Action__type(
+                                    long            Action_ID__vpar ,
+                    const           std::string     &Action_UserIndex__rpar  ,
+                    const           std::string     &Action_UserName__rpar  ,
+                                    long            Law_ID__vpar ,
+                                    long            Reverse_Action_ID__vpar ,  
+                    const           std::string     &Law_Reference_AsSpecifedInAction__rpar  ,
+                    const           std::string     &Law_InputParametersList_AsSpecifedInAction__rpar  ,
+                    const           std::string     &Law_MathFormula_AdaptedForThisAction__rpar   ,
+                    const           std::string     &Law_MathFormula_AdaptedForThisAction_LaTeX__rpar  ,
+                    const           std::string     &Action_Overview_GraphWithArrow_LaTeX__rpar  ,
+                    const           std::string     &Parts_List_Consumed__rpar   ,
+                    const           std::string     &Parts_List_Modifying__rpar  ,
+                    const           std::string     &Parts_List_Produced__rpar    
+            ) 
+            :   
+                    Action_ID                                           ( Action_ID__vpar ),
+                    Action_UserIndex                                    ( Action_UserIndex__rpar ),
+                    Action_UserName                                     ( Action_UserName__rpar ),
+                    Law_ID                                              ( Law_ID__vpar ),
+                    Reverse_Action_ID                                   ( Reverse_Action_ID__vpar ),
+                    Law_Reference_AsSpecifedInAction                    ( Law_Reference_AsSpecifedInAction__rpar ),
+                    Law_InputParametersList_AsSpecifedInAction          ( Law_InputParametersList_AsSpecifedInAction__rpar ),
+                    Law_MathFormula_AdaptedForThisAction                ( Law_MathFormula_AdaptedForThisAction__rpar ),
+                    Law_MathFormula_AdaptedForThisAction_LaTeX          ( Law_MathFormula_AdaptedForThisAction_LaTeX__rpar ),
+                    Action_Overview_GraphWithArrow_LaTeX                ( Action_Overview_GraphWithArrow_LaTeX__rpar ),
+                    Parts_List_Consumed                                 ( Parts_List_Consumed__rpar ),
+                    Parts_List_Modifying                                ( Parts_List_Modifying__rpar ),
+                    Parts_List_Produced                                 ( Parts_List_Produced__rpar ) 
+    {
+    }
+    
+       
+    
+    /// 2. Constructor for the most common case encountered by parser: forward action
+    EvolvixModel__Action__type(
+                                    long            Action_ID__vpar ,
+                    const           std::string     &Action_UserIndex__rpar  ,
+                    const           std::string     &Action_UserName__rpar  ,
+                                    long            Law_ID__vpar ,
+                                    long            Reverse_Action_ID__vpar ,  /// See comment above for setting correctly. 
+                    const           std::string     &Law_Reference_AsSpecifedInAction__rpar  ,
+                    const           std::string     &Law_InputParametersList_AsSpecifedInAction__rpar  ,
+                    const           std::string     &Parts_List_Consumed__rpar   ,
+                    const           std::string     &Parts_List_Modifying__rpar  ,
+                    const           std::string     &Parts_List_Produced__rpar    
+            ) 
+            :   
+                    Action_ID                                           ( Action_ID__vpar ),
+                    Action_UserIndex                                    ( Action_UserIndex__rpar ),
+                    Action_UserName                                     ( Action_UserName__rpar ),
+                    Law_ID                                              ( Law_ID__vpar ),
+                    Reverse_Action_ID                                   ( Reverse_Action_ID__vpar ),  
+                    Law_Reference_AsSpecifedInAction                    ( Law_Reference_AsSpecifedInAction__rpar ),
+                    Law_InputParametersList_AsSpecifedInAction          ( Law_InputParametersList_AsSpecifedInAction__rpar ),
+                    Law_MathFormula_AdaptedForThisAction                ( "" ),
+                    Law_MathFormula_AdaptedForThisAction_LaTeX          ( "" ),
+                    Action_Overview_GraphWithArrow_LaTeX                ( "" ),
+                    Parts_List_Consumed                                 ( Parts_List_Consumed__rpar ),
+                    Parts_List_Modifying                                ( Parts_List_Modifying__rpar ),
+                    Parts_List_Produced                                 ( Parts_List_Produced__rpar ) 
     {
     }
     
     
-                        ee_model_action( // this is for test purposes only
-                                        long Internal_actionID_volng , 
-                                        const std::string &Model_actionID_number__vostr , 
-                                        const std::string &Model_actionID_string__vostr  
-                                        ) 
-                        :   Internal_actionID__polng        ( Internal_actionID_volng ),
-                        Model_actionID_number__postr    ( Model_actionID_number__vostr ), 
-                        Model_actionID_string__postr    ( Model_actionID_string__vostr )  
-                        {
-                        }
-                        ee_model_action() // this is for test purposes only
-                        :   Internal_actionID__polng        ( -1000000000 ),
-                        Model_actionID_number__postr    ( "-1000000000" ), 
-                        Model_actionID_string__postr    ( "-1000000000" )  
-                        {
-                        }
+    /// 3. Constructor for a test case: quick and dirty initialization of basics, Dummy1 result
+    EvolvixModel__Action__type(
+                                    long            Action_ID__vpar ,
+                    const           std::string     &Action_UserIndex__rpar  ,
+                    const           std::string     &Action_UserName__rpar  ,
+            ) 
+            :   
+                    Action_ID                                           ( Action_ID__vpar ),
+                    Action_UserIndex                                    ( Action_UserIndex__rpar ),
+                    Action_UserName                                     ( Action_UserName__rpar ),
+                    Law_ID                                              ( Law_ID__vpar ),
+                    Reverse_Action_ID                                   ( -1111111111 ),  
+                    Law_Reference_AsSpecifedInAction                    ( "DummyLawReference_Constructor_1" ),
+                    Law_InputParametersList_AsSpecifedInAction          ( "DummyInputParameters_Constructor_1" ),
+                    Law_MathFormula_AdaptedForThisAction                ( "Dummy1" ),
+                    Law_MathFormula_AdaptedForThisAction_LaTeX          ( "Dummy1" ),
+                    Action_Overview_GraphWithArrow_LaTeX                ( "Dummy1" ),
+                    Parts_List_Consumed                                 ( "Dummy1" ),
+                    Parts_List_Modifying                                ( "Dummy1" ),
+                    Parts_List_Produced                                 ( "Dummy1" ) 
+    {
+    }
+    
+
+    /// 4. Constructor for test case: complete Dummy2 result
+    EvolvixModel__Action__type( ) 
+            :   
+                    Action_ID                                           ( -22222222222  ),
+                    Action_UserIndex                                    ( "2.2.2.2.2.2.2" ),
+                    Action_UserName                                     ( "Dummy2" ),
+                    Law_ID                                              ( Law_ID__vpar ),
+                    Reverse_Action_ID                                   ( -22222222222 ),  
+                    Law_Reference_AsSpecifedInAction                    ( "DummyLawReference_Constructor_2" ),
+                    Law_InputParametersList_AsSpecifedInAction          ( "DummyInputParameters_Constructor_2" ),
+                    Law_MathFormula_AdaptedForThisAction                ( "Dummy2" ),
+                    Law_MathFormula_AdaptedForThisAction_LaTeX          ( "Dummy2" ),
+                    Action_Overview_GraphWithArrow_LaTeX                ( "Dummy2" ),
+                    Parts_List_Consumed                                 ( "Dummy2" ),
+                    Parts_List_Modifying                                ( "Dummy2" ),
+                    Parts_List_Produced                                 ( "Dummy2" ) 
+    {
+    }
+    
+
 
     
 }; ///////////////////////////////////////////////////////////////////////////// 
@@ -525,27 +626,130 @@ struct EvolvixModel__Part__type { //////////////////////////////////////////////
                 //                  different equations; is this worth storing here?)
 
 
+
     
     
-    ee_model_part_instance_local(
-                             long Internal_ID_part_instance_local__volng , 
-                             long Internal_ID_part_definition__volng , 
-                             long Internal_ID_location_definition__volng , 
-                             double Model_part_initial_count__vodbl , 
-                             const std::string Model_part_initial_condition__vostr , 
-                             const std::string Compiled_ODE_for_this_part_string__vostr , 
-                             const std::string Compiled_ODE_for_this_part_Latex__vostr  
-                             ) 
-    :   
-    Internal_ID_part_instance_local__polng                                ( Internal_ID_part_instance_local__volng ),
-    Internal_ID_part_definition__polng                                ( Internal_ID_part_definition__volng ),
-    Internal_ID_location_definition__polng                                ( Internal_ID_location_definition__volng ),
-    Model_part_initial_count__podbl                                ( Model_part_initial_count__vodbl ),
-    Model_part_initial_condition__postr                                ( Model_part_initial_condition__vostr ),
-    Compiled_ODE_for_this_part_string__postr                                ( Compiled_ODE_for_this_part_string__vostr ),
-    Compiled_ODE_for_this_part_Latex__postr                                ( Compiled_ODE_for_this_part_Latex__vostr )    
+    /// 1. Constructor for easy full initialization of everything (not encountered by parser in first pass) 
+    EvolvixModel__Part__type(
+                                    long            Part_ID__vpar  ,
+                    const           std::string     &Part_UserIndex__rpar  ,
+                    const           std::string     &Part_UserName__rpar  ,
+                    const           std::string     &Name_Implicit_AsSpecifedInAction__rpar  ,
+                                    int             Definition_Status__vpar  ,
+                    const           std::string     &Name_Short__rpar  ,
+                    const           std::string     &Name_Short_LaTeX__rpar  ,
+                    const           std::string     &Name_Speaking__rpar  ,
+                    const           std::string     &Name_Speaking_LaTeX__rpar  ,
+                    const           std::string     &Name_Graph_LaTeX__rpar  ,
+                                    double          Count_Global_Current__vpar  ,
+                    const           std::string     &Law_CountChangeRate_CompiledForThisPart__rpar  ,
+                    const           std::string     &Law_CountChangeRate_CompiledForThisPart_LaTeX__rpar  ,
+                    const           std::string     &Actions_List_Consuming__rpar  ,
+                    const           std::string     &Actions_List_ModifiedBy__rpar  ,
+                    const           std::string     &Actions_List_Producing__rpar 
+            ) 
+            :   
+                    Part_ID                                         ( Part_ID__vpar ),
+                    Part_UserIndex                                  ( Part_UserIndex__rpar ),
+                    Part_UserName                                   ( Part_UserName__rpar ),
+                    Name_Implicit_AsSpecifedInAction                ( Name_Implicit_AsSpecifedInAction__rpar ),
+                    Definition_Status                               ( Definition_Status__vpar ),
+                    Name_Short                                      ( Name_Short__rpar ),
+                    Name_Short_LaTeX                                ( Name_Short_LaTeX__rpar ),
+                    Name_Speaking                                   ( Name_Speaking__rpar ),
+                    Name_Speaking_LaTeX                             ( Name_Speaking_LaTeX__rpar ),
+                    Name_Graph_LaTeX                                ( Name_Graph_LaTeX__rpar ),
+                    Count_Global_Current                            ( Count_Global_Current__rpar ),
+                    Law_CountChangeRate_CompiledForThisPart         ( Law_CountChangeRate_CompiledForThisPart__rpar ),
+                    Law_CountChangeRate_CompiledForThisPart_LaTeX   ( Law_CountChangeRate_CompiledForThisPart_LaTeX__rpar ),
+                    Actions_List_Consuming                          ( Actions_List_Consuming__rpar ),
+                    Actions_List_ModifiedBy                         ( Actions_List_ModifiedBy__rpar ),
+                    Actions_List_Producing                          ( Actions_List_Producing__rpar ) 
     {
     }
+    
+    
+
+ 
+    /// 2. Constructor for the case encountered by parser where an explicit definition of part is given
+    EvolvixModel__Part__type(
+                                    long            Part_ID__vpar  ,
+                    const           std::string     &Part_UserIndex__rpar  ,
+                    const           std::string     &Part_UserName__rpar  ,
+                    const           std::string     &Name_Short__rpar  ,
+                    const           std::string     &Name_Short_LaTeX__rpar  ,
+                    const           std::string     &Name_Speaking__rpar  ,
+                    const           std::string     &Name_Speaking_LaTeX__rpar  ,
+                    const           std::string     &Name_Graph_LaTeX__rpar  ,
+                                    double          Count_Global_Current__vpar   
+            ) 
+            :   
+                    Part_ID                                         ( Part_ID__vpar ),
+                    Part_UserIndex                                  ( Part_UserIndex__rpar ),
+                    Part_UserName                                   ( Part_UserName__rpar ),
+                    Name_Implicit_AsSpecifedInAction                ( "" ),
+                    Definition_Status                               ( Part_Definition_Status_Explicit_Only_eni ),
+                    Name_Short                                      ( Name_Short__rpar ),
+                    Name_Short_LaTeX                                ( Name_Short_LaTeX__rpar ),
+                    Name_Speaking                                   ( Name_Speaking__rpar ),
+                    Name_Speaking_LaTeX                             ( Name_Speaking_LaTeX__rpar ),
+                    Name_Graph_LaTeX                                ( Name_Graph_LaTeX__rpar ),
+                    Count_Global_Current                            ( Count_Global_Current__rpar ),
+                    Law_CountChangeRate_CompiledForThisPart         ( "" ),
+                    Law_CountChangeRate_CompiledForThisPart_LaTeX   ( "" ),
+                    Actions_List_Consuming                          ( "" ),
+                    Actions_List_ModifiedBy                         ( "" ),
+                    Actions_List_Producing                          ( "" ) 
+    {
+    }
+    
+    /// 3. Constructor for the most common case encountered by parser: implicit definition of part
+    EvolvixModel__Part__type(
+                                    long            Part_ID__vpar  ,
+                    const           std::string     &Name_Implicit_AsSpecifedInAction__rpar  
+            ) 
+            :   
+                    Part_ID                                         ( Part_ID__vpar ),
+                    Part_UserIndex                                  ( "" ),
+                    Part_UserName                                   ( "" ),
+                    Name_Implicit_AsSpecifedInAction                ( Name_Implicit_AsSpecifedInAction__rpar ),
+                    Definition_Status                               ( Part_Definition_Status_Implicit_Only_eni ),
+                    Name_Short                                      ( "" ),
+                    Name_Short_LaTeX                                ( "" ),
+                    Name_Speaking                                   ( "" ),
+                    Name_Speaking_LaTeX                             ( "" ),
+                    Name_Graph_LaTeX                                ( "" ),
+                    Count_Global_Current                            ( 0 ),
+                    Law_CountChangeRate_CompiledForThisPart         ( "" ),
+                    Law_CountChangeRate_CompiledForThisPart_LaTeX   ( "" ),
+                    Actions_List_Consuming                          ( "" ),
+                    Actions_List_ModifiedBy                         ( "" ),
+                    Actions_List_Producing                          ( "" ) 
+    {
+    }
+    
+    /// 4. Constructor for a test case: quick and dirty initialization of DummyA result
+    EvolvixModel__Part__type( ) 
+            :   
+                    Part_ID                                         ( Part_ID__vpar ),
+                    Part_UserIndex                                  ( "DummyA" ),
+                    Part_UserName                                   ( "DummyA" ),
+                    Name_Implicit_AsSpecifedInAction                ( "DummyA" ),
+                    Definition_Status                               ( -1111111111 ),
+                    Name_Short                                      ( "DummyA" ),
+                    Name_Short_LaTeX                                ( "DummyA" ),
+                    Name_Speaking                                   ( "DummyA" ),
+                    Name_Speaking_LaTeX                             ( "DummyA" ),
+                    Name_Graph_LaTeX                                ( "DummyA" ),
+                    Count_Global_Current                            ( -1e100 ),
+                    Law_CountChangeRate_CompiledForThisPart         ( "DummyA" ),
+                    Law_CountChangeRate_CompiledForThisPart_LaTeX   ( "DummyA" ),
+                    Actions_List_Consuming                          ( "DummyA" ),
+                    Actions_List_ModifiedBy                         ( "DummyA" ),
+                    Actions_List_Producing                          ( "DummyA" ) 
+    {
+    }
+
 
 
 }; ///////////////////////////////////////////////////////////////////////////// 
@@ -555,21 +759,23 @@ struct EvolvixModel__Part__type { //////////////////////////////////////////////
 /// EvolvixModel__Part_Definition_Status    
 ///
 /// This variable is an index to make searching all parts defs easy.
-/// All parts explicitly defined by the "part" keyword have first       "Part_Definition_Status_Explicit_Only" = 2.
+/// All parts explicitly defined by the "part" keyword have first       "Part_Definition_Status_Explicit_Only" = +1000.
 /// All parts implicitly defined by the "action" keyword have first     "Part_Definition_Status_Implicit_Only" = 1.
 /// Parts where explicit and implicit defs were merged OK ahve          "Part_Definition_Status_Ready_For_Use" = 0.
-/// Parts where one implicit def maches multiple explicit defs at merge "Part_Definition_Status_Merging_Conflicts_Error"  = -1.
+/// Parts where one implicit def maches multiple explicit defs at merge "Part_Definition_Status_Merging_Conflicts_Error"  = -1000000.
 /// What else could go wrong? Make all errors negative.
 /// Parts with multiple implicit def conflicts do not exist, as these are defined to be the same parts.
 /// Parts with multiple explicit conflicting defs before merging will be caught by the merge error above. 
 ///    - this could be conflicts within identical categories (e.g. A->UserIndex = "1.1" and B->UserIndex = "1.1") or
 ///    - this could be conflicts between different categories (e.g. A->UserName = "bmf" and B->ShortName = "bmf") 
-/// Having numers here allows for a quick search for errors (<0) or incomplete merges (>0)    
+/// Having numers here allows for a quick search for errors (<0) or incomplete merges (>0)  
+/// The large number for explicit status helps provide a quick overview of how many external and internal defs are left
+/// untouched after merging:  Example:    23014 means 23 explicit and 14 implicit definitions could not be merged; conclicts trump all this.
 enum EvolvixModel__Part_Definition_Status__enu {
-        Part_Definition_Status_Explicit_Only_eni            = +2, 
+        Part_Definition_Status_Explicit_Only_eni            = +1000, 
         Part_Definition_Status_Implicit_Only_eni            = +1, 
         Part_Definition_Status_Ready_For_Use_eni            = 0, 
-        Part_Definition_Status_Merging_Conflicts_Error_eni  = -1 
+        Part_Definition_Status_Merging_Conflicts_Error_eni  = -1000000 
 };
 
 
@@ -676,37 +882,27 @@ struct EvolvixModel__Link_Action_To_Part__type { ///////////////////////////////
     
     
     
-    ee_model_arc(
-                 long Internal_arcID__volng , 
-                 long Internal_partID__volng , 
-                 long Internal_actionID__volng , 
-                  
-                 const std::string &Model_partID_number__rostr , 
-                 const std::string &Model_actionID_number__rostr , 
-                 
-                 // ee_model_arc_type_enu  Model_arc_TypeID__voenu ,    
-                 int  Model_arc_TypeID__voint ,    
-                 std::string         Model_arc_TypeID_string__rostr,  
-                 
-                 long                Model_part_stoichiometry_number__volng,
-                 std::string         Model_part_functional_identity_in_this_action_string__rostr,
-                 std::string         Model_part_function_parameterslist_in_this_action_string__rostr 
-    ) 
-    :   
-    Internal_arcID__polng                               ( Internal_arcID__volng ),
-    Internal_partID__polng                              ( Internal_partID__volng ),
-    Internal_actionID__polng                            ( Internal_actionID__volng ),
-    Model_partID_number__postr                          ( Model_partID_number__rostr ),
-    Model_actionID_number__postr                        ( Model_actionID_number__rostr ),
-    Model_arc_TypeID__point                             ( Model_arc_TypeID__voint ),
-    Model_arc_TypeID_string__postr                      ( Model_arc_TypeID_string__rostr ),
-    Model_part_stoichiometry_number__polng              ( Model_part_stoichiometry_number__volng ),
-    Model_part_functional_identity_in_this_action_string__postr         ( Model_part_functional_identity_in_this_action_string__rostr ),
-    Model_part_function_parameterslist_in_this_action_string__postr     ( Model_part_function_parameterslist_in_this_action_string__rostr )     {
+    
+        
+    /// Constructor for easy full initialization of everything needed by parser in first pass 
+    EvolvixModel__Link_Action_To_Part__type(
+                    long            Link_Action_To_Part_ID__vpar  ,
+                    long            Action_ID__vpar  ,
+                    long            Part_ID__vpar  ,
+                    int             Stoichiometry_Sign__vpar  ,
+                    double          Stoichiometry_Number__vpar             
+            ) 
+            :   
+                    Link_Action_To_Part_ID          ( Link_Action_To_Part_ID__vpar ),
+                    Action_ID                       ( Action_ID__vpar ),
+                    Part_ID                         ( Part_ID__vpar ),
+                    Stoichiometry_Sign              ( Stoichiometry_Sign__vpar ),
+                    Stoichiometry_Number            ( Stoichiometry_Number__vpar ) 
+    {
     }
+        
     
-    
-}; ///////////////////////////////////////////////////////////////////////////// 
+}; // -------------------------------------------------------------------------- 
 
 
 
@@ -720,20 +916,18 @@ struct EvolvixModel__Link_Action_To_Part__type { ///////////////////////////////
 
 
 
-//////////////////////////////////////////////////////////////////////////////// 
-//////////////////////////////////////////////////////////////////////////////// 
-
-//////////////////////////////////////////////////////////////////////////////// 
-//////////////////////////////////////////////////////////////////////////////// 
-//////////////////////////////////////////////////////////////////////////////// 
-//////////////////////////////////////////////////////////////////////////////// 
+// *******************************************************************************
+// *******************************************************************************
+// *******************************************************************************
+// *******************************************************************************
+// *******************************************************************************
+// *******************************************************************************
 // 
+//
 ////////////// The following definetions set up the MultiIndex containers needed 
-//
-// Reminder: 
-//
-// The following structs are needed for storing the elementary data in Boost.MultiIndex structures:
-//
+///
+/// Reminder: 
+///
 /// The following structs are needed for storing the elementary data in Boost.MultiIndex structures:
 ///
 ///  - LawDefined:
@@ -775,17 +969,10 @@ struct EvolvixModel__Link_Action_To_Part__type { ///////////////////////////////
 
 
 ////////////////////////////////  MultiIndex for Laws
-//  - LawUsed:
-//    EvolvixModel__LawUsedInAction__type                           instances stored in   
-//    EvolvixModel__LawsUsedInAction__ContainerMultiIndex_type
-//
-//  - LawDefined:
-//    EvolvixModel__LawDefined__type                                instances stored in   
-//    EvolvixModel__LawsDefined__ContainerMultiIndex_type
-// 
-// 
-
-
+///
+///  - LawDefined:
+///    EvolvixModel__LawDefined__type                                   instances stored in   
+///    EvolvixModel__LawsDefined__ContainerMultiIndex_type
 
 // define structs for tags to allow for convenient mnemnonics when calling indexes
 struct EvolvixModel__Law_ID__tag {};
@@ -796,273 +983,229 @@ struct EvolvixModel__LawType_ID__tag {};
 struct EvolvixModel__LawType_UserIndex__tag {};
 struct EvolvixModel__LawType_UserName__tag {};
 
-struct EvolvixModel__LawOutput_UserName__tag {};   // = rate for LawType RateLaw
+struct EvolvixModel__LawOutput_UserName__tag {};   // = <rate> for LawType RateLaw
 // no need to search for input parameters (= list)
 // no need to search for equation from ANTLR
 
 
 typedef boost::multi_index::multi_index_container< 
-    EvolvixModel__Law__type, 
-    boost::multi_index::indexed_by< 
+
+    EvolvixModel__LawDefined__type, 
+    
+    boost::multi_index::indexed_by<
+     
         boost::multi_index::ordered_unique< 
             boost::multi_index::tag<EvolvixModel__Law_ID__tag>,
             boost::multi_index::member< 
-                ee_model_law, long, &EvolvixModel__Law__type::               Internal_lawID__polng 
+                EvolvixModel__LawDefined__type, long, &EvolvixModel__LawDefined__type::  Law_ID 
             > 
         >,        
 
         boost::multi_index::ordered_non_unique< 
             boost::multi_index::tag<EvolvixModel__Law_UserIndex__tag>,
             boost::multi_index::member< 
-                ee_model_law, std::string, &EvolvixModel__Law__type::Model_lawID_string__postr 
+                EvolvixModel__LawDefined__type, std::string, &EvolvixModel__LawDefined__type:: Law_UserIndex 
             > 
         >
         
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Law_UserName__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__LawDefined__type, std::string, &EvolvixModel__LawDefined__type:: Law_UserName 
+            > 
+        >
         
-        //.... continue by listing outher indexcies...
-        
-        
-        
+        //.... continue by listing other indexcies...
     > 
-> EvolvixModel__Laws__ContainerMultiIndex_type; 
+> EvolvixModel__LawsDefined__ContainerMultiIndex_type; 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
--------------------
 
  
 
 ////////////////////////////////  MultiIndex for Actions
-//  - Action:
-//    EvolvixModel__Action__type                                    instances stored in   
-//    EvolvixModel__Actions__ContainerMultiIndex_type
+///  - Action:
+///    EvolvixModel__Action__type                                       instances stored in   
+///    EvolvixModel__Actions__ContainerMultiIndex_type
 
 
 // define structs for tags to allow for convenient mnemnonics when calling indexes
-struct Internal_actionID__tag {};
-struct Model_actionID_number__tag {};
-struct Model_actionID_string__tag {};
-
-
-
-typedef boost::multi_index::multi_index_container< 
-    ee_model_action, 
-    boost::multi_index::indexed_by< 
-        boost::multi_index::ordered_unique< 
-            boost::multi_index::tag<Internal_actionID__tag>,
-            boost::multi_index::member< 
-                ee_model_action, long, &ee_model_action::Internal_actionID__polng 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_actionID_number__tag>,
-            boost::multi_index::member< 
-                ee_model_action, std::string, &ee_model_action::Model_actionID_number__postr 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_actionID_string__tag>,
-            boost::multi_index::member< 
-                ee_model_action, std::string, &ee_model_action::Model_actionID_string__postr 
-            > 
-        >  
-    > 
-> ee_model_action_MultIndex; 
-
-
-
-
-////////////////////////////////  MultiIndex for Part definitions
-//  - Part:
-//    EvolvixModel__Part__type                                      instances stored in   
-//    EvolvixModel__Parts__ContainerMultiIndex_type
-
-
-
-// define structs for tags to allow for convenient mnemnonics when calling indexes
-struct Internal_ID_part_definition__tag {};
-struct Model_partID_number__tag {};
-struct Model_partID_short_string__tag {};
-struct Model_part_SpeakingName_string__tag {};
-
+struct EvolvixModel__Action_ID__tag {};
+struct EvolvixModel__Action_UserIndex__tag {};
+struct EvolvixModel__Action_UserName__tag {};
+// struct EvolvixModel__Law_ID__tag {};  // defined above
+struct EvolvixModel__Law_Reference_AsSpecifedInAction__tag {};
 
 
 typedef boost::multi_index::multi_index_container< 
-    ee_model_part_definition, 
-    boost::multi_index::indexed_by< 
+
+    EvolvixModel__Action__type, 
+    
+    boost::multi_index::indexed_by<
+     
         boost::multi_index::ordered_unique< 
-            boost::multi_index::tag<Internal_ID_part_definition__tag>,
+            boost::multi_index::tag<EvolvixModel__Action_ID__tag>,
             boost::multi_index::member< 
-                ee_model_part_definition, long, &ee_model_part_definition::Internal_ID_part_definition__polng 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_partID_number__tag>,
-            boost::multi_index::member< 
-                ee_model_part_definition, std::string, &ee_model_part_definition::Model_partID_number__postr 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_partID_short_string__tag>,
-            boost::multi_index::member< 
-                ee_model_part_definition, std::string, &ee_model_part_definition::Model_partID_short_string__postr 
-            > 
-        >,  
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_part_SpeakingName_string__tag>,
-            boost::multi_index::member< 
-                ee_model_part_definition, std::string, &ee_model_part_definition::Model_part_SpeakingName_string__postr 
-            > 
-        >  
-    > 
-> ee_model_part_definition_MultIndex; 
-
-
-
-////////////////////////////////  MultiIndex for Part instances local
-
-
-// define structs for tags to allow for convenient mnemnonics when calling indexes
-struct Internal_ID_part_instance_local__tag {};
-// defined above: struct Internal_ID_part_definition__tag {};
-struct Internal_ID_location_definition__tag {};
-
-
-
-typedef boost::multi_index::multi_index_container< 
-    ee_model_part_instance_local, 
-    boost::multi_index::indexed_by< 
-        boost::multi_index::ordered_unique< 
-            boost::multi_index::tag<Internal_ID_part_instance_local__tag>,
-            boost::multi_index::member< 
-                ee_model_part_instance_local, long, &ee_model_part_instance_local::Internal_ID_part_instance_local__polng 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Internal_ID_part_definition__tag>,
-            boost::multi_index::member< 
-                ee_model_part_instance_local, long, &ee_model_part_instance_local::Internal_ID_part_definition__polng 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Internal_ID_location_definition__tag>,
-            boost::multi_index::member< 
-                ee_model_part_instance_local, long, &ee_model_part_instance_local::Internal_ID_location_definition__polng 
-            > 
-        > 
-    > 
-> ee_model_part_instance_local_MultIndex; 
-
-
-
-
-////////////////////////////////  MultiIndex for Arcs
-// 
-//  - Link_Action_To_Part:
-//    EvolvixModel__Link_Action_To_Part__type                       instances stored in   
-//    EvolvixModel__Links_Action_To_Part__ContainerMultiIndex_type
-// 
-//  - Link_ParameterDistribution_To_Part:
-//    EvolvixModel__Link_ParameterDistribution_To_Part__type        instances stored in   
-//    EvolvixModel__Links_ParameterDistribution_To_Part__ContainerMultiIndex_type
-// 
-//  - Link_ParameterDistribution_To_Action:
-//    EvolvixModel__Link_ParameterDistribution_To_Action__type      instances stored in   
-//    EvolvixModel__Links_ParameterDistribution_To_Action__ContainerMultiIndex_type
-
-
-// define structs for tags to allow for convenient mnemnonics when calling indexes
-struct Internal_arcID__tag {};
-struct Internal_partID__tag {};
-// struct Internal_actionID__tag {};
-// struct Model_partID_number__tag {};
-// struct Model_actionID_number__tag {};
-
-typedef boost::multi_index::multi_index_container< 
-    ee_model_arc, 
-    boost::multi_index::indexed_by< 
-        boost::multi_index::ordered_unique< 
-            boost::multi_index::tag<Internal_arcID__tag>,
-            boost::multi_index::member< 
-                ee_model_arc, long, &ee_model_arc::Internal_arcID__polng 
+                EvolvixModel__Action__type, long, &EvolvixModel__Action__type::  Action_ID 
             > 
         >,        
 
         boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Internal_partID__tag>,
+            boost::multi_index::tag<EvolvixModel__Action_UserIndex__tag>,
             boost::multi_index::member< 
-                ee_model_arc, long, &ee_model_arc::Internal_partID__polng 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Internal_actionID__tag>,
-            boost::multi_index::member< 
-                ee_model_arc, long, &ee_model_arc::Internal_actionID__polng 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_partID_number__tag>,
-            boost::multi_index::member< 
-                ee_model_arc, std::string, &ee_model_arc::Model_partID_number__postr 
-            > 
-        >,        
-        boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_actionID_number__tag>,
-            boost::multi_index::member< 
-                ee_model_arc, std::string, &ee_model_arc::Model_actionID_number__postr 
+                EvolvixModel__Action__type, std::string, &EvolvixModel__Action__type:: Action_UserIndex 
             > 
         >
+        
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Action_UserName__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Action__type, std::string, &EvolvixModel__Action__type:: Action_UserName 
+            > 
+        >
+
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Law_ID__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Action__type, long , &EvolvixModel__Action__type:: Law_ID 
+            > 
+        >
+
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Law_Reference_AsSpecifedInAction__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Action__type, std::string, &EvolvixModel__Action__type:: Law_Reference_AsSpecifedInAction 
+            > 
+        >
+        
+        //.... continue by listing other indexcies...
     > 
-> ee_model_arc_MultIndex; 
+> EvolvixModel__Actions__ContainerMultiIndex_type; 
 
 
 
 
 
-////////////////////////////////  MultiIndex for Parameters
-//  - ParameterDistribution:
-//    EvolvixModel__ParameterDistribution__type                     instances stored in   
-//    EvolvixModel__ParameterDistributions__ContainerMultiIndex_type
 
 
 
+
+
+////////////////////////////////  MultiIndex for Parts
+///
+///  - Part:
+///    EvolvixModel__Part__type                                         instances stored in   
+///    EvolvixModel__Parts__ContainerMultiIndex_type
 
 // define structs for tags to allow for convenient mnemnonics when calling indexes
-struct Internal_parameterID__tag {};
-struct Model_parameterID_string__tag {};
+struct EvolvixModel__Part_ID__tag {};
+struct EvolvixModel__Part_UserIndex__tag {};
+struct EvolvixModel__Part_UserName__tag {};
+
+struct EvolvixModel__Name_Implicit_AsSpecifedInAction__tag {};
+struct EvolvixModel__Definition_Status__tag {};
+
+
+
 
 typedef boost::multi_index::multi_index_container< 
-    ee_model_parameter, 
-    boost::multi_index::indexed_by< 
+
+    EvolvixModel__Part__type, 
+    
+    boost::multi_index::indexed_by<
+     
         boost::multi_index::ordered_unique< 
-            boost::multi_index::tag<Internal_lawID__tag>,
+            boost::multi_index::tag<EvolvixModel__Part_ID__tag>,
             boost::multi_index::member< 
-                ee_model_parameter, long, &ee_model_parameter::Internal_parameterID__polng 
+                EvolvixModel__Part__type, long, &EvolvixModel__Part__type::  Part_ID 
             > 
         >,        
 
         boost::multi_index::ordered_non_unique< 
-            boost::multi_index::tag<Model_partID_number__tag>,
+            boost::multi_index::tag<EvolvixModel__Part_UserIndex__tag>,
             boost::multi_index::member< 
-                ee_model_parameter, std::string, &ee_model_parameter::Model_parameterID_string__postr 
+                EvolvixModel__Part__type, std::string, &EvolvixModel__Part__type:: Part_UserIndex 
             > 
         >
+        
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Part_UserName__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Part__type, std::string, &EvolvixModel__Part__type:: Part_UserName 
+            > 
+        >
+        
+        
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Name_Implicit_AsSpecifedInAction__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Part__type, std::string, &EvolvixModel__Part__type:: Name_Implicit_AsSpecifedInAction 
+            > 
+        >
+        
+        
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Definition_Status__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Part__type, int , &EvolvixModel__Part__type:: Definition_Status 
+            > 
+        >
+        
+        //.... continue by listing other indexcies...
     > 
-> ee_model_parameter_MultIndex; 
+> EvolvixModel__Parts__ContainerMultiIndex_type; 
 
 
+
+
+
+
+////////////////////////////////  MultiIndex for Link_Action_To_Part
+/// 
+///  - Link_Action_To_Part:
+///    EvolvixModel__Link_Action_To_Part__type                          instances stored in   
+///    EvolvixModel__Links_Action_To_Part__ContainerMultiIndex_type
+
+
+// define structs for tags to allow for convenient mnemnonics when calling indexes
+struct EvolvixModel__Link_Action_To_Part_ID__tag {};
+// struct EvolvixModel__Action_ID__tag {}; // already defined above
+// struct EvolvixModel__Part_ID__tag {}; // already defined above
+
+
+
+
+typedef boost::multi_index::multi_index_container< 
+
+    EvolvixModel__Link_Action_To_Part__type, 
+    
+    boost::multi_index::indexed_by<
+     
+        boost::multi_index::ordered_unique< 
+            boost::multi_index::tag<EvolvixModel__Link_Action_To_Part_ID__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Link_Action_To_Part__type, long , &EvolvixModel__Link_Action_To_Part__type::  Link_Action_To_Part_ID 
+            > 
+        >,        
+        
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Action_ID__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Link_Action_To_Part__type, long , &EvolvixModel__Link_Action_To_Part__type:: Action_ID 
+            > 
+        >
+
+        boost::multi_index::ordered_non_unique< 
+            boost::multi_index::tag<EvolvixModel__Part_ID__tag>,
+            boost::multi_index::member< 
+                EvolvixModel__Link_Action_To_Part__type, long , &EvolvixModel__Link_Action_To_Part__type:: Part_ID 
+            > 
+        >
+
+        //.... continue by listing other indexcies...
+    > 
+> EvolvixModel__Links_Action_To_Part__ContainerMultiIndex_type; 
 
 
 
@@ -1104,10 +1247,7 @@ struct EvolvixModel_Parsed_type {
     EvolvixModel__Laws__ContainerMultiIndex_type                                    Laws        ;
     EvolvixModel__Actions__ContainerMultiIndex_type                                 Actions     ;
     EvolvixModel__Parts__ContainerMultiIndex_type                                   Parts       ;
-    EvolvixModel__ParameterDistributions__ContainerMultiIndex_type                  ParameterDistributions  ;
     EvolvixModel__Links_Action_To_Part__ContainerMultiIndex_type                    Links_Action_To_Part    ;
-    EvolvixModel__Links_ParameterDistribution_To_Part__ContainerMultiIndex_type     Links_ParameterDistribution_To_Part    ;
-    EvolvixModel__Links_ParameterDistribution_To_Action__ContainerMultiIndex_type   Links_ParameterDistribution_To_Action  ;
     
 };
 
