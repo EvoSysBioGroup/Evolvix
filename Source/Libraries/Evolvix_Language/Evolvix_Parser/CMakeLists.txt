@@ -8,8 +8,8 @@ set(RootDir "../../../..") # Root needs to be at Top Level Evolvix folder to hav
 include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/") 
 include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/") 
 
-// call the CMake file for the ANTLR runtime
-add_subdirectory ("${RootDir}/Dependencies/Free/ANTLR_C_Library/")
+# call the CMake file for the ANTLR runtime
+add_subdirectory ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/" "ANTLR_C_Library")
 
 # Make sure the linker can find the ANTLR library once it is built. 
 link_directories ("${RootDir}/Build/Dependencies/ANTLR") 
@@ -37,6 +37,8 @@ include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_50_0/")
 include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
 include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/") 
 include_directories ("${RootDir}/Source/Evolvix_Headers/") 
+include_directories (/usr/include/sys/) 
+
 
             # include_directories (${Simulator007_SOURCE_DIR}/EMain/ANTLR-output-symlink) 
             # include_directories (${Simulator007_SOURCE_DIR}/EMain) 

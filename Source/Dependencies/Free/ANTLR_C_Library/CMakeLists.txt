@@ -25,6 +25,7 @@ set ( ANTLR_C_runtime_sources
 # Make sure the compiler can find include files from the ANTLR C library as well as antlr3config.h  
 include_directories (./libantlr3c-3.4/include) 
 include_directories (./libantlr3c-3.4/) 
+include_directories (/usr/include/sys/) 
 
 
 set(LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Dependencies/ANTLR")

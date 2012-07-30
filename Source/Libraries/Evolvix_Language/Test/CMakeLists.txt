@@ -21,7 +21,7 @@ project (Evolvix_Parser_Library_test)
 # Recurse into the specified subdirectories. This does not actually 
 # cause another cmake executable to run. The same process will walk through 
 # the project's entire directory structure. 
-add_subdirectory (../Evolvix_Parser/) 
+add_subdirectory ("../Evolvix_Parser" "Evolvix_Parser") 
 
 
 
@@ -38,7 +38,7 @@ include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_50_0/")
 include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
 include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/") 
 include_directories ("${RootDir}/Source/Evolvix_Headers/") 
-
+include_directories (/usr/include/sys/) 
 
 
 
