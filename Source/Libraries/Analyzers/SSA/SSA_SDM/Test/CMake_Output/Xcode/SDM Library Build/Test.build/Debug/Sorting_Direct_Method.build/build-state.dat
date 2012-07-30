@@ -1,0 +1,118 @@
+TSorting_Direct_Method
+v4
+r1
+cCheck dependencies
+cCompileC "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o" /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+cCompileC "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o" /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+
+N/Developer/SDKs/MacOSX10.7.sdk
+c000000004E7AD70B00000000000000EE
+t1316673291
+s238
+
+N/Users/Kurt/Desktop/SDM/Source/Action.h
+c000000004FFE3ABD000000000000277A
+t1342061245
+s10106
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a
+t2
+s0
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o
+t2
+s0
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o
+t2
+s0
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o
+t2
+s0
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Sorting_Direct_Method.LinkFileList
+c000000005016155700000000000001AB
+t1343624535
+s427
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-2A4C3CAD6AB9480C9D52FAE0.sh
+c000000005016155700000000000000E6
+t1343624535
+s230
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp
+c000000004FFB29CA0000000000000E9F
+t1341860298
+s3743
+i"Action.h"
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp
+c000000004FFB0B8A0000000000000940
+t1341852554
+s2368
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Simulator.cpp
+c00000000500B470A0000000000004100
+t1342916362
+s16640
+
+CBuild AST from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp
+r0
+
+CBuild AST from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp
+r0
+
+CBuild AST from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Simulator.cpp
+r0
+
+CCheck dependencies
+r0
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependenciesf434c0d74cc6b541^b020c1d74cc6b541^---0#1#0#--18"Check dependencies36"76529913-34D5-4706-B6EA-61CE20B42266-
+
+CCompileC "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o" /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+s365317335.757482
+e365317336.709245
+r0
+xCompileC
+x/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o
+x/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp
+xnormal
+xx86_64
+xc++
+xcom.apple.compilers.llvm.clang.1_0.compiler
+oIn file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp:9:
+o/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.h:25:10: fatal error: 'boost/dynamic_bitset.hpp' file not found [2]
+o #include <boost/dynamic_bitset.hpp>
+o          ^
+o1 error generated.
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection74"Compile /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp7022c2d74cc6b541^ce8db5d84cc6b541^-291"In file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp:9:/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.h:25:10: fatal error: 'boost/dynamic_bitset.hpp' file not found [2] #include <boost/dynamic_bitset.hpp>          ^1 error generated.1(21%IDEActivityLogMessage2@41"'boost/dynamic_bitset.hpp' file not found-365317336#92#131#2(36%IDEActivityLogHeaderInclusionMessage3@91"In file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp:9:-365317336#0#92#-0#-23%DVTTextDocumentLocation4@57"file://localhost/Users/Kurt/Desktop/SDM/Source/Action.cpp0000000000000000^8#18446744073709551615#8#18446744073709551615#18446744073709551615#0#---2@84"'boost/dynamic_bitset.hpp' file not found in /Users/Kurt/Desktop/SDM/Source/Action.h-365317336#18446744073709551615#0#-0#-4@55"file://localhost/Users/Kurt/Desktop/SDM/Source/Action.h0000000000000000^24#9#24#9#18446744073709551615#0#---2#-4@55"file://localhost/Users/Kurt/Desktop/SDM/Source/Action.h0000000000000000^24#9#24#9#18446744073709551615#0#29"Lexical or Preprocessor Issue--0#0#0#-19%DVTDocumentLocation5@82"file://localhost/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp0000000000000000^2116"CompileC "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o" ../../Source/Action.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler    cd /Users/Kurt/Desktop/SDM/Test/CMake_Scripts    setenv LANG en_US.US-ASCII    /Developer/usr/bin/clang -x c++ -arch x86_64 -fmessage-length=0 -fdiagnostics-print-source-range-info -fdiagnostics-show-category=id -fdiagnostics-parseable-fixits -Wno-trigraphs -fpascal-strings -O0 -Wno-return-type -Wparentheses -Wswitch -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-shorten-64-to-32 -Wc++0x-extensions "-DCMAKE_INTDIR=\"Debug\"" -isysroot /Developer/SDKs/MacOSX10.7.sdk -fasm-blocks -mmacosx-version-min=10.7 -gdwarf-2 -Wno-sign-conversion "-I/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/include" -I/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0 -I/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include -I/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source -I/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/boost/boost_1_50_0 -I/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/muparser/muparser_v2_2_2/include "-I/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources/x86_64" "-I/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources" -Wmost -Wno-four-char-constants -Wno-unknown-pragmas "-F/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug" -MMD -MT dependencies -MF "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.d" -c /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Action.cpp -o "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o"36"17630CFC-66AB-4CFC-9365-AF6C4CE6F6AE-
+
+CCompileC "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o" /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+s365317335.758139
+e365317336.102350
+r0
+xCompileC
+x/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o
+x/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp
+xnormal
+xx86_64
+xc++
+xcom.apple.compilers.llvm.clang.1_0.compiler
+oIn file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp:9:
+oIn file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.h:27:
+o/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/CommonTypes.h:13:10: fatal error: 'boost/dynamic_bitset.hpp' file not found [2]
+o #include <boost/dynamic_bitset.hpp>
+o          ^
+o1 error generated.
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection72"Compile /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp9a43c2d74cc6b541^d7121ad84cc6b541^-383"In file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.h:27:In file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp:9:/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/CommonTypes.h:13:10: fatal error: 'boost/dynamic_bitset.hpp' file not found [2] #include <boost/dynamic_bitset.hpp>          ^1 error generated.1(21%IDEActivityLogMessage2@41"'boost/dynamic_bitset.hpp' file not found-365317336#179#136#3(36%IDEActivityLogHeaderInclusionMessage3@88"In file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.h:27:-365317336#0#89#-0#-23%DVTTextDocumentLocation4@53"file://localhost/Users/Kurt/Desktop/SDM/Source/Part.h0000000000000000^26#18446744073709551615#26#18446744073709551615#18446744073709551615#0#---3@89"In file included from /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp:9:-365317336#89#90#-0#-4@55"file://localhost/Users/Kurt/Desktop/SDM/Source/Part.cpp0000000000000000^8#18446744073709551615#8#18446744073709551615#18446744073709551615#0#---2@89"'boost/dynamic_bitset.hpp' file not found in /Users/Kurt/Desktop/SDM/Source/CommonTypes.h-365317336#18446744073709551615#0#-0#-4@60"file://localhost/Users/Kurt/Desktop/SDM/Source/CommonTypes.h0000000000000000^12#9#12#9#18446744073709551615#0#---2#-4@60"file://localhost/Users/Kurt/Desktop/SDM/Source/CommonTypes.h0000000000000000^12#9#12#9#18446744073709551615#0#29"Lexical or Preprocessor Issue--0#0#0#-19%DVTDocumentLocation5@80"file://localhost/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp0000000000000000^2106"CompileC "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o" ../../Source/Part.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler    cd /Users/Kurt/Desktop/SDM/Test/CMake_Scripts    setenv LANG en_US.US-ASCII    /Developer/usr/bin/clang -x c++ -arch x86_64 -fmessage-length=0 -fdiagnostics-print-source-range-info -fdiagnostics-show-category=id -fdiagnostics-parseable-fixits -Wno-trigraphs -fpascal-strings -O0 -Wno-return-type -Wparentheses -Wswitch -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-shorten-64-to-32 -Wc++0x-extensions "-DCMAKE_INTDIR=\"Debug\"" -isysroot /Developer/SDKs/MacOSX10.7.sdk -fasm-blocks -mmacosx-version-min=10.7 -gdwarf-2 -Wno-sign-conversion "-I/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/include" -I/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0 -I/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include -I/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source -I/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/boost/boost_1_50_0 -I/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/muparser/muparser_v2_2_2/include "-I/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources/x86_64" "-I/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources" -Wmost -Wno-four-char-constants -Wno-unknown-pragmas "-F/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug" -MMD -MT dependencies -MF "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.d" -c /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Part.cpp -o "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o"36"21D86323-3000-446A-93C1-7EF5E7B52EAD-
+
+CCompileC "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o" /Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source/Simulator.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+r0
+
+CLibtool "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a" normal x86_64
+r0
+
+CPhaseScriptExecution "CMake PostBuild Rules" "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-2A4C3CAD6AB9480C9D52FAE0.sh"
+r0
+

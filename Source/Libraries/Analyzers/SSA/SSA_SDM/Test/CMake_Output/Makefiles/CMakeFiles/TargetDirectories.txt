@@ -1,0 +1,2 @@
+/Users/Kurt/Documents/Repositories/SDM/Test/CMake_Output/Makefiles/SDM Library Build/CMakeFiles/Sorting_Direct_Method.dir
+/Users/Kurt/Documents/Repositories/SDM/Test/CMake_Output/Makefiles/CMakeFiles/TestMain.dir

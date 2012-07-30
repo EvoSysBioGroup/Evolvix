@@ -1,0 +1,28 @@
+TZERO_CHECK
+v4
+r1
+cCheck dependencies
+cPhaseScriptExecution "CMake Rules" /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
+
+N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
+c000000005016155700000000000000B9
+t1343624535
+s185
+
+CCheck dependencies
+r0
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependencies0b0a93d74cc6b541^5379a3d74cc6b541^---0#1#0#--18"Check dependencies36"5164990B-10BF-4CEA-9D92-348E3264320E-
+
+CPhaseScriptExecution "CMake Rules" /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
+s365317335.636461
+e365317335.729632
+r1
+xPhaseScriptExecution
+xCMake Rules
+x/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
+oecho ""
+o
+omake -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make
+omake[1]: `CMakeFiles/cmake.check_cache' is up to date.
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection37"Run custom shell script 'CMake Rules'89b6a3d74cc6b541^8ec9bad74cc6b541^-149"echo ""make -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.makemake[1]: `CMakeFiles/cmake.check_cache' is up to date.3(21%IDEActivityLogMessage2@8"echo ""-365317335#0#8#-0#-----2@85"make -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make-365317335#9#85#-0#-----2@55"make[1]: `CMakeFiles/cmake.check_cache' is up to date.-365317335#94#55#-0#-----0#0#0#--334"PhaseScriptExecution "CMake Rules" /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh    cd /Users/Kurt/Desktop/SDM/Test/CMake_Scripts    /bin/sh -c /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh36"83773753-C6A8-4BA4-9241-D5FFC07D6592-
+

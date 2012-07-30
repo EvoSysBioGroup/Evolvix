@@ -1,0 +1,1 @@
+/usr/bin/c++    -Wl,-search_paths_first -Wl,-headerpad_max_install_names   CMakeFiles/TestMain.dir/Users/Kurt/Documents/Repositories/SDM/Test/Source/main.cpp.o  -o asdasdadsasdasd/TestMain  -lmuparser "SDM Library Build/libSorting_Direct_Method.a" 
