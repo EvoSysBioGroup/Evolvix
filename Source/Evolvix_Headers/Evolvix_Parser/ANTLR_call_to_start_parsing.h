@@ -1,5 +1,5 @@
 //
-//  parser-calling-code.h
+//  ANTLR_call_to_start_parsing.h
 //  Simulator007
 //
 //  Created by Laurence Loewe on 4/17/11.
@@ -22,6 +22,9 @@ extern "C" {
 
 
 int ANTLR3_CDECL
+
+
+ANTLR_call_to_start_parsing_glo
 ParseModelDescriptionFile_g_funct_int	(char Filename_racha[] ) ; // default should be == NULL
 
 

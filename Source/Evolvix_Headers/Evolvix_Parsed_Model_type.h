@@ -1,5 +1,5 @@
-//
-//  Evolvix_Model_Parsed_type.h
+ //
+//  Evolvix_Parsed_Model_type.h
 //  
 //
 //  Created by Laurence Loewe on 2012-07-27.

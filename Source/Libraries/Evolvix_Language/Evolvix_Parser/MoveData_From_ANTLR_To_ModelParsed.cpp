@@ -15,6 +15,36 @@ using namespace std;
 
 
 
+/// the following functions are needed 2012-07:
+
+
+// funcitons that move from antlr to boost
+
+Move__Law__Data_From_ANTLR_To_Boost ()  == needed
+Move__Part_Explicit__Data_From_ANTLR_To_Boost ()  == needed
+Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost  == needed + must return correct next ActionID
+
+Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost == needed to combine {}<>
+	can combine parameters + counter identifiers and adds them to right place in boost.
+
+Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost = needed:
+	- register new part + new link (store new partID + action ID in new link ). 
+
+Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost  == needed for law + lists overview. 
+
+
+
+
+Move__Action__Data_From_ANTLR_To_Boost  ??? needed??
+
+
+
+
+
+//// code blow is from 2011-04
+
+
+
 int StoreInternally_Action_int (
                                 char * Model_actionID_number_rpcha, 
                                 char * Model_actionID_string_rpcha, 
