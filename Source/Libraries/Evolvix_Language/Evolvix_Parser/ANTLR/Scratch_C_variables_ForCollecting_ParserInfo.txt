@@ -1,5 +1,27 @@
 
-// Context: location and model
+
+
+// funcitons that move from antlr to boost
+
+Move__Law__Data_From_ANTLR_To_Boost ()  == needed
+Move__Part_Explicit__Data_From_ANTLR_To_Boost ()  == needed
+Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost  == needed + must return correct next ActionID
+
+Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost == needed to combine {}<>
+	can combine parameters + counter identifiers and adds them to right place in boost.
+
+Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost = needed:
+	- register new part + new link (store new partID + action ID in new link ). 
+
+Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost  == needed for law + lists overview. 
+
+
+
+
+Move__Action__Data_From_ANTLR_To_Boost  ??? needed??
+
+
+
 
 
 char  Evolvix_Action_Forward_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
@@ -45,18 +67,5 @@ char  Evolvix_Law_MathFormula___cstring_mod_ptr [IdentifierLength_DEFINED];
 
 int  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
 char  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr [IdentifierLength_DEFINED];
-
-
-
-// Context: action
-// char  Model_actionID_number___mod_ptr [IdentifierLength_DEFINED];
-// char  Model_actionID_string___mod_ptr [IdentifierLength_DEFINED];
-// char  Model_law_forwardID_string___mod_ptr [IdentifierLength_DEFINED];
-// char  Model_law_forward_equation_customized_string___mod_ptr [IdentifierLength_DEFINED];
-// char  Model_law_forward_function_parameterslist_string___mod_ptr [IdentifierLength_DEFINED];
-// char  Model_law_backwardID_string___mod_ptr [IdentifierLength_DEFINED];
-// char  Model_law_backward_equation_customized_string___mod_ptr [IdentifierLength_DEFINED];
-// char  Model_law_backward_function_parameterslist_string___mod_ptr [IdentifierLength_DEFINED];
-
 
 

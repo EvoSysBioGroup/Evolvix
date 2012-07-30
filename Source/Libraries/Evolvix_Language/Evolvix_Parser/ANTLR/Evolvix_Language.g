@@ -37,9 +37,7 @@ options
 // to collect all context info needed for a single call to hand over info to C++
 
 
-// Context: location and model
-
-
+// action
 char  Evolvix_Action_Forward_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Action_Forward_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
@@ -48,9 +46,8 @@ char  Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction_SingleEn
 char  Evolvix_Action_Forward_Parts_List_Consumed___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Action_Forward_Parts_List_Modifying___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Action_Forward_Parts_List_Produced___cstring_mod_ptr [IdentifierLength_DEFINED];
-char  Evolvix_Action_Forward_ ___cstring_mod_ptr [IdentifierLength_DEFINED];
 
-// ToDo: duplicate everything for defining reversible actions, since one evolvix actions can lead to two low level actions
+// duplicate everything for defining reversible actions, since one evolvix actions can lead to two low level actions
 char  Evolvix_Action_Reverse_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED]; // add ".0"
 char  Evolvix_Action_Reverse_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];  // add "_Back"
 char  Evolvix_Action_Reverse_Law_Reference_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
@@ -59,9 +56,18 @@ char  Evolvix_Action_Reverse_Law_InputParametersList_AsSpecifedInAction_SingleEn
 char  Evolvix_Action_Reverse_Parts_List_Consumed___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Action_Reverse_Parts_List_Modifying___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Action_Reverse_Parts_List_Produced___cstring_mod_ptr [IdentifierLength_DEFINED];
-char  Evolvix_Action_Reverse_ ___cstring_mod_ptr [IdentifierLength_DEFINED];
+
+// help track the status of whether a parts list in an action is consumed, modifying or produced
+// -1000 = meaningless, not initiated; -1 = consumed; 0 = modifying; +1 = produced; + 1000 = forward law_parameter without parts.
+int   Evolvix_Action_Parts_List_Type_Flag___int_mod = -1000 ; 
+
+// to correctly file the links we need the final Action_ID, which we can only get back from the MultiIndex structures.
+// negative numbers indicate errors, any positive number is taken to be a valid ActionID
+int   Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod = -1000 ; 
 
 
+
+// part
 char  Evolvix_Part_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Part_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr [IdentifierLength_DEFINED];
@@ -71,8 +77,8 @@ char  Evolvix_Part_Name_Speaking___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Part_Name_Speaking_LaTeX___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Part_Name_Graph_LaTeX___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Part_Count_Global_Current___cstring_mod_ptr [IdentifierLength_DEFINED];
-char  Evolvix_Part_ ___cstring_mod_ptr [IdentifierLength_DEFINED];
 
+// law
 char  Evolvix_Law_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Law_UserName___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_LawType_UserIndex___cstring_mod_ptr [IdentifierLength_DEFINED];
@@ -81,10 +87,8 @@ char  Evolvix_Law_OutputType__cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Law_InputParametersList___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Law_MathFormula___cstring_mod_ptr [IdentifierLength_DEFINED];
 
-int  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
+int   Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
 char  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr [IdentifierLength_DEFINED];
-
-
 
 
 //////////// below are leftovers from 2011 that should no longer be needed
@@ -152,17 +156,18 @@ char  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr [Identi
 
 model	
 	@init {  // these will be activated later
-		strcpy (Model_part_location_where_this_part_can_be__string____mod_ptr , "TODO" );
-		strcpy (Model_part_modelID_defining_this_part__string____mod_ptr , "TODO" );	
+		//strcpy (Model_part_location_where_this_part_can_be__string____mod_ptr , "TODO" );
+		//strcpy (Model_part_modelID_defining_this_part__string____mod_ptr , "TODO" );	
 	
 	}
 	:  statement+
 	;
 
 statement
-	:	action_definition
-	|	part_definition      	// full spec of all details including initial conditions
-	|	law_definition		// usually predefined for now...
+	:	 //action_definition
+//	|	part_definition       
+	//|	
+	law_definition		 
 	
 //	|	parameter_definition	// implicit in arcs for now...
 //	|	location_definition	// implicitly the same for now ...
@@ -171,26 +176,337 @@ statement
 	
 	
 
-XXXXXXXXXX_above_is_OK 
-	:	('XXXXXXXXXX_above_is_OK' ) { };
-	
 		
-part_definition 	: // not really functional at the moment
-		'part' INTEGER_COUNTER identifier_in_equation  '{' 'ID' 
-			('short' '=' identifier_in_equation )?
-			('long' '=' identifier_in_equation )?
-			('initial' 'count' '=' FLOAT_ARBITRARY_PRECISION )?
-			('function' '=' function )?
-		'}';
+law_definition 
+	@init {
+		// Prepare the infrastructure to remember the important details during parsing. Delete leftovers.
+		strcpy (Evolvix_Law_UserIndex___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Law_UserName___cstring_mod_ptr , "" );
+		strcpy (Evolvix_LawType_UserIndex___cstring_mod_ptr , "" );
+		strcpy (Evolvix_LawType_UserName___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Law_OutputType__cstring_mod_ptr , "" );
+		strcpy (Evolvix_Law_InputParametersList___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Law_MathFormula___cstring_mod_ptr , "" );
+	}   
+	: 'law' ( keyword_law_ID ) ('type' keyword_law_type_ID )?
+		// TODO: Sort this out: Token keywords need to be matched preferentially ( SEPARATOR_LAW_LAWTYPE or'type' keyword_law_type_ID )  
+		//http://www.antlr.org/wiki/pages/viewpage.action?pageId=1802308
+		//http://www.antlr.org/article/1055467764609/index.html
+	SEPARATOR_BLOCK_BEGIN
+			'input'  ':' law_input_parameters_list
+			'output' ':' law_output_type
+			'math'   ':' law_math_formula
+	SEPARATOR_BLOCK_END
+	
+	{
+ 			// collect all information first and then call the function that moves it to BOOST in one go
+ 			int Errors; 
+ 			Errors = Move__Law__Data_From_ANTLR_To_Boost (
+						   Evolvix_Law_UserIndex___cstring_mod_ptr ,  
+						   Evolvix_Law_UserName___cstring_mod_ptr ,  
+						   Evolvix_LawType_UserIndex___cstring_mod_ptr ,  
+						   Evolvix_LawType_UserName___cstring_mod_ptr ,  
+						   $law_input_parameters_list.text->chars,   // Evolvix_Law_InputParametersList___cstring_mod_ptr ,  
+						   $law_output_type.text->chars,   // Evolvix_Law_OutputType__cstring_mod_ptr ,  
+						   $law_math_formula.text->chars,   // Evolvix_Law_MathFormula___cstring_mod_ptr 
+			);
+ 			if (Errors != 0) {  printf( "*** Unspecified Error in law (TODO improve message) " ); 
+ 		 		// TODO: 
+ 		 		// printf( "*** Error in transfer to MultiIndex: law "
+ 		 		//	"\%s consuming \%s under law \%s \n",
+ 		 		//	$keyword_law_ID.text->chars,$consumed.text->chars , $forward_law.text->chars);   
+ 			}
+	}
+	;
+	
+law_input_parameters_list 	:  
+		( '<' identifier_in_equation '>' )*
+		;
+law_output_type 	:  
+		( '<' identifier_in_equation '>' ) 
+		;
+law_math_formula 	:  
+		( STRING ) 
+		;
+		
+		
+part_definition 
+	@init {
+		// Prepare the infrastructure to remember the important details during parsing. Delete leftovers.
+		strcpy (Evolvix_Part_UserIndex___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_UserName___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_Name_Short___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_Name_Short_LaTeX___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_Name_Speaking___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_Name_Speaking_LaTeX___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_Name_Graph_LaTeX___cstring_mod_ptr , "" );
+		strcpy (Evolvix_Part_Count_Global_Current___cstring_mod_ptr , "" );
+	}   	
+	: 'part' ( keyword_part_ID )  
+	SEPARATOR_BLOCK_BEGIN
+			part_definition_statement_list
+	SEPARATOR_BLOCK_END
+	
+	{
+ 			// collect all information first and then call the function that moves it to BOOST in one go
+ 			int Errors; 
+ 			Errors = Move__Part_Explicit__Data_From_ANTLR_To_Boost (
+						   Evolvix_Part_UserIndex___cstring_mod_ptr ,  
+						   Evolvix_Part_UserName___cstring_mod_ptr ,  
+						   Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr  ,  
+						   Evolvix_Part_Name_Short___cstring_mod_ptr  ,  
+						   Evolvix_Part_Name_Short_LaTeX___cstring_mod_ptr  ,  
+						   Evolvix_Part_Name_Speaking___cstring_mod_ptr  ,  
+						   Evolvix_Part_Name_Speaking_LaTeX___cstring_mod_ptr  ,  
+						   Evolvix_Part_Name_Graph_LaTeX___cstring_mod_ptr  ,  
+						   Evolvix_Part_Count_Global_Current___cstring_mod_ptr  
+			);
+ 			if (Errors != 0) {  printf( "*** Unspecified Error in part (TODO improve message) " ); 
 
-law_definition: 'law' '{'identifier_in_equation'}';
-
-
-//	parameter_definition: 'parameter' '{'identifier_in_equation'}';
-//	location_definition: 'location' '{'identifier_in_equation'}';
-//	compute_task: 'compute' '{'identifier_in_equation'}';
+ 			}
+	}
+	;		
 	
 	
+part_definition_statement_list
+	: part_definition_statement*
+	;
+
+part_definition_statement
+	:	
+	('short name'  ':' identifier_string) 
+	{
+		strcpy (Evolvix_Part_Name_Short___cstring_mod_ptr , $identifier_string.text->chars );
+	}  |
+	('short name LaTeX'  ':' identifier_string) 
+	{
+		strcpy (Evolvix_Part_Name_Short_LaTeX___cstring_mod_ptr , $identifier_string.text->chars );
+	}  |
+	('speaking name'  ':' identifier_string) 
+	{
+		strcpy (Evolvix_Part_Name_Speaking___cstring_mod_ptr , $identifier_string.text->chars );
+	}  |
+	('speaking name LaTeX'  ':' identifier_string) 
+	{
+		strcpy (Evolvix_Part_Name_Speaking_LaTeX___cstring_mod_ptr , $identifier_string.text->chars );
+	}  |
+	('graphics LaTeX'  ':' identifier_string) 
+	{
+		strcpy (Evolvix_Part_Name_Graph_LaTeX___cstring_mod_ptr , $identifier_string.text->chars );
+	}  |
+	('count'  ':' identifier_string) 
+	{
+		strcpy (Evolvix_Part_Count_Global_Current___cstring_mod_ptr , $identifier_string.text->chars );
+	}  
+	;
+	
+	 
+	
+action_definition 
+	@init {
+		// Prepare the infrastructure to remember the important details during parsing. Delete leftovers.
+		strcpy (Evolvix_Action_Forward_UserIndex___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Forward_UserName___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction_SingleEntry___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Forward_Parts_List_Consumed___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Forward_Parts_List_Modifying___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Forward_Parts_List_Produced___cstring_mod_ptr  , "" );
+		
+		strcpy (Evolvix_Action_Reverse_UserIndex___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Reverse_UserName___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Reverse_Law_Reference_AsSpecifedInAction___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Reverse_Law_InputParametersList_AsSpecifedInAction___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Reverse_Law_InputParametersList_AsSpecifedInAction_SingleEntry___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Reverse_Parts_List_Consumed___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Reverse_Parts_List_Modifying___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Action_Reverse_Parts_List_Produced___cstring_mod_ptr  , "" );
+
+		// help track the status of whether a parts list in an action is consumed, modifying or produced
+		// -1000 = meaningless, not initiated; -1 = consumed; 0 = modifying; +1 = produced; + 1000 = forward law_parameter without parts.
+		Evolvix_Action_Parts_List_Type_Flag___int_mod = -1000 ; 
+		
+		// to correctly file the links we need the final Action_ID, which we can only get back from the MultiIndex structures.
+		// negative numbers indicate errors, any positive number is taken to be a valid ActionID
+	    Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod = -1000 ; 
+	    
+	    
+	    
+	    // reset the local part name after every single part definition
+		strcpy (Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr  , "" );
+	    
+	    
+	}   	
+	: // do the most general case later....: reversible action with enzymes (all others are simpler)
+	  // reversible actions need tricks as they need to realize from the start that the consumed parts 
+	  // could also be the produced parts of the back reaction. This needs more thought to develop...
+	  // e.g. set everything to record both but use only one when it comes to the end, based on a status flag.
+	
+	// do the 2nd most general case non-reversible action with enzymes  
+	( 	'action' ( keyword_action_ID )  
+	{
+ 		// to correctly file the links to parts we need the final Action_ID, which we can only get back from the MultiIndex structures.
+		// negative numbers indicate errors, any positive number is taken to be a valid ActionID
+			
+ 			Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod
+ 				 = Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost (
+						   Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
+						   Evolvix_Action_Forward_UserName___cstring_mod_ptr    
+			);
+ 			if (Errors != 0) {  printf( "*** Unspecified Error in action ID (TODO improve message) " ); 
+
+ 			}
+	}  
+		SEPARATOR_BLOCK_BEGIN
+					action_parts_consumed_list  
+	 		// '<'('-')+'[' 
+	 		('-')+'[' 
+	 				action_parts_modifying_list   
+	 		('-')+ 'law' 'forward'? 
+	 				action_law_placeholder_forward  
+	 		// ('-')+ 'law'? ('back'| 'backward' | 'reverse')
+	 		// 		action_law_placeholder_backward 
+	 		']'('-')+'>' 
+	 				action_parts_produced_list 
+ 		SEPARATOR_BLOCK_END
+	)
+	{
+ 			// collect all information first and then call the function that moves it to BOOST in one go
+ 			int Errors; 
+ 			Errors = Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost (
+						   // Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
+						   // Evolvix_Action_Forward_UserName___cstring_mod_ptr ,  
+						   Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr , 
+							   //  The following two need to be updated constantly as parameters get discovered. 
+							   //			Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction___cstring_mod_ptr ,  
+							   //           Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction_SingleEntry___cstring_mod_ptr
+						   $action_parts_consumed_list.text->chars ,  // Evolvix_Action_Forward_Parts_List_Consumed___cstring_mod_ptr
+						   $action_parts_modifying_list.text->chars ,  // Evolvix_Action_Forward_Parts_List_Modifying___cstring_mod_ptr
+						   $action_parts_produced_list.text->chars    // Evolvix_Action_Forward_Parts_List_Produced___cstring_mod_ptr
+						   	//   //  above is Forward, bdlow is the Revers reaction. ------------------------------------------  
+							// 	   Evolvix_Action_Reverse_UserIndex___cstring_mod_ptr ,  
+							// 	   Evolvix_Action_Reverse_UserName___cstring_mod_ptr ,  
+							// 	   Evolvix_Action_Reverse_Law_Reference_AsSpecifedInAction___cstring_mod_ptr , 
+							// 		   //  The following two need to be updated constantly as parameters get discovered. 
+							// 		   //			Evolvix_Action_Reverse_Law_InputParametersList_AsSpecifedInAction___cstring_mod_ptr ,  
+							// 		   //           Evolvix_Action_Reverse_Law_InputParametersList_AsSpecifedInAction_SingleEntry___cstring_mod_ptr
+							// 	   $action_list_of_parts_produced.text->chars ,  // Evolvix_Action_Reverse_Parts_List_Consumed___cstring_mod_ptr
+							// 	   $action_list_of_parts_modifying.text->chars ,  // Evolvix_Action_Reverse_Parts_List_Modifying___cstring_mod_ptr
+							// 	   $action_list_of_parts_consumed.text->chars    // Evolvix_Action_Reverse_Parts_List_Produced___cstring_mod_ptr
+			);
+ 			if (Errors != 0) {  printf( "*** Unspecified Error in action (TODO improve message) " ); 
+
+ 			}
+	} // |
+	;		
+		
+		
+	
+action_parts_consumed_list 
+	@init {
+		// help track the status of whether a parts list in an action is consumed, modifying or produced
+		// -1000 = meaningless, not initiated; -1 = consumed; 0 = modifying; +1 = produced; + 1000 = forward law_parameter without parts.
+		Evolvix_Action_Parts_List_Type_Flag___int_mod = -1 ; 
+	} :	( action_part_implicit_definition  ( SEPARATOR_PARTS_LIST )? )*
+	;			 
+
+action_parts_modifying_list 
+	@init {
+		// help track the status of whether a parts list in an action is consumed, modifying or produced
+		// -1000 = meaningless, not initiated; -1 = consumed; 0 = modifying; +1 = produced; + 1000 = forward law_parameter without parts.
+		Evolvix_Action_Parts_List_Type_Flag___int_mod = 0 ; 
+	} :	( action_part_implicit_definition  ( SEPARATOR_PARTS_LIST )? )*
+	;
+
+action_parts_produced_list 
+	@init {
+		// help track the status of whether a parts list in an action is consumed, modifying or produced
+		// -1000 = meaningless, not initiated; -1 = consumed; 0 = modifying; +1 = produced; + 1000 = forward law_parameter without parts.
+		Evolvix_Action_Parts_List_Type_Flag___int_mod = +1 ; 
+	} :	( action_part_implicit_definition  ( SEPARATOR_PARTS_LIST )? )*
+	;
+	
+action_part_implicit_definition
+	@init {
+		// Reset everything associated with an implicit part definition in an action:
+		strcpy (Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr  , "" );
+		strcpy (Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr  , "" );
+		// Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod was set upstream
+	
+		// TODO check: following may not be needed.
+		Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
+		strcpy (Evolvix_Action_Forward_Law_InputParametersList_AsSpecifedInAction_SingleEntry___cstring_mod_ptr  , "" );  
+
+	} 
+	:	( action_part_stoichiometry )? part_name_used_in_action  ( action_part_parameters_list )?
+	{
+		// part name needs to be stored in case needed in parameters list.
+		Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr = $part_name_used_in_action.text->chars ;
+	
+		// TODO there may be more that differs between the various lists. If not, clean up the ifs. 
+		// decide on treatment based on type of part as recorded in Evolvix_Action_Parts_List_Type_Flag___int_mod
+		// values: -1000 = meaningless, not initiated; -1 = consumed; 0 = modifying; +1 = produced; + 1000 = forward law_parameter without parts.
+		if ( Evolvix_Action_Parts_List_Type_Flag___int_mod == -1 ) { // consumed part
+			 Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = Evolvix_Action_Parts_List_Type_Flag___int_mod ;
+		}
+		
+		if ( Evolvix_Action_Parts_List_Type_Flag___int_mod == 0 ) { // modifying part
+			 Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = Evolvix_Action_Parts_List_Type_Flag___int_mod ;
+		}
+		
+		if ( Evolvix_Action_Parts_List_Type_Flag___int_mod == +1 ) { // produced part
+			 Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = Evolvix_Action_Parts_List_Type_Flag___int_mod ;
+		}
+		
+		// construct link, register part and add everything needed to the action.
+		Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost (
+				Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+			 	Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr     ,
+			 	Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
+			 	Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
+		);
+		
+		
+
+	}
+	;	
+	
+	
+	
+	
+action_law_placeholder_forward 
+	:	action_pure_parameters_list
+	;
+
+	
+
+	
+XXXXXXXXXX_above_is_OK 
+	:	('XXXXXXXXX_above_is_OK' ) { };
+	
+
+
+
+// do reversible actions later.
+//action_law_placeholder_backward 
+//	:	('XXXXXXXjXXX_above_is_OK' ) 
+//	{ 
+//	
+//	};
+						  
+	 		 
+	 		 
+	 		 
+	 		 
+	 		 
+	 		 
+//////////////////////////////////// below are the TODOs from 2012-07 : old code from 2011-04 marked for deletion, but should be checked with a bit more time. ////////////////////////////////
+
+
+/*
+
 action_definition 	
 @init {
 
@@ -207,7 +523,7 @@ strcpy (Model_law_backward_function_parameterslist_string___mod_ptr , "" );
 }
 	// reversible action with enzymes
 	: 'action'  action_ID '{' 
- 		consumed=list_of_parts_of_action 
+ 		consumed=list_of_parts_of_action   ===== action_list_of_parts_consumed
  		'<'('-')+'[' 
  		modifying=list_of_parts_of_action  
  		('-')+ 'law' 'forward'? forward_law=law_placeholder_forward ('-')+ 'law'? 'backward' backward_law=law_placeholder_backward   
@@ -357,37 +673,6 @@ strcpy (Model_law_backward_function_parameterslist_string___mod_ptr , "" );
 	    	}
 ;
 
-action_ID
-	:	action_ID_counter? action_ID_string? 
-		// WARNING: do not refer to these identities if they are not existent! that will result in EXC_BAD_ACCESS
-		//          ===> move the string moving code to rules that guarantee that there is something there!
-		//          ===> THAT solved the problem with random crashes in the middle of nowhere of ANTLR.
-	{  }
-	;
-action_ID_counter
-	:	INTEGER_COUNTER
-	{	if ( ($action_ID_counter.text->size < IdentifierLength_DEFINED ) && 
-		     ($action_ID_counter.text->size > ANTLR_text_size_minimum_DEFINED  )  
-		){
-			strcpy (Model_actionID_number___mod_ptr , $action_ID_counter.text->chars );
-		} else {// TODO print a more comprehensive error message highlighting action/rule/etc where the problem occurred
-			printf("*** Error: Identifier length ( \%i ) out of range ( \%i  , \%i )! \n", 
-				$action_ID_counter.text->size , ANTLR_text_size_minimum_DEFINED , IdentifierLength_DEFINED );
-		}	
-	}
-	;
-action_ID_string
-	:	identifier_in_equation
-	{	if ( ($action_ID_string.text->size < IdentifierLength_DEFINED ) && 
-		     ($action_ID_string.text->size > ANTLR_text_size_minimum_DEFINED  )  
-		){
-			strcpy (Model_actionID_string___mod_ptr , $action_ID_string.text->chars );
-		} else {// TODO print a more comprehensive error message highlighting action/rule/etc where the problem occurred
-			printf("*** Error: Identifier length ( \%i ) out of range ( \%i  , \%i )! \n", 
-				$action_ID_string.text->size , ANTLR_text_size_minimum_DEFINED , IdentifierLength_DEFINED );
-		}	
-	}
-	;
 
 list_of_parts_of_action  
 	: ( part_of_action  list_separator	)+  part_of_action 
@@ -621,6 +906,7 @@ law_placeholder_forward
 	;
 */
 
+/*
 
 law_name_and_parameters_forward:
 	identifier_in_equation parameter_definition_local_list_law_associated_forward?
@@ -680,26 +966,40 @@ parameter_definition_local_list_law_associated_backward
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+*/
+
+//////////////////////////////////// above are the TODOs from 2012-07 ////////////////////////////////
 
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//////////////////////////////////// below were the TODOs from 2011-04 ////////////////////////////////
 
 // TODO work through the parts definition to incorporate SBGN complexes + BNG rules + sequ-struct-funct...
 // TODO define a nice frame for importing of subdefinitions + submaps for more detailed modelling if needed...
@@ -1050,13 +1350,18 @@ XXXXXXXXXX_below_is_OK
 	; 
 
 
-	
 
 
 
 action_part_parameters_list // add only after parts (consumed, modifying, produced)
-	:	'<'  ( action_part_counter_parameter_assignment ) 
+	:	'<'  ( action_assign_partcounter_to_parameter ) 
 		     ( action_pure_parameters_list              )  '>' 
+    {
+		Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (
+			Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
+			$action_partcounter_to_parameter_assignment.text->chars
+			); 
+	}
 	;
 
 action_pure_parameters_list  // add only after law or as part of bigger parameter lists
@@ -1066,21 +1371,33 @@ action_pure_parameters_list  // add only after law or as part of bigger paramete
 action_parameter_definition_local
 	:	identifier_in_equation ('=') ( numerical_value )
 	{ 	
-		printf("Parameter for action {\%s} part {\%s} local parameter = {\%s} has value = {\%s} \n", 
-		      Model_actionID_number___mod_ptr,  PartID___mod_ptr,  
-		      $identifier_in_equation.text->chars , $numerical_value.text->chars);
-		
+		Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (
+			$numerical_value.text->chars , 
+			$identifier_in_equation.text->chars 
+			); 
+			//	printf("Parameter for action {\%s} part {\%s} local parameter = {\%s} has value = {\%s} \n", 
+			//	      Model_actionID_number___mod_ptr,  PartID___mod_ptr,  
+			//	      $identifier_in_equation.text->chars , $numerical_value.text->chars);
 	}
 	;
 
-action_partcounter_to_parameter_assignment  // defines the link between part and law
+action_assign_partcounter_to_parameter   // defines the link between part count and law
 	:	identifier_in_equation
 	;        
-   
-    
+
+
+
     
 action_part_stoichiometry 
-	:	INTEGER_COUNTER   
+	:	INTEGER_COUNTER  
+	{	if ( ($action_part_stoichiometry.text->size < IdentifierLength_DEFINED ) && 
+		     ($action_part_stoichiometry.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr , $action_part_stoichiometry.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			strcpy (Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr , "1" );
+		}	
+	} 
 	;
   
 numerical_value
@@ -1095,22 +1412,208 @@ double_float
 	;
 		
 keyword_user_index 
-	:	(INTEGER_COUNTER |'.')* 
+	:	(INTEGER_COUNTER |'.')+ 
 	;
 keyword_user_name 
 	:	IDENTIFIER_SIMPLE 
 	;
 	
+	 
+keyword_law_type_ID
+	:	keyword_law_type_ID_user_index?  keyword_law_type_ID_user_name?  
+		// WARNING: do not refer to these identities if they are not existent! that will result in EXC_BAD_ACCESS
+		//          ===> move the string moving code to rules that guarantee that there is something there!
+		//          ===> THAT solved the problem with random crashes in the middle of nowhere of ANTLR.
+	;
+	
+keyword_law_type_ID_user_index  
+	:	keyword_user_index
+	{	if ( ($keyword_law_type_ID_user_index.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_law_type_ID_user_index.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_LawType_UserIndex___cstring_mod_ptr , $keyword_law_type_ID_user_index.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_law_type_ID_user_index.text->chars,
+				$keyword_law_type_ID_user_index.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;
+	
+keyword_law_type_ID_user_name
+	:	keyword_user_name
+	{	if ( ($keyword_law_type_ID_user_name.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_law_type_ID_user_name.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_LawType_UserName___cstring_mod_ptr , $keyword_law_type_ID_user_name.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_law_type_ID_user_name.text->chars,
+				$keyword_law_type_ID_user_name.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;
+	
+keyword_law_ID
+	:	 
+		  ( keyword_law_ID_user_index )?   (keyword_law_ID_user_name)?    
+		// WARNING: do not refer to these identities if they are not existent! that will result in EXC_BAD_ACCESS
+		//          ===> move the string moving code to rules that guarantee that there is something there!
+		//          ===> THAT solved the problem with random crashes in the middle of nowhere of ANTLR.
+	;
+	
+keyword_law_ID_user_index  
+	:	keyword_user_index
+	{	if ( ($keyword_law_ID_user_index.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_law_ID_user_index.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_Law_UserIndex___cstring_mod_ptr , $keyword_law_ID_user_index.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_law_ID_user_index.text->chars,
+				$keyword_law_ID_user_index.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;
+	
+keyword_law_ID_user_name
+	:	keyword_user_name 
+	{	if ( ($keyword_law_ID_user_name.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_law_ID_user_name.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_Law_UserName___cstring_mod_ptr , $keyword_law_ID_user_name.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_law_ID_user_name.text->chars,
+				$keyword_law_ID_user_name.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;
+		
+keyword_action_ID
+	:	keyword_action_ID_user_index?  keyword_action_ID_user_name? 
+		// WARNING: do not refer to these identities if they are not existent! that will result in EXC_BAD_ACCESS
+		//          ===> move the string moving code to rules that guarantee that there is something there!
+		//          ===> THAT solved the problem with random crashes in the middle of nowhere of ANTLR.
+	;
+	
+keyword_action_ID_user_index  
+	:	keyword_user_index
+	{	if ( ($keyword_action_ID_user_index.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_action_ID_user_index.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_Action_Forward_UserIndex___cstring_mod_ptr , $keyword_action_ID_user_index.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_action_ID_user_index.text->chars,
+				$keyword_action_ID_user_index.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;
+	
+keyword_action_ID_user_name
+	:	keyword_user_name
+	{	if ( ($keyword_action_ID_user_name.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_action_ID_user_name.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_Action_Forward_UserName___cstring_mod_ptr , $keyword_action_ID_user_name.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_action_ID_user_name.text->chars,
+				$keyword_action_ID_user_name.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;
+	
+	
+keyword_part_ID
+	:	keyword_part_ID_user_index?  keyword_part_ID_user_name?  
+		// WARNING: do not refer to these identities if they are not existent! that will result in EXC_BAD_ACCESS
+		//          ===> move the string moving code to rules that guarantee that there is something there!
+		//          ===> THAT solved the problem with random crashes in the middle of nowhere of ANTLR.
+	;
+	
+keyword_part_ID_user_index  
+	:	keyword_user_index
+	{	if ( ($keyword_part_ID_user_index.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_part_ID_user_index.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_Part_UserIndex___cstring_mod_ptr , $keyword_part_ID_user_index.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_part_ID_user_index.text->chars,
+				$keyword_part_ID_user_index.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;
+	
+keyword_part_ID_user_name
+	:	keyword_user_name
+	{	if ( ($keyword_part_ID_user_name.text->size < IdentifierLength_DEFINED ) && 
+		     ($keyword_part_ID_user_name.text->size > ANTLR_text_size_minimum_DEFINED  )  
+		){
+			strcpy (Evolvix_Part_UserName___cstring_mod_ptr , $keyword_part_ID_user_name.text->chars );
+		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
+			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
+				$keyword_part_ID_user_name.text->chars,
+				$keyword_part_ID_user_name.text->size , 
+				ANTLR_text_size_minimum_DEFINED , 
+				IdentifierLength_DEFINED );
+		}	
+	}
+	;		
+	
+	
+	
+	
 identifier_in_equation 
 	:	IDENTIFIER_SIMPLE
 	;
 	
+identifier_string 
+	:	STRING
+	;
+	
+part_name_used_in_action
+	:	( identifier_in_equation | identifier_string )
+	{   // remember the name of this part for internal representation	
+		strcpy (Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , $part_name_used_in_action.text->chars );
+	}
+	;	
+
+equation 
+	:	STRING
+	;
+
 	
 //list_separator	// TODO add whitespace to this list...
 //	:	(',' |';' |'-' |'+' )?  // the WHITESPACE alternative is implicit (not visible to parser, since on Hidden channel)
 //	;
+
+
+SEPARATOR_BLOCK_BEGIN
+	:	( '{' )	 
+	;
 	
 	
+SEPARATOR_BLOCK_END
+	:	( '}' )	 
+	;
+
 	
 // Not sure if the following separators symbols belong here.	
 SEPARATOR_PARTS_LIST
@@ -1178,3 +1681,11 @@ fragment
 UNICODE_ESC
     :   '\\' 'u' HEX_DIGIT HEX_DIGIT HEX_DIGIT HEX_DIGIT
     ;
+    
+    
+    // LEARN how to use tokens and key words...
+    // http://www.antlr.org/wiki/pages/viewpage.action?pageId=1802308
+    // tokens {
+    //   // IMAGINERY_TOKEN;
+    //    SEPARATOR_LAW_LAWTYPE='type' 
+    // } 
