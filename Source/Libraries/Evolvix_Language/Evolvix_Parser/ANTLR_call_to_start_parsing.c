@@ -50,8 +50,8 @@
 // multiple times) and your own project related header files. Use <> to include and
 // -I on the compile line (which vs2005 now handles, where vs2003 did not).
 //
-#include    "eLanguageParser.h"
-#include    "eLanguageLexer.h"
+#include    "Evolvix_LanguageParser.h"
+#include    "Evolvix_LanguageLexer.h"
 #include    "antlr3.h"
 #include <stdio.h>
 

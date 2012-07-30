@@ -6,15 +6,11 @@
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-#include "produce_model_in_BOOST_from_parser_output.h"
-#include "model_parsed_in_BOOST.h"
-
-ANTLR_call_to_start_parsing
-MoveData_From_ANTLR_To_ModelParsed.h
+#include "MoveData_From_ANTLR_To_ModelParsed.h"
+#include "Evolvix_Parsed_Model_type.h"
 
 
-
-extern eModel_parsed_in_BOOST eModel_parsed_in_BOOST_singleton__go ;  
+extern eModel_parsed_in_BOOST    eModel_parsed_in_BOOST_singleton__go ;  
 
 using namespace std;
 
