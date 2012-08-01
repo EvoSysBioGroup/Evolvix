@@ -4,11 +4,11 @@
     <logicalFolder name="HeaderFiles"
                    displayName="Header Files"
                    projectFiles="true">
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/Cvodex.h</itemPath>
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/Package_CVODE.h</itemPath>
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/TimeSeriesObserver.h</itemPath>
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/TimeSeriesReporter.h</itemPath>
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/cplusplus.h</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/Cvodex.h</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/Package_CVODE.h</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/TimeSeriesObserver.h</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/TimeSeriesReporter.h</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/cplusplus.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ResourceFiles"
                    displayName="Resource Files"
@@ -17,9 +17,9 @@
     <logicalFolder name="SourceFiles"
                    displayName="Source Files"
                    projectFiles="true">
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/Cvodex.cpp</itemPath>
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/TimeSeriesObserver.cpp</itemPath>
-      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/TS/TimeSeriesReporter.cpp</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/Cvodex.cpp</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/TimeSeriesObserver.cpp</itemPath>
+      <itemPath>C:/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/TimeSeriesReporter.cpp</itemPath>
       <itemPath>main.cpp</itemPath>
     </logicalFolder>
     <logicalFolder name="TestFiles"
@@ -34,15 +34,12 @@
       <itemPath>Makefile</itemPath>
     </logicalFolder>
   </logicalFolder>
-  <sourceRootList>
-    <Elem>C:\Users\Owner\Documents\NetBeansProjects\TS\Temps</Elem>
-  </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>
     <conf name="Debug" type="1">
       <toolsSet>
         <remote-sources-mode>LOCAL_SOURCES</remote-sources-mode>
-        <compilerSet>Cygwin|Cygwin</compilerSet>
+        <compilerSet>default</compilerSet>
       </toolsSet>
       <compileType>
       </compileType>

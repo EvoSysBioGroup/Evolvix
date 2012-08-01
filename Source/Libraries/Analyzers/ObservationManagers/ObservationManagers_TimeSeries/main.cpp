@@ -18,12 +18,15 @@ using namespace std;
  */
 int main(int argc, char* argv[]) {
 
-    Cvodex mem;
+    Cvodex CVODE;
+    TimeSeriesObserver TSO;
     TimeSeriesReporter TSR(0);
-    mem.read_csv(argv[1], atoi(argv[2]));
     
+    TSO.InitializeTimeSeriesObserver();
+    CVODE.Initiate_CVODE(argv[1], atoi(argv[2]));
     
-    mem.send_data();
+    CVODE.Iterate_CVODE(&TSO);
+    //CVODE.send_data();
 
     
     return 0;
