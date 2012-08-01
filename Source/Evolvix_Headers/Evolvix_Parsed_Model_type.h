@@ -189,6 +189,9 @@ struct EvolvixModel__LawDefined__type { ////////////////////////////////////////
 ///     
 ///  2. Complete the parsing of all files to make sure all law definitions etc are known.
 ///  3. Identify the Law associated with the action and store its ID in the Law_IDs.
+///  4. Make sure the Parts that are defined on the fly in these actions get merged properly with  
+///     the parts that are explicitly defined as "part # name {}". 
+///     Also make sure the associated entries in Law_InputParametersList_AsSpecifedInAction get updated. 
 ///  4. Take the generic MathFormula of the associated law and substitute its generic variables 
 ///     by the specifics given in this action.
 ///  5. Then everything is ready for transformation into Analyzer specific model representations
@@ -230,11 +233,11 @@ struct EvolvixModel__Action__type { ////////////////////////////////////////////
     ///
     /// Complete list of input parameters for the law specified is compiled while walking
     /// over the whole action. Each entry is added after the last one in one long string.
-    /// Format is as follows:
-    ///     {ActionSpecificValue}<ParameterName> {ActionSpecificValue}<ParameterName> ...
+    /// Format is as follows (start with a space to help readability of error messages):
+    ///     <ParameterName>==={ActionSpecificValue} \n <ParameterName>==={ActionSpecificValue} ...
     /// where the ActionSpecificValue can be the name of a part pointing to its counter or
     /// a value that is substituted for a parameter in the law for this action. Example:
-    ///     {AcetylCoA}<substrate> {50}<Km> {0.5}<kcat> {HMGSDx}<enzyme> 
+    ///      <substrate>==={AcetylCoA} \n <Km>==={50}  \n <kcat>==={0.5} \n <enzyme>==={HMGSDx} 
     /// Postprocessing will substitute all <> values in equations for their {} counterparts.
     /// 
     /// Future extensions: point to external parameter definitions that do anything from
