@@ -7,4 +7,4 @@ all: \
 
 TestMain_buildpart_0: 
 	echo "Depend check for xcode"
-	cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.TestMain.$(CONFIGURATION)
+	cd /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.TestMain.$(CONFIGURATION)

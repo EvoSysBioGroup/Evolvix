@@ -29,9 +29,9 @@ CMakeFiles/cmake.check_cache: \
 /Applications/CMake\ 2.8-8.app/Contents/share/cmake-2.8/Modules/Platform/Darwin-GNU.cmake\
 /Applications/CMake\ 2.8-8.app/Contents/share/cmake-2.8/Modules/Platform/Darwin.cmake\
 /Applications/CMake\ 2.8-8.app/Contents/share/cmake-2.8/Modules/Platform/UnixPaths.cmake\
-/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/CMakeLists.txt\
-/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeFiles/CMakeCCompiler.cmake\
-/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeFiles/CMakeCXXCompiler.cmake\
-/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeFiles/CMakeSystem.cmake\
-/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/CMakeLists.txt
-	/Applications/CMake\ 2.8-8.app/Contents/bin/cmake -H/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts -B/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode
+/Users/Kurt/Desktop/SDM/Source/CMakeLists.txt\
+/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeFiles/CMakeCCompiler.cmake\
+/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeFiles/CMakeCXXCompiler.cmake\
+/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeFiles/CMakeSystem.cmake\
+/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/CMakeLists.txt
+	/Applications/CMake\ 2.8-8.app/Contents/bin/cmake -H/Users/Kurt/Desktop/SDM/Test/CMake_Scripts -B/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode
