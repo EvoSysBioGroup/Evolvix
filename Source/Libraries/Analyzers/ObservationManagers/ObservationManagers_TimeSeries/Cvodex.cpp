@@ -10,8 +10,8 @@
 Cvodex::Cvodex() {
     setTime_Global_Current(0);
     setPartCounter_Current(0);
-    m_partsv.resize(0);
-    m_timesv.resize(0);
+    partsv.resize(0);
+    timesv.resize(0);
 }
 
 
@@ -25,26 +25,30 @@ void Cvodex::Initiate_CVODE(char * input, int NumberOfParts) {
     FILE * fp;
     fp = fopen(input, "rt");
     
-    m_partsv.resize(NumberOfParts);
+    partsv.resize(NumberOfParts);
 
     while (fscanf(fp, "%lf,%lf\n", &times, &parts) != EOF) {
 
-        m_timesv.push_back(times);
-        m_partsv.push_back(parts);
+        timesv.push_back(times);
+        partsv.push_back(parts);
     }
     
     fclose(fp);
 }
 
+double Cvodex::Get_Part_Count(int m_ID){
 
-void Cvodex::Iterate_CVODE(TimeSeriesReporter* m_TSR) {
+    return PartCounter_Current;
+}
 
-    setTime_Global_Current(m_timesv.at(0));
-    setPartCounter_Current(m_partsv.at(0));
+void Cvodex::Iterate_CVODE(TimeSeriesReporter& m_TSR) {
 
-    m_TSR->Record_Counts(Time_Global_Current, this);
+    setTime_Global_Current(timesv.at(0));
+    setPartCounter_Current(partsv.at(0));
 
-    m_partsv.erase(m_partsv.begin());
-    m_timesv.erase(m_timesv.begin());
+    m_TSR.Record_Counts(Time_Global_Current, this);
+
+    partsv.erase(partsv.begin());
+    timesv.erase(timesv.begin());
 
 }

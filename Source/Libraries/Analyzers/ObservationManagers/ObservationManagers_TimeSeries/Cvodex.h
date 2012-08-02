@@ -12,6 +12,7 @@
 #include "Package_CVODE.h"
 #include "TimeSeriesReporter.h"
 
+class TimeSeriesReporter;
 
 class Cvodex {
 public:
@@ -20,13 +21,12 @@ public:
     void InitializeParametersAllDefaults();
     
 
-    void send_data();
+
     void Initiate_CVODE(char * input, int NumberOfParts);
-    void Iterate_CVODE(TimeSeriesReporter* TSR);
+    void Iterate_CVODE(TimeSeriesReporter& TSR);
     
     
-    double getTime_Global_Current() const { return Time_Global_Current; }
-    double getPartCounter_Current() const { return PartCounter_Current; }
+    double Get_Part_Count(int m_ID);
     
     void setTime_Global_Current(double value) {Time_Global_Current = value;}    
     void setPartCounter_Current(double value) {PartCounter_Current = value; }  
@@ -36,8 +36,8 @@ private:
     double Time_Global_Current;
     double PartCounter_Current;
     
-    std::vector<double>m_timesv;
-    std::vector<double>m_partsv;
+    std::vector<double>timesv;
+    std::vector<double>partsv;
     
     
 

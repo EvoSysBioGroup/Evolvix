@@ -16,7 +16,7 @@ void TimeSeriesReporter::Initialize(int mode, int ID) {
     switch (mode) {
 
         case 0: // No Limits
-            Record_Data = &TimeSeriesReporter::No_Limits;
+            Record_Counts = &TimeSeriesReporter::No_Limits;
             break;
             
         case 1: //Time Limits
@@ -53,59 +53,11 @@ void TimeSeriesReporter::Initialize(int mode, int ID) {
 TimeSeriesReporter::~TimeSeriesReporter() {
 }
 
-bool TimeSeriesReporter::Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar) {
 
-    if (Limit_Min_vpar <= Test_Value_vpar && Test_Value_vpar <= Limit_Max_vpar) {
-        return true;
-    } else {
-        return false;
-    }
-}
+void TimeSeriesReporter::TSreport_Point(double ReportTime, double ReportPart, int m_ID) {
+    ReportData[m_ID][0].push_back(ReportTime);
+    ReportData[m_ID][1].push_back(ReportPart);
 
-void TimeSeriesReporter::TSreport_Point(double ReportTime, double ReportPart, int PartNumber) {
-    ReportData[PartNumber][0].push_back(ReportTime);
-    ReportData[PartNumber][1].push_back(ReportPart);
-
-}
-
-double TimeSeriesReporter::Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b) { // spliting interpolation.
-    double PointInLimit_b;
-    PointInLimit_b = (((KnownLimit_a - LastPoint_a)*(NextPoint_b - LastPoint_b)) / (NextPoint_a - LastPoint_a)) + LastPoint_b;
-    return PointInLimit_b;
-}
-
-void TimeSeriesReporter::ReportingRegion_Enter(int Part_ID) {
-    double inter;
-    if (Is_Within_Limits(m_Time_LastTimestep, m_Time_Global_Current, TSReport_Limit_Min_Time) == true) {
-        inter = Interpolate(TSReport_Limit_Min_Time, m_Time_Global_Current, m_Time_LastTimestep, m_PartCounter_Current, m_PartCounter_LastTimestep);
-        TSreport_Point(TSReport_Limit_Min_Time, inter, Part_ID);
-    } else {
-        if (Is_Within_Limits(m_PartCounter_LastTimestep, m_PartCounter_Current, TSReport_Limit_Min_Count) == true) {
-            inter = Interpolate(TSReport_Limit_Min_Count, m_PartCounter_LastTimestep, m_Time_Global_Current, m_Time_LastTimestep, m_PartCounter_Current);
-            TSreport_Point(inter, TSReport_Limit_Min_Count, Part_ID);
-        } else if (Is_Within_Limits(m_PartCounter_Current, m_PartCounter_LastTimestep, TSReport_Limit_Max_Count) == true) {
-            inter = Interpolate(TSReport_Limit_Max_Count, m_PartCounter_LastTimestep, m_Time_Global_Current, m_Time_LastTimestep, m_PartCounter_Current);
-            TSreport_Point(inter, TSReport_Limit_Max_Count, Part_ID);
-        }
-
-    }
-}
-
-void TimeSeriesReporter::ReportingRegion_Exit(int PartNumber) {
-    double inter;
-    if (Is_Within_Limits(m_Time_LastTimestep, m_Time_Global_Current, TSReport_Limit_Max_Time) == true) {
-        inter = Interpolate(TSReport_Limit_Max_Time, m_Time_Global_Current, m_Time_LastTimestep, m_PartCounter_Current, m_PartCounter_LastTimestep);
-        TSreport_Point(TSReport_Limit_Max_Time, inter, PartNumber);
-    } else {
-        if (Is_Within_Limits(m_PartCounter_Current, m_PartCounter_LastTimestep, TSReport_Limit_Min_Count) == true) {
-            inter = Interpolate(TSReport_Limit_Min_Count, m_PartCounter_LastTimestep, m_Time_Global_Current, m_Time_LastTimestep, m_PartCounter_Current);
-            TSreport_Point(inter, TSReport_Limit_Min_Count, PartNumber);
-        }
-        if (Is_Within_Limits(m_PartCounter_LastTimestep, m_PartCounter_Current, TSReport_Limit_Max_Count) == true) {
-            inter = Interpolate(TSReport_Limit_Max_Count, m_PartCounter_LastTimestep, m_Time_Global_Current, m_Time_LastTimestep, m_PartCounter_Current);
-            TSreport_Point(inter, TSReport_Limit_Max_Count, PartNumber);
-        }
-    }
 }
 
 void TimeSeriesReporter::print_csv(int TimeSeries) {
@@ -119,12 +71,11 @@ void TimeSeriesReporter::print_csv(int TimeSeries) {
     fclose(fp);
 }
 
-void TimeSeriesReporter::No_Limits(double m_Time_Global_Current, const Cvodex* m_CVODE) {
+void TimeSeriesReporter::No_Limits(double m_Time_Global_Current, Cvodex* m_CVODE) {
 
-
-    setTime_Global_Current(m_CVODE->Cvodex::getTime_Global_Current());
-    setPartCounter_Current(m_CVODE->Cvodex::getPartCounter_Current());
-
+    setTime_Global_Current(m_Time_Global_Current);
+    setPartCounter_Current(m_CVODE->Get_Part_Count(Part_ID));
+    TSreport_Point(Time_Global_Current, PartCounter_Current, Part_ID);
 }
 
 
@@ -136,15 +87,3 @@ bool TimeSeriesReporter::TS_ID_Query(int m_ID){
 
 
 
-
-
-
-void TimeSeriesReporter::Record_Counts(double time, const Cvodex* mem1) {
-      
-    setTime_Global_Current(mem1->Cvodex::getTime_Global_Current());
-    Get_Part_Counts(mem1);
-    
-}
-void TimeSeriesReporter::Get_Part_Counts(const Cvodex* mem1) {
-    setPartCounter_Current(mem1->Cvodex::getPartCounter_Current());
-}

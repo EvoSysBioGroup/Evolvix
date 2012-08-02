@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
     
    
     CVODE.Initiate_CVODE(argv[1], atoi(argv[2])); 
-    CVODE.Iterate_CVODE(&TSR[0]);
+    CVODE.Iterate_CVODE(TSR[0]);
 
 
     
