@@ -7,12 +7,12 @@
 		<key>ALL_BUILD.xcscheme</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>1</integer>
+			<integer>3</integer>
 		</dict>
 		<key>Sorting_Direct_Method.xcscheme</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>3</integer>
+			<integer>1</integer>
 		</dict>
 		<key>TestMain.xcscheme</key>
 		<dict>
@@ -27,22 +27,22 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>2D8B8E400D0C4910B97FCC4A</key>
+		<key>6D9FABCF81D84C36908990B1</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>4FA18BB0BCDF47F9BE0166A3</key>
+		<key>9403944FA04D475DB18547E0</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>5D77A36106D14D25AE935350</key>
+		<key>A4F75836E8854322976B4510</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>79B2D89EFECA48EAAF20F974</key>
+		<key>EFE09AB566DA4AECA266C51A</key>
 		<dict>
 			<key>primary</key>
 			<true/>

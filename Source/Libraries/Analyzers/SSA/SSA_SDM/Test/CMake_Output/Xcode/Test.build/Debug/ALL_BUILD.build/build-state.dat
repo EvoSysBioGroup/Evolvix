@@ -1,0 +1,28 @@
+TALL_BUILD
+v4
+r1
+cCheck dependencies
+cPhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ALL_BUILD.build/Script-163A45694B3E46B9B23C8C85.sh
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ALL_BUILD.build/Script-163A45694B3E46B9B23C8C85.sh
+c00000000501AD6F2000000000000013C
+t1343936242
+s316
+
+CCheck dependencies
+r0
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependenciesf31ebf7a0ecbb541^535abf7a0ecbb541^---0#1#0#--18"Check dependencies36"73CBD991-225E-453A-BD7E-6EC347D24F93-
+
+CPhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ALL_BUILD.build/Script-163A45694B3E46B9B23C8C85.sh
+s365629050.748878
+e365629050.773115
+r1
+xPhaseScriptExecution
+xCMake Rules
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ALL_BUILD.build/Script-163A45694B3E46B9B23C8C85.sh
+oecho ""
+o
+oecho Build\ all\ projects
+oBuild all projects
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection37"Run custom shell script 'CMake Rules'923bc07a0ecbb541^2fdfc67a0ecbb541^-54"echo ""echo Build\ all\ projectsBuild all projects3(21%IDEActivityLogMessage2@8"echo ""-365629050#0#8#-0#-----2@26"echo Build\ all\ projects-365629050#9#26#-0#-----2@19"Build all projects-365629050#35#19#-0#-----0#0#0#--530"PhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ALL_BUILD.build/Script-163A45694B3E46B9B23C8C85.sh    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    /bin/sh -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ALL_BUILD.build/Script-163A45694B3E46B9B23C8C85.sh36"883A2F1C-2B9E-4413-941E-09FB27233852-
+

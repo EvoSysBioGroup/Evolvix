@@ -13,7 +13,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2D8B8E400D0C4910B97FCC4A"
+               BlueprintIdentifier = "9403944FA04D475DB18547E0"
                BuildableName = "ALL_BUILD"
                BlueprintName = "ALL_BUILD"
                ReferencedContainer = "container:../CMake_Output/Xcode/Test.xcodeproj">

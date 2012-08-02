@@ -13,7 +13,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "79B2D89EFECA48EAAF20F974"
+               BlueprintIdentifier = "A4F75836E8854322976B4510"
                BuildableName = "TestMain"
                BlueprintName = "TestMain"
                ReferencedContainer = "container:../CMake_Output/Xcode/Test.xcodeproj">
@@ -31,7 +31,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "79B2D89EFECA48EAAF20F974"
+            BlueprintIdentifier = "A4F75836E8854322976B4510"
             BuildableName = "TestMain"
             BlueprintName = "TestMain"
             ReferencedContainer = "container:../CMake_Output/Xcode/Test.xcodeproj">
@@ -49,7 +49,7 @@
       <BuildableProductRunnable>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "79B2D89EFECA48EAAF20F974"
+            BlueprintIdentifier = "A4F75836E8854322976B4510"
             BuildableName = "TestMain"
             BlueprintName = "TestMain"
             ReferencedContainer = "container:../CMake_Output/Xcode/Test.xcodeproj">
@@ -67,7 +67,7 @@
       <BuildableProductRunnable>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "79B2D89EFECA48EAAF20F974"
+            BlueprintIdentifier = "A4F75836E8854322976B4510"
             BuildableName = "TestMain"
             BlueprintName = "TestMain"
             ReferencedContainer = "container:../CMake_Output/Xcode/Test.xcodeproj">

@@ -7,262 +7,267 @@
 	objects = {
 
 /* Begin PBXAggregateTarget section */
-		2D8B8E400D0C4910B97FCC4A /* ALL_BUILD */ = {
+		6D9FABCF81D84C36908990B1 /* ZERO_CHECK */ = {
 			isa = PBXAggregateTarget;
-			buildConfigurationList = FA6E7402B6D14722B23E7CC1 /* Build configuration list for PBXAggregateTarget "ALL_BUILD" */;
+			buildConfigurationList = F94728DA616843DFA3DF7AB1 /* Build configuration list for PBXAggregateTarget "ZERO_CHECK" */;
 			buildPhases = (
-				78E1905DB86E4B19BB4DD2E8 /* CMake Rules */,
-			);
-			dependencies = (
-				659430315CA04301B56F38A1 /* PBXTargetDependency */,
-				D5AAB0EF235E408E84A2B4E0 /* PBXTargetDependency */,
-				9CF63AD3911A449CA47464ED /* PBXTargetDependency */,
-			);
-			name = ALL_BUILD;
-			productName = ALL_BUILD;
-		};
-		5D77A36106D14D25AE935350 /* ZERO_CHECK */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = 4BA33D0A6BCB4C99941EECFF /* Build configuration list for PBXAggregateTarget "ZERO_CHECK" */;
-			buildPhases = (
-				DBFA356D7B7A49DCB3183962 /* CMake Rules */,
+				261F9D0E5A9547228AEF4F2E /* CMake Rules */,
 			);
 			dependencies = (
 			);
 			name = ZERO_CHECK;
 			productName = ZERO_CHECK;
 		};
+		9403944FA04D475DB18547E0 /* ALL_BUILD */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 8B45EB0DEBCC4F7A9EEBC3C5 /* Build configuration list for PBXAggregateTarget "ALL_BUILD" */;
+			buildPhases = (
+				163A45694B3E46B9B23C8C85 /* CMake Rules */,
+			);
+			dependencies = (
+				F12829C18A2A4F0099995F71 /* PBXTargetDependency */,
+				D82062224BF64981B46E3CED /* PBXTargetDependency */,
+				47598850021240D4A2BEDC95 /* PBXTargetDependency */,
+			);
+			name = ALL_BUILD;
+			productName = ALL_BUILD;
+		};
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
-		45FACB6BE3AC4272ADED4832 /* Part.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B8E03F715584A3EAD50E12A /* Part.cpp */; settings = {COMPILER_FLAGS = ""; }; };
-		6449CD18AC4E4E3EBFF707D3 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8D74E1E83F644840A140ADDA /* main.cpp */; settings = {COMPILER_FLAGS = ""; }; };
-		6511B17C6FF5493C9C5E72D2 /* Simulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 52E8C74C7243414FA9253EF3 /* Simulator.cpp */; settings = {COMPILER_FLAGS = ""; }; };
-		FAB2A39FF4364E69BD0C033A /* Action.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 98EECDDE180F4A5C8C0EBDB5 /* Action.cpp */; settings = {COMPILER_FLAGS = ""; }; };
+		2887F4354CF34268AA7D325E /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1855F23024914A83BBE65516 /* main.cpp */; settings = {COMPILER_FLAGS = ""; }; };
+		45E2CA4515CB0F24009268A1 /* Parsed_Model_Converter_SDM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 45E2CA4415CB0F24009268A1 /* Parsed_Model_Converter_SDM.cpp */; };
+		68D645B1F4AA4C54A6C3AFB4 /* Part.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FE6BC5B89D8043AA882771DB /* Part.cpp */; settings = {COMPILER_FLAGS = ""; }; };
+		ABBF8581A17E44A7814971D6 /* Action.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 37D37D2EA8F44C4EBBAF140F /* Action.cpp */; settings = {COMPILER_FLAGS = ""; }; };
+		F4D26905381B4513AF535994 /* Simulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3181B73858254462AB6E82C5 /* Simulator.cpp */; settings = {COMPILER_FLAGS = ""; }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		95E55339463B4C8A886DA31F /* PBXContainerItemProxy */ = {
+		094ED541C81C46B8B4F981C0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 38DBEC62292447F3B37E4670 /* Project object */;
+			containerPortal = 15226F5F69D94D9EA2244F80 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 4FA18BB0BCDF47F9BE0166A3;
+			remoteGlobalIDString = A4F75836E8854322976B4510;
+			remoteInfo = TestMain;
+		};
+		344A824945D24D1492F3FE14 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 15226F5F69D94D9EA2244F80 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EFE09AB566DA4AECA266C51A;
 			remoteInfo = Sorting_Direct_Method;
 		};
-		AA3FA82E2BCE455FA8C9DBC2 /* PBXContainerItemProxy */ = {
+		AF8435B1972846E890CE8C0F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 38DBEC62292447F3B37E4670 /* Project object */;
+			containerPortal = 15226F5F69D94D9EA2244F80 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 5D77A36106D14D25AE935350;
+			remoteGlobalIDString = 6D9FABCF81D84C36908990B1;
 			remoteInfo = ZERO_CHECK;
-		};
-		FDFCF881F6A64035875A4316 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 38DBEC62292447F3B37E4670 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 79B2D89EFECA48EAAF20F974;
-			remoteInfo = TestMain;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0400F8DD2AF940BDB351DEEF /* libSorting_Direct_Method.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libSorting_Direct_Method.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		048ED4AB1328499DB968DC4E /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.text; name = CMakeLists.txt; path = ../../Source/CMakeLists.txt; sourceTree = SOURCE_ROOT; };
-		3D6683351F5543AD8A0CCB0A /* Action.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Action.h; path = ../../Source/Action.h; sourceTree = SOURCE_ROOT; };
-		4D64B6AF1EF44A74871DF4C8 /* TestMain */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; path = TestMain; sourceTree = BUILT_PRODUCTS_DIR; };
-		52E8C74C7243414FA9253EF3 /* Simulator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Simulator.cpp; path = ../../Source/Simulator.cpp; sourceTree = SOURCE_ROOT; };
-		5B8E03F715584A3EAD50E12A /* Part.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Part.cpp; path = ../../Source/Part.cpp; sourceTree = SOURCE_ROOT; };
-		81B482C47DEC459D87CA97D5 /* Part.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Part.h; path = ../../Source/Part.h; sourceTree = SOURCE_ROOT; };
-		8D74E1E83F644840A140ADDA /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = ../Source/main.cpp; sourceTree = SOURCE_ROOT; };
-		98EECDDE180F4A5C8C0EBDB5 /* Action.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Action.cpp; path = ../../Source/Action.cpp; sourceTree = SOURCE_ROOT; };
-		CA7A54F11F424B3D81F3D9CA /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.text; path = CMakeLists.txt; sourceTree = SOURCE_ROOT; };
-		DC053C86A2264236879361C9 /* Simulator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Simulator.h; path = ../../Source/Simulator.h; sourceTree = SOURCE_ROOT; };
+		1855F23024914A83BBE65516 /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = ../Source/main.cpp; sourceTree = SOURCE_ROOT; };
+		25ED8652CDB3494389CA540E /* libSorting_Direct_Method.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libSorting_Direct_Method.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		3181B73858254462AB6E82C5 /* Simulator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Simulator.cpp; path = ../../Source/Simulator.cpp; sourceTree = SOURCE_ROOT; };
+		37D37D2EA8F44C4EBBAF140F /* Action.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Action.cpp; path = ../../Source/Action.cpp; sourceTree = SOURCE_ROOT; };
+		45E2CA4315CB0EE0009268A1 /* Parsed_Model_Converter_SDM.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Parsed_Model_Converter_SDM.h; path = ../../Source/Parsed_Model_Converter_SDM.h; sourceTree = "<group>"; };
+		45E2CA4415CB0F24009268A1 /* Parsed_Model_Converter_SDM.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Parsed_Model_Converter_SDM.cpp; path = ../../Source/Parsed_Model_Converter_SDM.cpp; sourceTree = "<group>"; };
+		60647B730F554FE78B938EA3 /* Simulator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Simulator.h; path = ../../Source/Simulator.h; sourceTree = SOURCE_ROOT; };
+		690AA2889DA341D49CAFF2C8 /* Action.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Action.h; path = ../../Source/Action.h; sourceTree = SOURCE_ROOT; };
+		9D54AAF241AC4A00B5AD5FD7 /* TestMain */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; path = TestMain; sourceTree = BUILT_PRODUCTS_DIR; };
+		C07E0BB485E84D7DA4D46867 /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.text; name = CMakeLists.txt; path = ../../Source/CMakeLists.txt; sourceTree = SOURCE_ROOT; };
+		D1E0B925ABE94311AA17B1A6 /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.text; path = CMakeLists.txt; sourceTree = SOURCE_ROOT; };
+		FB725C62D75A4CEDA00D25B8 /* Part.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Part.h; path = ../../Source/Part.h; sourceTree = SOURCE_ROOT; };
+		FE6BC5B89D8043AA882771DB /* Part.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Part.cpp; path = ../../Source/Part.cpp; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		06FCCB0C1DD64FF58C969E72 /* Sources */ = {
+		153EF126D3C04D21A0CBF092 /* Sorting_Direct_Method */ = {
 			isa = PBXGroup;
 			children = (
-				6832A6E70A1E4041B3655755 /* ALL_BUILD */,
-				1EB7A6CBE26642E1A2254155 /* TestMain */,
-				6A99B104EA034C1D9EE5B8A3 /* ZERO_CHECK */,
-				89D3DB7C5CA34A1BAEB67E52 /* Sorting_Direct_Method */,
+				1A8F0D106E4B4F00A5E70B28 /* Source Files */,
+				4A2EBF9CCDC44794AAEE9208 /* Header Files */,
+				C07E0BB485E84D7DA4D46867 /* CMakeLists.txt */,
 			);
-			name = Sources;
+			name = Sorting_Direct_Method;
 			sourceTree = "<group>";
 		};
-		089522C12BA043B9BE7B1494 /* CMake Rules */ = {
+		1A8F0D106E4B4F00A5E70B28 /* Source Files */ = {
 			isa = PBXGroup;
 			children = (
-			);
-			name = "CMake Rules";
-			sourceTree = "<group>";
-		};
-		09F314F6C95F4FE2A0B2C639 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				4D64B6AF1EF44A74871DF4C8 /* TestMain */,
-				0400F8DD2AF940BDB351DEEF /* libSorting_Direct_Method.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		11DA859753854FE5991AA401 /* Source Files */ = {
-			isa = PBXGroup;
-			children = (
-				98EECDDE180F4A5C8C0EBDB5 /* Action.cpp */,
-				5B8E03F715584A3EAD50E12A /* Part.cpp */,
-				52E8C74C7243414FA9253EF3 /* Simulator.cpp */,
+				37D37D2EA8F44C4EBBAF140F /* Action.cpp */,
+				FE6BC5B89D8043AA882771DB /* Part.cpp */,
+				3181B73858254462AB6E82C5 /* Simulator.cpp */,
+				45E2CA4415CB0F24009268A1 /* Parsed_Model_Converter_SDM.cpp */,
 			);
 			name = "Source Files";
 			sourceTree = "<group>";
 		};
-		1EB7A6CBE26642E1A2254155 /* TestMain */ = {
+		28B798A8648E48A0A5EC246E /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				8E41BC65F5924B04AD3BD8B2 /* Source Files */,
-				CA7A54F11F424B3D81F3D9CA /* CMakeLists.txt */,
+				9D54AAF241AC4A00B5AD5FD7 /* TestMain */,
+				25ED8652CDB3494389CA540E /* libSorting_Direct_Method.a */,
 			);
-			name = TestMain;
+			name = Products;
 			sourceTree = "<group>";
 		};
-		5850236E6F02440385745E97 /* Resources */ = {
+		31A6607C7B0E426FBE2A0603 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			name = Resources;
 			sourceTree = "<group>";
 		};
-		6832A6E70A1E4041B3655755 /* ALL_BUILD */ = {
+		4A2EBF9CCDC44794AAEE9208 /* Header Files */ = {
 			isa = PBXGroup;
 			children = (
-				BC92F0DAB0CC4956A29DFEFB /* CMake Rules */,
-				CA7A54F11F424B3D81F3D9CA /* CMakeLists.txt */,
-			);
-			name = ALL_BUILD;
-			sourceTree = "<group>";
-		};
-		68335C7BD9BE4FE9BAD7AB3C /* Header Files */ = {
-			isa = PBXGroup;
-			children = (
-				3D6683351F5543AD8A0CCB0A /* Action.h */,
-				81B482C47DEC459D87CA97D5 /* Part.h */,
-				DC053C86A2264236879361C9 /* Simulator.h */,
+				690AA2889DA341D49CAFF2C8 /* Action.h */,
+				FB725C62D75A4CEDA00D25B8 /* Part.h */,
+				60647B730F554FE78B938EA3 /* Simulator.h */,
+				45E2CA4315CB0EE0009268A1 /* Parsed_Model_Converter_SDM.h */,
 			);
 			name = "Header Files";
 			sourceTree = "<group>";
 		};
-		6A99B104EA034C1D9EE5B8A3 /* ZERO_CHECK */ = {
+		561D913EAD3A4BF4B8A20CAB /* Source Files */ = {
 			isa = PBXGroup;
 			children = (
-				089522C12BA043B9BE7B1494 /* CMake Rules */,
-				CA7A54F11F424B3D81F3D9CA /* CMakeLists.txt */,
-			);
-			name = ZERO_CHECK;
-			sourceTree = "<group>";
-		};
-		8407179878FB469BBC8EC4BF = {
-			isa = PBXGroup;
-			children = (
-				06FCCB0C1DD64FF58C969E72 /* Sources */,
-				5850236E6F02440385745E97 /* Resources */,
-				09F314F6C95F4FE2A0B2C639 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		89D3DB7C5CA34A1BAEB67E52 /* Sorting_Direct_Method */ = {
-			isa = PBXGroup;
-			children = (
-				11DA859753854FE5991AA401 /* Source Files */,
-				68335C7BD9BE4FE9BAD7AB3C /* Header Files */,
-				048ED4AB1328499DB968DC4E /* CMakeLists.txt */,
-			);
-			name = Sorting_Direct_Method;
-			sourceTree = "<group>";
-		};
-		8E41BC65F5924B04AD3BD8B2 /* Source Files */ = {
-			isa = PBXGroup;
-			children = (
-				8D74E1E83F644840A140ADDA /* main.cpp */,
+				1855F23024914A83BBE65516 /* main.cpp */,
 			);
 			name = "Source Files";
 			sourceTree = "<group>";
 		};
-		BC92F0DAB0CC4956A29DFEFB /* CMake Rules */ = {
+		59D74BECCBAD4CEEBD875BA3 /* ALL_BUILD */ = {
+			isa = PBXGroup;
+			children = (
+				6777DB6925EF46FCB5D74F7A /* CMake Rules */,
+				D1E0B925ABE94311AA17B1A6 /* CMakeLists.txt */,
+			);
+			name = ALL_BUILD;
+			sourceTree = "<group>";
+		};
+		6777DB6925EF46FCB5D74F7A /* CMake Rules */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			name = "CMake Rules";
 			sourceTree = "<group>";
 		};
+		77A6A86D053E47E9A39A2E62 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				59D74BECCBAD4CEEBD875BA3 /* ALL_BUILD */,
+				EDAC4458E5D84309B6D64BC1 /* TestMain */,
+				AD3015BB01764FD185584B1E /* ZERO_CHECK */,
+				153EF126D3C04D21A0CBF092 /* Sorting_Direct_Method */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		AD3015BB01764FD185584B1E /* ZERO_CHECK */ = {
+			isa = PBXGroup;
+			children = (
+				B66963ECA56C4C3BBAD43426 /* CMake Rules */,
+				D1E0B925ABE94311AA17B1A6 /* CMakeLists.txt */,
+			);
+			name = ZERO_CHECK;
+			sourceTree = "<group>";
+		};
+		B66963ECA56C4C3BBAD43426 /* CMake Rules */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "CMake Rules";
+			sourceTree = "<group>";
+		};
+		E9E2BCF4764D49EB9D3FF3B6 = {
+			isa = PBXGroup;
+			children = (
+				77A6A86D053E47E9A39A2E62 /* Sources */,
+				31A6607C7B0E426FBE2A0603 /* Resources */,
+				28B798A8648E48A0A5EC246E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EDAC4458E5D84309B6D64BC1 /* TestMain */ = {
+			isa = PBXGroup;
+			children = (
+				561D913EAD3A4BF4B8A20CAB /* Source Files */,
+				D1E0B925ABE94311AA17B1A6 /* CMakeLists.txt */,
+			);
+			name = TestMain;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		4FA18BB0BCDF47F9BE0166A3 /* Sorting_Direct_Method */ = {
+		A4F75836E8854322976B4510 /* TestMain */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FC04E8CB4E654AAC94EC1D6E /* Build configuration list for PBXNativeTarget "Sorting_Direct_Method" */;
+			buildConfigurationList = 309AD90CD8CB496B8211876D /* Build configuration list for PBXNativeTarget "TestMain" */;
 			buildPhases = (
-				6091BF906E884735B1013A65 /* Sources */,
-				2A4C3CAD6AB9480C9D52FAE0 /* CMake PostBuild Rules */,
+				22B6745F17934BA294A061AA /* Sources */,
+				028102AECC844A1AB06E71DA /* CMake PostBuild Rules */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				659430315CA04301B56F38A1 /* PBXTargetDependency */,
-			);
-			name = Sorting_Direct_Method;
-			productName = Sorting_Direct_Method;
-			productReference = 0400F8DD2AF940BDB351DEEF /* libSorting_Direct_Method.a */;
-			productType = "com.apple.product-type.library.static";
-		};
-		79B2D89EFECA48EAAF20F974 /* TestMain */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 721C2000B4434C0684C98DA1 /* Build configuration list for PBXNativeTarget "TestMain" */;
-			buildPhases = (
-				32572BF3CC054FF28CE95548 /* Sources */,
-				59631EA3F6D04E94AF74C6A5 /* CMake PostBuild Rules */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				659430315CA04301B56F38A1 /* PBXTargetDependency */,
-				9CF63AD3911A449CA47464ED /* PBXTargetDependency */,
+				F12829C18A2A4F0099995F71 /* PBXTargetDependency */,
+				D82062224BF64981B46E3CED /* PBXTargetDependency */,
 			);
 			name = TestMain;
 			productName = TestMain;
-			productReference = 4D64B6AF1EF44A74871DF4C8 /* TestMain */;
+			productReference = 9D54AAF241AC4A00B5AD5FD7 /* TestMain */;
 			productType = "com.apple.product-type.tool";
+		};
+		EFE09AB566DA4AECA266C51A /* Sorting_Direct_Method */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19CA66C460FC4146BE3AFFCD /* Build configuration list for PBXNativeTarget "Sorting_Direct_Method" */;
+			buildPhases = (
+				788CC2AFADA9461DBE7BE7E1 /* Sources */,
+				DE136208716D4553B2ACB63A /* CMake PostBuild Rules */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F12829C18A2A4F0099995F71 /* PBXTargetDependency */,
+			);
+			name = Sorting_Direct_Method;
+			productName = Sorting_Direct_Method;
+			productReference = 25ED8652CDB3494389CA540E /* libSorting_Direct_Method.a */;
+			productType = "com.apple.product-type.library.static";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		38DBEC62292447F3B37E4670 /* Project object */ = {
+		15226F5F69D94D9EA2244F80 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 0420;
 			};
-			buildConfigurationList = 789A692FFA5A41779BF05503 /* Build configuration list for PBXProject "Test" */;
+			buildConfigurationList = 62D88B34863D4026B1AEFDEF /* Build configuration list for PBXProject "Test" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 			);
-			mainGroup = 8407179878FB469BBC8EC4BF;
-			projectDirPath = /Users/Kurt/Desktop/SDM/Test/CMake_Scripts;
+			mainGroup = E9E2BCF4764D49EB9D3FF3B6;
+			projectDirPath = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts";
 			projectRoot = "";
 			targets = (
-				2D8B8E400D0C4910B97FCC4A /* ALL_BUILD */,
-				79B2D89EFECA48EAAF20F974 /* TestMain */,
-				5D77A36106D14D25AE935350 /* ZERO_CHECK */,
-				4FA18BB0BCDF47F9BE0166A3 /* Sorting_Direct_Method */,
+				9403944FA04D475DB18547E0 /* ALL_BUILD */,
+				A4F75836E8854322976B4510 /* TestMain */,
+				6D9FABCF81D84C36908990B1 /* ZERO_CHECK */,
+				EFE09AB566DA4AECA266C51A /* Sorting_Direct_Method */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		2A4C3CAD6AB9480C9D52FAE0 /* CMake PostBuild Rules */ = {
+		028102AECC844A1AB06E71DA /* CMake PostBuild Rules */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -270,10 +275,32 @@
 			name = "CMake PostBuild Rules";
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "make -C /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM\\ Library\\ Build -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM\\ Library\\ Build/CMakeScripts/Sorting_Direct_Method_postBuildPhase.make$CONFIGURATION all";
+			shellScript = "make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/TestMain_postBuildPhase.make$CONFIGURATION all";
 			showEnvVarsInLog = 0;
 		};
-		59631EA3F6D04E94AF74C6A5 /* CMake PostBuild Rules */ = {
+		163A45694B3E46B9B23C8C85 /* CMake Rules */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "CMake Rules";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ALL_BUILD_cmakeRulesBuildPhase.make$CONFIGURATION all";
+			showEnvVarsInLog = 0;
+		};
+		261F9D0E5A9547228AEF4F2E /* CMake Rules */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "CMake Rules";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ZERO_CHECK_cmakeRulesBuildPhase.make$CONFIGURATION all";
+			showEnvVarsInLog = 0;
+		};
+		DE136208716D4553B2ACB63A /* CMake PostBuild Rules */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -281,445 +308,53 @@
 			name = "CMake PostBuild Rules";
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "make -C /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/TestMain_postBuildPhase.make$CONFIGURATION all";
-			showEnvVarsInLog = 0;
-		};
-		78E1905DB86E4B19BB4DD2E8 /* CMake Rules */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			name = "CMake Rules";
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "make -C /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ALL_BUILD_cmakeRulesBuildPhase.make$CONFIGURATION all";
-			showEnvVarsInLog = 0;
-		};
-		DBFA356D7B7A49DCB3183962 /* CMake Rules */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			name = "CMake Rules";
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "make -C /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ZERO_CHECK_cmakeRulesBuildPhase.make$CONFIGURATION all";
+			shellScript = "make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM\\ Library\\ Build -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM\\ Library\\ Build/CMakeScripts/Sorting_Direct_Method_postBuildPhase.make$CONFIGURATION all";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		32572BF3CC054FF28CE95548 /* Sources */ = {
+		22B6745F17934BA294A061AA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6449CD18AC4E4E3EBFF707D3 /* main.cpp in Sources */,
+				2887F4354CF34268AA7D325E /* main.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6091BF906E884735B1013A65 /* Sources */ = {
+		788CC2AFADA9461DBE7BE7E1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FAB2A39FF4364E69BD0C033A /* Action.cpp in Sources */,
-				45FACB6BE3AC4272ADED4832 /* Part.cpp in Sources */,
-				6511B17C6FF5493C9C5E72D2 /* Simulator.cpp in Sources */,
+				ABBF8581A17E44A7814971D6 /* Action.cpp in Sources */,
+				68D645B1F4AA4C54A6C3AFB4 /* Part.cpp in Sources */,
+				F4D26905381B4513AF535994 /* Simulator.cpp in Sources */,
+				45E2CA4515CB0F24009268A1 /* Parsed_Model_Converter_SDM.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		659430315CA04301B56F38A1 /* PBXTargetDependency */ = {
+		47598850021240D4A2BEDC95 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 5D77A36106D14D25AE935350 /* ZERO_CHECK */;
-			targetProxy = AA3FA82E2BCE455FA8C9DBC2 /* PBXContainerItemProxy */;
+			target = A4F75836E8854322976B4510 /* TestMain */;
+			targetProxy = 094ED541C81C46B8B4F981C0 /* PBXContainerItemProxy */;
 		};
-		9CF63AD3911A449CA47464ED /* PBXTargetDependency */ = {
+		D82062224BF64981B46E3CED /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 4FA18BB0BCDF47F9BE0166A3 /* Sorting_Direct_Method */;
-			targetProxy = 95E55339463B4C8A886DA31F /* PBXContainerItemProxy */;
+			target = EFE09AB566DA4AECA266C51A /* Sorting_Direct_Method */;
+			targetProxy = 344A824945D24D1492F3FE14 /* PBXContainerItemProxy */;
 		};
-		D5AAB0EF235E408E84A2B4E0 /* PBXTargetDependency */ = {
+		F12829C18A2A4F0099995F71 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 79B2D89EFECA48EAAF20F974 /* TestMain */;
-			targetProxy = FDFCF881F6A64035875A4316 /* PBXContainerItemProxy */;
+			target = 6D9FABCF81D84C36908990B1 /* ZERO_CHECK */;
+			targetProxy = AF8435B1972846E890CE8C0F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		1AC4BBF23B81434EABE372FC /* RelWithDebInfo */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				EXECUTABLE_PREFIX = "";
-				EXECUTABLE_SUFFIX = "";
-				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 2;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				LIBRARY_SEARCH_PATHS = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_CPLUSPLUSFLAGS = (
-				);
-				OTHER_LDFLAGS = (
-					"-Wl,-search_paths_first",
-					"-Wl,-headerpad_max_install_names",
-					"-lmuparser",
-					"\"/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/RelWithDebInfo/libSorting_Direct_Method.a\"",
-				);
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = TestMain;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = RelWithDebInfo;
-		};
-		20A789031915481AB0B1893E /* RelWithDebInfo */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = ALL_BUILD;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = RelWithDebInfo;
-		};
-		259A5881723C4B5B8123185F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = /Developer/SDKs/MacOSX10.7.sdk;
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/build;
-			};
-			name = Debug;
-		};
-		35B35743A2434850B1F5434D /* MinSizeRel */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = ZERO_CHECK;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = MinSizeRel;
-		};
-		3636A2DB0C6741DCADDD141F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				EXECUTABLE_PREFIX = "";
-				EXECUTABLE_SUFFIX = "";
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 3;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				LIBRARY_SEARCH_PATHS = "";
-				OTHER_CFLAGS = (
-					"-DNDEBUG",
-				);
-				OTHER_CPLUSPLUSFLAGS = (
-					"-DNDEBUG",
-				);
-				OTHER_LDFLAGS = (
-					"-Wl,-search_paths_first",
-					"-Wl,-headerpad_max_install_names",
-					"-lmuparser",
-					"\"/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Release/libSorting_Direct_Method.a\"",
-				);
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = TestMain;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = Release;
-		};
-		36438CCC98764D0C97FC3F03 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				EXECUTABLE_PREFIX = lib;
-				EXECUTABLE_SUFFIX = .a;
-				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-				);
-				INSTALL_PATH = "";
-				LIBRARY_STYLE = STATIC;
-				OTHER_CFLAGS = (
-				);
-				OTHER_CPLUSPLUSFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = Sorting_Direct_Method;
-				SECTORDER_FLAGS = "";
-				SYMROOT = "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build";
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = Debug;
-		};
-		4B6F84A9CD2E4E90BC99992D /* MinSizeRel */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				EXECUTABLE_PREFIX = "";
-				EXECUTABLE_SUFFIX = "";
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = s;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				LIBRARY_SEARCH_PATHS = "";
-				OTHER_CFLAGS = (
-					"-DNDEBUG",
-				);
-				OTHER_CPLUSPLUSFLAGS = (
-					"-DNDEBUG",
-				);
-				OTHER_LDFLAGS = (
-					"-Wl,-search_paths_first",
-					"-Wl,-headerpad_max_install_names",
-					"-lmuparser",
-					"\"/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/MinSizeRel/libSorting_Direct_Method.a\"",
-				);
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = TestMain;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = MinSizeRel;
-		};
-		59066A0BF1964674BF3652B3 /* RelWithDebInfo */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = ZERO_CHECK;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = RelWithDebInfo;
-		};
-		708FA6D2321047E5971A91FE /* RelWithDebInfo */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = /Developer/SDKs/MacOSX10.7.sdk;
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/build;
-			};
-			name = RelWithDebInfo;
-		};
-		86013D1E45DF45C9818016E5 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				EXECUTABLE_PREFIX = "";
-				EXECUTABLE_SUFFIX = "";
-				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				LIBRARY_SEARCH_PATHS = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_CPLUSPLUSFLAGS = (
-				);
-				OTHER_LDFLAGS = (
-					"-Wl,-search_paths_first",
-					"-Wl,-headerpad_max_install_names",
-					"-lmuparser",
-					"\"/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a\"",
-				);
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = TestMain;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = Debug;
-		};
-		89C847197623418985044A68 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = ZERO_CHECK;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = Release;
-		};
-		8AE714A2F5514995A18D9E19 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = ALL_BUILD;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = Release;
-		};
-		950B572C97434DB29E84C566 /* RelWithDebInfo */ = {
+		1A02A9E986CD4DCCACC514AE /* RelWithDebInfo */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				EXECUTABLE_PREFIX = lib;
@@ -730,11 +365,12 @@
 				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
 				);
 				INSTALL_PATH = "";
 				LIBRARY_STYLE = STATIC;
@@ -746,7 +382,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Sorting_Direct_Method;
 				SECTORDER_FLAGS = "";
-				SYMROOT = "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build";
 				USE_HEADERMAP = NO;
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -756,7 +392,7 @@
 			};
 			name = RelWithDebInfo;
 		};
-		A4DBBD0C2E644D9EADB5A571 /* MinSizeRel */ = {
+		1E444D89B5934D54B20F5265 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
@@ -765,39 +401,10 @@
 				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = ALL_BUILD;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = MinSizeRel;
-		};
-		B00144B8BE1E4BA0B74E9CDF /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
 				);
 				INSTALL_PATH = "";
 				OTHER_CFLAGS = (
@@ -806,7 +413,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = ZERO_CHECK;
 				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
 				USE_HEADERMAP = NO;
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -816,17 +423,401 @@
 			};
 			name = Debug;
 		};
-		B237E5CD8D654AFD91B01206 /* MinSizeRel */ = {
+		2FF42709850A4FF39DD3B217 /* MinSizeRel */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = "";
+				EXECUTABLE_SUFFIX = "";
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				LIBRARY_SEARCH_PATHS = "";
+				OTHER_CFLAGS = (
+					"-DNDEBUG",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"-DNDEBUG",
+				);
+				OTHER_LDFLAGS = (
+					"-Wl,-search_paths_first",
+					"-Wl,-headerpad_max_install_names",
+					"-lmuparser",
+					"\"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/MinSizeRel/libSorting_Direct_Method.a\"",
+				);
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = TestMain;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = MinSizeRel;
+		};
+		36EAE2E3281442A1BA3A5ABC /* RelWithDebInfo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = ZERO_CHECK;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = RelWithDebInfo;
+		};
+		372938B506994584B041B6C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = "";
+				EXECUTABLE_SUFFIX = "";
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 3;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				LIBRARY_SEARCH_PATHS = "";
+				OTHER_CFLAGS = (
+					"-DNDEBUG",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"-DNDEBUG",
+				);
+				OTHER_LDFLAGS = (
+					"-Wl,-search_paths_first",
+					"-Wl,-headerpad_max_install_names",
+					"-lmuparser",
+					"\"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Release/libSorting_Direct_Method.a\"",
+				);
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = TestMain;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Release;
+		};
+		3B75CA604C754BEC948C7729 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = "";
+				EXECUTABLE_SUFFIX = "";
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				LIBRARY_SEARCH_PATHS = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+				);
+				OTHER_LDFLAGS = (
+					"-Wl,-search_paths_first",
+					"-Wl,-headerpad_max_install_names",
+					"-lmuparser",
+					"\"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a\"",
+				);
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = TestMain;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Debug;
+		};
+		476692E62D27482DADC199F1 /* RelWithDebInfo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = "";
+				EXECUTABLE_SUFFIX = "";
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				LIBRARY_SEARCH_PATHS = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+				);
+				OTHER_LDFLAGS = (
+					"-Wl,-search_paths_first",
+					"-Wl,-headerpad_max_install_names",
+					"-lmuparser",
+					"\"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/RelWithDebInfo/libSorting_Direct_Method.a\"",
+				);
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = TestMain;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = RelWithDebInfo;
+		};
+		4C55EA2BEC234947AD853380 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = ZERO_CHECK;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Release;
+		};
+		4E597A5FB3BF4A719660AB80 /* MinSizeRel */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = /Developer/SDKs/MacOSX10.7.sdk;
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/build;
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/build";
 			};
 			name = MinSizeRel;
 		};
-		CC56DD82E5D046BB863ECAA7 /* MinSizeRel */ = {
+		511E50161EF543E08E3309D1 /* RelWithDebInfo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = /Developer/SDKs/MacOSX10.7.sdk;
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/build";
+			};
+			name = RelWithDebInfo;
+		};
+		5D34E504575D4FF0B12D8BC8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = /Developer/SDKs/MacOSX10.7.sdk;
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/build";
+			};
+			name = Release;
+		};
+		8048866B8155493AAE5AF9C3 /* MinSizeRel */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = ZERO_CHECK;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = MinSizeRel;
+		};
+		9C90327D17204CD2B5F2630F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = ALL_BUILD;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Debug;
+		};
+		A2D14656BD4145939377F5BE /* RelWithDebInfo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = ALL_BUILD;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = RelWithDebInfo;
+		};
+		B80E9CBC49CB401C9785DBE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = ALL_BUILD;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Release;
+		};
+		D3F7C3F838564AFABB8D2BA4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = /Developer/SDKs/MacOSX10.7.sdk;
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/build";
+			};
+			name = Debug;
+		};
+		E57B4E65B4574C97A49AFF5D /* MinSizeRel */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				EXECUTABLE_PREFIX = lib;
@@ -837,11 +828,12 @@
 				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
 				);
 				INSTALL_PATH = "";
 				LIBRARY_STYLE = STATIC;
@@ -855,7 +847,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Sorting_Direct_Method;
 				SECTORDER_FLAGS = "";
-				SYMROOT = "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build";
 				USE_HEADERMAP = NO;
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -865,37 +857,7 @@
 			};
 			name = MinSizeRel;
 		};
-		DEE87746CE1246F9ADE56F38 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
-				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-				);
-				INSTALL_PATH = "";
-				OTHER_CFLAGS = (
-				);
-				OTHER_LDFLAGS = "";
-				OTHER_REZFLAGS = "";
-				PRODUCT_NAME = ALL_BUILD;
-				SECTORDER_FLAGS = "";
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode;
-				USE_HEADERMAP = NO;
-				WARNING_CFLAGS = (
-					"-Wmost",
-					"-Wno-four-char-constants",
-					"-Wno-unknown-pragmas",
-				);
-			};
-			name = Debug;
-		};
-		DF1C56A38F8A40DE9C38FC72 /* Release */ = {
+		E7E0176E5CD1448B8698BC17 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				EXECUTABLE_PREFIX = lib;
@@ -906,11 +868,12 @@
 				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				HEADER_SEARCH_PATHS = (
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
-					/Users/Kurt/Desktop/SDM/Test/CMake_Scripts/../../Source,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/boost/boost_1_50_0,
-					/Users/Kurt/Desktop/SDM/Source/../../../../../../Dependencies/muparser/muparser_v2_2_2/include,
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
 				);
 				INSTALL_PATH = "";
 				LIBRARY_STYLE = STATIC;
@@ -924,7 +887,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Sorting_Direct_Method;
 				SECTORDER_FLAGS = "";
-				SYMROOT = "/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/SDM Library Build";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build";
 				USE_HEADERMAP = NO;
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -934,75 +897,134 @@
 			};
 			name = Release;
 		};
-		FD3BE86BE55349EAA50AA5D6 /* Release */ = {
+		F50BF40B7E6F43C29AF2707B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = /Developer/SDKs/MacOSX10.7.sdk;
-				SYMROOT = /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/build;
+				EXECUTABLE_PREFIX = lib;
+				EXECUTABLE_SUFFIX = .a;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+				);
+				INSTALL_PATH = "";
+				LIBRARY_STYLE = STATIC;
+				OTHER_CFLAGS = (
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = Sorting_Direct_Method;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
 			};
-			name = Release;
+			name = Debug;
+		};
+		FFE3F2893079469E910E60A5 /* MinSizeRel */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "'CMAKE_INTDIR=\"$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)\"'";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib",
+					"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source",
+				);
+				INSTALL_PATH = "";
+				OTHER_CFLAGS = (
+				);
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = ALL_BUILD;
+				SECTORDER_FLAGS = "";
+				SYMROOT = "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode";
+				USE_HEADERMAP = NO;
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = MinSizeRel;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		4BA33D0A6BCB4C99941EECFF /* Build configuration list for PBXAggregateTarget "ZERO_CHECK" */ = {
+		19CA66C460FC4146BE3AFFCD /* Build configuration list for PBXNativeTarget "Sorting_Direct_Method" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				B00144B8BE1E4BA0B74E9CDF /* Debug */,
-				89C847197623418985044A68 /* Release */,
-				35B35743A2434850B1F5434D /* MinSizeRel */,
-				59066A0BF1964674BF3652B3 /* RelWithDebInfo */,
+				F50BF40B7E6F43C29AF2707B /* Debug */,
+				E7E0176E5CD1448B8698BC17 /* Release */,
+				E57B4E65B4574C97A49AFF5D /* MinSizeRel */,
+				1A02A9E986CD4DCCACC514AE /* RelWithDebInfo */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		721C2000B4434C0684C98DA1 /* Build configuration list for PBXNativeTarget "TestMain" */ = {
+		309AD90CD8CB496B8211876D /* Build configuration list for PBXNativeTarget "TestMain" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				86013D1E45DF45C9818016E5 /* Debug */,
-				3636A2DB0C6741DCADDD141F /* Release */,
-				4B6F84A9CD2E4E90BC99992D /* MinSizeRel */,
-				1AC4BBF23B81434EABE372FC /* RelWithDebInfo */,
+				3B75CA604C754BEC948C7729 /* Debug */,
+				372938B506994584B041B6C1 /* Release */,
+				2FF42709850A4FF39DD3B217 /* MinSizeRel */,
+				476692E62D27482DADC199F1 /* RelWithDebInfo */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		789A692FFA5A41779BF05503 /* Build configuration list for PBXProject "Test" */ = {
+		62D88B34863D4026B1AEFDEF /* Build configuration list for PBXProject "Test" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				259A5881723C4B5B8123185F /* Debug */,
-				FD3BE86BE55349EAA50AA5D6 /* Release */,
-				B237E5CD8D654AFD91B01206 /* MinSizeRel */,
-				708FA6D2321047E5971A91FE /* RelWithDebInfo */,
+				D3F7C3F838564AFABB8D2BA4 /* Debug */,
+				5D34E504575D4FF0B12D8BC8 /* Release */,
+				4E597A5FB3BF4A719660AB80 /* MinSizeRel */,
+				511E50161EF543E08E3309D1 /* RelWithDebInfo */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		FA6E7402B6D14722B23E7CC1 /* Build configuration list for PBXAggregateTarget "ALL_BUILD" */ = {
+		8B45EB0DEBCC4F7A9EEBC3C5 /* Build configuration list for PBXAggregateTarget "ALL_BUILD" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DEE87746CE1246F9ADE56F38 /* Debug */,
-				8AE714A2F5514995A18D9E19 /* Release */,
-				A4DBBD0C2E644D9EADB5A571 /* MinSizeRel */,
-				20A789031915481AB0B1893E /* RelWithDebInfo */,
+				9C90327D17204CD2B5F2630F /* Debug */,
+				B80E9CBC49CB401C9785DBE8 /* Release */,
+				FFE3F2893079469E910E60A5 /* MinSizeRel */,
+				A2D14656BD4145939377F5BE /* RelWithDebInfo */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		FC04E8CB4E654AAC94EC1D6E /* Build configuration list for PBXNativeTarget "Sorting_Direct_Method" */ = {
+		F94728DA616843DFA3DF7AB1 /* Build configuration list for PBXAggregateTarget "ZERO_CHECK" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				36438CCC98764D0C97FC3F03 /* Debug */,
-				DF1C56A38F8A40DE9C38FC72 /* Release */,
-				CC56DD82E5D046BB863ECAA7 /* MinSizeRel */,
-				950B572C97434DB29E84C566 /* RelWithDebInfo */,
+				1E444D89B5934D54B20F5265 /* Debug */,
+				4C55EA2BEC234947AD853380 /* Release */,
+				8048866B8155493AAE5AF9C3 /* MinSizeRel */,
+				36EAE2E3281442A1BA3A5ABC /* RelWithDebInfo */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 38DBEC62292447F3B37E4670 /* Project object */;
+	rootObject = 15226F5F69D94D9EA2244F80 /* Project object */;
 }

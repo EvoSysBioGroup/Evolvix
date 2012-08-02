@@ -1,0 +1,137 @@
+TSorting_Direct_Method
+v4
+r1
+cCheck dependencies
+cCompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+cCompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+cCompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+cLibtool "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a" normal x86_64
+cPhaseScriptExecution "CMake PostBuild Rules" "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-DE136208716D4553B2ACB63A.sh"
+
+N/Developer/SDKs/MacOSX10.7.sdk
+c000000004E7AD70B00000000000000EE
+t1316673291
+s238
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/Action.h
+c00000000501AD095000000000000277A
+t1343934613
+s10106
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a
+t2
+s0
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o
+t2
+s0
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o
+t2
+s0
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o
+t2
+s0
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Sorting_Direct_Method.LinkFileList
+c00000000501AD6EE0000000000000271
+t1343936238
+s625
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-DE136208716D4553B2ACB63A.sh
+c00000000501AD6EE000000000000016A
+t1343936238
+s362
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp
+c00000000501AD0950000000000000E9F
+t1343934613
+s3743
+i"Action.h"
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cpp
+c00000000501AD0950000000000000940
+t1343934613
+s2368
+
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp
+c00000000501AD0950000000000004100
+t1343934613
+s16640
+
+CBuild AST from /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp
+r0
+
+CBuild AST from /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cpp
+r0
+
+CBuild AST from /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp
+r0
+
+CCheck dependencies
+r0
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependencies3220a76e0ecbb541^6c76a86e0ecbb541^---0#1#0#--18"Check dependencies36"88A639F7-7795-4153-8CC0-73AB639B9295-
+
+CCompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+s365629038.657934
+e365629040.236896
+r1
+xCompileC
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp
+xnormal
+xx86_64
+xc++
+xcom.apple.compilers.llvm.clang.1_0.compiler
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection140"Compile /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp268ea86e0ecbb541^3ca43c700ecbb541^---0#0#0#-19%DVTDocumentLocation2@148"file://localhost/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp0000000000000000^3274"CompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o" ../../Source/Action.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    setenv LANG en_US.US-ASCII    /Developer/usr/bin/clang -x c++ -arch x86_64 -fmessage-length=0 -fdiagnostics-print-source-range-info -fdiagnostics-show-category=id -fdiagnostics-parseable-fixits -Wno-trigraphs -fpascal-strings -O0 -Wno-return-type -Wparentheses -Wswitch -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-shorten-64-to-32 -Wc++0x-extensions "-DCMAKE_INTDIR=\"Debug\"" -isysroot /Developer/SDKs/MacOSX10.7.sdk -fasm-blocks -mmacosx-version-min=10.7 -gdwarf-2 -Wno-sign-conversion "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/include" -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/boost/boost_1_50_0 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources/x86_64" "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources" -Wmost -Wno-four-char-constants -Wno-unknown-pragmas "-F/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug" -MMD -MT dependencies -MF "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.d" -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Action.cpp -o "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Action.o"36"21AD81D7-CC67-4706-AAED-0C9C010B6FB5-
+
+CCompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+s365629038.658136
+e365629039.559062
+r1
+xCompileC
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cpp
+xnormal
+xx86_64
+xc++
+xcom.apple.compilers.llvm.clang.1_0.compiler
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection138"Compile /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cppaf99a86e0ecbb541^ac1f8f6f0ecbb541^---0#0#0#-19%DVTDocumentLocation2@146"file://localhost/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cpp0000000000000000^3264"CompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o" ../../Source/Part.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    setenv LANG en_US.US-ASCII    /Developer/usr/bin/clang -x c++ -arch x86_64 -fmessage-length=0 -fdiagnostics-print-source-range-info -fdiagnostics-show-category=id -fdiagnostics-parseable-fixits -Wno-trigraphs -fpascal-strings -O0 -Wno-return-type -Wparentheses -Wswitch -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-shorten-64-to-32 -Wc++0x-extensions "-DCMAKE_INTDIR=\"Debug\"" -isysroot /Developer/SDKs/MacOSX10.7.sdk -fasm-blocks -mmacosx-version-min=10.7 -gdwarf-2 -Wno-sign-conversion "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/include" -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/boost/boost_1_50_0 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources/x86_64" "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources" -Wmost -Wno-four-char-constants -Wno-unknown-pragmas "-F/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug" -MMD -MT dependencies -MF "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.d" -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Part.cpp -o "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Part.o"36"2F4E8047-1E21-4C8E-B4AA-0C70551B6CBC-
+
+CCompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+s365629039.562466
+e365629040.855461
+r1
+xCompileC
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp
+xnormal
+xx86_64
+xc++
+xcom.apple.compilers.llvm.clang.1_0.compiler
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection143"Compile /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp2c2c906f0ecbb541^82feda700ecbb541^---0#0#0#-19%DVTDocumentLocation2@151"file://localhost/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp0000000000000000^3289"CompileC "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o" ../../Source/Simulator.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    setenv LANG en_US.US-ASCII    /Developer/usr/bin/clang -x c++ -arch x86_64 -fmessage-length=0 -fdiagnostics-print-source-range-info -fdiagnostics-show-category=id -fdiagnostics-parseable-fixits -Wno-trigraphs -fpascal-strings -O0 -Wno-return-type -Wparentheses -Wswitch -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-shorten-64-to-32 -Wc++0x-extensions "-DCMAKE_INTDIR=\"Debug\"" -isysroot /Developer/SDKs/MacOSX10.7.sdk -fasm-blocks -mmacosx-version-min=10.7 -gdwarf-2 -Wno-sign-conversion "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/include" -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/lib -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/boost/boost_1_50_0 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source/../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources/x86_64" "-I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/DerivedSources" -Wmost -Wno-four-char-constants -Wno-unknown-pragmas "-F/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug" -MMD -MT dependencies -MF "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.d" -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../Source/Simulator.cpp -o "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Simulator.o"36"47EEBC09-4C34-4DBA-B1E0-7BF048078E3E-
+
+CLibtool "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a" normal x86_64
+s365629040.862474
+e365629040.904192
+r1
+xLibtool
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a
+xnormal
+xx86_64
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection188"Libtool "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a" normal x86_6410e8dc700ecbb541^f277e7700ecbb541^---0#0#0#--1004"Libtool "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a" normal x86_64    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    setenv MACOSX_DEPLOYMENT_TARGET 10.7    /Developer/usr/bin/libtool -static -arch_only x86_64 -syslibroot /Developer/SDKs/MacOSX10.7.sdk "-L/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug" -filelist "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Objects-normal/x86_64/Sorting_Direct_Method.LinkFileList" -o "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a"36"FAD7E476-9D9F-4DF7-A2BF-B7F44ECC8A1E-
+
+CPhaseScriptExecution "CMake PostBuild Rules" "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-DE136208716D4553B2ACB63A.sh"
+s365629040.912156
+e365629040.965856
+r1
+xPhaseScriptExecution
+xCMake PostBuild Rules
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-DE136208716D4553B2ACB63A.sh
+oecho "Depend check for xcode"
+oDepend check for xcode
+ocd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.Sorting_Direct_Method.Debug
+o/bin/rm -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection47"Run custom shell script 'CMake PostBuild Rules'0c01ec700ecbb541^f75bf7700ecbb541^-628"echo "Depend check for xcode"Depend check for xcodecd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.Sorting_Direct_Method.Debug/bin/rm -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain4(21%IDEActivityLogMessage2@30"echo "Depend check for xcode"-365629040#0#30#-0#-----2@23"Depend check for xcode-365629040#30#23#-0#-----2@435"cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.Sorting_Direct_Method.Debug-365629040#53#435#-0#-----2@140"/bin/rm -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain-365629040#488#140#-0#-----0#0#0#--608"PhaseScriptExecution "CMake PostBuild Rules" "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-DE136208716D4553B2ACB63A.sh"    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    /bin/sh -c "\"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Test.build/Debug/Sorting_Direct_Method.build/Script-DE136208716D4553B2ACB63A.sh\""36"C63B907F-6B8E-4066-B723-91BFE65F7546-
+

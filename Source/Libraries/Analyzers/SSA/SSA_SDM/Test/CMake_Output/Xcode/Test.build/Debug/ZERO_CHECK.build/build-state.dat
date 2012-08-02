@@ -2,27 +2,27 @@ TZERO_CHECK
 v4
 r1
 cCheck dependencies
-cPhaseScriptExecution "CMake Rules" /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
+cPhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-261F9D0E5A9547228AEF4F2E.sh
 
-N/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
-c000000005016155700000000000000B9
-t1343624535
-s185
+N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-261F9D0E5A9547228AEF4F2E.sh
+c00000000501AD6EE000000000000013D
+t1343936238
+s317
 
 CCheck dependencies
 r0
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependencies0b0a93d74cc6b541^5379a3d74cc6b541^---0#1#0#--18"Check dependencies36"5164990B-10BF-4CEA-9D92-348E3264320E-
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependenciesa660b1860ecbb541^96ceb7860ecbb541^---0#1#0#--18"Check dependencies36"0D784704-FBE5-40B0-B279-FFDAE787642B-
 
-CPhaseScriptExecution "CMake Rules" /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
-s365317335.636461
-e365317335.729632
+CPhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-261F9D0E5A9547228AEF4F2E.sh
+s365629062.695875
+e365629062.804263
 r1
 xPhaseScriptExecution
 xCMake Rules
-x/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh
+x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-261F9D0E5A9547228AEF4F2E.sh
 oecho ""
 o
-omake -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make
+omake -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make
 omake[1]: `CMakeFiles/cmake.check_cache' is up to date.
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection37"Run custom shell script 'CMake Rules'89b6a3d74cc6b541^8ec9bad74cc6b541^-149"echo ""make -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.makemake[1]: `CMakeFiles/cmake.check_cache' is up to date.3(21%IDEActivityLogMessage2@8"echo ""-365317335#0#8#-0#-----2@85"make -f /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make-365317335#9#85#-0#-----2@55"make[1]: `CMakeFiles/cmake.check_cache' is up to date.-365317335#94#55#-0#-----0#0#0#--334"PhaseScriptExecution "CMake Rules" /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh    cd /Users/Kurt/Desktop/SDM/Test/CMake_Scripts    /bin/sh -c /Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-DBFA356D7B7A49DCB3183962.sh36"83773753-C6A8-4BA4-9241-D5FFC07D6592-
+lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection37"Run custom shell script 'CMake Rules'c0aeb2860ecbb541^ebe3cd860ecbb541^-215"echo ""make -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.makemake[1]: `CMakeFiles/cmake.check_cache' is up to date.3(21%IDEActivityLogMessage2@8"echo ""-365629062#0#8#-0#-----2@151"make -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make-365629062#9#151#-0#-----2@55"make[1]: `CMakeFiles/cmake.check_cache' is up to date.-365629062#160#55#-0#-----0#0#0#--532"PhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-261F9D0E5A9547228AEF4F2E.sh    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    /bin/sh -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-261F9D0E5A9547228AEF4F2E.sh36"D2B491BB-9440-48B5-AC17-AEC5586321A6-
 
