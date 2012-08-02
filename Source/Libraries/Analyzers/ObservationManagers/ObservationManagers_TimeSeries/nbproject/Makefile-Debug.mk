@@ -36,8 +36,7 @@ OBJECTDIR=${CND_BUILDDIR}/${CND_CONF}/${CND_PLATFORM}
 OBJECTFILES= \
 	${OBJECTDIR}/_ext/851284030/TimeSeriesReporter.o \
 	${OBJECTDIR}/main.o \
-	${OBJECTDIR}/_ext/851284030/Cvodex.o \
-	${OBJECTDIR}/_ext/851284030/TimeSeriesObserver.o
+	${OBJECTDIR}/_ext/851284030/Cvodex.o
 
 
 # C Compiler Flags
@@ -78,11 +77,6 @@ ${OBJECTDIR}/_ext/851284030/Cvodex.o: /cygdrive/C/Users/Owner/Documents/NetBeans
 	${MKDIR} -p ${OBJECTDIR}/_ext/851284030
 	${RM} $@.d
 	$(COMPILE.cc) -g -MMD -MP -MF $@.d -o ${OBJECTDIR}/_ext/851284030/Cvodex.o /cygdrive/C/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/Cvodex.cpp
-
-${OBJECTDIR}/_ext/851284030/TimeSeriesObserver.o: /cygdrive/C/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/TimeSeriesObserver.cpp 
-	${MKDIR} -p ${OBJECTDIR}/_ext/851284030
-	${RM} $@.d
-	$(COMPILE.cc) -g -MMD -MP -MF $@.d -o ${OBJECTDIR}/_ext/851284030/TimeSeriesObserver.o /cygdrive/C/Users/Owner/Documents/NetBeansProjects/Evolvix1/Source/Libraries/Analyzers/ObservationManagers/ObservationManagers_TimeSeries/TimeSeriesObserver.cpp
 
 # Subprojects
 .build-subprojects:

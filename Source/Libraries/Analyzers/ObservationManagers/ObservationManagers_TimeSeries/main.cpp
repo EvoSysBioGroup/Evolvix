@@ -19,14 +19,17 @@ using namespace std;
 int main(int argc, char* argv[]) {
 
     Cvodex CVODE;
-    TimeSeriesObserver TSO;
-    TimeSeriesReporter TSR(0);
+    TimeSeriesReporter TSR[3];
     
-    TSO.InitializeTimeSeriesObserver();
-    CVODE.Initiate_CVODE(argv[1], atoi(argv[2]));
     
-    CVODE.Iterate_CVODE(&TSO);
-    //CVODE.send_data();
+    for( int i = 0; i<3; i++){
+    TSR[i].Initialize(0,i);
+    }
+    
+   
+    CVODE.Initiate_CVODE(argv[1], atoi(argv[2])); 
+    CVODE.Iterate_CVODE(&TSR[0]);
+
 
     
     return 0;

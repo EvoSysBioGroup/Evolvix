@@ -6,7 +6,6 @@
  */
 
 #include "Cvodex.h"
-#include "TimeSeriesReporter.h"
 
 Cvodex::Cvodex() {
     setTime_Global_Current(0);
@@ -37,29 +36,15 @@ void Cvodex::Initiate_CVODE(char * input, int NumberOfParts) {
     fclose(fp);
 }
 
-/*void Cvodex::send_data() {
-    TimeSeriesObserver * TSO = new TimeSeriesObserver;       
-    
-    while (m_timesv.size() != 0) {
-        setTime_Global_Current(m_timesv.at(0));
-        
-        TSO->Record_Counts(this);
-        
-        setPartCounter_Current(m_partsv.at(0));
 
-        TSO->Get_Part_Counts(this);
-    
-        
-        m_partsv.erase(m_partsv.begin());
-        m_timesv.erase(m_timesv.begin());
-    }
-  
-    
-}
-  */
+void Cvodex::Iterate_CVODE(TimeSeriesReporter* m_TSR) {
 
-void Cvodex::Iterate_CVODE(TimeSeriesObserver* m_TSO) {
-    
-            m_TSO->Record_Counts(m_Time_Global_Current, this);
-            
+    setTime_Global_Current(m_timesv.at(0));
+    setPartCounter_Current(m_partsv.at(0));
+
+    m_TSR->Record_Counts(Time_Global_Current, this);
+
+    m_partsv.erase(m_partsv.begin());
+    m_timesv.erase(m_timesv.begin());
+
 }

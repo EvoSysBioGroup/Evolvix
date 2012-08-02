@@ -7,12 +7,16 @@
 
 #include "TimeSeriesReporter.h"
 
-TimeSeriesReporter::TimeSeriesReporter(int mode) {
+TimeSeriesReporter::TimeSeriesReporter() {
+}
 
+void TimeSeriesReporter::Initialize(int mode, int ID) {
+    
+    Part_ID = ID;
     switch (mode) {
 
         case 0: // No Limits
-            RecordData = &TimeSeriesReporter::No_Limits;
+            Record_Data = &TimeSeriesReporter::No_Limits;
             break;
             
         case 1: //Time Limits
@@ -39,16 +43,12 @@ TimeSeriesReporter::TimeSeriesReporter(int mode) {
     }
 
     ReportData.resize(1);
-    for (int i = 0; i < 1; ++i) {
-        ReportData[i].resize(2);
-        for (int j = 0; j < 2; ++j)
-            ReportData[i][j].resize(0);
+    ReportData[0].resize(2);
+    for (int j = 0; j < 2; ++j) {
+        ReportData[0][j].resize(0);
     }
 
-
-
 }
-
 
 TimeSeriesReporter::~TimeSeriesReporter() {
 }
@@ -119,10 +119,32 @@ void TimeSeriesReporter::print_csv(int TimeSeries) {
     fclose(fp);
 }
 
-void TimeSeriesReporter::No_Limits(const TimeSeriesObserver* TSO) {
+void TimeSeriesReporter::No_Limits(double m_Time_Global_Current, const Cvodex* m_CVODE) {
 
 
-    setTime_Global_Current(TSO->TimeSeriesObserver::getTime_Global_Current());
-    setPartCounter_Current(TSO->TimeSeriesObserver::getPartCounter_Current());
+    setTime_Global_Current(m_CVODE->Cvodex::getTime_Global_Current());
+    setPartCounter_Current(m_CVODE->Cvodex::getPartCounter_Current());
 
+}
+
+
+bool TimeSeriesReporter::TS_ID_Query(int m_ID){
+    if (m_ID = Part_ID)
+    return true;
+    
+}
+
+
+
+
+
+
+void TimeSeriesReporter::Record_Counts(double time, const Cvodex* mem1) {
+      
+    setTime_Global_Current(mem1->Cvodex::getTime_Global_Current());
+    Get_Part_Counts(mem1);
+    
+}
+void TimeSeriesReporter::Get_Part_Counts(const Cvodex* mem1) {
+    setPartCounter_Current(mem1->Cvodex::getPartCounter_Current());
 }

@@ -9,8 +9,8 @@
 #define	CVODEX_H
 
 #include "cplusplus.h"
-#include "TimeSeriesObserver.h"
 #include "Package_CVODE.h"
+#include "TimeSeriesReporter.h"
 
 
 class Cvodex {
@@ -22,19 +22,19 @@ public:
 
     void send_data();
     void Initiate_CVODE(char * input, int NumberOfParts);
-    void Iterate_CVODE(TimeSeriesObserver* TSO);
+    void Iterate_CVODE(TimeSeriesReporter* TSR);
     
     
-    double getTime_Global_Current() const { return m_Time_Global_Current; }
-    double getPartCounter_Current() const { return m_PartCounter_Current; }
+    double getTime_Global_Current() const { return Time_Global_Current; }
+    double getPartCounter_Current() const { return PartCounter_Current; }
     
-    void setTime_Global_Current(double value) {m_Time_Global_Current = value;}    
-    void setPartCounter_Current(double value) {m_PartCounter_Current = value; }  
+    void setTime_Global_Current(double value) {Time_Global_Current = value;}    
+    void setPartCounter_Current(double value) {PartCounter_Current = value; }  
     
 private:
     
-    double m_Time_Global_Current;
-    double m_PartCounter_Current;
+    double Time_Global_Current;
+    double PartCounter_Current;
     
     std::vector<double>m_timesv;
     std::vector<double>m_partsv;

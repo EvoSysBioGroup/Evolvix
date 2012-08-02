@@ -9,18 +9,25 @@
 #define	TIMESERIESREPORTER_H
 #include "Cvodex.h"
 
+class Cvodex;
 
 class TimeSeriesReporter {
 public:
 
-    TimeSeriesReporter(int mode);
+    TimeSeriesReporter();
     
     virtual ~TimeSeriesReporter();
 
-    void (TimeSeriesReporter::*RecordData)(const TimeSeriesObserver* TSO);
+    void (TimeSeriesReporter::*Record_Data)(double time, const Cvodex* mem1);
 
-    void print_csv(int TimeSeries);    
-       
+    void print_csv(int TimeSeries);
+
+    bool TS_ID_Query(const int m_ID);
+    void Initialize(int mode, int ID);
+    void Record_Counts(double time, const Cvodex* mem1);
+    void Get_Part_Counts(const Cvodex* mem1);
+    
+    
     
     void setTime_Global_Current(double value) { m_Time_Global_Current = value;}
     void setPartCounter_Current(double value) { m_PartCounter_Current = value;}
@@ -29,15 +36,17 @@ public:
 
     std::vector<std::vector<std::vector<double> > > ReportData;
 
+    bool Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar);
     
 private:
 
-    void No_Limits(const TimeSeriesObserver* TSO);
-    void Time_Limits(const TimeSeriesObserver* TSO);
-    void Part_Limits(const TimeSeriesObserver* TSO);
-    void Part_Time_Limits(const TimeSeriesObserver* TSO );
+    void No_Limits(double m_Time_Global_Current, const Cvodex* m_CVODE);
+    void Time_Limits(double m_Time_Global_Current, const Cvodex* m_CVODE);
+    void Part_Limits(double m_Time_Global_Current, const Cvodex* m_CVODE);
+    void Part_Time_Limits(double m_Time_Global_Current, const Cvodex* m_CVODE);
     
     bool inside;
+    int Part_ID;
         
     double m_PartCounter_LastTimestep;
     double m_Time_LastTimestep;
@@ -54,7 +63,7 @@ private:
 
     
     
-    bool Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar);
+   
     void TSreport_Point(double ReportTime, double ReportPart, int PartNumber);
     double Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b);
     void ReportingRegion_Enter(int PartNumber);
