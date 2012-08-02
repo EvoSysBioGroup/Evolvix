@@ -24,7 +24,7 @@ extern "C" {
 int ANTLR3_CDECL
 
 
-ANTLR_call_to_start_parsing_glo
+// ANTLR_call_to_start_parsing_glo
 ParseModelDescriptionFile_g_funct_int	(char Filename_racha[] ) ; // default should be == NULL
 
 

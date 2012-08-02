@@ -1,15 +1,15 @@
 
 
-# Loewe 2011-04-17 CMakeList.txt file for producing the Simulator007 binaries
+# Loewe 2012-07-29 CMakeList.txt file for producing the evolvix library - test files
 
 
 cmake_minimum_required (VERSION 2.8) 
 
 
-# The name of our project is "Simulator007". CMakeLists files in this project can 
-# refer to the root source directory of the project as ${Simulator007_SOURCE_DIR} and 
-# to the root binary directory of the project as ${Simulator007_BINARY_DIR}. 
-project (Simulator007)
+# The name of our project is "Evolvix_Parser_Library_test". CMakeLists files in this project can 
+# refer to the root source directory of the project as ${Evolvix_Parser_Library_test_SOURCE_DIR} and 
+# to the root binary directory of the project as ${Evolvix_Parser_Library_test_BINARY_DIR}. 
+project (Evolvix_Parser_Library_test)
 
 
 
@@ -21,79 +21,58 @@ project (Simulator007)
 # Recurse into the specified subdirectories. This does not actually 
 # cause another cmake executable to run. The same process will walk through 
 # the project's entire directory structure. 
-add_subdirectory (EMain) 
-add_subdirectory (ANTLRv3.3)
+add_subdirectory ("../Evolvix_Parser" "Evolvix_Parser") 
 
 
-
-
-
-------   to build a full simulator below see old code…
-
-
-
-
-# Loewe 2012-07-10 CMakeList.txt file for producing Evolvix_Library
 
 
 
 # Make sure the compiler can find include files from our ANTLR library. 
-include_directories (${Simulator007_SOURCE_DIR}/ANTLRv3.3/include) 
-include_directories (${Simulator007_SOURCE_DIR}/ANTLRv3.3) 
+include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/") 
+include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/") 
 
-
-# Make sure the linker can find the ANTLR library once it is built. 
-link_directories (${Simulator007_BINARY_DIR}/ANTLRv3.3) 
-
-
-# Make sure the compiler can find include files from our BOOST library. 
-include_directories (${Simulator007_SOURCE_DIR}/BOOST) 
-include_directories (${Simulator007_SOURCE_DIR}/BOOST/boost) 
-include_directories (${Simulator007_SOURCE_DIR}/BOOST/multi_index) 
-include_directories (${Simulator007_SOURCE_DIR}/BOOST/multi_index/detail) 
-# Make sure the linker can find the BOOST libraries once it is built. 
-link_directories (${Simulator007_BINARY_DIR}/../Binaries-External/BOOST-libraries) 
-
+# Make sure the compiler can find include files from our Boost library. 
+include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_50_0/") 
 
 # include the main include files as well
-include_directories (${Simulator007_SOURCE_DIR}/EMain/ANTLR-output-symlink) 
-include_directories (${Simulator007_SOURCE_DIR}/EMain) 
+include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
+include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/") 
+include_directories ("${RootDir}/Source/Evolvix_Headers/") 
+include_directories (/usr/include/sys/) 
+
+
 
 
 
 
 # define set of sources
-set ( EMain_sources 
-main.cpp
-solve_ODE_GSL_RungeKutta4.cpp
-solve_ODE_GSL_RungeKutta4.h
-model_ODE.cpp
-model_ODE.h
-produce_ODE_model_from_model_in_BOOST.cpp
-produce_ODE_model_from_model_in_BOOST.h
-model_parsed_in_BOOST.cpp
-model_parsed_in_BOOST.h
-produce_model_in_BOOST_from_parser_output.cpp
-produce_model_in_BOOST_from_parser_output.h
-parser-calling-code.c
-parser-calling-code.h
-ANTLR-output-symlink/eLanguageLexer.cANTLR-output-symlink/eLanguageParser.c
-ANTLR-output-symlink/eLanguageLexer.hANTLR-output-symlink/eLanguageParser.h
+set ( Evolvix_Parser_Library_test_sources 
+./main.cpp
+./Evolvix_Model_Parsed_type.cpp
 )
 
+# ../Evolvix_Parser//ANTLR/output/Evolvix_LanguageParser.h
+# ../Evolvix_Parser//ANTLR/output/Evolvix_LanguageParser.c
+# ../Evolvix_Parser//ANTLR/output/Evolvix_LanguageLexer.h
+# ../Evolvix_Parser//ANTLR/output/Evolvix_LanguageLexer.c
+# ../Evolvix_Parser//MoveData_From_ANTLR_To_ModelParsed.cpp
+# "${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/MoveData_From_ANTLR_To_ModelParsed.h"
+# ../Evolvix_Parser//ANTLR_call_to_start_parsing.c
+# "${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/ANTLR_call_to_start_parsing.h"
+# "${RootDir}/Source/Evolvix_Headers/Evolvix_Parsed_Model_type.h"
 
 
+# Add executable called "Evolvix_Parser_Library_test" that is built from the source files 
+# ${Evolvix_Parser_Library_test_sources}. The extensions are automatically found. 
+add_executable (Evolvix_Parser_Library_test  ${Evolvix_Parser_Library_test_sources}) 
 
-# Add executable called "EMain_exe" that is built from the source files 
-# ${EMain_sources}. The extensions are automatically found. 
-add_executable (EMain_exe ${EMain_sources}) 
 
 # see example in http://snikt.net/index.php/2010/04/01/howto-use-cmake-with-cc-projects
 # for use of dependencies.
-add_dependencies(EMain_exe ANTLR_v_3_4)
+add_dependencies(Evolvix_Parser_Library_test Evolvix_Parser_Library)
 
 # Link the executable to the ANTLR library. 
-target_link_libraries (EMain_exe ANTLR_v_3_4) 
+target_link_libraries (Evolvix_Parser_Library_test Evolvix_Parser_Library) 
 
 
 

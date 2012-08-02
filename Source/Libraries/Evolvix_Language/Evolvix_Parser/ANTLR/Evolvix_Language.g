@@ -25,7 +25,7 @@ options
 #include <string.h>
 
 // include special file for declaring functions that lift the content from here to C++
-#include "produce_model_in_BOOST_from_parser_output.h"
+#include "MoveData_From_ANTLR_To_ModelParsed.h"
 
 
 #define IdentifierLength_DEFINED 10000
@@ -208,7 +208,7 @@ law_definition
 						   Evolvix_LawType_UserName___cstring_mod_ptr ,  
 						   $law_input_parameters_list.text->chars,   // Evolvix_Law_InputParametersList___cstring_mod_ptr ,  
 						   $law_output_type.text->chars,   // Evolvix_Law_OutputType__cstring_mod_ptr ,  
-						   $law_math_formula.text->chars,   // Evolvix_Law_MathFormula___cstring_mod_ptr 
+						   $law_math_formula.text->chars    // Evolvix_Law_MathFormula___cstring_mod_ptr 
 			);
  			if (Errors != 0) {  printf( "*** Unspecified Error in law (TODO improve message) " ); 
  		 		// TODO: 
@@ -349,7 +349,8 @@ action_definition
 	{
  		// to correctly file the links to parts we need the final Action_ID, which we can only get back from the MultiIndex structures.
 		// negative numbers indicate errors, any positive number is taken to be a valid ActionID
-			
+ 			
+ 			int Errors; 
  			Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod
  				 = Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost (
 						   Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
@@ -443,7 +444,9 @@ action_part_implicit_definition
 	:	( action_part_stoichiometry )? part_name_used_in_action  ( action_part_parameters_list )?
 	{
 		// part name needs to be stored in case needed in parameters list.
-		Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr = $part_name_used_in_action.text->chars ;
+		strcpy ( Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr  , 
+		 		$part_name_used_in_action.text->chars );
+		   
 	
 		// TODO there may be more that differs between the various lists. If not, clean up the ifs. 
 		// decide on treatment based on type of part as recorded in Evolvix_Action_Parts_List_Type_Flag___int_mod
@@ -1359,7 +1362,7 @@ action_part_parameters_list // add only after parts (consumed, modifying, produc
     {
 		Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (
 			Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
-			$action_partcounter_to_parameter_assignment.text->chars
+			$action_assign_partcounter_to_parameter.text->chars
 			); 
 	}
 	;
@@ -1378,6 +1381,7 @@ action_parameter_definition_local
 			//	printf("Parameter for action {\%s} part {\%s} local parameter = {\%s} has value = {\%s} \n", 
 			//	      Model_actionID_number___mod_ptr,  PartID___mod_ptr,  
 			//	      $identifier_in_equation.text->chars , $numerical_value.text->chars);
+			//
 	}
 	;
 
