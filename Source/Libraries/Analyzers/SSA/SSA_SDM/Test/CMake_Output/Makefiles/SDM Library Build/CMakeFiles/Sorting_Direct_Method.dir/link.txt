@@ -1,2 +1,0 @@
-/usr/bin/ar cr libSorting_Direct_Method.a  CMakeFiles/Sorting_Direct_Method.dir/Action.cpp.o CMakeFiles/Sorting_Direct_Method.dir/Part.cpp.o CMakeFiles/Sorting_Direct_Method.dir/Simulator.cpp.o
-/usr/bin/ranlib libSorting_Direct_Method.a

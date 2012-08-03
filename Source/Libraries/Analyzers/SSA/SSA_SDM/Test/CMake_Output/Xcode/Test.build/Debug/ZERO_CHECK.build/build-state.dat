@@ -1,28 +1,0 @@
-TZERO_CHECK
-v4
-r1
-cCheck dependencies
-cPhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-C1DE81EE33F2476F9D878982.sh
-
-N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-C1DE81EE33F2476F9D878982.sh
-c00000000501B2246000000000000013D
-t1343955526
-s317
-
-CCheck dependencies
-r0
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependenciesec6d4fc659cbb541^e71751c659cbb541^---0#1#0#--18"Check dependencies36"5087D44D-2A31-4DE3-B195-165FE0BCE6BC-
-
-CPhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-C1DE81EE33F2476F9D878982.sh
-s365648326.322141
-e365648326.416850
-r1
-xPhaseScriptExecution
-xCMake Rules
-x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-C1DE81EE33F2476F9D878982.sh
-oecho ""
-o
-omake -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make
-omake[1]: `CMakeFiles/cmake.check_cache' is up to date.
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection37"Run custom shell script 'CMake Rules'e8c056c659cbb541^860478c659cbb541^-215"echo ""make -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.makemake[1]: `CMakeFiles/cmake.check_cache' is up to date.3(21%IDEActivityLogMessage2@8"echo ""-365648326#0#8#-0#-----2@151"make -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/ReRunCMake.make-365648326#9#151#-0#-----2@55"make[1]: `CMakeFiles/cmake.check_cache' is up to date.-365648326#160#55#-0#-----0#0#0#--532"PhaseScriptExecution "CMake Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-C1DE81EE33F2476F9D878982.sh    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    /bin/sh -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/ZERO_CHECK.build/Script-C1DE81EE33F2476F9D878982.sh36"77467363-5EEE-4898-AC15-0C389A36DA11-
-

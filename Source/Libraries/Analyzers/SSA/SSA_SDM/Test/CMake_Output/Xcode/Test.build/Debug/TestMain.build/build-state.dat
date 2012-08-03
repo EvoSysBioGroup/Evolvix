@@ -1,93 +1,0 @@
-TTestMain
-v4
-r1
-cCheck dependencies
-cCompileC /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/main.o /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
-cLd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain normal x86_64
-cPhaseScriptExecution "CMake PostBuild Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Script-3EA34BE97A0546A2A1A3D60D.sh
-
-N/Developer/SDKs/MacOSX10.7.sdk
-c000000004E7AD70B00000000000000EE
-t1316673291
-s238
-
-N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Evolvix_Headers/SSA_SDM/Simulator.h
-c00000000501AF16D0000000000002CF2
-t1343943021
-s11506
-
-N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain
-t2
-s0
-
-N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/TestMain.LinkFileList
-c00000000501B224700000000000000AF
-t1343955527
-s175
-
-N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/main.o
-t2
-s0
-
-N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Script-3EA34BE97A0546A2A1A3D60D.sh
-c00000000501B22470000000000000135
-t1343955527
-s309
-
-N/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp
-c00000000501AF16D00000000000002C2
-t1343943021
-s706
-i<iostream>
-i<Simulator.h>
-
-CBuild AST from /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp
-r0
-
-CCheck dependencies
-r0
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection18"Check dependencies9949ecc759cbb541^6dc5eec759cbb541^---0#1#0#--18"Check dependencies36"D49CD000-5DC4-42AE-9C07-95578B132D48-
-
-CCompileC /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/main.o /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
-s365648327.943749
-e365648328.555613
-r1
-xCompileC
-x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/main.o
-x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp
-xnormal
-xx86_64
-xc++
-xcom.apple.compilers.llvm.clang.1_0.compiler
-o/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp:14:16: warning: unused variable 'sim1' [-Wunused-variable,12]
-o     Simulator* sim1 = new Simulator();
-o                ^
-o/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp:22:16: warning: unused variable 'sim2' [-Wunused-variable,12]
-o     Simulator* sim2 = new Simulator();
-o                ^
-o2 warnings generated.
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection135"Compile /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cppddb4f1c759cbb541^323c8ec859cbb541^-518"/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp:14:16: warning: unused variable 'sim1' [-Wunused-variable,12]     Simulator* sim1 = new Simulator();                ^/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp:22:16: warning: unused variable 'sim2' [-Wunused-variable,12]     Simulator* sim2 = new Simulator();                ^2 warnings generated.2(21%IDEActivityLogMessage2@22"Unused variable 'sim1'-365648328#0#190#-1#-23%DVTTextDocumentLocation3@126"file://localhost/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/Source/main.cpp0000000000000000^13#15#13#15#18446744073709551615#0#19"Unused Entity Issue--2@22"Unused variable 'sim2'-365648328#248#190#-1#-3@126"file://localhost/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/Source/main.cpp0000000000000000^21#15#21#15#18446744073709551615#0#19"Unused Entity Issue--0#0#0#-19%DVTDocumentLocation4@143"file://localhost/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp0000000000000000^2570"CompileC /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/main.o ../Source/main.cpp normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    setenv LANG en_US.US-ASCII    /Developer/usr/bin/clang -x c++ -arch x86_64 -fmessage-length=0 -fdiagnostics-print-source-range-info -fdiagnostics-show-category=id -fdiagnostics-parseable-fixits -Wno-trigraphs -fpascal-strings -O0 -Wno-return-type -Wparentheses -Wswitch -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-shorten-64-to-32 -Wc++0x-extensions "-DCMAKE_INTDIR=\"Debug\"" -isysroot /Developer/SDKs/MacOSX10.7.sdk -fasm-blocks -mmacosx-version-min=10.7 -gdwarf-2 -Wno-sign-conversion -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/include -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/boost/boost_1_50_0 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Dependencies/Free/muparser/muparser_v2_2_2/include -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../../../../../../../Source/Evolvix_Headers/SSA_SDM -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/DerivedSources/x86_64 -I/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/DerivedSources -Wmost -Wno-four-char-constants -Wno-unknown-pragmas -F/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug -MMD -MT dependencies -MF /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/main.d -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts/../Source/main.cpp -o /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/main.o36"1C43B1AC-A379-440A-A921-38594CF3E108-
-
-CLd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain normal x86_64
-s365648328.563549
-e365648328.606337
-r1
-xLd
-x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain
-xnormal
-xx86_64
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection133"Link /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMaina35a90c859cbb541^473a9bc859cbb541^---0#0#0#--1225"Ld /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain normal x86_64    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    setenv MACOSX_DEPLOYMENT_TARGET 10.7    /Developer/usr/bin/clang++ -arch x86_64 -isysroot /Developer/SDKs/MacOSX10.7.sdk -L/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug -F/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug -filelist /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Objects-normal/x86_64/TestMain.LinkFileList -mmacosx-version-min=10.7 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -lmuparser "/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/SDM Library Build/Debug/libSorting_Direct_Method.a" -o /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Debug/TestMain36"1CB42A5E-014B-42FA-82B7-380DCDC09E21-
-
-CPhaseScriptExecution "CMake PostBuild Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Script-3EA34BE97A0546A2A1A3D60D.sh
-s365648328.615350
-e365648328.649732
-r1
-xPhaseScriptExecution
-xCMake PostBuild Rules
-x/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Script-3EA34BE97A0546A2A1A3D60D.sh
-oecho "Depend check for xcode"
-oDepend check for xcode
-ocd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.TestMain.Debug
-omake[1]: Nothing to be done for `PostBuild.TestMain.Debug'.
-lSLF04#21%IDEActivityLogSection1@2#32"com.apple.dt.IDE.BuildLogSection47"Run custom shell script 'CMake PostBuild Rules'da1d9ec859cbb541^89d1afc859cbb541^-535"echo "Depend check for xcode"Depend check for xcodecd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.TestMain.Debugmake[1]: Nothing to be done for `PostBuild.TestMain.Debug'.4(21%IDEActivityLogMessage2@30"echo "Depend check for xcode"-365648328#0#30#-0#-----2@23"Depend check for xcode-365648328#30#23#-0#-----2@422"cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode && make -C /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode -f /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeScripts/XCODE_DEPEND_HELPER.make PostBuild.TestMain.Debug-365648328#53#422#-0#-----2@60"make[1]: Nothing to be done for `PostBuild.TestMain.Debug'.-365648328#475#60#-0#-----0#0#0#--538"PhaseScriptExecution "CMake PostBuild Rules" /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Script-3EA34BE97A0546A2A1A3D60D.sh    cd /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Scripts    /bin/sh -c /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/Test.build/Debug/TestMain.build/Script-3EA34BE97A0546A2A1A3D60D.sh36"553BF0B5-C499-41C6-AEFB-29D4ED15F1FC-
-

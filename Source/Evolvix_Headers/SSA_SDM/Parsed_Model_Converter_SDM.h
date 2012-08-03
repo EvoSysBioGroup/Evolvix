@@ -9,6 +9,17 @@
 #ifndef SDM_Converter_h
 #define SDM_Converter_h
 
+class Parsed_Model_Converter_SDM {
+    public:
+        
+
+
+
+
+
+
+    private:
+
 
 
 #endif
