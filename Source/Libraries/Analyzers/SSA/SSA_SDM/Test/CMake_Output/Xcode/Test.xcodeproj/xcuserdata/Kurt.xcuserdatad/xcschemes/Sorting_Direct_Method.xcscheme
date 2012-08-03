@@ -13,7 +13,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4FA18BB0BCDF47F9BE0166A3"
+               BlueprintIdentifier = "35B3954A2D2843799824FCC2"
                BuildableName = "libSorting_Direct_Method.a"
                BlueprintName = "Sorting_Direct_Method"
                ReferencedContainer = "container:../CMake_Output/Xcode/Test.xcodeproj">

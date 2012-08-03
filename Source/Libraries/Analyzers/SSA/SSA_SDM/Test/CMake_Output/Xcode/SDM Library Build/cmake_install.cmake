@@ -1,4 +1,4 @@
-# Install script for directory: /Users/Kurt/Desktop/SDM/Source
+# Install script for directory: /Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Source
 
 # Set the install prefix
 IF(NOT DEFINED CMAKE_INSTALL_PREFIX)

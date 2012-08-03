@@ -2,9 +2,9 @@
 # Custom rules for ALL_BUILD
 .SUFFIXES: 
 all: \
-	/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeFiles/ALL_BUILD
+	/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeFiles/ALL_BUILD
 
 
-/Users/Kurt/Desktop/SDM/Test/CMake_Output/Xcode/CMakeFiles/ALL_BUILD: 
+/Users/Kurt/Documents/Repositories/Evolvix-working/Source/Libraries/Analyzers/SSA/SSA_SDM/Test/CMake_Output/Xcode/CMakeFiles/ALL_BUILD: 
 	echo ""
 	echo Build\ all\ projects
