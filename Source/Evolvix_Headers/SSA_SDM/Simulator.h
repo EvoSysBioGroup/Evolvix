@@ -17,7 +17,7 @@
 
 #ifndef SDM_Simulator_h
 #define SDM_Simulator_h
-#include "Results_Generator_abstract.h"
+#include "Generator_and_Analyzer_Abstract.h"
 #include "Action.h"
 #include "Part.h"
 #include <vector>
@@ -31,7 +31,7 @@
 #include <fstream>
 #include <iomanip>
 
-class Simulator : public Results_Generator_abstract {
+class Simulator : public Generator_and_Analyzer_Abstract {
     public:
         /** The constructor sets all of the data members to their default values.  The actual work of initializing all of the data members to their proper values is done by Initialize().
             This allows for a smooth handling of any errors encountered while setting up the model.
@@ -63,7 +63,7 @@ class Simulator : public Results_Generator_abstract {
         @sa Simulator::PrepareForPause()
         @sa Simulator::Finalize()
         */
-        virtual void Analyze();
+        virtual void Start();
     
         /** PrepareForPause() is called when Analyze() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Analyze().  PrepareForPause() must make sure that calling Analyze() again results in resuming from where Analyze() 

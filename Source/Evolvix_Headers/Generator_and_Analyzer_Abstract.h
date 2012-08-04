@@ -1,5 +1,5 @@
 //
-//  Results_Generator_abstract.h
+//  Generator_and_Analyzer_Abstract.h
 //  SDM
 //
 //  Created by Kurt Ehlert on 6/20/12.
@@ -7,67 +7,65 @@
 //
 
 /**
- Results_Generator_abstract is the base class of all the results generators.  It establishes the basic functionallity expected and required of specific results generators (e.g. the sorting direct method and CVODES).  The specific results generators must override every method of this class.
+ Generator_and_Analyzer_Abstract is the base class of all the results generators.  It establishes the basic functionallity expected and required of specific results generators (e.g. the sorting direct method and CVODES).  The specific results generators must override every method of this class.
 */
 
-#ifndef Results_Generator_abstract_h
-#define Results_Generator_abstract_h
+#ifndef Generator_and_Analyzer_Abstract_h
+#define Generator_and_Analyzer_Abstract_h
 #include <string>
 #include <iostream>
 
-class Results_Generator_abstract {
+class Generator_and_Analyzer_Abstract {
     public:
         /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
             where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 
             Start().  The PauseFlag is considered set if it equals true.
-        @sa Results_Generator_abstract::PrepareForPause()
-        @sa Results_Generator_abstract::Start()
+        @sa Generator_and_Analyzer_Abstract::PrepareForPause()
+        @sa Generator_and_Analyzer_Abstract::Start()
         */
         bool PauseFlag;
     
         /** The constructors of specific results generators should only do minimal work.  In other words, the constructors of specific results generators should set all of the data members to their default 
             values but not actually set up any of model.  Intialize() is meant to do the actual work of setting up the model.  Letting Initialize() handle the major work of setting up the 
             model allows for smooth handling of any errors.
-        @sa Results_Generator_abstract::Initialize()
+        @sa Generator_and_Analyzer_Abstract::Initialize()
         */
-        Results_Generator_abstract() {};
+        Generator_and_Analyzer_Abstract() {};
     
         /** The destructors of the specific results generators are not expected to do anything besides perform the normal clean-up duties of a destructor (e.g. releasing memory).  Most of the 
             clean-up work should be done by the Finalize() method.  If there is any memory that needs to be released, the destructor should take responsibility for it, because Finalize() 
             may not necessarily be called if any errors arise.
-        @sa Results_Generator_abstract::Finalize()
+        @sa Generator_and_Analyzer_Abstract::Finalize()
         */
-        virtual ~Results_Generator_abstract() {};
+        virtual ~Generator_and_Analyzer_Abstract() {};
  
         /** The purpose of Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), the 
             specific results generators are ready to start generating results.  Any errors encountered during 
             setup must be written to a log and the user should be told where to find information about the errors.        
          */
-        virtual void Initialize() {
-            Convert(Evolvix_Model)
-        };
+        virtual void Initialize() = 0;
  
         /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to 
             pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After 
             PrepareForPause() completes, Start() returns and hands control back to the method that called it.  After pausing Start(), the caller should be able to resume analysis from 
             where it left off.  Start() is not expected to "clean up" after it finishes, because that is the job of Finalize().
-        @sa Results_Generator_abstract::PauseFlag
-        @sa Results_Generator_abstract::PrepareForPause()
-        @sa Results_Generator_abstract::Finalize()
+        @sa Generator_and_Analyzer_Abstract::PauseFlag
+        @sa Generator_and_Analyzer_Abstract::PrepareForPause()
+        @sa Generator_and_Analyzer_Abstract::Finalize()
         */
         virtual void Start() = 0;
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() 
             last left off.
-        @sa Results_Generator_abstract::Start()
-        @sa Results_Generator_abstract::PauseFlag
+        @sa Generator_and_Analyzer_Abstract::Start()
+        @sa Generator_and_Analyzer_Abstract::PauseFlag
         */
         virtual void PrepareForPause() = 0;
     
         /** Finalize() cleans up and takes care of any loose ends after Start() completes or is interrupted.  If Analysis() completes normally, the caller of Analysis() should then call 
             Finalize().  If the caller of Start() wishes to interrupt and stop analysis, it should set PauseFlag and then call Finalize().
-        @sa Results_Generator_abstract::Start()
+        @sa Generator_and_Analyzer_Abstract::Start()
         */
         virtual void Finalize() = 0;
     

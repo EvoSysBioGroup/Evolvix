@@ -194,7 +194,7 @@ void Simulator::Initialize() {
     */
 }
 
-void Simulator::Analyze() {
+void Simulator::Start() {
     std::ofstream DataFile_ofstream;
     DataFile_ofstream.open("./SDM_Output.txt");
     for(int i = 0; i < Parts_Container.size(); i++) {
@@ -204,11 +204,11 @@ void Simulator::Analyze() {
     
     /*The SDM algorithm decides which action is next by summing propensities and then deciding on the ActionID of the next action.  If there is a substantial 
     error in the floating point math, then the algorithm could produce an action ID of an action that does not actually exist.  This flag is set to false if the 
-    ActionID is invalid.  If the flag is set to false, then Anaylyze recalculates all of the actions' propensities and then Propensity_Total.  If the Analyze() once again provides an invalid ActionID for the next action, then Global_Time_Current stays at its current value the while loop within Analyze starts over (ie we draw new random numbers for determining the next action and the time of the next action).
+    ActionID is invalid.  If the flag is set to false, then Anaylyze recalculates all of the actions' propensities and then Propensity_Total.  If the Start() once again provides an invalid ActionID for the next action, then Global_Time_Current stays at its current value the while loop within Start starts over (ie we draw new random numbers for determining the next action and the time of the next action).
      */
     bool ActionID_IsValid_flag;
     
-    /**If ActionID_IsValid is set to false, then Analyze() recalculates every action's propensity and then Propensity_Total.  Just before recalculating all of the propensities, this flag is set to true, and Analyze() re-determines the ActionID of the next action.  If the chosen ActionID is still invalid after trying again, then the code sees that this flag is set to true and draws a different random number.
+    /**If ActionID_IsValid is set to false, then Start() recalculates every action's propensity and then Propensity_Total.  Just before recalculating all of the propensities, this flag is set to true, and Start() re-determines the ActionID of the next action.  If the chosen ActionID is still invalid after trying again, then the code sees that this flag is set to true and draws a different random number.
     */
     bool Retried_Calculating_Propensities_flag;
     
