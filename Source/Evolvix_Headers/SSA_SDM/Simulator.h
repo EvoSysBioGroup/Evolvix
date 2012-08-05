@@ -178,6 +178,29 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         void UpdatePropensities(uint64_t);
     
         void WriteToFile(std::ofstream&);
+    
+        
+        /** Called by Initialize().  This method creates and adds all of the necessary Parts and adds their pointers to Parts_Container.  It also initializes all of their PartIDs and initial values of Counter.  It does not yet handle lazy-update parts.
+        @param EvolvixModel__Parts_Container_rpar The Boost multi-index container that stores all of the Parts created by the parser.
+        @sa Part
+        @sa Part::PartID
+        @sa Part::Counter
+        @sa Part::LazyUpdate
+        */
+        void AddAllParts(EvolvixModel__Parts_Container_type&);
+    
+        /** Called by Initialize.  This method creates and adds all of the necessary Actions and adds their pointers to Actions_Container. It also initializes all of their ActionIDs, PropensityFunctions, PartsAffected_Containers, Stoichiometry_Containers, and DependentActions_ImmediateUpdate_ActionIDs_Containers.  
+        @param EvolvixModel__Actions_Container_rpar The Boost multi-index container that stores all of the Actions created by the parser.
+        @param EvolvixModel__Links_Actions_To_Parts_Container_rpar.  The Boost multi-index container that stores all of the Link_Action_To_Parts objects created by the parser.
+        @sa Action
+        @sa Action::ActionID
+        @sa Action::PropensityFunction
+        @sa Action::PartsAffected_Container
+        @sa Action::Stoichiometry_Container
+        @sa Action::DependentActions_ImmediateUpdate_ActionIDs_Container
+        */
+        void AddAllActions(EvolvixModel__Actions_Container_type&,
+                           EvolvixModel__Links_Action_To_Part_Container_type&);
 };
 
 

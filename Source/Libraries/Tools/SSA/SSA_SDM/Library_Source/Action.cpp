@@ -73,12 +73,24 @@ double Action::UpdatePropensity() {
     return Propensity_Current - Propensity_Old;
 }
 
+void Action::Set_ActionID(uint64_t ActionID_vpar) {
+    ActionID = ActionID_vpar;
+}
+
 uint64_t Action::Get_ActionID() const {
     return ActionID;
 }
 
 double Action::Get_Propensity_Current() const {
     return Propensity_Current;
+}
+
+std::vector< boost::shared_ptr<Part> > Action::Get_PartsAffected() const {
+    return PartsAffected_Container;
+}
+
+std::vector<double> Action::Get_Stoichiometry() const {
+    return Stoichiometry_Container;
 }
 
 void Action::Add_DependentAction_ActionID_ImmediateUpdate(uint64_t ActionIDToAdd_vpar) {

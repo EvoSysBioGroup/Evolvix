@@ -84,12 +84,23 @@ class Action {
         uint64_t Get_ActionID() const;
     
         /**Returns Propensity_Current.
-        @return Propensity_Current, which is a double
+        @return Propensity_Current  It is a double.
         
         @sa Action::Propensity_Current
         */
         double Get_Propensity_Current() const;
-
+    
+        /**Returns the vector of shared pointers to all of the Parts affected by this Action.
+        @return Parts_Affected_Container It is of type std::vector<boost::shared_ptr<Part> >
+        @sa Action::Parts_Affected_Container
+        */
+        std::vector<boost::shared_ptr<Part> > Get_PartsAffected() const;
+    
+        /**Returns a vector of doubles that represents the Action's stoichiometry.
+        @return Stoichiometry_Container
+        @sa Action::Stoichiometry_Container
+        */
+        std::vector<double> Get_Stoichiometry() const;
     
         /** This method adds an ActionID of a dependent action to DependentActions_ActionIDs_ImmediateUpdate_Container.  It is used by Initialize() in Simulator to setup an action.  An 
             action should be added to its own set of dependent actions.

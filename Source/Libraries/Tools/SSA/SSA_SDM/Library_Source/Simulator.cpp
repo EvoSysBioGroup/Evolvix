@@ -20,24 +20,17 @@ Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Unif
 
 Simulator::~Simulator() {}
 
+
+//we assume that the PartIDs and ActionIDs are in the correct order (0...n) in their respective multi-index containers
+//not only are they in the correct order, starting with 0, the IDs must not skip numbers
 void Simulator::Initialize(Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
+    //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
+    AddAllParts(Evolvix_Parsed_Model_rpar.Parts);
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
+    AddAllActions(Evolvix_Parsed_Model_rpar.Actions, 
+                  Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
     
     
     
@@ -362,3 +355,104 @@ void Simulator::WriteToFile(std::ofstream& DataFile_ostream_rpar) {
     }
     DataFile_ostream_rpar << std::setprecision(16) <<Time_Global_Current << "\n";
 }
+
+void Simulator::AddAllParts(EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
+    
+    Parts_ByID_type& Parts_ByID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
+    
+    for(EvolvixModel__Parts_Container_type::iterator CurrentPart_Iterator = Parts_ByID_ref.begin(); 
+        CurrentPart_Iterator != Parts_ByID_ref.end(); 
+        CurrentPart_Iterator++) {
+        
+        Parts_Container.push_back(boost::shared_ptr<Part>(new Part));
+        Parts_Container.back()->Set_PartID((*CurrentPart_Iterator).PartID);
+        Parts_Container.back()->Set_Counter((*CurrentPart_Iterator).Count_Global_Current);
+    }
+}
+
+void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
+                                  EvolvixModel__Actions_Container_rpar, 
+                              EvolvixModel__Links_Action_To_Part_Container_type&EvolvixModel__Links_Action_To_Part_Container_rpar) {
+    //these are all created to avoid constantly creating them during some for loops
+    Action Current_SDM_Action;
+    Action Current_Possibly_Dependent_SDM_Action;
+    uint64_t Current_PartAffectedID;
+    
+    //first we create all of the Actions and then add their pointers to Actions_Container
+    //then we initialize their ActionIDs and PropensityFunctions
+    Actions_ByID_type& Actions_ByID_ref = EvolvixModel__Actions_Container_rpar.get<0>();
+    
+    for(EvolvixModel__Actions_Container_type::iterator CurrentAction_Iterator = Actions_ByID_ref.begin();
+        CurrentAction_Iterator != Actions_ByID_ref.end();
+        CurrentAction_Iterator++) {
+        
+        Actions_Container.push_back(boost::shared_ptr<Action>(new Action));
+        Actions_Container.back()->Set_ActionID((*CurrentAction_Iterator).ActionID);
+        
+        mu::Parser CurrentParser;
+        CurrentParser.SetExpr((*CurrentAction_Iterator).Law_MathFormula_AdaptedForThisAction);
+        Actions_Container.back()->Set_PropensityFunction(CurrentParser);
+    }
+    
+    
+    
+    //now we initialize thenPartsAffected_Container and Stoichiometry_Container for every action
+    Links_Action_To_Part_ByLinkID_type& Links_Action_To_Part_ByID_ref = EvolvixModel__Links_Action_To_Part_Container_rpar.get<0>();
+    
+    for(EvolvixModel__Links_Action_To_Part_Container_type::iterator CurrentLink_Iterator = Links_Action_To_Part_ByID_ref.begin();
+        CurrentLink_Iterator != Links_Action_To_Part_ByID_ref.end();
+        CurrentLink_Iterator++) {
+        
+        //We don't process the link if the sign is 0
+        if((*CurrentLink_Iterator).Stoichiometry_Sign != 0) {
+            Current_SDM_Action = *Actions_Container[(*CurrentLink_Iterator).ActionID];
+            
+            Current_SDM_Action.Add_PartAffected(Parts_Container[(*CurrentLink_Iterator).PartID]);
+            
+            if((*CurrentLink_Iterator).Stoichiometry_Sign > 0) {
+                Current_SDM_Action.Add_Stoichiometry((*CurrentLink_Iterator).Stoichiometry_Magnitude);
+            } else {
+                Current_SDM_Action.Add_Stoichiometry(-(*CurrentLink_Iterator).Stoichiometry_Magnitude);
+            }
+        }
+    }
+    
+    //Also need to construct the list of dependent actions for each action can do this by finding every action that uses a part affected by the action we are constructing the list for.  We can keep track of which actions are already added to the list by using a bitset as flags.  We flip the bit at the index corresponding to the ActionID of the dependent Action.  If a bit is 1, then it's in the list.  If it's 0, then it's not currently in the list.  After going through every action for an affected part, we reset all the bits back to 0.
+    boost::dynamic_bitset<> AddedDependentActions_Flags_Container;
+    AddedDependentActions_Flags_Container.resize(Actions_Container.size());
+    
+    //this for loop goes through every Action in Actions_Container
+    for(uint64_t Current_ActionID = 0; 
+        Current_ActionID < Actions_Container.size(); 
+        Current_ActionID++) {
+        
+        Current_SDM_Action = *Actions_Container[Current_ActionID];
+        
+        //this for loop goes through every Part in Parts_Affected within Current_SDM_Action
+        for(uint64_t Current_PartAffected_Index = 0; 
+            Current_PartAffected_Index < Current_SDM_Action.Get_PartsAffected().size(); 
+            Current_PartAffected_Index++) {
+            
+            Current_PartAffectedID = (*Current_SDM_Action.Get_PartsAffected()[Current_PartAffected_Index]).Get_PartID();
+            
+            //now we find every Action in with a link to Current_PartAffectedID
+            //this for loop goes through every Action with a link to Current_PartAffectedID
+            //we only add the Action to the list of dependent actions if the link's stoichiometry sign is -1 or 0.
+            
+            
+            
+            
+            
+        }
+    }
+    
+    
+    
+}
+
+
+
+
+
+
+

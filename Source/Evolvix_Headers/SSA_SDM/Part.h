@@ -57,6 +57,18 @@ class Part {
         */
         void AddToCounter(double, PropensitiesToUpdate_stack_type&, LazyUpdateFlags_type&, bool&);
     
+        /**Sets the value of PartID
+        @param PartID_vpar The value that PartID will be set to.  It must be a non-negative integer of type uint64_t.
+        @sa Part::PartID;
+        */
+        void Set_PartID(uint64_t);
+    
+        /**Returns the value of PartID.
+        @return PartID It is of type uint64_t.
+        @sa Part::PartID
+        */
+        uint64_t Get_PartID() const;
+    
         /** Sets the value of the counter.
         @param Counter_vpar The value the counter will be set to.  It must be an integer-
             valued double.
@@ -87,6 +99,10 @@ class Part {
     double Get_RelativeTolerance();
     
     private:
+        /**Unique ID for the Part.  It must be a non-negative integer.
+        */
+        uint64_t PartID;
+        
         /** Counter stores the current count of the part.  For example, if the part is water, it would store the number of water molecules.  Counter is a double for optimization purposes, but it should always be an integer.
         */
         double Counter;

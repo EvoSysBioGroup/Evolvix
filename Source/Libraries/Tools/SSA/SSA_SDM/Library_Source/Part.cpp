@@ -8,6 +8,7 @@
 
 #include "Part.h"
 Part::Part() {
+    PartID = -1;
     LazyUpdate = false;
     LazyUpdate_RelativeTolerance = 0;
     Counter = 0;
@@ -45,6 +46,14 @@ void Part::AddToCounter(double NumberToAdd_vpar, PropensitiesToUpdate_stack_type
             }
         }
     }
+}
+
+void Part::Set_PartID(uint64_t PartID_vpar) {
+    PartID = PartID_vpar;
+}
+
+uint64_t Part::Get_PartID() const {
+    return PartID;
 }
 
 void Part::Set_Counter(double Counter_vpar) {
