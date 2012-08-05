@@ -13,6 +13,9 @@ extern "C" {
 #endif
 
 
+// defs that need to be made somehwere
+typedef int Error_ID; /// the result returned is an error code... TODO: find a more permanent error handling for whatever goes wrong while parsing...
+///  - Error_ID gives a status that can easily be tranlated into a registered error message.
 
 
 
@@ -31,8 +34,10 @@ extern "C" {
 ///
 /// Function calls needed:
 ///  - Move__Law__Data_From_ANTLR_To_Boost ()  
+/// Return value
+///  - Error_ID gives a status that can easily be tranlated into a registered error message.
 ///
-int  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
+Error_ID  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
     char *     Evolvix_Law_UserIndex___cstring_mod_ptr_rpar             , //  Evolvix_Law_UserIndex___cstring_mod_ptr ,  
     char *     Evolvix_Law_UserName___cstring_mod_ptr_rpar              , //  Evolvix_Law_UserName___cstring_mod_ptr ,  
     char *     Evolvix_LawType_UserIndex___cstring_mod_ptr_rpar         , //  Evolvix_LawType_UserIndex___cstring_mod_ptr ,  

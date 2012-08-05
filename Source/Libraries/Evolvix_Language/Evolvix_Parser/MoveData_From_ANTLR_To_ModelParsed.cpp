@@ -10,8 +10,16 @@
 #include "Evolvix_Parsed_Model.h"
 
 
-extern eModel_parsed_in_BOOST    eModel_parsed_in_BOOST_singleton__go ;  
+// ultimately this needs to be in a better location, but I need to get started. 
+//           was       extern eModel_parsed_in_BOOST    eModel_parsed_in_BOOST_singleton__go ;  
+// cleaner solution:
+// 1) Whoever calls antlr needs to create a model object
+// 2) Pass a pointer to that model to antlr ??? how??? (or have antlr init code call a function that retunrs this pointer, but that would be global....?)
+// 3) Then pass on that pointer each time one of the functions below is called...
+Evolvix_Model_Parsed Evolvix_Model_Parsed_global;
 
+
+// TODO: add our name spaces properly...
 using namespace std;
 
 
@@ -43,6 +51,82 @@ int  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
     char *     Evolvix_Law_MathFormula___cstring_mod_ptr_rpar             //  $law_math_formula.text->chars,   // Evolvix_Law_MathFormula___cstring_mod_ptr 
 )
 {
+
+//////////// adapt the following code...that looped over the old index structures.../////////
+
+  // 1) Get new Internal_ID by incrementing the last ID (= highest ID) in the container by 1
+    
+    // build tag_index
+    const ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type &
+            Internal_ID_part_definition__tag_index  = 
+            eModel_parsed_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
+    
+    ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
+            Iterator_start_at_begin_lo = 
+            Internal_ID_part_definition__tag_index.begin(); 
+    
+    ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
+            Iterator_start_at_end_lo = 
+            Internal_ID_part_definition__tag_index.end(); 
+    
+    
+    
+    
+    long count_instance_lolng  = -111111111 ;  // dummy value to help recognize errors
+    
+    if (Iterator_start_at_begin_lo == Iterator_start_at_end_lo ) { 
+        // the container is empty and accessing the ID of the element 
+        // before the last one would access a pointer into nowhere
+        
+        count_instance_lolng = 1; 
+        
+    } else {
+        
+        --Iterator_start_at_end_lo; // get the last entry before the "end" marker. 
+        // DANGEROUS LEADS TO BAD EXCESS if container is empty
+        
+        count_instance_lolng = Iterator_start_at_end_lo->Internal_ID_part_definition__polng + 1  ; 
+        
+        
+    };
+    
+    
+    
+    // 2) Attempting an insert with a new Internal_actionID and check if it worked.
+    
+    
+    // How to check if the insert of a unique element worked or not (element will not be added if it was non-unique in any index)
+    // see: http://boost.2283326.n4.nabble.com/multi-index-best-way-to-do-insert-or-replace-td2557347.html
+    // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
+    // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
+    pair< ee_model_part_definition_MultIndex::iterator, bool> Insert_was_successful_loboo =
+    eModel_parsed_in_BOOST_singleton__go.part_definition.insert( 
+              ee_model_part_definition(
+                        count_instance_lolng   , // long Internal_ID_part_definition__volng , 
+                        Model_partID_number__rpcha   , //   const std::string &Model_partID_number__vostr , 
+                        Model_partID_short_string__rpcha   , //   const std::string &Model_partID_short_string__vostr , 
+                        Model_part_SpeakingName_string__rpcha   , //   const std::string &Model_part_SpeakingName_string__vostr , 
+                        Model_part_Latex_string__rpcha   , //   const std::string &Model_part_Latex_string__vostr , 
+                        Model_locations_list_where_this_part_can_be_string__rpcha   , //   const std::string &Model_locations_list_where_this_part_can_be_string__vostr , 
+                        Model_modelIDs_list_defining_this_part_string__rpcha     //   const std::string &Model_modelIDs_list_defining_this_part_string__vostr  
+               ) 
+    ) ; // end of insert 
+    
+    
+    if( Insert_was_successful_loboo.second == false ) { 
+        
+        cout    << "*** Warning: part_definition internal: " << count_instance_lolng  << " ID#: "
+                    << Model_partID_number__rpcha << " ID$: " << Model_partID_short_string__rpcha      << " exists already.\n" ;
+        return 1;
+    } else {
+        // cout    << "insert worked"   << Insert_was_successful_loboo.second      << "\n" ;
+        return 0;
+    }
+    
+
+
+
+
 
 }; // end of Move__Law__Data_From_ANTLR_To_Boost
 
@@ -109,6 +193,21 @@ int Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost ( //  must re
     char *    Evolvix_Action_Forward_UserName___cstring_mod_ptr_rpar        //  Evolvix_Action_Forward_UserName___cstring_mod_ptr    
 )
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }; // end of Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost
 
