@@ -1,6 +1,6 @@
 
 
-# Loewe 2012-07-29 CMakeList.txt file for producing the evolvix library - test files
+# Loewe 2012-08-05 CMakeList.txt file for producing the evolvix library - test files
 
 
 cmake_minimum_required (VERSION 2.8) 
@@ -48,7 +48,7 @@ include_directories (/usr/include/sys/)
 # define set of sources
 set ( Evolvix_Parser_Library_test_sources 
 ./main.cpp
-./Evolvix_Model_Parsed_type.cpp
+./Evolvix_Model_Parsed.cpp
 )
 
 # ../Evolvix_Parser//ANTLR/output/Evolvix_LanguageParser.h
@@ -59,7 +59,7 @@ set ( Evolvix_Parser_Library_test_sources
 # "${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/MoveData_From_ANTLR_To_ModelParsed.h"
 # ../Evolvix_Parser//ANTLR_call_to_start_parsing.c
 # "${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/ANTLR_call_to_start_parsing.h"
-# "${RootDir}/Source/Evolvix_Headers/Evolvix_Parsed_Model_type.h"
+# "${RootDir}/Source/Evolvix_Headers/Evolvix_Parsed_Model.h"
 
 
 # Add executable called "Evolvix_Parser_Library_test" that is built from the source files 

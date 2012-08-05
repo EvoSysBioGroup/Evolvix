@@ -1,6 +1,7 @@
 
 
 # Loewe 2012-07-29 CMakeList.txt file for producing Evolvix_Library
+# Loewe 2012-08-05 adjusted name of Evolvix_Parsed_Model.h
 
 set(RootDir "../../../..") # Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
 
@@ -56,7 +57,7 @@ set ( Evolvix_Parser_Library_sources
 "${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/MoveData_From_ANTLR_To_ModelParsed.h"
 ./ANTLR_call_to_start_parsing.c
 "${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/ANTLR_call_to_start_parsing.h"
-"${RootDir}/Source/Evolvix_Headers/Evolvix_Parsed_Model_type.h"
+"${RootDir}/Source/Evolvix_Headers/Evolvix_Parsed_Model.h"
 )
 
 # not needed files
