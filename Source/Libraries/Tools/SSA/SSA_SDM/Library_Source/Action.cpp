@@ -27,10 +27,6 @@ Action::Action() : ActionID(-1) {
     Propensity_Current = 0;
 }
 
-Action::Action(uint64_t ActionID_vpar) : ActionID(ActionID_vpar) {
-    Propensity_Current = 0;
-}
-
 Action::~Action() {}
 
 void Action::Execute(PropensitiesToUpdate_stack_type& PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_type& LazyUpdateFlags_rpar, bool& LazyUpdateOccurred_flag_rpar) {

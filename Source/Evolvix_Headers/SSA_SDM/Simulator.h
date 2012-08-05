@@ -46,8 +46,10 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         virtual ~Simulator();
     
         /** The purpose Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), the specific analyzers are ready to start analyzing. It should set up the Actions, Parts, and all parameters.  Any errors encountered during setup must be written to a log and the user should be told where to find info about the error.
+        @param Evolvix_Parsed_Model_rpar An Evolvix_Parsed_Model object that was constructed by the parser.
+        @sa Evolvix_Parsed_Model
         */
-        virtual void Initialize();
+        virtual void Initialize(Evolvix_Parsed_Model&);
     
         /** Analyze() carries out the sorting direct method with lazy update.  The general idea of the algorithm can be summarized in three steps.
             1) Find out which action occurs next

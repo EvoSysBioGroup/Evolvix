@@ -20,7 +20,28 @@ Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Unif
 
 Simulator::~Simulator() {}
 
-void Simulator::Initialize() {
+void Simulator::Initialize(Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 /*
     //TEN ACTIONS
     boost::shared_ptr<Action> action0_ptr(new Action);

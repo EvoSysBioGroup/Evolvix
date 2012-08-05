@@ -31,22 +31,10 @@
 
 class Action {
     public:
-        /** Non-default assignment operator.  Required by the compiler due to the constant 
-            ActionID.
-        @param The action to be copied/assigned.
-        */
-        Action& operator=(Action&);
-    
-        /** Sets all of the data members to default values.  All of the actual initialization of the data members to their proper values is done by the Initialize() method in Simulator with the help of the setters within this class.
-        @sa Simulator::Initialize()
-        */
-        Action();
-        
-        /** Non-default constructor that accepts a parameter for ActionID.
-        @param ActionID_vpar The action's ActionID is set to the value of this parameter.
+        /** The default constructor for the class Action.  The ActionID should be immediately set to the correct value.  The default value of ActionID is 0.
         @sa Action::ActionID
         */
-        Action(uint64_t);
+        Action();
     
         /** The destructor does not have to do anything, because all of the dynamically allocated memory within this class is handled by Boost shared_ptrs.
         */
@@ -123,9 +111,15 @@ class Action {
         @param PartPtrToAdd_vpar The Boost shared_ptr to be added to PartsAffected.  It is 
             passed by value.
         @sa Part
-        @sa Stoichiometry
+        @sa Action::Stoichiometry_Container
         */
         void Add_PartAffected(boost::shared_ptr<Part>);
+    
+        /**Sets the ActionID of an Action.  The ActionID should not be altered except when first initializing an Action.
+        @param ActionID_vpar The value that ActionID will be set to.
+        @sa Action::ActionID
+        */
+        void Set_ActionID(uint64_t ActionID_vpar);
     
         /** Sets the muParser object used to calculate propensity.  UpdatePropensity() uses the muParser object to update the propensity based on the parsed expression.
         @param MuParser_vpar The muParser object that stores the part expression used to calculate the propensity.
@@ -146,7 +140,7 @@ class Action {
         @sa Simulator::Actions_Container
         @sa Action::AssignActionID()
         */
-        const uint64_t ActionID;
+        uint64_t ActionID;
     
         /** Contains the action IDs of all the actions whose propensities depend on parts either consumed or produced by this action.  If an action depends on a lazy-update part consumed orproduced by this action and it does not depend on any immediate update parts consumed or produced by this action, then the lazy-update-dependent action's ID is not contained in this vector.  In other words, this vector only contains the action ID's whose propensities need to be updated immediately.  An action should be added to its own set of dependent 
         actions.

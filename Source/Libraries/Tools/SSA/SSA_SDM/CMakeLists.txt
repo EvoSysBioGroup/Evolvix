@@ -5,13 +5,12 @@ set(Root_Dir "${CMAKE_CURRENT_SOURCE_DIR}/../../../../..")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-message("${CMAKE_CURRENT_BINARY_DIR}")
 file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/")
 
 project(SSA_SDM)
 
 
-#Includes= all the headers
+#Include all the headers
 include_directories("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_50_0/")
 include_directories("${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include")
 include_directories("${Root_Dir}/Source/Evolvix_Headers/SSA_SDM")
@@ -20,7 +19,9 @@ include_directories("${Root_Dir}/Source/Evolvix_Headers/")
 
 #Gather all the header files for the SDM library
 file(GLOB SDM_Headers "${Root_Dir}/Source/Evolvix_Headers/SSA_SDM/*.h")
-file(GLOB Generator_and_Analyzer_Abstract_Headers "${Root_Dir}/Source/Evolvix_Headers/Generator_and_Analyzer_Abstract.h")
+set(Generator_and_Analyzer_Abstract_Header "${Root_Dir}/Source/Evolvix_Headers/Generator_and_Analyzer_Abstract.h")
+set(Evolvix_Parsed_Model_Header "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Parsed_Model.h")
+
 
 
 #Gather all the .cpp files for the SDM Library
@@ -29,7 +30,8 @@ file(GLOB SDM_CPP_FILES "./Library_Source/*.cpp")
 
 #Construct the library
 add_library(Sorting_Direct_Method STATIC ${SDM_Headers} 
-	${Generator_and_Analyzer_Abstract_Headers} ${SDM_CPP_FILES})
+	${Generator_and_Analyzer_Abstract_Header} ${SDM_CPP_FILES} 
+	${Evolvix_Parsed_Model_Header})
 
 #Link the muParser library to the SDM library
 
