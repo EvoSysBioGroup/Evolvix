@@ -9,6 +9,8 @@
 #include "Simulator.h"
 
 Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Uniform_Distribution) {
+    Time_Global_Current = 0;
+    
     //if we create two or more Simulator objects with a second of each other, then they might have the same seed.  How we handle seeding needs to take into 
     //account how often we create Simulator objects.
     MersenneGenerator.seed((int)time(0));
@@ -31,6 +33,25 @@ void Simulator::Initialize(Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
     //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
     AddAllActions(Evolvix_Parsed_Model_rpar.Actions, 
                   Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
+    
+    Evolvix_Parsed_Model_rpar.
+    
+    
+    
+    
+    //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
+    for(int i = 0; i < Actions_Container.size(); i++) {
+        SortedActionIDs_Container.push_back(i);
+        Actions_Container[i]->UpdatePropensity();
+    }  
+    
+    //the last thing done should be to update Propensity_Total
+    for(int i = 0; i < Actions_Container.size(); i++) {
+        Propensity_Total += Actions_Container[i]->Get_Propensity_Current();
+    }
+ 
+    
+    //will need to add more code here once we work in lazy updating
     
     
     
@@ -196,16 +217,6 @@ void Simulator::Initialize(Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
     Actions_Container[1]->Add_DependentAction_ActionID_ImmediateUpdate(0);
     Actions_Container[1]->Add_DependentAction_ActionID_ImmediateUpdate(1);
 */    
-    for(int i = 0; i < Actions_Container.size(); i++) {
-        SortedActionIDs_Container.push_back(i);
-        Actions_Container[i]->UpdatePropensity();
-    }  
-     /*
-    //the last thing done should be to update Propensity_Total
-    for(int i = 0; i < Actions_Container.size(); i++) {
-        Propensity_Total += Actions_Container[i]->Get_Propensity_Current();
-    }
-    */
 }
 
 void Simulator::Start() {
@@ -365,8 +376,8 @@ void Simulator::AddAllParts(EvolvixModel__Parts_Container_type& EvolvixModel__Pa
         CurrentPart_Iterator++) {
         
         Parts_Container.push_back(boost::shared_ptr<Part>(new Part));
-        Parts_Container.back()->Set_PartID((*CurrentPart_Iterator).PartID);
-        Parts_Container.back()->Set_Counter((*CurrentPart_Iterator).Count_Global_Current);
+        Parts_Container.back()->Set_PartID(CurrentPart_Iterator->PartID);
+        Parts_Container.back()->Set_Counter(CurrentPart_Iterator->Count_Global_Current);
     }
 }
 
@@ -374,8 +385,6 @@ void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
                                   EvolvixModel__Actions_Container_rpar, 
                               EvolvixModel__Links_Action_To_Part_Container_type&EvolvixModel__Links_Action_To_Part_Container_rpar) {
     //these are all created to avoid constantly creating them during some for loops
-    Action Current_SDM_Action;
-    Action Current_Possibly_Dependent_SDM_Action;
     uint64_t Current_PartAffectedID;
     
     //first we create all of the Actions and then add their pointers to Actions_Container
@@ -387,10 +396,10 @@ void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
         CurrentAction_Iterator++) {
         
         Actions_Container.push_back(boost::shared_ptr<Action>(new Action));
-        Actions_Container.back()->Set_ActionID((*CurrentAction_Iterator).ActionID);
+        Actions_Container.back()->Set_ActionID(CurrentAction_Iterator->ActionID);
         
         mu::Parser CurrentParser;
-        CurrentParser.SetExpr((*CurrentAction_Iterator).Law_MathFormula_AdaptedForThisAction);
+        CurrentParser.SetExpr(CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction);
         Actions_Container.back()->Set_PropensityFunction(CurrentParser);
     }
     
@@ -399,23 +408,29 @@ void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
     //now we initialize thenPartsAffected_Container and Stoichiometry_Container for every action
     Links_Action_To_Part_ByLinkID_type& Links_Action_To_Part_ByID_ref = EvolvixModel__Links_Action_To_Part_Container_rpar.get<0>();
     
+    //We initialize Current_SDM_Action because it will be used throughout the rest of the method
+    //There is nothing special about initializing it to refer to *Actions_Container[0], just had to initialize it to something
+    //It is initialized here because it is used within the following for loop.  Furthermore, at this point in the function, Actions_Container should have at least 1 entry.
+    Action& Current_SDM_Action = *Actions_Container[0];
     for(EvolvixModel__Links_Action_To_Part_Container_type::iterator CurrentLink_Iterator = Links_Action_To_Part_ByID_ref.begin();
         CurrentLink_Iterator != Links_Action_To_Part_ByID_ref.end();
         CurrentLink_Iterator++) {
         
         //We don't process the link if the sign is 0
-        if((*CurrentLink_Iterator).Stoichiometry_Sign != 0) {
-            Current_SDM_Action = *Actions_Container[(*CurrentLink_Iterator).ActionID];
+        if(CurrentLink_Iterator->Stoichiometry_Sign != 0) {
+            Current_SDM_Action = *Actions_Container[CurrentLink_Iterator->ActionID];
             
-            Current_SDM_Action.Add_PartAffected(Parts_Container[(*CurrentLink_Iterator).PartID]);
+            Current_SDM_Action.Add_PartAffected(Parts_Container[CurrentLink_Iterator->PartID]);
             
-            if((*CurrentLink_Iterator).Stoichiometry_Sign > 0) {
-                Current_SDM_Action.Add_Stoichiometry((*CurrentLink_Iterator).Stoichiometry_Magnitude);
+            if(CurrentLink_Iterator->Stoichiometry_Sign > 0) {
+                Current_SDM_Action.Add_Stoichiometry(CurrentLink_Iterator->Stoichiometry_Magnitude);
             } else {
-                Current_SDM_Action.Add_Stoichiometry(-(*CurrentLink_Iterator).Stoichiometry_Magnitude);
+                Current_SDM_Action.Add_Stoichiometry(-(CurrentLink_Iterator->Stoichiometry_Magnitude));
             }
         }
     }
+    
+    
     
     //Also need to construct the list of dependent actions for each action can do this by finding every action that uses a part affected by the action we are constructing the list for.  We can keep track of which actions are already added to the list by using a bitset as flags.  We flip the bit at the index corresponding to the ActionID of the dependent Action.  If a bit is 1, then it's in the list.  If it's 0, then it's not currently in the list.  After going through every action for an affected part, we reset all the bits back to 0.
     boost::dynamic_bitset<> AddedDependentActions_Flags_Container;
@@ -433,20 +448,25 @@ void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
             Current_PartAffected_Index < Current_SDM_Action.Get_PartsAffected().size(); 
             Current_PartAffected_Index++) {
             
-            Current_PartAffectedID = (*Current_SDM_Action.Get_PartsAffected()[Current_PartAffected_Index]).Get_PartID();
+            Current_PartAffectedID = Current_SDM_Action.Get_PartsAffected()[Current_PartAffected_Index]->Get_PartID();
             
             //now we find every Action in with a link to Current_PartAffectedID
             //this for loop goes through every Action with a link to Current_PartAffectedID
             //we only add the Action to the list of dependent actions if the link's stoichiometry sign is -1 or 0.
-            
-            
-            
-            
-            
+            std::pair<EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type::iterator, 
+                EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type::iterator>
+                First_And_Last_Links_Iterators = 
+                EvolvixModel__Links_Action_To_Part_Container_rpar.get<2>().equal_range(Current_PartAffectedID);
+            for(;
+                First_And_Last_Links_Iterators.first != First_And_Last_Links_Iterators.second; 
+                First_And_Last_Links_Iterators.first++) {
+                
+                if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 1) {
+                    Current_SDM_Action.Add_DependentAction_ActionID_ImmediateUpdate(First_And_Last_Links_Iterators.first->ActionID);
+                }
+            }
         }
     }
-    
-    
     
 }
 
