@@ -25,6 +25,7 @@ using namespace std;
 
  
 
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///
@@ -40,8 +41,10 @@ using namespace std;
 ///
 /// Function calls needed:
 ///  - Move__Law__Data_From_ANTLR_To_Boost ()  
+/// Return value
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
 ///
-int  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
+Error_ID  Move__Law__Data_From_ANTLR_To_Boost (  
     char *     Evolvix_Law_UserIndex___cstring_mod_ptr_rpar             , //  Evolvix_Law_UserIndex___cstring_mod_ptr ,  
     char *     Evolvix_Law_UserName___cstring_mod_ptr_rpar              , //  Evolvix_Law_UserName___cstring_mod_ptr ,  
     char *     Evolvix_LawType_UserIndex___cstring_mod_ptr_rpar         , //  Evolvix_LawType_UserIndex___cstring_mod_ptr ,  
@@ -52,76 +55,209 @@ int  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
 )
 {
 
-//////////// adapt the following code...that looped over the old index structures.../////////
+    /// Overview of function:
+    /// 1) Get new Law_ID by incrementing the last Law_ID (= highest ID) in the MultiIndex container by +1
+    /// 2) Attempt an insert with the new Law_ID and check if it worked.
 
-  // 1) Get new Internal_ID by incrementing the last ID (= highest ID) in the container by 1
-    
-    // build tag_index
-    const ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type &
-            Internal_ID_part_definition__tag_index  = 
-            eModel_parsed_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
-    
-    ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
-            Iterator_start_at_begin_lo = 
-            Internal_ID_part_definition__tag_index.begin(); 
-    
-    ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
-            Iterator_start_at_end_lo = 
-            Internal_ID_part_definition__tag_index.end(); 
-    
-    
-    
-    
-    long count_instance_lolng  = -111111111 ;  // dummy value to help recognize errors
-    
-    if (Iterator_start_at_begin_lo == Iterator_start_at_end_lo ) { 
-        // the container is empty and accessing the ID of the element 
-        // before the last one would access a pointer into nowhere
+
+    // 1) Get new Law_ID by incrementing the last Law_ID (= highest ID) in the MultiIndex container by +1
+
+
+        // Prepare for looping over all elements in a MultiIndex container requires 
+        // the following sequence of 3 steps that define (A) the index, (B) the first and (C) the last element
+        // the spacing of various C++ syntax elements may look peculiar, as the code below is optimized for quick adaptation to other loops
         
-        count_instance_lolng = 1; 
+        // (A) define index
+        const   
+        EvolvixModel__LawsDefined__ContainerMultiIndex   ::index<   EvolvixModel__Law_ID__tag   >::type 
+            &   EvolvixModel__Law_ID__index    
+            =   Evolvix_Model_Parsed_global   .   Laws   .get<      EvolvixModel__Law_ID__tag   >(); 
         
-    } else {
+        // (B) define first element of container
+        EvolvixModel__LawsDefined__ContainerMultiIndex   ::index<   EvolvixModel__Law_ID__tag   >::type::iterator 
+                First_Element_Iterator_EvolvixModel__Law_ID__index                              // the first element
+            =   EvolvixModel__Law_ID__index   .begin(); 
         
-        --Iterator_start_at_end_lo; // get the last entry before the "end" marker. 
-        // DANGEROUS LEADS TO BAD EXCESS if container is empty
+        // (C) define last element of container
+        EvolvixModel__LawsDefined__ContainerMultiIndex   ::index<   EvolvixModel__Law_ID__tag   >::type::iterator 
+                Last_Element_PlusOne_EndMarker_Iterator_EvolvixModel__Law_ID__index             // the end marker (= 1 beyond last element)
+            =   EvolvixModel__Law_ID__index   .end(); 
         
-        count_instance_lolng = Iterator_start_at_end_lo->Internal_ID_part_definition__polng + 1  ; 
+    
+    
+                                            // Delete eventually, once code works properly...
+                                            //   the following structure defines what is needed to construct the iterators for Laws (2012) from Parts (2011)
+                                            //                              const 
+                                            //    1.            ee_model_part_definition_MultIndex   ::=======     EvolvixModel__LawsDefined__ContainerMultiIndex
+                                            //                            ::index<
+                                            //    2.            Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
+                                            //                            >::type &
+                                            //    3.            Internal_ID_part_definition__tag_index  =       ::=======     EvolvixModel__Law_ID__index
+                                            //            eModel_parsed_in_BOOST_singleton__go   ::=======     
+                                            //                            .
+                                            //    4.                part_definition   ::=======                 Laws
+                                            //                            .get<
+                                            //    2.            Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
+                                            //                
+                                            //                            >(); 
+                                            //        //    
+                                            //    1.             ee_model_part_definition_MultIndex   ::=======     EvolvixModel__LawsDefined__ContainerMultiIndex
+                                            //                            ::index<
+                                            //    2.          Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
+                                            //                            >::type::iterator 
+                                            //    5.                   Iterator_start_at_begin_lo =    ::=======     First_Element_Iterator_EvolvixModel__Law_ID__index
+                                            //    3.           Internal_ID_part_definition__tag_index   ::=======     EvolvixModel__Law_ID__index
+                                            //                            .begin(); 
+                                            //        //    
+                                            //    1.              ee_model_part_definition_MultIndex   ::=======     EvolvixModel__LawsDefined__ContainerMultiIndex
+                                            //                            ::index<
+                                            //    2.            Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
+                                            //                            >::type::iterator 
+                                            //    6.                   Iterator_start_at_end_lo =    ::=======     Last_Element_PlusOne_EndMarker_Iterator_EvolvixModel__Law_ID__index
+                                            //    3.           Internal_ID_part_definition__tag_index   ::=======     EvolvixModel__Law_ID__index
+                                            //                            .end(); 
+
+    
+    
+    
+        
+        // Get the new ID (last existing one + 1)
+        // 
+        long Law_ID__New;    
+        if (    First_Element_Iterator_EvolvixModel__Law_ID__index      == 
+                Last_Element_PlusOne_EndMarker_Iterator_EvolvixModel__Law_ID__index 
+        ) { 
+            // The container is empty and accessing the ID of the element 
+            // before the last one would access a pointer into nowhere.
+            // The first "Element_ID" in MultiIndex containers starts with 1.
+            //
+            Law_ID__New = 1; 
+            
+        } else {
+            // The container is not empty. Find the last "Element_ID" and increment by 1 to define next ID
+            
+            // Get the last entry before the "end" marker. This is DANGEROUS as it LEADS TO BAD EXCESS if container is empty.
+            --Last_Element_PlusOne_EndMarker_Iterator_EvolvixModel__Law_ID__index;  
+            
+            Law_ID__New = 
+                Last_Element_PlusOne_EndMarker_Iterator_EvolvixModel__Law_ID__index->Law_ID   + 1 ; 
+        };
+    
+        long LawType_ID__Identified = 0; 
+    
+    
+    // 2) Attempt an insert with the Law_ID__New and check if it worked.
+    
+        // Attempt the insert
+        // How to check if the insert of a unique element worked or not (element will not be added if it was non-unique in any index)
+        // see: http://boost.2283326.n4.nabble.com/multi-index-best-way-to-do-insert-or-replace-td2557347.html
+        // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
+        // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
+        //
+        pair< EvolvixModel__LawsDefined__ContainerMultiIndex::iterator, bool> Insert_Was_Successful =
+            Evolvix_Model_Parsed_global   .   Laws   .insert( 
+                EvolvixModel__LawDefined(
+                                Law_ID__New ,             
+                                Evolvix_Law_UserIndex___cstring_mod_ptr_rpar ,   
+                                Evolvix_Law_UserName___cstring_mod_ptr_rpar ,     
+                        
+                                LawType_ID__Identified,
+                                Evolvix_LawType_UserIndex___cstring_mod_ptr_rpar,
+                                Evolvix_LawType_UserName___cstring_mod_ptr_rpar  ,
+                                    
+                                Evolvix_Law_InputParametersList___cstring_mod_ptr_rpar  ,
+                                Evolvix_Law_OutputType__cstring_mod_ptr_rpar ,
+                                Evolvix_Law_MathFormula___cstring_mod_ptr_rpar                 
+                        ) 
+        ) ; // end of insert 
         
         
-    };
-    
-    
-    
-    // 2) Attempting an insert with a new Internal_actionID and check if it worked.
-    
-    
-    // How to check if the insert of a unique element worked or not (element will not be added if it was non-unique in any index)
-    // see: http://boost.2283326.n4.nabble.com/multi-index-best-way-to-do-insert-or-replace-td2557347.html
-    // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
-    // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
-    pair< ee_model_part_definition_MultIndex::iterator, bool> Insert_was_successful_loboo =
-    eModel_parsed_in_BOOST_singleton__go.part_definition.insert( 
-              ee_model_part_definition(
-                        count_instance_lolng   , // long Internal_ID_part_definition__volng , 
-                        Model_partID_number__rpcha   , //   const std::string &Model_partID_number__vostr , 
-                        Model_partID_short_string__rpcha   , //   const std::string &Model_partID_short_string__vostr , 
-                        Model_part_SpeakingName_string__rpcha   , //   const std::string &Model_part_SpeakingName_string__vostr , 
-                        Model_part_Latex_string__rpcha   , //   const std::string &Model_part_Latex_string__vostr , 
-                        Model_locations_list_where_this_part_can_be_string__rpcha   , //   const std::string &Model_locations_list_where_this_part_can_be_string__vostr , 
-                        Model_modelIDs_list_defining_this_part_string__rpcha     //   const std::string &Model_modelIDs_list_defining_this_part_string__vostr  
-               ) 
-    ) ; // end of insert 
-    
-    
-    if( Insert_was_successful_loboo.second == false ) { 
-        
-        cout    << "*** Warning: part_definition internal: " << count_instance_lolng  << " ID#: "
-                    << Model_partID_number__rpcha << " ID$: " << Model_partID_short_string__rpcha      << " exists already.\n" ;
-        return 1;
-    } else {
-        // cout    << "insert worked"   << Insert_was_successful_loboo.second      << "\n" ;
-        return 0;
-    }
+        if( Insert_Was_Successful.second == false ) { 
+            
+            cout    << "*** Warning: Law_ID__New internal: " << Law_ID__New  << " ID#: "
+                        << Evolvix_Law_UserIndex___cstring_mod_ptr_rpar << " ID$: " << Evolvix_Law_UserName___cstring_mod_ptr_rpar      << " exists already.\n" ;
+            return -1000001;  // TODO this return number needs a proper Error_ID
+        } else {
+            // cout    << "Law_ID__New insert worked ="   << Insert_was_successful_loboo.second      << "\n" ;
+            return 0;
+        }
+
+
+
+
+
+
+                                    // The following code worked in 2011 with the structures then. Keep here to adapt to new 2012 structures.
+                                    
+                                    //    // 1) Get new Law_ID by incrementing the last Law_ID (= highest ID) in the MultiIndex container by +1
+                                    //
+                                    //    // build tag_index
+                                    //    const ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type &
+                                    //            Internal_ID_part_definition__tag_index  = 
+                                    //            eModel_parsed_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
+                                    //    
+                                    //    ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
+                                    //            Iterator_start_at_begin_lo = 
+                                    //            Internal_ID_part_definition__tag_index.begin(); 
+                                    //    
+                                    //    ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
+                                    //            Iterator_start_at_end_lo = 
+                                    //            Internal_ID_part_definition__tag_index.end(); 
+                                    //    
+                                    //    
+                                    //    
+                                    //    
+                                    //    long count_instance_lolng  = -111111111 ;  // dummy value to help recognize errors
+                                    //    
+                                    //    if (Iterator_start_at_begin_lo == Iterator_start_at_end_lo ) { 
+                                    //        // the container is empty and accessing the ID of the element 
+                                    //        // before the last one would access a pointer into nowhere
+                                    //        
+                                    //        count_instance_lolng = 1; 
+                                    //        
+                                    //    } else {
+                                    //        
+                                    //        --Iterator_start_at_end_lo; // get the last entry before the "end" marker. 
+                                    //        // DANGEROUS LEADS TO BAD EXCESS if container is empty
+                                    //        
+                                    //        count_instance_lolng = Iterator_start_at_end_lo->Internal_ID_part_definition__polng + 1  ; 
+                                    //        
+                                    //        
+                                    //    };
+                                    //    
+                                    //    
+                                    //    
+                                    //    // 2) Attempt an insert with the new Law_ID and check if it worked.
+                                    //
+                                    //    
+                                    //    
+                                    //    // How to check if the insert of a unique element worked or not (element will not be added if it was non-unique in any index)
+                                    //    // see: http://boost.2283326.n4.nabble.com/multi-index-best-way-to-do-insert-or-replace-td2557347.html
+                                    //    // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
+                                    //    // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
+                                    //    pair< ee_model_part_definition_MultIndex::iterator, bool> Insert_was_successful_loboo =
+                                    //    eModel_parsed_in_BOOST_singleton__go.part_definition.insert( 
+                                    //              ee_model_part_definition(
+                                    //                        count_instance_lolng   , // long Internal_ID_part_definition__volng , 
+                                    //                        Model_partID_number__rpcha   , //   const std::string &Model_partID_number__vostr , 
+                                    //                        Model_partID_short_string__rpcha   , //   const std::string &Model_partID_short_string__vostr , 
+                                    //                        Model_part_SpeakingName_string__rpcha   , //   const std::string &Model_part_SpeakingName_string__vostr , 
+                                    //                        Model_part_Latex_string__rpcha   , //   const std::string &Model_part_Latex_string__vostr , 
+                                    //                        Model_locations_list_where_this_part_can_be_string__rpcha   , //   const std::string &Model_locations_list_where_this_part_can_be_string__vostr , 
+                                    //                        Model_modelIDs_list_defining_this_part_string__rpcha     //   const std::string &Model_modelIDs_list_defining_this_part_string__vostr  
+                                    //               ) 
+                                    //    ) ; // end of insert 
+                                    //    
+                                    //    
+                                    //    if( Insert_was_successful_loboo.second == false ) { 
+                                    //        
+                                    //        cout    << "*** Warning: part_definition internal: " << count_instance_lolng  << " ID#: "
+                                    //                    << Model_partID_number__rpcha << " ID$: " << Model_partID_short_string__rpcha      << " exists already.\n" ;
+                                    //        return 1;
+                                    //    } else {
+                                    //        // cout    << "insert worked"   << Insert_was_successful_loboo.second      << "\n" ;
+                                    //        return 0;
+                                    //    }
     
 
 
@@ -136,14 +272,17 @@ int  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
 
 
 
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///
 /// Move Part
 ///
 /// Function calls needed:
 ///  - Move__Part_Explicit__Data_From_ANTLR_To_Boost ()  
+/// Return value
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
 ///
-int  Move__Part_Explicit__Data_From_ANTLR_To_Boost (  // returns Errors
+Error_ID   Move__Part_Explicit__Data_From_ANTLR_To_Boost ( 
     char *   Evolvix_Part_UserIndex___cstring_mod_ptr_rpar                       , //  Evolvix_Part_UserIndex___cstring_mod_ptr ,  
     char *   Evolvix_Part_UserName___cstring_mod_ptr_rpar                        , //  Evolvix_Part_UserName___cstring_mod_ptr ,  
     char *   Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar, //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr  ,  
@@ -155,6 +294,7 @@ int  Move__Part_Explicit__Data_From_ANTLR_To_Boost (  // returns Errors
     char *   Evolvix_Part_Count_Global_Current___cstring_mod_ptr_rpar              //  Evolvix_Part_Count_Global_Current___cstring_mod_ptr  
 )
 {
+         cout    << "**** not yet implemented!\n" ;
 
 }; // end of Move__Part_Explicit__Data_From_ANTLR_To_Boost
 
@@ -173,10 +313,10 @@ int  Move__Part_Explicit__Data_From_ANTLR_To_Boost (  // returns Errors
 /// Many function calls needed, as implicit parts and parameter definitions need to be moved too. Thus there is no
 ///  - Move__Action__Data_From_ANTLR_To_Boost
 /// since there is no point in the ANTLR code where all data is conveniently accessible. Instead the following calls do the work:
-///  - Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost ()  
-///  - Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost ()  
-///  - Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost ()  
-///  - Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost ()  
+///  1. Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost ()  
+///  2. Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost ()  
+///  3. Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost ()  
+///  4. Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost ()  
 /// 
 /// 
 /// 
@@ -184,74 +324,74 @@ int  Move__Part_Explicit__Data_From_ANTLR_To_Boost (  // returns Errors
 
 ////////// 
 /// Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (1)
+///  - Position in call sequence when parsing actions: (1)
 ///  - Must return correct Action_ID for the action that is being parsed, as ANTLR will need that info to register the rest of the action correctly
 ///    Action_ID is stored in ANTLR as   int Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod is used to store the result of this function
+/// Return value
+///  - Action_ID returns the globally unique positive Action_ID integer as defined by the MultiIndex structures to help create links to Parts faster.
+///    If the number is negative, it gives an Error status as a coded signed integer that can be tranlated easily into a registered error message.
 ///
-int Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost ( //  must return correct next ActionID
+Action_ID Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost (  
     char *    Evolvix_Action_Forward_UserIndex___cstring_mod_ptr_rpar     , //  Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
     char *    Evolvix_Action_Forward_UserName___cstring_mod_ptr_rpar        //  Evolvix_Action_Forward_UserName___cstring_mod_ptr    
 )
-{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{         cout    << "**** not yet implemented!\n" ;
 
 
 }; // end of Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost
 
 
 ////////// 
-/// Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (2)
-///  - Needed to combine a pair of <parameter>={counter} identifiers and adds them to the right place in Boost.
-///
-int  Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (  // returns Errors
-    char *    Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar   , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
-    char *    Evolvix_Part_Equation_Name_Generic___cstring_mod_ptr_rpar                //  $action_partcounter_to_parameter_assignment.text->chars
-)
-{
-
-}; // end of Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost
-
-
-////////// 
 /// Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (2)
+///  - Position in call sequence when parsing actions: (2)
 ///  - Needed to register an implicit part definition and add it to the right place in Boost.
 ///    This requires storing the link between action and part.
 /// 	- (1) register new part, (2) new link stores new Part_ID and current Action_ID   
+/// Return value
+///  - Part_ID returns the globally unique positive Part_ID integer as defined by the MultiIndex structures to help create links to parameters etc faster.
+///    If the number is negative, it gives an Error status as a coded signed integer that can be tranlated easily into a registered error message.
 ///
-int  Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost (  // returns Errors
-    char *     Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar      , //  Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
-    char *     Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar    , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr     ,
-    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr_rpar , //  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
-    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar             //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
+Part_ID Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost (  
+    Action_ID  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar       , //  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    char *     Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar             , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr     ,
+    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr_rpar          , //  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
+    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar                      //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
 )
-{
+{         cout    << "**** not yet implemented!\n" ;
+
 
 }; // end of Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost
+
+
+////////// 
+/// Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost
+///  - Position in call sequence when parsing actions: (3)
+///  - Needed to combine a pair of <parameter>={counter} identifiers and adds them to the right place in Boost.
+/// Return value
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
+///
+Error_ID  Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (   
+    Action_ID Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar      , //  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    Part_ID   Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar        , //  Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    char *    Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar            , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
+    char *    Evolvix_Part_Equation_Name_Generic___cstring_mod_ptr_rpar                         //  $action_partcounter_to_parameter_assignment.text->chars
+)
+{         cout    << "**** not yet implemented!\n" ;
+
+
+}; // end of Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost
+
 
 
 
 ////////// 
 /// Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (4 = at the end)
+///  - Position in call sequence when parsing actions: (4) = at the end
 ///  - Needed to move law and parts lists overviews and add them to the right place in Boost.
-///  - Returns errors (negative Error_ID, or 0 if there are no errors)
+/// Return value
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
 ///
-int  Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost (  // returns Errors
+Error_ID   Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost (   
                             // Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
                             // Evolvix_Action_Forward_UserName___cstring_mod_ptr ,  
     char *   Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr_rpar  , //  Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr , 
@@ -272,9 +412,16 @@ int  Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost (  // returns
                             // 	   $action_list_of_parts_modifying.text->chars ,  // Evolvix_Action_Reverse_Parts_List_Modifying___cstring_mod_ptr
                             // 	   $action_list_of_parts_consumed.text->chars    // Evolvix_Action_Reverse_Parts_List_Produced___cstring_mod_ptr
 )
-{
+{         cout    << "**** not yet implemented!\n" ;
+
 
 }; // end of Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost
+
+
+
+
+
+
 
 
 

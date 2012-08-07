@@ -13,10 +13,14 @@ extern "C" {
 #endif
 
 
-// defs that need to be made somehwere
-typedef int Error_ID; /// the result returned is an error code... TODO: find a more permanent error handling for whatever goes wrong while parsing...
-///  - Error_ID gives a status that can easily be tranlated into a registered error message.
+// TODO move this to an include file
+// defs that need to be made somehwere 
 
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
+typedef long Error_ID; /// the result returned is an error code... TODO: find a more permanent error handling for whatever goes wrong while parsing...
+
+typedef long Action_ID; /// return type to store result from MultiIndex searches
+typedef long Part_ID; /// return type to store result from MultiIndex searches
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -35,9 +39,9 @@ typedef int Error_ID; /// the result returned is an error code... TODO: find a m
 /// Function calls needed:
 ///  - Move__Law__Data_From_ANTLR_To_Boost ()  
 /// Return value
-///  - Error_ID gives a status that can easily be tranlated into a registered error message.
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
 ///
-Error_ID  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
+Error_ID  Move__Law__Data_From_ANTLR_To_Boost (  
     char *     Evolvix_Law_UserIndex___cstring_mod_ptr_rpar             , //  Evolvix_Law_UserIndex___cstring_mod_ptr ,  
     char *     Evolvix_Law_UserName___cstring_mod_ptr_rpar              , //  Evolvix_Law_UserName___cstring_mod_ptr ,  
     char *     Evolvix_LawType_UserIndex___cstring_mod_ptr_rpar         , //  Evolvix_LawType_UserIndex___cstring_mod_ptr ,  
@@ -59,8 +63,10 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (  // returns Errors
 ///
 /// Function calls needed:
 ///  - Move__Part_Explicit__Data_From_ANTLR_To_Boost ()  
+/// Return value
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
 ///
-int  Move__Part_Explicit__Data_From_ANTLR_To_Boost (  // returns Errors
+Error_ID   Move__Part_Explicit__Data_From_ANTLR_To_Boost ( 
     char *   Evolvix_Part_UserIndex___cstring_mod_ptr_rpar                       , //  Evolvix_Part_UserIndex___cstring_mod_ptr ,  
     char *   Evolvix_Part_UserName___cstring_mod_ptr_rpar                        , //  Evolvix_Part_UserName___cstring_mod_ptr ,  
     char *   Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar, //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr  ,  
@@ -87,10 +93,10 @@ int  Move__Part_Explicit__Data_From_ANTLR_To_Boost (  // returns Errors
 /// Many function calls needed, as implicit parts and parameter definitions need to be moved too. Thus there is no
 ///  - Move__Action__Data_From_ANTLR_To_Boost
 /// since there is no point in the ANTLR code where all data is conveniently accessible. Instead the following calls do the work:
-///  - Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost ()  
-///  - Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost ()  
-///  - Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost ()  
-///  - Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost ()  
+///  1. Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost ()  
+///  2. Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost ()  
+///  3. Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost ()  
+///  4. Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost ()  
 /// 
 /// 
 /// 
@@ -98,50 +104,62 @@ int  Move__Part_Explicit__Data_From_ANTLR_To_Boost (  // returns Errors
 
 ////////// 
 /// Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (1)
+///  - Position in call sequence when parsing actions: (1)
 ///  - Must return correct Action_ID for the action that is being parsed, as ANTLR will need that info to register the rest of the action correctly
 ///    Action_ID is stored in ANTLR as   int Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod is used to store the result of this function
+/// Return value
+///  - Action_ID returns the globally unique positive Action_ID integer as defined by the MultiIndex structures to help create links to Parts faster.
+///    If the number is negative, it gives an Error status as a coded signed integer that can be tranlated easily into a registered error message.
 ///
-int Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost ( //  must return correct next ActionID
+Action_ID Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost (  
     char *    Evolvix_Action_Forward_UserIndex___cstring_mod_ptr_rpar     , //  Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
     char *    Evolvix_Action_Forward_UserName___cstring_mod_ptr_rpar        //  Evolvix_Action_Forward_UserName___cstring_mod_ptr    
 );
 
 
 ////////// 
-/// Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (2)
-///  - Needed to combine a pair of <parameter>={counter} identifiers and adds them to the right place in Boost.
-///
-int  Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (  // returns Errors
-    char *    Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar   , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
-    char *    Evolvix_Part_Equation_Name_Generic___cstring_mod_ptr_rpar                //  $action_partcounter_to_parameter_assignment.text->chars
-); 
-
-
-////////// 
 /// Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (2)
+///  - Position in call sequence when parsing actions: (2)
 ///  - Needed to register an implicit part definition and add it to the right place in Boost.
 ///    This requires storing the link between action and part.
 /// 	- (1) register new part, (2) new link stores new Part_ID and current Action_ID   
+/// Return value
+///  - Part_ID returns the globally unique positive Part_ID integer as defined by the MultiIndex structures to help create links to parameters etc faster.
+///    If the number is negative, it gives an Error status as a coded signed integer that can be tranlated easily into a registered error message.
 ///
-int  Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost (  // returns Errors
-    char *     Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar      , //  Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
-    char *     Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar    , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr     ,
-    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr_rpar , //  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
-    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar             //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
+Part_ID Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost (  
+    Action_ID  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar       , //  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    char *     Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar             , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr     ,
+    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr_rpar          , //  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
+    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar                      //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
 );
+
+
+////////// 
+/// Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost
+///  - Position in call sequence when parsing actions: (3)
+///  - Needed to combine a pair of <parameter>={counter} identifiers and adds them to the right place in Boost.
+/// Return value
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
+///
+Error_ID  Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (   
+    Action_ID Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar      , //  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    Part_ID   Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar        , //  Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    char *    Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar            , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
+    char *    Evolvix_Part_Equation_Name_Generic___cstring_mod_ptr_rpar                         //  $action_partcounter_to_parameter_assignment.text->chars
+); 
+
 
 
 
 ////////// 
 /// Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost
-///  - Call sequence when parsing actions: (4 = at the end)
+///  - Position in call sequence when parsing actions: (4) = at the end
 ///  - Needed to move law and parts lists overviews and add them to the right place in Boost.
-///  - Returns errors (negative Error_ID, or 0 if there are no errors)
+/// Return value
+///  - Error_ID == 0 for no errors, else gives status as a coded negative integer that can be tranlated easily into a registered error message.
 ///
-int  Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost (  // returns Errors
+Error_ID   Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost (   
                             // Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
                             // Evolvix_Action_Forward_UserName___cstring_mod_ptr ,  
     char *   Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr_rpar  , //  Evolvix_Action_Forward_Law_Reference_AsSpecifedInAction___cstring_mod_ptr , 
