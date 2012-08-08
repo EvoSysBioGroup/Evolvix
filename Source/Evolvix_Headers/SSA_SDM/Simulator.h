@@ -85,14 +85,20 @@ class Simulator : public Generator_and_Analyzer_Abstract {
          @return A double given by Time_Global_Current / Time_Global_Stop.  It is only an estimate of percent progress.
          @sa Simulator::Time_Global_Current
          @sa Simulator::Time_Global_Stop
-         */
+        */
         virtual double Get_Progress() const;
     
         /** Sets the time to stop the simulation.  This is not wall-clock time.
-        @param Time_Global_Stop_vpar Time_Global_Stop will be set to this number.  It is a double and passed by value.
-        @sa Time_Global_Stop
+         @param Time_Global_Stop_vpar Time_Global_Stop will be set to this number.  It is a double and passed by value.
+         @sa Time_Global_Stop
         */
-        virtual void Set_Time_Global_Stop(double);
+        void Set_Time_Global_Stop(double);
+        
+        /** Returns the maximum time at which the simulation will stop.  It could terminate sooner.
+         @return Time_Global_Stop  It is a double.
+         @sa Time_Global_Stop
+        */
+        double Get_Time_Global_Stop();
     
     
     private:

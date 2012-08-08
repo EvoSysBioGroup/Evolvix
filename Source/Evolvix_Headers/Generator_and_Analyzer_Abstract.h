@@ -78,13 +78,7 @@ class Generator_and_Analyzer_Abstract {
         @return A double representing an estimate of percent progress.
         */
         virtual double Get_Progress() const = 0;
-       
-        /** Sets the time to stop the simulation.  This is not wall-clock time.
-         @param Time_Global_Stop_vpar Time_Global_Stop will be set to this number.  It is a double and passed by value.
-         @sa Time_Global_Stop
-        */
-        virtual void Set_Time_Global_Stop(double) = 0;
-    
+
     private:
 };
 

@@ -10,14 +10,11 @@
 
 Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Uniform_Distribution) {
     Time_Global_Current = 0;
+    Time_Global_Stop = 0;
     
     //if we create two or more Simulator objects with a second of each other, then they might have the same seed.  How we handle seeding needs to take into 
     //account how often we create Simulator objects.
     MersenneGenerator.seed((int)time(0));
-    
-    for(int i = 0; i < 10; i++) {
-        std::cout << Uniform_Random_Number_Generator() << "\n";
-    }
 }
 
 Simulator::~Simulator() {}
@@ -33,12 +30,7 @@ void Simulator::Initialize(Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
     //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
     AddAllActions(Evolvix_Parsed_Model_rpar.Actions, 
                   Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
-    
-    Evolvix_Parsed_Model_rpar.
-    
-    
-    
-    
+        
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
     for(int i = 0; i < Actions_Container.size(); i++) {
         SortedActionIDs_Container.push_back(i);
@@ -319,6 +311,10 @@ double Simulator::Get_Progress() const {
 
 void Simulator::Set_Time_Global_Stop(double Time_Global_Stop_vpar) {
     Time_Global_Stop = Time_Global_Stop_vpar;
+}
+
+double Simulator::Get_Time_Global_Stop() {
+    return Time_Global_Stop;
 }
 
 void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {

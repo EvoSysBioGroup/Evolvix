@@ -13,6 +13,7 @@ project(SSA_SDM)
 #Include all the headers
 include_directories("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_50_0/")
 include_directories("${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include")
+include_directories("${Root_Dir}/Source/Dependencies/Free/Google_Test/gtest-1.6.0/include")
 include_directories("${Root_Dir}/Source/Evolvix_Headers/SSA_SDM")
 include_directories("${Root_Dir}/Source/Evolvix_Headers/")
 
@@ -33,12 +34,11 @@ add_library(Sorting_Direct_Method STATIC ${SDM_Headers}
 	${Generator_and_Analyzer_Abstract_Header} ${SDM_CPP_FILES} 
 	${Evolvix_Parsed_Model_Header})
 
-#Link the muParser library to the SDM library
-
 #ONLY_BUILDING_LIBRARY_FLAG is set to true if we are not building the SDM test source code
 #In other words, we only enter the "if" statement when we are building the SDM #test source code
 if(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
 	add_executable(TestMain "./Test_Source/main.cpp")
 	target_link_libraries(TestMain Sorting_Direct_Method)
 	target_link_libraries(TestMain "${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.dylib")
+    target_link_libraries(TestMain "${Root_Dir}/Source/Dependencies/Free/Google_Test/gtest-1.6.0/build/libgtest.a")
 endif(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
