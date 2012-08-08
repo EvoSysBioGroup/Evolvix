@@ -101,12 +101,13 @@ struct EvolvixModel__LawDefined { //////////////////////////////////////////////
     std::string LawType_UserIndex ;     // defined by internal code, format like version numbers (e.g. "1.2.3.1")
     std::string LawType_UserName  ;     // defined by internal code, format like identifiers 
     
-    std::string Law_OutputType  ;       // defined by keyword "law" or internal code, format in <identifier> identifiers (e.g. <Rate>)
     std::string Law_InputParametersList;// defined by keyword "law" or internal code, format list as sequence of <ID> <ID> <ID> ...
+    std::string Law_OutputType  ;       // defined by keyword "law" or internal code, format in <identifier> identifiers (e.g. <Rate>)
     std::string Law_MathFormula  ;      // muparser ready syntax with identifiers as only variables.
     
     
     /// 1. Constructor for easy initialization of everything
+<<<<<<< HEAD
     EvolvixModel__LawDefined(uint64_t Law_ID__vpar,             
                              const std::string &Law_UserIndex__rpar,   
                              const std::string &Law_UserName__rpar,     
@@ -117,6 +118,22 @@ struct EvolvixModel__LawDefined { //////////////////////////////////////////////
                              const std::string &Law_InputParametersList__rpar,
                              const std::string &Law_MathFormula__rpar) 
                     :   
+=======
+    EvolvixModel__LawDefined(
+                                 long        Law_ID__vpar ,             
+                    const        std::string &Law_UserIndex__rpar ,   
+                    const        std::string &Law_UserName__rpar ,     
+                        
+                                 long        LawType_ID__vpar ,
+                    const        std::string &LawType_UserIndex__rpar ,
+                    const        std::string &LawType_UserName__rpar  ,
+                        
+                    const        std::string &Law_InputParametersList__rpar ,
+                    const        std::string &Law_OutputType__rpar  ,
+                    const        std::string &Law_MathFormula__rpar                 
+            ) 
+            :   
+>>>>>>> a5a5d428a2a927d7631da904941ffbe5eb40c25c
                     Law_ID                  ( Law_ID__vpar ),
                     Law_UserIndex           ( Law_UserIndex__rpar ) ,
                     Law_UserName            ( Law_UserName__rpar ) ,
@@ -125,8 +142,8 @@ struct EvolvixModel__LawDefined { //////////////////////////////////////////////
                     LawType_UserIndex       ( LawType_UserIndex__rpar ) ,
                     LawType_UserName        ( LawType_UserName__rpar ) ,
 
-                    Law_OutputType          ( Law_OutputType__rpar ) ,
                     Law_InputParametersList ( Law_InputParametersList__rpar ) ,
+                    Law_OutputType          ( Law_OutputType__rpar ) ,
                     Law_MathFormula         ( Law_MathFormula__rpar ) 
     {
     }
@@ -136,8 +153,8 @@ struct EvolvixModel__LawDefined { //////////////////////////////////////////////
                     const        std::string &Law_UserIndex__rpar ,   
                     const        std::string &Law_UserName__rpar ,     
                         
-                    const        std::string &Law_OutputType__rpar  ,
                     const        std::string &Law_InputParametersList__rpar ,
+                    const        std::string &Law_OutputType__rpar  ,
                     const        std::string &Law_MathFormula__rpar                 
             ) 
             :   
@@ -149,8 +166,8 @@ struct EvolvixModel__LawDefined { //////////////////////////////////////////////
                     LawType_UserIndex       ( "0" ) ,
                     LawType_UserName        ( "RateLaw" ) ,
 
-                    Law_OutputType          ( Law_OutputType__rpar ) ,
                     Law_InputParametersList ( Law_InputParametersList__rpar ) ,
+                    Law_OutputType          ( Law_OutputType__rpar ) ,
                     Law_MathFormula         ( Law_MathFormula__rpar ) 
     {
     }
@@ -1244,10 +1261,17 @@ typedef EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type Li
 
 struct Evolvix_Parsed_Model {
 
+<<<<<<< HEAD
     EvolvixModel__LawsDefined_Container_type          Laws;
     EvolvixModel__Actions_Container_type              Actions;
     EvolvixModel__Parts_Container_type                Parts;
     EvolvixModel__Links_Action_To_Part_Container_type Links_Action_To_Part;
+=======
+    EvolvixModel__LawsDefined__ContainerMultiIndex                             Laws        ;
+    EvolvixModel__Actions__ContainerMultiIndex                                 Actions     ;
+    EvolvixModel__Parts__ContainerMultiIndex                                   Parts       ;
+    EvolvixModel__Links_Action_To_Part__ContainerMultiIndex                    Links_Action_To_Part    ;
+>>>>>>> a5a5d428a2a927d7631da904941ffbe5eb40c25c
     
 };
 

@@ -24,6 +24,9 @@ options
 
 #include <string.h>
 
+
+
+
 // include special file for declaring functions that lift the content from here to C++
 #include "MoveData_From_ANTLR_To_ModelParsed.h"
 
@@ -89,6 +92,11 @@ char  Evolvix_Law_MathFormula___cstring_mod_ptr [IdentifierLength_DEFINED];
 
 int   Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
 char  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr [IdentifierLength_DEFINED];
+
+
+
+long Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod  = -11111111; 
+long Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod    = -11111111;
 
 
 //////////// below are leftovers from 2011 that should no longer be needed
@@ -214,7 +222,7 @@ law_definition
  		 		// TODO: 
  		 		// printf( "*** Error in transfer to MultiIndex: law "
  		 		//	"\%s consuming \%s under law \%s \n",
- 		 		//	$keyword_law_ID.text->chars,$consumed.text->chars , $forward_law.text->chars);   
+ 		 		//	$    keyword_law_ID.text->chars,$consumed.text->chars , $   forward_law.text->chars);   
  			}
 	}
 	;
@@ -1360,10 +1368,20 @@ action_part_parameters_list // add only after parts (consumed, modifying, produc
 	:	'<'  ( action_assign_partcounter_to_parameter ) 
 		     ( action_pure_parameters_list              )  '>' 
     {
-		Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (
-			Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
-			$action_assign_partcounter_to_parameter.text->chars
-			); 
+
+		// returns Error_ID  
+		Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (   
+		    	Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+	    		Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+	    		Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr ,	    // Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr   
+	    		$action_assign_partcounter_to_parameter.text->chars 					// Evolvix_Part_Equation_Name_Generic___cstring_mod_ptr_rpar                         //  
+		); 
+
+
+		// Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (
+		// 	Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
+		// 	$  action_assign_partcounter_to_parameter.text->chars
+		// 	); 
 	}
 	;
 
@@ -1374,13 +1392,23 @@ action_pure_parameters_list  // add only after law or as part of bigger paramete
 action_parameter_definition_local
 	:	identifier_in_equation ('=') ( numerical_value )
 	{ 	
-		Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (
-			$numerical_value.text->chars , 
-			$identifier_in_equation.text->chars 
-			); 
+
+	// returns Error_ID  
+	Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (   
+	    	Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    		Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
+    		$numerical_value.text->chars ,				// Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr   
+    		$identifier_in_equation.text->chars 		// Evolvix_Part_Equation_Name_Generic___cstring_mod_ptr_rpar                         //  
+	); 
+
+
+	//	Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost (
+	//		$   numerical_value.text->chars , 
+	//		$   identifier_in_equation.text->chars 
+	//		); 
 			//	printf("Parameter for action {\%s} part {\%s} local parameter = {\%s} has value = {\%s} \n", 
 			//	      Model_actionID_number___mod_ptr,  PartID___mod_ptr,  
-			//	      $identifier_in_equation.text->chars , $numerical_value.text->chars);
+			//	      $   identifier_in_equation.text->chars , $   numerical_value.text->chars);
 			//
 	}
 	;
@@ -1534,7 +1562,7 @@ keyword_action_ID_user_name
 		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
 			printf("*** Error: Identifier ( \$s ) length ( \%i ) out of range ( \%i  , \%i )! \n", 
 				$keyword_action_ID_user_name.text->chars,
-				$keyword_action_ID_user_name.text->size , 
+								$keyword_action_ID_user_name.text->size , 
 				ANTLR_text_size_minimum_DEFINED , 
 				IdentifierLength_DEFINED );
 		}	
