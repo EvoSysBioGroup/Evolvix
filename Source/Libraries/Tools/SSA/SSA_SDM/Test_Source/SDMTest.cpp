@@ -8,6 +8,9 @@
 
 #include <iostream>
 #include <Simulator.h>
+
+
+/*
 #include "gtest/gtest.h"
 
 class SDMTest : public testing::Test {
@@ -48,13 +51,13 @@ int main(int argc, char **argv) {
     return RUN_ALL_TESTS();
 }
 
+*/
 
 
 
 
 
 
-/*
 int main () {
     std::cout << "Sim1\n";
     Simulator* sim1 = new Simulator();
@@ -68,4 +71,4 @@ int main () {
     Simulator* sim2 = new Simulator();
     return 0;
 }
-*/
+

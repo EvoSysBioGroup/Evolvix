@@ -107,7 +107,6 @@ struct EvolvixModel__LawDefined { //////////////////////////////////////////////
     
     
     /// 1. Constructor for easy initialization of everything
-<<<<<<< HEAD
     EvolvixModel__LawDefined(uint64_t Law_ID__vpar,             
                              const std::string &Law_UserIndex__rpar,   
                              const std::string &Law_UserName__rpar,     
@@ -118,22 +117,6 @@ struct EvolvixModel__LawDefined { //////////////////////////////////////////////
                              const std::string &Law_InputParametersList__rpar,
                              const std::string &Law_MathFormula__rpar) 
                     :   
-=======
-    EvolvixModel__LawDefined(
-                                 long        Law_ID__vpar ,             
-                    const        std::string &Law_UserIndex__rpar ,   
-                    const        std::string &Law_UserName__rpar ,     
-                        
-                                 long        LawType_ID__vpar ,
-                    const        std::string &LawType_UserIndex__rpar ,
-                    const        std::string &LawType_UserName__rpar  ,
-                        
-                    const        std::string &Law_InputParametersList__rpar ,
-                    const        std::string &Law_OutputType__rpar  ,
-                    const        std::string &Law_MathFormula__rpar                 
-            ) 
-            :   
->>>>>>> a5a5d428a2a927d7631da904941ffbe5eb40c25c
                     Law_ID                  ( Law_ID__vpar ),
                     Law_UserIndex           ( Law_UserIndex__rpar ) ,
                     Law_UserName            ( Law_UserName__rpar ) ,
@@ -1260,19 +1243,10 @@ typedef EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type Li
 // The following superstructure brings it all together and includes the complete model description
 
 struct Evolvix_Parsed_Model {
-
-<<<<<<< HEAD
     EvolvixModel__LawsDefined_Container_type          Laws;
     EvolvixModel__Actions_Container_type              Actions;
     EvolvixModel__Parts_Container_type                Parts;
     EvolvixModel__Links_Action_To_Part_Container_type Links_Action_To_Part;
-=======
-    EvolvixModel__LawsDefined__ContainerMultiIndex                             Laws        ;
-    EvolvixModel__Actions__ContainerMultiIndex                                 Actions     ;
-    EvolvixModel__Parts__ContainerMultiIndex                                   Parts       ;
-    EvolvixModel__Links_Action_To_Part__ContainerMultiIndex                    Links_Action_To_Part    ;
->>>>>>> a5a5d428a2a927d7631da904941ffbe5eb40c25c
-    
 };
 
 

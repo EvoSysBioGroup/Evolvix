@@ -818,7 +818,7 @@ parser
 /** } */
 
 #ifdef __cplusplus
-}
+
 #endif
 
 #endif
