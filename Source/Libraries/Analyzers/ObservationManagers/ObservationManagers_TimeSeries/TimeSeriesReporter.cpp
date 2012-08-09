@@ -16,7 +16,6 @@ void TimeSeriesReporter::Initialize(int mode, int ID) {
     switch (mode) {
 
         case 0: // No Limits
-            Record_Counts = &TimeSeriesReporter::No_Limits;
             break;
             
         case 1: //Time Limits
@@ -54,15 +53,22 @@ TimeSeriesReporter::~TimeSeriesReporter() {
 }
 
 
-void TimeSeriesReporter::TSreport_Point(double ReportTime, double ReportPart, int m_ID) {
-    ReportData[m_ID][0].push_back(ReportTime);
-    ReportData[m_ID][1].push_back(ReportPart);
+void TimeSeriesReporter::Record_Counts(double m_Time_Global_Current, Cvodex& m_CVODE) {
+    
+       TSreport_Point(m_Time_Global_Current,
+                  m_CVODE.Get_Part_Count(this->TS_Query()),
+            this->TS_Query());
+
 
 }
 
-void TimeSeriesReporter::print_csv(int TimeSeries) {
+void TimeSeriesReporter::TSreport_Point(double ReportTime, double ReportPart, int m_ID) {
+    ReportData[m_ID][0].push_back(ReportTime);
+    ReportData[m_ID][1].push_back(ReportPart);
+}
+
+void TimeSeriesReporter::print_csv(const char * input, int TimeSeries) {
     FILE *fp;
-    const char * input = "timeseries1.txt";
     fp = fopen(input, "w+");
 
     for (int j = 0; j < ReportData[0][0].size(); j++) {
@@ -71,19 +77,60 @@ void TimeSeriesReporter::print_csv(int TimeSeries) {
     fclose(fp);
 }
 
-void TimeSeriesReporter::No_Limits(double m_Time_Global_Current, Cvodex* m_CVODE) {
+bool TimeSeriesReporter::Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar) {
+    if (Limit_Min_vpar <= Test_Value_vpar && Test_Value_vpar <= Limit_Max_vpar) {
+        return true;
+    } else {
+        return false;
+    }
 
-    setTime_Global_Current(m_Time_Global_Current);
-    setPartCounter_Current(m_CVODE->Get_Part_Count(Part_ID));
-    TSreport_Point(Time_Global_Current, PartCounter_Current, Part_ID);
+}
+
+// NO LIMITS
+
+void No_Limits::Record_Counts(double m_Time_Global_Current, Cvodex& m_CVODE) {
+
+    TSreport_Point(m_Time_Global_Current,
+            m_CVODE.Get_Part_Count(this->TS_Query()),
+            this->TS_Query());
 }
 
 
-bool TimeSeriesReporter::TS_ID_Query(int m_ID){
-    if (m_ID = Part_ID)
-    return true;
-    
+// TIME LIMITS
+
+void Time_Limits::Record_Counts(double m_Time_Global_Current, Cvodex& m_CVODE) {
+
+    if (Is_Within_Limits(this->Get_TSReport_Limit_Min_Time(), this->Get_TSReport_Limit_Max_Time(), m_Time_Global_Current) == true) {
+        TSreport_Point(m_Time_Global_Current,
+                m_CVODE.Get_Part_Count(this->TS_Query()),
+                this->TS_Query());
+    }
 }
 
 
+// PART LIMITS
+
+void Part_Limits::Record_Counts(double m_Time_Global_Current, Cvodex& m_CVODE) {
+
+    if (Is_Within_Limits(this->Get_TSReport_Limit_Min_Count(), this->Get_TSReport_Limit_Max_Count(), m_CVODE.Get_Part_Count(this->TS_Query()) == true)) {
+        TSreport_Point(m_Time_Global_Current,
+                m_CVODE.Get_Part_Count(this->TS_Query()),
+                this->TS_Query());
+
+    }
+}
+
+
+// TIME AND PART LIMITS
+
+void Time_Parts_Limits::Record_Counts(double m_Time_Global_Current, Cvodex& m_CVODE) {
+
+    if (Is_Within_Limits(Get_TSReport_Limit_Min_Time(), Get_TSReport_Limit_Max_Time(), m_Time_Global_Current) == true &&
+            Is_Within_Limits(Get_TSReport_Limit_Min_Count(), Get_TSReport_Limit_Max_Count(), m_CVODE.Get_Part_Count(this->TS_Query())) == true) {
+
+        TSreport_Point(m_Time_Global_Current,
+                m_CVODE.Get_Part_Count(this->TS_Query()),
+                this->TS_Query());
+    }
+}
 

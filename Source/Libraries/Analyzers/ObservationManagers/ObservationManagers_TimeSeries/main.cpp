@@ -29,7 +29,7 @@ int main(int argc, char* argv[]) {
    
     CVODE.Initiate_CVODE(argv[1], atoi(argv[2])); 
     CVODE.Iterate_CVODE(TSR[0]);
-
+    TSR[0].print_csv("timeseries1.txt", 0);
 
     
     return 0;

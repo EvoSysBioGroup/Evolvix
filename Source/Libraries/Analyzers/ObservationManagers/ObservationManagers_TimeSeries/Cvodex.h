@@ -21,7 +21,7 @@ public:
     void InitializeParametersAllDefaults();
     
 
-
+    
     void Initiate_CVODE(char * input, int NumberOfParts);
     void Iterate_CVODE(TimeSeriesReporter& TSR);
     
