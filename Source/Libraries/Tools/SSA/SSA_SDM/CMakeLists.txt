@@ -37,8 +37,9 @@ add_library(Sorting_Direct_Method STATIC ${SDM_Headers}
 #In other words, we only enter the "if" statement when we are building the SDM #test source code
 if(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
 
-	add_executable(TestMain "./Test_Source/SDMTest.cpp")
-	target_link_libraries(TestMain Sorting_Direct_Method)
-	target_link_libraries(TestMain "${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.dylib")
+	add_executable(SDM_Test "./Test_Source/SDM_Test.cpp")
+	target_link_libraries(SDM_Test Sorting_Direct_Method)
+	target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.dylib")
+    target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/boost/boost_1_50_0/stage/lib/libboost_unit_test_framework.a")
 
 endif(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")

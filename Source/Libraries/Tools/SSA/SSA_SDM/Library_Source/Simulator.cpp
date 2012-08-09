@@ -9,8 +9,8 @@
 #include "Simulator.h"
 
 Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Uniform_Distribution) {
-    Time_Global_Current = 0;
-    Time_Global_Stop = 0;
+    Current_Time = 0;
+    Stop_Time = 0;
     
     //if we create two or more Simulator objects with a second of each other, then they might have the same seed.  How we handle seeding needs to take into 
     //account how often we create Simulator objects.
@@ -234,7 +234,7 @@ void Simulator::Start() {
     double random_temp;    
     uint64_t temp_swap;
     
-    while(Time_Global_Current < Time_Global_Stop) {
+    while(Current_Time < Stop_Time) {
         WriteToFile(DataFile_ofstream);
         
         //checks to make sure that Propensity_Total is not 0.  If it is 0, then the reactions stopped or there were round-off errors when updating Propensity_Total.  It is also possible that TotalPropensity drops below 0 due to round-off errors.
@@ -282,10 +282,10 @@ void Simulator::Start() {
         }
         
         if(ActionID_IsValid_flag) {
-            //Calculate the time to the next action and add that time to Time_Global_Current
+            //Calculate the time to the next action and add that time to Current_Time
             //The time to the next reaction ~Exp(Total_Propensity)
-            //Time_Global_Current may exceed Time_Global_Stop.  We can restructure the code a bit to avoid this, but it's not really a problem if it goes a bit over.
-            Time_Global_Current += -log(Uniform_Random_Number_Generator())/Propensity_Total;
+            //Current_Time may exceed Stop_Time.  We can restructure the code a bit to avoid this, but it's not really a problem if it goes a bit over.
+            Current_Time += -log(Uniform_Random_Number_Generator())/Propensity_Total;
             
             Actions_Container[SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]]->Execute(PropensitiesToUpdate_ActionIDs_Container, PropensitiesToUpdate_LazyUpdateFlags_Container, LazyUpdateOccurred_flag);
             UpdatePropensities(SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]);
@@ -309,12 +309,26 @@ double Simulator::Get_Progress() const {
     //when returning currentTime/time to stop, check to make sure that time to stop is not 0
 }
 
-void Simulator::Set_Time_Global_Stop(double Time_Global_Stop_vpar) {
-    Time_Global_Stop = Time_Global_Stop_vpar;
+double Simulator::Get_Current_Time() const {
+    return Current_Time;
 }
 
-double Simulator::Get_Time_Global_Stop() {
-    return Time_Global_Stop;
+void Simulator::Set_Stop_Time(double Stop_Time_vpar) {
+    if(Stop_Time_vpar >= 0) {
+        Stop_Time = Stop_Time_vpar;
+    }
+}
+
+double Simulator::Get_Stop_Time() const {
+    return Stop_Time;
+}
+
+std::vector< boost::shared_ptr<Action> > Simulator::Get_Actions_Container() const {
+    return Actions_Container;
+}
+
+std::vector< boost::shared_ptr<Part> > Simulator::Get_Parts_Container() const {
+    return Parts_Container;
 }
 
 void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
@@ -360,7 +374,7 @@ void Simulator::WriteToFile(std::ofstream& DataFile_ostream_rpar) {
         DataFile_ostream_rpar << Parts_Container[i]->Get_Counter() << "  ";
     
     }
-    DataFile_ostream_rpar << std::setprecision(16) <<Time_Global_Current << "\n";
+    DataFile_ostream_rpar << std::setprecision(16) <<Current_Time << "\n";
 }
 
 void Simulator::AddAllParts(EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
@@ -433,9 +447,12 @@ void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
     AddedDependentActions_Flags_Container.resize(Actions_Container.size());
     
     //this for loop goes through every Action in Actions_Container
-    for(uint64_t Current_ActionID = 0; 
+    for(uint64_t Current_ActionID = 0;
         Current_ActionID < Actions_Container.size(); 
         Current_ActionID++) {
+        
+        //need to reset all of the flags to 0 when we start adding dependent actions to a new action
+        AddedDependentActions_Flags_Container.reset();
         
         Current_SDM_Action = *Actions_Container[Current_ActionID];
         

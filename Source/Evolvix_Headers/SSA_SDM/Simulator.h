@@ -81,25 +81,42 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         */
         virtual void Finalize();
     
-        /** Get_Progress() can be called by outside threads during analysis.  In other words, while one thread is in the Analyze() method, a different thread can call Get_Progress().  Get_Progress() should report a percent progress in the form of ##.##.  For example, if the progress is estimated to be 90.375...%, it should return 90.3758... and not .90375.  This specific analyzer returns Time_Global_Current / Time_Global_Stop.  This is only an estimate of the percent progress, because the algorithm does not smoothly progress through simulation time, because it makes jumps through time of various lengths.
-         @return A double given by Time_Global_Current / Time_Global_Stop.  It is only an estimate of percent progress.
-         @sa Simulator::Time_Global_Current
-         @sa Simulator::Time_Global_Stop
+        /** Get_Progress() can be called by outside threads during analysis.  In other words, while one thread is in the Analyze() method, a different thread can call Get_Progress().  Get_Progress() should report a percent progress in the form of ##.##.  For example, if the progress is estimated to be 90.375...%, it should return 90.3758... and not .90375.  This specific analyzer returns Current_Time / Stop_Time.  This is only an estimate of the percent progress, because the algorithm does not smoothly progress through simulation time, because it makes jumps through time of various lengths.
+         @return A double given by Current_Time / Stop_Time.  It is only an estimate of percent progress.
+         @sa Simulator::Current_Time
+         @sa Simulator::Stop_Time
         */
         virtual double Get_Progress() const;
     
-        /** Sets the time to stop the simulation.  This is not wall-clock time.
-         @param Time_Global_Stop_vpar Time_Global_Stop will be set to this number.  It is a double and passed by value.
-         @sa Time_Global_Stop
+        /** Returns the current time in the simulation.  This is not related to wall-clock time.
+        @return Current_time of type double
+        @sa Simulator::CurrentTime
         */
-        void Set_Time_Global_Stop(double);
+        virtual double Get_Current_Time() const;
+    
+        /** Sets the time to stop the simulation.  This is not related to wall-clock time.
+         @param Stop_Time_vpar Stop_Time will be set to this number.  It is a double and passed by value.
+         @sa Simulator::Stop_Time
+        */
+        virtual void Set_Stop_Time(double);
         
         /** Returns the maximum time at which the simulation will stop.  It could terminate sooner.
-         @return Time_Global_Stop  It is a double.
-         @sa Time_Global_Stop
+         @return Stop_Time  It is a double.
+         @sa Simulator::Stop_Time
         */
-        double Get_Time_Global_Stop();
+        virtual double Get_Stop_Time() const;
     
+        /** Returns a vector that contains all of the actions.
+        @return Actions_Container of type std::vector< boost::shared_ptr<Action> >
+        @sa Simulator::Actions_Container
+        */
+        std::vector< boost::shared_ptr<Action> > Get_Actions_Container() const;
+    
+        /** Returns a vector that containers all of the parts.
+        @return Parts_Container of type std::vector< boost::shared_ptr<Part> >
+        @sa Simulator:Parts_Container
+        */
+        std::vector< boost::shared_ptr<Part> > Get_Parts_Container() const;
     
     private:
         boost::uniform_real<> Uniform_Distribution;
@@ -110,17 +127,17 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         */
         boost::variate_generator<boost::mt19937&, boost::uniform_real<> > Uniform_Random_Number_Generator;
     
-        /** Stores the current simulation time.  This does not correspond in basically any way to wall-clock time. Analyze() runs until Time_Global_Current exceeds Time_Global_Stop.
+        /** Stores the current simulation time.  This does not correspond in basically any way to wall-clock time. Analyze() runs until Current_Time exceeds Stop_Time.
         @sa Simulator::Analyze()
-        @sa Simulator::Time_Global_Stop
+        @sa Simulator::Stop_Time
         */
-        double Time_Global_Current;
+        double Current_Time;
     
-        /** Stores the user-specified time to stop the analysis.  Analyze() runs until Time_Global_Current exceeds Time_Global_Stop.
+        /** Stores the user-specified time to stop the analysis.  Analyze() runs until Current_Time exceeds Stop_Time.
         @sa Simulator::Analyze()
-        @sa Simulator::Time_Global_Current
+        @sa Simulator::Current_Time
         */
-        double Time_Global_Stop;
+        double Stop_Time;
     
         /** Contains all of the actions specified by the user.
         @sa Action

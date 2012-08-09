@@ -78,6 +78,21 @@ class Generator_and_Analyzer_Abstract {
         @return A double representing an estimate of percent progress.
         */
         virtual double Get_Progress() const = 0;
+    
+        /** Returns the current time in the simulation.  This is not related to wall-clock time.
+         @return Current_time of type double
+         */
+        virtual double Get_Current_Time() const = 0;
+        
+        /** Sets the time to stop the simulation.  This is not related to wall-clock time.
+         @param Stop_Time_vpar Stop_Time will be set to this number.  It is a double and passed by value.
+         */
+        virtual void Set_Stop_Time(double) = 0;
+        
+        /** Returns the maximum time at which the simulation will stop.  It could terminate sooner.
+         @return Stop_Time  It is a double.
+         */
+        virtual double Get_Stop_Time() const = 0;
 
     private:
 };
