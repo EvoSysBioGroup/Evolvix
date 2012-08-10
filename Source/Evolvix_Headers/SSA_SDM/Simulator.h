@@ -27,6 +27,7 @@
 #include <boost/random/variate_generator.hpp>
 #include <boost/random/uniform_real.hpp>
 #include <boost/random/mersenne_twister.hpp>
+#include "SDM_Exception_Initialize.h"
 
 #include <fstream>
 #include <iomanip>
@@ -47,9 +48,10 @@ class Simulator : public Generator_and_Analyzer_Abstract {
     
         /** The purpose Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), the specific analyzers are ready to start analyzing. It should set up the Actions, Parts, and all parameters.  Any errors encountered during setup must be written to a log and the user should be told where to find info about the error.
         @param Evolvix_Parsed_Model_rpar An Evolvix_Parsed_Model object that was constructed by the parser.
+        @throws SDM_Exception_Initialize
         @sa Evolvix_Parsed_Model
         */
-        virtual void Initialize(Evolvix_Parsed_Model&);
+        virtual void Initialize(Evolvix_Parsed_Model&) throw(SDM_Exception_Initialize);
     
         /** Analyze() carries out the sorting direct method with lazy update.  The general idea of the algorithm can be summarized in three steps.
             1) Find out which action occurs next
@@ -117,6 +119,11 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Simulator:Parts_Container
         */
         std::vector< boost::shared_ptr<Part> > Get_Parts_Container() const;
+    
+        /** Returns the Error_Container, which contains information about any errors encountered during Initialize()
+        @return Error_Container of type std::vector<std::string>
+        @sa Simulator::Error_Container
+        */
     
     private:
         boost::uniform_real<> Uniform_Distribution;
@@ -210,11 +217,12 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Part::Counter
         @sa Part::LazyUpdate
         */
-        void AddAllParts(EvolvixModel__Parts_Container_type&);
+        void Add_Parts(EvolvixModel__Parts_Container_type&);
     
         /** Called by Initialize.  This method creates and adds all of the necessary Actions and adds their pointers to Actions_Container. It also initializes all of their ActionIDs, PropensityFunctions, PartsAffected_Containers, Stoichiometry_Containers, and DependentActions_ImmediateUpdate_ActionIDs_Containers.  
         @param EvolvixModel__Actions_Container_rpar The Boost multi-index container that stores all of the Actions created by the parser.
         @param EvolvixModel__Links_Actions_To_Parts_Container_rpar.  The Boost multi-index container that stores all of the Link_Action_To_Parts objects created by the parser.
+        @throws SDM_Exception_Initialize
         @sa Action
         @sa Action::ActionID
         @sa Action::PropensityFunction
@@ -222,8 +230,25 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Action::Stoichiometry_Container
         @sa Action::DependentActions_ImmediateUpdate_ActionIDs_Container
         */
-        void AddAllActions(EvolvixModel__Actions_Container_type&,
-                           EvolvixModel__Links_Action_To_Part_Container_type&);
+        void Add_Actions(EvolvixModel__Actions_Container_type&);
+    
+        /** Initializes Parts_Affected_Container and Stoichiometry_Container within the Action objects.
+        @param EvolvixModel__Links_Action_To_Part_Container_rpar contains all the info on which parts are affected by which actions and the associated stoichiometry.
+        @throws SDM_Exception_Initialize
+        @sa Action
+        @sa Action::Parts_Affected_Container
+        @sa Action::Stoichiometry_Container
+        @sa Evolvix_Parsed_Model
+        */
+        void Add_Links_Action_To_Part(EvolvixModel__Links_Action_To_Part_Container_type&);
+        
+        /** Uses Parts_Affected within the SDM Action objects to determine the network of action dependencies.  Action "A" is dependent on Action "B" if when B occurs A's propensity changes.  Currently it is assumed them if B affects a part (uses or produces) and A any of the same parts, then A is dependent on B.
+        @param EvolvixModel__Links_Action_To_Part_Container_rpar of type EvolvixModel__Links_Action_To_Part_Container_type
+        @sa Action
+        @sa Action::Parts_Affected_Container
+        @sa Action::DependentActions_ImmediateUpdate_Container
+        */
+        void Determine_Dependencies(EvolvixModel__Links_Action_To_Part_Container_type&);
 };
 
 

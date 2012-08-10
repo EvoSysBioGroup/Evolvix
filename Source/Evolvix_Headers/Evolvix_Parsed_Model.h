@@ -1079,7 +1079,7 @@ typedef boost::multi_index::multi_index_container<
     > 
 > EvolvixModel__Actions_Container_type; 
 
-typedef EvolvixModel__Actions_Container_type::nth_index<0>::type Actions_ByID_type;
+typedef EvolvixModel__Actions_Container_type::nth_index<0>::type Actions_ByActionID_type;
 
 
 
@@ -1152,7 +1152,7 @@ typedef boost::multi_index::multi_index_container<
     > 
 > EvolvixModel__Parts_Container_type; 
 
-typedef  EvolvixModel__Parts_Container_type::nth_index<0>::type Parts_ByID_type;
+typedef  EvolvixModel__Parts_Container_type::nth_index<0>::type Parts_ByPartID_type;
 
 
 

@@ -20,6 +20,7 @@ include_directories("${Root_Dir}/Source/Evolvix_Headers/")
 file(GLOB SDM_Headers "${Root_Dir}/Source/Evolvix_Headers/SSA_SDM/*.h")
 set(Generator_and_Analyzer_Abstract_Header "${Root_Dir}/Source/Evolvix_Headers/Generator_and_Analyzer_Abstract.h")
 set(Evolvix_Parsed_Model_Header "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Parsed_Model.h")
+set(Tool_Exception_Header "${Root_Dir}/Source/Evolvix_Headers/Tool_Exception.h")
 
 
 
@@ -30,7 +31,7 @@ file(GLOB SDM_CPP_FILES "./Library_Source/*.cpp")
 #Construct the library
 add_library(Sorting_Direct_Method STATIC ${SDM_Headers} 
 	${Generator_and_Analyzer_Abstract_Header} ${SDM_CPP_FILES} 
-	${Evolvix_Parsed_Model_Header})
+	${Evolvix_Parsed_Model_Header} ${Tool_Exception_Header})
 
 
 #ONLY_BUILDING_LIBRARY_FLAG is set to true if we are not building the SDM test source code

@@ -12,9 +12,11 @@
 
 #ifndef Generator_and_Analyzer_Abstract_h
 #define Generator_and_Analyzer_Abstract_h
-#include <string>
-#include <iostream>
+
 #include "Evolvix_Parsed_Model.h"
+#include <iostream>
+#include <sstream>
+#include <string>
 
 class Generator_and_Analyzer_Abstract {
     public:

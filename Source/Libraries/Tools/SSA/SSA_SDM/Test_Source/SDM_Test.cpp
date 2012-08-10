@@ -43,15 +43,28 @@ BOOST_AUTO_TEST_CASE(Initialize_Null_Model_Test) {
     BOOST_CHECK(Sim.Get_Parts_Container().empty());
 }
 
-BOOST_AUTO_TEST_CASE(Small_Model_Test) {
+BOOST_AUTO_TEST_CASE(Initialize_Small_Model_Test) {
     //test small model
 }
 
-BOOST_AUTO_TEST_CASE(Large_Model_Test) {
+BOOST_AUTO_TEST_CASE(Initialize_Large_Model_Test) {
     //test large model
 }
 
 
+//we assume all the Part, Link, and Action IDs are valid by the time they get to SDM's 
+//initialize method.  The Evolvix Parser should guarantee it.
+BOOST_AUTO_TEST_CASE(Initialize_Invalid_Model_Test_1) {
+    
+}
+
+BOOST_AUTO_TEST_CASE(Initialize_Invalid_Model_Test_2) {
+    
+}
+
+BOOST_AUTO_TEST_CASE(Initialize_Invalid_Model_Test_3) {
+    
+}
 
 
 //test other stuff in Simulator

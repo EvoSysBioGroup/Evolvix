@@ -24,12 +24,15 @@ Simulator::~Simulator() {}
 //not only are they in the correct order, starting with 0, the IDs must not skip numbers
 void Simulator::Initialize(Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
     //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
-    AddAllParts(Evolvix_Parsed_Model_rpar.Parts);
+    Add_Parts(Evolvix_Parsed_Model_rpar.Parts);
     
     
     //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
-    AddAllActions(Evolvix_Parsed_Model_rpar.Actions, 
-                  Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
+    Add_Actions(Evolvix_Parsed_Model_rpar.Actions);
+    
+    
+    //initializes Parts_Affected_Container and Stoichiometry_Container within each Action
+    Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
         
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
     for(int i = 0; i < Actions_Container.size(); i++) {
@@ -377,32 +380,58 @@ void Simulator::WriteToFile(std::ofstream& DataFile_ostream_rpar) {
     DataFile_ostream_rpar << std::setprecision(16) <<Current_Time << "\n";
 }
 
-void Simulator::AddAllParts(EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
+void Simulator::Add_Parts(EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
     
-    Parts_ByID_type& Parts_ByID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
+    //check that there is at least one part within Parts_Container
+    if(EvolvixModel__Parts_Container_rpar.size() == 0) {
+        std::ostringstream Error_Stream;
+        Error_Stream << "The parsed model does not contain any parts." << std::endl << std::endl;
+        throw SDM_Exception_Initialize(Error_Stream.str());
+        return;
+    }
     
-    for(EvolvixModel__Parts_Container_type::iterator CurrentPart_Iterator = Parts_ByID_ref.begin(); 
-        CurrentPart_Iterator != Parts_ByID_ref.end(); 
-        CurrentPart_Iterator++) {
+    Parts_ByPartID_type& Parts_ByPartID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
+    
+    //used to make sure the PartIDs start from 0 and do not skip any numbers
+    uint64_t ExpectedPartID = 0;
+    for(EvolvixModel__Parts_Container_type::iterator CurrentPart_Iterator = Parts_ByPartID_ref.begin(); 
+        CurrentPart_Iterator != Parts_ByPartID_ref.end(); 
+        CurrentPart_Iterator++, 
+        ExpectedPartID++) {
         
-        Parts_Container.push_back(boost::shared_ptr<Part>(new Part));
-        Parts_Container.back()->Set_PartID(CurrentPart_Iterator->PartID);
-        Parts_Container.back()->Set_Counter(CurrentPart_Iterator->Count_Global_Current);
+        //if the PartID is incorrect, we add an error message to Errors container and stop processing the Parts
+        if(CurrentPart_Iterator->PartID == ExpectedPartID) {
+            Parts_Container.push_back(boost::shared_ptr<Part>(new Part));
+            Parts_Container.back()->Set_PartID(CurrentPart_Iterator->PartID);
+            
+            //check that the counter is non-negative
+            //if it is negiative, we add an error message to Error_Container
+            if(CurrentPart_Iterator->Count_Global_Current >= 0) {
+                Parts_Container.back()->Set_Counter(CurrentPart_Iterator->Count_Global_Current);
+            } else {
+                std::ostringstream Error_Stream;
+                Error_Stream << "The number of a part must be non-negative." << std::endl << "Part ID: " + CurrentPart_Iterator->PartID << "  Number of the part: " << CurrentPart_Iterator->Count_Global_Current << std::endl << std::endl;
+                throw SDM_Exception_Initialize(Error_Stream.str());
+            }
+            
+        } else {
+            std::ostringstream Error_Stream;
+            Error_Stream << "Found an unexpected Part ID." << std::endl << "Expected Part ID: " << ExpectedPartID << "  Part ID found: " << CurrentPart_Iterator->PartID << std::endl << std::endl;
+            throw SDM_Exception_Initialize(Error_Stream.str());
+            return;
+        }
     }
 }
 
-void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
-                                  EvolvixModel__Actions_Container_rpar, 
-                              EvolvixModel__Links_Action_To_Part_Container_type&EvolvixModel__Links_Action_To_Part_Container_rpar) {
-    //these are all created to avoid constantly creating them during some for loops
-    uint64_t Current_PartAffectedID;
+//first we create all of the Actions and then add their pointers to Actions_Container
+//then we initialize their ActionIDs and PropensityFunctions
+void Simulator::Add_Actions(EvolvixModel__Actions_Container_type&
+                            EvolvixModel__Actions_Container_rpar) {
     
-    //first we create all of the Actions and then add their pointers to Actions_Container
-    //then we initialize their ActionIDs and PropensityFunctions
-    Actions_ByID_type& Actions_ByID_ref = EvolvixModel__Actions_Container_rpar.get<0>();
+    Actions_ByActionID_type& Actions_ByActionID_ref = EvolvixModel__Actions_Container_rpar.get<0>();
     
-    for(EvolvixModel__Actions_Container_type::iterator CurrentAction_Iterator = Actions_ByID_ref.begin();
-        CurrentAction_Iterator != Actions_ByID_ref.end();
+    for(EvolvixModel__Actions_Container_type::iterator CurrentAction_Iterator = Actions_ByActionID_ref.begin();
+        CurrentAction_Iterator != Actions_ByActionID_ref.end();
         CurrentAction_Iterator++) {
         
         Actions_Container.push_back(boost::shared_ptr<Action>(new Action));
@@ -412,46 +441,73 @@ void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
         CurrentParser.SetExpr(CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction);
         Actions_Container.back()->Set_PropensityFunction(CurrentParser);
     }
+} 
+
+//first we have to check to make sure there are some actions to process
+//then we can initialize Parts_Affected_Container and Stoichiometry container by going
+//through every Link_Action_To_Part
+void Simulator::Add_Links_Action_To_Part(EvolvixModel__Links_Action_To_Part_Container_type& EvolvixModel__Links_Action_To_Part_Container_rpar) {
+    if(EvolvixModel__Links_Action_To_Part_Container_rpar.size() == 0) {
+        std::ostringstream Error_Stream;
+        Error_Stream << "The parsed model did not contain any links between actions and parts." << std::endl << std::endl;
+        throw SDM_Exception_Initialize(Error_Stream.str());
+    }
     
-    
-    
-    //now we initialize thenPartsAffected_Container and Stoichiometry_Container for every action
-    Links_Action_To_Part_ByLinkID_type& Links_Action_To_Part_ByID_ref = EvolvixModel__Links_Action_To_Part_Container_rpar.get<0>();
-    
-    //We initialize Current_SDM_Action because it will be used throughout the rest of the method
-    //There is nothing special about initializing it to refer to *Actions_Container[0], just had to initialize it to something
-    //It is initialized here because it is used within the following for loop.  Furthermore, at this point in the function, Actions_Container should have at least 1 entry.
-    Action& Current_SDM_Action = *Actions_Container[0];
-    for(EvolvixModel__Links_Action_To_Part_Container_type::iterator CurrentLink_Iterator = Links_Action_To_Part_ByID_ref.begin();
-        CurrentLink_Iterator != Links_Action_To_Part_ByID_ref.end();
+    Links_Action_To_Part_ByLinkID_type& Links_Action_To_Part_ByLinkID_ref = EvolvixModel__Links_Action_To_Part_Container_rpar.get<0>();
+
+    for(EvolvixModel__Links_Action_To_Part_Container_type::iterator CurrentLink_Iterator = Links_Action_To_Part_ByLinkID_ref.begin();
+        CurrentLink_Iterator != Links_Action_To_Part_ByLinkID_ref.end();
         CurrentLink_Iterator++) {
         
-        //We don't process the link if the sign is 0
+        //We don't process the link if the sign is 0, because this means that the Action does not alter the number of the part present in the system
         if(CurrentLink_Iterator->Stoichiometry_Sign != 0) {
-            Current_SDM_Action = *Actions_Container[CurrentLink_Iterator->ActionID];
-            
-            Current_SDM_Action.Add_PartAffected(Parts_Container[CurrentLink_Iterator->PartID]);
-            
-            if(CurrentLink_Iterator->Stoichiometry_Sign > 0) {
-                Current_SDM_Action.Add_Stoichiometry(CurrentLink_Iterator->Stoichiometry_Magnitude);
-            } else {
-                Current_SDM_Action.Add_Stoichiometry(-(CurrentLink_Iterator->Stoichiometry_Magnitude));
+            //check that the link refers to an existing action
+            if(Actions_Container[CurrentLink_Iterator->ActionID] != 0) {
+                //check that the link refers to an existing part
+                if(Parts_Container[CurrentLink_Iterator->PartID] != 0) {
+                    //determined that the link is valid so we process it
+                    
+                    //create a reference to the action that the link refers to so the code is more readable
+                    Action& Current_SDM_Action = *Actions_Container[CurrentLink_Iterator->ActionID];
+                    Current_SDM_Action.Add_PartAffected(Parts_Container[CurrentLink_Iterator->PartID]);
+                    
+                    if(CurrentLink_Iterator->Stoichiometry_Sign > 0) {
+                        Current_SDM_Action.Add_Stoichiometry(CurrentLink_Iterator->Stoichiometry_Magnitude);
+                    } else {
+                        Current_SDM_Action.Add_Stoichiometry(-(CurrentLink_Iterator->Stoichiometry_Magnitude));
+                    }
+                    
+                } else { // the else statement for when a link refers to a non-existent part
+                    std::ostringstream Error_Stream;
+                    Error_Stream << "Found a link that refers to a non-existent part." << std::endl << "Link ID: " << CurrentLink_Iterator->Link_Action_To_PartID << "  Part ID: " << CurrentLink_Iterator->PartID << std::endl << std::endl;
+                }
+            } else { // the else statement for when a link refers to a non-existent action
+                std::ostringstream Error_Stream;
+                Error_Stream << "Found a link that refers to a non-existent action." << std::endl << "Link ID: " << CurrentLink_Iterator->Link_Action_To_PartID << "  Action ID: " << CurrentLink_Iterator->ActionID << std::endl << std::endl;
+                throw SDM_Exception_Initialize(Error_Stream.str());
             }
         }
     }
-    
-    
-    
-    //Also need to construct the list of dependent actions for each action can do this by finding every action that uses a part affected by the action we are constructing the list for.  We can keep track of which actions are already added to the list by using a bitset as flags.  We flip the bit at the index corresponding to the ActionID of the dependent Action.  If a bit is 1, then it's in the list.  If it's 0, then it's not currently in the list.  After going through every action for an affected part, we reset all the bits back to 0.
+}
+
+/* Construct the list of dependent actions for each action by finding every action that uses a part affected by the action we are constructing the depedency vector for.  In other words, we go through each Part affected by Action "A" and find all the Actions that use one of the parts.  We can keep track of which actions are already added to an Action's dependent action vector by using a bitset as flags.  We flip the bit at the index corresponding to the ActionID of the dependent Action.  If a bit is 1, then it's in the list.  If it's 0, then it's not currently in the list.  After going through every action that may be dependent on the action in question, we reset all the bits back to 0.
+*/
+void Simulator::Determine_Dependencies(EvolvixModel__Links_Action_To_Part_Container_type& EvolvixModel__Links_Action_To_Part_Container_rpar) {
     boost::dynamic_bitset<> AddedDependentActions_Flags_Container;
     AddedDependentActions_Flags_Container.resize(Actions_Container.size());
     
+    //already verified in Add_Actions that there is at least one action with action ID 0
+    //create the reference here outside of the loop to avoid constantly recreating it
+    //we do the same for the Current Part AffectedID
+    Action& Current_SDM_Action = *Actions_Container[0];
+    uint64_t Current_PartAffectedID;
+    
     //this for loop goes through every Action in Actions_Container
     for(uint64_t Current_ActionID = 0;
-        Current_ActionID < Actions_Container.size(); 
+        Current_ActionID < Actions_Container.size();
         Current_ActionID++) {
         
-        //need to reset all of the flags to 0 when we start adding dependent actions to a new action
+        //need to reset before adding dependent actions to an action's DependentActions_ImmediateUpdate_Container
         AddedDependentActions_Flags_Container.reset();
         
         Current_SDM_Action = *Actions_Container[Current_ActionID];
@@ -463,25 +519,62 @@ void Simulator::AddAllActions(EvolvixModel__Actions_Container_type&
             
             Current_PartAffectedID = Current_SDM_Action.Get_PartsAffected()[Current_PartAffected_Index]->Get_PartID();
             
-            //now we find every Action in with a link to Current_PartAffectedID
-            //this for loop goes through every Action with a link to Current_PartAffectedID
+            //now we find every Action with a link to Current_PartAffectedID
             //we only add the Action to the list of dependent actions if the link's stoichiometry sign is -1 or 0.
+            
+            /*set up this structure to hold the iterators that point to the first and the last links in EvolvixModel__Links_Action_To_Part_Container_type whose PartID is equal to Current_PartAffectedID
+            */
             std::pair<EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type::iterator, 
-                EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type::iterator>
-                First_And_Last_Links_Iterators = 
-                EvolvixModel__Links_Action_To_Part_Container_rpar.get<2>().equal_range(Current_PartAffectedID);
+            EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type::iterator>
+            First_And_Last_Links_Iterators = 
+            EvolvixModel__Links_Action_To_Part_Container_rpar.get<2>().equal_range(Current_PartAffectedID);
+            
+            //go through each of the links that whose Part ID equals Current_PartAffectedID
             for(;
                 First_And_Last_Links_Iterators.first != First_And_Last_Links_Iterators.second; 
                 First_And_Last_Links_Iterators.first++) {
                 
+                /*check that the possibly dependent action either uses or is modified by the part
+                 If the part is produced, then the action is not dependent (hence we don't add the action if Stoichiometry_Sign == 1
+                 It's ok if the possibly dependent action is the same action we are currently build DependentActions_Immediate_Container for
+                 an action is dependent on itself, so it makes sense
+                */
                 if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 1) {
                     Current_SDM_Action.Add_DependentAction_ActionID_ImmediateUpdate(First_And_Last_Links_Iterators.first->ActionID);
                 }
             }
+        
         }
     }
+}
+
+
+/*    
+    
     
 }
+
+
+
+
+    void Simulator::Invalid_PartID_Error(uint64_t ExpectedPartID_vpar, uint64_t         
+                                         ActualPartID_vpar) {
+        std::ostringstream Error_Stream;
+        Error_Stream << "Invalid Model: Unexpected PartID.  Expected: ";
+        Error_Stream << ExpectedPartID_vpar;
+        Error_Stream << "  Actual: ";
+        Error_Stream << ActualPartID_vpar;
+        Error_Container.push_back(Error_Stream.str());
+    }
+
+    void Simulator::Invalid_PartCounter_Error(uint64_t PartID_vpar, double Counter_vpar) {
+        std::ostringstream Error_Stream;
+        Error_Stream << "Invalid Model: Unexpected Part Counter.  Expected: non-negative integer.  Actual: ";
+        Error_Stream << Counter_vpar;
+        Error_Container.push_back(Error_Stream.str());
+    }
+*/
+
 
 
 
