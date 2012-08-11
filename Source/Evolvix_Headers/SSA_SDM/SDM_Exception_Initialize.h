@@ -9,11 +9,12 @@
 #ifndef SSA_SDM_Exception_Initialize_h
 #define SSA_SDM_Exception_Initialize_h
     
-#include "Tool_Exception.h"
+#include <stdexcept>
 
-class SDM_Exception_Initialize : public Tool_Exception {
+class SDM_Exception_Initialize : public std::runtime_error {
     public:
         /** The default constructor does not add any extra text to the message that is displayed when the exception is thrown.
+        @throws Tool_Exception
         @sa SDM_Exception_Initialize:Message
         @sa Tool_Exception
         */
@@ -21,9 +22,18 @@ class SDM_Exception_Initialize : public Tool_Exception {
     
         /** The non-default constructor adds the parameter to the message.
         @param Message_To_Add_rpar A string that is added to the message that displayed when the exception is thrown.
+        @throws Tool_Exception
         @sa SDM_Exception_Initialize:Message
         @sa Tool_Exception
         */
-        SDM_Exception_Initialize(const std::string&);
+        SDM_Exception_Initialize(const std::string&, const uint64_t);
+    
+        /** Returns the ExceptionID.
+        @sa SDM_Exception_Initialize::ExceptionID
+        */
+        uint64_t Get_ExceptionID() const;
+    
+    private:
+        const uint64_t ExceptionID;
 };
 #endif

@@ -9,8 +9,8 @@
 #include "Simulator.h"
 
 Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Uniform_Distribution) {
-    Current_Time = 0;
-    Stop_Time = 0;
+    Time_Current = 0;
+    Time_Stop = 0;
     
     //if we create two or more Simulator objects with a second of each other, then they might have the same seed.  How we handle seeding needs to take into 
     //account how often we create Simulator objects.
@@ -22,17 +22,23 @@ Simulator::~Simulator() {}
 
 //we assume that the PartIDs and ActionIDs are in the correct order (0...n) in their respective multi-index containers
 //not only are they in the correct order, starting with 0, the IDs must not skip numbers
-void Simulator::Initialize(Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
-    //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
-    Add_Parts(Evolvix_Parsed_Model_rpar.Parts);
-    
-    
-    //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
-    Add_Actions(Evolvix_Parsed_Model_rpar.Actions);
-    
-    
-    //initializes Parts_Affected_Container and Stoichiometry_Container within each Action
-    Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
+void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) throw(SDM_Exception_Initialize) {
+    try {
+        //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
+        Add_Parts(Evolvix_Parsed_Model_rpar.Parts);
+        
+        
+        //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
+        Add_Actions(Evolvix_Parsed_Model_rpar.Actions);
+        
+        
+        //initializes Parts_Affected_Container and Stoichiometry_Container within each Action
+        Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
+    } catch (SDM_Exception_Initialize& Initialize_Exception) {
+        //resets the Simulator object to its initial values
+        Clear();
+        throw Initialize_Exception;
+    }
         
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
     for(int i = 0; i < Actions_Container.size(); i++) {
@@ -237,7 +243,7 @@ void Simulator::Start() {
     double random_temp;    
     uint64_t temp_swap;
     
-    while(Current_Time < Stop_Time) {
+    while(Time_Current < Time_Stop) {
         WriteToFile(DataFile_ofstream);
         
         //checks to make sure that Propensity_Total is not 0.  If it is 0, then the reactions stopped or there were round-off errors when updating Propensity_Total.  It is also possible that TotalPropensity drops below 0 due to round-off errors.
@@ -285,10 +291,10 @@ void Simulator::Start() {
         }
         
         if(ActionID_IsValid_flag) {
-            //Calculate the time to the next action and add that time to Current_Time
+            //Calculate the time to the next action and add that time to Time_Current
             //The time to the next reaction ~Exp(Total_Propensity)
-            //Current_Time may exceed Stop_Time.  We can restructure the code a bit to avoid this, but it's not really a problem if it goes a bit over.
-            Current_Time += -log(Uniform_Random_Number_Generator())/Propensity_Total;
+            //Time_Current may exceed Time_Stop.  We can restructure the code a bit to avoid this, but it's not really a problem if it goes a bit over.
+            Time_Current += -log(Uniform_Random_Number_Generator())/Propensity_Total;
             
             Actions_Container[SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]]->Execute(PropensitiesToUpdate_ActionIDs_Container, PropensitiesToUpdate_LazyUpdateFlags_Container, LazyUpdateOccurred_flag);
             UpdatePropensities(SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]);
@@ -312,31 +318,51 @@ double Simulator::Get_Progress() const {
     //when returning currentTime/time to stop, check to make sure that time to stop is not 0
 }
 
-double Simulator::Get_Current_Time() const {
-    return Current_Time;
+double Simulator::Get_Time_Current() const {
+    return Time_Current;
 }
 
-void Simulator::Set_Stop_Time(double Stop_Time_vpar) {
-    if(Stop_Time_vpar >= 0) {
-        Stop_Time = Stop_Time_vpar;
+void Simulator::Set_Time_Current(const double Time_Current_vpar) {
+    Time_Current = Time_Current_vpar;
+}
+
+void Simulator::Set_Time_Stop(const double Time_Stop_vpar) {
+    if(Time_Stop_vpar >= 0) {
+        Time_Stop = Time_Stop_vpar;
     }
 }
 
-double Simulator::Get_Stop_Time() const {
-    return Stop_Time;
+double Simulator::Get_Time_Stop() const {
+    return Time_Stop;
 }
 
-std::vector< boost::shared_ptr<Action> > Simulator::Get_Actions_Container() const {
+const std::vector< boost::shared_ptr<Action> >& Simulator::Get_Actions_Container() const {
     return Actions_Container;
 }
 
-std::vector< boost::shared_ptr<Part> > Simulator::Get_Parts_Container() const {
+const std::vector< boost::shared_ptr<Part> >& Simulator::Get_Parts_Container() const {
     return Parts_Container;
+}
+
+void Simulator::Clear() {
+    Set_Time_Current(0);
+    Simulator::Set_Time_Stop(0);
+    Actions_Container.clear();
+    Parts_Container.clear();
+    
+    for(int i = 0; i < PropensitiesToUpdate_ActionIDs_Container.size(); i++) {
+        PropensitiesToUpdate_ActionIDs_Container.pop();
+    }
+    
+    PropensitiesToUpdate_LazyUpdateFlags_Container.clear();
+    Propensity_Total = 0;
+    SortedActionIDs_Container.clear();
+    LazyUpdateOccurred_flag = false;
 }
 
 void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
     //the action that occurred is contained within its own dependent actions
-    std::vector<uint64_t>* PropensitiesToUpdate_ActionIDs_ImmediateUpdate_ptr = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ActionIDs_Container_ptr();
+    std::vector<uint64_t> PropensitiesToUpdate_ActionIDs_ImmediateUpdate = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ActionIDs_Container();
     //check the LazyUpdateOccurred_flag so we can avoid checking LazyUpdate flags when updating the immediate update propensities
     uint64_t ActionID_ToUpdate;
     
@@ -345,8 +371,8 @@ void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
         //check each immediate update dependent action to see if it's already in the PropensitiesToUpdate_ActionsIDs_container stack
         //if it is in the stack, we don't update it yet
         //if it is not in the stack, then we update its propensity
-        for(int i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate_ptr->size(); i++) {
-            ActionID_ToUpdate =  (*PropensitiesToUpdate_ActionIDs_ImmediateUpdate_ptr)[i];
+        for(int i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
+            ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_ImmediateUpdate[i];
             if(PropensitiesToUpdate_LazyUpdateFlags_Container[ActionID_ToUpdate] == 0) {
                 Propensity_Total += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
             }
@@ -364,8 +390,8 @@ void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
         
     } else {
         //If there is no lazy update, then we just need to update the propensities of the immediate update actions.  The stack should be empty because there was no lazy update.
-        for(int i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate_ptr->size(); i++) {
-            ActionID_ToUpdate = (*PropensitiesToUpdate_ActionIDs_ImmediateUpdate_ptr)[i];
+        for(int i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
+            ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_ImmediateUpdate[i];
             Propensity_Total += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
         }
     }
@@ -377,20 +403,20 @@ void Simulator::WriteToFile(std::ofstream& DataFile_ostream_rpar) {
         DataFile_ostream_rpar << Parts_Container[i]->Get_Counter() << "  ";
     
     }
-    DataFile_ostream_rpar << std::setprecision(16) <<Current_Time << "\n";
+    DataFile_ostream_rpar << std::setprecision(16) <<Time_Current << "\n";
 }
 
-void Simulator::Add_Parts(EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
+void Simulator::Add_Parts(const EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) throw(SDM_Exception_Initialize) {
     
     //check that there is at least one part within Parts_Container
     if(EvolvixModel__Parts_Container_rpar.size() == 0) {
         std::ostringstream Error_Stream;
-        Error_Stream << "The parsed model does not contain any parts." << std::endl << std::endl;
-        throw SDM_Exception_Initialize(Error_Stream.str());
+        Error_Stream << std::endl << "The parsed model does not contain any parts.";
+        throw SDM_Exception_Initialize(Error_Stream.str(), 1);
         return;
     }
     
-    Parts_ByPartID_type& Parts_ByPartID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
+    const Parts_ByPartID_type& Parts_ByPartID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
     
     //used to make sure the PartIDs start from 0 and do not skip any numbers
     uint64_t ExpectedPartID = 0;
@@ -410,14 +436,14 @@ void Simulator::Add_Parts(EvolvixModel__Parts_Container_type& EvolvixModel__Part
                 Parts_Container.back()->Set_Counter(CurrentPart_Iterator->Count_Global_Current);
             } else {
                 std::ostringstream Error_Stream;
-                Error_Stream << "The number of a part must be non-negative." << std::endl << "Part ID: " + CurrentPart_Iterator->PartID << "  Number of the part: " << CurrentPart_Iterator->Count_Global_Current << std::endl << std::endl;
-                throw SDM_Exception_Initialize(Error_Stream.str());
+                Error_Stream << std::endl << "The number of a part must be non-negative." << std::endl << "Part ID: " + CurrentPart_Iterator->PartID << "  Number of the part: " << CurrentPart_Iterator->Count_Global_Current;
+                throw SDM_Exception_Initialize(Error_Stream.str(), 2);
             }
             
         } else {
             std::ostringstream Error_Stream;
-            Error_Stream << "Found an unexpected Part ID." << std::endl << "Expected Part ID: " << ExpectedPartID << "  Part ID found: " << CurrentPart_Iterator->PartID << std::endl << std::endl;
-            throw SDM_Exception_Initialize(Error_Stream.str());
+            Error_Stream << std::endl << "Found an unexpected Part ID." << std::endl << "Expected Part ID: " << ExpectedPartID << "  Part ID found: " << CurrentPart_Iterator->PartID;
+            throw SDM_Exception_Initialize(Error_Stream.str(), 3);
             return;
         }
     }
@@ -425,35 +451,57 @@ void Simulator::Add_Parts(EvolvixModel__Parts_Container_type& EvolvixModel__Part
 
 //first we create all of the Actions and then add their pointers to Actions_Container
 //then we initialize their ActionIDs and PropensityFunctions
-void Simulator::Add_Actions(EvolvixModel__Actions_Container_type&
-                            EvolvixModel__Actions_Container_rpar) {
+void Simulator::Add_Actions(const EvolvixModel__Actions_Container_type&
+                            EvolvixModel__Actions_Container_rpar) throw(SDM_Exception_Initialize) {
     
-    Actions_ByActionID_type& Actions_ByActionID_ref = EvolvixModel__Actions_Container_rpar.get<0>();
+    if(EvolvixModel__Actions_Container_rpar.size() == 0) {
+        std::ostringstream Error_Stream;
+        Error_Stream << std::endl << "The parsed model does not contain any actions.";
+        throw SDM_Exception_Initialize(Error_Stream.str(), 4);
+    }
     
+    const Actions_ByActionID_type& Actions_ByActionID_ref = EvolvixModel__Actions_Container_rpar.get<0>();
+    
+    uint64_t Expected_ActionID = 0;
     for(EvolvixModel__Actions_Container_type::iterator CurrentAction_Iterator = Actions_ByActionID_ref.begin();
         CurrentAction_Iterator != Actions_ByActionID_ref.end();
-        CurrentAction_Iterator++) {
+        CurrentAction_Iterator++, 
+        Expected_ActionID++) {
         
-        Actions_Container.push_back(boost::shared_ptr<Action>(new Action));
-        Actions_Container.back()->Set_ActionID(CurrentAction_Iterator->ActionID);
-        
-        mu::Parser CurrentParser;
-        CurrentParser.SetExpr(CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction);
-        Actions_Container.back()->Set_PropensityFunction(CurrentParser);
+        if(CurrentAction_Iterator->ActionID == Expected_ActionID) {
+            Actions_Container.push_back(boost::shared_ptr<Action>(new Action));
+            Actions_Container.back()->Set_ActionID(CurrentAction_Iterator->ActionID);
+            
+            if(!CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction.empty()) {
+                mu::Parser CurrentParser;
+                CurrentParser.SetExpr(CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction);
+                Actions_Container.back()->Set_PropensityFunction(CurrentParser);
+            } else {
+                std::ostringstream Error_Stream;
+                Error_Stream << std::endl << "At least one of the parsed actions does not have a propensity function.";
+                throw SDM_Exception_Initialize(Error_Stream.str(), 6);
+            }
+
+        } else {
+            std::ostringstream Error_Stream;
+            Error_Stream << std::endl << "Found an unexpected Action ID." << std::endl << "Expected Action ID: " << Expected_ActionID << "  Action ID found: " << CurrentAction_Iterator->ActionID;
+            throw SDM_Exception_Initialize(Error_Stream.str(), 5);
+        }
     }
 } 
 
 //first we have to check to make sure there are some actions to process
 //then we can initialize Parts_Affected_Container and Stoichiometry container by going
 //through every Link_Action_To_Part
-void Simulator::Add_Links_Action_To_Part(EvolvixModel__Links_Action_To_Part_Container_type& EvolvixModel__Links_Action_To_Part_Container_rpar) {
+void Simulator::Add_Links_Action_To_Part(const EvolvixModel__Links_Action_To_Part_Container_type& EvolvixModel__Links_Action_To_Part_Container_rpar) 
+                                        throw(SDM_Exception_Initialize){
     if(EvolvixModel__Links_Action_To_Part_Container_rpar.size() == 0) {
         std::ostringstream Error_Stream;
-        Error_Stream << "The parsed model did not contain any links between actions and parts." << std::endl << std::endl;
-        throw SDM_Exception_Initialize(Error_Stream.str());
+        Error_Stream << std::endl << "The parsed model did not contain any links between actions and parts.";
+        throw SDM_Exception_Initialize(Error_Stream.str(), 7);
     }
     
-    Links_Action_To_Part_ByLinkID_type& Links_Action_To_Part_ByLinkID_ref = EvolvixModel__Links_Action_To_Part_Container_rpar.get<0>();
+    const Links_Action_To_Part_ByLinkID_type& Links_Action_To_Part_ByLinkID_ref = EvolvixModel__Links_Action_To_Part_Container_rpar.get<0>();
 
     for(EvolvixModel__Links_Action_To_Part_Container_type::iterator CurrentLink_Iterator = Links_Action_To_Part_ByLinkID_ref.begin();
         CurrentLink_Iterator != Links_Action_To_Part_ByLinkID_ref.end();
@@ -479,12 +527,13 @@ void Simulator::Add_Links_Action_To_Part(EvolvixModel__Links_Action_To_Part_Cont
                     
                 } else { // the else statement for when a link refers to a non-existent part
                     std::ostringstream Error_Stream;
-                    Error_Stream << "Found a link that refers to a non-existent part." << std::endl << "Link ID: " << CurrentLink_Iterator->Link_Action_To_PartID << "  Part ID: " << CurrentLink_Iterator->PartID << std::endl << std::endl;
+                    Error_Stream << std::endl << "Found a link that refers to a non-existent part." << std::endl << "Link ID: " << CurrentLink_Iterator->Link_Action_To_PartID << "  Part ID: " << CurrentLink_Iterator->PartID;
+                    throw SDM_Exception_Initialize(Error_Stream.str(), 9);
                 }
             } else { // the else statement for when a link refers to a non-existent action
                 std::ostringstream Error_Stream;
-                Error_Stream << "Found a link that refers to a non-existent action." << std::endl << "Link ID: " << CurrentLink_Iterator->Link_Action_To_PartID << "  Action ID: " << CurrentLink_Iterator->ActionID << std::endl << std::endl;
-                throw SDM_Exception_Initialize(Error_Stream.str());
+                Error_Stream << std::endl << "Found a link that refers to a non-existent action." << std::endl << "Link ID: " << CurrentLink_Iterator->Link_Action_To_PartID << "  Action ID: " << CurrentLink_Iterator->ActionID;
+                throw SDM_Exception_Initialize(Error_Stream.str(), 8);
             }
         }
     }
@@ -492,7 +541,8 @@ void Simulator::Add_Links_Action_To_Part(EvolvixModel__Links_Action_To_Part_Cont
 
 /* Construct the list of dependent actions for each action by finding every action that uses a part affected by the action we are constructing the depedency vector for.  In other words, we go through each Part affected by Action "A" and find all the Actions that use one of the parts.  We can keep track of which actions are already added to an Action's dependent action vector by using a bitset as flags.  We flip the bit at the index corresponding to the ActionID of the dependent Action.  If a bit is 1, then it's in the list.  If it's 0, then it's not currently in the list.  After going through every action that may be dependent on the action in question, we reset all the bits back to 0.
 */
-void Simulator::Determine_Dependencies(EvolvixModel__Links_Action_To_Part_Container_type& EvolvixModel__Links_Action_To_Part_Container_rpar) {
+void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_Container_type& EvolvixModel__Links_Action_To_Part_Container_rpar) {
+    
     boost::dynamic_bitset<> AddedDependentActions_Flags_Container;
     AddedDependentActions_Flags_Container.resize(Actions_Container.size());
     

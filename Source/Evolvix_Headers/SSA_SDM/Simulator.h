@@ -17,7 +17,7 @@
 
 #ifndef SDM_Simulator_h
 #define SDM_Simulator_h
-#include "Generator_and_Analyzer_Abstract.h"
+#include "Tool_abstract.h"
 #include "Action.h"
 #include "Part.h"
 #include <vector>
@@ -29,10 +29,11 @@
 #include <boost/random/mersenne_twister.hpp>
 #include "SDM_Exception_Initialize.h"
 
+//used for writing the data to a file
 #include <fstream>
 #include <iomanip>
 
-class Simulator : public Generator_and_Analyzer_Abstract {
+class Simulator : public Tool_abstract {
     public:
         /** The constructor sets all of the data members to their default values.  The actual work of initializing all of the data members to their proper values is done by Initialize().
             This allows for a smooth handling of any errors encountered while setting up the model.
@@ -51,7 +52,7 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @throws SDM_Exception_Initialize
         @sa Evolvix_Parsed_Model
         */
-        virtual void Initialize(Evolvix_Parsed_Model&) throw(SDM_Exception_Initialize);
+        virtual void Initialize(const Evolvix_Parsed_Model&) throw(SDM_Exception_Initialize);
     
         /** Analyze() carries out the sorting direct method with lazy update.  The general idea of the algorithm can be summarized in three steps.
             1) Find out which action occurs next
@@ -65,7 +66,7 @@ class Simulator : public Generator_and_Analyzer_Abstract {
             the caller should be able to resume analysis from where it left off.  Analyze() is not expected to "clean up" after it finishes, because that is the job of Finalize().
         @sa Analyzer_abstract::PauseFlag
         @sa Simulator::PrepareForPause()
-        @sa Simulator::Finalize()
+        @sa Simulator::Finalize() 
         */
         virtual void Start();
     
@@ -83,47 +84,52 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         */
         virtual void Finalize();
     
-        /** Get_Progress() can be called by outside threads during analysis.  In other words, while one thread is in the Analyze() method, a different thread can call Get_Progress().  Get_Progress() should report a percent progress in the form of ##.##.  For example, if the progress is estimated to be 90.375...%, it should return 90.3758... and not .90375.  This specific analyzer returns Current_Time / Stop_Time.  This is only an estimate of the percent progress, because the algorithm does not smoothly progress through simulation time, because it makes jumps through time of various lengths.
-         @return A double given by Current_Time / Stop_Time.  It is only an estimate of percent progress.
-         @sa Simulator::Current_Time
-         @sa Simulator::Stop_Time
+        /** Get_Progress() can be called by outside threads during analysis.  In other words, while one thread is in the Analyze() method, a different thread can call Get_Progress().  Get_Progress() should report a percent progress in the form of ##.##.  For example, if the progress is estimated to be 90.375...%, it should return 90.3758... and not .90375.  This specific analyzer returns Time_Current / Time_Stop.  This is only an estimate of the percent progress, because the algorithm does not smoothly progress through simulation time, because it makes jumps through time of various lengths.
+         @return A double given by Time_Current / Time_Stop.  It is only an estimate of percent progress.
+         @sa Simulator::Time_Current
+         @sa Simulator::Time_Stop
         */
         virtual double Get_Progress() const;
     
         /** Returns the current time in the simulation.  This is not related to wall-clock time.
-        @return Current_time of type double
-        @sa Simulator::CurrentTime
+        @return Time_Current of type double
+        @sa Simulator::Time_Current
         */
-        virtual double Get_Current_Time() const;
+        double Get_Time_Current() const;
+    
+        /** Sets the current time in the simulation.  This is not related to wall-clock time.
+        @sa Simulator::Time_Current
+        */
+        void Set_Time_Current(const double);
     
         /** Sets the time to stop the simulation.  This is not related to wall-clock time.
-         @param Stop_Time_vpar Stop_Time will be set to this number.  It is a double and passed by value.
-         @sa Simulator::Stop_Time
+         @param Time_Stop_vpar Time_Stop will be set to this number.  It is a double and passed by value.
+         @sa Simulator::Time_Stop
         */
-        virtual void Set_Stop_Time(double);
+        void Set_Time_Stop(const double);
         
         /** Returns the maximum time at which the simulation will stop.  It could terminate sooner.
-         @return Stop_Time  It is a double.
-         @sa Simulator::Stop_Time
+         @return Time_Stop  It is a double.
+         @sa Simulator::Time_Stop
         */
-        virtual double Get_Stop_Time() const;
+        double Get_Time_Stop() const;
     
         /** Returns a vector that contains all of the actions.
         @return Actions_Container of type std::vector< boost::shared_ptr<Action> >
         @sa Simulator::Actions_Container
         */
-        std::vector< boost::shared_ptr<Action> > Get_Actions_Container() const;
+        const std::vector< boost::shared_ptr<Action> >& Get_Actions_Container() const;
     
         /** Returns a vector that containers all of the parts.
         @return Parts_Container of type std::vector< boost::shared_ptr<Part> >
         @sa Simulator:Parts_Container
         */
-        std::vector< boost::shared_ptr<Part> > Get_Parts_Container() const;
+        const std::vector< boost::shared_ptr<Part> >& Get_Parts_Container() const;
     
-        /** Returns the Error_Container, which contains information about any errors encountered during Initialize()
-        @return Error_Container of type std::vector<std::string>
-        @sa Simulator::Error_Container
+        /** Resets the Simulator object to its initial state.  It should be called whenever Initialize() throws an exception.
+        @sa Simulator
         */
+        void Clear();
     
     private:
         boost::uniform_real<> Uniform_Distribution;
@@ -134,17 +140,17 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         */
         boost::variate_generator<boost::mt19937&, boost::uniform_real<> > Uniform_Random_Number_Generator;
     
-        /** Stores the current simulation time.  This does not correspond in basically any way to wall-clock time. Analyze() runs until Current_Time exceeds Stop_Time.
+        /** Stores the current simulation time.  This does not correspond in basically any way to wall-clock time. Analyze() runs until Time_Current exceeds Time_Stop.
         @sa Simulator::Analyze()
-        @sa Simulator::Stop_Time
+        @sa Simulator::Time_Stop
         */
-        double Current_Time;
+        double Time_Current;
     
-        /** Stores the user-specified time to stop the analysis.  Analyze() runs until Current_Time exceeds Stop_Time.
+        /** Stores the user-specified time to stop the analysis.  Analyze() runs until Time_Current exceeds Time_Stop.
         @sa Simulator::Analyze()
-        @sa Simulator::Current_Time
+        @sa Simulator::Time_Current
         */
-        double Stop_Time;
+        double Time_Stop;
     
         /** Contains all of the actions specified by the user.
         @sa Action
@@ -205,7 +211,7 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Action::ActionID
         @sa Action::UpdatePropensity()
         */
-        void UpdatePropensities(uint64_t);
+        void UpdatePropensities(const uint64_t);
     
         void WriteToFile(std::ofstream&);
     
@@ -217,7 +223,7 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Part::Counter
         @sa Part::LazyUpdate
         */
-        void Add_Parts(EvolvixModel__Parts_Container_type&);
+        void Add_Parts(const EvolvixModel__Parts_Container_type&) throw(SDM_Exception_Initialize);
     
         /** Called by Initialize.  This method creates and adds all of the necessary Actions and adds their pointers to Actions_Container. It also initializes all of their ActionIDs, PropensityFunctions, PartsAffected_Containers, Stoichiometry_Containers, and DependentActions_ImmediateUpdate_ActionIDs_Containers.  
         @param EvolvixModel__Actions_Container_rpar The Boost multi-index container that stores all of the Actions created by the parser.
@@ -230,7 +236,7 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Action::Stoichiometry_Container
         @sa Action::DependentActions_ImmediateUpdate_ActionIDs_Container
         */
-        void Add_Actions(EvolvixModel__Actions_Container_type&);
+        void Add_Actions(const EvolvixModel__Actions_Container_type&) throw(SDM_Exception_Initialize);
     
         /** Initializes Parts_Affected_Container and Stoichiometry_Container within the Action objects.
         @param EvolvixModel__Links_Action_To_Part_Container_rpar contains all the info on which parts are affected by which actions and the associated stoichiometry.
@@ -240,7 +246,7 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Action::Stoichiometry_Container
         @sa Evolvix_Parsed_Model
         */
-        void Add_Links_Action_To_Part(EvolvixModel__Links_Action_To_Part_Container_type&);
+        void Add_Links_Action_To_Part(const EvolvixModel__Links_Action_To_Part_Container_type&) throw(SDM_Exception_Initialize);
         
         /** Uses Parts_Affected within the SDM Action objects to determine the network of action dependencies.  Action "A" is dependent on Action "B" if when B occurs A's propensity changes.  Currently it is assumed them if B affects a part (uses or produces) and A any of the same parts, then A is dependent on B.
         @param EvolvixModel__Links_Action_To_Part_Container_rpar of type EvolvixModel__Links_Action_To_Part_Container_type
@@ -248,7 +254,7 @@ class Simulator : public Generator_and_Analyzer_Abstract {
         @sa Action::Parts_Affected_Container
         @sa Action::DependentActions_ImmediateUpdate_Container
         */
-        void Determine_Dependencies(EvolvixModel__Links_Action_To_Part_Container_type&);
+        void Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_Container_type&);
 };
 
 

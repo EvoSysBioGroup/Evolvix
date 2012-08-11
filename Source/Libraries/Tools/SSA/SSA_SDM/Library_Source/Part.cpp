@@ -18,7 +18,7 @@ Part::Part() {
 
 Part::~Part() {}
 
-void Part::AddToCounter(double NumberToAdd_vpar, PropensitiesToUpdate_stack_type&
+void Part::AddToCounter(const double NumberToAdd_vpar, PropensitiesToUpdate_stack_type&
                         PropensitiesToUpdate_stack_rpar,
                         LazyUpdateFlags_type& LazyUpdateFlags_rpar, 
                         bool& LazyUpdateOccurred_Flag_rpar) {
@@ -48,7 +48,7 @@ void Part::AddToCounter(double NumberToAdd_vpar, PropensitiesToUpdate_stack_type
     }
 }
 
-void Part::Set_PartID(uint64_t PartID_vpar) {
+void Part::Set_PartID(const uint64_t PartID_vpar) {
     PartID = PartID_vpar;
 }
 
@@ -56,7 +56,7 @@ uint64_t Part::Get_PartID() const {
     return PartID;
 }
 
-void Part::Set_Counter(double Counter_vpar) {
+void Part::Set_Counter(const double Counter_vpar) {
     Counter = Counter_vpar;
 }
 
@@ -64,6 +64,6 @@ double Part::Get_Counter() const {
     return Counter;
 }
 
-void Part::Add_DependentAction_ActionID(uint64_t ActionID_vpar) {
+void Part::Add_DependentAction_ActionID(const uint64_t ActionID_vpar) {
     DependentActions_ActionIDs_Container.push_back(ActionID_vpar);
 }

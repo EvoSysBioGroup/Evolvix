@@ -27,6 +27,7 @@
 #include <muParserDLL.h>
 #include <muParser.h>
 #include "Part.h"
+//contains some typedefs used by Action and Part
 #include "CommonTypes.h"
 
 class Action {
@@ -94,13 +95,13 @@ class Action {
         @return Parts_Affected_Container It is of type std::vector<boost::shared_ptr<Part> >
         @sa Action::Parts_Affected_Container
         */
-        std::vector<boost::shared_ptr<Part> > Get_PartsAffected() const;
+        const std::vector<boost::shared_ptr<Part> >& Get_PartsAffected() const;
     
         /**Returns a vector of doubles that represents the Action's stoichiometry.
         @return Stoichiometry_Container
         @sa Action::Stoichiometry_Container
         */
-        std::vector<double> Get_Stoichiometry() const;
+        const std::vector<double>& Get_Stoichiometry() const;
     
         /** This method adds an ActionID of a dependent action to DependentActions_ActionIDs_ImmediateUpdate_Container.  It is used by Initialize() in Simulator to setup an action.  An 
             action should be added to its own set of dependent actions.
@@ -110,13 +111,13 @@ class Action {
         @sa Action::DependentActions_ActionIDs_ImmediateUpdate_Container
         @sa Simulator::Initialize
         */
-        void Add_DependentAction_ActionID_ImmediateUpdate(uint64_t);
+        void Add_DependentAction_ActionID_ImmediateUpdate(const uint64_t);
     
         /** Adds a value to the Stoichiometry vector.  Stoichiometry values must be added in the same order as the parts they correspond to, located in PartsAffected.
         @param StoichiometryToAdd_vpar A positive or negative 64 bit integer that represents how many of a part is consumed or produced.
         @sa Action::PartsAffected
         */
-        void Add_Stoichiometry(double);
+        void Add_Stoichiometry(const double);
     
         /** Adds a Boost shared_ptr<Part> to PartsAffected.  Any parts involved in the action must be added to PartsAffected, and their corresponding stoichiometry values must be added to Stoichiometry in the same order.  For example, the stoichiometry value of the 2nd part added to PartsAffected must be in the second position of Stoichiometry.  The parts themselves can be in any order so long as their stoichiometry coefficients are present in the same order in Stoichiometry.
         @param PartPtrToAdd_vpar The Boost shared_ptr to be added to PartsAffected.  It is 
@@ -124,26 +125,26 @@ class Action {
         @sa Part
         @sa Action::Stoichiometry_Container
         */
-        void Add_PartAffected(boost::shared_ptr<Part>);
+        void Add_PartAffected(const boost::shared_ptr<Part>&);
     
         /**Sets the ActionID of an Action.  The ActionID should not be altered except when first initializing an Action.
         @param ActionID_vpar The value that ActionID will be set to.
         @sa Action::ActionID
         */
-        void Set_ActionID(uint64_t ActionID_vpar);
+        void Set_ActionID(const uint64_t);
     
         /** Sets the muParser object used to calculate propensity.  UpdatePropensity() uses the muParser object to update the propensity based on the parsed expression.
         @param MuParser_vpar The muParser object that stores the part expression used to calculate the propensity.
          
         @sa UpdatePropensity()
         */
-        void Set_PropensityFunction(mu::Parser);
+        void Set_PropensityFunction(const mu::Parser&);
 
         /** Returns the vector of dependent actions so the Simulator can update propensities.  This method is used by UpdatePropensities() in the Simulator class.
         @sa Simulator
         @sa Simulator::UpdatePropensities
         */
-        std::vector<uint64_t>* Get_DependentActions_ActionIDs_Container_ptr();
+        const std::vector<uint64_t>& Get_DependentActions_ActionIDs_Container() const;
     
     private:
         /** The unique ID used to identify each action.  The ActionID corresponds to the index of where it is stored in Actions_Container within Simulator.

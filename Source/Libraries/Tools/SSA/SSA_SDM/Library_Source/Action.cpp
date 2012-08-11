@@ -85,11 +85,11 @@ double Action::Get_Propensity_Current() const {
     return Propensity_Current;
 }
 
-std::vector< boost::shared_ptr<Part> > Action::Get_PartsAffected() const {
+const std::vector< boost::shared_ptr<Part> >& Action::Get_PartsAffected() const {
     return PartsAffected_Container;
 }
 
-std::vector<double> Action::Get_Stoichiometry() const {
+const std::vector<double>& Action::Get_Stoichiometry() const {
     return Stoichiometry_Container;
 }
 
@@ -101,14 +101,14 @@ void Action::Add_Stoichiometry(double StoichiometryToAdd_vpar) {
     Stoichiometry_Container.push_back(StoichiometryToAdd_vpar);
 }
 
-void Action::Add_PartAffected(boost::shared_ptr<Part> Part_ptr_vpar) {
+void Action::Add_PartAffected(const boost::shared_ptr<Part>& Part_ptr_vpar) {
     PartsAffected_Container.push_back(Part_ptr_vpar);
 }
 
-void Action::Set_PropensityFunction(mu::Parser MuParser_vpar) {
+void Action::Set_PropensityFunction(const mu::Parser& MuParser_vpar) {
     PropensityFunction = MuParser_vpar;
 }
 
-std::vector<uint64_t>* Action::Get_DependentActions_ActionIDs_Container_ptr() {
-    return &DependentActions_ImmediateUpdate_ActionIDs_Container;
+const std::vector<uint64_t>& Action::Get_DependentActions_ActionIDs_Container() const {
+    return DependentActions_ImmediateUpdate_ActionIDs_Container;
 }

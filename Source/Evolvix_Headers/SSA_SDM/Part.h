@@ -23,7 +23,7 @@
 
 #include <stack>
 #include <vector>
-//#include <boost/dynamic_bitset.hpp>
+//contains some typedefs used by Action and Part
 #include "CommonTypes.h"
 
 class Part {
@@ -55,13 +55,13 @@ class Part {
         @sa Simulator::PropensitiesToUpdate_ActionIDs_Container
         @sa Simulator::PropensitiesToUpdate_LazyUpdateFlags_Container
         */
-        void AddToCounter(double, PropensitiesToUpdate_stack_type&, LazyUpdateFlags_type&, bool&);
+        void AddToCounter(const double, PropensitiesToUpdate_stack_type&, LazyUpdateFlags_type&, bool&);
     
         /**Sets the value of PartID
         @param PartID_vpar The value that PartID will be set to.  It must be a non-negative integer of type uint64_t.
         @sa Part::PartID;
         */
-        void Set_PartID(uint64_t);
+        void Set_PartID(const uint64_t);
     
         /**Returns the value of PartID.
         @return PartID It is of type uint64_t.
@@ -74,7 +74,7 @@ class Part {
             valued double.
         @sa Part::Counter
         */
-        void Set_Counter(double);
+        void Set_Counter(const double);
     
         /** Returns the Counter.
         @return Returns the Counter, which is a double.
@@ -87,16 +87,20 @@ class Part {
         @param LazyUpdate_RelativeTolerance_vpar LazyUpdate_RelativeTolerance is set to this value.
         @sa Part::LazyUpdate_RelativeTolerance
         */
-        void Set_LazyUpdate_RelativeTolerance(double);
+        void Set_LazyUpdate_RelativeTolerance(const double);
     
         /** Adds an ActionID to DependentActions_ActionIDs_Container.
         @param ActionIDToAdd_vpar The paramerter is passed by value.
         
         @sa Part::DependentActions_ActionIDs_Container
         */
-        void Add_DependentAction_ActionID(uint64_t);
+        void Add_DependentAction_ActionID(const uint64_t);
     
-    double Get_RelativeTolerance();
+        /** Returns the number used to calculate when a lazy update should occur.
+        @return LazyUpdate_RelativeTolerance of type double
+        @sa Part::LazyUpdate_RelativeTolerance
+        */
+        double Get_RelativeTolerance() const;
     
     private:
         /**Unique ID for the Part.  It must be a non-negative integer.
