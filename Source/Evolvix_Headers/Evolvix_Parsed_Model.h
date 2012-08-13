@@ -7,6 +7,7 @@
 //
 
 #ifndef DEFINED_Evolvix_Parsed_Model
+#define DEFINED_Evolvix_Parsed_Model
 
 #include <string>
 

@@ -131,7 +131,7 @@ Part_ID Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And
     Action_ID  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar       , //  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
     char *     Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar             , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr     ,
     char *     Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr_rpar          , //  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
-    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar                      //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
+    int        Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar                      //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
 );
 
 

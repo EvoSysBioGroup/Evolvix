@@ -16,7 +16,7 @@
 // 1) Whoever calls antlr needs to create a model object
 // 2) Pass a pointer to that model to antlr ??? how??? (or have antlr init code call a function that retunrs this pointer, but that would be global....?)
 // 3) Then pass on that pointer each time one of the functions below is called...
-Evolvix_Model_Parsed Evolvix_Model_Parsed_global;
+Evolvix_Parsed_Model Evolvix_Model_Parsed_global;
 
 
 // TODO: add our name spaces properly...
@@ -68,13 +68,12 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         // the spacing of various C++ syntax elements may look peculiar, as the code below is optimized for quick adaptation to other loops
         
         // (A) define index
-        const   
-        EvolvixModel__LawsDefined__ContainerMultiIndex   ::index<   EvolvixModel__Law_ID__tag   >::type 
+        const   EvolvixModel__LawsDefined__Container::index<EvolvixModel__Law_ID__tag>::type 
             &   EvolvixModel__Law_ID__index    
-            =   Evolvix_Model_Parsed_global   .   Laws   .get<      EvolvixModel__Law_ID__tag   >(); 
+            =   Evolvix_Model_Parsed_global.Laws.get<EvolvixModel__Law_ID__tag>();
         
         // (B) define first element of container
-        EvolvixModel__LawsDefined__ContainerMultiIndex   ::index<   EvolvixModel__Law_ID__tag   >::type::iterator 
+        EvolvixModel__LawDefined::index<EvolvixModel__Law_ID__tag>::type::iterator 
                 First_Element_Iterator_EvolvixModel__Law_ID__index                              // the first element
             =   EvolvixModel__Law_ID__index   .begin(); 
         
@@ -84,43 +83,6 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
             =   EvolvixModel__Law_ID__index   .end(); 
         
     
-    
-                                            // Delete eventually, once code works properly...
-                                            //   the following structure defines what is needed to construct the iterators for Laws (2012) from Parts (2011)
-                                            //                              const 
-                                            //    1.            ee_model_part_definition_MultIndex   ::=======     EvolvixModel__LawsDefined__ContainerMultiIndex
-                                            //                            ::index<
-                                            //    2.            Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
-                                            //                            >::type &
-                                            //    3.            Internal_ID_part_definition__tag_index  =       ::=======     EvolvixModel__Law_ID__index
-                                            //            eModel_parsed_in_BOOST_singleton__go   ::=======     
-                                            //                            .
-                                            //    4.                part_definition   ::=======                 Laws
-                                            //                            .get<
-                                            //    2.            Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
-                                            //                
-                                            //                            >(); 
-                                            //        //    
-                                            //    1.             ee_model_part_definition_MultIndex   ::=======     EvolvixModel__LawsDefined__ContainerMultiIndex
-                                            //                            ::index<
-                                            //    2.          Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
-                                            //                            >::type::iterator 
-                                            //    5.                   Iterator_start_at_begin_lo =    ::=======     First_Element_Iterator_EvolvixModel__Law_ID__index
-                                            //    3.           Internal_ID_part_definition__tag_index   ::=======     EvolvixModel__Law_ID__index
-                                            //                            .begin(); 
-                                            //        //    
-                                            //    1.              ee_model_part_definition_MultIndex   ::=======     EvolvixModel__LawsDefined__ContainerMultiIndex
-                                            //                            ::index<
-                                            //    2.            Internal_ID_part_definition__tag   ::=======     EvolvixModel__Law_ID__tag
-                                            //                            >::type::iterator 
-                                            //    6.                   Iterator_start_at_end_lo =    ::=======     Last_Element_PlusOne_EndMarker_Iterator_EvolvixModel__Law_ID__index
-                                            //    3.           Internal_ID_part_definition__tag_index   ::=======     EvolvixModel__Law_ID__index
-                                            //                            .end(); 
-
-    
-    
-    
-        
         // Get the new ID (last existing one + 1)
         // 
         long Law_ID__New;    
@@ -355,7 +317,7 @@ Part_ID Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And
     Action_ID  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod_rpar       , //  Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod, 
     char *     Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar             , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr     ,
     char *     Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr_rpar          , //  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
-    char *     Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar                      //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
+    int        Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar                      //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
 )
 {         cout    << "**** not yet implemented!\n" ;
 
