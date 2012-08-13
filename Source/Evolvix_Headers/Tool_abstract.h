@@ -50,7 +50,7 @@ class Tool_abstract {
          @throw std::runtime_error An initializer may throw an error, and they should be of a derived class of std::runtime_error specific to the tool.
          @sa Evolvix_Parsed_Model
          */
-        virtual void Initialize(const Evolvix_Parsed_Model&) throw(std::runtime_error&) = 0;
+        virtual void Initialize(const Evolvix_Parsed_Model&) = 0;
  
         /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to 
             pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After PrepareForPause() completes, Start() returns and hands control back to the method that called it.  After pausing Start(), the caller should be able to resume analysis from 

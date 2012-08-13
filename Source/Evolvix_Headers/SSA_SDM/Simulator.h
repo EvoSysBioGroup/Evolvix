@@ -27,7 +27,6 @@
 #include <boost/random/variate_generator.hpp>
 #include <boost/random/uniform_real.hpp>
 #include <boost/random/mersenne_twister.hpp>
-#include "SDM_Exception_Initialize.h"
 
 //used for writing the data to a file
 #include <fstream>
@@ -52,7 +51,7 @@ class Simulator : public Tool_abstract {
         @throws SDM_Exception_Initialize
         @sa Evolvix_Parsed_Model
         */
-        virtual void Initialize(const Evolvix_Parsed_Model&) throw(SDM_Exception_Initialize);
+        virtual void Initialize(const Evolvix_Parsed_Model&);
     
         /** Analyze() carries out the sorting direct method with lazy update.  The general idea of the algorithm can be summarized in three steps.
             1) Find out which action occurs next
@@ -223,7 +222,7 @@ class Simulator : public Tool_abstract {
         @sa Part::Counter
         @sa Part::LazyUpdate
         */
-        void Add_Parts(const EvolvixModel__Parts_Container_type&) throw(SDM_Exception_Initialize);
+        void Add_Parts(const EvolvixModel__Parts_Container_type&);
     
         /** Called by Initialize.  This method creates and adds all of the necessary Actions and adds their pointers to Actions_Container. It also initializes all of their ActionIDs, PropensityFunctions, PartsAffected_Containers, Stoichiometry_Containers, and DependentActions_ImmediateUpdate_ActionIDs_Containers.  
         @param EvolvixModel__Actions_Container_rpar The Boost multi-index container that stores all of the Actions created by the parser.
@@ -236,7 +235,7 @@ class Simulator : public Tool_abstract {
         @sa Action::Stoichiometry_Container
         @sa Action::DependentActions_ImmediateUpdate_ActionIDs_Container
         */
-        void Add_Actions(const EvolvixModel__Actions_Container_type&) throw(SDM_Exception_Initialize);
+        void Add_Actions(const EvolvixModel__Actions_Container_type&);
     
         /** Initializes Parts_Affected_Container and Stoichiometry_Container within the Action objects.
         @param EvolvixModel__Links_Action_To_Part_Container_rpar contains all the info on which parts are affected by which actions and the associated stoichiometry.
@@ -246,7 +245,7 @@ class Simulator : public Tool_abstract {
         @sa Action::Stoichiometry_Container
         @sa Evolvix_Parsed_Model
         */
-        void Add_Links_Action_To_Part(const EvolvixModel__Links_Action_To_Part_Container_type&) throw(SDM_Exception_Initialize);
+        void Add_Links_Action_To_Part(const EvolvixModel__Links_Action_To_Part_Container_type&);
         
         /** Uses Parts_Affected within the SDM Action objects to determine the network of action dependencies.  Action "A" is dependent on Action "B" if when B occurs A's propensity changes.  Currently it is assumed them if B affects a part (uses or produces) and A any of the same parts, then A is dependent on B.
         @param EvolvixModel__Links_Action_To_Part_Container_rpar of type EvolvixModel__Links_Action_To_Part_Container_type

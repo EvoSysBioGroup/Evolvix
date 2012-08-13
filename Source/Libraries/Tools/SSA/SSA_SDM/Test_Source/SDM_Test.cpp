@@ -10,43 +10,44 @@
 #include <Simulator.h>
 #include <boost/test/unit_test.hpp>
 
-struct SDM_Basic_Test_Fixture {
-    public:
-        SDM_Basic_Test_Fixture() {}
-
-        ~SDM_Basic_Test_Fixture() {}
+BOOST_AUTO_TEST_CASE(Default_Constructor) {
+    Simulator Sim;
     
-        Simulator Sim;
-};
-
-//all of the following instances of BOOST_AUTO_TEST_CASE use the SDM_Basic_Test_Fixture until BOOST_AUTO_TEST_SUITE_END()
-BOOST_FIXTURE_TEST_SUITE(Simulator_Test_Suite, SDM_Basic_Test_Fixture)
-
-BOOST_AUTO_TEST_CASE(Default_Constructor_Test) {
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Current());
     
-    //the actions and parts containers should be empty
     BOOST_CHECK(Sim.Get_Actions_Container().empty());
     BOOST_CHECK(Sim.Get_Parts_Container().empty());
 }
 
-BOOST_AUTO_TEST_CASE(Initialize_Null_Model_Test) {
-    Evolvix_Parsed_Model Parsed_Model;
-    //BOOST_CHECK_THROW(Sim.Initialize(Parsed_Model), SDM_Exception_Initialize);
+
+struct SDM_Initialize_Fixture {
+    public:
+        SDM_Initialize_Fixture() {}
+
+        ~SDM_Initialize_Fixture() {}
     
-    try {
-        Sim.Initialize(Parsed_Model);
-    } catch (SDM_Exception_Initialize& Initialize_Exception) {
-        std::cout << std::endl << std::endl <<  Initialize_Exception.what() << std::endl << std::endl;
-    }
+        Simulator Sim;
+        Evolvix_Parsed_Model Parsed_Model;
+};
+
+
+//all of the following instances of BOOST_AUTO_TEST_CASE use the SDM_Basic_Test_Fixture until BOOST_AUTO_TEST_SUITE_END()
+BOOST_FIXTURE_TEST_SUITE(Simulator_Test_Suite, SDM_Initialize_Fixture)
+
+
+BOOST_AUTO_TEST_CASE(Initialize_Null_Model) {
+    Sim.Initialize(Parsed_Model);
     
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Current());
     
-    //the actions and parts containers should be empty
     BOOST_CHECK(Sim.Get_Actions_Container().empty());
     BOOST_CHECK(Sim.Get_Parts_Container().empty());
+}
+
+BOOST_AUTO_TEST_CASE(One_Part_Nothing_Else) {
+    Parsed_Model.Parts.inser
 }
 
 /*
