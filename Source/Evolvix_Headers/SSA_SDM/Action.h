@@ -55,7 +55,7 @@ class Action {
         @sa Simulator::Analyze()
         @sa Simulator::PropensitiesToUpdate_ActionIDs_Container
         @sa Simulator::PropensitiesToUpdate_LazyUpdateFlags_Container
-        @sa Simulator::LazyUpdateOccurred_flag
+        @sa Simulator::LazyUpdateWillOccur_flag
         @sa Part::PartCounter
        
         @param PropensitiesToUpdate_ActionIDs_Container_rpar An STL stack used to keep track of which actions need their propensities updated.  This parameter is passed by reference.
@@ -64,14 +64,14 @@ class Action {
             PropensitiesToUpdate_ActionIDs_Container.  See the documentation of 
             PropensitiesToUpdate_LazyUpdateFlags_Container for more information on how that 
             works.  This parameter is passed by reference.
-        @param LazyUpdateOccurred_flag Indicates whether or not a lazy update occurred.
+        @param LazyUpdateWillOccur_flag Indicates whether or not a lazy update occurred.
         */
         void Execute(PropensitiesToUpdate_stack_type&, LazyUpdateFlags_type&, bool&);
         
-        /** Updates Propensity_Current and returns the net change in propensity.  In other words, it returns NewPropensity - OldPropensity.  See UpdatePropensities() in Simulator for an explanation of why it returns the net change.
+        /** Updates Current_Propensity and returns the net change in propensity.  In other words, it returns NewPropensity - OldPropensity.  See UpdatePropensities() in Simulator for an explanation of why it returns the net change.
         @return A double that represents the net change in propensity (NewPropensity - OldPropensity).
          
-        @sa Action::Propensity_Current
+        @sa Action::Current_Propensity
         @sa Simulator::UpdatePropensities
         */
         double UpdatePropensity();
@@ -84,12 +84,18 @@ class Action {
         */
         uint64_t Get_ActionID() const;
     
-        /**Returns Propensity_Current.
-        @return Propensity_Current  It is a double.
+        /**Sets the ActionID of an Action.  The ActionID should not be altered except when first initializing an Action.
+         @param ActionID_vpar The value that ActionID will be set to.
+         @sa Action::ActionID
+         */
+        void Set_ActionID(const uint64_t);
+    
+        /**Returns Current_Propensity.
+        @return Current_Propensity  It is a double.
         
-        @sa Action::Propensity_Current
+        @sa Action::Current_Propensity
         */
-        double Get_Propensity_Current() const;
+        double Get_Current_Propensity() const;
     
         /**Returns the vector of shared pointers to all of the Parts affected by this Action.
         @return Parts_Affected_Container It is of type std::vector<boost::shared_ptr<Part> >
@@ -127,12 +133,6 @@ class Action {
         */
         void Add_PartAffected(const boost::shared_ptr<Part>&);
     
-        /**Sets the ActionID of an Action.  The ActionID should not be altered except when first initializing an Action.
-        @param ActionID_vpar The value that ActionID will be set to.
-        @sa Action::ActionID
-        */
-        void Set_ActionID(const uint64_t);
-    
         /** Sets the muParser object used to calculate propensity.  UpdatePropensity() uses the muParser object to update the propensity based on the parsed expression.
         @param MuParser_vpar The muParser object that stores the part expression used to calculate the propensity.
          
@@ -144,7 +144,7 @@ class Action {
         @sa Simulator
         @sa Simulator::UpdatePropensities
         */
-        const std::vector<uint64_t>& Get_DependentActions_ActionIDs_Container() const;
+        const std::vector<uint64_t>& Get_DependentActions_ActionIDs() const;
     
     private:
         /** The unique ID used to identify each action.  The ActionID corresponds to the index of where it is stored in Actions_Container within Simulator.
@@ -165,7 +165,7 @@ class Action {
         /** The current propensity of the action.  It is more or less used to determine when this action occurs.  The larger the propensity, the sooner an action occurs.  See the 
             Analyze() documentation in Simulator for references on how exactly propensities are used to determined when an action occurs.
         */
-        double Propensity_Current;
+        double Current_Propensity;
     
         /** The muParser Parser object that stores the parsed expression used to calculate the propensity. */
         mu::Parser PropensityFunction;

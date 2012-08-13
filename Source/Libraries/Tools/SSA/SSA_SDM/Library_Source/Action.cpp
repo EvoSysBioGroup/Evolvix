@@ -9,8 +9,8 @@
 #include "Action.h"
 /*Action& Action::operator=(Action& Action_rpar) {
     ActionID = Action_rpar.Get_ActionID();
-    DependentActions_ActionIDs_ImmediateUpdate_Container = *(Action_rpar.Get_DependentActions_ActionIDs_Container_ptr());
-    Propensity_Current = Action_rpar.Get_Propensity_Current();
+    DependentActions_ActionIDs_ImmediateUpdate_Container = *(Action_rpar.Get_DependentActions_ActionIDs_ptr());
+    Current_Propensity = Action_rpar.Get_Current_Propensity();
     PropensityFunction = Action_rpar.Get_PropensityFunction();
     PartsAffected_Container = Action_rpar.Get_PartsAffected_Container();
     Stoichiometry_Container = Action_rpar.Get_Stoichiometry_Container();
@@ -24,17 +24,17 @@
 @sa NextID_static
 */
 Action::Action() : ActionID(-1) {
-    Propensity_Current = 0;
+    Current_Propensity = 0;
 }
 
 Action::~Action() {}
 
-void Action::Execute(PropensitiesToUpdate_stack_type& PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_type& LazyUpdateFlags_rpar, bool& LazyUpdateOccurred_flag_rpar) {
+void Action::Execute(PropensitiesToUpdate_stack_type& PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_type& LazyUpdateFlags_rpar, bool& LazyUpdateWillOccur_flag_rpar) {
     //applies the stoichiometry to all of the parts involved in the action
     //all of the arguments passed into AddToCounter, besides Stoichiometry[i], are passed to the part just in case it is time for a lazy update
     //the action does know or care which parts are lazy update parts, it just lets the parts handle it
-    for(int i = 0; i < PartsAffected_Container.size(); i++) {
-        PartsAffected_Container[i]->AddToCounter(Stoichiometry_Container[i], PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_rpar, LazyUpdateOccurred_flag_rpar);
+    for(uint64_t i = 0; i < PartsAffected_Container.size(); i++) {
+        PartsAffected_Container[i]->AddToCounter(Stoichiometry_Container[i], PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_rpar, LazyUpdateWillOccur_flag_rpar);
     }
 }
 
@@ -44,16 +44,16 @@ double Action::UpdatePropensity() {
     //calculates the mass-action propensity
     //the propensity is the product of nCr(partCounter, stoichiometry) for each part
     double Propensity_temp = 1;
-    double Propensity_Old = Propensity_Current;
+    double Propensity_Old = Current_Propensity;
     double n;
     double r;
     
-    for(int i = 0; i < NumberOfPartsConsumed; i++) {
+    for(uint64_t i = 0; i < NumberOfPartsConsumed; i++) {
         n = PartsAffected_Container[i]->Get_Counter();
         
         //checks that there are enough of each part for the action to occur
         if(n < -Stoichiometry_Container[i]) {
-            Propensity_Current = 0;
+            Current_Propensity = 0;
             return -Propensity_Old;
         }
         
@@ -63,14 +63,14 @@ double Action::UpdatePropensity() {
             Propensity_temp *= n-- / r++;
         }
     }
-    Propensity_Current = Rate * Propensity_temp;
-    return Propensity_Current - Propensity_Old;
+    Current_Propensity = Rate * Propensity_temp;
+    return Current_Propensity - Propensity_Old;
 }*/
 
 double Action::UpdatePropensity() {
-    double Propensity_Old = Propensity_Current;
-    Propensity_Current = PropensityFunction.Eval();
-    return Propensity_Current - Propensity_Old;
+    double Propensity_Old = Current_Propensity;
+    Current_Propensity = PropensityFunction.Eval();
+    return Current_Propensity - Propensity_Old;
 }
 
 void Action::Set_ActionID(uint64_t ActionID_vpar) {
@@ -81,8 +81,8 @@ uint64_t Action::Get_ActionID() const {
     return ActionID;
 }
 
-double Action::Get_Propensity_Current() const {
-    return Propensity_Current;
+double Action::Get_Current_Propensity() const {
+    return Current_Propensity;
 }
 
 const std::vector< boost::shared_ptr<Part> >& Action::Get_PartsAffected() const {
@@ -109,6 +109,6 @@ void Action::Set_PropensityFunction(const mu::Parser& MuParser_vpar) {
     PropensityFunction = MuParser_vpar;
 }
 
-const std::vector<uint64_t>& Action::Get_DependentActions_ActionIDs_Container() const {
+const std::vector<uint64_t>& Action::Get_DependentActions_ActionIDs() const {
     return DependentActions_ImmediateUpdate_ActionIDs_Container;
 }

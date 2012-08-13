@@ -21,7 +21,7 @@ Part::~Part() {}
 void Part::AddToCounter(const double NumberToAdd_vpar, PropensitiesToUpdate_stack_type&
                         PropensitiesToUpdate_stack_rpar,
                         LazyUpdateFlags_type& LazyUpdateFlags_rpar, 
-                        bool& LazyUpdateOccurred_Flag_rpar) {
+                        bool& LazyUpdateWillOccur_Flag_rpar) {
     Counter += NumberToAdd_vpar;
     
     //we enter this statement whether or not it is time for a lazy update
@@ -31,13 +31,13 @@ void Part::AddToCounter(const double NumberToAdd_vpar, PropensitiesToUpdate_stac
         //we enter the following statement if it is time for a lazy update
         if(LazyUpdate_AccumulatedChange > LazyUpdate_AccumulatedChangeThreshold || 
             LazyUpdate_AccumulatedChange < -LazyUpdate_AccumulatedChangeThreshold) {
-            LazyUpdateOccurred_Flag_rpar = true;
+            LazyUpdateWillOccur_Flag_rpar = true;
             LazyUpdate_AccumulatedChange = 0;
             LazyUpdate_AccumulatedChangeThreshold = Counter * LazyUpdate_RelativeTolerance;
 
             //since it is time for a lazy update, we go through all of the part's dependent actions.  If the action's corresponding lazy update flag in LazyUpdateFlags is set to 0, then we know that the action's ActionID is not in PropensitiesToUpdate_stack.  If the flag is set to 1, then we know that the action's ActionID is already in the stack, so we don't need to add it to the stack.
             uint64_t ActionID_Current;
-            for(int i = 0; i < DependentActions_ActionIDs_Container.size(); i++) {
+            for(uint64_t i = 0; i < DependentActions_ActionIDs_Container.size(); i++) {
                 ActionID_Current = DependentActions_ActionIDs_Container[i];
                 if(LazyUpdateFlags_rpar[ActionID_Current] == 0) {
                     LazyUpdateFlags_rpar[ActionID_Current] = 1;
@@ -64,6 +64,22 @@ double Part::Get_Counter() const {
     return Counter;
 }
 
+double Part::Get_LazyUpdate_RelativeTolerance() const {
+    return LazyUpdate_RelativeTolerance; 
+}
+
+void Part::Set_LazyUpdate_RelativeTolerance(const double LazyUpdate_RelativeTolerance_vpar) {
+    LazyUpdate_RelativeTolerance = LazyUpdate_RelativeTolerance_vpar;
+}
+
 void Part::Add_DependentAction_ActionID(const uint64_t ActionID_vpar) {
     DependentActions_ActionIDs_Container.push_back(ActionID_vpar);
+}
+
+const std::vector<uint64_t>& Part::Get_DependentActions_ActionIDs() const {
+    return DependentActions_ActionIDs_Container;
+}
+
+bool Part::IsLazyUpdated() const {
+    return LazyUpdate;
 }

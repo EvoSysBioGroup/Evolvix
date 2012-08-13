@@ -23,28 +23,28 @@ Simulator::~Simulator() {}
 //we assume that the PartIDs and ActionIDs are in the correct order (0...n) in their respective multi-index containers
 //not only are they in the correct order, starting with 0, the IDs must not skip numbers
 void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
-        //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
-        Add_Parts(Evolvix_Parsed_Model_rpar.Parts);
-        
-        
-        //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
-        Add_Actions(Evolvix_Parsed_Model_rpar.Actions);
-        
-        
-        //initializes Parts_Affected_Container and Stoichiometry_Container within each Action
-        Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
+    //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
+    Add_Parts(Evolvix_Parsed_Model_rpar.Parts);
+    
+    
+    //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
+    Add_Actions(Evolvix_Parsed_Model_rpar.Actions);
+    
+    
+    //initializes Parts_Affected_Container and Stoichiometry_Container within each Action
+    Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
 
-        //determine dependencies
+    Determine_Dependencies(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
         
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
-    for(int i = 0; i < Actions_Container.size(); i++) {
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         SortedActionIDs_Container.push_back(i);
         Actions_Container[i]->UpdatePropensity();
     }  
     
-    //the last thing done should be to update Propensity_Total
-    for(int i = 0; i < Actions_Container.size(); i++) {
-        Propensity_Total += Actions_Container[i]->Get_Propensity_Current();
+    //the last thing done should be to update Total_Propensity
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+        Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
     }
  
     
@@ -115,7 +115,7 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     //END OF TEN ACTIONS
     
     //this needs to be applied to every system and must be before we add H20 and ATP to Parts_Container
-    for(int i = 0; i < Parts_Container.size() - 1; i++) {
+    for(uint64_t = 0; i < Parts_Container.size() - 1; i++) {
         Parts_Container[i]->Add_DependentAction_ActionID(i);
     }
  */   
@@ -127,13 +127,13 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     boost::shared_ptr<Part> ATP_ptr(new Part(NumberOfATP, .001));
     Parts_Container.push_back(ATP_ptr);
     
-    for(int i = 0; i < Actions_Container.size() - 1; i++) {
+    for(uint64_t i = 0; i < Actions_Container.size() - 1; i++) {
         Actions_Container[i]->Add_DependentAction_ActionID_ImmediateUpdate(i);
         Actions_Container[i]->Add_DependentAction_ActionID_ImmediateUpdate(i+1);
     }
     Actions_Container[Actions_Container.size()-1]->Add_DependentAction_ActionID_ImmediateUpdate(Actions_Container.size()-1);
     
-    for(int i = 0; i < Actions_Container.size(); i++) {
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         Parts_Container[Parts_Container.size()-2]->Add_DependentAction_ActionID(i);
         Parts_Container[Parts_Container.size()-1]->Add_DependentAction_ActionID(i);
     }
@@ -149,7 +149,7 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     boost::shared_ptr<Part> ATP_ptr(new Part(NumberOfATP));
     Parts_Container.push_back(ATP_ptr);
     
-    for(int i = 0; i < Actions_Container.size(); i++) {
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         for(int j = 0; j < Actions_Container.size(); j++) {
             Actions_Container[i]->Add_DependentAction_ActionID_ImmediateUpdate(j);
         }
@@ -158,19 +158,19 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
   */
  /*   
     //BEGINNING OF CODE FOR ALL SYSTEMS
-    for(int i = 0; i < Actions_Container.size(); i++) {
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         Actions_Container[i]->Set_Rate(.0001);
     }
     
     PropensitiesToUpdate_LazyUpdateFlags_Container.resize(Actions_Container.size());  
     
-    for(int i = 0; i < Actions_Container.size(); i++) {
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         Actions_Container[i]->Add_PartAffected(Parts_Container[i]);
         Actions_Container[i]->Add_Stoichiometry(-1);
         Actions_Container[i]->IncreaseNumberOfPartsConsumed();
     }
     
-    for(int i = 0; i < Actions_Container.size(); i++) {
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         Actions_Container[i]->Add_PartAffected(H20_ptr);
         Actions_Container[i]->Add_PartAffected(ATP_ptr);
         Actions_Container[i]->Add_Stoichiometry(-1);
@@ -181,7 +181,7 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     }
     
     //this needs to come after adding H20 and ATP to PartsAffected
-    for(int i = 0; i < Actions_Container.size(); i++) {
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         Actions_Container[i]->Add_PartAffected(Parts_Container[i+1]);
         Actions_Container[i]->Add_Stoichiometry(1);
     }
@@ -219,18 +219,18 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
 void Simulator::Start() {
     std::ofstream DataFile_ofstream;
     DataFile_ofstream.open("./SDM_Output.txt");
-    for(int i = 0; i < Parts_Container.size(); i++) {
+    for(uint64_t i = 0; i < Parts_Container.size(); i++) {
         DataFile_ofstream << "Part" << i << " ";
     }
     DataFile_ofstream << "Time\n";
     
     /*The SDM algorithm decides which action is next by summing propensities and then deciding on the ActionID of the next action.  If there is a substantial 
     error in the floating point math, then the algorithm could produce an action ID of an action that does not actually exist.  This flag is set to false if the 
-    ActionID is invalid.  If the flag is set to false, then Anaylyze recalculates all of the actions' propensities and then Propensity_Total.  If the Start() once again provides an invalid ActionID for the next action, then Global_Time_Current stays at its current value the while loop within Start starts over (ie we draw new random numbers for determining the next action and the time of the next action).
+    ActionID is invalid.  If the flag is set to false, then Anaylyze recalculates all of the actions' propensities and then Total_Propensity.  If the Start() once again provides an invalid ActionID for the next action, then Global_Time_Current stays at its current value the while loop within Start starts over (ie we draw new random numbers for determining the next action and the time of the next action).
      */
     bool ActionID_IsValid_flag;
     
-    /**If ActionID_IsValid is set to false, then Start() recalculates every action's propensity and then Propensity_Total.  Just before recalculating all of the propensities, this flag is set to true, and Start() re-determines the ActionID of the next action.  If the chosen ActionID is still invalid after trying again, then the code sees that this flag is set to true and draws a different random number.
+    /**If ActionID_IsValid is set to false, then Start() recalculates every action's propensity and then Total_Propensity.  Just before recalculating all of the propensities, this flag is set to true, and Start() re-determines the ActionID of the next action.  If the chosen ActionID is still invalid after trying again, then the code sees that this flag is set to true and draws a different random number.
     */
     bool Retried_Calculating_Propensities_flag;
     
@@ -242,16 +242,16 @@ void Simulator::Start() {
     while(Time_Current < Time_Stop) {
         WriteToFile(DataFile_ofstream);
         
-        //checks to make sure that Propensity_Total is not 0.  If it is 0, then the reactions stopped or there were round-off errors when updating Propensity_Total.  It is also possible that TotalPropensity drops below 0 due to round-off errors.
-        //Before exiting, the code checks that Propensity_Total is in fact 0 by recalculating it.
-        //It is important that it is not 0, because we divide by Propensity_Total within this method.
-        //Chose some small number to compare Propensity_Total to just in case round-offs left Propensity_Total near 0 but not at 0.
-        if(Propensity_Total < 0.01) {
-            Propensity_Total = 0;
-            for(int i = 0; i < Actions_Container.size(); i++) {
-                Propensity_Total += Actions_Container[i]->Get_Propensity_Current();
+        //checks to make sure that Total_Propensity is not 0.  If it is 0, then the reactions stopped or there were round-off errors when updating Total_Propensity.  It is also possible that TotalPropensity drops below 0 due to round-off errors.
+        //Before exiting, the code checks that Total_Propensity is in fact 0 by recalculating it.
+        //It is important that it is not 0, because we divide by Total_Propensity within this method.
+        //Chose some small number to compare Total_Propensity to just in case round-offs left Total_Propensity near 0 but not at 0.
+        if(Total_Propensity < 0.01) {
+            Total_Propensity = 0;
+            for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+                Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
             }
-            if(Propensity_Total == 0) {
+            if(Total_Propensity == 0) {
                 return;
             }
         }
@@ -261,16 +261,16 @@ void Simulator::Start() {
         //It is the index of the ActionID contained within SortedActionIDs_Container that corresponds with the next Action that will occur
         SortedActionIDs_IndexOfNextAction = -1;
         Propensity_PartialSum = 0;
-        random_temp = Uniform_Random_Number_Generator() * Propensity_Total;
+        random_temp = Uniform_Random_Number_Generator() * Total_Propensity;
         ActionID_IsValid_flag = false;
         Retried_Calculating_Propensities_flag = false;
         while(ActionID_IsValid_flag == false) {
             while(Propensity_PartialSum < random_temp) {
-                Propensity_PartialSum += Actions_Container[SortedActionIDs_Container[++SortedActionIDs_IndexOfNextAction]]->Get_Propensity_Current();
+                Propensity_PartialSum += Actions_Container[SortedActionIDs_Container[++SortedActionIDs_IndexOfNextAction]]->Get_Current_Propensity();
             }
             //checks if SortedActionIDs_IndexOfNextAction is valid
             //if it is valid, then the program continues normally
-            //if it is NOT valid, then all of the propensities are recalculated and Propensity_Total is also recalcuated. After that, the next action is determined, and if it is still invalid then we go to the top of the while loop
+            //if it is NOT valid, then all of the propensities are recalculated and Total_Propensity is also recalcuated. After that, the next action is determined, and if it is still invalid then we go to the top of the while loop
             //An invalid ActionID could result from round-off errors and floating-point arithmetic
             if(SortedActionIDs_IndexOfNextAction < Actions_Container.size()) {
                 ActionID_IsValid_flag = true;
@@ -278,10 +278,10 @@ void Simulator::Start() {
                     Retried_Calculating_Propensities_flag = true;
                     Propensity_PartialSum = 0;
                     SortedActionIDs_IndexOfNextAction = 0;
-                    Propensity_Total = 0;
-                    for(int i = 0; i < Actions_Container.size(); i++) {
+                    Total_Propensity = 0;
+                    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
                         Actions_Container[i]->UpdatePropensity();
-                        Propensity_Total += Actions_Container[i]->Get_Propensity_Current();
+                        Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
                     }
             }
         }
@@ -290,9 +290,9 @@ void Simulator::Start() {
             //Calculate the time to the next action and add that time to Time_Current
             //The time to the next reaction ~Exp(Total_Propensity)
             //Time_Current may exceed Time_Stop.  We can restructure the code a bit to avoid this, but it's not really a problem if it goes a bit over.
-            Time_Current += -log(Uniform_Random_Number_Generator())/Propensity_Total;
+            Time_Current += -log(Uniform_Random_Number_Generator())/Total_Propensity;
             
-            Actions_Container[SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]]->Execute(PropensitiesToUpdate_ActionIDs_Container, PropensitiesToUpdate_LazyUpdateFlags_Container, LazyUpdateOccurred_flag);
+            Actions_Container[SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]]->Execute(PropensitiesToUpdate_ActionIDs_Container, PropensitiesToUpdate_LazyUpdateFlags_Container, LazyUpdateWillOccur_flag);
             UpdatePropensities(SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]);
             
             //swap the ActionsIDs in SortedActionIDs_Container
@@ -340,62 +340,82 @@ const std::vector< boost::shared_ptr<Part> >& Simulator::Get_Parts_Container() c
     return Parts_Container;
 }
 
+const PropensitiesToUpdate_stack_type& Simulator::Get_PropensitiesToUpdate_ActionIDs() const {
+    return PropensitiesToUpdate_ActionIDs_Container;
+}
+
+const LazyUpdateFlags_type& Simulator::Get_PropensitiesToUpdate_LazyUpdateFlags() const {
+    return PropensitiesToUpdate_LazyUpdateFlags_Container;
+}
+
+double Simulator::Get_Total_Propensity() const {
+    return Total_Propensity;
+}
+
+const std::vector<uint64_t>& Simulator::Get_SortedActionIDs() const {
+    return SortedActionIDs_Container;
+}
+
+bool Simulator::Get_LazyUpdateWillOccur_flag() const {
+    return LazyUpdateWillOccur_flag;
+}
+
 void Simulator::Clear() {
     Set_Time_Current(0);
     Simulator::Set_Time_Stop(0);
     Actions_Container.clear();
     Parts_Container.clear();
     
-    for(int i = 0; i < PropensitiesToUpdate_ActionIDs_Container.size(); i++) {
+    for(uint64_t i = 0; i < PropensitiesToUpdate_ActionIDs_Container.size(); i++) {
         PropensitiesToUpdate_ActionIDs_Container.pop();
     }
     
     PropensitiesToUpdate_LazyUpdateFlags_Container.clear();
-    Propensity_Total = 0;
+    Total_Propensity = 0;
     SortedActionIDs_Container.clear();
-    LazyUpdateOccurred_flag = false;
+    LazyUpdateWillOccur_flag = false;
 }
 
 void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
     //the action that occurred is contained within its own dependent actions
-    std::vector<uint64_t> PropensitiesToUpdate_ActionIDs_ImmediateUpdate = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ActionIDs_Container();
-    //check the LazyUpdateOccurred_flag so we can avoid checking LazyUpdate flags when updating the immediate update propensities
+    std::vector<uint64_t> PropensitiesToUpdate_ActionIDs_ImmediateUpdate = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ActionIDs();
+    //check the LazyUpdateWillOccur_flag so we can avoid checking LazyUpdate flags when updating the immediate update propensities
     uint64_t ActionID_ToUpdate;
     
-    if(LazyUpdateOccurred_flag) {
-        LazyUpdateOccurred_flag = false;
+    if(LazyUpdateWillOccur_flag) {
+        LazyUpdateWillOccur_flag = false;
         //check each immediate update dependent action to see if it's already in the PropensitiesToUpdate_ActionsIDs_container stack
         //if it is in the stack, we don't update it yet
         //if it is not in the stack, then we update its propensity
-        for(int i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
+        for(uint64_t i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
             ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_ImmediateUpdate[i];
             if(PropensitiesToUpdate_LazyUpdateFlags_Container[ActionID_ToUpdate] == 0) {
-                Propensity_Total += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
+                Total_Propensity += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
             }
         }
         //finished updating all the propensities of immediate update actions that are not in the PropensitiesToUpdate_ActionIDs_Container stack
         //now we need to update all the propensities of actions that are in the stack
         uint64_t InitialSizeOfStack = PropensitiesToUpdate_ActionIDs_Container.size();
-        for(int i = 0; i < InitialSizeOfStack; i++) {
+        for(uint64_t i = 0; i < InitialSizeOfStack; i++) {
             ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_Container.top();
             PropensitiesToUpdate_ActionIDs_Container.pop();
             PropensitiesToUpdate_LazyUpdateFlags_Container[ActionID_ToUpdate] = 0;
-            Propensity_Total += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
+            Total_Propensity += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
         }
         //the stack should now be empty and all of the actions have their propensities updated
         
     } else {
         //If there is no lazy update, then we just need to update the propensities of the immediate update actions.  The stack should be empty because there was no lazy update.
-        for(int i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
+        for(uint64_t i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
             ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_ImmediateUpdate[i];
-            Propensity_Total += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
+            Total_Propensity += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
         }
     }
 }
 
 
 void Simulator::WriteToFile(std::ofstream& DataFile_ostream_rpar) {
-    for(int i = 0; i < Parts_Container.size(); i++) {
+    for(uint64_t i = 0; i < Parts_Container.size(); i++) {
         DataFile_ostream_rpar << Parts_Container[i]->Get_Counter() << "  ";
     
     }

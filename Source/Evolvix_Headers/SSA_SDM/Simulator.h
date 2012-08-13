@@ -12,7 +12,7 @@
     Note that it inherits the PauseFlag from Analyzer_abstract.
  @sa Analyzer_abstract
  @sa Analyzer_abstract::PauseFlag
- @sa Simulator::LazyUpdateOccurred_flag
+ @sa Simulator::LazyUpdateWillOccur_flag
 */ 
 
 #ifndef SDM_Simulator_h
@@ -121,9 +121,39 @@ class Simulator : public Tool_abstract {
     
         /** Returns a vector that containers all of the parts.
         @return Parts_Container of type std::vector< boost::shared_ptr<Part> >
-        @sa Simulator:Parts_Container
+        @sa Simulator::Parts_Container
         */
         const std::vector< boost::shared_ptr<Part> >& Get_Parts_Container() const;
+    
+        /** Returns a stack of ActionIDs that refer to actions whose propensities need to be updated.
+        @return PropensitiesToUpdate_ActionIDs_Container
+        @sa Simulator::PropensitiesToUpdate_ActionIDs_Container
+        */
+        const PropensitiesToUpdate_stack_type& Get_PropensitiesToUpdate_ActionIDs() const;
+    
+        /** Returns the container of lazy update flags for updating propensities.
+        @return PropensitiesToUpdate_LazyUpdateFlags_Container
+        @sa Simulator::PropensitiesToUpdate_LazyUpdateFlags_Container
+        */
+        const LazyUpdateFlags_type& Get_PropensitiesToUpdate_LazyUpdateFlags() const;
+    
+        /** Returns the total propensity;
+        @return Total_Propensity of type double
+        @sa Simulator::Total_Propensity;
+        */
+        double Get_Total_Propensity() const;
+    
+        /** Returns the vector of sorted ActionIDs.
+        @return SortedActionIDs_Container
+        @sa Simulator::SortedActionIDs_Container
+        */
+        const std::vector<uint64_t>& Get_SortedActionIDs() const;
+    
+        /** Returns that flag that indicates whether or not a lazy update needs to occur.
+        @return LazyUpdateWillOccur_flag
+        @sa Simulator::LazyUpdateWillOccur_flag
+        */
+        bool Get_LazyUpdateWillOccur_flag() const;
     
         /** Resets the Simulator object to its initial state.  It should be called whenever Initialize() throws an exception.
         @sa Simulator
@@ -164,7 +194,7 @@ class Simulator : public Tool_abstract {
         /** This stack contains all of the ActionIDs of actions whose propensities need to be updated at the end of an iteration of Analyze().  In other words, this stack is emptied and 
             the propensities are updated during step three, which is listed in the documentation of Analyze().
         @sa Action::ActionID
-        @sa Action::Propensity_Current
+        @sa Action::Current_Propensity
         @sa Simulator::Analyze()
         */
         std::stack<uint64_t, std::vector<uint64_t> > PropensitiesToUpdate_ActionIDs_Container;
@@ -181,10 +211,10 @@ class Simulator : public Tool_abstract {
         boost::dynamic_bitset<> PropensitiesToUpdate_LazyUpdateFlags_Container;
     
         /** Stores the sum of all the actions' propensities.  When we update an action's propensity by calling SomeAction.UpdatePropensity(), UpdatePropensity() returns the net change of 
-            that action's propensity, which we then add to Propensity_Total.  This avoids adding up all the propensities at the end of every iteration within Analyze().
+            that action's propensity, which we then add to Total_Propensity.  This avoids adding up all the propensities at the end of every iteration within Analyze().
         @sa Action::UpdatePropensity()
         */
-        double Propensity_Total;
+        double Total_Propensity;
     
         /** Contains the "sorted" actions.  When an action occurs, it is moved toward the front of the vector (towards index 0) by swapping its ActionID with the ActionID located one spot 
             ahead of it.  Generally, actions that are executed often are near the beginning of the vector, and actions that rarely occur are near the end of the vector.
@@ -197,7 +227,7 @@ class Simulator : public Tool_abstract {
          there is no need to. 
          @sa Part::LazyUpdate
          */
-        bool LazyUpdateOccurred_flag;
+        bool LazyUpdateWillOccur_flag;
         
         /** Called by Analyze() at the end of every iteration.  This method updates the propensities of all the actions corresponding to the ActionIDs contained within 
             PropensitiesToUpdate_ActionIDs_Container and, if a lazy update was triggered, resets corresponding flags within PropensitiesToUpdate_LazyUpdateFlags_Container.  As it updates 

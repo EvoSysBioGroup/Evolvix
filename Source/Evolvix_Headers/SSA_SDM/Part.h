@@ -83,6 +83,12 @@ class Part {
         */
         double Get_Counter() const;
     
+        /** Returns the number used to calculate when a lazy update should occur.
+         @return LazyUpdate_RelativeTolerance of type double
+         @sa Part::LazyUpdate_RelativeTolerance
+         */
+        double Get_LazyUpdate_RelativeTolerance() const;
+    
         /** Sets LazyUpdate_RelativeTolerance.  Only accepts non-negative values.
         @param LazyUpdate_RelativeTolerance_vpar LazyUpdate_RelativeTolerance is set to this value.
         @sa Part::LazyUpdate_RelativeTolerance
@@ -96,11 +102,17 @@ class Part {
         */
         void Add_DependentAction_ActionID(const uint64_t);
     
-        /** Returns the number used to calculate when a lazy update should occur.
-        @return LazyUpdate_RelativeTolerance of type double
-        @sa Part::LazyUpdate_RelativeTolerance
+        /** Returns the vector of actions dependent on the part.  It is only set if the part is a lazy update part.
+        @return DependentActions_ActionIDs_Container
+        @sa Part::DependentActions_ActionIDs_Container
         */
-        double Get_RelativeTolerance() const;
+        const std::vector<uint64_t>& Get_DependentActions_ActionIDs() const;
+
+        /** Returns LazyUpdate, which is set to true if the part is a lazy update part.
+        @return LazyUpdate of type bool
+        @sa Part::LazyUpdate
+        */
+        bool IsLazyUpdated() const;
     
     private:
         /**Unique ID for the Part.  It must be a non-negative integer.
