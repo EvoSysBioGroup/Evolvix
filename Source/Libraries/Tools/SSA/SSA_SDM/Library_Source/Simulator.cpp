@@ -556,9 +556,13 @@ void Simulator::Setup_Propensity_Functions() {
             //go through each variable in the expression
             for(; Current_Variable_iterator != variables.end(); Current_Variable_iterator++) {
                 //go through each part till we find a match
-                for(uint64_t i = 0; i < Parts_Container.size(); i++) {
-                    if(Current_Variable_iterator->first == Parts_Container[i]->Get_Name()) {
-                        Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[i]->Get_Counter_ptr());  
+                for(uint64_t j = 0; j < Parts_Container.size(); j++) {
+                    
+                    std::string varname = Current_Variable_iterator->first;
+                    std::string partname = Parts_Container[j]->Get_Name();
+                    
+                    if(Current_Variable_iterator->first == Parts_Container[j]->Get_Name()) {
+                        Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[j]->Get_Counter_ptr());  
                         //skip to the next variable in the expression
                         break;
                     }

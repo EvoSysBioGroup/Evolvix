@@ -42,6 +42,6 @@ if(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
 	add_executable(SDM_Test "./Test_Source/SDM_Test.cpp")
 	target_link_libraries(SDM_Test Sorting_Direct_Method)
 	target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.dylib")
-    target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/boost/boost_1_50_0/stage/lib/libboost_unit_test_framework.a")
+    #target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/boost/boost_1_50_0/build/lib/libboost_unit_test_framework.a")
 
 endif(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")

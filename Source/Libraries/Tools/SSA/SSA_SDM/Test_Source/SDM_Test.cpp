@@ -9,7 +9,7 @@
 #include <iostream>
 #include <Simulator.h>
 #include "Defined_Propensity_Functions.h"
-#include <boost/test/unit_test.hpp>
+#include <boost/test/included/unit_test.hpp>
 
 BOOST_AUTO_TEST_SUITE(DefaultConstructors_and_DefinedPropensityFunctions_Test_Suite)
 
@@ -139,7 +139,7 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     
     EvolvixModel__Part part1(1);
     part1.Count_Global_Current = 10;
-    part1.Part_UserName = "H20";
+    part1.Part_UserName = "H2O";
     
     EvolvixModel__Part part2(2);
     part2.Count_Global_Current = 15;
@@ -189,43 +189,43 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     //Initialize 10 actions
     EvolvixModel__Action action0;
     action0.ActionID = 0;
-    action0.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action0.Law_MathFormula_AdaptedForThisAction = "nCr(RNAase,2)";
     
     EvolvixModel__Action action1;
     action1.ActionID = 1;
-    action1.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action1.Law_MathFormula_AdaptedForThisAction = "nCr(H2O,1)";
     
     EvolvixModel__Action action2;
     action2.ActionID = 2;
-    action2.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action2.Law_MathFormula_AdaptedForThisAction = "nCr(H2O,1)*nCr(ATP,1)";
     
     EvolvixModel__Action action3;
     action3.ActionID = 3;
-    action3.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action3.Law_MathFormula_AdaptedForThisAction = "nCr(NADH,1)*nCr(H2O,2)";
     
     EvolvixModel__Action action4;
     action4.ActionID = 4;
-    action4.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action4.Law_MathFormula_AdaptedForThisAction = "0.15";
     
     EvolvixModel__Action action5;
     action5.ActionID = 5;
-    action5.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action5.Law_MathFormula_AdaptedForThisAction = "nCr(Gene1,2)*nCr(Gene2,4)*nCr(NADH,7)";
     
     EvolvixModel__Action action6;
     action6.ActionID = 6;
-    action6.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action6.Law_MathFormula_AdaptedForThisAction = "nCr(H2O,2)*nCr(Gene1,1)";
     
     EvolvixModel__Action action7;
     action7.ActionID = 7;
-    action7.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action7.Law_MathFormula_AdaptedForThisAction = "nCr(RNAase,1)*nCr(DNAase,3)";
     
     EvolvixModel__Action action8;
     action8.ActionID = 8;
-    action8.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action8.Law_MathFormula_AdaptedForThisAction = "nCr(mRNA1,4)*nCr(Gene2,3)";
     
     EvolvixModel__Action action9;
     action9.ActionID = 9;
-    action9.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action9.Law_MathFormula_AdaptedForThisAction = "nCr(Ribosome,2)*nCr(ATP,1)";
     
     std::vector<EvolvixModel__Action> EvolvixModel__Actions_Container;
     EvolvixModel__Actions_Container.push_back(action0);
@@ -242,7 +242,47 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     
     //create as many links as necessary
     //link(linkID, actionID, partID, sign, magnitude)
-    EvolvixModel__Link_Action_To_Part link0(0,0,0,-1,3);
+    EvolvixModel__Link_Action_To_Part link0(0,0,4,-1,2);
+    
+    EvolvixModel__Link_Action_To_Part link1(1,1,1,-1,1);
+    
+    EvolvixModel__Link_Action_To_Part link2(2,2,1,-1,1);
+    EvolvixModel__Link_Action_To_Part link3(3,2,2,-1,1);
+    EvolvixModel__Link_Action_To_Part link4(4,2,3,1,1);
+    
+    EvolvixModel__Link_Action_To_Part link5(5,3,3,-1,1);
+    EvolvixModel__Link_Action_To_Part link6(6,3,1,-1,2);
+    EvolvixModel__Link_Action_To_Part link7(7,3,4,1,1);
+    EvolvixModel__Link_Action_To_Part link8(8,3,5,1,1);
+    EvolvixModel__Link_Action_To_Part link9(9,3,6,1,1);
+    
+    EvolvixModel__Link_Action_To_Part link10(10,4,9,1,3);
+    EvolvixModel__Link_Action_To_Part link11(11,4,8,1,1);
+    
+    EvolvixModel__Link_Action_To_Part link12(12,5,6,-1,2);
+    EvolvixModel__Link_Action_To_Part link13(13,5,7,-1,4);
+    EvolvixModel__Link_Action_To_Part link14(14,5,3,-1,7);
+    EvolvixModel__Link_Action_To_Part link15(15,5,1,1,2);
+    EvolvixModel__Link_Action_To_Part link16(16,5,2,1,1);
+    
+    EvolvixModel__Link_Action_To_Part link17(17,6,1,-1,2);
+    EvolvixModel__Link_Action_To_Part link18(18,6,6,-1,1);
+    EvolvixModel__Link_Action_To_Part link19(19,6,4,1,2);
+    EvolvixModel__Link_Action_To_Part link20(20,6,5,1,1);
+    
+    EvolvixModel__Link_Action_To_Part link21(21,7,4,-1,1);
+    EvolvixModel__Link_Action_To_Part link22(22,7,5,-1,3);
+    EvolvixModel__Link_Action_To_Part link23(23,7,2,1,2);
+    EvolvixModel__Link_Action_To_Part link24(24,7,8,1,1);
+    
+    EvolvixModel__Link_Action_To_Part link25(25,8,8,-1,4);
+    EvolvixModel__Link_Action_To_Part link26(26,8,7,-1,3);
+    EvolvixModel__Link_Action_To_Part link27(27,8,0,1,2);
+    EvolvixModel__Link_Action_To_Part link28(28,8,1,1,1);
+    
+    EvolvixModel__Link_Action_To_Part link29(29,9,0,1,2);
+    EvolvixModel__Link_Action_To_Part link30(30,9,2,1,1);
+    EvolvixModel__Link_Action_To_Part link31(31,9,2,1,2);
     
     std::vector<EvolvixModel__Link_Action_To_Part> EvolvixModel__Links_Container;
     
