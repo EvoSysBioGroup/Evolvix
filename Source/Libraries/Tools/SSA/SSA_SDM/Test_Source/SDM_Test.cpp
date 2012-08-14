@@ -8,16 +8,22 @@
 #define BOOST_TEST_MODULE SDM_Test
 #include <iostream>
 #include <Simulator.h>
+#include "Defined_Propensity_Functions.h"
 #include <boost/test/unit_test.hpp>
+
+BOOST_AUTO_TEST_SUITE(DefaultConstructors_and_DefinedPropensityFunctions_Test_Suite)
 
 BOOST_AUTO_TEST_CASE(Simulator_Default_Constructor) {
     Simulator Sim;
     
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Current());
-    
+    BOOST_CHECK_EQUAL(0, Sim.Get_Total_Propensity());
     BOOST_CHECK(Sim.Get_Actions_Container().empty());
     BOOST_CHECK(Sim.Get_Parts_Container().empty());
+    BOOST_CHECK(Sim.Get_PropensitiesToUpdate_ActionIDs().empty());
+    BOOST_CHECK(Sim.Get_PropensitiesToUpdate_LazyUpdateFlags().empty());
+    BOOST_CHECK(Sim.Get_SortedActionIDs().empty());
 }
 
 BOOST_AUTO_TEST_CASE(Part_Default_Constructor) {
@@ -25,6 +31,7 @@ BOOST_AUTO_TEST_CASE(Part_Default_Constructor) {
     
     BOOST_CHECK_EQUAL(-1, part.Get_PartID());
     BOOST_CHECK_EQUAL(0, part.Get_Counter());
+    BOOST_CHECK(part.Get_Name().empty());
 }
 
 BOOST_AUTO_TEST_CASE(Action_Default_Constructor) {
@@ -37,6 +44,21 @@ BOOST_AUTO_TEST_CASE(Action_Default_Constructor) {
     BOOST_CHECK(action.Get_DependentActions_ActionIDs().empty());
 }
 
+BOOST_AUTO_TEST_CASE(nCr_Function) {
+    //nCr(some_number, 0) does not work, but it shouldn't be encountered
+    
+    BOOST_CHECK_EQUAL(0, nCr(0,1));
+    BOOST_CHECK_EQUAL(1, nCr(1,1));
+    BOOST_CHECK_EQUAL(0, nCr(2,3));
+    BOOST_CHECK_EQUAL(3, nCr(3,2));
+    BOOST_CHECK_EQUAL(252, nCr(10,5));
+    BOOST_CHECK_EQUAL(100, nCr(100,1));
+    BOOST_CHECK_EQUAL(17310309456440, nCr(100,10));
+    BOOST_CHECK_EQUAL(1, nCr(4,4));
+}
+
+BOOST_AUTO_TEST_SUITE_END()
+
 
 struct SDM_Initialize_Fixture {
     public:
@@ -47,18 +69,17 @@ struct SDM_Initialize_Fixture {
         Simulator Sim;
         Evolvix_Parsed_Model Parsed_Model;
 };
-
-
-//all of the following instances of BOOST_AUTO_TEST_CASE use the SDM_Basic_Test_Fixture until BOOST_AUTO_TEST_SUITE_END()
-BOOST_FIXTURE_TEST_SUITE(Simulator_Test_Suite, SDM_Initialize_Fixture)
+ 
+BOOST_FIXTURE_TEST_SUITE(SDM_Initialize_Test_Suite, SDM_Initialize_Fixture)
 
 BOOST_AUTO_TEST_CASE(OnePartActionLink) {
     EvolvixModel__Part part(0);
     part.Count_Global_Current = 500;
+    part.Part_UserName = "H20";
     
     EvolvixModel__Action action;
     action.ActionID = 0;
-    action.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    action.Law_MathFormula_AdaptedForThisAction = "H20*2";
     
     //we test a positive stoichiometry sign in a different test
     EvolvixModel__Link_Action_To_Part link(0,0,0,-1,3);
@@ -70,31 +91,32 @@ BOOST_AUTO_TEST_CASE(OnePartActionLink) {
     
     Sim.Initialize(Parsed_Model);
     
-    //Test the simulator
-    BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());
-    BOOST_CHECK_EQUAL(0, Sim.Get_Time_Current());
-    BOOST_CHECK_EQUAL(1, Sim.Get_Actions_Container().size());
-    BOOST_CHECK_EQUAL(1, Sim.Get_Parts_Container().size());
-    BOOST_CHECK(Sim.Get_PropensitiesToUpdate_ActionIDs().empty());
-    BOOST_CHECK_EQUAL(7, Sim.Get_Total_Propensity());
-    BOOST_CHECK_EQUAL(1, Sim.Get_SortedActionIDs().size());
-    BOOST_CHECK_EQUAL(0, Sim.Get_SortedActionIDs()[0]);
-    
     //Test the part
     Part& part_ref = *Sim.Get_Parts_Container()[0];
     BOOST_CHECK_EQUAL(0, part_ref.Get_PartID());
     BOOST_CHECK_EQUAL(500, part_ref.Get_Counter());
+    BOOST_CHECK_EQUAL("H20", part_ref.Get_Name());
     
     //test the action
     Action& action_ref = *Sim.Get_Actions_Container()[0];
     BOOST_CHECK_EQUAL(0, action_ref.Get_ActionID());
-    BOOST_CHECK_EQUAL(7, action_ref.Get_Current_Propensity());
+    BOOST_CHECK_EQUAL(part.Count_Global_Current*2, action_ref.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(1, action_ref.Get_PartsAffected().size());
     BOOST_CHECK_EQUAL(Sim.Get_Parts_Container()[0], action_ref.Get_PartsAffected()[0]);
     BOOST_CHECK_EQUAL(1, action_ref.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-3, action_ref.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(1, action_ref.Get_DependentActions_ActionIDs().size());
     BOOST_CHECK_EQUAL(0, action_ref.Get_DependentActions_ActionIDs()[0]);
+    
+    //Test the simulator
+    BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());
+    BOOST_CHECK_EQUAL(0, Sim.Get_Time_Current());
+    BOOST_CHECK_EQUAL(1, Sim.Get_Actions_Container().size());
+    BOOST_CHECK_EQUAL(1, Sim.Get_Parts_Container().size());
+    BOOST_CHECK(Sim.Get_PropensitiesToUpdate_ActionIDs().empty());
+    BOOST_CHECK_EQUAL(part.Count_Global_Current*2, Sim.Get_Total_Propensity());
+    BOOST_CHECK_EQUAL(1, Sim.Get_SortedActionIDs().size());
+    BOOST_CHECK_EQUAL(0, Sim.Get_SortedActionIDs()[0]);
     
     
     //test the clear function
@@ -109,7 +131,160 @@ BOOST_AUTO_TEST_CASE(OnePartActionLink) {
 }
 
 BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
-    //put some code here
+    //Initialize 10 parts
+    
+    EvolvixModel__Part part0(0);
+    part0.Count_Global_Current = 5;
+    part0.Part_UserName = "Ribosome";
+    
+    EvolvixModel__Part part1(1);
+    part1.Count_Global_Current = 10;
+    part1.Part_UserName = "H20";
+    
+    EvolvixModel__Part part2(2);
+    part2.Count_Global_Current = 15;
+    part2.Part_UserName = "ATP";
+    
+    EvolvixModel__Part part3(3);
+    part3.Count_Global_Current = 20;
+    part3.Part_UserName = "NADH";
+    
+    EvolvixModel__Part part4(4);
+    part4.Count_Global_Current = 25;
+    part4.Part_UserName = "RNAase";
+    
+    EvolvixModel__Part part5(5);
+    part5.Count_Global_Current = 30;
+    part5.Part_UserName = "DNAase";
+    
+    EvolvixModel__Part part6(6);
+    part6.Count_Global_Current = 35;
+    part6.Part_UserName = "Gene1";
+    
+    EvolvixModel__Part part7(7);
+    part7.Count_Global_Current = 40;
+    part7.Part_UserName = "Gene2";
+    
+    EvolvixModel__Part part8(8);
+    part8.Count_Global_Current = 45;
+    part8.Part_UserName = "mRNA1";
+    
+    EvolvixModel__Part part9(9);
+    part9.Count_Global_Current = 50;
+    part9.Part_UserName = "mRNA2";
+    
+    std::vector<EvolvixModel__Part> EvolvixModel__Parts_Container;
+    EvolvixModel__Parts_Container.push_back(part0);
+    EvolvixModel__Parts_Container.push_back(part1);
+    EvolvixModel__Parts_Container.push_back(part2);
+    EvolvixModel__Parts_Container.push_back(part3);
+    EvolvixModel__Parts_Container.push_back(part4);
+    EvolvixModel__Parts_Container.push_back(part5);
+    EvolvixModel__Parts_Container.push_back(part6);
+    EvolvixModel__Parts_Container.push_back(part7);
+    EvolvixModel__Parts_Container.push_back(part8);
+    EvolvixModel__Parts_Container.push_back(part9);
+    
+    
+    //Initialize 10 actions
+    EvolvixModel__Action action0;
+    action0.ActionID = 0;
+    action0.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action1;
+    action1.ActionID = 1;
+    action1.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action2;
+    action2.ActionID = 2;
+    action2.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action3;
+    action3.ActionID = 3;
+    action3.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action4;
+    action4.ActionID = 4;
+    action4.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action5;
+    action5.ActionID = 5;
+    action5.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action6;
+    action6.ActionID = 6;
+    action6.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action7;
+    action7.ActionID = 7;
+    action7.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action8;
+    action8.ActionID = 8;
+    action8.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    EvolvixModel__Action action9;
+    action9.ActionID = 9;
+    action9.Law_MathFormula_AdaptedForThisAction = "2*3+1";
+    
+    std::vector<EvolvixModel__Action> EvolvixModel__Actions_Container;
+    EvolvixModel__Actions_Container.push_back(action0);
+    EvolvixModel__Actions_Container.push_back(action1);
+    EvolvixModel__Actions_Container.push_back(action2);
+    EvolvixModel__Actions_Container.push_back(action3);
+    EvolvixModel__Actions_Container.push_back(action4);
+    EvolvixModel__Actions_Container.push_back(action5);
+    EvolvixModel__Actions_Container.push_back(action6);
+    EvolvixModel__Actions_Container.push_back(action7);
+    EvolvixModel__Actions_Container.push_back(action8);
+    EvolvixModel__Actions_Container.push_back(action9);
+    
+    
+    //create as many links as necessary
+    //link(linkID, actionID, partID, sign, magnitude)
+    EvolvixModel__Link_Action_To_Part link0(0,0,0,-1,3);
+    
+    std::vector<EvolvixModel__Link_Action_To_Part> EvolvixModel__Links_Container;
+    
+    //insert everything into the model
+    Evolvix_Parsed_Model Parsed_Model;
+    
+    for(uint64_t i = 0; i < EvolvixModel__Parts_Container.size(); i++) {
+        Parsed_Model.Parts.insert(EvolvixModel__Parts_Container[i]);
+    }
+    
+    for(uint64_t i = 0; i < EvolvixModel__Actions_Container.size(); i++) {
+        Parsed_Model.Actions.insert(EvolvixModel__Actions_Container[i]);
+    }
+    
+    for(uint64_t i = 0; i < EvolvixModel__Links_Container.size(); i++) {
+        Parsed_Model.Links_Action_To_Part.insert(EvolvixModel__Links_Container[i]);
+    }
+    
+    
+    //initialize the SDM Simulator
+    Sim.Initialize(Parsed_Model);
+    
+    //test the SDM Simulator, Part, and Action objects
+
+    
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

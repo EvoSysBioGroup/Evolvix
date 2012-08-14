@@ -27,6 +27,7 @@
 #include <muParserDLL.h>
 #include <muParser.h>
 #include "Part.h"
+#include "Defined_Propensity_Functions.h"
 //contains some typedefs used by Action and Part
 #include "CommonTypes.h"
 
@@ -133,10 +134,14 @@ class Action {
         */
         void Add_PartAffected(const boost::shared_ptr<Part>&);
     
-        /** Sets the muParser object used to calculate propensity.  UpdatePropensity() uses the muParser object to update the propensity based on the parsed expression.
+        /** Returns the muParser object used to caculate propensity.
+        @sa Action::PropensityFunction
+        */
+        mu::Parser& Get_PropensityFunction();
+    
+        /** Sets the muParser object used to calculate propensity.
         @param MuParser_vpar The muParser object that stores the part expression used to calculate the propensity.
-         
-        @sa UpdatePropensity()
+        @sa Action::UpdatePropensity()
         */
         void Set_PropensityFunction(const mu::Parser&);
 
@@ -179,6 +184,12 @@ class Action {
         /** This vector contains the stoichometry of the action.  The order of these stoichiometry coefficients corresponds to the order of the pointers in the PartsAffect data member (listed above).  The entries within stoichiometry are doubles for two reasons.  First and foremost to avoid excessive casting when calculating an action's propensity.  Second, there is not reason why stoichiometry can't be a decimal values, so long as any propensities that are affected by a decimal stoichiometry value can be calculated.  The value is typically a positive or negative 64 bit integer, because parts usually exist as discrete units and therefore their stoichiometry should only increase or decrease how many of a part there is by integer values. 
         */
         std::vector<double> Stoichiometry_Container;
+    
+        /** This function is for muParser use only.  It calculates how many combinations consisting of r things can be chosen from n things.
+        @param n_vpar of type double.  The total number of objects to choose from.
+        @param r_vpar of type double.  The number of objects we choose at one time.
+        @sa Action::PropensityFunction
+        */
 };
 
 

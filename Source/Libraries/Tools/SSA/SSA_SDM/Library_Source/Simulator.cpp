@@ -9,8 +9,7 @@
 #include "Simulator.h"
 
 Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Uniform_Distribution) {
-    Time_Current = 0;
-    Time_Stop = 0;
+    Clear();
     
     //if we create two or more Simulator objects with a second of each other, then they might have the same seed.  How we handle seeding needs to take into 
     //account how often we create Simulator objects.
@@ -35,7 +34,9 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
 
     Determine_Dependencies(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
-        
+      
+    Setup_Propensity_Functions();
+    
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
     for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         SortedActionIDs_Container.push_back(i);
@@ -430,13 +431,13 @@ void Simulator::Add_Parts(const EvolvixModel__Parts_Container_type& EvolvixModel
         CurrentPart_Iterator != Parts_ByPartID_ref.end(); 
         CurrentPart_Iterator++) {
         
-        //if the PartID is incorrect, we add an error message to Errors container and stop processing the Parts
         Parts_Container.push_back(boost::shared_ptr<Part>(new Part));
+        
         Parts_Container.back()->Set_PartID(CurrentPart_Iterator->PartID);
         
-        //check that the counter is non-negative
-        //if it is negiative, we add an error message to Error_Container
         Parts_Container.back()->Set_Counter(CurrentPart_Iterator->Count_Global_Current);
+        
+        Parts_Container.back()->Set_Name(CurrentPart_Iterator->Part_UserName);
     }
 }
 
@@ -545,33 +546,27 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
     }
 }
 
-
-/*    
-    
-    
+void Simulator::Setup_Propensity_Functions() {
+    //go through each action in the system
+    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+        mu::varmap_type variables = Actions_Container[i]->Get_PropensityFunction().GetUsedVar();
+        
+        if(!variables.empty()) {
+            mu::varmap_type::const_iterator Current_Variable_iterator = variables.begin();
+            //go through each variable in the expression
+            for(; Current_Variable_iterator != variables.end(); Current_Variable_iterator++) {
+                //go through each part till we find a match
+                for(uint64_t i = 0; i < Parts_Container.size(); i++) {
+                    if(Current_Variable_iterator->first == Parts_Container[i]->Get_Name()) {
+                        Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[i]->Get_Counter_ptr());  
+                        //skip to the next variable in the expression
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
-
-
-
-
-    void Simulator::Invalid_PartID_Error(uint64_t ExpectedPartID_vpar, uint64_t         
-                                         ActualPartID_vpar) {
-        std::ostringstream Error_Stream;
-        Error_Stream << "Invalid Model: Unexpected PartID.  Expected: ";
-        Error_Stream << ExpectedPartID_vpar;
-        Error_Stream << "  Actual: ";
-        Error_Stream << ActualPartID_vpar;
-        Error_Container.push_back(Error_Stream.str());
-    }
-
-    void Simulator::Invalid_PartCounter_Error(uint64_t PartID_vpar, double Counter_vpar) {
-        std::ostringstream Error_Stream;
-        Error_Stream << "Invalid Model: Unexpected Part Counter.  Expected: non-negative integer.  Actual: ";
-        Error_Stream << Counter_vpar;
-        Error_Container.push_back(Error_Stream.str());
-    }
-*/
-
 
 
 

@@ -284,6 +284,11 @@ class Simulator : public Tool_abstract {
         @sa Action::DependentActions_ImmediateUpdate_Container
         */
         void Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_Container_type&);
+    
+        /** For each action's propensity function, it links the variable names in the expression to part counters.  The variable names must correspond to Part_UserName for some part in the system.
+        @sa Action::PropensityFunction
+        */
+        void Setup_Propensity_Functions();
 };
 
 

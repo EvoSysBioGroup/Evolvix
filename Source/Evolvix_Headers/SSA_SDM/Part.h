@@ -69,6 +69,18 @@ class Part {
         */
         uint64_t Get_PartID() const;
     
+        /** Returns the user-provided name of the part.
+        @return Name of type std::string
+        @sa Part::Name
+        */
+        const std::string& Get_Name() const;
+    
+        /** Sets the value of the part's name.
+        @param Name_rpar The value that that name of the part will be set to.
+        @sa Part::Name
+        */
+        void Set_Name(const std::string&);
+    
         /** Sets the value of the counter.
         @param Counter_vpar The value the counter will be set to.  It must be an integer-
             valued double.
@@ -82,6 +94,12 @@ class Part {
         @sa Part::Counter
         */
         double Get_Counter() const;
+    
+        /** Returns a pointer to the counter data member.  This is used to link propensity functions to the counters of parts.
+        @return Pointer to Counter
+        @sa Part::Counter
+        */
+        double* Get_Counter_ptr();
     
         /** Returns the number used to calculate when a lazy update should occur.
          @return LazyUpdate_RelativeTolerance of type double
@@ -115,9 +133,13 @@ class Part {
         bool IsLazyUpdated() const;
     
     private:
-        /**Unique ID for the Part.  It must be a non-negative integer.
+        /**Unique ID for the part.  It must be a non-negative integer.
         */
         uint64_t PartID;
+    
+        /** User-provided name for the part.
+        */
+        std::string Name;
         
         /** Counter stores the current count of the part.  For example, if the part is water, it would store the number of water molecules.  Counter is a double for optimization purposes, but it should always be an integer.
         */

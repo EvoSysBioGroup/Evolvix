@@ -56,12 +56,24 @@ uint64_t Part::Get_PartID() const {
     return PartID;
 }
 
+const std::string& Part::Get_Name() const {
+    return Name;
+}
+
+void Part::Set_Name(const std::string& Name_rpar) {
+    Name = Name_rpar;
+}
+
 void Part::Set_Counter(const double Counter_vpar) {
     Counter = Counter_vpar;
 }
 
 double Part::Get_Counter() const {
     return Counter;
+}
+
+double* Part::Get_Counter_ptr() {
+    return &Counter;
 }
 
 double Part::Get_LazyUpdate_RelativeTolerance() const {

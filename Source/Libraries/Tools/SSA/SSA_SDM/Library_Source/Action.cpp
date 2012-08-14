@@ -7,24 +7,10 @@
 //
 
 #include "Action.h"
-/*Action& Action::operator=(Action& Action_rpar) {
-    ActionID = Action_rpar.Get_ActionID();
-    DependentActions_ActionIDs_ImmediateUpdate_Container = *(Action_rpar.Get_DependentActions_ActionIDs_ptr());
-    Current_Propensity = Action_rpar.Get_Current_Propensity();
-    PropensityFunction = Action_rpar.Get_PropensityFunction();
-    PartsAffected_Container = Action_rpar.Get_PartsAffected_Container();
-    Stoichiometry_Container = Action_rpar.Get_Stoichiometry_Container();
-    PartsConsumed_Container = Action_rpar.Get_PartsConsumedContainer();
-    return *this;
-}*/
-
-/** The default constructor sets PropensityCurrent to 0 and sets ActionID to NextID_static.  It also increments NextID_static.
-@sa PropensityCurrent
-@sa ActionID
-@sa NextID_static
-*/
 Action::Action() : ActionID(-1) {
     Current_Propensity = 0;
+    //nCr is in Defined_Propensity_Functions.h
+    PropensityFunction.DefineFun("nCr", nCr);
 }
 
 Action::~Action() {}
@@ -103,6 +89,10 @@ void Action::Add_Stoichiometry(double StoichiometryToAdd_vpar) {
 
 void Action::Add_PartAffected(const boost::shared_ptr<Part>& Part_ptr_vpar) {
     PartsAffected_Container.push_back(Part_ptr_vpar);
+}
+
+mu::Parser& Action::Get_PropensityFunction() {
+    return PropensityFunction;
 }
 
 void Action::Set_PropensityFunction(const mu::Parser& MuParser_vpar) {
