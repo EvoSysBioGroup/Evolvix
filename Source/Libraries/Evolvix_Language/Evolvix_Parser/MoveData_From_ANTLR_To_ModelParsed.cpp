@@ -68,17 +68,17 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         // the spacing of various C++ syntax elements may look peculiar, as the code below is optimized for quick adaptation to other loops
         
         // (A) define index
-        const   EvolvixModel__LawsDefined__Container::index<EvolvixModel__Law_ID__tag>::type 
+        const   EvolvixModel__LawsDefined_Container_type::index<EvolvixModel__Law_ID__tag>::type 
             &   EvolvixModel__Law_ID__index    
             =   Evolvix_Model_Parsed_global.Laws.get<EvolvixModel__Law_ID__tag>();
         
         // (B) define first element of container
-        EvolvixModel__LawDefined::index<EvolvixModel__Law_ID__tag>::type::iterator 
+        EvolvixModel__LawsDefined_Container_type::index<EvolvixModel__Law_ID__tag>::type::iterator
                 First_Element_Iterator_EvolvixModel__Law_ID__index                              // the first element
             =   EvolvixModel__Law_ID__index   .begin(); 
         
         // (C) define last element of container
-        EvolvixModel__LawsDefined__ContainerMultiIndex   ::index<   EvolvixModel__Law_ID__tag   >::type::iterator 
+        EvolvixModel__LawsDefined_Container_type::index<EvolvixModel__Law_ID__tag>::type::iterator
                 Last_Element_PlusOne_EndMarker_Iterator_EvolvixModel__Law_ID__index             // the end marker (= 1 beyond last element)
             =   EvolvixModel__Law_ID__index   .end(); 
         
@@ -116,7 +116,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
         // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
         //
-        pair< EvolvixModel__LawsDefined__ContainerMultiIndex::iterator, bool> Insert_Was_Successful =
+        pair< EvolvixModel__LawsDefined_Container_type::iterator, bool> Insert_Was_Successful =
             Evolvix_Model_Parsed_global   .   Laws   .insert( 
                 EvolvixModel__LawDefined(
                                 Law_ID__New ,             

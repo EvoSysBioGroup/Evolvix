@@ -7,6 +7,7 @@
 //
 
 #ifndef DEFINED_produce_model_in_BOOST_from_parser_output_LIGRTSCIEWLSPGLRI940349
+#define DEFINED_produce_model_in_BOOST_from_parser_output_LIGRTSCIEWLSPGLRI940349
 
 #ifdef __cplusplus
 extern "C" {

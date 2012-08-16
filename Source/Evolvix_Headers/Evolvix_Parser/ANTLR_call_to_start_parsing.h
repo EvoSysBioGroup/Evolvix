@@ -6,6 +6,10 @@
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
+#ifndef	DEFINED_ANTLR_CALL_TO_START_PARSING_H
+#define  DEFINED_ANTLR_CALL_TO_START_PARSING_H
+
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -34,3 +38,5 @@ ParseModelDescriptionFile_g_funct_int	(char Filename_racha[] ) ; // default shou
 #ifdef __cplusplus
 }
 #endif
+
+#endif	//_ANTLR_CALL_TO_START_PARSING_H

@@ -3889,7 +3889,7 @@ keyword_law_type_ID_user_index(pEvolvix_LanguageParser ctx)
                 			strcpy (Evolvix_LawType_UserIndex___cstring_mod_ptr , STRSTREAM->toStringTT(STRSTREAM, retval.start, LT(-1))
                 ->chars );
                 		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
-                			printf("*** Error: Identifier ( $s ) length ( %i ) out of range ( %i  , %i )! \n", 
+                			printf("*** Error: Identifier ( $s ) length ( %i ) out of range ( %i  , %i )! \n",
                 				STRSTREAM->toStringTT(STRSTREAM, retval.start, LT(-1))
                 ->chars,
                 				STRSTREAM->toStringTT(STRSTREAM, retval.start, LT(-1))
