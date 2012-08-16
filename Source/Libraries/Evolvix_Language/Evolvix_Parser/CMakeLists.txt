@@ -38,7 +38,6 @@ include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_50_0/")
 include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
 include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/") 
 include_directories ("${RootDir}/Source/Evolvix_Headers/") 
-include_directories (/usr/include/sys/) 
 
 
             # include_directories (${Simulator007_SOURCE_DIR}/EMain/ANTLR-output-symlink) 
