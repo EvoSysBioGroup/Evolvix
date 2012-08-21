@@ -10,7 +10,7 @@
 #define SSA_SDM_Defined_Propensity_Functions_h
 
 
-//does not work is r_vpar == 0
+//does not work if r_vpar == 0
 static double nCr(double n_vpar, double r_vpar) {
     double Answer = 1;
     

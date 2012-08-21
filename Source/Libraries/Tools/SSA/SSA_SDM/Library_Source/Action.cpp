@@ -10,8 +10,15 @@
 Action::Action() : ActionID(-1) {
     Current_Propensity = 0;
     //nCr is in Defined_Propensity_Functions.h
-    PropensityFunction.DefineFun("nCr", nCr);
+    PropensityFunction.DefineFun("nCr", nCr, false);
 }
+
+Action::Action(const uint64_t ActionID_vpar) : ActionID(ActionID_vpar) {
+    Current_Propensity = 0;
+    PropensityFunction.DefineFun("nCr", nCr, false);
+}
+
+
 
 Action::~Action() {}
 
@@ -93,10 +100,6 @@ void Action::Add_PartAffected(const boost::shared_ptr<Part>& Part_ptr_vpar) {
 
 mu::Parser& Action::Get_PropensityFunction() {
     return PropensityFunction;
-}
-
-void Action::Set_PropensityFunction(const mu::Parser& MuParser_vpar) {
-    PropensityFunction = MuParser_vpar;
 }
 
 const std::vector<uint64_t>& Action::Get_DependentActions_ActionIDs() const {

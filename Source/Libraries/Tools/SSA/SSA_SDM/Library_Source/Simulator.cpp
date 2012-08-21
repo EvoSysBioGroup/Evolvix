@@ -453,11 +453,10 @@ void Simulator::Add_Actions(const EvolvixModel__Actions_Container_type&
         CurrentAction_Iterator++) {
         
         Actions_Container.push_back(boost::shared_ptr<Action>(new Action));
+        
         Actions_Container.back()->Set_ActionID(CurrentAction_Iterator->ActionID);
-            
-        mu::Parser CurrentParser;
-        CurrentParser.SetExpr(CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction);
-        Actions_Container.back()->Set_PropensityFunction(CurrentParser);
+        
+        Actions_Container.back()->Get_PropensityFunction().SetExpr(CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction);
     }
 } 
 
@@ -494,10 +493,6 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
     boost::dynamic_bitset<> AddedDependentActions_Flags_Container;
     AddedDependentActions_Flags_Container.resize(Actions_Container.size());
     
-    //already verified in Add_Actions that there is at least one action with action ID 0
-    //create the reference here outside of the loop to avoid constantly recreating it
-    //we do the same for the Current Part AffectedID
-    Action& Current_SDM_Action = *Actions_Container[0];
     uint64_t Current_PartAffectedID;
     
     //this for loop goes through every Action in Actions_Container
@@ -508,14 +503,12 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
         //need to reset before adding dependent actions to an action's DependentActions_ImmediateUpdate_Container
         AddedDependentActions_Flags_Container.reset();
         
-        Current_SDM_Action = *Actions_Container[Current_ActionID];
-        
         //this for loop goes through every Part in Parts_Affected within Current_SDM_Action
         for(uint64_t Current_PartAffected_Index = 0; 
-            Current_PartAffected_Index < Current_SDM_Action.Get_PartsAffected().size(); 
+            Current_PartAffected_Index < Actions_Container[Current_ActionID]->Get_PartsAffected().size(); 
             Current_PartAffected_Index++) {
             
-            Current_PartAffectedID = Current_SDM_Action.Get_PartsAffected()[Current_PartAffected_Index]->Get_PartID();
+            Current_PartAffectedID = Actions_Container[Current_ActionID]->Get_PartsAffected()[Current_PartAffected_Index]->Get_PartID();
             
             //now we find every Action with a link to Current_PartAffectedID
             //we only add the Action to the list of dependent actions if the link's stoichiometry sign is -1 or 0.
@@ -538,7 +531,7 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
                  an action is dependent on itself, so it makes sense
                 */
                 if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 1) {
-                    Current_SDM_Action.Add_DependentAction_ActionID_ImmediateUpdate(First_And_Last_Links_Iterators.first->ActionID);
+                    Actions_Container[Current_ActionID]->Add_DependentAction_ActionID_ImmediateUpdate(First_And_Last_Links_Iterators.first->ActionID);
                 }
             }
         
@@ -549,7 +542,20 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
 void Simulator::Setup_Propensity_Functions() {
     //go through each action in the system
     for(uint64_t i = 0; i < Actions_Container.size(); i++) {
-        mu::varmap_type variables = Actions_Container[i]->Get_PropensityFunction().GetUsedVar();
+        Action& the_action = *Actions_Container[i];
+
+        mu::varmap_type variables;
+        
+        //this is the first time we try to parse the function with muParser so we may get errors here
+        try {
+            variables = the_action.Get_PropensityFunction().GetUsedVar();
+        } catch(mu::Parser::exception_type& e) {
+            std::cout << "Message: " << e.GetMsg() << std::endl;
+            std::cout << "Formula: " << e.GetExpr() << std::endl;
+            std::cout << "Token: " << e.GetToken() << std::endl;
+            std::cout << "Position: " << e.GetPos() << std::endl;
+            std::cout << "Error Code: " << e.GetCode() << std::endl;
+        }
         
         if(!variables.empty()) {
             mu::varmap_type::const_iterator Current_Variable_iterator = variables.begin();
@@ -557,10 +563,6 @@ void Simulator::Setup_Propensity_Functions() {
             for(; Current_Variable_iterator != variables.end(); Current_Variable_iterator++) {
                 //go through each part till we find a match
                 for(uint64_t j = 0; j < Parts_Container.size(); j++) {
-                    
-                    std::string varname = Current_Variable_iterator->first;
-                    std::string partname = Parts_Container[j]->Get_Name();
-                    
                     if(Current_Variable_iterator->first == Parts_Container[j]->Get_Name()) {
                         Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[j]->Get_Counter_ptr());  
                         //skip to the next variable in the expression

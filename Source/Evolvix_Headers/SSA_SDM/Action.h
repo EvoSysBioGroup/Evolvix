@@ -33,10 +33,15 @@
 
 class Action {
     public:
-        /** The default constructor for the class Action.  The ActionID should be immediately set to the correct value.  The default value of ActionID is 0.
-        @sa Action::ActionID
+        /** The default constructor for the class Action.  This constructor should not be used.
         */
         Action();
+    
+        /** Use this constructor for creating Action objects.
+        @param ActionID of type uint64_t
+        @sa Action::ActionID
+        */
+        Action(const uint64_t);
     
         /** The destructor does not have to do anything, because all of the dynamically allocated memory within this class is handled by Boost shared_ptrs.
         */
@@ -138,12 +143,6 @@ class Action {
         @sa Action::PropensityFunction
         */
         mu::Parser& Get_PropensityFunction();
-    
-        /** Sets the muParser object used to calculate propensity.
-        @param MuParser_vpar The muParser object that stores the part expression used to calculate the propensity.
-        @sa Action::UpdatePropensity()
-        */
-        void Set_PropensityFunction(const mu::Parser&);
 
         /** Returns the vector of dependent actions so the Simulator can update propensities.  This method is used by UpdatePropensities() in the Simulator class.
         @sa Simulator
