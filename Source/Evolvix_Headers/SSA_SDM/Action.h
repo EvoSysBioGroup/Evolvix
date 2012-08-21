@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 //
 
-/** Actions are specified by the user and translated into this class.  An action must contain a couple of things:
+/*! Actions are specified by the user and translated into this class.  An action must contain a couple of things:
  
  1) PartsAffected, which tells the code which parts this action involves
  2) Stoichiometry, which tells the code how many of each part to consume/produce

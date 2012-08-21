@@ -32,9 +32,9 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     
     //initializes Parts_Affected_Container and Stoichiometry_Container within each Action
     Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
-
+    
     Determine_Dependencies(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
-      
+    
     Setup_Propensity_Functions();
     
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
@@ -528,10 +528,14 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
                 /*check that the possibly dependent action either uses or is modified by the part
                  If the part is produced, then the action is not dependent (hence we don't add the action if Stoichiometry_Sign == 1
                  It's ok if the possibly dependent action is the same action we are currently build DependentActions_Immediate_Container for
-                 an action is dependent on itself, so it makes sense
+                 an action is dependent on itself, so it makes sense.  We also check to make sure that the action was not already added to the 
+                 vector of dependent actions.
                 */
-                if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 1) {
-                    Actions_Container[Current_ActionID]->Add_DependentAction_ActionID_ImmediateUpdate(First_And_Last_Links_Iterators.first->ActionID);
+                if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 1
+                   && AddedDependentActions_Flags_Container[First_And_Last_Links_Iterators.first->ActionID] == 0) {
+                    uint64_t DependentAction_ActionID = First_And_Last_Links_Iterators.first->ActionID;
+                    Actions_Container[Current_ActionID]->Add_DependentAction_ActionID_ImmediateUpdate(DependentAction_ActionID);
+                    AddedDependentActions_Flags_Container[DependentAction_ActionID] = 1;
                 }
             }
         

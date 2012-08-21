@@ -94,8 +94,8 @@ void Action::Add_Stoichiometry(double StoichiometryToAdd_vpar) {
     Stoichiometry_Container.push_back(StoichiometryToAdd_vpar);
 }
 
-void Action::Add_PartAffected(const boost::shared_ptr<Part>& Part_ptr_vpar) {
-    PartsAffected_Container.push_back(Part_ptr_vpar);
+void Action::Add_PartAffected(const boost::shared_ptr<Part>& Part_ptr_rpar) {
+    PartsAffected_Container.push_back(Part_ptr_rpar);
 }
 
 mu::Parser& Action::Get_PropensityFunction() {
