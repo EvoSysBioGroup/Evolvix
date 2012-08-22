@@ -15,7 +15,7 @@
 #  General project setup.
 #
 
-# Sets the minimum version of CMake that should run this script.  Earlier version will exit.
+# Sets the minimum version of CMake that should run this script.  Earlier versions will exit.
 CMAKE_MINIMAL_REQUIRED (9.9)  #  <- CHANGE THIS
 #        *CHANGE THIS* |^^^|
 #  (2.8.1 is current as of when this template was written)
@@ -129,7 +129,7 @@ INCLUDE_DIRECTORIES ("${Free_deps_path}/_Your/Dependencies/Number3/include/")  #
 
 ##########################################################################################
 #
-#  Finally, add the locations for Evolvix related headers and source if necessary
+#  Add the locations for Evolvix related headers and source if necessary
 
 # include the header locations for the main Evolvix_Headers location and any sub-projects your project needs as well
 INCLUDE_DIRECTORIES ("${Evolvix_Headers_Path}/") 
