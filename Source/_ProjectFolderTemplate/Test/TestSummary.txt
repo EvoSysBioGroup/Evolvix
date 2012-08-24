@@ -1,6 +1,0 @@
-This is the big summary of all lower level tests. 
-
-We need a common agreed format for this to evaluate automatically.
-
-TBD
-
