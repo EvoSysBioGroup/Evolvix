@@ -663,17 +663,18 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     BOOST_CHECK_EQUAL(10, Sim.Get_Parts_Container().size());
     BOOST_CHECK(Sim.Get_PropensitiesToUpdate_ActionIDs().empty());
     BOOST_CHECK_EQUAL(nCr(Num_RNAase,2) + Num_H2O + Num_H2O*Num_ATP + Num_NADH*nCr(Num_H2O,2) + 0.15 + nCr(Num_Gene1,2)*nCr(Num_Gene2,4)*nCr(Num_NADH,7) + nCr(Num_H2O,2)*Num_Gene1 + Num_RNAase*nCr(Num_DNAase,3) + nCr(Num_mRNA1,4)*nCr(Num_Gene2,3) + nCr(Num_Ribosomes,2)*Num_ATP, Sim.Get_Total_Propensity());
+    
     BOOST_CHECK_EQUAL(10, Sim.Get_SortedActionIDs().size());
     BOOST_CHECK_EQUAL(0, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(1, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(2, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(3, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(4, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(5, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(6, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(7, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(8, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(9, Sim.Get_SortedActionIDs()[0]);
+    BOOST_CHECK_EQUAL(1, Sim.Get_SortedActionIDs()[1]);
+    BOOST_CHECK_EQUAL(2, Sim.Get_SortedActionIDs()[2]);
+    BOOST_CHECK_EQUAL(3, Sim.Get_SortedActionIDs()[3]);
+    BOOST_CHECK_EQUAL(4, Sim.Get_SortedActionIDs()[4]);
+    BOOST_CHECK_EQUAL(5, Sim.Get_SortedActionIDs()[5]);
+    BOOST_CHECK_EQUAL(6, Sim.Get_SortedActionIDs()[6]);
+    BOOST_CHECK_EQUAL(7, Sim.Get_SortedActionIDs()[7]);
+    BOOST_CHECK_EQUAL(8, Sim.Get_SortedActionIDs()[8]);
+    BOOST_CHECK_EQUAL(9, Sim.Get_SortedActionIDs()[9]);
         
     //test the clear function
     Sim.Clear();
