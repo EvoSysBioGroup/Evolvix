@@ -32,7 +32,6 @@ BOOST_AUTO_TEST_CASE(Part_Default_Constructor) {
     
     BOOST_CHECK_EQUAL(-1, part.Get_PartID());
     BOOST_CHECK_EQUAL(0, part.Get_Counter());
-    BOOST_CHECK(part.Get_Name().empty());
 }
 
 BOOST_AUTO_TEST_CASE(Action_Default_Constructor) {
@@ -42,7 +41,7 @@ BOOST_AUTO_TEST_CASE(Action_Default_Constructor) {
     BOOST_CHECK_EQUAL(0, action.Get_Current_Propensity());
     BOOST_CHECK(action.Get_PartsAffected().empty());
     BOOST_CHECK(action.Get_Stoichiometry().empty());
-    BOOST_CHECK(action.Get_DependentActions_ActionIDs().empty());
+    BOOST_CHECK(action.Get_DependentActions_ImmediateUpdate_ActionIDs().empty());
 }
 
 BOOST_AUTO_TEST_CASE(nCr_Function) {
@@ -96,7 +95,6 @@ BOOST_AUTO_TEST_CASE(OnePartActionLink) {
     Part& part_ref = *Sim.Get_Parts_Container()[0];
     BOOST_CHECK_EQUAL(0, part_ref.Get_PartID());
     BOOST_CHECK_EQUAL(500, part_ref.Get_Counter());
-    BOOST_CHECK_EQUAL("H20", part_ref.Get_Name());
     
     //test the action
     Action& action_ref = *Sim.Get_Actions_Container()[0];
@@ -106,8 +104,8 @@ BOOST_AUTO_TEST_CASE(OnePartActionLink) {
     BOOST_CHECK_EQUAL(Sim.Get_Parts_Container()[0], action_ref.Get_PartsAffected()[0]);
     BOOST_CHECK_EQUAL(1, action_ref.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-3, action_ref.Get_Stoichiometry()[0]);
-    BOOST_CHECK_EQUAL(1, action_ref.Get_DependentActions_ActionIDs().size());
-    BOOST_CHECK_EQUAL(0, action_ref.Get_DependentActions_ActionIDs()[0]);
+    BOOST_CHECK_EQUAL(1, action_ref.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
+    BOOST_CHECK_EQUAL(0, action_ref.Get_DependentActions_ImmediateUpdate_ActionIDs()[0]);
     
     //Test the simulator
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());
@@ -348,59 +346,48 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     //initialize the SDM Simulator
     Sim.Initialize(Parsed_Model);
     //we are now done intializating the Simulator, now we test everything
-    const std::vector< boost::shared_ptr<Part> >& parts_affected_ref = Sim.Get_Actions_Container()[8]->Get_PartsAffected();
+    
     //test the parts
     Part test_part;
     test_part = *Sim.Get_Parts_Container()[0];
     BOOST_CHECK_EQUAL(0, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_Ribosomes, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("Ribosome", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[1];
     BOOST_CHECK_EQUAL(1, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_H2O, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("H2O", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[2];
     BOOST_CHECK_EQUAL(2, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_ATP, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("ATP", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[3];
     BOOST_CHECK_EQUAL(3, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_NADH, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("NADH", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[4];
     BOOST_CHECK_EQUAL(4, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_RNAase, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("RNAase", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[5];
     BOOST_CHECK_EQUAL(5, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_DNAase, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("DNAase", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[6];
     BOOST_CHECK_EQUAL(6, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_Gene1, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("Gene1", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[7];
     BOOST_CHECK_EQUAL(7, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_Gene2, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("Gene2", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[8];
     BOOST_CHECK_EQUAL(8, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_mRNA1, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("mRNA1", test_part.Get_Name());
     
     test_part = *Sim.Get_Parts_Container()[9];
     BOOST_CHECK_EQUAL(9, test_part.Get_PartID());
     BOOST_CHECK_EQUAL(Num_mRNA2, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL("mRNA2", test_part.Get_Name());
-    
     
     //test the actions
     Action test_action;
@@ -409,74 +396,74 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     BOOST_CHECK_EQUAL(0, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(nCr(Num_RNAase,2), test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("RNAase", test_action.Get_PartsAffected()[0]->Get_Name());
+    BOOST_CHECK_EQUAL(4, test_action.Get_PartsAffected()[0]->Get_PartID());
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-2, test_action.Get_Stoichiometry()[0]);
     
     
-    BOOST_CHECK_EQUAL(2, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(2, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 0));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 0));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 7));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 7));
     
     //action 1
     test_action = *Sim.Get_Actions_Container()[1];
     BOOST_CHECK_EQUAL(1, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(Num_H2O, test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("H2O", test_action.Get_PartsAffected()[0]->Get_Name());
+    BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected()[0]->Get_PartID());
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-1, test_action.Get_Stoichiometry()[0]);
     
-    BOOST_CHECK_EQUAL(4, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(4, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 1));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 1));
     
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 3));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 3));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 6));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 6));
     
     //action 2
     test_action = *Sim.Get_Actions_Container()[2];
     BOOST_CHECK_EQUAL(2, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(Num_H2O*Num_ATP, test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(3, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("H2O", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("ATP", test_action.Get_PartsAffected()[1]->Get_Name());
-    BOOST_CHECK_EQUAL("NADH", test_action.Get_PartsAffected()[2]->Get_Name());
+    BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(2, test_action.Get_PartsAffected()[1]->Get_PartID());
+    BOOST_CHECK_EQUAL(3, test_action.Get_PartsAffected()[2]->Get_PartID());
     BOOST_CHECK_EQUAL(3, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-1, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(-1, test_action.Get_Stoichiometry()[1]);
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[2]);
     
-    BOOST_CHECK_EQUAL(6, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(6, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 1));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 1));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 3));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 3));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 6));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 6));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 9));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 9));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 5));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 5));
     
     //action 3
     test_action = *Sim.Get_Actions_Container()[3];
     BOOST_CHECK_EQUAL(3, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(Num_NADH*nCr(Num_H2O,2), test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(5, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("NADH", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("H2O", test_action.Get_PartsAffected()[1]->Get_Name());
-    BOOST_CHECK_EQUAL("RNAase", test_action.Get_PartsAffected()[2]->Get_Name());
-    BOOST_CHECK_EQUAL("DNAase", test_action.Get_PartsAffected()[3]->Get_Name());
-    BOOST_CHECK_EQUAL("Gene1", test_action.Get_PartsAffected()[4]->Get_Name());
+    BOOST_CHECK_EQUAL(3, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected()[1]->Get_PartID());
+    BOOST_CHECK_EQUAL(4, test_action.Get_PartsAffected()[2]->Get_PartID());
+    BOOST_CHECK_EQUAL(5, test_action.Get_PartsAffected()[3]->Get_PartID());
+    BOOST_CHECK_EQUAL(6, test_action.Get_PartsAffected()[4]->Get_PartID());
     BOOST_CHECK_EQUAL(5, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-1, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(-2, test_action.Get_Stoichiometry()[1]);
@@ -484,46 +471,46 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[3]);
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[4]);
     
-    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ActionIDs().size());
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 1));
+    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 1));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 6));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 6));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 3));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 3));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 0));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 0));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 5));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 5));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 7));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 7));
     
     //action 4
     test_action = *Sim.Get_Actions_Container()[4];
     BOOST_CHECK_EQUAL(4, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(0.15, test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(2, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("mRNA2", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("mRNA1", test_action.Get_PartsAffected()[1]->Get_Name());
+    BOOST_CHECK_EQUAL(9, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(8, test_action.Get_PartsAffected()[1]->Get_PartID());
     BOOST_CHECK_EQUAL(2, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(3, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[1]);
     
-    BOOST_CHECK_EQUAL(1, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(1, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(),8));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(),8));
     
     //action 5
     test_action = *Sim.Get_Actions_Container()[5];
     BOOST_CHECK_EQUAL(5, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(nCr(Num_Gene1,2)*nCr(Num_Gene2,4)*nCr(Num_NADH,7), test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(5, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("Gene1", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("Gene2", test_action.Get_PartsAffected()[1]->Get_Name());
-    BOOST_CHECK_EQUAL("NADH", test_action.Get_PartsAffected()[2]->Get_Name());
-    BOOST_CHECK_EQUAL("H2O", test_action.Get_PartsAffected()[3]->Get_Name());
-    BOOST_CHECK_EQUAL("ATP", test_action.Get_PartsAffected()[4]->Get_Name());
+    BOOST_CHECK_EQUAL(6, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(7, test_action.Get_PartsAffected()[1]->Get_PartID());
+    BOOST_CHECK_EQUAL(3, test_action.Get_PartsAffected()[2]->Get_PartID());
+    BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected()[3]->Get_PartID());
+    BOOST_CHECK_EQUAL(2, test_action.Get_PartsAffected()[4]->Get_PartID());
     BOOST_CHECK_EQUAL(5, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-2, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(-4, test_action.Get_Stoichiometry()[1]);
@@ -531,31 +518,31 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     BOOST_CHECK_EQUAL(2, test_action.Get_Stoichiometry()[3]);
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[4]);
     
-    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 1));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 1));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 3));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 3));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 5));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 5));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 6));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 6));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 8));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 8));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 9));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 9));
     
     //action 6
     test_action = *Sim.Get_Actions_Container()[6];
     BOOST_CHECK_EQUAL(6, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(nCr(Num_H2O,2)*Num_Gene1, test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(4, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("H2O", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("Gene1", test_action.Get_PartsAffected()[1]->Get_Name());
-    BOOST_CHECK_EQUAL("RNAase", test_action.Get_PartsAffected()[2]->Get_Name());
-    BOOST_CHECK_EQUAL("DNAase", test_action.Get_PartsAffected()[3]->Get_Name());
+    BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(6, test_action.Get_PartsAffected()[1]->Get_PartID());
+    BOOST_CHECK_EQUAL(4, test_action.Get_PartsAffected()[2]->Get_PartID());
+    BOOST_CHECK_EQUAL(5, test_action.Get_PartsAffected()[3]->Get_PartID());
     BOOST_CHECK_EQUAL(4, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-2, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(-1, test_action.Get_Stoichiometry()[1]);
@@ -563,98 +550,98 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[3]);
     
     //fix this
-    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 0));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 0));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 1));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 1));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 5));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 5));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 6));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 6));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 7));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 7));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 3));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 3));
     
     //action 7
     test_action = *Sim.Get_Actions_Container()[7];
     BOOST_CHECK_EQUAL(7, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(Num_RNAase*nCr(Num_DNAase,3), test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(4, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("RNAase", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("DNAase", test_action.Get_PartsAffected()[1]->Get_Name());
-    BOOST_CHECK_EQUAL("ATP", test_action.Get_PartsAffected()[2]->Get_Name());
-    BOOST_CHECK_EQUAL("mRNA1", test_action.Get_PartsAffected()[3]->Get_Name());
+    BOOST_CHECK_EQUAL(4, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(5, test_action.Get_PartsAffected()[1]->Get_PartID());
+    BOOST_CHECK_EQUAL(2, test_action.Get_PartsAffected()[2]->Get_PartID());
+    BOOST_CHECK_EQUAL(8, test_action.Get_PartsAffected()[3]->Get_PartID());
     BOOST_CHECK_EQUAL(4, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-1, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(-3, test_action.Get_Stoichiometry()[1]);
     BOOST_CHECK_EQUAL(2, test_action.Get_Stoichiometry()[2]);
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[3]);
     
-    BOOST_CHECK_EQUAL(5, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(5, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 0));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 0));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 7));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 7));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 8));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 8));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 9));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 9));
     
     //action 8
     test_action = *Sim.Get_Actions_Container()[8];
     BOOST_CHECK_EQUAL(8, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(nCr(Num_mRNA1,4)*nCr(Num_Gene2,3), test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(4, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("mRNA1", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("Gene2", test_action.Get_PartsAffected()[1]->Get_Name());
-    BOOST_CHECK_EQUAL("Ribosome", test_action.Get_PartsAffected()[2]->Get_Name());
-    BOOST_CHECK_EQUAL("H2O", test_action.Get_PartsAffected()[3]->Get_Name());
+    BOOST_CHECK_EQUAL(8, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(7, test_action.Get_PartsAffected()[1]->Get_PartID());
+    BOOST_CHECK_EQUAL(0, test_action.Get_PartsAffected()[2]->Get_PartID());
+    BOOST_CHECK_EQUAL(1, test_action.Get_PartsAffected()[3]->Get_PartID());
     BOOST_CHECK_EQUAL(4, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-4, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(-3, test_action.Get_Stoichiometry()[1]);
     BOOST_CHECK_EQUAL(2, test_action.Get_Stoichiometry()[2]);
     BOOST_CHECK_EQUAL(1, test_action.Get_Stoichiometry()[3]);
 
-    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(7, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 1));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 1));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 5));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 5));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 6));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 6));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 8));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 8));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 9));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 9));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 3));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 3));
                       
     //action 9
     test_action = *Sim.Get_Actions_Container()[9];
     BOOST_CHECK_EQUAL(9, test_action.Get_ActionID());
     BOOST_CHECK_EQUAL(nCr(Num_Ribosomes,2)*Num_ATP, test_action.Get_Current_Propensity());
     BOOST_CHECK_EQUAL(3, test_action.Get_PartsAffected().size());
-    BOOST_CHECK_EQUAL("Ribosome", test_action.Get_PartsAffected()[0]->Get_Name());
-    BOOST_CHECK_EQUAL("ATP", test_action.Get_PartsAffected()[1]->Get_Name());
-    BOOST_CHECK_EQUAL("ATP", test_action.Get_PartsAffected()[2]->Get_Name());
+    BOOST_CHECK_EQUAL(0, test_action.Get_PartsAffected()[0]->Get_PartID());
+    BOOST_CHECK_EQUAL(2, test_action.Get_PartsAffected()[1]->Get_PartID());
+    BOOST_CHECK_EQUAL(2, test_action.Get_PartsAffected()[2]->Get_PartID());
     BOOST_CHECK_EQUAL(3, test_action.Get_Stoichiometry().size());
     BOOST_CHECK_EQUAL(-2, test_action.Get_Stoichiometry()[0]);
     BOOST_CHECK_EQUAL(-1, test_action.Get_Stoichiometry()[1]);
     BOOST_CHECK_EQUAL(2, test_action.Get_Stoichiometry()[2]);
 
-    BOOST_CHECK_EQUAL(2, test_action.Get_DependentActions_ActionIDs().size());
+    BOOST_CHECK_EQUAL(2, test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().size());
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 2));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 2));
     
-    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ActionIDs().begin(), test_action.Get_DependentActions_ActionIDs().end(), 9));
+    BOOST_CHECK_EQUAL(1, std::count(test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().begin(), test_action.Get_DependentActions_ImmediateUpdate_ActionIDs().end(), 9));
     
     //test the simulator
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());

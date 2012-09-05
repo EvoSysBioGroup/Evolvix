@@ -56,14 +56,6 @@ uint64_t Part::Get_PartID() const {
     return PartID;
 }
 
-const std::string& Part::Get_Name() const {
-    return Name;
-}
-
-void Part::Set_Name(const std::string& Name_rpar) {
-    Name = Name_rpar;
-}
-
 void Part::Set_Counter(const double Counter_vpar) {
     Counter = Counter_vpar;
 }
@@ -81,7 +73,9 @@ double Part::Get_LazyUpdate_RelativeTolerance() const {
 }
 
 void Part::Set_LazyUpdate_RelativeTolerance(const double LazyUpdate_RelativeTolerance_vpar) {
-    LazyUpdate_RelativeTolerance = LazyUpdate_RelativeTolerance_vpar;
+    if(LazyUpdate_RelativeTolerance_vpar >= 0) {
+        LazyUpdate_RelativeTolerance = LazyUpdate_RelativeTolerance_vpar;
+    }
 }
 
 void Part::Add_DependentAction_ActionID(const uint64_t ActionID_vpar) {

@@ -35,7 +35,7 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     
     Determine_Dependencies(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
     
-    Setup_Propensity_Functions();
+    Setup_Propensity_Functions(Evolvix_Parsed_Model_rpar.Parts);
     
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
     for(uint64_t i = 0; i < Actions_Container.size(); i++) {
@@ -218,13 +218,6 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
 }
 
 void Simulator::Start() {
-    std::ofstream DataFile_ofstream;
-    DataFile_ofstream.open("./SDM_Output.txt");
-    for(uint64_t i = 0; i < Parts_Container.size(); i++) {
-        DataFile_ofstream << "Part" << i << " ";
-    }
-    DataFile_ofstream << "Time\n";
-    
     /*The SDM algorithm decides which action is next by summing propensities and then deciding on the ActionID of the next action.  If there is a substantial 
     error in the floating point math, then the algorithm could produce an action ID of an action that does not actually exist.  This flag is set to false if the 
     ActionID is invalid.  If the flag is set to false, then Anaylyze recalculates all of the actions' propensities and then Total_Propensity.  If the Start() once again provides an invalid ActionID for the next action, then Global_Time_Current stays at its current value the while loop within Start starts over (ie we draw new random numbers for determining the next action and the time of the next action).
@@ -241,8 +234,6 @@ void Simulator::Start() {
     uint64_t temp_swap;
     
     while(Time_Current < Time_Stop) {
-        WriteToFile(DataFile_ofstream);
-        
         //checks to make sure that Total_Propensity is not 0.  If it is 0, then the reactions stopped or there were round-off errors when updating Total_Propensity.  It is also possible that TotalPropensity drops below 0 due to round-off errors.
         //Before exiting, the code checks that Total_Propensity is in fact 0 by recalculating it.
         //It is important that it is not 0, because we divide by Total_Propensity within this method.
@@ -379,7 +370,7 @@ void Simulator::Clear() {
 
 void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
     //the action that occurred is contained within its own dependent actions
-    std::vector<uint64_t> PropensitiesToUpdate_ActionIDs_ImmediateUpdate = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ActionIDs();
+    std::vector<uint64_t> PropensitiesToUpdate_ActionIDs_ImmediateUpdate = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ImmediateUpdate_ActionIDs();
     //check the LazyUpdateWillOccur_flag so we can avoid checking LazyUpdate flags when updating the immediate update propensities
     uint64_t ActionID_ToUpdate;
     
@@ -414,15 +405,6 @@ void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
     }
 }
 
-
-void Simulator::WriteToFile(std::ofstream& DataFile_ostream_rpar) {
-    for(uint64_t i = 0; i < Parts_Container.size(); i++) {
-        DataFile_ostream_rpar << Parts_Container[i]->Get_Counter() << "  ";
-    
-    }
-    DataFile_ostream_rpar << std::setprecision(16) <<Time_Current << "\n";
-}
-
 void Simulator::Add_Parts(const EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
     
     const Parts_ByPartID_type& Parts_ByPartID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
@@ -436,8 +418,6 @@ void Simulator::Add_Parts(const EvolvixModel__Parts_Container_type& EvolvixModel
         Parts_Container.back()->Set_PartID(CurrentPart_Iterator->PartID);
         
         Parts_Container.back()->Set_Counter(CurrentPart_Iterator->Count_Global_Current);
-        
-        Parts_Container.back()->Set_Name(CurrentPart_Iterator->Part_UserName);
     }
 }
 
@@ -452,9 +432,7 @@ void Simulator::Add_Actions(const EvolvixModel__Actions_Container_type&
         CurrentAction_Iterator != Actions_ByActionID_ref.end();
         CurrentAction_Iterator++) {
         
-        Actions_Container.push_back(boost::shared_ptr<Action>(new Action));
-        
-        Actions_Container.back()->Set_ActionID(CurrentAction_Iterator->ActionID);
+        Actions_Container.push_back(boost::shared_ptr<Action>(new Action(CurrentAction_Iterator->ActionID)));
         
         Actions_Container.back()->Get_PropensityFunction().SetExpr(CurrentAction_Iterator->Law_MathFormula_AdaptedForThisAction);
     }
@@ -543,7 +521,10 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
     }
 }
 
-void Simulator::Setup_Propensity_Functions() {
+void Simulator::Setup_Propensity_Functions(const EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
+    //get a reference to an iterator that goes through all of the parts in the model by ID
+    const Parts_ByPartID_type& Parts_ByPartID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
+    
     //go through each action in the system
     for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         Action& the_action = *Actions_Container[i];
@@ -565,10 +546,15 @@ void Simulator::Setup_Propensity_Functions() {
             mu::varmap_type::const_iterator Current_Variable_iterator = variables.begin();
             //go through each variable in the expression
             for(; Current_Variable_iterator != variables.end(); Current_Variable_iterator++) {
+                
                 //go through each part till we find a match
-                for(uint64_t j = 0; j < Parts_Container.size(); j++) {
-                    if(Current_Variable_iterator->first == Parts_Container[j]->Get_Name()) {
-                        Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[j]->Get_Counter_ptr());  
+                for(EvolvixModel__Parts_Container_type::iterator CurrentPart_Iterator = Parts_ByPartID_ref.begin(); 
+                    CurrentPart_Iterator != Parts_ByPartID_ref.end();
+                    CurrentPart_Iterator++) {
+                    
+                    //search through the part multindex container by name, then query and use the part ID
+                    if(Current_Variable_iterator->first == CurrentPart_Iterator->Part_UserName) {
+                        Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[CurrentPart_Iterator->PartID]->Get_Counter_ptr());  
                         //skip to the next variable in the expression
                         break;
                     }

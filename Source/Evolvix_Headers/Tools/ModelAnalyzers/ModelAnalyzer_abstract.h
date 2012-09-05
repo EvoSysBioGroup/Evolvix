@@ -1,5 +1,5 @@
 //
-//  Tool_abstract.h
+//  ModelAnalyzer_abstract.h
 //  SDM
 //
 //  Created by Kurt Ehlert on 6/20/12.
@@ -7,41 +7,37 @@
 //
 
 /**
- Tool_abstract is the base class of all the results generators.  It establishes the basic functionallity expected and required of specific results generators (e.g. the sorting direct method and CVODES).  The specific results generators must override every method of this class.
+ ModelAnalyzer_abstract is the base class of all the results generators.  It establishes the basic functionallity expected and required of specific results generators (e.g. the sorting direct method and CVODES).  The specific results generators must override every method of this class.
 */
 
-#ifndef Tool_abstract_h
-#define Tool_abstract_h
+#ifndef ModelAnalyzer_abstract_h
+#define ModelAnalyzer_abstract_h
 
 #include "Evolvix_Parsed_Model.h"
 
-//used to create exception messages
-#include <sstream>
-#include <string>
-
-class Tool_abstract {
+class ModelAnalyzer_abstract {
     public:
         /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
             where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 
             Start().  The PauseFlag is considered set if it equals true.
-        @sa Tool_abstract::PrepareForPause()
-        @sa Tool_abstract::Start()
+        @sa ModelAnalyzer_abstract::PrepareForPause()
+        @sa ModelAnalyzer_abstract::Start()
         */
         bool PauseFlag;
     
         /** The constructors of specific results generators should only do minimal work.  In other words, the constructors of specific results generators should set all of the data members to their default 
             values but not actually set up any of model.  Intialize() is meant to do the actual work of setting up the model.  Letting Initialize() handle the major work of setting up the 
             model allows for smooth handling of any errors.
-        @sa Tool_abstract::Initialize()
+        @sa ModelAnalyzer_abstract::Initialize()
         */
-        Tool_abstract() {};
+        ModelAnalyzer_abstract() {};
     
         /** The destructors of the specific results generators are not expected to do anything besides perform the normal clean-up duties of a destructor (e.g. releasing memory).  Most of the 
             clean-up work should be done by the Finalize() method.  If there is any memory that needs to be released, the destructor should take responsibility for it, because Finalize() 
             may not necessarily be called if any errors arise.
-        @sa Tool_abstract::Finalize()
+        @sa ModelAnalyzer_abstract::Finalize()
         */
-        virtual ~Tool_abstract() {};
+        virtual ~ModelAnalyzer_abstract() {};
  
         /** The purpose of Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), the 
             specific results generators are ready to start generating results.  Any errors encountered during 
@@ -55,23 +51,23 @@ class Tool_abstract {
         /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to 
             pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After PrepareForPause() completes, Start() returns and hands control back to the method that called it.  After pausing Start(), the caller should be able to resume analysis from 
             where it left off.  Start() is not expected to "clean up" after it finishes, because that is the job of Finalize().
-        @sa Tool_abstract::PauseFlag
-        @sa Tool_abstract::PrepareForPause()
-        @sa Tool_abstract::Finalize()
+        @sa ModelAnalyzer_abstract::PauseFlag
+        @sa ModelAnalyzer_abstract::PrepareForPause()
+        @sa ModelAnalyzer_abstract::Finalize()
         */
         virtual void Start() = 0;
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() 
             last left off.
-        @sa Tool_abstract::Start()
-        @sa Tool_abstract::PauseFlag
+        @sa ModelAnalyzer_abstract::Start()
+        @sa ModelAnalyzer_abstract::PauseFlag
         */
         virtual void PrepareForPause() = 0;
     
         /** Finalize() cleans up and takes care of any loose ends after Start() completes or is interrupted.  If Analysis() completes normally, the caller of Analysis() should then call 
             Finalize().  If the caller of Start() wishes to interrupt and stop analysis, it should set PauseFlag and then call Finalize().
-        @sa Tool_abstract::Start()
+        @sa ModelAnalyzer_abstract::Start()
         */
         virtual void Finalize() = 0;
     

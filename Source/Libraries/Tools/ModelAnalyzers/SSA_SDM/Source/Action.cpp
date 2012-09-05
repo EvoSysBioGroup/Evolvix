@@ -66,12 +66,12 @@ double Action::UpdatePropensity() {
     return Current_Propensity - Propensity_Old;
 }
 
-void Action::Set_ActionID(uint64_t ActionID_vpar) {
-    ActionID = ActionID_vpar;
-}
-
 uint64_t Action::Get_ActionID() const {
     return ActionID;
+}
+
+void Action::Set_ActionID(const uint64_t ActionID_vpar) {
+    ActionID = ActionID_vpar;
 }
 
 double Action::Get_Current_Propensity() const {
@@ -102,6 +102,6 @@ mu::Parser& Action::Get_PropensityFunction() {
     return PropensityFunction;
 }
 
-const std::vector<uint64_t>& Action::Get_DependentActions_ActionIDs() const {
+const std::vector<uint64_t>& Action::Get_DependentActions_ImmediateUpdate_ActionIDs() const {
     return DependentActions_ImmediateUpdate_ActionIDs_Container;
 }
