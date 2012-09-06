@@ -10,10 +10,6 @@
 #define  DEFINED_ANTLR_CALL_TO_START_PARSING_H
 
 
-#if defined(__APPLE__) || defined(__DragonFly__) || defined(__OpenBSD__) || defined(__Bitrig__)
-# undef HAVE_MALLOC_H
-#endif
-
 #ifdef __cplusplus
 extern "C" {
 #endif
