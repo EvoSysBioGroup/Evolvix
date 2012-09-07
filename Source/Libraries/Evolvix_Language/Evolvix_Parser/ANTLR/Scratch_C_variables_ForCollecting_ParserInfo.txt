@@ -65,7 +65,7 @@ char  Evolvix_Law_OutputType__cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Law_InputParametersList___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Law_MathFormula___cstring_mod_ptr [IdentifierLength_DEFINED];
 
-int  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
+int   Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
 char  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr [IdentifierLength_DEFINED];
 
 

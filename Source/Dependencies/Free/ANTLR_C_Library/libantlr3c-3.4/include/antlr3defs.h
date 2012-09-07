@@ -326,15 +326,15 @@ typedef struct sockaddr		ANTLR3_SOCKADDRC, * pANTLR3_SOCKADDRC;	// Type used for
 
 
 #ifdef	HAVE_MALLOC_H
-# include    <malloc.h>
+#  include    <malloc.h>
 #else
 # ifdef	HAVE_SYS_MALLOC_H
-#  include    <sys/malloc.h>
+#  include   <sys/malloc.h>
 # endif
 #endif
 
 #ifdef  HAVE_CTYPE_H
-# include   <ctype.h>
+# include    <ctype.h>
 #endif
 
 /* Some platforms define a macro, index() in string.h. AIX is

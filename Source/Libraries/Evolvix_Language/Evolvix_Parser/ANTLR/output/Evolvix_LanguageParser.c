@@ -2111,7 +2111,7 @@ action_definition(pEvolvix_LanguageParser ctx)
                      		// to correctly file the links to parts we need the final Action_ID, which we can only get back from the MultiIndex structures.
                     		// negative numbers indicate errors, any positive number is taken to be a valid ActionID
                      			
-                     			int Errors; 
+                     			int Errors = 0; 
                      			Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod
                      				 = Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost (
                     						   Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
@@ -3889,7 +3889,7 @@ keyword_law_type_ID_user_index(pEvolvix_LanguageParser ctx)
                 			strcpy (Evolvix_LawType_UserIndex___cstring_mod_ptr , STRSTREAM->toStringTT(STRSTREAM, retval.start, LT(-1))
                 ->chars );
                 		} else {// TODO print a more comprehensive error message highlighting where the problem occurred
-                			printf("*** Error: Identifier ( $s ) length ( %i ) out of range ( %i  , %i )! \n", 
+                			printf("*** Error: Identifier ( $s ) length ( %i ) out of range ( %i  , %i )! \n",
                 				STRSTREAM->toStringTT(STRSTREAM, retval.start, LT(-1))
                 ->chars,
                 				STRSTREAM->toStringTT(STRSTREAM, retval.start, LT(-1))
