@@ -1,0 +1,25 @@
+How to run ANTLRWorks?
+
+This file is a text version of
+http://www.antlr.org/works/help/tutorial/howtorun.html
+
+Run on Mac OS X
+To run ANTLRWorks, use one of the following methods:
+*  Double-click on the jar file directly
+*  Use the command-line with:
+   $ java -jar antlrworks-1.2.1.jar
+
+
+Run on Windows
+To run ANTLRWorks, use one of the following methods:
+*  Double-click on the jar file directly 
+   if Windows is configured to launch Java when a jar file is opened
+*  Use the command-line with:
+   $ java -jar antlrworks-1.2.1.jar
+
+
+Run on Linux
+To run ANTLRWorks, 
+*  Use the command-line:
+   $ java -jar antlrworks-1.2.1.jar
+Note: On Linux, make sure the Sun JDK is installed. Any other JDK is not supported as many of them simply crashes when Swing is invoked.
