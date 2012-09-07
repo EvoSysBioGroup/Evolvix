@@ -48,7 +48,7 @@ class ModelAnalyzer_abstract {
          @param Evolvix_Parsed_Model_rpar An Evolvix_Parsed_Model object that was constructed by the parser.
          @sa Evolvix_Parsed_Model
          */
-        virtual void Initialize(Evolvix_Parsed_Model&) = 0;
+        virtual void Initialize(const Evolvix_Parsed_Model&) = 0;
  
         /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to 
             pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After 
@@ -84,17 +84,17 @@ class ModelAnalyzer_abstract {
         /** Returns the current time in the simulation.  This is not related to wall-clock time.
          @return Current_time of type double
          */
-        virtual double Get_Current_Time() const = 0;
+        virtual double Get_Time_Current() const = 0;
         
         /** Sets the time to stop the simulation.  This is not related to wall-clock time.
          @param Stop_Time_vpar Stop_Time will be set to this number.  It is a double and passed by value.
          */
-        virtual void Set_Stop_Time(double) = 0;
+        virtual void Set_Time_Stop(double) = 0;
         
         /** Returns the maximum time at which the simulation will stop.  It could terminate sooner.
          @return Stop_Time  It is a double.
          */
-        virtual double Get_Stop_Time() const = 0;
+        virtual double Get_Time_Stop() const = 0;
 
     private:
 };
