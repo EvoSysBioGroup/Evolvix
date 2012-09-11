@@ -9,12 +9,14 @@
 #define	TIMESERIESCOUNTREPORTER_H
 
 #include <fstream>
+#include <vector>
 
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
 
 
 class TimeSeries_Counts_Manager;
+class ModelAnalyzer_abstract;
 class TimeSeries_Count_Reporter {
 
 public:

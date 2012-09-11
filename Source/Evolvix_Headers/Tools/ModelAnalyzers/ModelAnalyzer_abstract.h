@@ -13,6 +13,7 @@
 #ifndef ModelAnalyzer_abstract_h
 #define ModelAnalyzer_abstract_h
 
+#include "Evolvix_Headers/Tools/ModelAnalyzers/../TimeSeriesFilters/TimeSeries_Counts_Manager.hpp"
 #include "Evolvix_Headers/Evolvix_Language/Evolvix_Parsed_Model.h"
 #include <iostream>
 #include <sstream>
@@ -97,9 +98,10 @@ class ModelAnalyzer_abstract {
         virtual double Get_Time_Stop() const = 0;
         
         /** Returns the part count of the Part that is given as an input as Part_ID
-         @return Part_Count_Current of type double*/
+         @return Part_Count_Current of type double         
+         */
         
-        virtual double Get_Part_Count(int) const = 0;
+        virtual double Get_Part_Count(int Part_ID) const = 0;
         
      
 

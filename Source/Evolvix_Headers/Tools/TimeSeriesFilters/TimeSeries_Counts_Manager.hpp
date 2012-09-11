@@ -1,14 +1,14 @@
 /* 
- * File:   TimeSeriesReporter.h
+ * File:   TimeSeries_Counts_Manager.hpp
  * Author: Iratxo Flores Lorca
  *
  * Created on July 10, 2012, 10:04 PM
  */
 
-#ifndef TIMESERIESCOUNTREPORTER_H
-#define	TIMESERIESCOUNTREPORTER_H
+#ifndef TIMESERIESCOUNTSMANAGER_H
+#define	TIMESERIESCOUNTSMANAGER_H
 
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
 
-#endif	/* TIMESERIESCOUNTREPORTER_H */
+#endif	/* TIMESERIESCOUNTSMANAGER_H */

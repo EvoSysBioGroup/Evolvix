@@ -57,8 +57,7 @@ void TimeSeries_Count_Reporter::TS_Report_Point(double ReportTime, double Report
 }
 
 void TimeSeries_Count_Reporter::print_csv(const std::string& TSR_Filename) {
-    //std::ofstream fp(TSR_Filename);
-   // std::string TSR = "Filename.txt";
+
     std::ofstream fp(TSR_Filename.c_str());
     
     for (int j = 0; j < ReportData[0].size(); j++) {

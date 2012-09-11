@@ -66,10 +66,6 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
     
     //END TSR Initialization
 
-
-    
-         
-
         for (int i = 0; i < 6; i++){
     
     std::cout << TSR_Time_Max_Stack_ptr.front()->Get_TSReport_Limit_Min_Time() << " ";
