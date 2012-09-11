@@ -13,7 +13,7 @@
 #ifndef ModelAnalyzer_abstract_h
 #define ModelAnalyzer_abstract_h
 
-#include "Evolvix_Parsed_Model.h"
+#include "Evolvix_Headers/Evolvix_Language/Evolvix_Parsed_Model.h"
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -95,6 +95,13 @@ class ModelAnalyzer_abstract {
          @return Stop_Time  It is a double.
          */
         virtual double Get_Time_Stop() const = 0;
+        
+        /** Returns the part count of the Part that is given as an input as Part_ID
+         @return Part_Count_Current of type double*/
+        
+        virtual double Get_Part_Count(int) const = 0;
+        
+     
 
     private:
 };
