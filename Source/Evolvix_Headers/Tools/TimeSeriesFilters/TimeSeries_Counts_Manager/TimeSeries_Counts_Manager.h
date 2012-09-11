@@ -1,6 +1,6 @@
 /* 
  * File:   TimeSeries_Manager.h
- * Author: Owner
+ * Author: Iratxo Flores Lorca
  *
  * Created on August 29, 2012, 4:24 PM
  */
