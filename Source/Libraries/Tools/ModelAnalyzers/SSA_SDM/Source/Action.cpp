@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 //
 
-#include "Action.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Action.h"
 Action::Action() : ActionID(-1) {
     Current_Propensity = 0;
     //nCr is in Defined_Propensity_Functions.h

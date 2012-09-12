@@ -163,7 +163,7 @@ void ListVar(muParserHandle_t a_hParser)
 //---------------------------------------------------------------------------
 void ListExprVar(muParserHandle_t a_hParser)
 {
-    iNumVar = mupGetExprVarNum(a_hParser),
+  muInt_t iNumVar = mupGetExprVarNum(a_hParser),
           i = 0;
 
   if (iNumVar==0)

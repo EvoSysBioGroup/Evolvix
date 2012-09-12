@@ -24,7 +24,7 @@
 #include <stack>
 #include <vector>
 //contains some typedefs used by Action and Part
-#include "CommonTypes.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/CommonTypes.h"
 
 class Part {
     public:

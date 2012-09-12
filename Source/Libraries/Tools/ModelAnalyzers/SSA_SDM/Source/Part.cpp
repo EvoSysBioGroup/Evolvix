@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 //
 
-#include "Part.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Part.h"
 Part::Part() {
     PartID = -1;
     LazyUpdate = false;

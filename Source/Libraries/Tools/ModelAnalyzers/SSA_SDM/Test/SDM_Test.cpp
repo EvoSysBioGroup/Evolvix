@@ -7,8 +7,8 @@
 
 #define BOOST_TEST_MODULE SDM_Test
 #include <iostream>
-#include <Simulator.h>
-#include "Defined_Propensity_Functions.h"
+#include <Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Simulator.h>
+#include "Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h"
 #include <boost/test/included/unit_test.hpp>
 #include <iterator>
 

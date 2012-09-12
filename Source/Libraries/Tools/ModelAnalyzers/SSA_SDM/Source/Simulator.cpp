@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 //
 
-#include "Simulator.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Simulator.h"
 
 Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Uniform_Distribution) {
     Clear();
@@ -302,8 +302,15 @@ void Simulator::PrepareForPause() {}
 void Simulator::Finalize() {}
 
 double Simulator::Get_Progress() const {
-    return 0;
-    //when returning currentTime/time to stop, check to make sure that time to stop is not 0
+    if(Time_Stop > 0) {
+        return Time_Current/Time_Stop;
+    } else {
+        return 0;
+    }
+}
+
+double Simulator::Get_Part_Counter(uint64_t PartID_vpar) const {
+    return Parts_Container[PartID_vpar]->Get_Counter();
 }
 
 double Simulator::Get_Time_Current() const {

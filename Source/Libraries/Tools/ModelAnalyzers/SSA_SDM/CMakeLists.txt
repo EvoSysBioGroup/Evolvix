@@ -12,13 +12,11 @@ project(SSA_SDM)
 #Include all the headers
 include_directories("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_50_0/")
 include_directories("${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include")
-include_directories("${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM")
-include_directories("${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers")
-include_directories("${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language")
+include_directories("${Root_Dir}/Source/")
 
 
 #Gather all the header files for the SDM library
-file(GLOB SDM_Headers "${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers//SSA_SDM/*.h")
+file(GLOB SDM_Headers "${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/*.h")
 set(Tool_abstract_Header "${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h")
 set(Evolvix_Parsed_Model_Header "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parsed_Model.h")
 set(Defined_Propensity_Functions_Header "${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h")

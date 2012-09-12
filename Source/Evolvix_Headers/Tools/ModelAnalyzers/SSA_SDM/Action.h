@@ -24,10 +24,10 @@
 #include <boost/shared_ptr.hpp>
 #include <muParserDLL.h>
 #include <muParser.h>
-#include "Part.h"
-#include "Defined_Propensity_Functions.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Part.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h"
 //contains some typedefs used by Action and Part
-#include "CommonTypes.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/CommonTypes.h"
 
 class Action {
     public:

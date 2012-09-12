@@ -12,9 +12,9 @@
 
 #ifndef SDM_Simulator_h
 #define SDM_Simulator_h
-#include "ModelAnalyzer_abstract.h"
-#include "Action.h"
-#include "Part.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Action.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Part.h"
 #include <vector>
 #include <stack>
 #include <stdint.h>
@@ -63,12 +63,19 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         virtual void Finalize();
     
-        /** Get_Progress() should report a percent progress in the form of ##.##.  For example, if the progress is estimated to be 90.375...%, it should return 90.3758... and not .90375.  This specific analyzer returns Time_Current / Time_Stop.  This is only an estimate of the percent progress, because the algorithm does not smoothly progress through simulation time, because it makes jumps through simulation time of various lengths depending on the current value of TotalPropensity
+        /** Get_Progress() should report a percent progress in the form of ##.####...  For example, if the progress is estimated to be 90.375...%, it should return 90.3758... and not .90375.  This specific analyzer returns Time_Current / Time_Stop.  This is only an estimate of the percent progress, because the algorithm does not smoothly progress through simulation time, because it makes jumps through simulation time of various lengths depending on the current value of TotalPropensity
          @return A double given by Time_Current / Time_Stop
          @sa Simulator::Time_Current
          @sa Simulator::Time_Stop
         */
         virtual double Get_Progress() const;
+    
+        /** Returns the counter of the Part that cooresponds to the Part_ID parameter.
+        @param PartID_vpar of type uint64_t
+        @return Part counter of type double
+        @sa Part::PartID
+        */
+        virtual double Get_Part_Counter(uint64_t) const;
     
         /** Returns Time_Current.
         @return Time_Current of type double
