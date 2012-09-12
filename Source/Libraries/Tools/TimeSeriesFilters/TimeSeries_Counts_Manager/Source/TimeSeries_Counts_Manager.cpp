@@ -48,37 +48,32 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
                         Part_ID_Container_vpar.at(iterate),
                         Part_Type_Container_vpar.at(iterate))));
                 
-                TSR_boost.push(TSR_ptr(TSR.back()));
-              
-                TSR_Time_Inactive_ptr.push_back(TSR_ptr(TSR.back())); 
-                //std::push_heap(TSR_Time_Inactive_ptr.begin(), TSR_Time_Inactive_ptr.end(), Sorting_Function_Min);
-                
+                TSR_Time_Inactive_heap.push(TSR_ptr(TSR.back()));
+                            
                 break;
-
         }
-
         iterate++;
     }
     
 
+    TSR_test.push_back(TSR_Time_Inactive_heap.top());
+    
     //Time Limit Vectors are sorted in ascending order depending their Min and Max Time Values
 
     
     //END TSR Initialization
 /*
-        for (int i = 0; i < 6; i++){
+    while( !TSR_Time_Inactive_heap.empty() &&
+            Time_Global_Current >= TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()){
     
-    std::cout << TSR_boost.top()->Get_TSReport_Limit_Min_Time() << " ";
-    std::cout << TSR_boost.top()->Get_TSReport_Limit_Max_Time() << " ";
-    std::cout << TSR_boost.top()->Get_Part_ID() << " ";    
+    std::cout << TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time() << " ";
+    std::cout << TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Max_Time() << " ";
+    std::cout << TSR_Time_Inactive_heap.top()->Get_Part_ID() << " ";    
     std::cout << std::endl;
-    TSR_boost.pop();
-    //std::pop_heap (TSR_Time_Inactive_ptr.begin(), TSR_Time_Inactive_ptr.end(), Sorting_Function_Min);
-
-    //TSR_Time_Inactive_ptr.pop_back();
+    TSR_Time_Inactive_heap.pop();
 
         }
-  */  
+  */ 
 }
 
 TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
@@ -91,57 +86,43 @@ void TimeSeries_Counts_Manager::Report_All_Counts(double& Time_Global_Current_rp
     
     Iterate_No_Time_Limit_Vector(TSM_Model_rpar);
     Check_Time_Limit();
-    Iterate_Time_Active_Vector();
-
-    
+    Iterate_Time_Active_Vector(TSM_Model_rpar);
 
 }
 
-void TimeSeries_Counts_Manager::Iterate_No_Time_Limit_Vector(ModelAnalyzer_abstract& TSM_Model_rpar) {
+void TimeSeries_Counts_Manager::Iterate_No_Time_Limit_Vector(ModelAnalyzer_abstract& Model_rpar) {
         
     TSR_No_Time_Limits_ptr.begin();
     
     for(int i = 0; i < TSR_No_Time_Limits_ptr.size(); i++ ) {
         
-        TSR_No_Time_Limits_ptr.at(i)->Report_Count(Time_Global_Current, TSM_Model_rpar);
+        TSR_No_Time_Limits_ptr.at(i)->Report_Count(Time_Global_Current, Model_rpar);
 
     }
-
 }
 
 void TimeSeries_Counts_Manager::Check_Time_Limit() {
-/*
-        while (Time_Global_Current >= TSR_boost.top()->Get_TSReport_Limit_Min_Time()
-            && TSR_boost.empty() == false) {
 
-        TSR_Time_Active_ptr.push_back(TSR_ptr(TSR_Time_Inactive_ptr.front()));
-        std::push_heap(TSR_Time_Active_ptr.begin(), TSR_Time_Active_ptr.end(), Sorting_Function_Max);
-        std::pop_heap(TSR_Time_Inactive_ptr.begin(), TSR_Time_Inactive_ptr.end(), Sorting_Function_Min);
-        TSR_Time_Inactive_ptr.pop_back();
+    while (!TSR_Time_Inactive_heap.empty() &&
+            Time_Global_Current >= TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()) {
+
+        TSR_Time_Active_heap.push(TSR_Time_Inactive_heap.top());
+        TSR_Time_Inactive_heap.pop();
 
     }
-  */  
-    while (Time_Global_Current >= TSR_Time_Inactive_ptr.front()->Get_TSReport_Limit_Min_Time()
-            && TSR_Time_Inactive_ptr.empty() == false) {
 
-        TSR_Time_Active_ptr.push_back(TSR_ptr(TSR_Time_Inactive_ptr.front()));
-        std::push_heap(TSR_Time_Active_ptr.begin(), TSR_Time_Active_ptr.end(), Sorting_Function_Max);
-        std::pop_heap(TSR_Time_Inactive_ptr.begin(), TSR_Time_Inactive_ptr.end(), Sorting_Function_Min);
-        TSR_Time_Inactive_ptr.pop_back();
+    while (!TSR_Time_Active_heap.empty() &&
+            Time_Global_Current >= TSR_Time_Active_heap.top()->Get_TSReport_Limit_Max_Time()) {
 
+        TSR_Time_Active_heap.pop();
     }
-    /*
-    while (Time_Global_Current >= TSR_Time_Active_ptr.front()->Get_TSReport_Limit_Max_Time()
-             && TSR_Time_Active_ptr.empty() == false) {
-
-       // std::pop_heap(TSR_Time_Active_ptr.begin(), TSR_Time_Active_ptr.end(), Sorting_Function_Max);
-      // TSR_Time_Active_ptr.pop_back();
-
-    }
-     */
 }
 
-void TimeSeries_Counts_Manager::Iterate_Time_Active_Vector() {
+void TimeSeries_Counts_Manager::Iterate_Time_Active_Vector(ModelAnalyzer_abstract& Model_rpar) {
+    
+    for( typename boost::heap::PriorityQueue::iterator it = begin; it != end; it++){
+        it->Report_Count(Time_Global_Current, Model_rpar);
+    }
 }
 
 
@@ -161,15 +142,12 @@ bool TimeSeries_Counts_Manager::Sorting_Function_Max(TSR_ptr i_rpar,
 
 void TimeSeries_Counts_Manager::Clean_Vectors() {
 
+    typename boost::heap::PriorityQueue::iterator begin = TSR_Time_Active_heap.begin();
+    typename boost::heap::PriorityQueue::iterator end = TSR_Time_Active_heap.end();
+
     TSR.clear();
     TSR_No_Time_Limits_ptr.clear();
-    TSR_Time_Active_ptr.clear();
-    TSR_Time_Inactive_ptr.clear();
-    
-    std::make_heap(TSR_Time_Inactive_ptr.begin(), TSR_Time_Inactive_ptr.end());
-    std::make_heap(TSR_Time_Active_ptr.begin(), TSR_Time_Active_ptr.end());
-             
-    
+
 }
 
 void TimeSeries_Counts_Manager::Print_Results(){

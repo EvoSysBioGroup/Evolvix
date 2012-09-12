@@ -17,9 +17,7 @@ TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(int ID_vpar, int type_vpar)
     Set_TSReport_Limit_Max_Time(0);
     Set_Time_Global_Current(0);
     Set_PartCounter_Current(0);
-
-
-
+    
     ReportData.resize(2);
 
 
