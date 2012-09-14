@@ -42,7 +42,7 @@ void ODE_CVODE::Initiate_CVODE(const char * input) {
     
 }
 
-double ODE_CVODE::Get_Part_Count(int m_ID) const {
+double ODE_CVODE::Get_Part_Count(uint64_t m_ID) const {
 
     return PartCounter_Current;
 }

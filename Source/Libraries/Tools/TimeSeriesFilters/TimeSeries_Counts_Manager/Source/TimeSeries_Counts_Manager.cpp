@@ -11,7 +11,7 @@
 
 TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min_vpar,
                                        std::vector<double>Time_Max_vpar,
-                                       std::vector<int> Part_ID_Container_vpar,
+                                       std::vector<uint64_t> Part_ID_Container_vpar,
                                        std::vector<int> Part_Type_Container_vpar) {
 
     Clean_Vectors(); //Clear Vectors;
@@ -31,8 +31,8 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
     
         
     int iterate = 0;
-    for (std::vector<int>::iterator it = Part_ID_Container_vpar.begin();
-            it != Part_ID_Container_vpar.end(); it++) {
+    for (std::vector<int>::iterator it = Part_Type_Container_vpar.begin();
+            it != Part_Type_Container_vpar.end(); it++) {
 
 
         switch (Part_Type_Container_vpar.at(iterate)) {

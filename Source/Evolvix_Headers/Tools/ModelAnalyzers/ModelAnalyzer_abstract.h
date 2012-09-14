@@ -101,7 +101,7 @@ class ModelAnalyzer_abstract {
          @return Part_Count_Current of type double         
          */
         
-        virtual double Get_Part_Count(int Part_ID) const = 0;
+        virtual double Get_Part_Count(uint64_t Part_ID) const = 0;
         
      
 
