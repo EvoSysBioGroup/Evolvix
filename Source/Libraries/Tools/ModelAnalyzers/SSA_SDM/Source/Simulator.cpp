@@ -217,7 +217,7 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
 */    
 }
 
-void Simulator::Start() {
+void Simulator::Start(const TimeSeries_Counts_Manager& TSM_rpar) {
     /*The SDM algorithm decides which action is next by summing propensities and then deciding on the ActionID of the next action.  If there is a substantial 
     error in the floating point math, then the algorithm could produce an action ID of an action that does not actually exist.  This flag is set to false if the 
     ActionID is invalid.  If the flag is set to false, then Anaylyze recalculates all of the actions' propensities and then Total_Propensity.  If the Start() once again provides an invalid ActionID for the next action, then Global_Time_Current stays at its current value the while loop within Start starts over (ie we draw new random numbers for determining the next action and the time of the next action).
@@ -414,6 +414,7 @@ void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
 
 void Simulator::Add_Parts(const EvolvixModel__Parts_Container_type& EvolvixModel__Parts_Container_rpar) {
     
+    //gets window into the multindex container of parts by ID
     const Parts_ByPartID_type& Parts_ByPartID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
     
     for(EvolvixModel__Parts_Container_type::iterator CurrentPart_Iterator = Parts_ByPartID_ref.begin(); 

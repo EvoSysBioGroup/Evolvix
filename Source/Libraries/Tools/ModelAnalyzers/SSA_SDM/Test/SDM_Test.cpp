@@ -16,7 +16,6 @@ BOOST_AUTO_TEST_SUITE(DefaultConstructors_and_DefinedPropensityFunctions_Test_Su
 
 BOOST_AUTO_TEST_CASE(Simulator_Default_Constructor) {
     Simulator Sim;
-    
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Stop());
     BOOST_CHECK_EQUAL(0, Sim.Get_Time_Current());
     BOOST_CHECK_EQUAL(0, Sim.Get_Progress());

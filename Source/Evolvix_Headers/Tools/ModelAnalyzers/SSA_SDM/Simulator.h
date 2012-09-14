@@ -47,7 +47,7 @@ class Simulator : public ModelAnalyzer_abstract {
             2) Find out when the action occurs
             3) Update the system (part counters and propensities)
         */
-        virtual void Start();
+        virtual void Start(const TimeSeries_Counts_Manager&);
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the function that called Start().  PrepareForPause() must make sure that calling Starte() again results in resuming from where Start() 
@@ -70,36 +70,36 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         virtual double Get_Progress() const;
     
-        /** Returns the counter of the Part that cooresponds to the Part_ID parameter.
-        @param PartID_vpar of type uint64_t
-        @return Part counter of type double
-        @sa Part::PartID
-        */
-        virtual double Get_Part_Counter(const uint64_t) const;
-    
         /** Returns Time_Current.
         @return Time_Current of type double
         @sa Simulator::Time_Current
         */
-        double Get_Time_Current() const;
+        virtual double Get_Time_Current() const;
     
         /** Sets Time_Current.
         @param Time_Current_vpar of type const double
         @sa Simulator::Time_Current
         */
-        void Set_Time_Current(const double);
+        virtual void Set_Time_Current(const double);
     
         /** Sets Time_Stop.
          @param Time_Stop_vpar of type const double
          @sa Simulator::Time_Stop
         */
-        void Set_Time_Stop(const double);
+        virtual void Set_Time_Stop(const double);
         
         /** Returns Time_Stop.
          @return Time_Stop of type double
          @sa Simulator::Time_Stop
         */
-        double Get_Time_Stop() const;
+        virtual double Get_Time_Stop() const;
+    
+        /** Returns the counter of the Part that cooresponds to the Part_ID parameter.
+         @param PartID_vpar of type uint64_t
+         @return Part counter of type double
+         @sa Part::PartID
+         */
+        virtual double Get_Part_Counter(const uint64_t) const;
     
         /** Returns the Actions_Container.
         @return Actions_Container of type const std::vector< boost::shared_ptr<Action> >&
