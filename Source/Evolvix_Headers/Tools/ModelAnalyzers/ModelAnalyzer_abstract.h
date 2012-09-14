@@ -59,7 +59,7 @@ class ModelAnalyzer_abstract {
         @sa ModelAnalyzer_abstract::PrepareForPause()
         @sa ModelAnalyzer_abstract::Finalize()
         */
-        virtual void Start() = 0;
+        virtual void Start(const TimeSeries_Counts_Manager& TSM_rpar) = 0;
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() 

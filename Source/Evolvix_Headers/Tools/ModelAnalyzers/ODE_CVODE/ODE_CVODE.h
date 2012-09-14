@@ -27,7 +27,7 @@ public:
     void Iterate_CVODE(TimeSeries_Counts_Manager& TSM_rpar);
     
     void Initialize(const Evolvix_Parsed_Model&);
-    void Start();
+    void Start(const TimeSeries_Counts_Manager& TSM_rpar);
     void PrepareForPause();
     void Finalize();
     void Set_Time_Stop(double);

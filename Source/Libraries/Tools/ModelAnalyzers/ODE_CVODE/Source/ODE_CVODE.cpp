@@ -47,28 +47,25 @@ double ODE_CVODE::Get_Part_Count(uint64_t m_ID) const {
     return PartCounter_Current;
 }
 
-void ODE_CVODE::Iterate_CVODE(TimeSeries_Counts_Manager& TSM_rpar) {
 
-    while (timesv.size() != 1) {
+void ODE_CVODE::Initialize(const Evolvix_Parsed_Model&){
+    
+}
+void ODE_CVODE::Start(const TimeSeries_Counts_Manager& TSM_rpar){
+    
+        while (timesv.size() != 1) {
         setTime_Global_Current(timesv.at(0));
         setPartCounter_Current(partsv.at(0));
 
         TSM_rpar.Report_All_Counts(Time_Global_Current, *this);
 
-        partsv.erase(partsv.begin());
-        timesv.erase(timesv.begin());
+       // partsv.erase(partsv.begin());
+       // timesv.erase(timesv.begin());
     }
     
      TSM_rpar.Print_Results();
 }
 
-
-void ODE_CVODE::Initialize(const Evolvix_Parsed_Model&){
-    
-}
-void ODE_CVODE::Start(){
-    
-}
 void ODE_CVODE::PrepareForPause(){
     
 }
