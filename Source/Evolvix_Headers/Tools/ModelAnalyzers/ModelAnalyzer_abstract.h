@@ -13,6 +13,7 @@
 #ifndef ModelAnalyzer_abstract_h
 #define ModelAnalyzer_abstract_h
 
+#include "Evolvix_Headers/Tools/ModelAnalyzers/../TimeSeriesFilters/TimeSeries_Counts_Manager.hpp"
 #include "Evolvix_Headers/Evolvix_Language/Evolvix_Parsed_Model.h"
 #include <iostream>
 #include <sstream>
@@ -20,6 +21,14 @@
 
 class ModelAnalyzer_abstract {
     public:
+        /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
+            where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 
+            Start().  The PauseFlag is considered set if it equals true.
+        @sa ModelAnalyzer_abstract::PrepareForPause()
+        @sa ModelAnalyzer_abstract::Start()
+        */
+        bool PauseFlag;
+    
         /** The constructors of specific results generators should only do minimal work.  In other words, the constructors of specific results generators should set all of the data members to their default 
             values but not actually set up any of model.  Intialize() is meant to do the actual work of setting up the model.  Letting Initialize() handle the major work of setting up the 
             model allows for smooth handling of any errors.
@@ -73,19 +82,32 @@ class ModelAnalyzer_abstract {
         */
         virtual double Get_Progress() const = 0;
     
+        /** Returns the current time in the simulation.
+         @return Current_Time of type double
+         */
+        virtual double Get_Time_Current() const = 0;
+    
+        /** Sets the current time in the simulation.
+        @param Current_Time_vpar of type double
+        */
+        virtual void Set_Time_Current(const double) = 0;
+        
+        /** Sets the time to stop the simulation.
+         @param Stop_Time_vpar Stop_Time will be set to this number.  It is a double and passed by value.
+         */
+        virtual void Set_Time_Stop(const double) = 0;
+        
+        /** Returns the maximum time at which the simulation will stop.  It could terminate sooner.
+         @return Stop_Time  It is a double.
+         */
+        virtual double Get_Time_Stop() const = 0;
         
         /** Returns the part count of the Part that is given as an input as Part_ID
-         @return Part_Count_Current of type double*/
-        virtual double Get_Part_Counter(uint64_t) const = 0;
-    
-        /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
-         where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 
-         Start().  The PauseFlag is considered set if it equals true.
-         @sa ModelAnalyzer_abstract::PrepareForPause()
-         @sa ModelAnalyzer_abstract::Start()
+         @return Part_Count_Current of type double         
          */
-        bool PauseFlag;
-
+        
+        virtual double Get_Part_Counter(uint64_t Part_ID) const = 0;
+        
     private:
 };
 
