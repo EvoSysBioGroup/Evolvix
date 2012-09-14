@@ -97,10 +97,19 @@ class ModelAnalyzer_abstract {
         
         /** Returns the part count of the Part that is given as an input as Part_ID
          @return Part_Count_Current of type double         
-         */
-        
+         */ 
         virtual double Get_Part_Counter(const uint64_t PartID_vpar) const = 0;
-    
+           
+        /** Returns the previous part count of the Part that is given as an input as Part_ID
+         @return Part_Count_LastTimeStep of type double         
+         */  
+        virtual double Get_Part_Counter_LastTimeStep(const uint64_t PartID_vpar) const = 0;
+            
+        /** Returns the previous time step in the simulation
+         @return Part_Count_Current of type double         
+         */    
+        virtual double Get_Time_LastTimeStep() const = 0;
+  
         /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
          where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 
          Start().  The PauseFlag is considered set if it equals true.
