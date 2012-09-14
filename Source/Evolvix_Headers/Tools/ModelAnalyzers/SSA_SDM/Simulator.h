@@ -75,7 +75,7 @@ class Simulator : public ModelAnalyzer_abstract {
         @return Part counter of type double
         @sa Part::PartID
         */
-        virtual double Get_Part_Counter(uint64_t) const;
+        virtual double Get_Part_Counter(const uint64_t) const;
     
         /** Returns Time_Current.
         @return Time_Current of type double

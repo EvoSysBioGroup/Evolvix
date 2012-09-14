@@ -309,7 +309,7 @@ double Simulator::Get_Progress() const {
     }
 }
 
-double Simulator::Get_Part_Counter(uint64_t PartID_vpar) const {
+double Simulator::Get_Part_Counter(const uint64_t PartID_vpar) const {
     return Parts_Container[PartID_vpar]->Get_Counter();
 }
 
