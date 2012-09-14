@@ -55,11 +55,12 @@ class ModelAnalyzer_abstract {
             pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After 
             PrepareForPause() completes, Start() returns and hands control back to the method that called it.  After pausing Start(), the caller should be able to resume analysis from 
             where it left off.  Start() is not expected to "clean up" after it finishes, because that is the job of Finalize().
+        @param TSM_rpar of type TimeSeries_Counts_Manager&
         @sa ModelAnalyzer_abstract::PauseFlag
         @sa ModelAnalyzer_abstract::PrepareForPause()
         @sa ModelAnalyzer_abstract::Finalize()
         */
-        virtual void Start() = 0;
+        virtual void Start(TimeSeries_Counts_Manager&) = 0;
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() 
@@ -106,7 +107,7 @@ class ModelAnalyzer_abstract {
          @return Part_Count_Current of type double         
          */
         
-        virtual double Get_Part_Counter(uint64_t Part_ID) const = 0;
+        virtual double Get_Part_Counter(const uint64_t Part_ID) const = 0;
         
     private:
 };

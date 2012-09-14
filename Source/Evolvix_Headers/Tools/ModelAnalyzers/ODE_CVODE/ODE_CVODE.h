@@ -27,14 +27,15 @@ public:
     void Iterate_CVODE(TimeSeries_Counts_Manager& TSM_rpar);
     
     void Initialize(const Evolvix_Parsed_Model&);
-    void Start(const TimeSeries_Counts_Manager& TSM_rpar);
+    void Start(TimeSeries_Counts_Manager& TSM_rpar);
     void PrepareForPause();
     void Finalize();
-    void Set_Time_Stop(double);
+    void Set_Time_Stop(const double);
+    void Set_Time_Current(const double);
     double Get_Progress() const {return 0;}
     double Get_Time_Current() const {return 0;}
     double Get_Time_Stop()const {return 0;}   
-    double Get_Part_Count(uint64_t Part_ID) const ;
+    double Get_Part_Counter(const uint64_t Part_ID) const ;
     
     void setTime_Global_Current(double value) {Time_Global_Current = value;}    
     void setPartCounter_Current(double value) {PartCounter_Current = value;}  

@@ -46,12 +46,12 @@ void TimeSeries_Count_Reporter::Report_Count(const double& Time_Global_Current_r
 
     switch (TS_Type) {
         case 0: // NO Limits
-            TS_Report_Point(Time_Global_Current_rpar, TSR_Model_rpar.Get_Part_Count(Part_ID));
+            TS_Report_Point(Time_Global_Current_rpar, TSR_Model_rpar.Get_Part_Counter(Part_ID));
             break;
 
         case 1: // Time Limits
             if (Active_Reporting = true) {
-                TS_Report_Point(Time_Global_Current_rpar, TSR_Model_rpar.Get_Part_Count(Part_ID));
+                TS_Report_Point(Time_Global_Current_rpar, TSR_Model_rpar.Get_Part_Counter(Part_ID));
             } else {
                 ReportingRegion_Enter();
                 Active_Reporting = true;
