@@ -8,7 +8,7 @@
 
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
 
-TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(int& ID_rpar, int& type_rpar) {
+TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(uint64_t& ID_rpar, int& type_rpar) {
     
     TS_Type = type_rpar;
     Part_ID = ID_rpar;
@@ -24,7 +24,7 @@ TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(int& ID_rpar, int& type_rpa
 
 }
 
-TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(double& Time_Min_rpar, double& Time_Max_rpar, int& ID_rpar, int& type_rpar) {
+TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(double& Time_Min_rpar, double& Time_Max_rpar, uint64_t& ID_rpar, int& type_rpar) {
 
     TS_Type = type_rpar;
     Part_ID = ID_rpar;

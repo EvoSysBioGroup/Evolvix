@@ -21,10 +21,10 @@ class TimeSeries_Count_Reporter {
 
 public:
 
-    TimeSeries_Count_Reporter(int& ID_rpar, int& type_rpar);
-    TimeSeries_Count_Reporter(double& Time_Min_rpar, double& Time_Max_rpar,int& ID_rpar, int& type_rpar);     
+    TimeSeries_Count_Reporter(uint64_t& ID_rpar, int& type_rpar);
+    TimeSeries_Count_Reporter(double& Time_Min_rpar, double& Time_Max_rpar, uint64_t& ID_rpar, int& type_rpar);     
     ~TimeSeries_Count_Reporter();
-    void Initialize(int ID_vpar);
+    void Initialize(uint64_t ID_vpar);
     int Get_Part_ID() const {return Part_ID;} 
     int Get_TS_Type() const {return TS_Type;}
     void Report_Count(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& TSR_Model_rpar);
@@ -54,7 +54,7 @@ public:
     void print_csv(const std::string& TSR_Filename);
 private:
     int TS_Type;
-    int Part_ID;   
+    uint64_t Part_ID;   
 
     
     double TSReport_Limit_Min_Time;

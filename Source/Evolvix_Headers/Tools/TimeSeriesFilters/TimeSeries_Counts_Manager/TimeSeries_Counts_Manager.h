@@ -61,7 +61,7 @@ public:
         
     TimeSeries_Counts_Manager(std::vector<double> Time_Min_vpar,
             std::vector<double> Time_Max_vpar,
-            std::vector<int> Part_ID_Container_vpar,
+            std::vector<uint64_t> Part_ID_Container_vpar,
             std::vector<int> Part_Mode_Container_vpar);
 
     ~TimeSeries_Counts_Manager();
