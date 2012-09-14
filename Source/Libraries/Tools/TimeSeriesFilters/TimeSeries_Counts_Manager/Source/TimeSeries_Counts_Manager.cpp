@@ -22,10 +22,12 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
      * 
      * Case 0 : No Time Limits
      * Case 1 : Time Limits
-     * 
+     * Case 2 : Part Limits
+     * Case 3 : Time & Part Limits
+     *  
      * A shared_ptr vector called TSR is created, this is the main vector of pointers. If needed,
-     * other vectors will call TSR to copy its pointer. This is different depending on the case
-    */ 
+     * other vectors will call TSR to copy its pointer. This is different depending on the case    
+     */ 
     
         
     int iterate = 0;
@@ -48,110 +50,63 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
                         Part_ID_Container_vpar.at(iterate),
                         Part_Type_Container_vpar.at(iterate))));
                 
-                TSR_Time_Inactive_heap.push(TSR_ptr(TSR.back()));
-                            
+                TSR_Time_Inactive_heap.push(TSR_ptr(TSR.back()));                           
+                break;
+                
+            case 2:
                 break;
         }
         iterate++;
-    }
-    
-
-    TSR_test.push_back(TSR_Time_Inactive_heap.top());
-    
-    //Time Limit Vectors are sorted in ascending order depending their Min and Max Time Values
-
-    
-    //END TSR Initialization
-/*
-    while( !TSR_Time_Inactive_heap.empty() &&
-            Time_Global_Current >= TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()){
-    
-    std::cout << TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time() << " ";
-    std::cout << TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Max_Time() << " ";
-    std::cout << TSR_Time_Inactive_heap.top()->Get_Part_ID() << " ";    
-    std::cout << std::endl;
-    TSR_Time_Inactive_heap.pop();
-
-        }
-  */ 
+    }           
 }
 
 TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
+void TimeSeries_Counts_Manager::Report_All_Counts(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& TSM_Model_rpar) {
 
-void TimeSeries_Counts_Manager::Report_All_Counts(double& Time_Global_Current_rpar, ModelAnalyzer_abstract& TSM_Model_rpar) {
-
-    Time_Global_Current = Time_Global_Current_rpar; 
-    
-    Iterate_No_Time_Limit_Vector(TSM_Model_rpar);
-    Check_Time_Limit();
-    Iterate_Time_Active_Vector(TSM_Model_rpar);
-
+    Check_Active_TimeSeries(Time_Global_Current_rpar);
+    Report_Active_TimeSeries(Time_Global_Current_rpar, TSM_Model_rpar);
 }
 
-void TimeSeries_Counts_Manager::Iterate_No_Time_Limit_Vector(ModelAnalyzer_abstract& Model_rpar) {
-        
-    TSR_No_Time_Limits_ptr.begin();
-    
-    for(int i = 0; i < TSR_No_Time_Limits_ptr.size(); i++ ) {
-        
-        TSR_No_Time_Limits_ptr.at(i)->Report_Count(Time_Global_Current, Model_rpar);
+void TimeSeries_Counts_Manager::Report_Active_TimeSeries(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& Model_rpar) {
 
+    for (std::vector<TSR_ptr>::iterator it = TSR_No_Time_Limits_ptr.begin();
+            it != TSR_No_Time_Limits_ptr.end(); it++) {
+        TSR_ptr(*it)->Report_Count(Time_Global_Current_rpar, Model_rpar);
+    }
+
+    for (TSR_Active_heap::iterator it = TSR_Time_Active_heap.begin(); it != TSR_Time_Active_heap.end(); it++) {
+        TSR_ptr(*it)->Report_Count(Time_Global_Current_rpar, Model_rpar);
     }
 }
 
-void TimeSeries_Counts_Manager::Check_Time_Limit() {
+void TimeSeries_Counts_Manager::Check_Active_TimeSeries(const double& Time_Global_Current_rpar) {
 
     while (!TSR_Time_Inactive_heap.empty() &&
-            Time_Global_Current >= TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()) {
+            Time_Global_Current_rpar >= TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()) {
 
         TSR_Time_Active_heap.push(TSR_Time_Inactive_heap.top());
         TSR_Time_Inactive_heap.pop();
-
     }
 
     while (!TSR_Time_Active_heap.empty() &&
-            Time_Global_Current >= TSR_Time_Active_heap.top()->Get_TSReport_Limit_Max_Time()) {
+            Time_Global_Current_rpar >= TSR_Time_Active_heap.top()->Get_TSReport_Limit_Max_Time()) {
 
         TSR_Time_Active_heap.pop();
     }
 }
 
-void TimeSeries_Counts_Manager::Iterate_Time_Active_Vector(ModelAnalyzer_abstract& Model_rpar) {
-    
-    for( typename boost::heap::PriorityQueue::iterator it = begin; it != end; it++){
-        it->Report_Count(Time_Global_Current, Model_rpar);
-    }
-}
-
-
-bool TimeSeries_Counts_Manager::Sorting_Function_Min(TSR_ptr i_rpar,
-        TSR_ptr j_rpar) {
-
-    return (i_rpar->Get_TSReport_Limit_Min_Time() > j_rpar->Get_TSReport_Limit_Min_Time());
-
-}
-
-bool TimeSeries_Counts_Manager::Sorting_Function_Max(TSR_ptr i_rpar,
-        TSR_ptr j_rpar) {
-
-    return (i_rpar->Get_TSReport_Limit_Max_Time() > j_rpar->Get_TSReport_Limit_Max_Time());
-
-}
-
 void TimeSeries_Counts_Manager::Clean_Vectors() {
-
-    typename boost::heap::PriorityQueue::iterator begin = TSR_Time_Active_heap.begin();
-    typename boost::heap::PriorityQueue::iterator end = TSR_Time_Active_heap.end();
 
     TSR.clear();
     TSR_No_Time_Limits_ptr.clear();
-
+    TSR_Time_Active_heap.clear();
+    TSR_Time_Inactive_heap.clear();
 }
 
 void TimeSeries_Counts_Manager::Print_Results(){
-      
+
     std::string TSR_Name = "_TimeSeries.txt";
     
     for(int i = 0; i < TSR_No_Time_Limits_ptr.size(); i++ ) {

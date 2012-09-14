@@ -8,13 +8,14 @@
 
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
 
-TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(int ID_vpar, int type_vpar) {
+TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(int& ID_rpar, int& type_rpar) {
     
-    TS_Type = type_vpar;
-    Part_ID = ID_vpar;
-     
+    TS_Type = type_rpar;
+    Part_ID = ID_rpar;
+        
     Set_TSReport_Limit_Min_Time(0);
     Set_TSReport_Limit_Max_Time(0);
+    Active_Reporting = false;    
     Set_Time_Global_Current(0);
     Set_PartCounter_Current(0);
     
@@ -23,15 +24,14 @@ TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(int ID_vpar, int type_vpar)
 
 }
 
-TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(double Time_Min, double Time_Max, int ID_vpar, int type_vpar) {
+TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(double& Time_Min_rpar, double& Time_Max_rpar, int& ID_rpar, int& type_rpar) {
 
-    TS_Type = type_vpar;
-    Part_ID = ID_vpar;
+    TS_Type = type_rpar;
+    Part_ID = ID_rpar;
     
-    Set_TSReport_Limit_Min_Time(Time_Min);
-    Set_TSReport_Limit_Max_Time(Time_Max);
-    
-    
+    Set_TSReport_Limit_Min_Time(Time_Min_rpar);
+    Set_TSReport_Limit_Max_Time(Time_Max_rpar);
+    Active_Reporting = false;      
     Set_Time_Global_Current(0);
     Set_PartCounter_Current(0);
    
@@ -42,10 +42,22 @@ TimeSeries_Count_Reporter::TimeSeries_Count_Reporter(double Time_Min, double Tim
 
 TimeSeries_Count_Reporter::~TimeSeries_Count_Reporter() {}
 
-void TimeSeries_Count_Reporter::Report_Count(double& Time_Global_Current_rpar, ModelAnalyzer_abstract& TSR_Model_rpar) {
+void TimeSeries_Count_Reporter::Report_Count(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& TSR_Model_rpar) {
 
-    TS_Report_Point(Time_Global_Current_rpar, TSR_Model_rpar.Get_Part_Count(Part_ID) );
-    
+    switch (TS_Type) {
+        case 0: // NO Limits
+            TS_Report_Point(Time_Global_Current_rpar, TSR_Model_rpar.Get_Part_Count(Part_ID));
+            break;
+
+        case 1: // Time Limits
+            if (Active_Reporting = true) {
+                TS_Report_Point(Time_Global_Current_rpar, TSR_Model_rpar.Get_Part_Count(Part_ID));
+            } else {
+                ReportingRegion_Enter();
+                Active_Reporting = true;
+            }
+            break;
+    }
     
 }
 
@@ -79,7 +91,7 @@ double TimeSeries_Count_Reporter::Interpolate(double KnownLimit_a, double NextPo
     return PointInLimit_b;
 }
 
-void TimeSeries_Count_Reporter::ReportingRegion_Enter(int Part_ID) {
+void TimeSeries_Count_Reporter::ReportingRegion_Enter() {
     double inter;
     if (Is_Within_Limits(Time_LastTimestep, Time_Global_Current, TSReport_Limit_Min_Time) == true) {
         inter = Interpolate(TSReport_Limit_Min_Time, Time_Global_Current, Time_LastTimestep, PartCounter_Current, PartCounter_LastTimestep);
@@ -96,7 +108,7 @@ void TimeSeries_Count_Reporter::ReportingRegion_Enter(int Part_ID) {
     }
 }
 
-void TimeSeries_Count_Reporter::ReportingRegion_Exit(int PartNumber) {
+void TimeSeries_Count_Reporter::ReportingRegion_Exit() {
     double inter;
     if (Is_Within_Limits(Time_LastTimestep, Time_Global_Current, TSReport_Limit_Max_Time) == true) {
         inter = Interpolate(TSReport_Limit_Max_Time, Time_Global_Current, Time_LastTimestep, PartCounter_Current, PartCounter_LastTimestep);
@@ -113,5 +125,9 @@ void TimeSeries_Count_Reporter::ReportingRegion_Exit(int PartNumber) {
     }
 }
 
+void TimeSeries_Count_Reporter::Time_Limit_Routine(){
+    
 
+    
+}
 
