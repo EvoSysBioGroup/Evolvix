@@ -24,6 +24,7 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
      * Case 1 : Time Limits
      * Case 2 : Part Limits
      * Case 3 : Time & Part Limits
+     * 
      *  
      * A shared_ptr vector called TSR is created, this is the main vector of pointers. If needed,
      * other vectors will call TSR to copy its pointer. This is different depending on the case    
@@ -45,12 +46,13 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
                 break;
 
             case 1:
-                TSR.push_back(TSR_ptr(new TimeSeries_Count_Reporter( Time_Min_vpar.at(iterate), 
-                        Time_Max_vpar.at(iterate),
-                        Part_ID_Container_vpar.at(iterate),
-                        Part_Type_Container_vpar.at(iterate))));
+                TSR.push_back(TSR_ptr(new TimeLimits_Reporter(Part_ID_Container_vpar.at(iterate),
+                        Part_Type_Container_vpar.at(iterate),
+                        Time_Min_vpar.at(iterate), 
+                        Time_Max_vpar.at(iterate))));
                 
-                TSR_Time_Inactive_heap.push(TSR_ptr(TSR.back()));                           
+                TSR_Time_Inactive_heap.push(TSR_ptr(TSR.back()));
+                TSR_Time_print_ptr.push_back(TSR_ptr(TSR.back()));
                 break;
                 
             case 2:
@@ -63,10 +65,10 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager(std::vector<double>Time_Min
 TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
-void TimeSeries_Counts_Manager::Report_All_Counts(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& TSM_Model_rpar) {
+void TimeSeries_Counts_Manager::Report_All_Counts(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& Model_rpar) {
 
-    Check_Active_TimeSeries(Time_Global_Current_rpar);
-    Report_Active_TimeSeries(Time_Global_Current_rpar, TSM_Model_rpar);
+    Check_Active_TimeSeries(Time_Global_Current_rpar, Model_rpar);
+    Report_Active_TimeSeries(Time_Global_Current_rpar, Model_rpar);
 }
 
 void TimeSeries_Counts_Manager::Report_Active_TimeSeries(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& Model_rpar) {
@@ -81,18 +83,19 @@ void TimeSeries_Counts_Manager::Report_Active_TimeSeries(const double& Time_Glob
     }
 }
 
-void TimeSeries_Counts_Manager::Check_Active_TimeSeries(const double& Time_Global_Current_rpar) {
+void TimeSeries_Counts_Manager::Check_Active_TimeSeries(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& Model_rpar) {
 
     while (!TSR_Time_Inactive_heap.empty() &&
-            Time_Global_Current_rpar >= TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()) {
+            Time_Global_Current_rpar > TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()) {
 
         TSR_Time_Active_heap.push(TSR_Time_Inactive_heap.top());
         TSR_Time_Inactive_heap.pop();
     }
 
     while (!TSR_Time_Active_heap.empty() &&
-            Time_Global_Current_rpar >= TSR_Time_Active_heap.top()->Get_TSReport_Limit_Max_Time()) {
+            Time_Global_Current_rpar > TSR_Time_Active_heap.top()->Get_TSReport_Limit_Max_Time()) {
 
+        TSR_Time_Active_heap.top()->Reporting_Exit(Model_rpar);
         TSR_Time_Active_heap.pop();
     }
 }
@@ -107,18 +110,32 @@ void TimeSeries_Counts_Manager::Clean_Vectors() {
 
 void TimeSeries_Counts_Manager::Print_Results(){
 
-    std::string TSR_Name = "_TimeSeries.txt";
+    std::string TSR_Name = "TimeSeries";
     
     for(int i = 0; i < TSR_No_Time_Limits_ptr.size(); i++ ) {
-
-        std::stringstream ss;
-        ss << i;
-        std::string mystr = ss.str();
+       
+        std::stringstream string_ID;
+        std::string string_type = "_No_Limits_";
+        string_ID << 1;
+        std::string mystr = string_type + string_ID.str() + ".txt";
       
-        std::string TSR_Filename = mystr+TSR_Name;
+        std::string TSR_Filename = TSR_Name+mystr;
 
        
     TSR_No_Time_Limits_ptr.at(i)->print_csv(TSR_Filename);
+    }
+    
+     for(int i = 0; i < TSR_Time_print_ptr.size(); i++ ) {
+       
+        std::stringstream string_ID;
+        std::string string_type = "_Time_Limits_";
+        string_ID << i;
+        std::string mystr = string_type + string_ID.str() + ".txt";
+      
+        std::string TSR_Filename = TSR_Name+mystr;
+
+       
+    TSR_Time_print_ptr.at(i)->print_csv(TSR_Filename);
     }
 }
 
