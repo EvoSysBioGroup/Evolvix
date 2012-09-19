@@ -17,7 +17,13 @@
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
 
+
+
 class TimeSeries_Count_Reporter;
+class TimeLimits_Reporter;
+class PartLimits_Reporter;
+class TimePartLimits_Reporter;
+
 typedef boost::shared_ptr<TimeSeries_Count_Reporter> TSR_ptr;
 
 
@@ -50,12 +56,13 @@ private:
 
     std::vector<TSR_ptr> TSR;  
     std::vector<TSR_ptr> TSR_No_Time_Limits_ptr;
-        
+    std::vector<TSR_ptr> TSR_Time_print_ptr;
+    
     TSR_Inactive_heap TSR_Time_Inactive_heap;
     TSR_Active_heap TSR_Time_Active_heap;    
        
     void Report_Active_TimeSeries(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& Model_rpar);
-    void Check_Active_TimeSeries(const double& Time_Global_Current_rpar);
+    void Check_Active_TimeSeries(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& Model_rpar);
     void Clean_Vectors(); 
 public:
         
