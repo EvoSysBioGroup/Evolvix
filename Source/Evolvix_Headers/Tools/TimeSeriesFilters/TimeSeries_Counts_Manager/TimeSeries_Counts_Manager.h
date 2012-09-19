@@ -17,11 +17,12 @@
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
 
+
+
 class TimeSeries_Count_Reporter;
 class TimeLimits_Reporter;
 class PartLimits_Reporter;
 class TimePartLimits_Reporter;
-
 
 typedef boost::shared_ptr<TimeSeries_Count_Reporter> TSR_ptr;
 
