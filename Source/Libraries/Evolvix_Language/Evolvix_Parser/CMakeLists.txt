@@ -17,7 +17,7 @@ link_directories ("${RootDir}/Build/Dependencies/ANTLR")
 
 
 # Make sure the compiler can find include files from our Boost library. 
-include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_50_0/") 
+include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_51_0/") 
 
 # include the main include files as well
 include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
