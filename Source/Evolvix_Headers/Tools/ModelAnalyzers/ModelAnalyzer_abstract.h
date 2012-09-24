@@ -36,7 +36,7 @@ class ModelAnalyzer_abstract {
         virtual ~ModelAnalyzer_abstract() {};
  
         /** The purpose of Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), the 
-            specific results generators are ready to start generating results.  Any errors encountered during 
+            specific results generators are ready to start generating results.  Any errors enCounted during 
             setup must be written to a log and the user should be told where to find information about the errors.
          @param Evolvix_Parsed_Model_rpar An Evolvix_Parsed_Model object that was constructed by the parser.
          @sa Evolvix_Parsed_Model
@@ -52,7 +52,7 @@ class ModelAnalyzer_abstract {
         @sa ModelAnalyzer_abstract::PrepareForPause()
         @sa ModelAnalyzer_abstract::Finalize()
         */
-        virtual void Start(TimeSeries_Counts_Manager&) = 0;
+        virtual void Start(const TimeSeries_Counts_Manager&) = 0;
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() 
@@ -75,15 +75,15 @@ class ModelAnalyzer_abstract {
         */
         virtual double Get_Progress() const = 0;
     
-        /** Returns the current time in the simulation.
-         @return Current_Time of type double
-         */
-        virtual double Get_Time_Current() const = 0;
-    
         /** Sets the current time in the simulation.
         @param Current_Time_vpar of type double
         */
         virtual void Set_Time_Current(const double) = 0;
+    
+        /** Returns the current time in the simulation.
+         @return Current_Time of type double
+         */
+        virtual double Get_Time_Current() const = 0;
         
         /** Sets the time to stop the simulation.
          @param Stop_Time_vpar Stop_Time will be set to this number.  It is a double and passed by value.
@@ -96,19 +96,21 @@ class ModelAnalyzer_abstract {
         virtual double Get_Time_Stop() const = 0;
         
         /** Returns the part count of the Part that is given as an input as Part_ID
+         @param PartID_vpar of type uint64_t
          @return Part_Count_Current of type double         
          */ 
-        virtual double Get_Part_Counter(const uint64_t PartID_vpar) const = 0;
+        virtual double Get_Part_Count(const uint64_t) const = 0;
            
-        /** Returns the previous part count of the Part that is given as an input as Part_ID
-         @return Part_Count_LastTimeStep of type double         
-         */  
-        virtual double Get_Part_Counter_LastTimeStep(const uint64_t PartID_vpar) const = 0;
+        /** The parameter tells the function which part we would like the prevous count of.
+         @param PartID_vpar of type uint64_t
+         @return Part_Count_PreviousTimeStep of type double         
+        */  
+        virtual double Get_Part_Count_PreviousTimeStep(const uint64_t) const = 0;
             
         /** Returns the previous time step in the simulation
          @return Part_Count_Current of type double         
          */    
-        virtual double Get_Time_LastTimeStep() const = 0;
+        virtual double Get_Time_PreviousTimeStep() const = 0;
   
         /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
          where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 

@@ -232,10 +232,10 @@ struct EvolvixModel__Action { //////////////////////////////////////////////////
     /// over the whole action. Each entry is added after the last one in one long string.
     /// Format is as follows (start with a space to help readability of error messages):
     ///     <ParameterName>==={ActionSpecificValue} \n <ParameterName>==={ActionSpecificValue} ...
-    /// where the ActionSpecificValue can be the name of a part pointing to its counter or
+    /// where the ActionSpecificValue can be the name of a part pointing to its Count or
     /// a value that is substituted for a parameter in the law for this action. Example:
     ///      <substrate>={AcetylCoA} \n <Km>={50}  \n <kcat>==={0.5} \n <enzyme>==={HMGSDx} 
-    /// Postprocessing will substitute all <> values in equations for their {} counterparts.
+    /// Postprocessing will substitute all <> values in equations for their {} Countparts.
     /// 
     /// Future extensions: point to external parameter definitions that do anything from
     /// easy exchangable point estimates to pick current value from distributions to complex parameters...
@@ -320,7 +320,7 @@ struct EvolvixModel__Action { //////////////////////////////////////////////////
 
 
     
-    /// 1. Constructor for easy full initialization of everything (not encountered by parser in first pass) 
+    /// 1. Constructor for easy full initialization of everything (not enCounted by parser in first pass) 
     EvolvixModel__Action(
                                     uint64_t            ActionID__vpar ,
                     const           std::string     &Action_UserIndex__rpar  ,
@@ -355,7 +355,7 @@ struct EvolvixModel__Action { //////////////////////////////////////////////////
     
        
     
-    /// 2. Constructor for the most common case encountered by parser: forward action
+    /// 2. Constructor for the most common case enCounted by parser: forward action
     EvolvixModel__Action(
                                     uint64_t        ActionID__vpar ,
                     const           std::string     &Action_UserIndex__rpar  ,
@@ -517,7 +517,7 @@ struct EvolvixModel__Part { ////////////////////////////////////////////////////
 
     /// Counting numbers of parts in a simulation /////////////////////////////////////// 
     /// - Evolvix uses counts of parts, not concentrations. 
-    /// - This counter is a global sum of all parts of this type in the whole model.
+    /// - This Count is a global sum of all parts of this type in the whole model.
     /// - Current indicates simulation time. If simulation has not yet started, then this is initialization time. 
     double          Count_Global_Current ;     
 
@@ -584,7 +584,7 @@ struct EvolvixModel__Part { ////////////////////////////////////////////////////
                 //             const std::string Compiled_ODE_for_this_part_string__vostr , 
                 //             const std::string Compiled_ODE_for_this_part_Latex__vostr  ... ) 
                     
-                // Initialization of non-counter parts:      
+                // Initialization of non-Count parts:      
                 //     How do we store initial conditions (e.g. genotype strings etc)?
                 //     e.g.      const std::string  Model_part_initial_condition     ?
                 // Multi-file processing    
@@ -627,7 +627,7 @@ struct EvolvixModel__Part { ////////////////////////////////////////////////////
 
     
     
-    /// 1. Constructor for easy full initialization of everything (not encountered by parser in first pass) 
+    /// 1. Constructor for easy full initialization of everything (not enCounted by parser in first pass) 
     EvolvixModel__Part(
                                     uint64_t            PartID__vpar  ,
                     const           std::string     &Part_UserIndex__rpar  ,
@@ -669,7 +669,7 @@ struct EvolvixModel__Part { ////////////////////////////////////////////////////
     
 
  
-    /// 2. Constructor for the case encountered by parser where an explicit definition of part is given
+    /// 2. Constructor for the case enCounted by parser where an explicit definition of part is given
     EvolvixModel__Part(
                                     uint64_t            PartID__vpar  ,
                     const           std::string     &Part_UserIndex__rpar  ,
@@ -701,7 +701,7 @@ struct EvolvixModel__Part { ////////////////////////////////////////////////////
     {
     }
     
-    /// 3. Constructor for the most common case encountered by parser: implicit definition of part
+    /// 3. Constructor for the most common case enCounted by parser: implicit definition of part
     EvolvixModel__Part(uint64_t PartID__vpar  ,
                        const std::string& Name_Implicit_AsSpecifedInAction__rpar) :   
                     PartID                                         ( PartID__vpar ),
@@ -860,7 +860,7 @@ struct EvolvixModel__Link_Action_To_Part { /////////////////////////////////////
     
     
     /*
-    StoichiometryMatrixEntry__as__Part_CounterChange_IfActionIsExecuted ( )    {
+    StoichiometryMatrixEntry__as__Part_CountChange_IfActionIsExecuted ( )    {
         /// Needs to compute separately else we can't deal with 2 parts needed in an action! 
         /// the following multiplication gets it right.
         return  static_cast<double>(Stoichiometry_Sign) *  Stoichiometry_Magnitude ;
@@ -874,7 +874,7 @@ struct EvolvixModel__Link_Action_To_Part { /////////////////////////////////////
                 //         typedef typename boost::promote<T>::type promoted;
                 //         return boost::numeric::converter<double,promoted>::convert(value);
                 //     }
-    } // end of StoichiometryMatrixEntry__as__Part_CounterChange_IfActionIsExecuted
+    } // end of StoichiometryMatrixEntry__as__Part_CountChange_IfActionIsExecuted
 */
     
     

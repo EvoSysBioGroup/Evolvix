@@ -45,9 +45,9 @@ class Action {
         */
         ~Action();
         
-        /** The purpose of Execute is to update the system after once an action occurs.  "Update the system" means updating the part counters and all of the propensities of dependent actions.
+        /** The purpose of Execute is to update the system after once an action occurs.  "Update the system" means updating the part Counts and all of the propensities of dependent actions.
         @sa Simulator::PropensitiesToUpdate_ActionIDs_Container
-        @sa Part::PartCounter
+        @sa Part::PartCount
         @param PropensitiesToUpdate_ActionIDs_Container_rpar An STL stack used to keep track of which actions need their propensities updated.
         @param PropensitiesToUpdate_LazyUpdateFlags_Container_rpar A Boost dynamic bitset that helps Execute() add the correct ActionIDs to PropensitiesToUpdate_ActionIDs_Container in case a lazy update occurs.
         @param LazyUpdateWillOccur_flag Indicates whether or not a lazy update occurred.

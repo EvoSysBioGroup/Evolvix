@@ -11,18 +11,20 @@ Part::Part() {
     PartID = -1;
     LazyUpdate = false;
     LazyUpdate_RelativeTolerance = 0;
-    Counter = 0;
+    Count = 0;
     LazyUpdate_AccumulatedChange = 0;
     LazyUpdate_AccumulatedChangeThreshold = 0;
 }
 
 Part::~Part() {}
 
-void Part::AddToCounter(const double NumberToAdd_vpar, PropensitiesToUpdate_stack_type&
+void Part::AddToCount(const double NumberToAdd_vpar, PropensitiesToUpdate_stack_type&
                         PropensitiesToUpdate_stack_rpar,
                         LazyUpdateFlags_type& LazyUpdateFlags_rpar, 
                         bool& LazyUpdateWillOccur_Flag_rpar) {
-    Counter += NumberToAdd_vpar;
+    //Count_Previous needs to be assigned the value of Count before NumberToAdd_vpar is added to Count.
+    Count_PreviousTimeStep = Count;
+    Count += NumberToAdd_vpar;
     
     //we enter this statement whether or not it is time for a lazy update
     if(LazyUpdate) {
@@ -33,7 +35,7 @@ void Part::AddToCounter(const double NumberToAdd_vpar, PropensitiesToUpdate_stac
             LazyUpdate_AccumulatedChange < -LazyUpdate_AccumulatedChangeThreshold) {
             LazyUpdateWillOccur_Flag_rpar = true;
             LazyUpdate_AccumulatedChange = 0;
-            LazyUpdate_AccumulatedChangeThreshold = Counter * LazyUpdate_RelativeTolerance;
+            LazyUpdate_AccumulatedChangeThreshold = Count * LazyUpdate_RelativeTolerance;
 
             //since it is time for a lazy update, we go through all of the part's dependent actions.  If the action's corresponding lazy update flag in LazyUpdateFlags is set to 0, then we know that the action's ActionID is not in PropensitiesToUpdate_stack.  If the flag is set to 1, then we know that the action's ActionID is already in the stack, so we don't need to add it to the stack.
             uint64_t ActionID_Current;
@@ -56,16 +58,24 @@ uint64_t Part::Get_PartID() const {
     return PartID;
 }
 
-void Part::Set_Counter(const double Counter_vpar) {
-    Counter = Counter_vpar;
+void Part::Set_Count(const double Count_vpar) {
+    Count = Count_vpar;
 }
 
-double Part::Get_Counter() const {
-    return Counter;
+double Part::Get_Count() const {
+    return Count;
 }
 
-double* Part::Get_Counter_ptr() {
-    return &Counter;
+void Part::Set_Count_PreviousTimeStep(const double Count_PreviousTimeStep_vpar) {
+    Count_PreviousTimeStep = Count_PreviousTimeStep_vpar;
+}
+
+double Part::Get_Count_PreviousTimeStep() const { 
+    return Count_PreviousTimeStep;
+}
+
+double* Part::Get_Count_ptr() {
+    return &Count;
 }
 
 double Part::Get_LazyUpdate_RelativeTolerance() const {

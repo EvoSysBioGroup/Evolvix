@@ -47,174 +47,7 @@ void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar
     for(uint64_t i = 0; i < Actions_Container.size(); i++) {
         Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
     }
- 
-    
     //will need to add more code here once we work in lazy updating
-    
-    
-    
-    
-/*
-    //TEN ACTIONS
-    boost::shared_ptr<Action> action0_ptr(new Action);
-    boost::shared_ptr<Action> action1_ptr(new Action);
-    boost::shared_ptr<Action> action2_ptr(new Action);
-    boost::shared_ptr<Action> action3_ptr(new Action);
-    boost::shared_ptr<Action> action4_ptr(new Action);
-    boost::shared_ptr<Action> action5_ptr(new Action);
-    boost::shared_ptr<Action> action6_ptr(new Action);
-    boost::shared_ptr<Action> action7_ptr(new Action);
-    boost::shared_ptr<Action> action8_ptr(new Action);
-    boost::shared_ptr<Action> action9_ptr(new Action);
-    Actions_Container.push_back(action0_ptr);
-    Actions_Container.push_back(action1_ptr);
-    Actions_Container.push_back(action2_ptr);
-    Actions_Container.push_back(action3_ptr);
-    Actions_Container.push_back(action4_ptr);
-    Actions_Container.push_back(action5_ptr);
-    Actions_Container.push_back(action6_ptr);
-    Actions_Container.push_back(action7_ptr);
-    Actions_Container.push_back(action8_ptr);
-    Actions_Container.push_back(action9_ptr);
-    
-    boost::shared_ptr<Part> part0_ptr(new Part());
-    boost::shared_ptr<Part> part1_ptr(new Part());
-    boost::shared_ptr<Part> part2_ptr(new Part());
-    boost::shared_ptr<Part> part3_ptr(new Part());
-    boost::shared_ptr<Part> part4_ptr(new Part());
-    boost::shared_ptr<Part> part5_ptr(new Part());
-    boost::shared_ptr<Part> part6_ptr(new Part());
-    boost::shared_ptr<Part> part7_ptr(new Part());
-    boost::shared_ptr<Part> part8_ptr(new Part());
-    boost::shared_ptr<Part> part9_ptr(new Part());
-    boost::shared_ptr<Part> part10_ptr(new Part());
-    part0_ptr->Set_Counter(500);
-    part1_ptr->Set_Counter(500);
-    part2_ptr->Set_Counter(500);
-    part3_ptr->Set_Counter(500);
-    part4_ptr->Set_Counter(500);
-    part5_ptr->Set_Counter(500);
-    part6_ptr->Set_Counter(500);
-    part7_ptr->Set_Counter(500);
-    part8_ptr->Set_Counter(500);
-    part9_ptr->Set_Counter(500);
-    part10_ptr->Set_Counter(500);
-    Parts_Container.push_back(part0_ptr);
-    Parts_Container.push_back(part1_ptr);
-    Parts_Container.push_back(part2_ptr);
-    Parts_Container.push_back(part3_ptr);
-    Parts_Container.push_back(part4_ptr);
-    Parts_Container.push_back(part5_ptr);
-    Parts_Container.push_back(part6_ptr);
-    Parts_Container.push_back(part7_ptr);
-    Parts_Container.push_back(part8_ptr);
-    Parts_Container.push_back(part9_ptr);
-    Parts_Container.push_back(part10_ptr);
-    
-    double NumberOfH20 = 50000;
-    double NumberOfATP = 50000;
-    //END OF TEN ACTIONS
-    
-    //this needs to be applied to every system and must be before we add H20 and ATP to Parts_Container
-    for(uint64_t = 0; i < Parts_Container.size() - 1; i++) {
-        Parts_Container[i]->Add_DependentAction_ActionID(i);
-    }
- */   
- /*   
-    //WITH LAZY UPDATE
-    boost::shared_ptr<Part> H20_ptr(new Part(NumberOfH20, .001));
-    Parts_Container.push_back(H20_ptr);
-    
-    boost::shared_ptr<Part> ATP_ptr(new Part(NumberOfATP, .001));
-    Parts_Container.push_back(ATP_ptr);
-    
-    for(uint64_t i = 0; i < Actions_Container.size() - 1; i++) {
-        Actions_Container[i]->Add_DependentAction_ActionID_ImmediateUpdate(i);
-        Actions_Container[i]->Add_DependentAction_ActionID_ImmediateUpdate(i+1);
-    }
-    Actions_Container[Actions_Container.size()-1]->Add_DependentAction_ActionID_ImmediateUpdate(Actions_Container.size()-1);
-    
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
-        Parts_Container[Parts_Container.size()-2]->Add_DependentAction_ActionID(i);
-        Parts_Container[Parts_Container.size()-1]->Add_DependentAction_ActionID(i);
-    }
-    //END OF LAZY UPDATE
-    
-*/
-    
- /*   
-    //IMMEDIATE UPDATE
-    boost::shared_ptr<Part> H20_ptr(new Part(NumberOfH20));
-    Parts_Container.push_back(H20_ptr);
-    
-    boost::shared_ptr<Part> ATP_ptr(new Part(NumberOfATP));
-    Parts_Container.push_back(ATP_ptr);
-    
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
-        for(int j = 0; j < Actions_Container.size(); j++) {
-            Actions_Container[i]->Add_DependentAction_ActionID_ImmediateUpdate(j);
-        }
-    }  
-    //END OF IMMEDIATE UPDATE
-  */
- /*   
-    //BEGINNING OF CODE FOR ALL SYSTEMS
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
-        Actions_Container[i]->Set_Rate(.0001);
-    }
-    
-    PropensitiesToUpdate_LazyUpdateFlags_Container.resize(Actions_Container.size());  
-    
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
-        Actions_Container[i]->Add_PartAffected(Parts_Container[i]);
-        Actions_Container[i]->Add_Stoichiometry(-1);
-        Actions_Container[i]->IncreaseNumberOfPartsConsumed();
-    }
-    
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
-        Actions_Container[i]->Add_PartAffected(H20_ptr);
-        Actions_Container[i]->Add_PartAffected(ATP_ptr);
-        Actions_Container[i]->Add_Stoichiometry(-1);
-        Actions_Container[i]->Add_Stoichiometry(-1);
-        Actions_Container[i]->IncreaseNumberOfPartsConsumed();
-        Actions_Container[i]->IncreaseNumberOfPartsConsumed();
-        
-    }
-    
-    //this needs to come after adding H20 and ATP to PartsAffected
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
-        Actions_Container[i]->Add_PartAffected(Parts_Container[i+1]);
-        Actions_Container[i]->Add_Stoichiometry(1);
-    }
-*/
-    /*
-    //birth death
-    boost::shared_ptr<Part> part0_ptr(new Part(20));
-    boost::shared_ptr<Action> action0_ptr(new Action);
-    boost::shared_ptr<Action> action1_ptr(new Action);
-    
-    Parts_Container.push_back(part0_ptr);
-    Actions_Container.push_back(action0_ptr);
-    Actions_Container.push_back(action1_ptr);
-    
-    Actions_Container[0]->Set_Rate(12);
-    Actions_Container[1]->Set_Rate(10);
-    
-    
-    Actions_Container[0]->Add_PartAffected(Parts_Container[0]);   
-    Actions_Container[0]->Add_Stoichiometry(-1);
-    Actions_Container[0]->IncreaseNumberOfPartsConsumed();
-    Actions_Container[0]->Add_PartAffected(Parts_Container[0]);   
-    Actions_Container[0]->Add_Stoichiometry(2);
-    Actions_Container[0]->Add_DependentAction_ActionID_ImmediateUpdate(0);
-    Actions_Container[0]->Add_DependentAction_ActionID_ImmediateUpdate(1);
-    
-    Actions_Container[1]->Add_PartAffected(Parts_Container[0]);   
-    Actions_Container[1]->Add_Stoichiometry(-1);
-    Actions_Container[1]->IncreaseNumberOfPartsConsumed();
-    Actions_Container[1]->Add_DependentAction_ActionID_ImmediateUpdate(0);
-    Actions_Container[1]->Add_DependentAction_ActionID_ImmediateUpdate(1);
-*/    
 }
 
 void Simulator::Start(const TimeSeries_Counts_Manager& TSM_rpar) {
@@ -282,6 +115,9 @@ void Simulator::Start(const TimeSeries_Counts_Manager& TSM_rpar) {
             //Calculate the time to the next action and add that time to Time_Current
             //The time to the next reaction ~Exp(Total_Propensity)
             //Time_Current may exceed Time_Stop.  We can restructure the code a bit to avoid this, but it's not really a problem if it goes a bit over.
+            
+            //need to assign Time_Current to Time_PreviousTimeStep before updating Time_Current
+            Time_PreviousTimeStep = Time_Current;
             Time_Current += -log(Uniform_Random_Number_Generator())/Total_Propensity;
             
             Actions_Container[SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]]->Execute(PropensitiesToUpdate_ActionIDs_Container, PropensitiesToUpdate_LazyUpdateFlags_Container, LazyUpdateWillOccur_flag);
@@ -309,10 +145,6 @@ double Simulator::Get_Progress() const {
     }
 }
 
-double Simulator::Get_Part_Counter(const uint64_t PartID_vpar) const {
-    return Parts_Container[PartID_vpar]->Get_Counter();
-}
-
 double Simulator::Get_Time_Current() const {
     return Time_Current;
 }
@@ -329,6 +161,18 @@ void Simulator::Set_Time_Stop(const double Time_Stop_vpar) {
 
 double Simulator::Get_Time_Stop() const {
     return Time_Stop;
+}
+
+double Simulator::Get_Part_Count(const uint64_t PartID_vpar) const {
+    return Parts_Container[PartID_vpar]->Get_Count();
+}
+
+double Simulator::Get_Part_Count_PreviousTimeStep(const uint64_t PartID_vpar) const {
+    return Parts_Container[PartID_vpar]->Get_Count_PreviousTimeStep();
+}
+
+double Simulator::Get_Time_PreviousTimeStep() const {
+    return Time_PreviousTimeStep;
 }
 
 const std::vector< boost::shared_ptr<Action> >& Simulator::Get_Actions_Container() const {
@@ -425,7 +269,7 @@ void Simulator::Add_Parts(const EvolvixModel__Parts_Container_type& EvolvixModel
         
         Parts_Container.back()->Set_PartID(CurrentPart_Iterator->PartID);
         
-        Parts_Container.back()->Set_Counter(CurrentPart_Iterator->Count_Global_Current);
+        Parts_Container.back()->Set_Count(CurrentPart_Iterator->Count_Global_Current);
     }
 }
 
@@ -562,7 +406,7 @@ void Simulator::Setup_Propensity_Functions(const EvolvixModel__Parts_Container_t
                     
                     //search through the part multindex container by name, then query and use the part ID
                     if(Current_Variable_iterator->first == CurrentPart_Iterator->Part_UserName) {
-                        Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[CurrentPart_Iterator->PartID]->Get_Counter_ptr());  
+                        Actions_Container[i]->Get_PropensityFunction().DefineVar(Current_Variable_iterator->first, Parts_Container[CurrentPart_Iterator->PartID]->Get_Count_ptr());  
                         //skip to the next variable in the expression
                         break;
                     }

@@ -45,7 +45,7 @@ class Simulator : public ModelAnalyzer_abstract {
         /** Start() carries out the sorting direct method with optional lazy updating.  The algorithm can be summarized in three steps.
             1) Determine which action occurs next
             2) Find out when the action occurs
-            3) Update the system (part counters and propensities)
+            3) Update the system (part Counts and propensities)
         */
         virtual void Start(const TimeSeries_Counts_Manager&);
     
@@ -74,18 +74,21 @@ class Simulator : public ModelAnalyzer_abstract {
         @return Time_Current of type double
         @sa Simulator::Time_Current
         */
-        virtual double Get_Time_Current() const;
-    
-        /** Sets Time_Current.
-        @param Time_Current_vpar of type const double
-        @sa Simulator::Time_Current
-        */
+
         virtual void Set_Time_Current(const double);
     
         /** Sets Time_Stop.
          @param Time_Stop_vpar of type const double
          @sa Simulator::Time_Stop
         */
+    
+        virtual double Get_Time_Current() const;
+        
+        /** Sets Time_Current.
+         @param Time_Current_vpar of type const double
+         @sa Simulator::Time_Current
+         */
+    
         virtual void Set_Time_Stop(const double);
         
         /** Returns Time_Stop.
@@ -94,12 +97,23 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         virtual double Get_Time_Stop() const;
     
-        /** Returns the counter of the Part that cooresponds to the Part_ID parameter.
+        /** Returns the Count of the Part that cooresponds to the Part_ID parameter.
          @param PartID_vpar of type uint64_t
-         @return Part counter of type double
+         @return Part Count of type double
          @sa Part::PartID
          */
-        virtual double Get_Part_Counter(const uint64_t) const;
+        virtual double Get_Part_Count(const uint64_t) const;
+    
+        /** The parameter tells the function which part we would like the prevous count of.
+         @param PartID_vpar of type uint64_t
+         @return Part_Count_PreviousTimeStep of type double         
+        */  
+        virtual double Get_Part_Count_PreviousTimeStep(const uint64_t) const;
+
+        /** Returns Time_Current_PreviousTimeStep.
+        @return Time_Current_PreviousTimeStep
+        */
+        virtual double Get_Time_PreviousTimeStep() const;
     
         /** Returns the Actions_Container.
         @return Actions_Container of type const std::vector< boost::shared_ptr<Action> >&
@@ -165,6 +179,11 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         double Time_Current;
     
+        /** Stores the last time step.  Time_Current_PreviousTimeStep is assigned the value of Time_Current just before Time_Current is updated.
+        @sa Simulator::Time_Current
+        */
+        double Time_PreviousTimeStep;
+    
         /** Stores the user-specified time to stop the analysis.  It is not related to wall-clock time.  Start() runs until Time_Current exceeds Time_Stop.
         @sa Simulator::Start()
         @sa Simulator::Time_Current
@@ -228,12 +247,12 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         void UpdatePropensities(const uint64_t);
         
-        /** Called by Initialize().  This method creates and adds all of the necessary Parts and adds their pointers to Parts_Container.  It also initializes all of their PartIDs and initial values of Counter.  It does not yet handle lazy-update parts.
+        /** Called by Initialize().  This method creates and adds all of the necessary Parts and adds their pointers to Parts_Container.  It also initializes all of their PartIDs and initial values of Count.  It does not yet handle lazy-update parts.
         @param EvolvixModel__Parts_Container_rpar The Boost multi-index container that stores all of the Parts created by the parser.
         @sa Evolvix_Parsed_Model::EvolvixModel__Parts_Container
         @sa Part
         @sa Part::PartID
-        @sa Part::Counter
+        @sa Part::Count
         @sa Part::LazyUpdate
         */
         void Add_Parts(const EvolvixModel__Parts_Container_type&);
@@ -269,7 +288,7 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         void Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_Container_type&);
     
-        /** For each action's propensity function, it links the variable names in the expression to part counters.  The variable names must correspond to Part_UserName for some part in the system.
+        /** For each action's propensity function, it links the variable names in the expression to part Counts.  The variable names must correspond to Part_UserName for some part in the system.
         @param EvolvixModel__Parts_Container_rpar of type const EvolvixModel__Pars_Container_type&
         @sa Evolvix_Parsed_Model::EvolvixModel__Parts_Container
         @sa Action::PropensityFunction

@@ -31,7 +31,7 @@ BOOST_AUTO_TEST_CASE(Part_Default_Constructor) {
     Part part;
     
     BOOST_CHECK_EQUAL(-1, part.Get_PartID());
-    BOOST_CHECK_EQUAL(0, part.Get_Counter());
+    BOOST_CHECK_EQUAL(0, part.Get_Count());
 }
 
 BOOST_AUTO_TEST_CASE(Action_Default_Constructor) {
@@ -45,7 +45,7 @@ BOOST_AUTO_TEST_CASE(Action_Default_Constructor) {
 }
 
 BOOST_AUTO_TEST_CASE(nCr_Function) {
-    //nCr(some_number, 0) does not work, but it shouldn't be encountered
+    //nCr(some_number, 0) does not work, but it shouldn't be enCounted
     
     BOOST_CHECK_EQUAL(0, nCr(0,1));
     BOOST_CHECK_EQUAL(1, nCr(1,1));
@@ -94,7 +94,7 @@ BOOST_AUTO_TEST_CASE(OnePartActionLink) {
     //Test the part
     Part& part_ref = *Sim.Get_Parts_Container()[0];
     BOOST_CHECK_EQUAL(0, part_ref.Get_PartID());
-    BOOST_CHECK_EQUAL(500, part_ref.Get_Counter());
+    BOOST_CHECK_EQUAL(500, part_ref.Get_Count());
     
     //test the action
     Action& action_ref = *Sim.Get_Actions_Container()[0];
@@ -120,7 +120,7 @@ BOOST_AUTO_TEST_CASE(OnePartActionLink) {
     BOOST_CHECK_EQUAL(part.Count_Global_Current*2, Sim.Get_Total_Propensity());
     BOOST_CHECK_EQUAL(1, Sim.Get_SortedActionIDs().size());
     BOOST_CHECK_EQUAL(0, Sim.Get_SortedActionIDs()[0]);
-    BOOST_CHECK_EQUAL(500, Sim.Get_Part_Counter(0));
+    BOOST_CHECK_EQUAL(500, Sim.Get_Part_Count(0));
     
     
     //test the clear function
@@ -356,53 +356,53 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     Part test_part;
     test_part = *Sim.Get_Parts_Container()[0];
     BOOST_CHECK_EQUAL(0, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_Ribosomes, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(5, Sim.Get_Part_Counter(0));
+    BOOST_CHECK_EQUAL(Num_Ribosomes, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(5, Sim.Get_Part_Count(0));
     
     test_part = *Sim.Get_Parts_Container()[1];
     BOOST_CHECK_EQUAL(1, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_H2O, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(10, Sim.Get_Part_Counter(1));
+    BOOST_CHECK_EQUAL(Num_H2O, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(10, Sim.Get_Part_Count(1));
     
     test_part = *Sim.Get_Parts_Container()[2];
     BOOST_CHECK_EQUAL(2, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_ATP, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(15, Sim.Get_Part_Counter(2));
+    BOOST_CHECK_EQUAL(Num_ATP, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(15, Sim.Get_Part_Count(2));
     
     test_part = *Sim.Get_Parts_Container()[3];
     BOOST_CHECK_EQUAL(3, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_NADH, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(20, Sim.Get_Part_Counter(3));
+    BOOST_CHECK_EQUAL(Num_NADH, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(20, Sim.Get_Part_Count(3));
     
     test_part = *Sim.Get_Parts_Container()[4];
     BOOST_CHECK_EQUAL(4, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_RNAase, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(25, Sim.Get_Part_Counter(4));
+    BOOST_CHECK_EQUAL(Num_RNAase, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(25, Sim.Get_Part_Count(4));
     
     test_part = *Sim.Get_Parts_Container()[5];
     BOOST_CHECK_EQUAL(5, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_DNAase, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(30, Sim.Get_Part_Counter(5));
+    BOOST_CHECK_EQUAL(Num_DNAase, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(30, Sim.Get_Part_Count(5));
     
     test_part = *Sim.Get_Parts_Container()[6];
     BOOST_CHECK_EQUAL(6, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_Gene1, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(35, Sim.Get_Part_Counter(6));
+    BOOST_CHECK_EQUAL(Num_Gene1, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(35, Sim.Get_Part_Count(6));
     
     test_part = *Sim.Get_Parts_Container()[7];
     BOOST_CHECK_EQUAL(7, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_Gene2, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(40, Sim.Get_Part_Counter(7));
+    BOOST_CHECK_EQUAL(Num_Gene2, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(40, Sim.Get_Part_Count(7));
     
     test_part = *Sim.Get_Parts_Container()[8];
     BOOST_CHECK_EQUAL(8, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_mRNA1, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(45, Sim.Get_Part_Counter(8));
+    BOOST_CHECK_EQUAL(Num_mRNA1, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(45, Sim.Get_Part_Count(8));
     
     test_part = *Sim.Get_Parts_Container()[9];
     BOOST_CHECK_EQUAL(9, test_part.Get_PartID());
-    BOOST_CHECK_EQUAL(Num_mRNA2, test_part.Get_Counter());
-    BOOST_CHECK_EQUAL(50, Sim.Get_Part_Counter(9));
+    BOOST_CHECK_EQUAL(Num_mRNA2, test_part.Get_Count());
+    BOOST_CHECK_EQUAL(50, Sim.Get_Part_Count(9));
     
     //test the actions
     Action test_action;

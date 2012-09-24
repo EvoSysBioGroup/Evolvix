@@ -10,7 +10,7 @@ file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/")
 project(SSA_SDM)
 
 #Include all the headers
-include_directories("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_50_0/")
+include_directories("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_51_0/")
 include_directories("${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include")
 include_directories("${Root_Dir}/Source/")
 

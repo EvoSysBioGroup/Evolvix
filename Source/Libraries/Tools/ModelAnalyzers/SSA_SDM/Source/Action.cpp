@@ -24,10 +24,10 @@ Action::~Action() {}
 
 void Action::Execute(PropensitiesToUpdate_stack_type& PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_type& LazyUpdateFlags_rpar, bool& LazyUpdateWillOccur_flag_rpar) {
     //applies the stoichiometry to all of the parts involved in the action
-    //all of the arguments passed into AddToCounter, besides Stoichiometry[i], are passed to the part just in case it is time for a lazy update
+    //all of the arguments passed into AddToCount, besides Stoichiometry[i], are passed to the part just in case it is time for a lazy update
     //the action does know or care which parts are lazy update parts, it just lets the parts handle it
     for(uint64_t i = 0; i < PartsAffected_Container.size(); i++) {
-        PartsAffected_Container[i]->AddToCounter(Stoichiometry_Container[i], PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_rpar, LazyUpdateWillOccur_flag_rpar);
+        PartsAffected_Container[i]->AddToCount(Stoichiometry_Container[i], PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_rpar, LazyUpdateWillOccur_flag_rpar);
     }
 }
 
@@ -35,14 +35,14 @@ void Action::Execute(PropensitiesToUpdate_stack_type& PropensitiesToUpdate_stack
 /*
 double Action::UpdatePropensity() {
     //calculates the mass-action propensity
-    //the propensity is the product of nCr(partCounter, stoichiometry) for each part
+    //the propensity is the product of nCr(partCount, stoichiometry) for each part
     double Propensity_temp = 1;
     double Propensity_Old = Current_Propensity;
     double n;
     double r;
     
     for(uint64_t i = 0; i < NumberOfPartsConsumed; i++) {
-        n = PartsAffected_Container[i]->Get_Counter();
+        n = PartsAffected_Container[i]->Get_Count();
         
         //checks that there are enough of each part for the action to occur
         if(n < -Stoichiometry_Container[i]) {
