@@ -18,10 +18,8 @@ include_directories("${Root_Dir}/Source/")
 #Gather all the header files for the SDM library
 file(GLOB SDM_Headers "${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/*.h")
 set(Tool_abstract_Header "${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h")
-set(Evolvix_Parsed_Model_Header "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parsed_Model.h")
+set(Evolvix_Parsed_Model_Header "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h")
 set(Defined_Propensity_Functions_Header "${Root_Dir}/Source/Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h")
-
-
 
 #Gather all the .cpp files for the SDM Library
 file(GLOB SDM_CPP_FILES "./Source/*.cpp")

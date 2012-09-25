@@ -14,7 +14,7 @@
 #define ModelAnalyzer_abstract_h
 
 #include "Evolvix_Headers/Tools/ModelAnalyzers/../TimeSeriesFilters/TimeSeries_Counts_Manager.hpp"
-#include "Evolvix_Headers/Evolvix_Language/Evolvix_Parsed_Model.h"
+#include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
 #include <iostream>
 #include <sstream>
 #include <string>

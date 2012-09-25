@@ -6,11 +6,11 @@
 //  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 
 #define BOOST_TEST_MODULE SDM_Test
-#include <iostream>
-#include <Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Simulator.h>
+#include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Simulator.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h"
+#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager.hpp"
 #include <boost/test/included/unit_test.hpp>
-#include <iterator>
+
 
 BOOST_AUTO_TEST_SUITE(DefaultConstructors_and_DefinedPropensityFunctions_Test_Suite)
 
@@ -696,7 +696,16 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
 
 BOOST_AUTO_TEST_SUITE_END()
 
+BOOST_AUTO_TEST_SUITE(TimeSeriesManager_Test_Suite)
 
+BOOST_AUTO_TEST_CASE(SimpleTest) {
+    
+    
+    
+    
+}
+
+BOOST_AUTO_TEST_SUITE_END()
 
 
 
