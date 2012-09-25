@@ -46,16 +46,7 @@ boost::heap::compare<TSR_Sorting_Active<TSR_ptr> > > TSR_Active_heap;
    
 class TimeSeries_Counts_Manager {
 public:
-    TimeSeries_Counts_Manager(const ModelAnalyzer_abstract& Model_rpar,
-            std::vector<double> Time_Min_vpar,
-            std::vector<double> Time_Max_vpar,
-            std::vector<double> Part_Min,
-            std::vector<double> Part_Max,
-            std::vector<uint64_t> Part_ID_Container_vpar,
-            std::vector<int> Part_Type_Container_vpar);
-    
-    TimeSeries_Counts_Manager(const ModelAnalyzer_abstract& Model_rpar, TSR_set& TSR_rpar);
-
+     TimeSeries_Counts_Manager(const ModelAnalyzer_abstract& Model_rpar, TSR_set& TSR_rpar);
     ~TimeSeries_Counts_Manager();
     void Report_All_Counts(const double& Time_Global_Current_rpar);
     void Print_Results();
