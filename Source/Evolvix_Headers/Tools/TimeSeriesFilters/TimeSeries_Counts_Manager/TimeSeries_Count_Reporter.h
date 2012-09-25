@@ -13,89 +13,63 @@
 
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
+#include "boost/dynamic_bitset.hpp"
 
-
-
+typedef boost::dynamic_bitset<> bit;
 class ModelAnalyzer_abstract;
-class TimeLimits_Reporter;
-class PartLimits_Reporter;
-class TimePartLimits_Reporter;
 
-class TimeSeries_Count_Reporter {
+// NO LIMITS REPORTER
+class TS_NoLimits_Reporter {
 
 public:
-
-    TimeSeries_Count_Reporter(uint64_t& ID_rpar, int& type_rpar);
-   
-    ~TimeSeries_Count_Reporter();
-    int Get_Part_ID() const {return Part_ID;} 
-    int Get_TS_Type() const {return TS_Type;}
-    virtual void Report_Count(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& TSR_Model_rpar);
+    TS_NoLimits_Reporter(uint64_t ID_vpar, uint64_t TSRID_vpar, const ModelAnalyzer_abstract& TSR_Model_rpar);
+    TS_NoLimits_Reporter(uint64_t ID_vpar, uint64_t TSRID_vpar, double Time_Min_vpar, double Time_Max_vpar, 
+            const ModelAnalyzer_abstract& TSR_Model_rpar); 
+    ~TS_NoLimits_Reporter();
+    
+    uint64_t Get_Part_ID() const {return Part_ID;}
+    uint64_t Get_TSR_ID() const {return TSR_ID;} 
     void print_csv(const std::string& TSR_Filename);
-    
-    virtual double Get_TSReport_Limit_Min_Time() const { return EXIT_FAILURE;}
-    virtual double Get_TSReport_Limit_Max_Time() const { return EXIT_FAILURE;}
-    virtual void Reporting_Exit(const ModelAnalyzer_abstract& TSR_Model_rpar){EXIT_FAILURE;}
-protected:
-          
-    int TS_Type;
+    virtual void Report_Count(const double& Time_Global_Current_rpar);    
+    virtual void ReportRegion_Time(const double& Time_Global_Current_rpar, double TSReport_Limit) ;   
+    double Get_TSReport_Limit_Min_Time() const { return TSReport_Limit_Min_Time;}
+    double Get_TSReport_Limit_Max_Time() const { return TSReport_Limit_Max_Time;}    
+    protected:
+    bit Active_Reporting;
+    const ModelAnalyzer_abstract* Model_ref;         
     uint64_t Part_ID;  
-    bool Active_Reporting;
-    
+    uint64_t TSR_ID;
     double Time_Global_Current;
     double PartCounter_Current;    
     double PartCounter_LastTimeStep;
-    double Time_LastTimeStep;
-   
-    std::vector<std::vector<double> > ReportData;
-
-    double Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b);    
-    void TS_Report_Point(double ReportTime, double ReportPart);
-    void Store_Values(const ModelAnalyzer_abstract& TSR_Model_rpar);
-
-};
-//TIME LIMITS REPORTER
-class TimeLimits_Reporter : public TimeSeries_Count_Reporter
-{
-public:
-    TimeLimits_Reporter(uint64_t& ID_rpar, int& type_rpar, double& Time_Min_rpar, double& Time_Max_rpar);
-    
-    virtual void Report_Count(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& TSR_Model_rpar);
-    virtual double Get_TSReport_Limit_Min_Time() const { return TSReport_Limit_Min_Time;}
-    virtual double Get_TSReport_Limit_Max_Time() const { return TSReport_Limit_Max_Time;}
-    virtual void Reporting_Exit(const ModelAnalyzer_abstract& TSR_Model_rpar);
-    
-protected:
-    void ReportingRegion_Time(double TSReport_Limit);  
+    double Time_LastTimeStep;    
     double TSReport_Limit_Min_Time;
     double TSReport_Limit_Max_Time;
-
+    std::vector<std::vector<double> > ReportData;
+    
+    void TS_Report_Point(double ReportTime, double ReportPart);
+    void Fetch_Values();
+    double Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a,
+            double NextPoint_b, double LastPoint_b);  
 };
 
 // PART LIMITS REPORTER
-
-class PartLimits_Reporter : public TimeSeries_Count_Reporter
-{
+class TS_PartLimits_Reporter : public TS_NoLimits_Reporter {
 public:
-    PartLimits_Reporter(uint64_t& ID_rpar, int& type_rpar, double& Count_Min_rpar, double& Count_Max_rpar);
-    virtual void Report_Count(const double& Time_Global_Current_rpar, const ModelAnalyzer_abstract& TSR_Model_rpar);
+    TS_PartLimits_Reporter(uint64_t ID_vpar, uint64_t TSRID_vpar,
+            double Count_Min_vpar, double Count_Max_vpar,
+            const ModelAnalyzer_abstract& TSR_Model_rpar);
+    TS_PartLimits_Reporter(uint64_t ID_vpar, uint64_t TSRID_vpar,
+            double Time_Min_vpar, double Time_Max_vpar,
+            double Count_Min_vpar, double Count_Max_vpar,
+            const ModelAnalyzer_abstract& TSR_Model_rpar);
+    void Report_Count(const double& Time_Global_Current_rpar);
+    void ReportRegion_Time(const double& Time_Global_Current_rpar, double TSReport_Limit);
 protected:
-
     double TSReport_Limit_Min_Count;
     double TSReport_Limit_Max_Count;
-    void ReportingRegionPart_Enter();
-    void ReportingRegionPart_Exit(); 
+    void ReportingRegion_Count(double TSReport_Limit_a, double TSReport_Limit_b, bool active);
     bool Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar);
- 
-
-};
-
-class TimePartLimits_Reporter : 
-public TimeLimits_Reporter, public PartLimits_Reporter
-{
-public:
-protected:
-    
 };
 
 #endif	/* TIMESERIESCOUNTREPORTER_H */
