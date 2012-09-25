@@ -17,7 +17,7 @@ ODE_CVODE::ODE_CVODE() {
 ODE_CVODE::~ODE_CVODE() {
 }
 
-void ODE_CVODE::Initiate_CVODE(const char * input) {    
+void ODE_CVODE::Initialize(const char * input) {    
     std::ifstream file(input);
     if (file.fail()){
         std::cout << "Error, No File" << std::endl;
@@ -43,8 +43,7 @@ double ODE_CVODE::Get_Part_Counter_LastTimeStep(const uint64_t Part_ID) const {
     return PartCounter_LastTimeStep;
 }
 
-void ODE_CVODE::Initialize(const Evolvix_Parsed_Model&){
-    
+void ODE_CVODE::Initialize(const Evolvix_Parsed_Model&){   
 }
 void ODE_CVODE::Start(TimeSeries_Counts_Manager& TSM_rpar){
        
@@ -54,7 +53,7 @@ void ODE_CVODE::Start(TimeSeries_Counts_Manager& TSM_rpar){
         PartCounter_Current = partsv.at(i);
         Time_Global_LastTimeStep = timesv.at(i-1);
         PartCounter_LastTimeStep = partsv.at(i-1);
-        TSM_rpar.Report_All_Counts(Time_Global_Current, *this);
+        TSM_rpar.Report_All_Counts(Time_Global_Current);
 
     }
     

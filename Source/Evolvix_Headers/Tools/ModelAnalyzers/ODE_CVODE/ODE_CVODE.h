@@ -22,8 +22,7 @@ public:
     virtual ~ODE_CVODE();
     
     void Initiate_CVODE(const char * input);
-    void Iterate_CVODE(TimeSeries_Counts_Manager& TSM_rpar);
-    
+    void Initialize(const char * input);
     void Initialize(const Evolvix_Parsed_Model&);
     void Start(TimeSeries_Counts_Manager& TSM_rpar);
     void PrepareForPause();
