@@ -3,6 +3,13 @@
 # Loewe 2012-07-29 CMakeList.txt file for producing Evolvix_Library
 # Loewe 2012-08-05 adjusted name of Evolvix_Parsed_Model.h
 
+# Fix how CMake passes relative directories to the linker. see "cmake --help-policy CMP0015" for details.
+cmake_policy(SET CMP0015 NEW) 
+
+
+
+
+
 set(RootDir "../../../..") # Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
 
 # Make sure the compiler can find include files from our ANTLR library. 
@@ -35,7 +42,7 @@ set ( Evolvix_Parser_Library_sources
 ./MoveData_From_ANTLR_To_ModelParsed.cpp
 "${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/MoveData_From_ANTLR_To_ModelParsed.h"
 "${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/ANTLR_call_to_start_parsing.h"
-"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parsed_Model.h"
+"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
 )
 
 set(LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Libraries/Evolvix_Language/")

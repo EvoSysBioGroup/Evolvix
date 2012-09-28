@@ -3,6 +3,11 @@
 # Loewe 2012-07-29 CMakeList.txt file for producing the ANTLR 3.4 runtime library
 
 
+# Fix how CMake passes relative directories to the linker. see "cmake --help-policy CMP0015" for details.
+cmake_policy(SET CMP0015 NEW) 
+
+
+
 # Create a library called "ANTLR_v_3_4_C_Runtime_Library", which is needed
 # for using any ANTLR generated parser at runtime.
 # includes the source files specified below. 

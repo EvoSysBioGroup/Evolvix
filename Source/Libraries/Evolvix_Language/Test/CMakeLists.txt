@@ -1,6 +1,13 @@
 
 
 # Loewe 2012-08-05 CMakeList.txt file for producing the evolvix library - test files
+# Loewe 2012-09-27 Adjust to new
+
+
+# Fix how CMake passes relative directories to the linker. see "cmake --help-policy CMP0015" for details.
+cmake_policy(SET CMP0015 NEW) 
+
+
 
 
 cmake_minimum_required (VERSION 2.8) 
@@ -32,13 +39,17 @@ include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libant
 include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/") 
 
 # Make sure the compiler can find include files from our Boost library. 
-include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_50_0/") 
+include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_51_0/") 
 
 # include the main include files as well
-include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
-include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/") 
-include_directories ("${RootDir}/Source/Evolvix_Headers/") 
 include_directories (/usr/include/sys/) 
+include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
+include_directories ("${RootDir}/Source/") 
+
+# above is the new policy, below what I had in the code unitl Sept 2012
+#include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Parser/") 
+#include_directories ("${RootDir}/Source/Evolvix_Headers/") 
+
 
 
 

@@ -7,7 +7,7 @@
 //
 
 #include "MoveData_From_ANTLR_To_ModelParsed.h"
-#include "Evolvix_Parsed_Model.h"
+#include "Evolvix_Internal_Representation.h"
 
 
 // ultimately this needs to be in a better location, but I need to get started. 
@@ -16,7 +16,7 @@
 // 1) Whoever calls antlr needs to create a model object
 // 2) Pass a pointer to that model to antlr ??? how??? (or have antlr init code call a function that retunrs this pointer, but that would be global....?)
 // 3) Then pass on that pointer each time one of the functions below is called...
-Evolvix_Parsed_Model Evolvix_Model_Parsed_global;
+Evolvix_Internal_Representation Evolvix_Internal_Representation_global;
 
 
 // TODO: add our name spaces properly...
@@ -70,7 +70,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         // (A) define index
         const   EvolvixModel__LawsDefined_Container_type::index<EvolvixModel__Law_ID__tag>::type 
             &   EvolvixModel__Law_ID__index    
-            =   Evolvix_Model_Parsed_global.Laws.get<EvolvixModel__Law_ID__tag>();
+            =   Evolvix_Internal_Representation_global.Laws.get<EvolvixModel__Law_ID__tag>();
         
         // (B) define first element of container
         EvolvixModel__LawsDefined_Container_type::index<EvolvixModel__Law_ID__tag>::type::iterator
@@ -117,7 +117,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
         //
         pair< EvolvixModel__LawsDefined_Container_type::iterator, bool> Insert_Was_Successful =
-            Evolvix_Model_Parsed_global   .   Laws   .insert( 
+            Evolvix_Internal_Representation_global   .   Laws   .insert( 
                 EvolvixModel__LawDefined(
                                 Law_ID__New ,             
                                 Evolvix_Law_UserIndex___cstring_mod_ptr_rpar ,   
@@ -156,7 +156,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
                                     //    // build tag_index
                                     //    const ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type &
                                     //            Internal_ID_part_definition__tag_index  = 
-                                    //            eModel_parsed_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
+                                    //            eInternal_Representation_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
                                     //    
                                     //    ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
                                     //            Iterator_start_at_begin_lo = 
@@ -198,7 +198,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
                                     //    // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
                                     //    // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
                                     //    pair< ee_model_part_definition_MultIndex::iterator, bool> Insert_was_successful_loboo =
-                                    //    eModel_parsed_in_BOOST_singleton__go.part_definition.insert( 
+                                    //    eInternal_Representation_in_BOOST_singleton__go.part_definition.insert( 
                                     //              ee_model_part_definition(
                                     //                        count_instance_lolng   , // long Internal_ID_part_definition__volng , 
                                     //                        Model_partID_number__rpcha   , //   const std::string &Model_partID_number__vostr , 
@@ -435,7 +435,7 @@ int StoreInternally_Action_int (
     // build tag_index
     const ee_model_action_MultIndex::index<Internal_actionID__tag>::type &
             Model_actionID_number_Internal_actionID__tag_index  = 
-            eModel_parsed_in_BOOST_singleton__go.action.get<Internal_actionID__tag>(); 
+            eInternal_Representation_in_BOOST_singleton__go.action.get<Internal_actionID__tag>(); 
     
     ee_model_action_MultIndex::index<Internal_actionID__tag>::type::iterator 
         Iterator_start_at_begin_lo = 
@@ -481,7 +481,7 @@ int StoreInternally_Action_int (
     // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
     // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
     pair< ee_model_action_MultIndex::iterator, bool> Insert_was_successful_loboo =
-        eModel_parsed_in_BOOST_singleton__go.action.insert( 
+        eInternal_Representation_in_BOOST_singleton__go.action.insert( 
             ee_model_action ( 
                               count_instance_lolng , 
 
@@ -500,8 +500,8 @@ int StoreInternally_Action_int (
     
     if( Insert_was_successful_loboo.second == false ) { 
         // Do the following to replace
-        // eModel_parsed_in_BOOST_singleton__go.action.erase(  Insert_was_successful_loboo.first      ); 
-        // eModel_parsed_in_BOOST_singleton__go.action.insert( ee_model_action ( 333,"This is the ","replacement test" )   ); 
+        // eInternal_Representation_in_BOOST_singleton__go.action.erase(  Insert_was_successful_loboo.first      ); 
+        // eInternal_Representation_in_BOOST_singleton__go.action.insert( ee_model_action ( 333,"This is the ","replacement test" )   ); 
         
         cout    << "*** Warning: action internal: " << count_instance_lolng  << " number: " << Model_actionID_number_rpcha << " string: " << Model_actionID_string_rpcha      << " exists already.\n" ;
         return 1;
@@ -589,7 +589,7 @@ int  StoreInternally_Arc_PartInActionDefinedOnTheFly__int  (
             // build tag_index
         const ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type &
             Internal_ID_part_definition__tag_index  = 
-            eModel_parsed_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
+            eInternal_Representation_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
 
         ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
             Iterator_start_at_begin_lo = 
@@ -628,7 +628,7 @@ int  StoreInternally_Arc_PartInActionDefinedOnTheFly__int  (
         // build tag_index
         const ee_model_part_instance_local_MultIndex::index<Internal_ID_part_instance_local__tag>::type &
             Internal_ID_part_instance_local__tag_index  = 
-            eModel_parsed_in_BOOST_singleton__go.part_instance_local.get<Internal_ID_part_instance_local__tag>(); 
+            eInternal_Representation_in_BOOST_singleton__go.part_instance_local.get<Internal_ID_part_instance_local__tag>(); 
 
         ee_model_part_instance_local_MultIndex::index<Internal_ID_part_instance_local__tag>::type::iterator 
             Iterator_part_instance_local_start_at_begin_lo = 
@@ -714,7 +714,7 @@ int  StoreInternally_Arc_PartInActionDefinedOnTheFly__int  (
             // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
             // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
             pair< ee_model_part_instance_local_MultIndex::iterator, bool> Insert_was_successful_loboo =
-            eModel_parsed_in_BOOST_singleton__go.part_instance_local.insert( 
+            eInternal_Representation_in_BOOST_singleton__go.part_instance_local.insert( 
                     ee_model_part_instance_local(
                              count_part_instance_local_lolng , //  long Internal_ID_part_instance_local__volng , 
                              Internal_ID_part_definition__lolng , //  long Internal_ID_part_definition__volng , 
@@ -769,7 +769,7 @@ int  StoreInternally_Arc_PartInActionDefinedOnTheFly__int  (
         // build tag_index
         const ee_model_arc_MultIndex::index<Internal_arcID__tag>::type &
             Internal_arcID__tag_index  = 
-            eModel_parsed_in_BOOST_singleton__go.arc.get<Internal_arcID__tag>(); 
+            eInternal_Representation_in_BOOST_singleton__go.arc.get<Internal_arcID__tag>(); 
         
         ee_model_arc_MultIndex::index<Internal_arcID__tag>::type::iterator 
             Iterator_arcID_start_at_begin_lo = 
@@ -837,7 +837,7 @@ int  StoreInternally_Arc_PartInActionDefinedOnTheFly__int  (
             // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
             // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
             pair< ee_model_arc_MultIndex::iterator, bool> Insert_arc_was_successful_loboo =
-            eModel_parsed_in_BOOST_singleton__go.arc.insert( 
+            eInternal_Representation_in_BOOST_singleton__go.arc.insert( 
                     ee_model_arc(
                                  
                     count_arcID_instance_lolng ,        // long Internal_arcID__volng , 
@@ -909,7 +909,7 @@ int StoreInternally_part_instance_local__int (
     // build tag_index
     const ee_model_part_instance_local_MultIndex::index<Internal_ID_part_instance_local__tag>::type &
     Internal_ID_part_instance_local__tag_index  = 
-    eModel_parsed_in_BOOST_singleton__go.part_instance_local.get<Internal_ID_part_instance_local__tag>(); 
+    eInternal_Representation_in_BOOST_singleton__go.part_instance_local.get<Internal_ID_part_instance_local__tag>(); 
     
     ee_model_part_instance_local_MultIndex::index<Internal_ID_part_instance_local__tag>::type::iterator 
     Iterator_start_at_begin_lo = 
@@ -950,7 +950,7 @@ int StoreInternally_part_instance_local__int (
     // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
     // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
     pair< ee_model_part_instance_local_MultIndex::iterator, bool> Insert_was_successful_loboo =
-    eModel_parsed_in_BOOST_singleton__go.part_instance_local.insert( 
+    eInternal_Representation_in_BOOST_singleton__go.part_instance_local.insert( 
             ee_model_part_instance_local(
                     count_instance_lolng , //  long Internal_ID_part_instance_local__volng , 
                     Internal_ID_part_definition__volng , //  long Internal_ID_part_definition__volng , 
@@ -1000,7 +1000,7 @@ int StoreInternally_part_definition__int (
     // build tag_index
     const ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type &
             Internal_ID_part_definition__tag_index  = 
-            eModel_parsed_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
+            eInternal_Representation_in_BOOST_singleton__go.part_definition.get<Internal_ID_part_definition__tag>(); 
     
     ee_model_part_definition_MultIndex::index<Internal_ID_part_definition__tag>::type::iterator 
             Iterator_start_at_begin_lo = 
@@ -1041,7 +1041,7 @@ int StoreInternally_part_definition__int (
     // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
     // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
     pair< ee_model_part_definition_MultIndex::iterator, bool> Insert_was_successful_loboo =
-    eModel_parsed_in_BOOST_singleton__go.part_definition.insert( 
+    eInternal_Representation_in_BOOST_singleton__go.part_definition.insert( 
               ee_model_part_definition(
                         count_instance_lolng   , // long Internal_ID_part_definition__volng , 
                         Model_partID_number__rpcha   , //   const std::string &Model_partID_number__vostr , 

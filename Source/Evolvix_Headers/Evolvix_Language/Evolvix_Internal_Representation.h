@@ -1,13 +1,13 @@
  //
-//  Evolvix_Parsed_Model.h
+//  Evolvix_Internal_Representation.h
 //  
 //
 //  Created by Laurence Loewe on 2012-07-27.
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-#ifndef DEFINED_Evolvix_Parsed_Model
-#define DEFINED_Evolvix_Parsed_Model
+#ifndef DEFINED_Evolvix_Internal_Representation
+#define DEFINED_Evolvix_Internal_Representation
 
 #include <string>
 
@@ -1242,7 +1242,7 @@ typedef EvolvixModel__Links_Action_To_Part_Container_type::nth_index<2>::type Li
 
 // The following superstructure brings it all together and includes the complete model description
 
-struct Evolvix_Parsed_Model {
+struct Evolvix_Internal_Representation {
     EvolvixModel__LawsDefined_Container_type          Laws;
     EvolvixModel__Actions_Container_type              Actions;
     EvolvixModel__Parts_Container_type                Parts;
@@ -1253,9 +1253,9 @@ struct Evolvix_Parsed_Model {
 
 // test function that checks out if the internal representation behaves as it should
 // to make sure the parser will not introduce errors into the model.
-int Evolvix_Model_Parsed__TestFunction_global ();   
+int Evolvix_Internal_Representation__TestFunction_global ();   
 
 
 
-#endif // DEFINED_Evolvix_Parsed_Model
+#endif // DEFINED_Evolvix_Internal_Representation
 
