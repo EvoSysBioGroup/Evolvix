@@ -36,11 +36,11 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         virtual ~Simulator();
     
-        /** The purpose Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), Start() can be called.  Initialize() assumes that the Evolvix_Parsed_Model is error-free.
-        @param Evolvix_Parsed_Model_rpar of type const Evolvix_Parsed_Model&
-        @sa Evolvix_Parsed_Model
+        /** The purpose Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), Start() can be called.  Initialize() assumes that the Evolvix_Internal_Representation is error-free.
+        @param Evolvix_Internal_Representation_rpar of type const Evolvix_Internal_Representation&
+        @sa Evolvix_Internal_Representation
         */
-        virtual void Initialize(const Evolvix_Parsed_Model&);
+        virtual void Initialize(const Evolvix_Internal_Representation&);
     
         /** Start() carries out the sorting direct method with optional lazy updating.  The algorithm can be summarized in three steps.
             1) Determine which action occurs next
@@ -249,7 +249,7 @@ class Simulator : public ModelAnalyzer_abstract {
         
         /** Called by Initialize().  This method creates and adds all of the necessary Parts and adds their pointers to Parts_Container.  It also initializes all of their PartIDs and initial values of Count.  It does not yet handle lazy-update parts.
         @param EvolvixModel__Parts_Container_rpar The Boost multi-index container that stores all of the Parts created by the parser.
-        @sa Evolvix_Parsed_Model::EvolvixModel__Parts_Container
+        @sa Evolvix_Internal_Representation::EvolvixModel__Parts_Container
         @sa Part
         @sa Part::PartID
         @sa Part::Count
@@ -259,7 +259,7 @@ class Simulator : public ModelAnalyzer_abstract {
     
         /** Called by Initialize.  This method creates and adds all of the necessary Actions and adds their pointers to Actions_Container. It also initializes all of their ActionIDs, PropensityFunctions, PartsAffected_Containers, Stoichiometry_Containers, and DependentActions_ImmediateUpdate_ActionIDs_Containers.  
         @param EvolvixModel__Actions_Container_rpar The Boost multi-index container that stores all of the Actions created by the parser.
-        @sa Evolvix_Parsed_Model::EvolvixModel__Actions_Container
+        @sa Evolvix_Internal_Representation::EvolvixModel__Actions_Container
         @sa Action
         @sa Action::ActionID
         @sa Action::PropensityFunction
@@ -271,17 +271,17 @@ class Simulator : public ModelAnalyzer_abstract {
     
         /** Initializes Parts_Affected_Container and Stoichiometry_Container within the Action objects.
         @param EvolvixModel__Links_Action_To_Part_Container_rpar of type const EvolvixModel__Links_Action_To_Part_Container_type&.
-        @sa Evolvix_Parsed_Model::EvolvixModel__Links_Action_To_Part_Container
+        @sa Evolvix_Internal_Representation::EvolvixModel__Links_Action_To_Part_Container
         @sa Action
         @sa Action::Parts_Affected_Container
         @sa Action::Stoichiometry_Container
-        @sa Evolvix_Parsed_Model
+        @sa Evolvix_Internal_Representation
         */
         void Add_Links_Action_To_Part(const EvolvixModel__Links_Action_To_Part_Container_type&);
         
         /** Uses Parts_Affected within the SDM Action objects to determine the network of action dependencies.  Action "A" is dependent on Action "B" if when B occurs A's propensity changes.  Currently it is assumed them if B affects a part (uses or produces) and A any of the same parts, then A is dependent on B.
         @param EvolvixModel__Links_Action_To_Part_Container_rpar of type const EvolvixModel__Links_Action_To_Part_Container_type
-        @sa Evolvix_Parsed_Model::EvolvixModel__Links_Action_To_Part_Container
+        @sa Evolvix_Internal_Representation::EvolvixModel__Links_Action_To_Part_Container
         @sa Action
         @sa Action::Parts_Affected_Container
         @sa Action::DependentActions_ImmediateUpdate_Container
@@ -290,7 +290,7 @@ class Simulator : public ModelAnalyzer_abstract {
     
         /** For each action's propensity function, it links the variable names in the expression to part Counts.  The variable names must correspond to Part_UserName for some part in the system.
         @param EvolvixModel__Parts_Container_rpar of type const EvolvixModel__Pars_Container_type&
-        @sa Evolvix_Parsed_Model::EvolvixModel__Parts_Container
+        @sa Evolvix_Internal_Representation::EvolvixModel__Parts_Container
         @sa Action::PropensityFunction
         */
         void Setup_Propensity_Functions(const EvolvixModel__Parts_Container_type&);

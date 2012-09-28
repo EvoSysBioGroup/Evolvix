@@ -11,7 +11,6 @@
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager.hpp"
 #include <boost/test/included/unit_test.hpp>
 
-
 BOOST_AUTO_TEST_SUITE(DefaultConstructors_and_DefinedPropensityFunctions_Test_Suite)
 
 BOOST_AUTO_TEST_CASE(Simulator_Default_Constructor) {
@@ -45,7 +44,7 @@ BOOST_AUTO_TEST_CASE(Action_Default_Constructor) {
 }
 
 BOOST_AUTO_TEST_CASE(nCr_Function) {
-    //nCr(some_number, 0) does not work, but it shouldn't be enCounted
+    //nCr(some_number, 0) does not work, but it shouldn't be encountered
     
     BOOST_CHECK_EQUAL(0, nCr(0,1));
     BOOST_CHECK_EQUAL(1, nCr(1,1));
@@ -67,7 +66,7 @@ struct SDM_Initialize_Fixture {
         ~SDM_Initialize_Fixture() {}
     
         Simulator Sim;
-        Evolvix_Parsed_Model Parsed_Model;
+        Evolvix_Internal_Representation Parsed_Model;
 };
  
 BOOST_FIXTURE_TEST_SUITE(SDM_Initialize_Test_Suite, SDM_Initialize_Fixture)
@@ -84,7 +83,7 @@ BOOST_AUTO_TEST_CASE(OnePartActionLink) {
     //we test a positive stoichiometry sign in a different test
     EvolvixModel__Link_Action_To_Part link(0,0,0,-1,3);
     
-    Evolvix_Parsed_Model Parsed_Model;
+    Evolvix_Internal_Representation Parsed_Model;
     Parsed_Model.Parts.insert(part);
     Parsed_Model.Actions.insert(action);
     Parsed_Model.Links_Action_To_Part.insert(link);
@@ -333,7 +332,7 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     EvolvixModel__Links_Container.push_back(link31);
     
     //insert everything into the model
-    Evolvix_Parsed_Model Parsed_Model;
+    Evolvix_Internal_Representation Parsed_Model;
     
     for(uint64_t i = 0; i < EvolvixModel__Parts_Container.size(); i++) {
         Parsed_Model.Parts.insert(EvolvixModel__Parts_Container[i]);

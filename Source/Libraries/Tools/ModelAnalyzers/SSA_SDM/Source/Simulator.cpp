@@ -21,21 +21,21 @@ Simulator::~Simulator() {}
 
 //we assume that the PartIDs and ActionIDs are in the correct order (0...n) in their respective multi-index containers
 //not only are they in the correct order, starting with 0, the IDs must not skip numbers
-void Simulator::Initialize(const Evolvix_Parsed_Model& Evolvix_Parsed_Model_rpar) {
+void Simulator::Initialize(const Evolvix_Internal_Representation& Evolvix_Internal_Representation_rpar) {
     //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
-    Add_Parts(Evolvix_Parsed_Model_rpar.Parts);
+    Add_Parts(Evolvix_Internal_Representation_rpar.Parts);
     
     
     //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
-    Add_Actions(Evolvix_Parsed_Model_rpar.Actions);
+    Add_Actions(Evolvix_Internal_Representation_rpar.Actions);
     
     
     //initializes Parts_Affected_Container and Stoichiometry_Container within each Action
-    Add_Links_Action_To_Part(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
+    Add_Links_Action_To_Part(Evolvix_Internal_Representation_rpar.Links_Action_To_Part);
     
-    Determine_Dependencies(Evolvix_Parsed_Model_rpar.Links_Action_To_Part);
+    Determine_Dependencies(Evolvix_Internal_Representation_rpar.Links_Action_To_Part);
     
-    Setup_Propensity_Functions(Evolvix_Parsed_Model_rpar.Parts);
+    Setup_Propensity_Functions(Evolvix_Internal_Representation_rpar.Parts);
     
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
     for(uint64_t i = 0; i < Actions_Container.size(); i++) {
