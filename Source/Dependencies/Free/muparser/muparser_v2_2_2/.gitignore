@@ -1,0 +1,10 @@
+*.o.d
+Makefile
+bk-deps
+muparser.pc
+config.log
+config.status
+*.o
+*.dylib
+example1
+shared-ld-sh
