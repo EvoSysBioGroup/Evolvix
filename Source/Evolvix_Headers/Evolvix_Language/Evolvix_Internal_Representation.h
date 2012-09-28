@@ -10,6 +10,7 @@
 #define DEFINED_Evolvix_Internal_Representation
 
 #include <string>
+using namespace std;
 
 #include <boost/multi_index_container.hpp>
 #include <boost/multi_index/random_access_index.hpp>

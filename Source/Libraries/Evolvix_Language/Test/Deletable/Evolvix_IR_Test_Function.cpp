@@ -16,17 +16,17 @@ using namespace std;
 // External compilation units need to access this using the "external" keyword.
 //
 
-Evolvix_Model_Parsed_type Evolvix_Model_Parsed_global ;  
+external Evolvix_Internal_Representation Evolvix_IR ;  
 
-int Evolvix_Model_Parsed_type__Test_Function_global	( ) {
-    
-    // This function has some simple test/learning code for common perusal...
+int Evolvix_IR__Test_Function_glob	( ) {
+ 
+     // This function has some simple test/learning code for common perusal...
     
     
      
-    Evolvix_Model_Parsed_global.actions.insert( ee_model_action ( 23,"G","Gg" ) ) ; 
-    Evolvix_Model_Parsed_global.actions.insert( ee_model_action ( 25,"i","ii" ) ) ; 
-    Evolvix_Model_Parsed_global.actions.insert( ee_model_action ( 33,"jzy","Gg" ) ) ; 
+    Evolvix_IR.actions.insert( ee_model_action ( 23,"G","Gg" ) ) ; 
+    Evolvix_IR.actions.insert( ee_model_action ( 25,"i","ii" ) ) ; 
+    Evolvix_IR.actions.insert( ee_model_action ( 33,"jzy","Gg" ) ) ; 
     
     
     // How to check if the insert of a unique element worked or not (element will not be added if it was non-unique in any index)
@@ -34,12 +34,12 @@ int Evolvix_Model_Parsed_type__Test_Function_global	( ) {
     // and: http://stackoverflow.com/questions/3129409/multi-index-insert-failure-return-boost
     // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
     pair< ee_model_action_MultIndex::iterator, bool> Insert_was_successful_loboo =
-        Evolvix_Model_Parsed_global.actions.insert( ee_model_action ( 34,"jsd","Ggsd" ) ) ; 
+        Evolvix_IR.actions.insert( ee_model_action ( 34,"jsd","Ggsd" ) ) ; 
     
     if( Insert_was_successful_loboo.second == false ) { 
                     // Do the following to replace
-                    // Evolvix_Model_Parsed_global.actions.erase(  Insert_was_successful_loboo.first      ); 
-                    // Evolvix_Model_Parsed_global.actions.insert( ee_model_action ( 333,"This is the ","replacement test" )   ); 
+                    // Evolvix_IR.actions.erase(  Insert_was_successful_loboo.first      ); 
+                    // Evolvix_IR.actions.insert( ee_model_action ( 333,"This is the ","replacement test" )   ); 
         cout    << "insert did not work"   << Insert_was_successful_loboo.second      << "\n" ;
     } else {
         cout    << "insert worked"   << Insert_was_successful_loboo.second      << "\n" ;
@@ -53,20 +53,20 @@ int Evolvix_Model_Parsed_type__Test_Function_global	( ) {
     // set up index with simple index order is not very readable  
     // (but always possible; order is defined by sequence in template def of ee_model_action_MultIndex!)
     const ee_model_action_MultIndex::nth_index<0>::type 
-    &Model_actionID_number__index0           = Evolvix_Model_Parsed_global.actions.get<0>(); 
+    &Model_actionID_number__index0           = Evolvix_IR.actions.get<0>(); 
     const ee_model_action_MultIndex::nth_index<1>::type 
-    &Model_actionID_number__index1           = Evolvix_Model_Parsed_global.actions.get<1>(); 
+    &Model_actionID_number__index1           = Evolvix_IR.actions.get<1>(); 
     const ee_model_action_MultIndex::nth_index<2>::type 
-    &Model_actionID_number__index2           = Evolvix_Model_Parsed_global.actions.get<2>(); 
+    &Model_actionID_number__index2           = Evolvix_IR.actions.get<2>(); 
     
     // use the following more readable alternative
     // set up index with tags is much more readable  (the tags need to be defined in template ee_model_action_MultIndex!)
     const ee_model_action_MultIndex::index<Internal_actionID__tag>::type 
-    &Model_actionID_number_Internal_actionID__tag_index            = Evolvix_Model_Parsed_global.actions.get<Internal_actionID__tag>(); 
+    &Model_actionID_number_Internal_actionID__tag_index            = Evolvix_IR.actions.get<Internal_actionID__tag>(); 
     const ee_model_action_MultIndex::index<Model_actionID_number__tag>::type 
-    &Model_actionID_number_Model_actionID_number__tag_index        = Evolvix_Model_Parsed_global.actions.get<Model_actionID_number__tag>(); 
+    &Model_actionID_number_Model_actionID_number__tag_index        = Evolvix_IR.actions.get<Model_actionID_number__tag>(); 
     const ee_model_action_MultIndex::index<Model_actionID_string__tag>::type 
-    &Model_actionID_number_Model_actionID_string__tag_index        = Evolvix_Model_Parsed_global.actions.get<Model_actionID_string__tag>(); 
+    &Model_actionID_number_Model_actionID_string__tag_index        = Evolvix_IR.actions.get<Model_actionID_string__tag>(); 
     
     
     
@@ -85,7 +85,7 @@ int Evolvix_Model_Parsed_type__Test_Function_global	( ) {
     
 
     // give a list of all elements ordered according to an index    
-    const ee_model_action_MultIndex::index<Internal_actionID__tag>::type &ordered_index = Evolvix_Model_Parsed_global.action.get<Internal_actionID__tag>(); 
+    const ee_model_action_MultIndex::index<Internal_actionID__tag>::type &ordered_index = Evolvix_IR.action.get<Internal_actionID__tag>(); 
     ee_model_action_MultIndex::index<Internal_actionID__tag>::type::iterator lower = ordered_index.lower_bound(20); 
     ee_model_action_MultIndex::index<Internal_actionID__tag>::type::iterator upper = ordered_index.upper_bound(40); 
     for (; lower != upper; ++lower) {

@@ -1,7 +1,7 @@
 
 
 # Loewe 2012-08-05 CMakeList.txt file for producing the evolvix library - test files
-# Loewe 2012-09-27 Adjust to new
+# Loewe 2012-09-27 Adjust to new cmake...
 
 
 # Fix how CMake passes relative directories to the linker. see "cmake --help-policy CMP0015" for details.
@@ -59,7 +59,9 @@ include_directories ("${RootDir}/Source/")
 # define set of sources
 set ( Evolvix_Parser_Library_test_sources 
 ./main.cpp
-./Evolvix_Model_Parsed.cpp
+./Deletable/Evolvix_IR_Test_Function.cpp
+../../../Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_Internal_Representation_Generate_ODEs.h
+../../../Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.h 
 )
 
 # ../Evolvix_Parser//ANTLR/output/Evolvix_LanguageParser.h

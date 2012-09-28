@@ -1,13 +1,13 @@
 //
-//  ANTLR_call_to_start_parsing.h
+//  Evolvix_File_Initial_Parsing.h
 //  Simulator007
 //
 //  Created by Laurence Loewe on 4/17/11.
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-#ifndef	DEFINED_ANTLR_CALL_TO_START_PARSING_H
-#define  DEFINED_ANTLR_CALL_TO_START_PARSING_H
+#ifndef	DEFINED_Evolvix_File_Initial_Parsing_glob_H
+#define  DEFINED_Evolvix_File_Initial_Parsing_glob_H
 
 
 #ifdef __cplusplus
@@ -27,9 +27,8 @@ extern "C" {
 int ANTLR3_CDECL
 
 
-// ANTLR_call_to_start_parsing_glo
-ParseModelDescriptionFile_g_funct_int	(char Filename_racha[] ) ; // default should be == NULL
-
+// ANTLR_call_to_start_parsing
+Evolvix_File_Initial_Parsing_glob (char Filename_racha[] ) ; // default should be == NULL
 
 
 
@@ -38,4 +37,4 @@ ParseModelDescriptionFile_g_funct_int	(char Filename_racha[] ) ; // default shou
 }
 #endif
 
-#endif	//_ANTLR_CALL_TO_START_PARSING_H
+#endif	//DEFINED_Evolvix_File_Initial_Parsing_glob_H

@@ -27,22 +27,33 @@ link_directories ("${RootDir}/Build/Dependencies/ANTLR")
 include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_51_0/") 
 
 # include the main include files as well
-include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
-include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/") 
-include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Language/") 
+
+include_directories ("${RootDir}/Source/") 
+
+	#include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
+	#include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/") 
+	#include_directories ("${RootDir}/Source/Evolvix_Headers/Evolvix_Language/") 
 
 ## add headers below to make CMake add headers to projects.
 # define set of sources
 set ( Evolvix_Parser_Library_sources 
+
 ./ANTLR/output/Evolvix_LanguageParser.h
 ./ANTLR/output/Evolvix_LanguageParser.c
+
 ./ANTLR/output/Evolvix_LanguageLexer.h
 ./ANTLR/output/Evolvix_LanguageLexer.c
-./ANTLR_call_to_start_parsing.c
-./MoveData_From_ANTLR_To_ModelParsed.cpp
-"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/MoveData_From_ANTLR_To_ModelParsed.h"
-"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/ANTLR_call_to_start_parsing.h"
+
+"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.h"
+./Evolvix_File_Initial_Parsing.c
+
+"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.h"
+./Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.cpp
+
+
 "${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
+
+
 )
 
 set(LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Libraries/Evolvix_Language/")

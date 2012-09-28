@@ -1,13 +1,12 @@
 //
-//  parser-calling-code.c
+//  Evolvix_File_Initial_Parsing.c
 //  Simulator007
 //
 //  Created by Laurence Loewe on 4/17/11.
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-//#include "parser-calling-code.h"
-#include "ANTLR_call_to_start_parsing.h"
+ #include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
 
 
 
@@ -59,7 +58,7 @@
 // Main entry point for this example
 //
 int ANTLR3_CDECL
-ParseModelDescriptionFile_g_funct_int	(char Filename_racha[] )
+Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
 {
     // Now we declare the ANTLR related local variables we need.
     // Note that unless you are convinced you will never need thread safe

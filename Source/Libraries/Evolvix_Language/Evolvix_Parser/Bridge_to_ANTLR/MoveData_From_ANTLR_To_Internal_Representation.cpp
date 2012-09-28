@@ -1,22 +1,20 @@
 //
-//  move_parsed_data_to_cpp.cpp
+//  MoveData_From_ANTLR_To_Internal_Representation.cpp
 //  Simulator007
 //
 //  Created by Laurence Loewe on 4/21/11.
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-#include "MoveData_From_ANTLR_To_ModelParsed.h"
-#include "Evolvix_Internal_Representation.h"
-
-
-// ultimately this needs to be in a better location, but I need to get started. 
+#include "Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.h"
+#include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
+ // ultimately this needs to be in a better location, but I need to get started. 
 //           was       extern eModel_parsed_in_BOOST    eModel_parsed_in_BOOST_singleton__go ;  
 // cleaner solution:
 // 1) Whoever calls antlr needs to create a model object
 // 2) Pass a pointer to that model to antlr ??? how??? (or have antlr init code call a function that retunrs this pointer, but that would be global....?)
 // 3) Then pass on that pointer each time one of the functions below is called...
-Evolvix_Internal_Representation Evolvix_Internal_Representation_global;
+Evolvix_Internal_Representation     Evolvix_IR;
 
 
 // TODO: add our name spaces properly...
@@ -70,7 +68,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         // (A) define index
         const   EvolvixModel__LawsDefined_Container_type::index<EvolvixModel__Law_ID__tag>::type 
             &   EvolvixModel__Law_ID__index    
-            =   Evolvix_Internal_Representation_global.Laws.get<EvolvixModel__Law_ID__tag>();
+            =   Evolvix_IR.Laws.get<EvolvixModel__Law_ID__tag>();
         
         // (B) define first element of container
         EvolvixModel__LawsDefined_Container_type::index<EvolvixModel__Law_ID__tag>::type::iterator
@@ -117,7 +115,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         // pointing to http://www.boost.org/doc/libs/1_36_0/libs/multi_index/doc/reference/seq_indices.html#modifiers
         //
         pair< EvolvixModel__LawsDefined_Container_type::iterator, bool> Insert_Was_Successful =
-            Evolvix_Internal_Representation_global   .   Laws   .insert( 
+            Evolvix_IR   .   Laws   .insert( 
                 EvolvixModel__LawDefined(
                                 Law_ID__New ,             
                                 Evolvix_Law_UserIndex___cstring_mod_ptr_rpar ,   
