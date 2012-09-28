@@ -13,44 +13,39 @@ cmake_policy(SET CMP0015 NEW)
 
 
 # Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
-set(Root_Dir "${CMAKE_CURRENT_SOURCE_DIR}/../../../../..")
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Libraries/Evolvix_Language/")
+set(Root_Dir "${CMAKE_CURRENT_SOURCE_DIR}/../../../..")
+#set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+#set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+#set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Libraries/Evolvix_Language/")
 #file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/")
 
 
+# include the main include files as well
+include_directories ("${Root_Dir}/Source/")
 
-# Make sure the compiler can find include files from our ANTLR library. 
-include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/") 
-include_directories ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/") 
+
+# Make sure the compiler can find include files from the ANTLR C library as well as antlr3config.h  
+include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/") 
+include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/") 
+include_directories (/usr/include/sys/) 
+
+
+# include ANTLR output
+include_directories ("${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
+
+
+# Make sure the compiler can find include files from our Boost library. 
+include_directories ("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_51_0/") 
+
 
 
 
 # call the CMake file for the ANTLR runtime
-add_subdirectory ("${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/" )   # "ANTLR_C_Library"
+add_subdirectory ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/" "ANTLR_C_Library" )  
 
 # Make sure the linker can find the ANTLR library once it is built. 
-link_directories ("${RootDir}/Build/Dependencies/ANTLR") 
+link_directories ("${Root_Dir}/Build/Dependencies/ANTLR") 
 
-
-# Make sure the compiler can find include files from our Boost library. 
-include_directories ("${RootDir}/Source/Dependencies/Free/boost/boost_1_51_0/") 
-
-# include the main include files as well
-include_directories ("${RootDir}/Source/")
-
-# include ANTLR output
-include_directories ("${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
-
-
-
-
-
-# Make sure the compiler can find include files from the ANTLR C library as well as antlr3config.h  
-include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/*.h") 
-include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/*.h") 
-include_directories (/usr/include/sys/) 
 
 
 
@@ -63,20 +58,20 @@ include_directories (/usr/include/sys/)
 # No GLOB on this occasion; there are only few files.
 set ( Evolvix_Parser_Library_sources 
 
-"${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageParser.h"
-"${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageParser.c"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageParser.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageParser.c"
 
-"${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.h"
-"${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.c"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.c"
 
-"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.h"
-"${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.c"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.c"
 
-"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.h"
-"${RootDir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.cpp"
 
 
-"${RootDir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
 
 )
 

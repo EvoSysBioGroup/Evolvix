@@ -9,7 +9,7 @@ cmake_policy(SET CMP0015 NEW)
 
 cmake_minimum_required (VERSION 2.8) 
 
-set(Root_Dir "${CMAKE_CURRENT_SOURCE_DIR}/../../../../..")
+set(Root_Dir "${CMAKE_CURRENT_SOURCE_DIR}/../../../..")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
@@ -30,12 +30,6 @@ project (Evolvix_Parser_Library_test)
 # find_package(stdlibs REQUIRED)
 
 
-# Recurse into the specified subdirectories. This does not actually 
-# cause another cmake executable to run. The same process will walk through 
-# the project's entire directory structure. 
-add_subdirectory ("${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser")   # "Evolvix_Parser"
-
-
 
 include_directories("${Root_Dir}/Source/")  # this is for all Evolvix headers
 
@@ -50,6 +44,12 @@ include_directories ("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_51_0/")
 # include the main include files as well
 include_directories (/usr/include/sys/)  # Kurt and LL think that this was what Seth did to fix some issue with the ANTLR and Mac and C.. around end Aug 2012
 include_directories ("${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/") 
+
+
+# Recurse into the specified subdirectories. This does not actually 
+# cause another cmake executable to run. The same process will walk through 
+# the project's entire directory structure. 
+add_subdirectory ("${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser" "Evolvix_Parser" )   
 
 
 
