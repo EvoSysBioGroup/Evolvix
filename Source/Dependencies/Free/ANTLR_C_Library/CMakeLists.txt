@@ -6,6 +6,14 @@
 # Fix how CMake passes relative directories to the linker. see "cmake --help-policy CMP0015" for details.
 cmake_policy(SET CMP0015 NEW) 
 
+cmake_minimum_required (VERSION 2.8) 
+
+set(Root_Dir "${CMAKE_CURRENT_SOURCE_DIR}/../../../../..")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Dependencies/ANTLR")   
+#file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/")
+
 
 
 # Create a library called "ANTLR_v_3_4_C_Runtime_Library", which is needed
@@ -13,18 +21,14 @@ cmake_policy(SET CMP0015 NEW)
 # includes the source files specified below. 
 
 
-set(RootDir "../../../..") # Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
 
-# Not needed now ?
-# set(LibraryBasePath "${RootDir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4") 
-# The extension is already found. Any number of sources could be listed here. 
-
+#Gather all the header files for the ANTLR library
+file(GLOB ANTLR_Config_Headers "${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/*.h")
+file(GLOB ANTLR_Core_Headers "${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/*.h")
 
 
-
-# define set of sources relative to CMakeList.txt file
-set ( ANTLR_C_runtime_sources 
-./libantlr3c-3.4/src/antlr3baserecognizer.c./libantlr3c-3.4/src/antlr3basetree.c./libantlr3c-3.4/src/antlr3basetreeadaptor.c./libantlr3c-3.4/src/antlr3bitset.c./libantlr3c-3.4/src/antlr3collections.c./libantlr3c-3.4/src/antlr3commontoken.c./libantlr3c-3.4/src/antlr3commontree.c./libantlr3c-3.4/src/antlr3commontreeadaptor.c./libantlr3c-3.4/src/antlr3commontreenodestream.c./libantlr3c-3.4/src/antlr3convertutf.c./libantlr3c-3.4/src/antlr3cyclicdfa.c./libantlr3c-3.4/src/antlr3debughandlers.c./libantlr3c-3.4/src/antlr3encodings.c./libantlr3c-3.4/src/antlr3exception.c./libantlr3c-3.4/src/antlr3filestream.c./libantlr3c-3.4/src/antlr3inputstream.c./libantlr3c-3.4/src/antlr3intstream.c./libantlr3c-3.4/src/antlr3lexer.c./libantlr3c-3.4/src/antlr3parser.c./libantlr3c-3.4/src/antlr3rewritestreams.c./libantlr3c-3.4/src/antlr3string.c./libantlr3c-3.4/src/antlr3tokenstream.c./libantlr3c-3.4/src/antlr3treeparser.c)
+#Gather all the .cpp files for the ANTLR Library
+file(GLOB ANTLR_FILES "${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/src/*.c")
 
 
 # Make sure the compiler can find include files from the ANTLR C library as well as antlr3config.h  
@@ -33,9 +37,16 @@ include_directories (./libantlr3c-3.4/)
 include_directories (/usr/include/sys/) 
 
 
-set(LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Dependencies/ANTLR")
-add_library ( ANTLR_v_3_4_C_Runtime_Library STATIC ${ANTLR_C_runtime_sources} )
+
+
+#Construct the library
+add_library(ANTLR_v_3_4_C_Runtime_Library STATIC 
+    ${ANTLR_Config_Headers} 
+	${ANTLR_Core_Headers} 
+	${ANTLR_FILES} 
+)
 
 
 
-##old add_library ("${RootDir}/Build/Dependencies/ANTLR"  ${ANTLR_C_runtime_sources} )
+
+
