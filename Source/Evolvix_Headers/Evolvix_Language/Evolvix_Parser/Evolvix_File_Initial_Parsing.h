@@ -20,8 +20,7 @@ extern "C" {
 // 2. calls the code that parses everything into internal memory
 // 3. destructs all parsing structures (No longer needed). 
 //
-#include    "antlr3.h"
-
+#include "../../../Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/antlr3.h"
 
 
 int ANTLR3_CDECL

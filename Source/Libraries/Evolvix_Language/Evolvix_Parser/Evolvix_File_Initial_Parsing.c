@@ -6,7 +6,7 @@
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
- #include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
+// #include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
 
 
 
@@ -49,11 +49,10 @@
 // multiple times) and your own project related header files. Use <> to include and
 // -I on the compile line (which vs2005 now handles, where vs2003 did not).
 //
-#include    "Evolvix_LanguageParser.h"
-#include    "Evolvix_LanguageLexer.h"
+#include    "Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.h"
+#include    "Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageParser.h"
 #include    "antlr3.h"
 #include    <stdio.h>
-
 
 // Main entry point for this example
 //
