@@ -38,6 +38,6 @@ if(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
 
 	add_executable(SDM_Test "./Test/SDM_Test.cpp")
 	target_link_libraries(SDM_Test Sorting_Direct_Method)
-	target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.dylib")
+	target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.a")
 
 endif(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
