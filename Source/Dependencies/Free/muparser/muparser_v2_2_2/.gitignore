@@ -5,6 +5,6 @@ muparser.pc
 config.log
 config.status
 *.o
-*.dylib
+lib/*
 example1
 shared-ld-sh

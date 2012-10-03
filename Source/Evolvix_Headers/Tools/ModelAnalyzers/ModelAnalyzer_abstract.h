@@ -38,10 +38,10 @@ class ModelAnalyzer_abstract {
         /** The purpose of Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), the 
             specific results generators are ready to start generating results.  Any errors enCounted during 
             setup must be written to a log and the user should be told where to find information about the errors.
-         @param Evolvix_Parsed_Model_rpar An Evolvix_Parsed_Model object that was constructed by the parser.
-         @sa Evolvix_Parsed_Model
+         @param Evolvix_Internal_Representation_rpar An Evolvix_Internal_Representation object that was constructed by the parser.
+         @sa Evolvix_Internal_Representation
          */
-        virtual void Initialize(const Evolvix_Parsed_Model&) = 0;
+        virtual void Initialize(const Evolvix_Internal_Representation&) = 0;
  
         /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to 
             pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After 
