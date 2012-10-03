@@ -14,10 +14,9 @@ cmake_policy(SET CMP0015 NEW)
 
 # Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
 set(Root_Dir "${CMAKE_CURRENT_SOURCE_DIR}/../../../..")
-#set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-#set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-#set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${RootDir}/Build/Libraries/Evolvix_Language/")
-#file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 
 
 # include the main include files as well
@@ -27,7 +26,7 @@ include_directories ("${Root_Dir}/Source/")
 # Make sure the compiler can find include files from the ANTLR C library as well as antlr3config.h  
 include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/") 
 include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/") 
-include_directories (/usr/include/sys/) 
+#include_directories (/usr/include/sys/) 
 
 
 # include ANTLR output

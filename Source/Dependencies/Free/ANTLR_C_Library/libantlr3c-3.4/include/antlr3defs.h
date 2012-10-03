@@ -326,7 +326,11 @@ typedef struct sockaddr		ANTLR3_SOCKADDRC, * pANTLR3_SOCKADDRC;	// Type used for
 
 
 #ifdef	HAVE_MALLOC_H
+# ifndef  __APPLE__
 #  include    <malloc.h>
+# else
+#  include     <malloc/malloc.h>
+# endif
 #else
 # ifdef	HAVE_SYS_MALLOC_H
 #  include   <sys/malloc.h>

@@ -1,23 +1,46 @@
 #!/bin/bash
 
-#Determine if the dependency directories (e.g. muParser and ANTLR) should be cleaned based on whether or not the proper argument was passed to the script
-CLEAN_DEPENDENCIES=false;
+#Ask the user if they want to clean the dependencies
+echo -e "\nFor default behavior, press 'return'.\n\nIf you want to clean the dependencies (e.g. muParser and ANTLR) before building them, then type 'clean' and press 'return'.\n"
 
-if [ "$1" == "clean" ]
+read user_input
+
+if [ "$user_input" == "clean" ]
 then
-	echo -e "\nThe dependency builds will be cleaned.\n"
-	CLEAN_DEPENDENCIES=true	
-elif [ ! -z "$1" ]
-then
-	echo -e "\nThe argument is invalid.\n"
-	exit 0
+	CLEAN_DEPENDENCIES=true
+	echo -e "\nYou chose to clean the dependencies.\n"
 else
-	echo -e "\nThe dependencies will not be cleaned, so they will only be built if the libraries are not detected.\n"
+	CLEAN_DEPENDENCIES=false
+	echo -e "You chose the default behavior.\n"
 fi
+echo -e "-----------------------------------------------------------------"
+
+#Ask the user what kind of CMake output they would like (e.g. Xcode projects or makefiles)
+echo -e "\nThese are the choices for the final CMake output:\n"
+cmake > CMakeTerminalOutput.txt
+
+while read line
+do 
+	if [ "$line" == Generators ]
+	then
+		read line
+		read line
+		while read line
+		do
+			echo "$line"
+		done
+	fi
+done < CMakeTerminalOutput.txt
+rm CMakeTerminalOutput.txt
+echo -e "\nTo choose on of the generators listed above, type 'GENERATOR_NAME' and then press 'return'.\n"
+
+read GENERATOR_NAME
+
+echo -e "\n-----------------------------------------------------------------\n"
 
 #Store the full path to the Evolvix-working directory
 #need to add code to make sure that the script is running from the right spot
-ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 
 #Now we build all of the external dependencies
 
@@ -45,7 +68,7 @@ fi
 #Check if muParser is already built.  If not, then we build it.
 if [ ! -f lib/libmuparser.a ]
 then
-	echo -e "Cleaning and building muParser...\n"
+	echo -e "\nCleaning and building muParser...\n"
 	./configure --enable-shared=no --enable-debug=no --enable-samples=no
 	make
 else
@@ -135,12 +158,11 @@ mkdir TimeSeries_Counts_Manager
 echo -e "Running CMake for SSA_SDM...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM
 #later I will add the option of specifying different types of projects
-cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G Xcode
-
+cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_NAME"
 #Run CMake for Evolvix_Parser
 echo -e "\nRunning CMake for Evolvix_Parser...\n"
 cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_Parser
-cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G Xcode
+cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATOR_NAME"
 
 
 echo -e "\nDone.\n"
