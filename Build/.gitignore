@@ -1,7 +1,0 @@
-
-# ignore everything 
-*
-
-# exception: _Readme.txt
-!.gitignore
-!_Readme.txt

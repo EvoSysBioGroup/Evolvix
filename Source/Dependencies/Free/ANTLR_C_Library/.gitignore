@@ -1,0 +1,12 @@
+*.Plo
+*.o
+*.a
+*.dylib
+*.la
+*.lai
+Makefile
+*.lo
+config.log
+config.status
+libtool
+stamp-h1

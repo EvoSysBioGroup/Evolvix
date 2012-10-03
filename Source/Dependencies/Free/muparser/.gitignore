@@ -1,10 +1,10 @@
 *.o.d
+*.o
 Makefile
 bk-deps
-muparser.pc
+*.pc
 config.log
 config.status
-*.o
-lib/*
+libmuparser.a
 example1
 shared-ld-sh
