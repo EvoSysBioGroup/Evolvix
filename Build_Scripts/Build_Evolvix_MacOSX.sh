@@ -101,57 +101,40 @@ else
 fi
 
 #Finally we start on the Evolvix CMakeLists.txt files for making the IDE projects
-echo -e "Running CMake...\n"
+cd ${ROOT_DIR}
+
+# Check if the Build directory exists, make it if it doesn't, then cd into it.
+[ -d Build ] || mkdir Build
+cd Build
+
 #Clean the build folder, then make the directory structure
-cd ${ROOT_DIR}/Build
 rm -rf *
-mkdir Libraries
+
+mkdir -p Libraries/Evolvix_Language/Evolvix_Parser
+
+mkdir -p Libraries/Shared/Calculator
+mkdir -p Libraries/Shared/Console
+mkdir -p Libraries/Shared/Debug
+mkdir -p Libraries/Shared/Display_Interface
+mkdir -p Libraries/Shared/Errors
+mkdir -p Libraries/Shared/Files
+mkdir -p Libraries/Shared/HDF5
+mkdir -p Libraries/Shared/ParameterSpace
+mkdir -p Libraries/Shared/Threading
+
+mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE
+mkdir -p Libraries/Tools/ModelAnalyzers/SSA_CNRM
+mkdir -p Libraries/Tools/ModelAnalyzers/SSA_SDM
+
+mkdir -p Libraries/Tools/ObservationManagers/ObservationManagers_TimeSeries
+
+mkdir -p Libraries/Tools/ODE/CVODES
+
+mkdir -p Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager
+
+mkdir -p Libraries/Tools/SnapshotFilters
+
 mkdir Worker
-
-cd Libraries
-mkdir Evolvix_Language
-mkdir Shared
-mkdir Tools
-
-cd Evolvix_Language
-mkdir Evolvix_Parser
-cd ..
-
-cd Shared
-mkdir Calculator
-mkdir Console
-mkdir Debug
-mkdir Display_Interface
-mkdir Errors
-mkdir Files
-mkdir HDF5
-mkdir ParameterSpace
-mkdir Threading
-cd ..
-
-cd Tools
-mkdir ModelAnalyzers
-mkdir ObservationManagers
-mkdir ODE
-mkdir SnapshotFilters
-mkdir TimeSeriesFilters
-
-cd ModelAnalyzers
-mkdir ODE_CVODE
-mkdir SSA_CNRM
-mkdir SSA_SDM
-cd ..
-
-cd ObservationManagers
-mkdir ObservationManagers_TimeSeries
-cd ..
-
-cd ODE
-mkdir CVODES
-cd ..
-
-cd TimeSeriesFilters
-mkdir TimeSeries_Counts_Manager
 
 
 #Run CMake for SSA_SDM
