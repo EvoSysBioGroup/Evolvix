@@ -1,0 +1,1 @@
+These build scripts can clean and build all of the Evolvix dependencies and run CMake for all of the Evolvix projects.  The script walks the user through the basic options for building all of Evolvix,

@@ -102,9 +102,17 @@ fi
 
 #Finally we start on the Evolvix CMakeLists.txt files for making the IDE projects
 echo -e "Running CMake...\n"
-#Clean the build folder, then make the directory structure
-cd ${ROOT_DIR}/Build
-rm -rf *
+#Create or clean the build folder, then make the directory structure
+if [ -d Build ]
+then
+    cd ${ROOT_DIR}/Build
+    rm -rf *
+else
+    cd ${ROOT_DIR}
+    mkdir Build
+    cd Build
+fi
+
 mkdir Libraries
 mkdir Worker
 
