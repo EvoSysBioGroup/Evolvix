@@ -39,6 +39,7 @@ template <class T> struct TSR_Sorting_Active : binary_function <T,T,bool> {
 };
 
 typedef boost::shared_ptr<TS_NoLimits_Reporter> TSR_ptr;
+typedef boost::shared_ptr<std::ofstream> TS_container;
 typedef boost::heap::fibonacci_heap< TSR_ptr,
 boost::heap::compare<TSR_Sorting_Inactive<TSR_ptr> > > TSR_Inactive_heap;
 typedef boost::heap::fibonacci_heap< TSR_ptr,
@@ -46,19 +47,19 @@ boost::heap::compare<TSR_Sorting_Active<TSR_ptr> > > TSR_Active_heap;
    
 class TimeSeries_Counts_Manager {
 public:
-     TimeSeries_Counts_Manager(const ModelAnalyzer_abstract& Model_rpar, TSR_set& TSR_rpar);
+     TimeSeries_Counts_Manager(const ModelAnalyzer_abstract& Model_rpar, TS_set& TSR_rpar);
+     TimeSeries_Counts_Manager(const ModelAnalyzer_abstract& Model_rpar);
     ~TimeSeries_Counts_Manager();
-    void Report_All_Counts(const double& Time_Global_Current_rpar);
-    void Print_Results();
+    void Report_Requested_Counts(const double& Time_Global_Current_rpar);
+  //  double Get_Part_Count(const uint64_t Part_ID_vpar, int Data_Type);
+    void Print_Result(uint64_t TS_ID_vpar, double& ReportTime_rpar, double& ReportCount_rpar);
 private:
-    std::list<TSR_ptr> TSR;
-    std::list<TSR_ptr> TSR_No_Time_Limits_ptr;
-    std::list<TSR_ptr> TSR_Time_print_ptr;
+    const ModelAnalyzer_abstract* Model_ref;
+    std::vector<TS_container> TS_Files;
     TSR_Inactive_heap TSR_Time_Inactive_heap;
     TSR_Active_heap TSR_Time_Active_heap;
-
-    void Report_Active_TimeSeries(const double& Time_Global_Current_rpar);
-    void Check_Active_TimeSeries(const double& Time_Global_Current_rpar);
+    
+    std::string Name_File(uint64_t TS_ID_vpar, uint64_t Part_ID_vpar);
 };
 
 #endif	/* TIMESERIES_MANAGER_H */

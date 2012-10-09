@@ -31,24 +31,17 @@ public:
     void Set_Time_Current(const double value) {Time_Global_Current = value;}    
     double Get_Progress() const {return 0;}
     double Get_Time_Current() const {return Time_Global_Current;}
-    double Get_Time_LastTimeStep() const {return Time_Global_LastTimeStep;}
+    double Get_Time_PreviousTimeStep() const {return Time_Global_LastTimeStep;}
+    double Get_Part_Count(const uint64_t Part_ID_vpar) const ;
+    double Get_Part_Count_PreviousTimeStep(const uint64_t Part_ID_vpar) const;
     double Get_Time_Stop()const {return 0;}   
-    double Get_Part_Counter(const uint64_t Part_ID) const ;
-    double Get_Part_Counter_LastTimeStep(const uint64_t Part_ID) const;
-    
- 
-    std::vector<double>timesv;
-    std::vector<double>partsv;
+
     
 private:
-    
+    int Time_Step;
     double Time_Global_Current;
-    double PartCounter_Current;
-    double PartCounter_LastTimeStep;
     double Time_Global_LastTimeStep;
-
-
-    
+    std::vector<std::vector<double> > Data_container;
 
 };
 
