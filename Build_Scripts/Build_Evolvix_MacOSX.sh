@@ -32,14 +32,14 @@ do
 	fi
 done < CMakeTerminalOutput.txt
 rm CMakeTerminalOutput.txt
-echo -e "\nTo choose one of the generators listed above, type the corresponding 'GENERATOR_NAME' and then press 'return'. If you want to choose XCode, just type return.\n"
+echo -e "\nTo choose one of the generators listed above, type the corresponding 'GENERATOR_NAME' and then press 'return'. If you want to choose Xcode, just type return.\n"
 
 read GENERATOR_NAME
 
 if [ "$GENERATOR_NAME" == "" ]
 then
-GENERATOR_NAME=XCode
-echo -e "\nYou chose XCode.\n"
+GENERATOR_NAME=Xcode
+echo -e "\nYou chose Xcode.\n"
 else
 echo -e "You chose $GENERATOR_NAME.\n"
 fi
@@ -113,6 +113,51 @@ then
 else
 	echo -e "Detected an ANTLR library, so it will not be built.\n"
 fi
+
+
+
+
+##### Protocol Buffers #####
+
+#need to write code that skips the Protocol Buffers build if it is already built.   Or should we always clean?
+cd ${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1
+
+#use the built-in clean command provided by Protocol Buffers
+#the command crashes if it was already cleaned...this needs to be fixed
+if [ $CLEAN_DEPENDENCIES == true ]
+then
+    make distclean
+    make clean
+fi
+
+#I don't know why "./configure" doesn't work, but "/bin/bash ./configure" does
+#Check if Protocol Buffers is already built.  If not, then we build it.  ## This checks only one of several *.a files!
+if [ ! -f .lib/libprotoc.a ]
+then
+    echo -e "\nCleaning and building Protocol Buffers...\n"
+    /bin/bash ./configure --prefix=${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1
+    make
+    #  make check  # Optionally, type `make check' to run any self-tests that come with the package.
+    make install
+    echo -e "\n"
+else
+    echo -e "Detected an Protocol Buffers library, so it will not be built.\n"
+fi
+
+
+
+
+
+##### Automated Evolvix Code Generation: Produce Parser by ANTLR #####
+
+
+
+
+
+##### Automated Evolvix Code Generation: Produce Evolvix_InMemory by Protocol Buffers #####
+
+
+
 
 
 
