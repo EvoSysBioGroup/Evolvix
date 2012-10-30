@@ -11,7 +11,7 @@ then
 	echo -e "\nYou chose to clean the dependencies.\n"
 else
 	CLEAN_DEPENDENCIES=false
-	echo -e "You chose the default behavior.\n"
+	echo -e "You chose not to clean dependencies (default behavior).\n"
 fi
 echo -e "-----------------------------------------------------------------"
 
@@ -32,9 +32,17 @@ do
 	fi
 done < CMakeTerminalOutput.txt
 rm CMakeTerminalOutput.txt
-echo -e "\nTo choose on of the generators listed above, type 'GENERATOR_NAME' and then press 'return'.\n"
+echo -e "\nTo choose one of the generators listed above, type the corresponding 'GENERATOR_NAME' and then press 'return'. If you want to choose XCode, just type return.\n"
 
 read GENERATOR_NAME
+
+if [ "$GENERATOR_NAME" == "" ]
+then
+GENERATOR_NAME=XCode
+echo -e "\nYou chose XCode.\n"
+else
+echo -e "You chose $GENERATOR_NAME.\n"
+fi
 
 echo -e "\n-----------------------------------------------------------------\n"
 
@@ -42,7 +50,12 @@ echo -e "\n-----------------------------------------------------------------\n"
 #need to add code to make sure that the script is running from the right spot
 ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 
-#Now we build all of the external dependencies
+
+
+
+# Now we build all of the external dependencies ################################
+
+##### Muparser #####
 
 #also need to add code that tells the user what failed if something goes wrong 
 #(e.g. missing muparser files cause make to crash)
@@ -77,7 +90,8 @@ fi
 
 
 
-#Now we start on ANTLR
+##### ANTLR #####
+
 #need to write code that skips the ANTLR build if it is already built.   Or should we always clean?
 cd ${ROOT_DIR}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4
 
@@ -99,6 +113,13 @@ then
 else
 	echo -e "Detected an ANTLR library, so it will not be built.\n"
 fi
+
+
+
+
+
+
+##### Evolvix #####
 
 #Finally we start on the Evolvix CMakeLists.txt files for making the IDE projects
 cd ${ROOT_DIR}
@@ -142,6 +163,8 @@ echo -e "Running CMake for SSA_SDM...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM
 #later I will add the option of specifying different types of projects
 cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_NAME"
+
+
 #Run CMake for Evolvix_Parser
 echo -e "\nRunning CMake for Evolvix_Parser...\n"
 cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_Parser
@@ -149,3 +172,5 @@ cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATO
 
 
 echo -e "\nDone.\n"
+
+
