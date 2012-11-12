@@ -11,5 +11,5 @@
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
 
-class TimeSeries_Counts_Manager;
+class TimeSeries__Counts_Manager;
 #endif	/* TIMESERIESCOUNTSMANAGER_H */

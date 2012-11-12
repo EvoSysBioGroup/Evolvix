@@ -52,7 +52,7 @@ class ModelAnalyzer_abstract {
         @sa ModelAnalyzer_abstract::PrepareForPause()
         @sa ModelAnalyzer_abstract::Finalize()
         */
-        virtual void Start(const TimeSeries_Counts_Manager&) = 0;
+        virtual void Start(TimeSeries__Counts_Manager&) = 0;
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() 
@@ -101,7 +101,7 @@ class ModelAnalyzer_abstract {
          */ 
         virtual double Get_Part_Count(const uint64_t) const = 0;
            
-        /** The parameter tells the function which part we would like the prevous count of.
+        /** The parameter tells the function which part we would like the previous count of.
          @param PartID_vpar of type uint64_t
          @return Part_Count_PreviousTimeStep of type double         
         */  
@@ -111,6 +111,22 @@ class ModelAnalyzer_abstract {
          @return Part_Count_Current of type double         
          */    
         virtual double Get_Time_PreviousTimeStep() const = 0;
+        
+         /**
+         * The Analyzer computes the Time for a respective Count
+         * @param PartID_vpar of type uint64_t
+         * @param Count_Input_vpar of type double 
+         * @return Interpolated Time of type double
+         */
+        virtual double Get_Interpolated_Time(const uint64_t, const double) = 0;
+        
+        /**
+         * The Analyzer computes the Count for a respective Time
+         * @param PartID_vpar of type uint64_t 
+         * @param Time_Input_vpar of type double
+         * @return Interpolated Count of type double
+         */
+        virtual double Get_Interpolated_Count(const uint64_t, const double) = 0;
   
         /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
          where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 
@@ -119,6 +135,8 @@ class ModelAnalyzer_abstract {
          @sa ModelAnalyzer_abstract::Start()
          */
         bool PauseFlag;
+        
+
         
     private:
 };
