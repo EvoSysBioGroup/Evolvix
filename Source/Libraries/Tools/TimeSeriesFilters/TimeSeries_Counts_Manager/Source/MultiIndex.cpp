@@ -14,74 +14,69 @@
 #define MULTIINDEX
 #endif
         
-struct TS_input {
+struct TimeSeries__input {
     
-    uint64_t Part_ID;
-    uint64_t TS_ID;
-    int TSR_type;
-    int Delta_type;
-    double Delta_Count;
-    double Time_Min;
-    double Time_Max;
-    double Count_Min;
-    double Count_Max;
+    size_t Part_ID;
+    size_t TS_ID;
+    size_t TS_type;
+    double StartTime;
+    double EndTime;
+    double LowerLimit_Value;
+    double UpperLimit_Value;
+    int ChangesExceeding_Measure;
+    double ChangesExceeding_Limit_1;
+    double ChangesExceeding_Limit_2;
+    double ReportingTime_Interval;
+    std::string Record_Values_When_Crossing_Times;
+    std::string Record_Times_When_Crossing_values;
+    int File_Type;
+    std::string File_Name;
 
-
-    TS_input(
-            const uint64_t Part_ID_vpar,
-            const uint64_t TS_ID_vpar,
-            const int TSR_type_vpar,
-            const int Delta_type_vpar,
-            const double Delta_Count_vpar,
-            const double Time_Min_vpar,
-            const double Time_Max_vpar
-            )
-    :
-    Part_ID      (Part_ID_vpar),
-    TS_ID       (TS_ID_vpar),
-    TSR_type    (TSR_type_vpar),
-    Delta_type  (Delta_type_vpar),
-    Delta_Count (Delta_Count_vpar),
-    Time_Min    (Time_Min_vpar),
-    Time_Max    (Time_Max_vpar) 
-    {
-    }
-
-    TS_input(
-            const uint64_t Part_ID_vpar,
-            const uint64_t TSR_ID_vpar,
-            const int TSR_type_vpar,
-            const int Delta_type_vpar,
-            const double Delta_Count_vpar,            
-            const double Time_Min_vpar,
-            const double Time_Max_vpar,
-            const double Count_Min_vpar,
-            const double Count_Max_vpar
+    TimeSeries__input(
+            const size_t Part_ID_vpar,
+            const size_t TS_ID_vpar,
+            const size_t TS_type_vpar,        
+            const double StartTime_vpar,
+            const double EndTime_vpar,
+            const double LowerLimit_Value_vpar,
+            const double UpperLimit_Value_vpar,
+            const int ChangesExceeding_Measure_vpar,
+            const double ChangesExceeding_Limit_1_vpar,
+            const double ChangesExceeding_Limit_2_vpar,
+            const double ReportingTime_Interval_vpar,
+            const std::string Record_Values_When_Crossing_Times_vpar,
+            const std::string Record_Times_When_Crossing_values_vpar,
+            const int File_Type_vpar,
+            const std::string File_Name_vpar
             ) 
     :
-    Part_ID      (Part_ID_vpar),
-    TS_ID       (TSR_ID_vpar),
-    TSR_type    (TSR_type_vpar),
-    Delta_type  (Delta_type_vpar),
-    Delta_Count (Delta_Count_vpar),
-    Time_Min    (Time_Min_vpar),
-    Time_Max    (Time_Max_vpar),
-    Count_Min   (Count_Min_vpar),
-    Count_Max   (Count_Max_vpar)
+     Part_ID (Part_ID_vpar),
+     TS_ID (TS_ID_vpar),
+     TS_type (TS_type_vpar),
+     StartTime (StartTime_vpar),
+     EndTime (EndTime_vpar),
+     LowerLimit_Value (LowerLimit_Value_vpar),
+     UpperLimit_Value (UpperLimit_Value_vpar),
+     ChangesExceeding_Measure (ChangesExceeding_Measure_vpar),
+     ChangesExceeding_Limit_1 (ChangesExceeding_Limit_1_vpar),
+     ChangesExceeding_Limit_2 (ChangesExceeding_Limit_2_vpar),
+     ReportingTime_Interval (ReportingTime_Interval_vpar),
+     Record_Values_When_Crossing_Times (Record_Values_When_Crossing_Times_vpar),
+     Record_Times_When_Crossing_values (Record_Times_When_Crossing_values_vpar),
+     File_Type (File_Type_vpar),
+     File_Name (File_Name_vpar)
     {
     }
-    
 };
 
-struct TS_Input_PartID_tag {};
-struct TS_Input_Limit_Min_tag{};
+struct TimeSeries__Input_PartID_tag {};
 
 typedef boost::multi_index::multi_index_container<
-    TS_input,
+    TimeSeries__input,
     boost::multi_index::indexed_by<
          boost::multi_index::ordered_non_unique<
-                boost::multi_index::tag<TS_Input_PartID_tag>,  
-                boost::multi_index::member<TS_input, uint64_t, &TS_input::Part_ID>
+                boost::multi_index::tag<TimeSeries__Input_PartID_tag>,  
+                boost::multi_index::member<TimeSeries__input, size_t, &TimeSeries__input::Part_ID>
           >
      >
 > TS_set;
