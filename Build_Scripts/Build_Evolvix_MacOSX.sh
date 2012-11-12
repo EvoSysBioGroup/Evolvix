@@ -142,10 +142,16 @@ echo -e "Running CMake for SSA_SDM...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM
 #later I will add the option of specifying different types of projects
 cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_NAME"
+
 #Run CMake for Evolvix_Parser
 echo -e "\nRunning CMake for Evolvix_Parser...\n"
 cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_Parser
 cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATOR_NAME"
+
+#Run CMake for TimeSeries_Counts_Manager
+echo -e "\nRunning CMake for TimeSeries_Counts_Manager...\n"
+cd ${ROOT_DIR}/Build/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager
+cmake ${ROOT_DIR}/Source/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager -G "$GENERATOR_NAME"
 
 
 echo -e "\nDone.\n"

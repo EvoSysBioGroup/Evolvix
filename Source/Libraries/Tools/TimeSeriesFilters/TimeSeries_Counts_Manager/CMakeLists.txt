@@ -33,8 +33,8 @@ add_library(TimeSeries_Counts_Manager STATIC ${SDM_Headers}
 
 #ONLY_BUILDING_LIBRARY_FLAG is set to true if we are not building the SDM test source code
 #In other words, we only enter the "if" statement when we are building the SDM #test source code
-if(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
+if(NOT $PARENT_DIRECTORY)
 
-	add_executable(SDM_Test "./Test/TSM_test.cpp")
-	target_link_libraries(TSM_Test TimeSeries_Counts_Manager)
-endif(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
+#	add_executable(SDM_Test "./Test/TSM_test.cpp")
+#	target_link_libraries(TSM_Test TimeSeries_Counts_Manager)
+endif(NOT $PARENT_DIRECTORY)
