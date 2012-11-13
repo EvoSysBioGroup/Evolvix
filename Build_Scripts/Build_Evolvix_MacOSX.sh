@@ -127,12 +127,12 @@ cd ${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1
 if [ $CLEAN_DEPENDENCIES == true ]
 then
     make distclean
-    make clean
+    # make clean
 fi
 
 #I don't know why "./configure" doesn't work, but "/bin/bash ./configure" does
 #Check if Protocol Buffers is already built.  If not, then we build it.  ## This checks only one of several *.a files!
-if [ ! -f .lib/libprotoc.a ]
+if [ ! -f lib/libprotobuf.a ]
 then
     echo -e "\nCleaning and building Protocol Buffers...\n"
     /bin/bash ./configure --prefix=${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1
@@ -141,7 +141,7 @@ then
     make install
     echo -e "\n"
 else
-    echo -e "Detected an Protocol Buffers library, so it will not be built.\n"
+    echo -e "Detected a Protocol Buffers library, so it will not be built.\n"
 fi
 
 
@@ -150,11 +150,25 @@ fi
 
 ##### Automated Evolvix Code Generation: Produce Parser by ANTLR #####
 
+echo -e "TODO ------- Compiled the C++ sources for the ANTLR source in Evolvix_InternalFormat.\n"
 
 
 
 
-##### Automated Evolvix Code Generation: Produce Evolvix_InMemory by Protocol Buffers #####
+
+##### Automated Evolvix Code Generation: Produce Evolvix_InternalFormat by Protocol Buffers #####
+
+
+cd ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers 
+
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto_Full_Model_Action.proto
+
+echo -e "Compiled the C++ sources for the Protocol Buffers source in Evolvix_InternalFormat.\n"
+
+
+#cd /Users/LL/LLRepositories/Evolvix-working/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers
+
+#/Users/LL/LLRepositories/Evolvix-working/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto_Full_Model_Action.proto
 
 
 
@@ -177,6 +191,7 @@ cd Build
 rm -rf *
 
 mkdir -p Libraries/Evolvix_Language/Evolvix_Parser
+mkdir -p Libraries/Evolvix_Language/Evolvix_InternalFormat
 
 mkdir -p Libraries/Shared/Calculator
 mkdir -p Libraries/Shared/Console
@@ -201,6 +216,15 @@ mkdir -p Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager
 mkdir -p Libraries/Tools/SnapshotFilters
 
 mkdir Worker
+
+
+
+#Run CMake for Evolvix_InternalFormat
+echo -e "\nRunning CMake for Evolvix_InternalFormat...\n"
+cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_InternalFormat
+cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat -G "$GENERATOR_NAME"
+
+
 
 
 #Run CMake for SSA_SDM
