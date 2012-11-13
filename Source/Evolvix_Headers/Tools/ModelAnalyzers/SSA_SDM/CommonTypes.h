@@ -12,7 +12,7 @@
 #include <vector>
 #include <boost/dynamic_bitset.hpp>
 
-typedef std::stack<uint64_t, std::vector<uint64_t> > PropensitiesToUpdate_stack_type;
+typedef std::stack<size_t, std::vector<size_t> > PropensitiesToUpdate_stack_type;
 typedef boost::dynamic_bitset<> LazyUpdateFlags_type;
 
 #endif

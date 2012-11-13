@@ -47,7 +47,7 @@ class Simulator : public ModelAnalyzer_abstract {
             2) Find out when the action occurs
             3) Update the system (part Counts and propensities)
         */
-        virtual void Start(const TimeSeries_Counts_Manager&);
+        virtual void Start(TimeSeries_Counts_Manager&);
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the function that called Start().  PrepareForPause() must make sure that calling Starte() again results in resuming from where Start() 
@@ -98,23 +98,34 @@ class Simulator : public ModelAnalyzer_abstract {
         virtual double Get_Time_Stop() const;
     
         /** Returns the Count of the Part that cooresponds to the Part_ID parameter.
-         @param PartID_vpar of type uint64_t
+         @param PartID_vpar of type size_t
          @return Part Count of type double
          @sa Part::PartID
          */
-        virtual double Get_Part_Count(const uint64_t) const;
+        virtual double Get_Part_Count(const size_t) const;
     
         /** The parameter tells the function which part we would like the prevous count of.
-         @param PartID_vpar of type uint64_t
+         @param PartID_vpar of type size_t
          @return Part_Count_PreviousTimeStep of type double         
         */  
-        virtual double Get_Part_Count_PreviousTimeStep(const uint64_t) const;
-
-        /** Returns Time_Current_PreviousTimeStep.
-        @return Time_Current_PreviousTimeStep
-        */
-        virtual double Get_Time_PreviousTimeStep() const;
+        virtual double Get_Part_Count_PreviousTimeStep(const size_t) const;
     
+        /**
+         * The Analyzer computes the Time for a respective Count
+         * @param PartID_vpar of type size_t
+         * @param Count_Input_vpar of type double 
+         * @return Interpolated Time of type double
+         */
+        virtual double Get_Interpolated_Time(const size_t, const double);
+        
+        /**
+         * The Analyzer computes the Count for a respective Time
+         * @param PartID_vpar of type size_t 
+         * @param Time_Input_vpar of type double
+         * @return Interpolated Count of type double
+         */
+        virtual double Get_Interpolated_Count(const size_t, const double);
+
         /** Returns the Actions_Container.
         @return Actions_Container of type const std::vector< boost::shared_ptr<Action> >&
         @sa Simulator::Actions_Container
@@ -148,10 +159,10 @@ class Simulator : public ModelAnalyzer_abstract {
         double Get_Total_Propensity() const;
     
         /** Returns the vector of sorted ActionIDs.
-        @return SortedActionIDs_Container of type const std::vector<uint64_t>&
+        @return SortedActionIDs_Container of type const std::vector<size_t>&
         @sa Simulator::SortedActionIDs_Container
         */
-        const std::vector<uint64_t>& Get_SortedActionIDs() const;
+        const std::vector<size_t>& Get_SortedActionIDs() const;
     
         /** Returns LazyUpdateWillOccur_flag.
         @return LazyUpdateWillOccur_flag of type bool
@@ -203,7 +214,7 @@ class Simulator : public ModelAnalyzer_abstract {
         /** This stack contains all of the ActionIDs of actions whose propensities need to be updated after an Action is executed.  After the propensities are updated, the stack is cleared.
         @sa Action::ActionID
         */
-        std::stack<uint64_t, std::vector<uint64_t> > PropensitiesToUpdate_ActionIDs_Container;
+        std::stack<size_t, std::vector<size_t> > PropensitiesToUpdate_ActionIDs_Container;
     
         /** These indicators are ones and zeros that keep track of which propensities will be updated at the end of an iteration.  This data member contains ones if and only if it is time 
             to update a lazy-update part.  The position of the ones and zeros correspond to the ActionIDs.  In other words, the indicator for action 23 is in position 23.  If action 23 
@@ -226,7 +237,7 @@ class Simulator : public ModelAnalyzer_abstract {
             ahead of it.  In general, actions that are executed often are near the beginning of the vector, and actions that rarely occur are near the end of the vector.
         @sa Action::ActionID
         */
-        std::vector<uint64_t> SortedActionIDs_Container;
+        std::vector<size_t> SortedActionIDs_Container;
     
         /** The LazyUpdateWillOccur_flag is set to true if a lazy update will occur.  It is used to avoid checking and 
          setting elements of the PropensitiesToUpdate_LazyUpdateFlags_Container when there is no need to. 
@@ -238,14 +249,14 @@ class Simulator : public ModelAnalyzer_abstract {
         /** Called by Start() after an action is executed.  This method updates the propensities of all the actions corresponding to the ActionIDs contained within 
             PropensitiesToUpdate_ActionIDs_Container and, if a lazy update was triggered, resets corresponding flags within PropensitiesToUpdate_LazyUpdateFlags_Container.  As it updates 
             the propensities, it also empties PropensitiesToUpdate_ActionIDs_Container.
-        @param ActionThatOccurred_ActionID tells UpdatePropensities which action occurred so it knows which propensities to update.  Its type is const uint64_t. 
+        @param ActionThatOccurred_ActionID tells UpdatePropensities which action occurred so it knows which propensities to update.  Its type is const size_t. 
         @sa Simulation::Start()
         @sa Simulation::PropensitiesToUpdate_ActionIDs_Container
         @sa Simulation::PropensitiesToUpdate_LazyUpdateFlags_Container
         @sa Action::ActionID
         @sa Action::UpdatePropensity()
         */
-        void UpdatePropensities(const uint64_t);
+        void UpdatePropensities(const size_t);
         
         /** Called by Initialize().  This method creates and adds all of the necessary Parts and adds their pointers to Parts_Container.  It also initializes all of their PartIDs and initial values of Count.  It does not yet handle lazy-update parts.
         @param EvolvixModel__Parts_Container_rpar The Boost multi-index container that stores all of the Parts created by the parser.

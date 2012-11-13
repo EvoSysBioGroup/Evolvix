@@ -29,6 +29,9 @@ add_library(Sorting_Direct_Method STATIC ${SDM_Headers}
 	${Tool_abstract_Header} ${SDM_CPP_FILES} 
 	${Evolvix_Internal_Representation_Header}
     ${Defined_Propensity_Functions_Header})
+    
+#Call the TimeSeries_Manager CMake file
+add_subdirectory("${Root_Dir}/Source/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager")
 
 
 #ONLY_BUILDING_LIBRARY_FLAG is set to true if we are not building the SDM test source code
@@ -38,5 +41,5 @@ if(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")
 	add_executable(SDM_Test "./Test/SDM_Test.cpp")
 	target_link_libraries(SDM_Test Sorting_Direct_Method)
 	target_link_libraries(SDM_Test "${Root_Dir}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.a")
-
+	target_link_libraries(SDM_Test TimeSeries_Counts_Manager)
 endif(NOT "${ONLY_BUILDING_LIBRARY_FLAG}")

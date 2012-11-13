@@ -51,16 +51,16 @@ class Part {
         void AddToCount(const double, PropensitiesToUpdate_stack_type&, LazyUpdateFlags_type&, bool&);
     
         /**Sets the PartID.
-        @param PartID_vpar of type const uint64_t       
+        @param PartID_vpar of type const size_t       
         @sa Part::PartID
         */
-        void Set_PartID(const uint64_t);
+        void Set_PartID(const size_t);
     
         /**Returns the PartID.
-        @return PartID of type uint64_t.
+        @return PartID of type size_t.
         @sa Part::PartID
         */
-        uint64_t Get_PartID() const;
+        size_t Get_PartID() const;
     
         /** Sets Count
         @param Count_vpar of type const double, however it is typically a non-negative integer.
@@ -106,16 +106,16 @@ class Part {
         void Set_LazyUpdate_RelativeTolerance(const double);
     
         /** Adds an ActionID to the DependentActions_ActionIDs_Container.
-        @param ActionIDToAdd_vpar of type const uint64_t
+        @param ActionIDToAdd_vpar of type const size_t
         @sa Part::DependentActions_ActionIDs_Container
         */
-        void Add_DependentAction_ActionID(const uint64_t);
+        void Add_DependentAction_ActionID(const size_t);
     
         /** Returns the vector of Actions that are dependent on the Part.  It only contains ActionIDs when a Part uses lazy updating.
-        @return DependentActions_ActionIDs_Container of type std::vector<uint64_t>&
+        @return DependentActions_ActionIDs_Container of type std::vector<size_t>&
         @sa Part::DependentActions_ActionIDs_Container
         */
-        const std::vector<uint64_t>& Get_DependentActions_ActionIDs() const;
+        const std::vector<size_t>& Get_DependentActions_ActionIDs() const;
 
         /** Returns LazyUpdate.
         @return LazyUpdate of type bool
@@ -126,7 +126,7 @@ class Part {
     private:
         /**A unique ID for the part.
         */
-        uint64_t PartID;
+        size_t PartID;
         
         /** Count stores the current count of the Part.  For example, if the part is water, it would store the number of water molecules.  Count is a double for optimization purposes, but it should generally be a non-negative integer.
         @sa Part::Count_Previous
@@ -153,7 +153,7 @@ class Part {
         double LazyUpdate_AccumulatedChange;
     
         /** Contains the ActionIDs of all the actions whose propensities depend on the Part's Count.*/
-        std::vector<uint64_t> DependentActions_ActionIDs_Container;
+        std::vector<size_t> DependentActions_ActionIDs_Container;
     
         /** LazyUpdate_RelativeTolerance should only have non-negative values.  It basically tells the program when to trigger a lazy update.  If, for example, LazyUpdate_RelativeTolerance is 
             set to 0.05 and the Count is currently 100, then LazyUpdate_AccumulatedChangeThreshold would be set to 5.

@@ -16,24 +16,23 @@
 
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 
-
-class TimeSeries__Counts_Manager;
+class TimeSeries_Counts_Manager;
 
 // NO LIMITS REPORTER
-class TimeSeries__NoLimits_Reporter {
+class TimeSeries_NoLimits_Reporter {
 
 public:
-    TimeSeries__NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
+    TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
             double StartTime_vpar, double EndTime_vpar,
             int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
             double ReportingTime_Interval_vpar,
             std::string Record_Values_When_Crossing_Times_vpar,
-            TimeSeries__Counts_Manager& TSM_rpar);    
+            TimeSeries_Counts_Manager& TSM_rpar);    
     
-    ~TimeSeries__NoLimits_Reporter();
+    virtual ~TimeSeries_NoLimits_Reporter();
     
-    uint64_t Get_Part_ID() const {return Part_ID;}
-    uint64_t Get_TS_ID() const {return TS_ID;} 
+    size_t Get_Part_ID() const {return Part_ID;}
+    size_t Get_TS_ID() const {return TS_ID;} 
     virtual void Report_Count(const double& Time_Global_Current_rpar);    
     virtual void StepTime_Activity(bool Activity_vpar) ;   
     const double Get_TSReport_Limit_Min_Time() const { return TSReport_Limit_Min_Time;}
@@ -52,9 +51,9 @@ protected:
     bool StepTime;
     bool Previous_Fixed_Time;
    
-    TimeSeries__Counts_Manager* TSM_ref;   
-    uint64_t Part_ID;  
-    uint64_t TS_ID;
+    TimeSeries_Counts_Manager* TSM_ref;   
+    size_t Part_ID;  
+    size_t TS_ID;
     int Delta_type;
     double Delta_Count;
     double ReportingTime_Interval;
@@ -70,15 +69,17 @@ protected:
 };
 
 // PART LIMITS REPORTER
-class TimeSeries__PartLimits_Reporter : public TimeSeries__NoLimits_Reporter {
+class TimeSeries_PartLimits_Reporter : public TimeSeries_NoLimits_Reporter {
 public:
-    TimeSeries__PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
+    virtual ~TimeSeries_PartLimits_Reporter();
+    
+    TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double StartTime_vpar, double EndTime_vpar,
         double LowerLimit_Value, double UpperLimit_Value,
         int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
         double ReportingTime_Interval_vpar,
         std::string Record_Values_When_Crossing_Times_vpar,
-        TimeSeries__Counts_Manager& TSM_rpar);
+        TimeSeries_Counts_Manager& TSM_rpar);
     
     void Report_Count(const double& Time_Global_Current_rpar);
     void StepTime_Activity(bool Activity_vpar);

@@ -13,7 +13,7 @@ Action::Action() : ActionID(-1) {
     PropensityFunction.DefineFun("nCr", nCr, false);
 }
 
-Action::Action(const uint64_t ActionID_vpar) : ActionID(ActionID_vpar) {
+Action::Action(const size_t ActionID_vpar) : ActionID(ActionID_vpar) {
     Current_Propensity = 0;
     PropensityFunction.DefineFun("nCr", nCr, false);
 }
@@ -26,7 +26,7 @@ void Action::Execute(PropensitiesToUpdate_stack_type& PropensitiesToUpdate_stack
     //applies the stoichiometry to all of the parts involved in the action
     //all of the arguments passed into AddToCount, besides Stoichiometry[i], are passed to the part just in case it is time for a lazy update
     //the action does know or care which parts are lazy update parts, it just lets the parts handle it
-    for(uint64_t i = 0; i < PartsAffected_Container.size(); i++) {
+    for(size_t i = 0; i < PartsAffected_Container.size(); i++) {
         PartsAffected_Container[i]->AddToCount(Stoichiometry_Container[i], PropensitiesToUpdate_stack_rpar, LazyUpdateFlags_rpar, LazyUpdateWillOccur_flag_rpar);
     }
 }
@@ -41,7 +41,7 @@ double Action::UpdatePropensity() {
     double n;
     double r;
     
-    for(uint64_t i = 0; i < NumberOfPartsConsumed; i++) {
+    for(size_t i = 0; i < NumberOfPartsConsumed; i++) {
         n = PartsAffected_Container[i]->Get_Count();
         
         //checks that there are enough of each part for the action to occur
@@ -66,11 +66,11 @@ double Action::UpdatePropensity() {
     return Current_Propensity - Propensity_Old;
 }
 
-uint64_t Action::Get_ActionID() const {
+size_t Action::Get_ActionID() const {
     return ActionID;
 }
 
-void Action::Set_ActionID(const uint64_t ActionID_vpar) {
+void Action::Set_ActionID(const size_t ActionID_vpar) {
     ActionID = ActionID_vpar;
 }
 
@@ -86,7 +86,7 @@ const std::vector<double>& Action::Get_Stoichiometry() const {
     return Stoichiometry_Container;
 }
 
-void Action::Add_DependentAction_ActionID_ImmediateUpdate(uint64_t ActionIDToAdd_vpar) {
+void Action::Add_DependentAction_ActionID_ImmediateUpdate(size_t ActionIDToAdd_vpar) {
     DependentActions_ImmediateUpdate_ActionIDs_Container.push_back(ActionIDToAdd_vpar);
 }
 
@@ -102,6 +102,6 @@ mu::Parser& Action::Get_PropensityFunction() {
     return PropensityFunction;
 }
 
-const std::vector<uint64_t>& Action::Get_DependentActions_ImmediateUpdate_ActionIDs() const {
+const std::vector<size_t>& Action::Get_DependentActions_ImmediateUpdate_ActionIDs() const {
     return DependentActions_ImmediateUpdate_ActionIDs_Container;
 }

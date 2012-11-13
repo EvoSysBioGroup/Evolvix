@@ -8,7 +8,7 @@
 #define BOOST_TEST_MODULE SDM_Test
 #include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Simulator.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h"
-#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include <boost/test/included/unit_test.hpp>
 
 BOOST_AUTO_TEST_SUITE(DefaultConstructors_and_DefinedPropensityFunctions_Test_Suite)
@@ -137,52 +137,52 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     //Initialize 10 parts
     
     EvolvixModel__Part part0(0);
-    uint64_t Num_Ribosomes = 5;
+    size_t Num_Ribosomes = 5;
     part0.Count_Global_Current = Num_Ribosomes;
     part0.Part_UserName = "Ribosome";
     
     EvolvixModel__Part part1(1);
-    uint64_t Num_H2O = 10;
+    size_t Num_H2O = 10;
     part1.Count_Global_Current = Num_H2O;
     part1.Part_UserName = "H2O";
     
     EvolvixModel__Part part2(2);
-    uint64_t Num_ATP = 15;
+    size_t Num_ATP = 15;
     part2.Count_Global_Current = Num_ATP;
     part2.Part_UserName = "ATP";
     
     EvolvixModel__Part part3(3);
-    uint64_t Num_NADH = 20;
+    size_t Num_NADH = 20;
     part3.Count_Global_Current = Num_NADH;
     part3.Part_UserName = "NADH";
     
     EvolvixModel__Part part4(4);
-    uint64_t Num_RNAase = 25;
+    size_t Num_RNAase = 25;
     part4.Count_Global_Current = Num_RNAase;
     part4.Part_UserName = "RNAase";
     
     EvolvixModel__Part part5(5);
-    uint64_t Num_DNAase = 30;
+    size_t Num_DNAase = 30;
     part5.Count_Global_Current = Num_DNAase;
     part5.Part_UserName = "DNAase";
     
     EvolvixModel__Part part6(6);
-    uint64_t Num_Gene1 = 35;
+    size_t Num_Gene1 = 35;
     part6.Count_Global_Current = Num_Gene1;
     part6.Part_UserName = "Gene1";
     
     EvolvixModel__Part part7(7);
-    uint64_t Num_Gene2 = 40;
+    size_t Num_Gene2 = 40;
     part7.Count_Global_Current = Num_Gene2;
     part7.Part_UserName = "Gene2";
     
     EvolvixModel__Part part8(8);
-    uint64_t Num_mRNA1 = 45;
+    size_t Num_mRNA1 = 45;
     part8.Count_Global_Current = Num_mRNA1;
     part8.Part_UserName = "mRNA1";
     
     EvolvixModel__Part part9(9);
-    uint64_t Num_mRNA2 = 50;
+    size_t Num_mRNA2 = 50;
     part9.Count_Global_Current = Num_mRNA2;
     part9.Part_UserName = "mRNA2";
     
@@ -334,15 +334,15 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
     //insert everything into the model
     Evolvix_Internal_Representation Parsed_Model;
     
-    for(uint64_t i = 0; i < EvolvixModel__Parts_Container.size(); i++) {
+    for(size_t i = 0; i < EvolvixModel__Parts_Container.size(); i++) {
         Parsed_Model.Parts.insert(EvolvixModel__Parts_Container[i]);
     }
     
-    for(uint64_t i = 0; i < EvolvixModel__Actions_Container.size(); i++) {
+    for(size_t i = 0; i < EvolvixModel__Actions_Container.size(); i++) {
         Parsed_Model.Actions.insert(EvolvixModel__Actions_Container[i]);
     }
     
-    for(uint64_t i = 0; i < EvolvixModel__Links_Container.size(); i++) {
+    for(size_t i = 0; i < EvolvixModel__Links_Container.size(); i++) {
         Parsed_Model.Links_Action_To_Part.insert(EvolvixModel__Links_Container[i]);
     }
     
@@ -695,13 +695,62 @@ BOOST_AUTO_TEST_CASE(ManyPartsActionsLinks) {
 
 BOOST_AUTO_TEST_SUITE_END()
 
-BOOST_AUTO_TEST_SUITE(TimeSeriesManager_Test_Suite)
+struct TSM_Test_Fixture {
+public:
+    TSM_Test_Fixture() {}
+    
+    ~TSM_Test_Fixture() {}
+    
+    Simulator SSA_Sim;
+    Evolvix_Internal_Representation Evolvix_Internal_Represenation;
+    TS_set TS_Container;
+    TimeSeries_Counts_Manager TSM;
+};
+
+BOOST_FIXTURE_TEST_SUITE(TimeSeriesManager_Test_Suite, TSM_Test_Fixture)
 
 BOOST_AUTO_TEST_CASE(SimpleTest) {
     
+//create your own query here and put it into TSSet
+    
+    TS_Container.insert(
+                        TimeSeries_input(
+                                          
+                                          1,          // Part_ID
+                                          
+                                          0,          // TS_ID
+                                          
+                                          1,          // TS_type 0:No_CountLimits 1:Count_Limits
+                                          
+                                          0,          // StartTime
+                                          
+                                          200,        // EndTime
+                                          
+                                          10,          // LowerLimit_Value
+                                          
+                                          30,          // UpperLimit_Value
+                                          
+                                          0,          // ChangesExceeding_Measure
+                                          
+                                          0,          // ChangesExceeding Limit_1
+                                          
+                                          0,          // ChangesExceeding Limit_2
+                                          
+                                          0,          // ReportingTime_Interval
+                                          
+                                          "20",         // Record_Values_When_Crossing_Times
+                                          
+                                          "",         // Record_Times_When_Crossing_values
+                                          
+                                          0,          // File_Type
+                                          
+                                          ""));       // File_Name
     
     
     
+    TSM.Initialize(SSA_Sim, TS_Container);
+
+    SSA_Sim.Start(TSM);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

@@ -36,10 +36,10 @@ class Action {
         Action();
     
         /** Use this constructor for creating Action objects.
-        @param ActionID of type const uint64_t
+        @param ActionID of type const size_t
         @sa Action::ActionID
         */
-        Action(const uint64_t);
+        Action(const size_t);
     
         /** The destructor does not have to do anything, because all of the dynamically allocated memory within this class is handled by Boost shared_ptrs which release the memory once they go out of scope and the reference count reaches 0.
         */
@@ -63,16 +63,16 @@ class Action {
         double UpdatePropensity();
     
         /** Returns the ActionID.
-        @return ActionID of type uint64_t.         
+        @return ActionID of type size_t.         
         @sa Action::ActionID
         */
-        uint64_t Get_ActionID() const;
+        size_t Get_ActionID() const;
     
         /** Sets the ActionID.
-        @param ActionID_vpar of type const uint64_t
+        @param ActionID_vpar of type const size_t
         @sa Action::ActionID
         */
-        void Set_ActionID(const uint64_t);
+        void Set_ActionID(const size_t);
     
         /** Returns the Current_Propensity.
         @return Current_Propensity of type double.
@@ -97,7 +97,7 @@ class Action {
         @sa Action::ActionID 
         @sa Action::DependentActions_ActionIDs_ImmediateUpdate_Container
         */
-        void Add_DependentAction_ActionID_ImmediateUpdate(const uint64_t);
+        void Add_DependentAction_ActionID_ImmediateUpdate(const size_t);
     
         /** Adds a value to the Stoichiometry_Container.  The order of the parts in Parts_Affected must correspond to the order of the stoichiometry values.
         @param StoichiometryToAdd_vpar A positive or negative integer that represents how many of a part is consumed or produced when the action occurs.  It is of type const double.
@@ -125,19 +125,19 @@ class Action {
         @sa Action::ActionID
         @sa Simulator::UpdatePropensities
         */
-        const std::vector<uint64_t>& Get_DependentActions_ImmediateUpdate_ActionIDs() const;
+        const std::vector<size_t>& Get_DependentActions_ImmediateUpdate_ActionIDs() const;
     
     private:
         /** The unique ID used to identify each action.  The ActionID corresponds to the index of where the action is stored in Actions_Container within the Simulator.
         @sa Simulator::Actions_Container
         */
-        uint64_t ActionID;
+        size_t ActionID;
     
         /** Contains the ActionIDs of all the actions whose propensities depend on parts affected by the action.  If an action depends on a lazy-update part consumed or produced by this action and it does not depend on any immediate update parts affected by the action, then its ActionID is not contained in this vector.  In other words, this vector only contains the ActionIDs of actions whose propensities need to be updated immediately.
         @sa Action::ActionID
         @sa Part::LazyUpdate
         */
-        std::vector<uint64_t> DependentActions_ImmediateUpdate_ActionIDs_Container;
+        std::vector<size_t> DependentActions_ImmediateUpdate_ActionIDs_Container;
     
         /** This is the current propensity of the action.  It used to determine when the action occurs.  A large propensity means an action will likely occur soon.        
         */

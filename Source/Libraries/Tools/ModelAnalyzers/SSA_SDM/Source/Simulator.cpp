@@ -38,19 +38,19 @@ void Simulator::Initialize(const Evolvix_Internal_Representation& Evolvix_Intern
     Setup_Propensity_Functions(Evolvix_Internal_Representation_rpar.Parts);
     
     //calculate all of the intitial propensities and intialize Sorted_ActionsIDs_Container
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+    for(size_t i = 0; i < Actions_Container.size(); i++) {
         SortedActionIDs_Container.push_back(i);
         Actions_Container[i]->UpdatePropensity();
     }  
     
     //the last thing done should be to update Total_Propensity
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+    for(size_t i = 0; i < Actions_Container.size(); i++) {
         Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
     }
     //will need to add more code here once we work in lazy updating
 }
 
-void Simulator::Start(const TimeSeries_Counts_Manager& TSM_rpar) {
+void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
     /*The SDM algorithm decides which action is next by summing propensities and then deciding on the ActionID of the next action.  If there is a substantial 
     error in the floating point math, then the algorithm could produce an action ID of an action that does not actually exist.  This flag is set to false if the 
     ActionID is invalid.  If the flag is set to false, then Anaylyze recalculates all of the actions' propensities and then Total_Propensity.  If the Start() once again provides an invalid ActionID for the next action, then Global_Time_Current stays at its current value the while loop within Start starts over (ie we draw new random numbers for determining the next action and the time of the next action).
@@ -61,10 +61,10 @@ void Simulator::Start(const TimeSeries_Counts_Manager& TSM_rpar) {
     */
     bool Retried_Calculating_Propensities_flag;
     
-    uint64_t SortedActionIDs_IndexOfNextAction;    
+    size_t SortedActionIDs_IndexOfNextAction;    
     double Propensity_PartialSum;    
     double random_temp;    
-    uint64_t temp_swap;
+    size_t temp_swap;
     
     while(Time_Current < Time_Stop) {
         //checks to make sure that Total_Propensity is not 0.  If it is 0, then the reactions stopped or there were round-off errors when updating Total_Propensity.  It is also possible that TotalPropensity drops below 0 due to round-off errors.
@@ -73,7 +73,7 @@ void Simulator::Start(const TimeSeries_Counts_Manager& TSM_rpar) {
         //Chose some small number to compare Total_Propensity to just in case round-offs left Total_Propensity near 0 but not at 0.
         if(Total_Propensity < 0.01) {
             Total_Propensity = 0;
-            for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+            for(size_t i = 0; i < Actions_Container.size(); i++) {
                 Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
             }
             if(Total_Propensity == 0) {
@@ -104,7 +104,7 @@ void Simulator::Start(const TimeSeries_Counts_Manager& TSM_rpar) {
                     Propensity_PartialSum = 0;
                     SortedActionIDs_IndexOfNextAction = 0;
                     Total_Propensity = 0;
-                    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+                    for(size_t i = 0; i < Actions_Container.size(); i++) {
                         Actions_Container[i]->UpdatePropensity();
                         Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
                     }
@@ -163,16 +163,20 @@ double Simulator::Get_Time_Stop() const {
     return Time_Stop;
 }
 
-double Simulator::Get_Part_Count(const uint64_t PartID_vpar) const {
+double Simulator::Get_Part_Count(const size_t PartID_vpar) const {
     return Parts_Container[PartID_vpar]->Get_Count();
 }
 
-double Simulator::Get_Part_Count_PreviousTimeStep(const uint64_t PartID_vpar) const {
+double Simulator::Get_Part_Count_PreviousTimeStep(const size_t PartID_vpar) const {
     return Parts_Container[PartID_vpar]->Get_Count_PreviousTimeStep();
 }
 
-double Simulator::Get_Time_PreviousTimeStep() const {
-    return Time_PreviousTimeStep;
+double Simulator::Get_Interpolated_Time(const size_t PartID_vpar, const double Part_Count_vpar) {
+    return Time_Current;
+}
+
+double Simulator::Get_Interpolated_Count(const size_t Part_ID_vpar, const double Time_vpar) {
+    return Parts_Container[Part_ID_vpar]->Get_Count_PreviousTimeStep();
 }
 
 const std::vector< boost::shared_ptr<Action> >& Simulator::Get_Actions_Container() const {
@@ -195,7 +199,7 @@ double Simulator::Get_Total_Propensity() const {
     return Total_Propensity;
 }
 
-const std::vector<uint64_t>& Simulator::Get_SortedActionIDs() const {
+const std::vector<size_t>& Simulator::Get_SortedActionIDs() const {
     return SortedActionIDs_Container;
 }
 
@@ -209,7 +213,7 @@ void Simulator::Clear() {
     Actions_Container.clear();
     Parts_Container.clear();
     
-    for(uint64_t i = 0; i < PropensitiesToUpdate_ActionIDs_Container.size(); i++) {
+    for(size_t i = 0; i < PropensitiesToUpdate_ActionIDs_Container.size(); i++) {
         PropensitiesToUpdate_ActionIDs_Container.pop();
     }
     
@@ -219,18 +223,18 @@ void Simulator::Clear() {
     LazyUpdateWillOccur_flag = false;
 }
 
-void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
+void Simulator::UpdatePropensities(size_t ActionThatOccurred_ActionID) {
     //the action that occurred is contained within its own dependent actions
-    std::vector<uint64_t> PropensitiesToUpdate_ActionIDs_ImmediateUpdate = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ImmediateUpdate_ActionIDs();
+    std::vector<size_t> PropensitiesToUpdate_ActionIDs_ImmediateUpdate = Actions_Container[ActionThatOccurred_ActionID]->Get_DependentActions_ImmediateUpdate_ActionIDs();
     //check the LazyUpdateWillOccur_flag so we can avoid checking LazyUpdate flags when updating the immediate update propensities
-    uint64_t ActionID_ToUpdate;
+    size_t ActionID_ToUpdate;
     
     if(LazyUpdateWillOccur_flag) {
         LazyUpdateWillOccur_flag = false;
         //check each immediate update dependent action to see if it's already in the PropensitiesToUpdate_ActionsIDs_container stack
         //if it is in the stack, we don't update it yet
         //if it is not in the stack, then we update its propensity
-        for(uint64_t i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
+        for(size_t i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
             ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_ImmediateUpdate[i];
             if(PropensitiesToUpdate_LazyUpdateFlags_Container[ActionID_ToUpdate] == 0) {
                 Total_Propensity += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
@@ -238,8 +242,8 @@ void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
         }
         //finished updating all the propensities of immediate update actions that are not in the PropensitiesToUpdate_ActionIDs_Container stack
         //now we need to update all the propensities of actions that are in the stack
-        uint64_t InitialSizeOfStack = PropensitiesToUpdate_ActionIDs_Container.size();
-        for(uint64_t i = 0; i < InitialSizeOfStack; i++) {
+        size_t InitialSizeOfStack = PropensitiesToUpdate_ActionIDs_Container.size();
+        for(size_t i = 0; i < InitialSizeOfStack; i++) {
             ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_Container.top();
             PropensitiesToUpdate_ActionIDs_Container.pop();
             PropensitiesToUpdate_LazyUpdateFlags_Container[ActionID_ToUpdate] = 0;
@@ -249,7 +253,7 @@ void Simulator::UpdatePropensities(uint64_t ActionThatOccurred_ActionID) {
         
     } else {
         //If there is no lazy update, then we just need to update the propensities of the immediate update actions.  The stack should be empty because there was no lazy update.
-        for(uint64_t i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
+        for(size_t i = 0; i < PropensitiesToUpdate_ActionIDs_ImmediateUpdate.size(); i++) {
             ActionID_ToUpdate = PropensitiesToUpdate_ActionIDs_ImmediateUpdate[i];
             Total_Propensity += Actions_Container[ActionID_ToUpdate]->UpdatePropensity();
         }
@@ -323,10 +327,10 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
     boost::dynamic_bitset<> AddedDependentActions_Flags_Container;
     AddedDependentActions_Flags_Container.resize(Actions_Container.size());
     
-    uint64_t Current_PartAffectedID;
+    size_t Current_PartAffectedID;
     
     //this for loop goes through every Action in Actions_Container
-    for(uint64_t Current_ActionID = 0;
+    for(size_t Current_ActionID = 0;
         Current_ActionID < Actions_Container.size();
         Current_ActionID++) {
         
@@ -334,7 +338,7 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
         AddedDependentActions_Flags_Container.reset();
         
         //this for loop goes through every Part in Parts_Affected within Current_SDM_Action
-        for(uint64_t Current_PartAffected_Index = 0; 
+        for(size_t Current_PartAffected_Index = 0; 
             Current_PartAffected_Index < Actions_Container[Current_ActionID]->Get_PartsAffected().size(); 
             Current_PartAffected_Index++) {
             
@@ -363,7 +367,7 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
                 */
                 if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 1
                    && AddedDependentActions_Flags_Container[First_And_Last_Links_Iterators.first->ActionID] == 0) {
-                    uint64_t DependentAction_ActionID = First_And_Last_Links_Iterators.first->ActionID;
+                    size_t DependentAction_ActionID = First_And_Last_Links_Iterators.first->ActionID;
                     Actions_Container[Current_ActionID]->Add_DependentAction_ActionID_ImmediateUpdate(DependentAction_ActionID);
                     AddedDependentActions_Flags_Container[DependentAction_ActionID] = 1;
                 }
@@ -378,7 +382,7 @@ void Simulator::Setup_Propensity_Functions(const EvolvixModel__Parts_Container_t
     const Parts_ByPartID_type& Parts_ByPartID_ref = EvolvixModel__Parts_Container_rpar.get<0>();
     
     //go through each action in the system
-    for(uint64_t i = 0; i < Actions_Container.size(); i++) {
+    for(size_t i = 0; i < Actions_Container.size(); i++) {
         Action& the_action = *Actions_Container[i];
 
         mu::varmap_type variables;

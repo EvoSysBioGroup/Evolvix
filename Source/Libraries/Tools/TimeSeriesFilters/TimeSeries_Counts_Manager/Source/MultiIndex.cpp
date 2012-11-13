@@ -14,7 +14,7 @@
 #define MULTIINDEX
 #endif
         
-struct TimeSeries__input {
+struct TimeSeries_input {
     
     size_t Part_ID;
     size_t TS_ID;
@@ -32,7 +32,7 @@ struct TimeSeries__input {
     int File_Type;
     std::string File_Name;
 
-    TimeSeries__input(
+    TimeSeries_input(
             const size_t Part_ID_vpar,
             const size_t TS_ID_vpar,
             const size_t TS_type_vpar,        
@@ -69,14 +69,14 @@ struct TimeSeries__input {
     }
 };
 
-struct TimeSeries__Input_PartID_tag {};
+struct TimeSeries_Input_PartID_tag {};
 
 typedef boost::multi_index::multi_index_container<
-    TimeSeries__input,
+    TimeSeries_input,
     boost::multi_index::indexed_by<
          boost::multi_index::ordered_non_unique<
-                boost::multi_index::tag<TimeSeries__Input_PartID_tag>,  
-                boost::multi_index::member<TimeSeries__input, size_t, &TimeSeries__input::Part_ID>
+                boost::multi_index::tag<TimeSeries_Input_PartID_tag>,  
+                boost::multi_index::member<TimeSeries_input, size_t, &TimeSeries_input::Part_ID>
           >
      >
 > TS_set;

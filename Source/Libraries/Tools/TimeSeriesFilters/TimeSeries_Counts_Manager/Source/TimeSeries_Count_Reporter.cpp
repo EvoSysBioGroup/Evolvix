@@ -8,12 +8,12 @@
 
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
 
-TimeSeries__NoLimits_Reporter::TimeSeries__NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
+TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double StartTime_vpar, double EndTime_vpar,
         int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
         double ReportingTime_Interval_vpar,
         std::string Record_Values_When_Crossing_Times_vpar,
-        TimeSeries__Counts_Manager& TSM_rpar) {
+        TimeSeries_Counts_Manager& TSM_rpar) {
 
     Part_ID = Part_ID_vpar;
     TS_ID = TS_ID_vpar;
@@ -53,10 +53,10 @@ TimeSeries__NoLimits_Reporter::TimeSeries__NoLimits_Reporter(size_t Part_ID_vpar
     Previous_Fixed_Time = false;
 }
 
-TimeSeries__NoLimits_Reporter::~TimeSeries__NoLimits_Reporter() {
+TimeSeries_NoLimits_Reporter::~TimeSeries_NoLimits_Reporter() {
 }
 
-bool TimeSeries__NoLimits_Reporter::Push_Next_Time() {
+bool TimeSeries_NoLimits_Reporter::Push_Next_Time() {
     if (IntervalTime && FixedTime) {
         if (Previous_Fixed_Time) {
             Previous_Fixed_Time = false;
@@ -77,7 +77,7 @@ bool TimeSeries__NoLimits_Reporter::Push_Next_Time() {
     } else return false;
 }
 
-bool TimeSeries__NoLimits_Reporter::Report_Interval() {
+bool TimeSeries_NoLimits_Reporter::Report_Interval() {
     if ((TSReport_Limit_Min_Time + ReportingTime_Interval) <= TSReport_Limit_Max_Time) {
         TSReport_Limit_Min_Time += ReportingTime_Interval;
         return true;
@@ -87,7 +87,7 @@ bool TimeSeries__NoLimits_Reporter::Report_Interval() {
 
 }
 
-bool TimeSeries__NoLimits_Reporter::Report_FixedTime() {
+bool TimeSeries_NoLimits_Reporter::Report_FixedTime() {
     if (!FixedTimes_container.empty()) {
         TSReport_Limit_Min_Time = FixedTimes_container.front();
         FixedTimes_container.pop();
@@ -98,7 +98,7 @@ bool TimeSeries__NoLimits_Reporter::Report_FixedTime() {
 
 }
 
-void TimeSeries__NoLimits_Reporter::Report_Count(const double& Time_Global_Current_rpar) {
+void TimeSeries_NoLimits_Reporter::Report_Count(const double& Time_Global_Current_rpar) {
     PartCounter_Current = TSM_ref->Get_Part_Count(Part_ID);
     if(Within_Delta()){   
     TS_Report_Observation(Time_Global_Current_rpar, PartCounter_Current);
@@ -106,7 +106,7 @@ void TimeSeries__NoLimits_Reporter::Report_Count(const double& Time_Global_Curre
     }    
 }
 
-void TimeSeries__NoLimits_Reporter::StepTime_Activity(bool Activity_vpar) {
+void TimeSeries_NoLimits_Reporter::StepTime_Activity(bool Activity_vpar) {
     if(Activity_vpar){
     TS_Report_Observation(TSReport_Limit_Min_Time, TSM_ref->Get_Interpolated_Count(Part_ID, TSReport_Limit_Min_Time));
     } else {
@@ -114,16 +114,16 @@ void TimeSeries__NoLimits_Reporter::StepTime_Activity(bool Activity_vpar) {
     }
 }
 
-void TimeSeries__NoLimits_Reporter::FixedTime_Activity() {
+void TimeSeries_NoLimits_Reporter::FixedTime_Activity() {
     TS_Report_Observation(TSReport_Limit_Min_Time, TSM_ref->Get_Interpolated_Count(Part_ID, TSReport_Limit_Min_Time));
 
 }
 
-inline void TimeSeries__NoLimits_Reporter::TS_Report_Observation(double ReportTime, double ReportCount) {
+inline void TimeSeries_NoLimits_Reporter::TS_Report_Observation(double ReportTime, double ReportCount) {
     TSM_ref->Print_Result(TS_ID, ReportTime, ReportCount);
 }
 
-inline bool TimeSeries__NoLimits_Reporter::Within_Delta(){
+inline bool TimeSeries_NoLimits_Reporter::Within_Delta(){
     switch(Delta_type){
 
         case 0: //RELATIVE
@@ -144,19 +144,21 @@ inline bool TimeSeries__NoLimits_Reporter::Within_Delta(){
               } else {
                   return false;}
             break;
+        default:
+            return false;
     }   
 }
 
 // PART LIMITS
 
-TimeSeries__PartLimits_Reporter::TimeSeries__PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
+TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double StartTime_vpar, double EndTime_vpar,
         double LowerLimit_Value, double UpperLimit_Value,
         int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
         double ReportingTime_Interval_vpar,
         std::string Record_Values_When_Crossing_Times_vpar,
-        TimeSeries__Counts_Manager& TSM_rpar)
-: TimeSeries__NoLimits_Reporter(Part_ID_vpar, TS_ID_vpar,
+        TimeSeries_Counts_Manager& TSM_rpar)
+: TimeSeries_NoLimits_Reporter(Part_ID_vpar, TS_ID_vpar,
         StartTime_vpar, EndTime_vpar,
         ChangesExceeding_Measure_vpar, ChangesExceeding_Limit_1_vpar, ChangesExceeding_Limit_2_vpar,
         ReportingTime_Interval_vpar,
@@ -174,12 +176,12 @@ TimeSeries__PartLimits_Reporter::TimeSeries__PartLimits_Reporter(size_t Part_ID_
     }  
 }
 
-void TimeSeries__PartLimits_Reporter::Report_Count(const double& Time_Global_Current_rpar) {
+void TimeSeries_PartLimits_Reporter::Report_Count(const double& Time_Global_Current_rpar) {
     if (Is_Within_Limits(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, TSM_ref->Get_Part_Count(Part_ID))) {
         if (!Active_Reporting) {
             Observing_Count(TSReport_Limit_Max_Count, TSReport_Limit_Min_Count, true); // Reports Enter Region
         }
-        TimeSeries__NoLimits_Reporter::Report_Count(Time_Global_Current_rpar);
+        TimeSeries_NoLimits_Reporter::Report_Count(Time_Global_Current_rpar);
 
     } else if (Active_Reporting) {
         Observing_Count(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, false); // Reports Exit Region
@@ -189,7 +191,7 @@ void TimeSeries__PartLimits_Reporter::Report_Count(const double& Time_Global_Cur
     }
 }
 
-void TimeSeries__PartLimits_Reporter::Observing_Count(double TSReport_Count_Limit_a, double TSReport_Count_Limit_b, bool active) {
+void TimeSeries_PartLimits_Reporter::Observing_Count(double TSReport_Count_Limit_a, double TSReport_Count_Limit_b, bool active) {
 
     if (Is_Within_Limits(TSM_ref->Get_Part_Count(Part_ID) , TSM_ref->Get_Part_Count_PreviousTimeStep(Part_ID), TSReport_Count_Limit_a)) {
         TS_Report_Observation(TSM_ref->Get_Interpolated_Time(Part_ID, TSReport_Count_Limit_a), TSReport_Count_Limit_a);
@@ -199,13 +201,13 @@ void TimeSeries__PartLimits_Reporter::Observing_Count(double TSReport_Count_Limi
     Active_Reporting = active;
 }
 
-void TimeSeries__PartLimits_Reporter::StepTime_Activity(bool Activity_vpar){     
+void TimeSeries_PartLimits_Reporter::StepTime_Activity(bool Activity_vpar){     
     if (Is_Within_Limits(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, TSM_ref->Get_Part_Count(Part_ID))){
-    TimeSeries__NoLimits_Reporter::StepTime_Activity(Activity_vpar);
+    TimeSeries_NoLimits_Reporter::StepTime_Activity(Activity_vpar);
     }
 }
 
-inline bool TimeSeries__PartLimits_Reporter::Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar) {
+inline bool TimeSeries_PartLimits_Reporter::Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar) {
     if (Limit_Min_vpar <= Test_Value_vpar && Test_Value_vpar <= Limit_Max_vpar) {
         return true;
     } else {

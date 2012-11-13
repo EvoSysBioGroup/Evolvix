@@ -6,8 +6,8 @@
  */
 
 
-#ifndef TIMESERIES_MANAGER_H
-#define	TIMESERIES_MANAGER_H
+#ifndef TIMESERIES_COUNTS_MANAGER_H
+#define	TIMESERIES_COUNTS_MANAGER_H
 
 #include <vector>
 #include <sstream>
@@ -20,11 +20,11 @@
 #include "Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/Source/MultiIndex.cpp"
 
 
-class TimeSeries__NoLimits_Reporter;
+class TimeSeries_NoLimits_Reporter;
 class ModelAnalyzer_abstract;
 
 template <class Arg1, class Arg2, class Result>
-  struct TimeSeries__binary_function {
+  struct TimeSeries_binary_function {
     typedef Arg1 first_argument_type;
     typedef Arg2 second_argument_type;
     typedef Result result_type;
@@ -33,7 +33,7 @@ template <class Arg1, class Arg2, class Result>
 /** @tparam TSR_Sorting_Inactive
  * @brief Template for min-heap based on TimeSeries_Count_Reporter::TSReport_Limit_Min_Time
  */
-template <class T> struct TimeSeries_Sorting_Inactive : TimeSeries__binary_function <T,T,bool> {
+template <class T> struct TimeSeries_Sorting_Inactive : TimeSeries_binary_function <T,T,bool> {
     bool operator() (const T& x, const T& y) const
     { return (x->Get_TSReport_Limit_Min_Time() > y->Get_TSReport_Limit_Min_Time());}  
 };
@@ -41,7 +41,7 @@ template <class T> struct TimeSeries_Sorting_Inactive : TimeSeries__binary_funct
 /** @tparam TSR_Sorting_Inactive
  * @brief Template for min-heap based on TimeSeries_Count_Reporter::TSReport_Limit_Max_Time
  */
-template <class T> struct TimeSeries_Sorting_Active : TimeSeries__binary_function <T,T,bool> {
+template <class T> struct TimeSeries_Sorting_Active : TimeSeries_binary_function <T,T,bool> {
     bool operator() (const T& x, const T& y) const
     { return (x->Get_TSReport_Limit_Max_Time() > y->Get_TSReport_Limit_Max_Time());}  
 };
@@ -49,7 +49,7 @@ template <class T> struct TimeSeries_Sorting_Active : TimeSeries__binary_functio
 /** @typedef TSR_ptr
  * @brief boost::shared_ptr to a TimeSeries_Count_Reporter
  */ 
-typedef boost::shared_ptr<TimeSeries__NoLimits_Reporter> TSR_ptr;
+typedef boost::shared_ptr<TimeSeries_NoLimits_Reporter> TSR_ptr;
 
 /** @typedef TS_container
  * @brief boost::shared_ptr to std::ofstream File
@@ -94,18 +94,18 @@ typedef TSR_Inactive_heap::handle_type update_node;
  * and then gives control back to the Model_Analyzer for another iteration.
  */
    
-class TimeSeries__Counts_Manager {
+class TimeSeries_Counts_Manager {
 public:
     
     /**
      * Constructor.
      */
-     TimeSeries__Counts_Manager();
+     TimeSeries_Counts_Manager();
      
     /**
      * Destructor.
      */
-    ~TimeSeries__Counts_Manager();
+    ~TimeSeries_Counts_Manager();
     
     /** Initialization.
      * This function creates and specifies the TimeSeries Reporters that are required, it also create the files where the output is going to be printed.
@@ -133,13 +133,13 @@ public:
      * @param Data_Type_vpar
      * @return Interpolated value by the Model_Analyzer
      */
-    double Get_Interpolated_Data(const uint64_t Part_ID_vpar, const double Fixed_Value_vpar,
+    double Get_Interpolated_Data(const size_t Part_ID_vpar, const double Fixed_Value_vpar,
             unsigned char Data_Type_vpar) const;
 
-    double Get_Part_Count(const uint64_t Part_ID_vpar);
-    double Get_Part_Count_PreviousTimeStep(const uint64_t Part_ID_vpar);
-    double Get_Interpolated_Time(const uint64_t Part_ID_vpar, double Fixed_Value_vpar);
-    double Get_Interpolated_Count(const uint64_t Part_ID_vpar, double Fixed_Value_vpar);
+    double Get_Part_Count(const size_t Part_ID_vpar);
+    double Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar);
+    double Get_Interpolated_Time(const size_t Part_ID_vpar, double Fixed_Value_vpar);
+    double Get_Interpolated_Count(const size_t Part_ID_vpar, double Fixed_Value_vpar);
     double Get_LastTimeStep(){ return Time_LastTimeStep;}
     
     /**
@@ -150,7 +150,7 @@ public:
      * @param ReportCount_rpar of type double&
      * @sa TimeSeries_Count_Reporter
      */
-    void Print_Result(uint64_t TS_ID_vpar, double& ReportTime_rpar, double& ReportCount_rpar);
+    void Print_Result(size_t TS_ID_vpar, double& ReportTime_rpar, double& ReportCount_rpar);
 
 private:
     /**
@@ -189,8 +189,8 @@ private:
      * @param Part_ID_vpar
      * @return The name of the file
      */
-    std::string Name_File(uint64_t TS_ID_vpar, uint64_t Part_ID_vpar);
+    std::string Name_File(size_t TS_ID_vpar, size_t Part_ID_vpar);
 };
 
-#endif	/* TIMESERIES_MANAGER_H */
+#endif	/* TIMESERIES_COUNTS_MANAGER_H */
 

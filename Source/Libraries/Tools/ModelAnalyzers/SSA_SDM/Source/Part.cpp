@@ -38,8 +38,8 @@ void Part::AddToCount(const double NumberToAdd_vpar, PropensitiesToUpdate_stack_
             LazyUpdate_AccumulatedChangeThreshold = Count * LazyUpdate_RelativeTolerance;
 
             //since it is time for a lazy update, we go through all of the part's dependent actions.  If the action's corresponding lazy update flag in LazyUpdateFlags is set to 0, then we know that the action's ActionID is not in PropensitiesToUpdate_stack.  If the flag is set to 1, then we know that the action's ActionID is already in the stack, so we don't need to add it to the stack.
-            uint64_t ActionID_Current;
-            for(uint64_t i = 0; i < DependentActions_ActionIDs_Container.size(); i++) {
+            size_t ActionID_Current;
+            for(size_t i = 0; i < DependentActions_ActionIDs_Container.size(); i++) {
                 ActionID_Current = DependentActions_ActionIDs_Container[i];
                 if(LazyUpdateFlags_rpar[ActionID_Current] == 0) {
                     LazyUpdateFlags_rpar[ActionID_Current] = 1;
@@ -50,11 +50,11 @@ void Part::AddToCount(const double NumberToAdd_vpar, PropensitiesToUpdate_stack_
     }
 }
 
-void Part::Set_PartID(const uint64_t PartID_vpar) {
+void Part::Set_PartID(const size_t PartID_vpar) {
     PartID = PartID_vpar;
 }
 
-uint64_t Part::Get_PartID() const {
+size_t Part::Get_PartID() const {
     return PartID;
 }
 
@@ -88,11 +88,11 @@ void Part::Set_LazyUpdate_RelativeTolerance(const double LazyUpdate_RelativeTole
     }
 }
 
-void Part::Add_DependentAction_ActionID(const uint64_t ActionID_vpar) {
+void Part::Add_DependentAction_ActionID(const size_t ActionID_vpar) {
     DependentActions_ActionIDs_Container.push_back(ActionID_vpar);
 }
 
-const std::vector<uint64_t>& Part::Get_DependentActions_ActionIDs() const {
+const std::vector<size_t>& Part::Get_DependentActions_ActionIDs() const {
     return DependentActions_ActionIDs_Container;
 }
 

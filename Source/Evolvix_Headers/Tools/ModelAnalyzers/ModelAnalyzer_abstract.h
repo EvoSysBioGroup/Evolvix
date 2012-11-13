@@ -13,11 +13,10 @@
 #ifndef ModelAnalyzer_abstract_h
 #define ModelAnalyzer_abstract_h
 
-#include "Evolvix_Headers/Tools/ModelAnalyzers/../TimeSeriesFilters/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
-#include <iostream>
-#include <sstream>
-#include <string>
+
+class TimeSeries_Counts_Manager;
 
 class ModelAnalyzer_abstract {
     public:    
@@ -52,7 +51,7 @@ class ModelAnalyzer_abstract {
         @sa ModelAnalyzer_abstract::PrepareForPause()
         @sa ModelAnalyzer_abstract::Finalize()
         */
-        virtual void Start(TimeSeries__Counts_Manager&) = 0;
+        virtual void Start(TimeSeries_Counts_Manager&) = 0;
     
         /** PrepareForPause() is called when Start() sees that PauseFlag has been set.  The job of PrepareForPause() is to clean up and save and necessary states in order to allow a 
             smooth transfer of control back to the method that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() 
@@ -96,37 +95,32 @@ class ModelAnalyzer_abstract {
         virtual double Get_Time_Stop() const = 0;
         
         /** Returns the part count of the Part that is given as an input as Part_ID
-         @param PartID_vpar of type uint64_t
+         @param PartID_vpar of type size_t
          @return Part_Count_Current of type double         
          */ 
-        virtual double Get_Part_Count(const uint64_t) const = 0;
+        virtual double Get_Part_Count(const size_t) const = 0;
            
         /** The parameter tells the function which part we would like the previous count of.
-         @param PartID_vpar of type uint64_t
+         @param PartID_vpar of type size_t
          @return Part_Count_PreviousTimeStep of type double         
         */  
-        virtual double Get_Part_Count_PreviousTimeStep(const uint64_t) const = 0;
-            
-        /** Returns the previous time step in the simulation
-         @return Part_Count_Current of type double         
-         */    
-        virtual double Get_Time_PreviousTimeStep() const = 0;
+        virtual double Get_Part_Count_PreviousTimeStep(const size_t) const = 0;
         
          /**
          * The Analyzer computes the Time for a respective Count
-         * @param PartID_vpar of type uint64_t
+         * @param PartID_vpar of type size_t
          * @param Count_Input_vpar of type double 
          * @return Interpolated Time of type double
          */
-        virtual double Get_Interpolated_Time(const uint64_t, const double) = 0;
+        virtual double Get_Interpolated_Time(const size_t, const double) = 0;
         
         /**
          * The Analyzer computes the Count for a respective Time
-         * @param PartID_vpar of type uint64_t 
+         * @param PartID_vpar of type size_t 
          * @param Time_Input_vpar of type double
          * @return Interpolated Count of type double
          */
-        virtual double Get_Interpolated_Count(const uint64_t, const double) = 0;
+        virtual double Get_Interpolated_Count(const size_t, const double) = 0;
   
         /** The PauseFlag is set if the caller of Start() wishes to pause analysis and possibly resume analysis later on.  After pausing Start(), the caller can resume analysis from 
          where Start() left off.  When Start() sees that PauseFlag has been set, it immediately calls PrepareForPause() and then returns control back to the method that called 
