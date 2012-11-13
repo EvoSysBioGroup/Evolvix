@@ -2,9 +2,6 @@
 
 package Evolvix_Proto;
 
-// option java_package = "com.example.tutorial";
-// option java_outer_classname = "AddressBookProtos";
-
 message Evolvix_Full_Model_Action {
   optional int64 Action_ID = 1 					[default = 0];
   optional string Action_UserIndex = 2 			[default = ""];      
