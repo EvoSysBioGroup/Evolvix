@@ -67,6 +67,8 @@ void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
     size_t temp_swap;
     
     while(Time_Current < Time_Stop) {
+        TSM_rpar.Report_Requested_Counts(Time_Current);
+        
         //checks to make sure that Total_Propensity is not 0.  If it is 0, then the reactions stopped or there were round-off errors when updating Total_Propensity.  It is also possible that TotalPropensity drops below 0 due to round-off errors.
         //Before exiting, the code checks that Total_Propensity is in fact 0 by recalculating it.
         //It is important that it is not 0, because we divide by Total_Propensity within this method.

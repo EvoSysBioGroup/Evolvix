@@ -176,6 +176,8 @@ TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_ID_vp
     }  
 }
 
+TimeSeries_PartLimits_Reporter::~TimeSeries_PartLimits_Reporter() {}
+
 void TimeSeries_PartLimits_Reporter::Report_Count(const double& Time_Global_Current_rpar) {
     if (Is_Within_Limits(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, TSM_ref->Get_Part_Count(Part_ID))) {
         if (!Active_Reporting) {

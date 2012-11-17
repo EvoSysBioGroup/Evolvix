@@ -122,6 +122,8 @@ mkdir -p Libraries/Shared/HDF5
 mkdir -p Libraries/Shared/ParameterSpace
 mkdir -p Libraries/Shared/Threading
 
+mkdir -p Libraries/Tools/Integration_Tests/SDM_TSM
+
 mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE
 mkdir -p Libraries/Tools/ModelAnalyzers/SSA_CNRM
 mkdir -p Libraries/Tools/ModelAnalyzers/SSA_SDM
@@ -141,7 +143,7 @@ mkdir Worker
 echo -e "Running CMake for SSA_SDM...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM
 #later I will add the option of specifying different types of projects
-cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_NAME"
+cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM/Test -G "$GENERATOR_NAME"
 
 #Run CMake for Evolvix_Parser
 echo -e "\nRunning CMake for Evolvix_Parser...\n"
@@ -151,7 +153,11 @@ cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATO
 #Run CMake for TimeSeries_Counts_Manager
 echo -e "\nRunning CMake for TimeSeries_Counts_Manager...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager
-cmake ${ROOT_DIR}/Source/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager -G "$GENERATOR_NAME"
+cmake ${ROOT_DIR}/Source/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/Test -G "$GENERATOR_NAME"
 
+#Run CMake for SDM_TSM_Test
+echo -e "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
+cd ${ROOT_DIR}/Build/Libraries/Tools/Integration_Tests/SDM_TSM
+cmake ${ROOT_DIR}/Source/Libraries/Tools/Integration_Tests/SDM_TSM -G "$GENERATOR_NAME"
 
 echo -e "\nDone.\n"
