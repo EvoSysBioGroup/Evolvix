@@ -1,8 +1,16 @@
 
+###
+### CMakeList.txt file for producing the Evolvix_InternalFormat Library
+###
+### This library ultimately parses e files, stores them in the internal protocol buffers format
+### and facilitates access from the C++ code as well as reading and writing from/to disk.
+###
 
+### Change log for this file.
 # Loewe 2012-07-29 CMakeList.txt file for producing Evolvix_Library
 # Loewe 2012-08-05 adjusted name of Evolvix_Parsed_Model.h
 # Loewe 2012-09-27 Completely Rewritten
+# Loewe 2012-11-15 Rewritten again to include more Evolvix datastructures
 
 
 cmake_minimum_required(VERSION 2.8)
@@ -61,10 +69,52 @@ link_directories ("${Root_Dir}/Source/Dependencies/Free/ProtocolBuffers/protobuf
 # No GLOB on this occasion; there are only few files.
 set ( Evolvix_InternalFormat_Library_sources 
 
-"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Initialize.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Tables_Container.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Tables_Container.cpp"
 
-"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto_Full_Model_Action.pb.h"
-"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto_Full_Model_Action.pb.cc"
+
+# Wrapper Classes that hide the ProtocolBuffer classes
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Action.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Action.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Part.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Part.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Law.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Law.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Link_Action_To_Part.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Model_Link_Action_To_Part.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Query.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Query.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Query_TimeSeriesCount.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Query_TimeSeriesCount.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Data_Variable.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Data_Variable.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Task.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Task.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__WorkUnit.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__WorkUnit.cpp"
+
+
+# The Automatically generated ProtocolBuffer classes
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Part.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Part.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Law.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Law.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Link_Action_To_Part.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Link_Action_To_Part.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Action.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Model_Action.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Query.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Query.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Query_TimeSeriesCount.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Query_TimeSeriesCount.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Data_Variable.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Data_Variable.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Task.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__Task.pb.cc"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__WorkUnit.pb.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/automatic_output/Evolvix_Proto__WorkUnit.pb.cc"
 
 
 )

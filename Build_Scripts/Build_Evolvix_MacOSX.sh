@@ -161,7 +161,16 @@ echo -e "TODO ------- Compiled the C++ sources for the ANTLR source in Evolvix_I
 
 cd ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers 
 
-${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto_Full_Model_Action.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Model.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Model_Part.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Model_Law.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Model_Link_Action_To_Part.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Model_Action.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Query.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Query_TimeSeriesCount.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Data_Variable.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__Task.proto
+${ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/bin/protoc --proto_path=manual_input --cpp_out=automatic_output manual_input/Evolvix_Proto__WorkUnit.proto
 
 echo -e "Compiled the C++ sources for the Protocol Buffers source in Evolvix_InternalFormat.\n"
 

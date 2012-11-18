@@ -1,0 +1,70 @@
+///////////////////////////////////////////////////////
+//
+// Filename:		Evolvix_Proto__Query.proto
+//
+// Purpose:			Define the 		Evolvix_Proto__Query   
+//					ProtocolBuffers Message.
+//
+// Context:			2012 Evolvix_InternalFormat_Proto
+//
+// Current owner:	Laurence Loewe (LLoewe)
+// Contributors:	
+//
+// License:			BSD
+//
+///////////////////////////////////////////////////////
+
+// Change Log
+// 2012-11-15 LLoewe: Created this file
+//
+
+
+// Todo
+// - 
+
+ 
+package Evolvix_Proto;
+
+message Evolvix_Proto__Query {
+
+
+  // Fields 1-9 reserved for general house keeping /////////////////////////////
+  optional int64  Query_ID  								= 1  [default = 0];
+  optional string Query_UserIndex 							= 2  [default = ""];      
+  optional string Query_UserName	 						= 3  [default = ""];
+  
+  
+  enum Query_Type_enu {
+  	Query_Requires_Dynamic_Simulation_eni 					= 0;  // Default 
+  		// define other Query types here eventually (e.g. static analyses like FBA etc)
+  }
+  optional Query_Type_enu Query_Type 				     	= 4  [default = Query_Requires_Dynamic_Simulation_eni];     
+
+
+  optional int64  Parent_Query_ID 							= 5  [default = 0];
+
+  repeated string Query_Definition_Error 					= 6  ; // [default = ""];    
+  
+      
+  // Fields 10-19 reserved for ??? (open at moment) /////////////////////
+
+  // Fields 20-29 reserved for ??? (open at moment) /////////////////////
+  
+  // Fields 30-39 reserved for ??? (open at moment)/////////////////////     
+
+  
+  // Fields 40-49 reserved for comments and documentation related info //////// 
+  repeated string Comment 									= 40 ; // [default = ""];        
+  repeated string Question	 								= 41 ; // [default = ""];        
+  repeated string Purpose 									= 42 ; // [default = ""];        
+
+
+}
+
+
+// Define the container that keeps the table where each data structure above is like a single row.
+message 	Evolvix_Proto__Query_Container {
+  repeated  Evolvix_Proto__Query 			Query 			= 1;
+}
+
+

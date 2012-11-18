@@ -1,0 +1,166 @@
+///////////////////////////////////////////////////////
+//
+// Filename:		Evolvix_Proto__Data_Variable.proto
+//
+// Purpose:			Define the 		Evolvix_Proto__Data_Variable   
+//					ProtocolBuffers Message.
+//
+// Context:			2012 Evolvix_InternalFormat_Proto
+//
+// Current owner:	Laurence Loewe (LLoewe)
+// Contributors:	
+//
+// License:			BSD
+//
+///////////////////////////////////////////////////////
+
+// Change Log
+// 2012-11-15 LLoewe: Created this file
+//
+
+
+// Todo
+// - 
+
+
+
+
+package Evolvix_Proto;
+
+message Evolvix_Proto__Data_Variable {
+
+
+  // Fields 1-19 reserved for general house keeping and documenting associations //////////////////////////////////////////////////
+  optional int64  Variable_ID                                                             = 1  [default = 0];
+  optional string Variable_UserIndex                                                      = 2  [default = ""];      
+  optional string Variable_UserName	                                                      = 3  [default = ""];
+  // reserve this for now since all others have some type info here.                      = 4   // reserved
+  optional int64  Parent_Model_ID                                                         = 5  [default = 0];
+  repeated string Variable_Definition_Error                                               = 6  ; // [default = ""];    
+  
+  optional string Variable_Name_AsSpecifiedInParent                                       = 7 [default = ""];        
+    
+  enum Variable_Content_Category_enu {
+  	Variable_Category_Unspecified_eni                                           = 0;  // Default 
+  	Variable_Category_SingleRunResult_FirstMinusOne_eni                         = 1;   
+  	Variable_BelongsTo_ModelInput_eni                                           = 2;   
+  	Variable_BelongsTo_QueryInput_eni                                           = 3;   
+  	Variable_BelongsTo_TaskInput_eni                                            = 4;   
+  	Variable_BelongsTo_WorkerInput_eni                                          = 5;   
+  	Variable_BelongsTo_ModelOutput_eni                                          = 6;   
+  	Variable_BelongsTo_QueryOutput_eni                                          = 7;   
+  	Variable_BelongsTo_TaskOutput_eni                                           = 8;   
+  	Variable_BelongsTo_WorkerOutput_eni                                         = 9;   
+  	Variable_Category_SingleRunResult_LastPlusOne_eni                           = 10;   
+  	Variable_Category_TemporaryResult_FirstMinusOne_eni                         = 11;   
+  	Variable_BelongsTo_ModelTemporary_eni                                       = 12;   
+  	Variable_BelongsTo_QueryTemporary_eni                                       = 13;   
+  	Variable_BelongsTo_TaskTemporary_eni                                        = 14;   
+  	Variable_BelongsTo_WorkerTemporary_eni                                      = 15;   
+  	Variable_Category_TemporaryResult_LastPlusOne_eni                           = 16;   
+  		// define other here eventually if needed
+  }
+  optional Variable_Content_Category_enu 				Variable_Content_Category         = 8  [default = 
+  														Variable_Category_Unspecified_eni ];     
+
+  enum Variable_Value_Type_enu {
+  	Variable_Value_Type_Float64_eni                                             = 0;  // Default 
+  	Variable_Value_Type_Float32_eni                                             = 1;   
+  	Variable_Value_Type_Int52_eni                                               = 2;   
+  	Variable_Value_Type_Int32_eni                                               = 3;   
+  	Variable_Value_Type_Int16_eni                                               = 4;   
+  	Variable_Value_Type_Int8_eni                                                = 5;   
+  	Variable_Value_Type_bool_eni                                                = 6;   
+  		// define other here eventually if needed
+  }
+  optional Variable_Value_Type_enu                       Variable_Value_Type              = 9  [default = 
+  														 Variable_Value_Type_Float64_eni ];     
+
+  enum Parent_Keyword_Type_enu {
+  	Variable_Parent_Keyword_Unspecified_eni                                     = 0;  // Default 
+  	Variable_Parent_Keyword_Is_Variable_eni                                   	= 1;   
+  	Variable_Parent_Keyword_Is_Action_eni                                   	= 2;   
+  	Variable_Parent_Keyword_Is_Part_eni                                   		= 3;   
+  	Variable_Parent_Keyword_Is_Law_eni                                   		= 4;   
+  	Variable_Parent_Keyword_Is_TimeSeriesCount_eni                              = 5;   
+  	
+  	// Not sure if the following key words can have Variables associated with them
+  	// Variable_Parent_Keyword_Is_Model_eni                                   	= 10;   
+  	// Variable_Parent_Keyword_Is_Query_eni                                   	= 11;   
+  	// Variable_Parent_Keyword_Is_Task_eni                                   	= 12;   
+ 
+  		// define other here eventually if needed
+  }
+  optional Parent_Keyword_Type_enu                         Parent_Keyword_Type            = 10  [default = 
+  														   Variable_Parent_Keyword_Unspecified_eni ];     
+
+     
+  optional int64 Parent_Keyword_ID                                                        = 11 [default = 0];        
+  optional int64 Parent_Keyword_Section                                                   = 12 [default = 0];        
+  optional int64 Parent_Keyword_Section_Place                                             = 13 [default = 0];        
+  optional bool IsDefinedExplicitly                                                       = 14 [default = false];        
+  optional int64 Explicit_Definition_Variable_ID                                          = 15 [default = 0];        
+  optional int64 Defaults_Stored_In_Variable_ID                                           = 16 [default = 0];        
+  optional bool IsDefault_Dummy_Variable 	                                              = 17 [default = true];        
+      
+  enum ValueAlternatives_Are_Stored_Externally_In_Keyword_Type_enu {
+  	Variable_AlternativeValueStore_DoesNotExist_eni                             = 0;  // Default 
+  	Variable_AlternativeValueStore_Keyword_Is_Variable_eni                      = 1;  // Doesn't make a lot of sense, but possible
+  	Variable_AlternativeValueStore_Keyword_Is_Table_eni                         = 2;    
+  	Variable_AlternativeValueStore_Keyword_Is_Distribution_eni                  = 3;   
+ 
+  		// define other here eventually if needed
+  }
+  optional ValueAlternatives_Are_Stored_Externally_In_Keyword_Type_enu 
+                               ValueAlternatives_Are_Stored_Externally_In_Keyword_Type    = 18  [default = 
+                               Variable_AlternativeValueStore_DoesNotExist_eni ];     
+
+    
+  optional int64 ValueAlternatives_Are_Stored_Externally_In_Keyword_ID                    = 19 [default = 0];        
+  
+  
+  // Fields 20-29 reserved for Values and their meaning /////////////////////////////////////////////////////////////////////////
+    
+  enum Value_Availability_ForSimplifications_enu {
+  	Simplification_Not_Possible_enu                                            =  0;  // Default 
+  	Simplification_Earliest_Before_Simulation_enu                              =  1;   
+  	Simplification_Earliest_During_Simulation_enu                              =  2;   
+  	Simplification_Earliest_After_Simulation_enu                               =  3;   
+  		// define other here eventually if needed
+  }
+  optional Value_Availability_ForSimplifications_enu 
+                                                Value_Availability_ForSimplifications     = 20  [default = 
+                                                Simplification_Not_Possible_enu ];     
+    
+  optional string Value_AsSpecified                                                       = 21 [default = ""];        
+  optional double Value                                                                   = 22 [default = -1e302];        
+  optional double Min                                                                     = 23 [default = -inf];        
+  optional double Max                                                              	      = 24 [default = inf];        
+  optional string Default                                                                 = 25 [default = ""];        
+  optional double Invalid 	                                                              = 26 [default = -1e301];        
+  optional double Missing                                                              	  = 27 [default = -1e302];   
+  
+       
+  // Fields 30-39 reserved for Labels and Names that improve automated documentation //////////////////////////////////////////     
+
+  optional string Unit 		                                                              = 30 [default = ""];        
+  optional string Variable_Name_Short                                                     = 31 [default = ""];        
+  optional string Variable_Name_Short_LaTeX                                               = 32 [default = ""];        
+  optional string Variable_Name_Speaking                                                  = 33 [default = ""];        
+  optional string Variable_Name_Speaking_LaTeX 	                                          = 34 [default = ""];        
+  optional string Variable_Name_Speaking_WithSpaces_ForLabels                             = 35 [default = ""];        
+
+
+  
+  // Fields 40-49 reserved for comments and documentation related info ////////////////////////////////////////////////////// 
+  repeated string Comment 			                                                      = 40 ; // [default = ""];        
+  repeated string Question	                                                              = 41 ; // [default = ""];        
+  repeated string Purpose 	                                                              = 42 ; // [default = ""];        
+
+}
+
+
+// Define the container that keeps the table where each data structure above is like a single row.
+message 	Evolvix_Proto__Data_Variable_Container {
+  repeated  Evolvix_Proto__Data_Variable 			Variable 			= 1;
+}
