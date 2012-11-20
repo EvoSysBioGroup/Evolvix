@@ -229,9 +229,9 @@ mkdir Worker
 
 
 #Run CMake for Evolvix_InternalFormat
-echo -e "\nRunning CMake for Evolvix_InternalFormat...\n"
-cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_InternalFormat
-cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat -G "$GENERATOR_NAME"
+#echo -e "\nRunning CMake for Evolvix_InternalFormat...\n"
+#cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_InternalFormat
+#cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat -G "$GENERATOR_NAME"
 
 
 
@@ -244,9 +244,9 @@ cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_N
 
 
 #Run CMake for Evolvix_Parser
-echo -e "\nRunning CMake for Evolvix_Parser...\n"
-cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_Parser
-cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATOR_NAME"
+#echo -e "\nRunning CMake for Evolvix_Parser...\n"
+#cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_Parser
+#cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATOR_NAME"
 
 
 
