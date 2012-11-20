@@ -40,7 +40,7 @@ include_directories ("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_51_0/")
 
 
 # call the CMake file for the ANTLR runtime
-add_subdirectory ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/" "ANTLR_C_Library" )  
+#add_subdirectory ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/" "ANTLR_C_Library" )  
 
 # Make sure the linker can find the ANTLR library once it is built. 
 link_directories ("${Root_Dir}/Build/Dependencies/ANTLR") 
@@ -90,7 +90,7 @@ add_library(Evolvix_Parser_Library STATIC
 add_dependencies( Evolvix_Parser_Library ANTLR_v_3_4_C_Runtime_Library )
 
 # Link the Evolvix_Parser_Library to the ANTLR library. 
-target_link_libraries (Evolvix_Parser_Library ANTLR_v_3_4_C_Runtime_Library) 
+#target_link_libraries (Evolvix_Parser_Library ANTLR_v_3_4_C_Runtime_Library) 
 
 
 

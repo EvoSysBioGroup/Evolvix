@@ -24,3 +24,4 @@ protobuf-2.4.1/protobuf-lite.pc
 protobuf-2.4.1/include
 protobuf-2.4.1/code_generator.h
 protobuf-2.4.1/config.h
+!.gitignore

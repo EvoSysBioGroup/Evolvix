@@ -5,6 +5,10 @@
 ### This binary ultimately parses e files and executes the simulations in them.
 ###
 
+
+project ( Evolvix_Worker )
+
+
 ### Change log for this file.
 # 2012-11-18 LLoewe Created file from CMakeList.txt for Evolvix_InternalFormat Library
 #
@@ -75,7 +79,7 @@ include_directories ("${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Pars
 ## call the CMake file for the ANTLR runtime not necessary, as we will call a library that will call this.?????
 #
 #if (NOT TARGET ANTLR_C_Library)
-#	add_subdirectory ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/" "ANTLR_C_Library" )  
+	add_subdirectory ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/" "ANTLR_C_Library" )  
 #endif() 
 
 
@@ -207,14 +211,19 @@ add_dependencies( Evolvix_Parser_Library ANTLR_v_3_4_C_Runtime_Library )
 add_dependencies( Evolvix_Worker Evolvix_Parser_Library  )
 add_dependencies( Evolvix_Worker Evolvix_InternalFormat_Library  )
 
+#include (CHECK_LIBRARY_EXISTS)
+#check_library_exists ( ANTLR_v_3_4_C_Runtime_Library )
+find_library ( variable ANTLR_v_3_4_C_Runtime_Library )
+message ( "${variable}" )
+
 
 
 # Link the Evolvix_Worker to its various libraries (that link to other libraries...). 
 target_link_libraries (
 		Evolvix_Worker
 		Evolvix_Parser_Library
-		Evolvix_InternalFormat_Library 
-		"${Root_Dir}/Build/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR_C_Library/bin/Debug/libANTLR_v_3_4_C_Runtime_Library.a" # ANTLR_v_3_4_C_Runtime_Library  
+		Evolvix_InternalFormat_Library
+		ANTLR_v_3_4_C_Runtime_Library     # "${Root_Dir}/Build/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR_C_Library/bin/Debug/libANTLR_v_3_4_C_Runtime_Library.a" 
 		"${Root_Dir}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.4.1/lib/libprotobuf.a"
 ) 
 
