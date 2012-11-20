@@ -56,8 +56,11 @@
 
 // Main entry point for this example
 //
-int ANTLR3_CDECL
-Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
+char *
+Evolvix_File_Initial_Parsing_glob	(
+     char  Filename_Specified_ByUser_rpar[],  // What the User wanted
+     char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
+)
 {
     // Now we declare the ANTLR related local variables we need.
     // Note that unless you are convinced you will never need thread safe
@@ -116,13 +119,16 @@ Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
     // for this example, the input will always default to ./input if there is no explicit
     // argument.
     //
-    if (Filename_racha == NULL)
+    if (Filename_Specified_ByUser_rpar == NULL)
     {
-		fName	=(pANTLR3_UINT8)"./input.txt"; // Note in VS2005 debug, working directory must be configured
+		fName	=(pANTLR3_UINT8)  Filename_Default_Backup_rpar ; // Note in VS2005 debug, working directory must be configured
+		
+		// Hardcoding works as follows:
+		// fName	=(pANTLR3_UINT8)"./input.txt"; // Note in VS2005 debug, working directory must be configured
     }
     else
     {
-		fName	= (pANTLR3_UINT8) Filename_racha ;
+		fName	= (pANTLR3_UINT8) Filename_Specified_ByUser_rpar ;
         // fName	= (pANTLR3_UINT8)argv[1];
     }
     
@@ -136,6 +142,9 @@ Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
     //
     if ( input == NULL)
     {
+	    return "Failed to open the file you specified!\n" ;
+	    
+	    // the following code was originally here:
 	    fprintf(stderr, "Failed to open file %s\n", (char *)fName);
 		exit(1);
 	}
@@ -151,7 +160,10 @@ Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
     if ( lxr == NULL )
     {
         
-	    fprintf(stderr, "Unable to create the lexer due to malloc() failure1\n");
+	    return "Unable to create the lexer due to malloc() failure!\n" ;
+	    
+	    // the following code was originally here:
+	    fprintf(stderr, "Unable to create the lexer due to malloc() failure!\n");
 	    exit(1);
         
     }
@@ -174,7 +186,10 @@ Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
     
     if (tstream == NULL)
     {
-        fprintf(stderr, "Out of memory trying to allocate token stream\n");
+	    return "Out of memory trying to allocate token stream!\n" ;
+	    
+	    // the following code was originally here:
+        fprintf(stderr, "Out of memory trying to allocate token stream!\n");
         return (1);
     }
     
@@ -184,7 +199,10 @@ Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
     
     if (psr == NULL)
     {
-        fprintf(stderr, "Out of memory trying to allocate parser\n");
+	    return "Out of memory trying to allocate parser!\n" ;
+	    
+	    // the following code was originally here:
+        fprintf(stderr, "Out of memory trying to allocate parser!\n");
         return (ANTLR3_ERR_NOMEM);
     }
     
@@ -224,11 +242,14 @@ Evolvix_File_Initial_Parsing_glob	(char Filename_racha[] )
     // We did not return anything from this parser rule, so we can finish. It only remains
     // to close down our open objects, in the reverse order we created them
     //
-    psr	    ->free  (psr);	    psr = NULL;
+    psr	    ->free  (psr);	    	psr = NULL;
     tstream ->free  (tstream);	    tstream = NULL;
-    lxr	    ->free  (lxr);	    lxr = NULL;
+    lxr	    ->free  (lxr);	    	lxr = NULL;
     input   ->close (input);	    input = NULL;
     
+    return "OK.\n" ;
+
+	// original default return.
     return 0;
 }
 

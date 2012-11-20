@@ -6,8 +6,8 @@
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-#ifndef	DEFINED_Evolvix_File_Initial_Parsing_glob_H
-#define  DEFINED_Evolvix_File_Initial_Parsing_glob_H
+#ifndef	DEFINED_Evolvix_File_Initial_Parsing_h___lskdjflweiojflskdfjlsijeflai
+#define  DEFINED_Evolvix_File_Initial_Parsing_h___lskdjflweiojflskdfjlsijeflai
 
 
 #ifdef __cplusplus
@@ -18,16 +18,28 @@ extern "C" {
 // The whole model is parsed in one go by this function, which 
 // 1. constructs the ANTLR lexer and parser
 // 2. calls the code that parses everything into internal memory
-// 3. destructs all parsing structures (No longer needed). 
+// 3. destructs all parsing structures as they are no longer needed.
+// 4. If there are any errors, they are returned as a c-string
 //
-#include "../../../Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/antlr3.h"
 
 
-int ANTLR3_CDECL
+
+// #include "../../../Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/antlr3.h"
+
+// original return
+// int ANTLR3_CDECL
+// Evolvix_File_Initial_Parsing_glob (char Filename_rPar[] ) ; // default should be == NULL
 
 
 // ANTLR_call_to_start_parsing
-Evolvix_File_Initial_Parsing_glob (char Filename_racha[] ) ; // default should be == NULL
+    
+char *
+Evolvix_File_Initial_Parsing_glob   (
+     char  Filename_Specified_ByUser_rpar[],  // What the User wanted
+     char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
+);
+    
+    
 
 
 
@@ -36,4 +48,4 @@ Evolvix_File_Initial_Parsing_glob (char Filename_racha[] ) ; // default should b
 }
 #endif
 
-#endif	//DEFINED_Evolvix_File_Initial_Parsing_glob_H
+#endif	//DEFINED_Evolvix_File_Initial_Parsing_h___lskdjflweiojflskdfjlsijeflai

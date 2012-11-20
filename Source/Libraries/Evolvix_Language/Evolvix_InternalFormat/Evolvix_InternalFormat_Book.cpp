@@ -3,8 +3,10 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include "Evolvix_Proto_Full_Model_Action.pb.h"
+//#include "Evolvix_Proto_Full_Model_Action.pb.h"
 using namespace std;
+
+/*
 
 // This function fills in an action name  based on user input.
 void PromptForName(Evolvix_Proto::Evolvix_Full_Model_Action* Action_rpar) {
@@ -77,3 +79,5 @@ int main(int argc, char* argv[]) {
 
   return 0;
 }
+
+*/

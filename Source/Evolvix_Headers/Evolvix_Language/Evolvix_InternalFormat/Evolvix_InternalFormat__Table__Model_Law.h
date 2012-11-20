@@ -35,13 +35,17 @@ using namespace std;
 
 class Evolvix_InternalFormat__Table__Model_Law {
 	
+	// Method for access to individual laws based on various IDs.
+	ID        (Evolvix_ID ID_vpar) {};
+	UserIndex (string UserIndex_vpar) {};
+	UserName  (string UserIndex_vpar) {};
 	
 
 
 private:
 	
 
-
+    // define the internal protocol buffers structure
 
 
 

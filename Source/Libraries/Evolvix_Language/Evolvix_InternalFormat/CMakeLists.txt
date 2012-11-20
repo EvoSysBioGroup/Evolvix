@@ -69,8 +69,8 @@ link_directories ("${Root_Dir}/Source/Dependencies/Free/ProtocolBuffers/protobuf
 # No GLOB on this occasion; there are only few files.
 set ( Evolvix_InternalFormat_Library_sources 
 
-"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Tables_Container.h"
-      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Tables_Container.cpp"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Book.h"
+      "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Book.cpp"
 
 
 # Wrapper Classes that hide the ProtocolBuffer classes
@@ -92,6 +92,9 @@ set ( Evolvix_InternalFormat_Library_sources
       "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__Task.cpp"
 "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__WorkUnit.h"
       "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat__Table__WorkUnit.cpp"
+
+# One manual header that includes all automatically generated header files
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/Evolvix_InternalFormat_Proto.h"
 
 
 # The Automatically generated ProtocolBuffer classes
@@ -132,7 +135,8 @@ set ( Evolvix_InternalFormat_Library_sources
 
 
 #Construct executables
-add_executable( Evolvix_InternalFormat_Library     ${Evolvix_InternalFormat_Library_sources}  )
+#add_executable( Evolvix_InternalFormat_Library     ${Evolvix_InternalFormat_Library_sources}  )
+add_library( Evolvix_InternalFormat_Library     ${Evolvix_InternalFormat_Library_sources}  )
 
 
 # see example in http://snikt.net/index.php/2010/04/01/howto-use-cmake-with-cc-projects

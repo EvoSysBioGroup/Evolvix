@@ -237,7 +237,7 @@ cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_InternalFormat -G "$
 
 
 #Run CMake for SSA_SDM
-echo -e "Running CMake for SSA_SDM...\n"
+echo -e "\nRunning CMake for SSA_SDM...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM
 #later I will add the option of specifying different types of projects
 cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_NAME"
@@ -247,6 +247,15 @@ cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_N
 echo -e "\nRunning CMake for Evolvix_Parser...\n"
 cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_Parser
 cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATOR_NAME"
+
+
+
+#Run CMake for Evolvix_Worker
+echo -e "\nRunning CMake for Evolvix_Worker...\n"
+cd ${ROOT_DIR}/Build/Worker
+cmake ${ROOT_DIR}/Source/Worker -G "$GENERATOR_NAME"
+
+
 
 
 echo -e "\nDone.\n"
