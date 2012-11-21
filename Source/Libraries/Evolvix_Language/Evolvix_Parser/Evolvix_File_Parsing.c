@@ -11,6 +11,9 @@
 
 
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 
 
@@ -253,3 +256,9 @@ Evolvix_File_Parsing_glob	(
     return 0;
 }
 
+
+
+
+#ifdef __cplusplus
+}
+#endif

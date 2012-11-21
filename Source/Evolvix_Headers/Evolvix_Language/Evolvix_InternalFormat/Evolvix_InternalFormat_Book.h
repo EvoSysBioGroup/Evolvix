@@ -39,7 +39,13 @@
 #include <string>
 
 // Include all the ProtocolBuffer dependencies that define the InternalFormat.
-#include "../../../Libraries/Evolvix_Language/Evolvix_InternalFormat/ProtocolBuffers/Evolvix_InternalFormat_Proto.h"
+// #include "../../../Evolvix_Headers/Evolvix_Language/Evolvix_InternalFormat/Evolvix_InternalFormat_Proto.h"
+#include "Evolvix_InternalFormat_Proto.h"
+
+
+
+
+
 
 // Include all Wrapper Classes for the Proto_Tables
 #include "Evolvix_InternalFormat__Table__Data_Variable.h"
@@ -64,7 +70,7 @@ using namespace std;
 
 class Evolvix_InternalFormat_Book {
 
-
+  public:
 
 
 	// Workflow related transformations of the whole Book.
@@ -84,7 +90,7 @@ class Evolvix_InternalFormat_Book {
     string Output_Proto_DebugText (  //later move to cpp file and write to file ---  string Filename_vpar
     ) {
     	string Reply; 
-    	Reply = Reply.append( Law.DebugText_Proto_Formatted_Table() );
+//    	Reply = Reply.append( Law.DebugText_Proto_Formatted_Table() );
     
     	return Reply;
     };

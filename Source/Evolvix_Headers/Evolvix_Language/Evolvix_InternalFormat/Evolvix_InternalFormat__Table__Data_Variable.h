@@ -24,7 +24,7 @@
 
 #include <iostream>
 #include <string>
-#include "Evolvix_InternalFormat__Table__Data_Variable.pb.h"
+//#include "Evolvix_InternalFormat__Table__Data_Variable.pb.h"
 using namespace std;
 
 
@@ -45,7 +45,7 @@ private:
 
 
 
-} // end of class declaration Evolvix_InternalFormat__Table__Data_Variable
+}; // end of class declaration Evolvix_InternalFormat__Table__Data_Variable
 
 
 

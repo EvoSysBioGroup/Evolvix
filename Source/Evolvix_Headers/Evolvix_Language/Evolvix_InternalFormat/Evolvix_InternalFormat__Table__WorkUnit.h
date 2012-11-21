@@ -24,7 +24,7 @@
 
 #include <iostream>
 #include <string>
-#include "Evolvix_InternalFormat__WorkUnit_Status.pb.h"
+// #include "Evolvix_InternalFormat__WorkUnit_Status.pb.h"
 using namespace std;
 
 
@@ -33,7 +33,7 @@ using namespace std;
 
 
 
-class Evolvix_InternalFormat__WorkUnit_Status {
+class Evolvix_InternalFormat__Table__WorkUnit {
 	
 	
 
@@ -45,7 +45,7 @@ private:
 
 
 
-} // end of class declaration Evolvix_InternalFormat__WorkUnit_Status
+}; // end of class declaration Evolvix_InternalFormat__WorkUnit_Status
 
 
 

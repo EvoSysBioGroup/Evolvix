@@ -24,7 +24,8 @@
 
 #include <iostream>
 #include <string>
-#include "Evolvix_InternalFormat__Table__Model_Law.pb.h"
+// #include "Evolvix_InternalFormat__Table__Model_Law.pb.h"
+#include "../../Shared.hpp"
 using namespace std;
 
 
@@ -68,12 +69,12 @@ class Evolvix_InternalFormat__Table__Model_Law {
 	
 	// Emergency access to ProtocolBuffers basic Keyword Element in Container
 	inline ::Evolvix_Proto::Evolvix_Proto__Model_Law*    			Internal ( Evolvix_ID Law_ID_vpar) {
-		return *Proto_Internal_Law->mutable_law( static_cast<int>(Law_ID_vpar) ); 
+//		return *Proto_Internal_Law->mutable_law( static_cast<int>(Law_ID_vpar) );
 	};
 	
 	// Emergency access to ProtocolBuffers Container 
 	inline ::Evolvix_Proto::Evolvix_Proto__Model_Law_Table*   	Internal_Table () {
-		return *Proto_Internal_Law_Table; 
+	// 	return *Proto_Internal_Law_Table;
 	};
 	
 private:
@@ -82,7 +83,7 @@ private:
 	::Evolvix_Proto::Evolvix_Proto__Model_Law_Table     Proto_Internal_Law_Table ;
 
 
-} // end of class declaration Evolvix_InternalFormat__Table__Model_Law
+}; // end of class declaration Evolvix_InternalFormat__Table__Model_Law
 
 
 

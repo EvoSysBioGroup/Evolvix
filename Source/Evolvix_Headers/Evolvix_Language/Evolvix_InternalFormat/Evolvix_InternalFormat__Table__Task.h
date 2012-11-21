@@ -24,7 +24,7 @@
 
 #include <iostream>
 #include <string>
-#include "Evolvix_InternalFormat__Table__Task.pb.h"
+// #include "Evolvix_InternalFormat__Table__Task.pb.h"
 using namespace std;
 
 
@@ -45,7 +45,7 @@ private:
 
 
 
-} // end of class declaration Evolvix_InternalFormat__Table__Task
+}; // end of class declaration Evolvix_InternalFormat__Table__Task
 
 
 

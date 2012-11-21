@@ -24,7 +24,7 @@
 
 #include <iostream>
 #include <string>
-#include "Evolvix_InternalFormat__Table__Model_Link_Action_To_Part.pb.h"
+// #include "Evolvix_InternalFormat__Table__Model_Link_Action_To_Part.pb.h"
 using namespace std;
 
 
@@ -45,7 +45,7 @@ private:
 
 
 
-} // end of class declaration Evolvix_InternalFormat__Table__Model_Link_Action_To_Part
+}; // end of class declaration Evolvix_InternalFormat__Table__Model_Link_Action_To_Part
 
 
 
