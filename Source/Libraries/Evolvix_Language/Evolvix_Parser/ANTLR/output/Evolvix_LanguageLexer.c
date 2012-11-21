@@ -443,6 +443,7 @@ static const char * getGrammarFileName()
  *     - Success pEvolvix_LanguageLexer initialized for the lex start
  *     - Fail NULL
  */
+
 ANTLR3_API pEvolvix_LanguageLexer Evolvix_LanguageLexerNew
 (
 pANTLR3_INPUT_STREAM
