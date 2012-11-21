@@ -73,7 +73,7 @@ void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
         //Before exiting, the code checks that Total_Propensity is in fact 0 by recalculating it.
         //It is important that it is not 0, because we divide by Total_Propensity within this method.
         //Chose some small number to compare Total_Propensity to just in case round-offs left Total_Propensity near 0 but not at 0.
-        if(Total_Propensity < 0.01) {
+        if(Total_Propensity <= 0) {
             Total_Propensity = 0;
             for(size_t i = 0; i < Actions_Container.size(); i++) {
                 Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
@@ -86,31 +86,46 @@ void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
         //Now the code finds which reaction is next
         //Set SortedActionIDs_IndexOFNextAction to -1 so the while loop will exit with the correct ActionID_OfNextAction
         //It is the index of the ActionID contained within SortedActionIDs_Container that corresponds with the next Action that will occur
-        SortedActionIDs_IndexOfNextAction = -1;
-        Propensity_PartialSum = 0;
-        random_temp = Uniform_Random_Number_Generator() * Total_Propensity;
+        
         ActionID_IsValid_flag = false;
+        
         Retried_Calculating_Propensities_flag = false;
+        
+        random_temp = Uniform_Random_Number_Generator() * Total_Propensity;
+        
         while(ActionID_IsValid_flag == false) {
-            while(Propensity_PartialSum < random_temp) {
-                Propensity_PartialSum += Actions_Container[SortedActionIDs_Container[++SortedActionIDs_IndexOfNextAction]]->Get_Current_Propensity();
+            SortedActionIDs_IndexOfNextAction = -1;
+            Propensity_PartialSum = 0;
+
+            while(Propensity_PartialSum < random_temp ) {
+                SortedActionIDs_IndexOfNextAction++;
+                
+                if(SortedActionIDs_IndexOfNextAction < Actions_Container.size()) {
+                    Propensity_PartialSum += Actions_Container[SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]]->Get_Current_Propensity();
+                }
             }
             //checks if SortedActionIDs_IndexOfNextAction is valid
-            //if it is valid, then the program continues normally
-            //if it is NOT valid, then all of the propensities are recalculated and Total_Propensity is also recalcuated. After that, the next action is determined, and if it is still invalid then we go to the top of the while loop
-            //An invalid ActionID could result from round-off errors and floating-point arithmetic
+            //if it isn't the problem may be that too many math errors accumulated in the total propensity, so that gets recalculated
             if(SortedActionIDs_IndexOfNextAction < Actions_Container.size()) {
                 ActionID_IsValid_flag = true;
             } else if(Retried_Calculating_Propensities_flag == false) {
                     Retried_Calculating_Propensities_flag = true;
-                    Propensity_PartialSum = 0;
-                    SortedActionIDs_IndexOfNextAction = 0;
+                
                     Total_Propensity = 0;
+                
                     for(size_t i = 0; i < Actions_Container.size(); i++) {
                         Actions_Container[i]->UpdatePropensity();
                         Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
-                    }
+                }
+            } else if(Retried_Calculating_Propensities_flag == true) {
+                //enter this statement if the action ID is invalud and we already retried recalculating propensities
+                //we redraw a new random number for picking which action occurred
+                random_temp = Uniform_Random_Number_Generator() * Total_Propensity;
+                Retried_Calculating_Propensities_flag = false;
             }
+            
+            //the action ID may not be valid at this point
+            //if it isn't valid, then propensity partial sum is reset back to 0 and we try again
         }
         
         if(ActionID_IsValid_flag) {
@@ -122,7 +137,11 @@ void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
             Time_PreviousTimeStep = Time_Current;
             Time_Current += -log(Uniform_Random_Number_Generator())/Total_Propensity;
             
-            Actions_Container[SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]]->Execute(PropensitiesToUpdate_ActionIDs_Container, PropensitiesToUpdate_LazyUpdateFlags_Container, LazyUpdateWillOccur_flag);
+            Actions_Container [ SortedActionIDs_Container [ SortedActionIDs_IndexOfNextAction ] ]
+                        ->Execute ( PropensitiesToUpdate_ActionIDs_Container, 
+                                    PropensitiesToUpdate_LazyUpdateFlags_Container, 
+                                    LazyUpdateWillOccur_flag)
+            ;
             UpdatePropensities(SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction]);
             
             //swap the ActionsIDs in SortedActionIDs_Container
