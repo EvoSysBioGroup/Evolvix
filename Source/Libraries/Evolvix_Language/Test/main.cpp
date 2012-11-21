@@ -1,12 +1,13 @@
 
 
 
-#include "../../../Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.h"
-#include "Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_Internal_Representation_Generate_ODEs.h"
+#include "../../../Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.h"
+#include "../../../Evolvix_Headers/Evolvix_Language/Evolvix_Preprocessing/Evolvix_InternalFormat_Generate_ODEs.h"
+
 #include <iostream>
 using namespace std;
  
-# This should not be needed -   /Users/LL/LLRepositories/Evolvix-working/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/ANTLR_specifics/MoveData_From_ANTLR_To_ModelParsed.h
+// This should not be needed -   /Users/LL/LLRepositories/Evolvix-working/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/ANTLR_specifics/MoveData_From_ANTLR_To_ModelParsed.h
 
 
 extern Evolvix_Internal_Representation   Evolvix_IR    ;  
