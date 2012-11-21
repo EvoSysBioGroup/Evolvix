@@ -236,11 +236,11 @@ char  Evolvix_Action_Reverse_Parts_List_Produced___cstring_mod_ptr [IdentifierLe
 
 // help track the status of whether a parts list in an action is consumed, modifying or produced
 // -1000 = meaningless, not initiated; -1 = consumed; 0 = modifying; +1 = produced; + 1000 = forward law_parameter without parts.
-int   Evolvix_Action_Parts_List_Type_Flag___int_mod = -1000 ; 
+int   Evolvix_Action_Parts_List_Type_Flag___int_mod; 
 
 // to correctly file the links we need the final Action_ID, which we can only get back from the MultiIndex structures.
 // negative numbers indicate errors, any positive number is taken to be a valid ActionID
-int   Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod = -1000 ; 
+int   Evolvix_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod; 
 
 
 
@@ -264,13 +264,13 @@ char  Evolvix_Law_OutputType__cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Law_InputParametersList___cstring_mod_ptr [IdentifierLength_DEFINED];
 char  Evolvix_Law_MathFormula___cstring_mod_ptr [IdentifierLength_DEFINED];
 
-int   Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod = -1000;
+int   Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod;
 char  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr [IdentifierLength_DEFINED];
 
 
 
-long Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod  = -11111111; 
-long Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod    = -11111111;
+long Evolvix_Current_Action_ID_ReturnedFrom_MultiIndexContainter___int_mod; 
+long Evolvix_Current_Part_ID_ReturnedFrom_MultiIndexContainter___int_mod;
 
 
 //////////// below are leftovers from 2011 that should no longer be needed
