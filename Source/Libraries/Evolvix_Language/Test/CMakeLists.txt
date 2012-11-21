@@ -61,9 +61,9 @@ add_subdirectory ("${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser"
 # define set of sources
 set ( Evolvix_Parser_Library_test_sources 
 ./main.cpp
-./Deletable/Evolvix_IR_Test_Function.cpp
-"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_Internal_Representation_Generate_ODEs.h"
-"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.h" 
+#./Deletable/Evolvix_IR_Test_Function.cpp
+# "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_Internal_Representation_Generate_ODEs.h"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.h" 
 )
 
 

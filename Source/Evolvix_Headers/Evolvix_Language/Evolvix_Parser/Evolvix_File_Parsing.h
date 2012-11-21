@@ -34,7 +34,7 @@ extern "C" {
 // ANTLR_call_to_start_parsing
     
 char *
-Evolvix_File_Initial_Parsing_glob   (
+Evolvix_File_Parsing_glob   (
      char  Filename_Specified_ByUser_rpar[],  // What the User wanted
      char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
 );

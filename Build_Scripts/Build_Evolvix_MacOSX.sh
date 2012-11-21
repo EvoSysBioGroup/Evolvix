@@ -201,6 +201,7 @@ rm -rf *
 
 mkdir -p Libraries/Evolvix_Language/Evolvix_Parser
 mkdir -p Libraries/Evolvix_Language/Evolvix_InternalFormat
+mkdir -p Libraries/Evolvix_Language/Test
 
 mkdir -p Libraries/Shared/Calculator
 mkdir -p Libraries/Shared/Console
@@ -247,6 +248,11 @@ cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM -G "$GENERATOR_N
 echo -e "\nRunning CMake for Evolvix_Parser...\n"
 cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Evolvix_Parser
 cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser -G "$GENERATOR_NAME"
+
+#Run CMake for Evolvix_Parser Test
+echo -e "\nRunning CMake for Evolvix_Parser_Test...\n"
+cd ${ROOT_DIR}/Build/Libraries/Evolvix_Language/Test
+cmake ${ROOT_DIR}/Source/Libraries/Evolvix_Language/Test -G "$GENERATOR_NAME"
 
 
 

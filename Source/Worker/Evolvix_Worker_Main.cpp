@@ -51,24 +51,24 @@ using namespace std;
 //////////////////////////////////////////////////////////////////////////////////////////
 
 
-/*
-// This function fills in an action name  based on user input.
-void PromptForName(Evolvix_Proto::Evolvix_Full_Model_Action* Action_rpar) {
-  cout << "Enter name of action: ";
-  getline(cin, * Action_rpar->mutable_action_username());
-
-}
-
-// Iterates though all action in the container and prints their name.
-void ListActions(const Evolvix_Proto::Evolvix_Full_Model_Actions_Container& Actions_Container) {
-  for (int i = 0; i < Actions_Container.action_size(); i++) {
-    const Evolvix_Proto::Evolvix_Full_Model_Action& action = Actions_Container.action(i);
-
-    cout << "Action_UserName() : " << action.action_username() << endl;
-
-  }
-}
-*/
+						/*
+						// This function fills in an action name  based on user input.
+						void PromptForName(Evolvix_Proto::Evolvix_Full_Model_Action* Action_rpar) {
+						  cout << "Enter name of action: ";
+						  getline(cin, * Action_rpar->mutable_action_username());
+						
+						}
+						
+						// Iterates though all action in the container and prints their name.
+						void ListActions(const Evolvix_Proto::Evolvix_Full_Model_Actions_Container& Actions_Container) {
+						  for (int i = 0; i < Actions_Container.action_size(); i++) {
+							const Evolvix_Proto::Evolvix_Full_Model_Action& action = Actions_Container.action(i);
+						
+							cout << "Action_UserName() : " << action.action_username() << endl;
+						
+						  }
+						}
+						*/
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // 
@@ -96,20 +96,26 @@ int main(int argc, char* argv[]) {
   // compatible with the version of the headers we compiled against.
   GOOGLE_PROTOBUF_VERIFY_VERSION;
     
-    cout    << "Welcome to Evolvix!\n"
+  cout    << "Welcome to Evolvix!\n"
             << "Version 0.001 will end after processing your file " << endl ;
+            
+            
+  // set up the eBook that will manage all data
+  Evolvix_InternalFormat_Book  eBook;
+            
+            
 
 //////////////////////////////////////////////////////////////////////////////////////////
 //    2. Determine which file to parse.
 
     // DEBUG:  cout    << "\tBinary: " << argv[0] << "\n\tFile to be processed: " << argv[1]<< "\n\tUnused extra arguments: " << argv[2] <<" "<< argv[3] <<" "<< argv[4] <<" \n"<<  endl;
 
-  if (argc != 2) {
-    cerr << "\nUsage:  " << argv[0] << "    Name_Of_Your_Evolvix_File" << endl;
-    return -1;
-  } else {
-      cout    << "Processing "  << argv[1]<<  " ..." <<  endl;
-  }
+	  if (argc != 2) {
+		cerr << "\nUsage:  " << argv[0] << "    Name_Of_Your_Evolvix_File" << endl;
+		return -1;
+	  } else {
+		  cout    << "Processing "  << argv[1]<<  " ..." <<  endl;
+	  }
 
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -121,12 +127,12 @@ int main(int argc, char* argv[]) {
     
     
     Parser_Result_Description  =   // returns char *
-    Evolvix_File_Initial_Parsing_glob	(
+    Evolvix_File_Parsing_glob	(
         argv[1] ,   // char  Filename_Specified_ByUser_rpar[],  // What the User wanted
          "./e.txt"  // char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
     );
     
-    cout << "Parsing completed: " <<  Parser_Result_Description << endl;
+    cout << "Parsing completed. Result: " <<  Parser_Result_Description << endl;
     
     
     
@@ -137,67 +143,57 @@ int main(int argc, char* argv[]) {
 //          - lists of selected high level entries (e.g. actions, parts, laws)
 //          - summaries of how many entries are in each table (this will stay)
 
+	cout 	<< "Debug Proto Text Output Start--------------------------------\n" 
+			<< eBook.Output_Proto_DebugText() 
+		    << "Debug Proto Text Output End  --------------------------------\n" 
+		    << endl;
 
+	
 
-/*
-  Evolvix_Proto::Evolvix_Full_Model_Actions_Container Actions_Container;
-
-  {
-    // Read the existing Actions_Container.
-    fstream input(argv[1], ios::in | ios::binary);
-    if (!input) {
-      cout << argv[1] << ": File not found.  Creating a new file." << endl;
-    } else if (!Actions_Container.ParseFromIstream(&input)) {
-      cerr << "Failed to parse Actions_Container." << endl;
-      return -1;
-    }
-  }
-
-  // Add an action.
-  PromptForName(Actions_Container.add_action());
-  
-  
-  
-  
-    ListActions(Actions_Container);
-
-  
-  
-
-  {
-    // Write the new Actions_Container back to disk.
-    fstream output(argv[1], ios::out | ios::trunc | ios::binary);
-    if (!Actions_Container.SerializeToOstream(&output)) {
-      cerr << "Failed to write Actions_Container." << endl;
-      return -1;
-    }
-  }
-  
-  
- */ 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+									/*
+									  Evolvix_Proto::Evolvix_Full_Model_Actions_Container Actions_Container;
+									
+									  {
+										// Read the existing Actions_Container.
+										fstream input(argv[1], ios::in | ios::binary);
+										if (!input) {
+										  cout << argv[1] << ": File not found.  Creating a new file." << endl;
+										} else if (!Actions_Container.ParseFromIstream(&input)) {
+										  cerr << "Failed to parse Actions_Container." << endl;
+										  return -1;
+										}
+									  }
+									
+									  // Add an action.
+									  PromptForName(Actions_Container.add_action());
+									  
+									  
+									  
+									  
+										ListActions(Actions_Container);
+									
+									  
+									  
+									
+									  {
+										// Write the new Actions_Container back to disk.
+										fstream output(argv[1], ios::out | ios::trunc | ios::binary);
+										if (!Actions_Container.SerializeToOstream(&output)) {
+										  cerr << "Failed to write Actions_Container." << endl;
+										  return -1;
+										}
+									  }
+									  
+									  
+									 */ 
+									  
   
   
 //    6. Do all necessary model transformations to prepare for handing data over to analyzers.
+			eBook.WorkFlow_Resolve_ReversibleActions()  ;
+			eBook.WorkFlow_Compile_SSA_ActionLaws_From_Actions_And_Laws() ;
+  
+  
 //    7. Call analyzers to have them get the data they need for performing their analyses.
 //    8. Call analyzers to have them perform their analysis.
 //    9. Finalize output.  

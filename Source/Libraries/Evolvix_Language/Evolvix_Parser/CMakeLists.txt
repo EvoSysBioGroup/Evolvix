@@ -63,8 +63,8 @@ set ( Evolvix_Parser_Library_sources
 "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.h"
 "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.c"
 
-"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.h"
-"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Evolvix_File_Initial_Parsing.c"
+"${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.h"
+"${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.c"
 
 "${Root_Dir}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.h"
 "${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.cpp"

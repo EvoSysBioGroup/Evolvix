@@ -1,5 +1,5 @@
 //
-//  Evolvix_File_Initial_Parsing.c
+//  Evolvix_File_Parsing.c
 //  Simulator007
 //
 //  Created by Laurence Loewe on 4/17/11.
@@ -57,7 +57,7 @@
 // Main entry point for this example
 //
 char *
-Evolvix_File_Initial_Parsing_glob	(
+Evolvix_File_Parsing_glob	(
      char  Filename_Specified_ByUser_rpar[],  // What the User wanted
      char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
 )

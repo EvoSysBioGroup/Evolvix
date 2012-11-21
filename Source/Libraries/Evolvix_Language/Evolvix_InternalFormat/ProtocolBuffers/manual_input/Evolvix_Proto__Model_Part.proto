@@ -116,7 +116,7 @@ message Evolvix_Proto__Model_Part {
 
 
 // Define the container that keeps the table where each data structure above is like a single row.
-message 	Evolvix_Proto__Model_Part_Container {
+message 	Evolvix_Proto__Model_Part_Table {
   repeated  Evolvix_Proto__Model_Part 			Part 						= 1;
 }
 

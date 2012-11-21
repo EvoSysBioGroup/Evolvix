@@ -161,6 +161,6 @@ message Evolvix_Proto__Data_Variable {
 
 
 // Define the container that keeps the table where each data structure above is like a single row.
-message 	Evolvix_Proto__Data_Variable_Container {
+message 	Evolvix_Proto__Data_Variable_Table {
   repeated  Evolvix_Proto__Data_Variable 			Variable 			= 1;
 }
