@@ -36,11 +36,11 @@ add_subdirectory ("${ROOT_DIR}/Source/Dependencies/Free/ANTLR_C_Library/" "ANTLR
 # No GLOB on this occasion; there are only few files.
 set ( Evolvix_Parser_Library_Sources 
 
-"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageParser.h"
-"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageParser.c"
+"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_Language_Definition_ANTLRParser.h"
+"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_Language_Definition_ANTLRParser.c"
 
-"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.h"
-"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_LanguageLexer.c"
+"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_Language_Definition_ANTLRLexer.h"
+"${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/ANTLR/output/Evolvix_Language_Definition_ANTLRLexer.c"
 
 "${ROOT_DIR}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.h"
 "${ROOT_DIR}/Source/Libraries/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.c"

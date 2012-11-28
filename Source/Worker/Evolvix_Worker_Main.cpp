@@ -114,7 +114,7 @@ int main(int argc, char* argv[]) {
 		cerr << "\nUsage:  " << argv[0] << "    Name_Of_Your_Evolvix_File" << endl;
 		return -1;
 	  } else {
-		  cout    << "Processing "  << argv[1]<<  " ..." <<  endl;
+		  cout    << "Processing \""  << argv[1]<<  "\” ..." <<  endl;
 	  }
 
 
@@ -190,8 +190,8 @@ int main(int argc, char* argv[]) {
   
   
 //    6. Do all necessary model transformations to prepare for handing data over to analyzers.
-			eBook.WorkFlow_Resolve_ReversibleActions()  ;
-			eBook.WorkFlow_Compile_SSA_ActionLaws_From_Actions_And_Laws() ;
+//			eBook.WorkFlow_Resolve_ReversibleActions()  ;
+//			eBook.WorkFlow_Compile_SSA_ActionLaws_From_Actions_And_Laws() ;
   
   
 //    7. Call analyzers to have them get the data they need for performing their analyses.

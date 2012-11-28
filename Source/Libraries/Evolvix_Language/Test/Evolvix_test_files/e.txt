@@ -1,0 +1,28 @@
+
+
+Law 1 MassAction {
+
+    Input 	{
+    	<Molecule_A_Count>
+    	<rate>
+    }
+
+	Output  { <Propensity> }
+	
+	Type 	{  PropensityType  }
+    
+
+	
+	Computation {
+			
+	
+	}
+
+
+
+
+
+}
+
+
+
