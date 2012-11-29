@@ -1,20 +1,19 @@
 
 
-Law 1 MassAction {
+Law MassAction {
 
-    Input 	{
+    Input  
     	<Molecule_A_Count>
-    	<rate>
-    }
+     
 
-	Output  { <Propensity> }
+	Output    <Propensity>  
 	
-	Type 	{  PropensityType  }
+	Type 1 PropensityType   
     
 
 	
 	Computation {
-			
+			something  
 	
 	}
 

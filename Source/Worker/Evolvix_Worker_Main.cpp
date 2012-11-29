@@ -110,7 +110,7 @@ int main(int argc, char* argv[]) {
 
     // DEBUG:  cout    << "\tBinary: " << argv[0] << "\n\tFile to be processed: " << argv[1]<< "\n\tUnused extra arguments: " << argv[2] <<" "<< argv[3] <<" "<< argv[4] <<" \n"<<  endl;
 
-	  if (argc != 2) {
+	  if (argc > 2) {
 		cerr << "\nUsage:  " << argv[0] << "    Name_Of_Your_Evolvix_File" << endl;
 		return -1;
 	  } else {
