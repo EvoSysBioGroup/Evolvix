@@ -5,7 +5,7 @@
  * Created on July 18, 2012, 4:12 PM
  */
 
-#include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_CVODE/ODE_CVODE.h"
+#include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_CVODE/ODE_CVODE.hpp"
 
 ODE_CVODE::ODE_CVODE() {
     Time_Global_Current = 0;

@@ -60,14 +60,6 @@
 
 
 
-using namespace std;
-
-
-
-
-
-
-
 class Evolvix_InternalFormat_Book {
 
   public:
@@ -76,20 +68,20 @@ class Evolvix_InternalFormat_Book {
 	// Workflow related transformations of the whole Book.
 	// All return a string to facilitate extensive error reporting.
 	// "" = empty string indicates everything is OK. 
-	string WorkFlow_Resolve_ReversibleActions() {};
-	string WorkFlow_Compile_SSA_ActionLaws_From_Actions_And_Laws() {};
+	std::string WorkFlow_Resolve_ReversibleActions();
+	std::string WorkFlow_Compile_SSA_ActionLaws_From_Actions_And_Laws();
 
 
 
 
     // Checkpointing capability functions. 
     // Return a message stating how many bytes were used or an error message. 
-    string Save (string Filename_vpar) {};  // Save internal state completely
-    string Load (string Filename_vpar) {};  // Restore internal state completely
+    std::string Save (string Filename_vpar);  // Save internal state completely
+    std::string Load (string Filename_vpar);  // Restore internal state completely
 
     string Output_Proto_DebugText (  //later move to cpp file and write to file ---  string Filename_vpar
     ) {
-    	string Reply; 
+    	std::string Reply; 
 //    	Reply = Reply.append( Law.DebugText_Proto_Formatted_Table() );
     
     	return Reply;

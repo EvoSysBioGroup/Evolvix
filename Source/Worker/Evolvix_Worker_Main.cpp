@@ -41,7 +41,7 @@
 // Include a function that does all Evolvix specific ANTLR parsing.
 // This function is implemented by the Evolvix_Parser Library that takes care of all ANTLR details.
 // The call to this function triggers all parsing and completes it. 
-#include "../Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.h"
+#include "../Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Evolvix_File_Parsing.hpp"
 
 
 
@@ -113,8 +113,8 @@ int main(int argc, char* argv[]) {
 	  if (argc > 2) {
 		cerr << "\nUsage:  " << argv[0] << "    Name_Of_Your_Evolvix_File" << endl;
 		return -1;
-	  } else {
-		  cout    << "Processing \""  << argv[1]<<  "\” ..." <<  endl;
+//	  } else {
+//		  cout    << "Processing \""  << argv[1] <<  "\" ..." <<  endl;
 	  }
 
 
@@ -123,16 +123,16 @@ int main(int argc, char* argv[]) {
     
     string Parser_Result_Description = "";
     
+    int returnCode = -1;
     
     
-    
-    Parser_Result_Description  =   // returns char *
-    Evolvix_File_Parsing_glob	(
-        argv[1] ,   // char  Filename_Specified_ByUser_rpar[],  // What the User wanted
+    // Parser_Result_Description  =   // returns char *
+    returnCode = Evolvix_File_Parsing_glob	(
+        argv[1] ,                // char  Filename_Specified_ByUser_rpar[],  // What the User wanted
          "./e.txt"  // char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
     );
     
-    cout << "Parsing completed. Result: " <<  Parser_Result_Description << endl;
+    std::cout << "Parsing completed. Result: " <<  returnCode << endl;
     
     
     
@@ -143,10 +143,10 @@ int main(int argc, char* argv[]) {
 //          - lists of selected high level entries (e.g. actions, parts, laws)
 //          - summaries of how many entries are in each table (this will stay)
 
-	cout 	<< "Debug Proto Text Output Start--------------------------------\n" 
-			<< eBook.Output_Proto_DebugText() 
-		    << "Debug Proto Text Output End  --------------------------------\n" 
-		    << endl;
+	std::cout 	<< "Debug Proto Text Output Start--------------------------------\n"
+                << eBook.Output_Proto_DebugText()
+                << "Debug Proto Text Output End  --------------------------------\n"
+                << endl;
 
 	
 

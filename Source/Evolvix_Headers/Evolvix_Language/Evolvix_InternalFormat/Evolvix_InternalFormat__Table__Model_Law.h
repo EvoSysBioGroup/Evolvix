@@ -45,8 +45,8 @@ class Evolvix_InternalFormat__Table__Model_Law {
 	
 	// Method for access to individual laws based on various IDs.
 	// ID        (Evolvix_ID ID_vpar) {}; No longer needed. Always transfer this ID along with any request.
-	Evolvix_ID 	UserIndex (string UserIndex_vpar) {}; // search for longer string ID and return short int ID
-	Evolvix_ID	UserName  (string UserIndex_vpar) {}; // search for longer string ID and return short int ID
+	Evolvix_ID 	UserIndex (string UserIndex_vpar); // search for longer string ID and return short int ID
+	Evolvix_ID	UserName  (string UserIndex_vpar); // search for longer string ID and return short int ID
 	
 	
 	// To make debugging easy
@@ -68,14 +68,14 @@ class Evolvix_InternalFormat__Table__Model_Law {
 	
 	
 	// Emergency access to ProtocolBuffers basic Keyword Element in Container
-	inline ::Evolvix_Proto::Evolvix_Proto__Model_Law*    			Internal ( Evolvix_ID Law_ID_vpar) {
-//		return *Proto_Internal_Law->mutable_law( static_cast<int>(Law_ID_vpar) );
-	};
+	inline ::Evolvix_Proto::Evolvix_Proto__Model_Law*    			Internal ( Evolvix_ID Law_ID_vpar)
+//		{return *Proto_Internal_Law->mutable_law( static_cast<int>(Law_ID_vpar) );}
+	;
 	
 	// Emergency access to ProtocolBuffers Container 
-	inline ::Evolvix_Proto::Evolvix_Proto__Model_Law_Table*   	Internal_Table () {
-	// 	return *Proto_Internal_Law_Table;
-	};
+	inline ::Evolvix_Proto::Evolvix_Proto__Model_Law_Table*   	Internal_Table ()
+	// 	{return *Proto_Internal_Law_Table;}
+	;
 	
 private:
 
