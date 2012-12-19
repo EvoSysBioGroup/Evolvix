@@ -471,7 +471,7 @@ struct EvolvixModel__Part { ////////////////////////////////////////////////////
     std::string     Part_UserName  ;  /// defined by keyword "part", format like identifiers 
     
 
-    /// Part_NameImplicit_AsSpecifedInAction /////////////////////////////////////// 
+    /// Part_UserNameImplicit_AsSpecifedInAction /////////////////////////////////////// 
     /// Parts can be defined implicitly, just by listing them in an action or explicitly by using the keyword "part". 
     /// It is not clear if implicit part names are a UserIndex, UserName or 
     /// any of the other defined names specified below (or a synonym defined later).

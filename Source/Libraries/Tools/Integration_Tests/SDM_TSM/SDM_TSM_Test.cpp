@@ -31,7 +31,7 @@
      //create your own query here and put it into TSSet
      TS_Container.insert(
         TimeSeries_input(
-            0,          // Part_ID
+            1,          // Part_ID
 
             0,          // TS_ID
 
@@ -92,7 +92,7 @@ BOOST_AUTO_TEST_CASE(TenActions_TenParts_ManyLinks) {
     //create your own query here and put it into TSSet
 TS_Container.insert(
     TimeSeries_input(
-         0,          // Part_ID
+         1,          // Part_ID
          
          0,          // TS_ID
          
@@ -125,7 +125,7 @@ TS_Container.insert(
 
 TS_Container.insert(
     TimeSeries_input(
-        1,          // Part_ID
+        2,          // Part_ID
          
         1,          // TS_ID
 

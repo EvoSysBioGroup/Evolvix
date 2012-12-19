@@ -13,10 +13,23 @@
 #include <cstring>
 #include <string>
 #include <queue>
-
+#include <utility>
+#include <vector>
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 
 class TimeSeries_Counts_Manager;
+
+
+template< typename FirstType, typename SecondType >
+struct PairComparator {
+    bool operator()( const std::pair<FirstType, SecondType>& p1,
+                    const std::pair<FirstType, SecondType>& p2 ) const {
+        
+        return p1.second > p2.second;
+        }
+};
+
+typedef std::priority_queue< std::pair<int, double>, std::vector<std::pair<int, double> >, PairComparator<int, double> > PQ;
 
 // NO LIMITS REPORTER
 class TimeSeries_NoLimits_Reporter {
@@ -26,7 +39,7 @@ public:
             double StartTime_vpar, double EndTime_vpar,
             int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
             double ReportingTime_Interval_vpar,
-            std::string Record_Values_When_Crossing_Times_vpar,
+            std::string Record_Counts_When_Crossing_Times_vpar,
             TimeSeries_Counts_Manager& TSM_rpar);    
     
     virtual ~TimeSeries_NoLimits_Reporter();
@@ -34,22 +47,22 @@ public:
     size_t Get_Part_ID() const {return Part_ID;}
     size_t Get_TS_ID() const {return TS_ID;} 
     virtual void Report_Count(const double& Time_Global_Current_rpar);    
-    virtual void StepTime_Activity(bool Activity_vpar) ;   
-    const double Get_TSReport_Limit_Min_Time() const { return TSReport_Limit_Min_Time;}
-    const double Get_TSReport_Limit_Max_Time() const { return TSReport_Limit_Max_Time;}  
-    bool Get_StepTime_mode() const { return StepTime;}
-    bool Push_Next_Time();
-    void FixedTime_Activity();
-    bool Report_Interval();
-    bool Report_FixedTime();
-
+    virtual void Time_Activity() ;
+    const double Get_TSC_Min_Time() const { return TSC_Min_Time.second;}
+    const double Get_TSReport_Limit_Max_Time() const { return TSReport_Limit_Max_Time;}
+    
+    const int Get_TSC_Min_Time_type() const { return TSC_Min_Time.first ;}
+    
+    inline void Update_Interval();
+    bool Update_TSC();
+  
+    
 protected:
-    bool Active_Reporting;
-    bool FixedTime;
+    PQ TimePriority;
+    
+    bool Active_Part_Reporting;
     bool FixedCount;
     bool IntervalTime;
-    bool StepTime;
-    bool Previous_Fixed_Time;
    
     TimeSeries_Counts_Manager* TSM_ref;   
     size_t Part_ID;  
@@ -57,12 +70,13 @@ protected:
     int Delta_type;
     double Delta_Count;
     double ReportingTime_Interval;
-    std::queue<double> FixedTimes_container;
     double PartCounter_Current;    
-    double PartCounter_LastTimeStep;  
-    double TSReport_Limit_Min_Time;
+    double PartCounter_LastTimeStep;
+    std::pair<int, double> TSC_Min_Time;
+    std::pair<int, double> TSC_Max_Time;
+    
     double TSReport_Limit_Max_Time;
-    double Temp_interval_time;
+    std::pair<int, double> Interval_time;
     
     inline void TS_Report_Observation(double ReportTime_vpar, double ReportCount_vpar);
     inline bool Within_Delta(); 
@@ -75,15 +89,17 @@ public:
     
     TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double StartTime_vpar, double EndTime_vpar,
-        double LowerLimit_Value, double UpperLimit_Value,
+        double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
         int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
         double ReportingTime_Interval_vpar,
-        std::string Record_Values_When_Crossing_Times_vpar,
+        std::string Record_Counts_When_Crossing_Times_vpar,
+        std::string Record_Times_When_Crossing_Counts,
         TimeSeries_Counts_Manager& TSM_rpar);
     
     void Report_Count(const double& Time_Global_Current_rpar);
-    void StepTime_Activity(bool Activity_vpar);
+    void Time_Activity();
 protected:
+    std::vector<double> CountPriority;
     double TSReport_Limit_Min_Count;
     double TSReport_Limit_Max_Count;
     void Observing_Count(double TSReport_Limit_a, double TSReport_Limit_b, bool active);

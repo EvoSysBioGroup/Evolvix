@@ -31,11 +31,11 @@ template <class Arg1, class Arg2, class Result>
 };
 
 /** @tparam TSR_Sorting_Inactive
- * @brief Template for min-heap based on TimeSeries_Count_Reporter::TSReport_Limit_Min_Time
+ * @brief Template for min-heap based on TimeSeries_Count_Reporter::TSC_Min_Time.second
  */
 template <class T> struct TimeSeries_Sorting_Inactive : TimeSeries_binary_function <T,T,bool> {
     bool operator() (const T& x, const T& y) const
-    { return (x->Get_TSReport_Limit_Min_Time() > y->Get_TSReport_Limit_Min_Time());}  
+    { return (x->Get_TSC_Min_Time() > y->Get_TSC_Min_Time());}  
 };
 
 /** @tparam TSR_Sorting_Inactive
@@ -57,7 +57,7 @@ typedef boost::shared_ptr<TimeSeries_NoLimits_Reporter> TSR_ptr;
 typedef boost::shared_ptr<std::ofstream> TS_container;
 
 /** @typedef TSR_Inactive_heap
- * @brief Fibonacci min-heap container TSR_ptr sorted by TimeSeries_Count_Reporter::TSReport_Limit_Min_Time.
+ * @brief Fibonacci min-heap container TSR_ptr sorted by TimeSeries_Count_Reporter::TSC_Min_Time.second.
  * @sa TSR_Sorting_Inactive
  */
 typedef boost::heap::fibonacci_heap< TSR_ptr,
@@ -69,12 +69,6 @@ boost::heap::compare<TimeSeries_Sorting_Inactive<TSR_ptr> > > TSR_Inactive_heap;
  */
 typedef boost::heap::fibonacci_heap< TSR_ptr,
 boost::heap::compare<TimeSeries_Sorting_Active<TSR_ptr> > > TSR_Active_heap;
-
-/** @typedef update_node
- 
- */
-
-typedef TSR_Inactive_heap::handle_type update_node;
 
 /**
  * @brief TimeSeries Counts Manager class. 
@@ -172,7 +166,7 @@ private:
     std::vector<TS_container> TS_Files; 
     
     /**
-     * Fibonacci min-heap container sorted by TimeSeries_Count_Reporter::TSReport_Limit_Min_Time
+     * Fibonacci min-heap container sorted by TimeSeries_Count_Reporter::TSC_Min_Time.second
      * @var TSR_Time_Inactive_heap
      */
     TSR_Inactive_heap TSR_Time_Inactive_heap;
@@ -189,7 +183,7 @@ private:
      * @param Part_ID_vpar
      * @return The name of the file
      */
-    std::string Name_File(size_t TS_ID_vpar, size_t Part_ID_vpar);
+    std::string Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar);
 };
 
 #endif	/* TIMESERIES_COUNTS_MANAGER_H */

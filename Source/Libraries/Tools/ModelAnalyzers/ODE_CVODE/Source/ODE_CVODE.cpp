@@ -16,7 +16,7 @@ ODE_CVode::ODE_CVode() {
 ODE_CVode::~ODE_CVode() {
 }
 
-void ODE_CVode::Initialize(const char * input) {
+void ODE_CVode::Initialize() {
 
     Data_container[0].push_back(0) ;     Data_container[1].push_back(1);
     Data_container[0].push_back(1.464656811);     Data_container[1].push_back(1.051493594);
@@ -42,20 +42,25 @@ void ODE_CVode::Initialize(const char * input) {
     Data_container[0].push_back(143.3372335);     Data_container[1].push_back(37.75);
     Data_container[0].push_back(152.0872335);     Data_container[1].push_back(40.36);
     Data_container[0].push_back(160.8372335);     Data_container[1].push_back(42.53);
+    Data_container[0].push_back(166.8372335);     Data_container[1].push_back(51.27);
+    Data_container[0].push_back(170.5872335);     Data_container[1].push_back(64.05);
+    Data_container[0].push_back(174.3372335);     Data_container[1].push_back(77.75);
+    Data_container[0].push_back(180.0872335);     Data_container[1].push_back(80.36);
+    Data_container[0].push_back(190.8372335);     Data_container[1].push_back(92.53);
 
 }
 
-double ODE_CVode::Get_Part_Count(const uint64_t Part_ID_vpar) const {
+double ODE_CVode::Get_Part_Count(const size_t Part_ID_vpar) const {
     return Data_container[Part_ID_vpar].at(Time_Step);
 }
 
-double ODE_CVode::Get_Part_Count_PreviousTimeStep(const uint64_t Part_ID_vpar) const {
+double ODE_CVode::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const {
     return Data_container[Part_ID_vpar].at(Time_Step-1);;
 }
 
-void ODE_CVode::Initialize(const Evolvix_Parsed_Model&){   
+void ODE_CVode::Initialize(const Evolvix_Internal_Representation&){   
 }
-void ODE_CVode::Start(TimeSeries__Counts_Manager& TSM_rpar){
+void ODE_CVode::Start(TimeSeries_Counts_Manager& TSM_rpar){
        
     for (Time_Step = 1 ; Time_Step < Data_container[0].size(); Time_Step++) {
 
@@ -75,12 +80,12 @@ void ODE_CVode::Set_Time_Stop(double){
     
 }
 
-double ODE_CVode::Get_Interpolated_Time(const uint64_t Part_ID_vpar, const double Count_Input_vpar) {
+double ODE_CVode::Get_Interpolated_Time(const size_t Part_ID_vpar, const double Count_Input_vpar) {
     return Interpolate(Count_Input_vpar, Get_Part_Count_PreviousTimeStep(Part_ID_vpar), Get_Part_Count(Part_ID_vpar), 
             Time_Global_LastTimeStep, Time_Global_Current);
 }
 
-double ODE_CVode::Get_Interpolated_Count(const uint64_t Part_ID_vpar, const double Time_Input_vpar) {
+double ODE_CVode::Get_Interpolated_Count(const size_t Part_ID_vpar, const double Time_Input_vpar) {
     return Interpolate(Time_Input_vpar, Time_Global_Current, Time_Global_LastTimeStep,
             Get_Part_Count(Part_ID_vpar), Get_Part_Count_PreviousTimeStep(Part_ID_vpar));
 }

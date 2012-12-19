@@ -22,11 +22,11 @@
 #include <vector>
 #include <boost/dynamic_bitset.hpp>
 #include <boost/shared_ptr.hpp>
-#include <muParserDLL.h>
-#include <muParser.h>
+#include "Dependencies/Free/muparser/muparser_v2_2_2/include/muParserDLL.h"
+#include "Dependencies/Free/muparser/muparser_v2_2_2/include/muParser.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/Part.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h"
-//contains some typedefs used by Action and Part
+//contains some typedefs used by Acti/Users/iratxo/Evolvix-working/Source/Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.hon and Part
 #include "Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/CommonTypes.h"
 
 class Action {

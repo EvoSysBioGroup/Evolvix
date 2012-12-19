@@ -22,23 +22,26 @@ public:
     virtual ~ODE_CVode();
     
     void Initiate_CVODE(const char * input);
-    void Initialize(const char * input);
-    void Initialize(const Evolvix_Parsed_Model&);
-    void Start(TimeSeries__Counts_Manager& TSM_rpar);
-    void PrepareForPause();
-    void Finalize();
-    void Set_Time_Stop(const double);
-    void Set_Time_Current(const double value) {Time_Global_Current = value;}    
-    double Get_Progress() const {return 0;}
-    double Get_Time_Current() const {return Time_Global_Current;}
+    void Initialize();
+    virtual void Initialize(const Evolvix_Internal_Representation&);
+    virtual void Start(TimeSeries_Counts_Manager& TSM_rpar);
+    virtual void PrepareForPause();
+    virtual void Finalize();
+    virtual double Get_Progress() const {return 0;}
+    
+    virtual void Set_Time_Current(const double value) {Time_Global_Current = value;}
+    virtual double Get_Time_Current() const {return Time_Global_Current;}
+    
+    virtual void Set_Time_Stop(const double);
+    virtual double Get_Time_Stop()const {return 0;}
+    
     double Get_Time_PreviousTimeStep() const {return Time_Global_LastTimeStep;}
-    double Get_Part_Count_PreviousTimeStep(const uint64_t Part_ID_vpar) const;
-    double Get_Part_Count(const uint64_t Part_ID_vpar) const ;
-    double Get_Time_Stop()const {return 0;}  
-    double Get_Interpolated_Time( const uint64_t Part_ID_vpar, const double Count_Input_vpar);
-    double Get_Interpolated_Count( const uint64_t Part_ID_vpar, const double Time_Input_vpar);
+    
+    virtual double Get_Part_Count(const size_t Part_ID_vpar) const ;
+    virtual double Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const;
 
-
+    virtual double Get_Interpolated_Time( const size_t Part_ID_vpar, const double Count_Input_vpar);
+    virtual double Get_Interpolated_Count( const size_t Part_ID_vpar, const double Time_Input_vpar);
 
 private:
     int Time_Step;
