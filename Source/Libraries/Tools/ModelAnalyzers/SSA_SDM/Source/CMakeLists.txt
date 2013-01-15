@@ -8,7 +8,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
 #Include all the headers
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_51_0/")
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include/")
 include_directories("${ROOT_DIR}/Source/")
 
 

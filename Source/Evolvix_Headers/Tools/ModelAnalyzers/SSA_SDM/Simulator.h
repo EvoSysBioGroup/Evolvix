@@ -70,25 +70,22 @@ class Simulator : public ModelAnalyzer_abstract {
         */
         virtual double Get_Progress() const;
     
-        /** Returns Time_Current.
-        @return Time_Current of type double
+        /** Sets Time_Current.
+        @param Time_Current_vpar of type const double
         @sa Simulator::Time_Current
         */
-
         virtual void Set_Time_Current(const double);
     
-        /** Sets Time_Stop.
-         @param Time_Stop_vpar of type const double
-         @sa Simulator::Time_Stop
-        */
-    
-        virtual double Get_Time_Current() const;
-        
-        /** Sets Time_Current.
-         @param Time_Current_vpar of type const double
+        /** Returns Time_Current.
+         @return Time_Current of type double
          @sa Simulator::Time_Current
          */
+        virtual double Get_Time_Current() const;
     
+        /** Sets Time_Stop.
+        @param Time_Stop_vpar of type const double
+        @sa Simulator::Time_Stop
+        */
         virtual void Set_Time_Stop(const double);
         
         /** Returns Time_Stop.

@@ -70,7 +70,7 @@ void TimeSeries_Counts_Manager::Report_Requested_Counts(const double& Time_Globa
     }
     
     while (!TSR_Time_Active_heap.empty() &&
-            Time_Global_Current_rpar > TSR_Time_Active_heap.top()->Get_TSReport_Limit_Max_Time()) {
+            Time_Global_Current_rpar > TSR_Time_Active_heap.top()->Get_TSC_Max_Time()) {
         TSR_Time_Active_heap.pop();
     }
 
@@ -107,10 +107,10 @@ double TimeSeries_Counts_Manager::Get_Part_Count_PreviousTimeStep(const size_t P
             return Model_ref->Get_Part_Count_PreviousTimeStep(Part_ID_vpar);
 }
 
-double TimeSeries_Counts_Manager::Get_Interpolated_Time(const size_t Part_ID_vpar, double Fixed_Value_vpar){
-            return Model_ref->Get_Interpolated_Time(Part_ID_vpar, Fixed_Value_vpar);
+double TimeSeries_Counts_Manager::Get_Interpolated_Time(const size_t Part_ID_vpar, double Part_Count_vpar){
+            return Model_ref->Get_Interpolated_Time(Part_ID_vpar, Part_Count_vpar);
 }
 
-double TimeSeries_Counts_Manager::Get_Interpolated_Count(const size_t Part_ID_vpar, double Fixed_Value_vpar){
-            return Model_ref->Get_Interpolated_Count(Part_ID_vpar, Fixed_Value_vpar);
+double TimeSeries_Counts_Manager::Get_Interpolated_Count(const size_t Part_ID_vpar, double Time_vpar){
+            return Model_ref->Get_Interpolated_Count(Part_ID_vpar, Time_vpar);
 }

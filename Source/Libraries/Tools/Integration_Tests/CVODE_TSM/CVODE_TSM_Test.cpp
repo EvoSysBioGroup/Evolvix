@@ -1,11 +1,11 @@
-//
-//  main.cpp
-//  SDM
-//
-//  Created by Kurt Ehlert on 6/20/12.
-//  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
+/*
+ * File:   CVODE_TSM_Test.h
+ * Author: Iratxo Flores-Lorca
+ *
+ * Created on Nov 10, 2012, 12:22 PM
+ */
 
-#define BOOST_TEST_MODULE SDM_Test
+#define BOOST_TEST_MODULE CVODE_TSM_Test
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_CVODE/ODE_CVODE.h"
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include <boost/test/included/unit_test.hpp>

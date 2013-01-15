@@ -13,6 +13,9 @@
 
 
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
+//#include "Dependencies/Free/cvode/cvode-2.7.0/install/include/cvode/cvode_band.h"
+#include "cvode/cvode_dense.h"
+#include "sundials/sundials_types.h"
 
 class ModelAnalyzer_abstract;
 

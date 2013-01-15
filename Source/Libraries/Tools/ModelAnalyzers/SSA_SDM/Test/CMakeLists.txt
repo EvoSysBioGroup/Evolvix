@@ -10,6 +10,7 @@ project(SSA_SDM)
 
 #Include all the headers
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_51_0/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include/")
 include_directories("${ROOT_DIR}/Source/")
 
 add_subdirectory("${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM/Source" "${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM/bin/SDM_Library")

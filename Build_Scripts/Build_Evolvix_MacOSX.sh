@@ -76,13 +76,34 @@ else
 fi
 
 
+#Build CVODE
+cd ${ROOT_DIR}/Source/Dependencies/Free/cvode/cvode-2.7.0/
+
+#Clean for a new install
+if [ $CLEAN_DEPENDENCIES == true ]
+then
+	make distclean
+fi
+
+#Check if cvode is already built.  If not, then we build it.
+if [ ! -f install/lib/libsundials_cvode.a ]
+then
+    echo -e "\nCleaning and building CVODE...\n"
+    ./configure --prefix=${ROOT_DIR}/Source/Dependencies/Free/cvode/cvode-2.7.0/install
+    make
+    make install
+	echo -e "\n"
+else
+    echo -e "Detected a CVODE library, so it will not be built.\n"
+fi
+
 
 #Now we start on ANTLR
 #need to write code that skips the ANTLR build if it is already built.   Or should we always clean?
 cd ${ROOT_DIR}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4
 
 #use the built-in clean command provided by ANTLR
-#the command crashes if it was already cleaned...this needs to be fixed
+#TODO the command crashes if it was already cleaned...this needs to be fixed
 if [ $CLEAN_DEPENDENCIES == true ]
 then
 	make distclean
@@ -126,6 +147,9 @@ mkdir -p Libraries/Tools/Integration_Tests/SDM_TSM
 mkdir -p Libraries/Tools/Integration_Tests/CVODE_TSM
 
 mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE
+mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE_Dense
+mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE_Band
+
 mkdir -p Libraries/Tools/ModelAnalyzers/SSA_CNRM
 mkdir -p Libraries/Tools/ModelAnalyzers/SSA_SDM
 
@@ -149,6 +173,18 @@ echo -e "Running CMake for ODE_CVODE...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODE
 #later I will add the option of specifying different types of projects
 cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODE/Test -G "$GENERATOR_NAME"
+
+#Run CMake for ODE_CVODE_Dense
+echo -e "Running CMake for ODE_CVODE_Dense...\n"
+cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Dense
+#later I will add the option of specifying different types of projects
+cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Dense/Test -G "$GENERATOR_NAME"
+
+#Run CMake for ODE_CVODE_Band
+echo -e "Running CMake for ODE_CVODE_Band...\n"
+cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Band
+#later I will add the option of specifying different types of projects
+cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Band/Test -G "$GENERATOR_NAME"
 
 #Run CMake for Evolvix_Parser
 echo -e "\nRunning CMake for Evolvix_Parser...\n"

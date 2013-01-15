@@ -17,7 +17,7 @@ TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, 
 
     Part_ID = Part_ID_vpar;
     TS_ID = TS_ID_vpar;
-    TSReport_Limit_Max_Time = EndTime_vpar;    
+    TSC_Max_Time = EndTime_vpar;    
     ReportingTime_Interval = ReportingTime_Interval_vpar;
     TSM_ref = &TSM_rpar;
     Delta_type = ChangesExceeding_Measure_vpar;
@@ -77,7 +77,7 @@ bool TimeSeries_NoLimits_Reporter::Update_TSC() {
 
 inline void TimeSeries_NoLimits_Reporter::Update_Interval() {
     
-    if ((Interval_time.second + ReportingTime_Interval) <= TSReport_Limit_Max_Time) {
+    if ((Interval_time.second + ReportingTime_Interval) <= TSC_Max_Time) {
         Interval_time.second += ReportingTime_Interval;
         TimePriority.push(Interval_time);
     }
@@ -143,20 +143,8 @@ TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_ID_vp
         Record_Counts_When_Crossing_Times_vpar,
         TSM_rpar){
     
-    TSReport_Limit_Min_Count = LowerLimit_Value_vpar;
-    TSReport_Limit_Max_Count = UpperLimit_Value_vpar;
-    /*
-    if (EndTime_vpar == 0){
-        if(IntervalTime){
-            Interval_time = make_pair(2, StartTime_vpar);
-            TSC_Min_Time = Interval_time;
-        } else {
-            TSC_Min_Time = make_pair(0, StartTime_vpar);
-        }
-        TSReport_Limit_Max_Time = 1.79769e+307;
-        TimePriority.push(TSC_Min_Time);
-    }
-    */
+    TSC_Min_Count = LowerLimit_Value_vpar;
+    TSC_Max_Count = UpperLimit_Value_vpar;
     
     FixedCount = false;
     Active_Part_Reporting = false;
@@ -177,14 +165,14 @@ TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_ID_vp
 TimeSeries_PartLimits_Reporter::~TimeSeries_PartLimits_Reporter() {}
 
 void TimeSeries_PartLimits_Reporter::Report_Count(const double& Time_Global_Current_rpar) {
-    if (Is_Within_Limits(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, TSM_ref->Get_Part_Count(Part_ID))) {
+    if (Is_Within_Limits(TSC_Min_Count, TSC_Max_Count, TSM_ref->Get_Part_Count(Part_ID))) {
         if (!Active_Part_Reporting) {
-            Observing_Count(TSReport_Limit_Max_Count, TSReport_Limit_Min_Count, true); // Reports Enter Region
+            Observing_Count(TSC_Max_Count, TSC_Min_Count, true); // Reports Enter Region
         }
         TimeSeries_NoLimits_Reporter::Report_Count(Time_Global_Current_rpar);
 
     } else if (Active_Part_Reporting) {
-        Observing_Count(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, false); // Reports Exit Region
+        Observing_Count(TSC_Min_Count, TSC_Max_Count, false); // Reports Exit Region
 
     } else if (FixedCount) { // Fix Count type
         for(std::vector<double>::iterator it = CountPriority.begin(); it != CountPriority.end(); it++){
@@ -207,7 +195,7 @@ void TimeSeries_PartLimits_Reporter::Time_Activity(){
 
     switch(TSC_Min_Time.first){
         case 0:
-            if (Is_Within_Limits(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, TSM_ref->Get_Part_Count(Part_ID))){
+            if (Is_Within_Limits(TSC_Min_Count, TSC_Max_Count, TSM_ref->Get_Part_Count(Part_ID))){
                 TimeSeries_NoLimits_Reporter::Time_Activity();
             }
             break;
@@ -215,7 +203,7 @@ void TimeSeries_PartLimits_Reporter::Time_Activity(){
             TimeSeries_NoLimits_Reporter::Time_Activity();
             break;
         case 2:
-            if(Is_Within_Limits(TSReport_Limit_Min_Count, TSReport_Limit_Max_Count, TSM_ref->Get_Interpolated_Count(Part_ID, TSC_Min_Time.second))){
+            if(Is_Within_Limits(TSC_Min_Count, TSC_Max_Count, TSM_ref->Get_Interpolated_Count(Part_ID, TSC_Min_Time.second))){
                 TimeSeries_NoLimits_Reporter::Time_Activity();
             }
             break;
