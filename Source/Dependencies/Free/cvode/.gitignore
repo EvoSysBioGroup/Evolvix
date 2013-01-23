@@ -1,8 +1,0 @@
-*.o.d
-*.o
-*.a
-*.la
-libtool
-config.log
-config.status
-install

@@ -76,8 +76,8 @@ else
 fi
 
 
-#Build CVODE
-cd ${ROOT_DIR}/Source/Dependencies/Free/cvode/cvode-2.7.0/
+#Build CVODES
+cd ${ROOT_DIR}/Source/Dependencies/Free/CVODE/cvodes-2.7.0/
 
 #Clean for a new install
 if [ $CLEAN_DEPENDENCIES == true ]
@@ -85,16 +85,37 @@ then
 	make distclean
 fi
 
-#Check if cvode is already built.  If not, then we build it.
-if [ ! -f install/lib/libsundials_cvode.a ]
+#Check if cvodes is already built.  If not, then we build it.
+if [ ! -f install/lib/libsundials_cvodes.a ]
 then
-    echo -e "\nCleaning and building CVODE...\n"
-    ./configure --prefix=${ROOT_DIR}/Source/Dependencies/Free/cvode/cvode-2.7.0/install
+    echo -e "\nCleaning and building CVODES...\n"
+    ./configure --prefix=${ROOT_DIR}/Source/Dependencies/Free/CVODE/cvodes-2.7.0/install
     make
     make install
 	echo -e "\n"
 else
-    echo -e "Detected a CVODE library, so it will not be built.\n"
+    echo -e "Detected a CVODES library, so it will not be built.\n"
+fi
+
+#Build IDAS
+cd ${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/
+
+#Clean for a new install
+if [ $CLEAN_DEPENDENCIES == true ]
+then
+make distclean
+fi
+
+#Check if cvodes is already built.  If not, then we build it.
+if [ ! -f install/lib/libsundials_idas.a ]
+then
+echo -e "\nCleaning and building IDAS...\n"
+./configure --prefix=${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/install
+make
+make install
+echo -e "\n"
+else
+echo -e "Detected a IDAS library, so it will not be built.\n"
 fi
 
 
@@ -144,16 +165,12 @@ mkdir -p Libraries/Shared/ParameterSpace
 mkdir -p Libraries/Shared/Threading
 
 mkdir -p Libraries/Tools/Integration_Tests/SDM_TSM
-mkdir -p Libraries/Tools/Integration_Tests/CVODE_TSM
 
-mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE
-mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE_Dense
-mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE_Band
+mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODES
+mkdir -p Libraries/Tools/ModelAnalyzers/ODE_IDAS
 
 mkdir -p Libraries/Tools/ModelAnalyzers/SSA_CNRM
 mkdir -p Libraries/Tools/ModelAnalyzers/SSA_SDM
-
-mkdir -p Libraries/Tools/ObservationManagers/ObservationManagers_TimeSeries
 
 mkdir -p Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager
 
@@ -168,23 +185,17 @@ cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM
 #later I will add the option of specifying different types of projects
 cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM/Test -G "$GENERATOR_NAME"
 
-#Run CMake for ODE_CVODE
-echo -e "Running CMake for ODE_CVODE...\n"
-cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODE
+#Run CMake for ODE_CVODES
+echo -e "\nRunning CMake for ODE_CVODES...\n"
+cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODES
 #later I will add the option of specifying different types of projects
-cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODE/Test -G "$GENERATOR_NAME"
+cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODES/Test -G "$GENERATOR_NAME"
 
-#Run CMake for ODE_CVODE_Dense
-echo -e "Running CMake for ODE_CVODE_Dense...\n"
-cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Dense
+#Run CMake for ODE_IDAS
+echo -e "\nRunning CMake for ODE_IDAS...\n"
+cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_IDAS
 #later I will add the option of specifying different types of projects
-cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Dense/Test -G "$GENERATOR_NAME"
-
-#Run CMake for ODE_CVODE_Band
-echo -e "Running CMake for ODE_CVODE_Band...\n"
-cd ${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Band
-#later I will add the option of specifying different types of projects
-cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODE_Band/Test -G "$GENERATOR_NAME"
+cmake ${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/ODE_IDAS/Test -G "$GENERATOR_NAME"
 
 #Run CMake for Evolvix_Parser
 echo -e "\nRunning CMake for Evolvix_Parser...\n"
@@ -200,10 +211,5 @@ cmake ${ROOT_DIR}/Source/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Man
 echo -e "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
 cd ${ROOT_DIR}/Build/Libraries/Tools/Integration_Tests/SDM_TSM
 cmake ${ROOT_DIR}/Source/Libraries/Tools/Integration_Tests/SDM_TSM -G "$GENERATOR_NAME"
-
-#Run CMake for CVODE_TSM_Test
-echo -e "\nRunning CMake for the CVODE and TimeSeries_Counts_Manager Integration Test...\n"
-cd ${ROOT_DIR}/Build/Libraries/Tools/Integration_Tests/CVODE_TSM
-cmake ${ROOT_DIR}/Source/Libraries/Tools/Integration_Tests/CVODE_TSM -G "$GENERATOR_NAME"
 
 echo -e "\nDone.\n"
