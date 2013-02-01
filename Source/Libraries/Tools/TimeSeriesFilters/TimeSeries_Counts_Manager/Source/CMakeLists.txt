@@ -7,7 +7,7 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
 #Include all the headers
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_51_0/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("${ROOT_DIR}/Source/")
 
 #Gather all the header files for the TSM library

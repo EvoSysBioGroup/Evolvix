@@ -9,7 +9,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/SDM_Test")
 project(SSA_SDM)
 
 #Include all the headers
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_51_0/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include")
 include_directories("${ROOT_DIR}/Source/")
 
 add_subdirectory("${ROOT_DIR}/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM/Source" "${ROOT_DIR}/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM/bin/SDM_Library")
@@ -20,4 +21,4 @@ add_executable(SDM_Test "./SDM_Test.cpp")
 
 target_link_libraries(SDM_Test Sorting_Direct_Method_Library)
 target_link_libraries(SDM_Test TSM_Library)
-target_link_libraries(SDM_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.a")
+target_link_libraries(SDM_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/lib/libmuparser.a")

@@ -9,7 +9,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
 project(TimeSeries_Counts_Manager)
 
 #Include all the headers
-include_directories("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_51_0/")
+include_directories("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("${Root_Dir}/Source/")
 
 add_subdirectory("../Source/" "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Library")

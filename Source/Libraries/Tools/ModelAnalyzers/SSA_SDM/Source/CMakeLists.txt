@@ -6,12 +6,6 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
-#Include all the headers
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_51_0/")
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include")
-include_directories("${ROOT_DIR}/Source/")
-
-
 #Gather all the header files for the SDM library
 file(GLOB SDM_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/*.h")
 set(Tool_abstract_Header "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h")

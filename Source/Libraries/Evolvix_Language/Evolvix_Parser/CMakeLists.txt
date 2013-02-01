@@ -34,7 +34,7 @@ include_directories ("${Root_Dir}/Source/Libraries/Evolvix_Language/Evolvix_Pars
 
 
 # Make sure the compiler can find include files from our Boost library. 
-include_directories ("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_51_0/") 
+include_directories ("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_52_0/") 
 
 
 

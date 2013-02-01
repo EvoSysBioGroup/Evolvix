@@ -39,7 +39,7 @@ include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/liban
 include_directories ("${Root_Dir}/Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/") 
 
 # Make sure the compiler can find include files from our Boost library. 
-include_directories ("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_51_0/") 
+include_directories ("${Root_Dir}/Source/Dependencies/Free/boost/boost_1_52_0/") 
 
 # include the main include files as well
 include_directories (/usr/include/sys/)  # Kurt and LL think that this was what Seth did to fix some issue with the ANTLR and Mac and C.. around end Aug 2012
