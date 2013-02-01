@@ -19,17 +19,16 @@ void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, T
     
     Model_ref = &Model_rpar;
     const Multi_Parts_ByPartID_type& Parts_ByPartID_ref = TS_rpar.get < 0 > ();
-    int64_t TS_ID = -1;
     for (TS_set::iterator it = Parts_ByPartID_ref.begin();
             it != Parts_ByPartID_ref.end();
-            it++) {
+         it++) {
         switch (it->TS_type) {
             case 0:
                 TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(it->Part_ID, it->TS_ID, 
                         it->StartTime, it->EndTime, 
                         it->ChangesExceeding_Measure, it->ChangesExceeding_Limit_1, it->ChangesExceeding_Limit_2,
                         it->ReportingTime_Interval, 
-                        it->Record_Values_When_Crossing_Times,
+                        it->Record_Counts_When_Crossing_Times,
                         *this)));
                 break;
             case 1:
@@ -38,41 +37,40 @@ void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, T
                         it->LowerLimit_Value, it->UpperLimit_Value,
                         it->ChangesExceeding_Measure, it->ChangesExceeding_Limit_1, it->ChangesExceeding_Limit_2,
                         it->ReportingTime_Interval, 
-                        it->Record_Values_When_Crossing_Times,
+                        it->Record_Counts_When_Crossing_Times,
+                        it->Record_Times_When_Crossing_Counts,
                         *this)));                 
                 break;
-        }     
-        if(it->TS_ID != TS_ID){
-            TS_ID = it->TS_ID;
-            TS_Files.push_back(TS_container(new std::ofstream(Name_File(TS_ID, it->Part_ID).c_str())));
         }
+        
+            TS_Files.push_back(TS_container(new std::ofstream(Name_File(it->TS_ID, it->Part_UserName, it->Part_UserIndex).c_str())));
+            
+            *TS_container(TS_Files.back()).get() << "Time" << "\t" << it->Part_UserName << std::endl;
+        
     }    
 }
 
 void TimeSeries_Counts_Manager::Report_Requested_Counts(const double& Time_Global_Current_rpar) {
 
     while (!TSR_Time_Inactive_heap.empty() &&
-            Time_Global_Current_rpar > TSR_Time_Inactive_heap.top()->Get_TSReport_Limit_Min_Time()) {
+            Time_Global_Current_rpar > TSR_Time_Inactive_heap.top()->Get_TSC_Min_Time()) {
 
-
-        if (TSR_Time_Inactive_heap.top()->Get_StepTime_mode()) {
-            TSR_Time_Inactive_heap.top()->StepTime_Activity(true);
-            TSR_Time_Active_heap.push(TSR_Time_Inactive_heap.top());
-        }
-
-        if (TSR_Time_Inactive_heap.top()->Push_Next_Time()) {
-            TSR_Time_Inactive_heap.increase(TSR_Time_Inactive_heap.push(TSR_Time_Inactive_heap.top()));
-          //  TSR_Time_Inactive_heap.top()->FixedTime_Activity();
+        TSR_Time_Inactive_heap.top()->Time_Activity();
+        
+        if (TSR_Time_Inactive_heap.top()->Get_TSC_Min_Time_type() == 0) {
+                TSR_Time_Active_heap.push(TSR_Time_Inactive_heap.top()); //StepTime
         }
         
+        if(TSR_Time_Inactive_heap.top()->Update_TSC()) {
+            TSR_Time_Inactive_heap.increase(TSR_Time_Inactive_heap.push(TSR_Time_Inactive_heap.top()));
+        }
+                
         TSR_Time_Inactive_heap.pop();
 
     }
-
+    
     while (!TSR_Time_Active_heap.empty() &&
-            Time_Global_Current_rpar > TSR_Time_Active_heap.top()->Get_TSReport_Limit_Max_Time()) {
-
-        TSR_Time_Active_heap.top()->StepTime_Activity(false);
+            Time_Global_Current_rpar > TSR_Time_Active_heap.top()->Get_TSC_Max_Time()) {
         TSR_Time_Active_heap.pop();
     }
 
@@ -83,14 +81,15 @@ void TimeSeries_Counts_Manager::Report_Requested_Counts(const double& Time_Globa
     Time_LastTimeStep = Time_Global_Current_rpar;
 }
 
-std::string TimeSeries_Counts_Manager::Name_File(size_t TS_ID_vpar, size_t Part_ID_vpar) {
-    std::string TS_Name = "TimeSeries_TS_ID-";
+std::string TimeSeries_Counts_Manager::Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar) {
+    
+    std::string TS_Name = "TSC_";
     std::stringstream string_TS_ID;
     string_TS_ID << TS_ID_vpar;
     std::stringstream string_Part_ID;
-    string_Part_ID << Part_ID_vpar;
-    std::string mystr = string_TS_ID.str() + "-Part_ID-" + string_Part_ID.str() + ".txt";
-    std::string TS_Filename = TS_Name + mystr;
+    std::string mystr = "_TS-ID-" + string_TS_ID.str() + "_.txt";
+    std::string TS_Filename = TS_Name + Part_UserIndex_vpar + "_" + Part_UserName_vpar + mystr;
+    
     return TS_Filename;
 }
 
@@ -108,10 +107,10 @@ double TimeSeries_Counts_Manager::Get_Part_Count_PreviousTimeStep(const size_t P
             return Model_ref->Get_Part_Count_PreviousTimeStep(Part_ID_vpar);
 }
 
-double TimeSeries_Counts_Manager::Get_Interpolated_Time(const size_t Part_ID_vpar, double Fixed_Value_vpar){
-            return Model_ref->Get_Interpolated_Time(Part_ID_vpar, Fixed_Value_vpar);
+double TimeSeries_Counts_Manager::Get_Interpolated_Time(const size_t Part_ID_vpar, double Part_Count_vpar){
+            return Model_ref->Get_Interpolated_Time(Part_ID_vpar, Part_Count_vpar);
 }
 
-double TimeSeries_Counts_Manager::Get_Interpolated_Count(const size_t Part_ID_vpar, double Fixed_Value_vpar){
-            return Model_ref->Get_Interpolated_Count(Part_ID_vpar, Fixed_Value_vpar);
+double TimeSeries_Counts_Manager::Get_Interpolated_Count(const size_t Part_ID_vpar, double Time_vpar){
+            return Model_ref->Get_Interpolated_Count(Part_ID_vpar, Time_vpar);
 }

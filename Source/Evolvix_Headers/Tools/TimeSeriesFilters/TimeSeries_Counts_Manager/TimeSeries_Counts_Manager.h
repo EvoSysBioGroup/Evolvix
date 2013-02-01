@@ -30,24 +30,24 @@ template <class Arg1, class Arg2, class Result>
     typedef Result result_type;
 };
 
-/** @tparam TSR_Sorting_Inactive
- * @brief Template for min-heap based on TimeSeries_Count_Reporter::TSReport_Limit_Min_Time
+/** @tparam TimeSeries_Sorting_Inactive
+ * @brief Template for min-heap based on TimeSeries_Count_Reporter::TSC_Min_Time.second
  */
 template <class T> struct TimeSeries_Sorting_Inactive : TimeSeries_binary_function <T,T,bool> {
     bool operator() (const T& x, const T& y) const
-    { return (x->Get_TSReport_Limit_Min_Time() > y->Get_TSReport_Limit_Min_Time());}  
+    { return (x->Get_TSC_Min_Time() > y->Get_TSC_Min_Time());}  
 };
 
-/** @tparam TSR_Sorting_Inactive
+/** @tparam TimeSeries_Sorting_Active
  * @brief Template for min-heap based on TimeSeries_Count_Reporter::TSReport_Limit_Max_Time
  */
 template <class T> struct TimeSeries_Sorting_Active : TimeSeries_binary_function <T,T,bool> {
     bool operator() (const T& x, const T& y) const
-    { return (x->Get_TSReport_Limit_Max_Time() > y->Get_TSReport_Limit_Max_Time());}  
+    { return (x->Get_TSC_Max_Time() > y->Get_TSC_Max_Time());}
 };
 
 /** @typedef TSR_ptr
- * @brief boost::shared_ptr to a TimeSeries_Count_Reporter
+ * @brief boost::shared_ptr to a TimeSeries_NoLimits_Reporter
  */ 
 typedef boost::shared_ptr<TimeSeries_NoLimits_Reporter> TSR_ptr;
 
@@ -57,24 +57,18 @@ typedef boost::shared_ptr<TimeSeries_NoLimits_Reporter> TSR_ptr;
 typedef boost::shared_ptr<std::ofstream> TS_container;
 
 /** @typedef TSR_Inactive_heap
- * @brief Fibonacci min-heap container TSR_ptr sorted by TimeSeries_Count_Reporter::TSReport_Limit_Min_Time.
- * @sa TSR_Sorting_Inactive
+ * @brief Fibonacci min-heap container TSR_ptr sorted by TimeSeries_Count_Reporter::TSC_Min_Time.second.
+ * @sa TimeSeries_Sorting_Inactive
  */
 typedef boost::heap::fibonacci_heap< TSR_ptr,
 boost::heap::compare<TimeSeries_Sorting_Inactive<TSR_ptr> > > TSR_Inactive_heap;
 
 /** @typedef TSR_Active_heap
  * @brief Fibonacci min-heap container of TSR_ptr sorted by TimeSeries_Count_Reporter::TSReport_Limit_Max_Time.
- * @sa TSR_Sorting_Active
+ * @sa TimeSeries_Sorting_Active
  */
 typedef boost::heap::fibonacci_heap< TSR_ptr,
 boost::heap::compare<TimeSeries_Sorting_Active<TSR_ptr> > > TSR_Active_heap;
-
-/** @typedef update_node
- 
- */
-
-typedef TSR_Inactive_heap::handle_type update_node;
 
 /**
  * @brief TimeSeries Counts Manager class. 
@@ -92,6 +86,8 @@ typedef TSR_Inactive_heap::handle_type update_node;
  * If the TSR decides to record a count and a time, the TSR calls the Print_Result method and passes the a count with a time as parameters. 
  * This values are written in a specific file that the user defined. When this is done, TSM is done for that iteration 
  * and then gives control back to the Model_Analyzer for another iteration.
+ * @sa TimeSeries_NoLimits_Reporter
+ * @sa TimeSeries_PartLimits_Reporter
  */
    
 class TimeSeries_Counts_Manager {
@@ -111,7 +107,7 @@ public:
      * This function creates and specifies the TimeSeries Reporters that are required, it also create the files where the output is going to be printed.
      * @param Model_rpar of type ModelAnalyzer_abstract&
      * @param TS_rpar of type TS_set
-     * @sa TS_Input
+     * @sa TimeSeries_Counts_Manager::TS_Input
      */
     void Initialize(ModelAnalyzer_abstract& Model_rpar, TS_set& TS_rpar);
     
@@ -136,10 +132,35 @@ public:
     double Get_Interpolated_Data(const size_t Part_ID_vpar, const double Fixed_Value_vpar,
             unsigned char Data_Type_vpar) const;
 
+    /** Queries the Model_Analyzer for a specific Part_Count determined by a Part_ID.
+     @param Part_ID_vpar of type size_t
+     @return Part_Count of type double
+     */
     double Get_Part_Count(const size_t Part_ID_vpar);
+    
+    /** Queries the Model_Analyzer for a specific Part_Count_PreviousTimeStep determined by a Part_ID.
+     @param Part_ID_vpar of type size_t
+     @return Part_Count_PreviousTimeStep of type double
+     */
     double Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar);
-    double Get_Interpolated_Time(const size_t Part_ID_vpar, double Fixed_Value_vpar);
-    double Get_Interpolated_Count(const size_t Part_ID_vpar, double Fixed_Value_vpar);
+    
+    /** Queries the Model_Analyzer for an interpolated Time Value determined by a Part_ID and a Count.
+     @param Part_ID_vpar of type size_t
+     @param Part_Count_vpar of type double
+     @return Interpolated Time of type double
+     */
+    double Get_Interpolated_Time(const size_t Part_ID_vpar, double Part_Count_vpar);
+  
+    /** Queries the Model_Analyzer for an interpolated Count determined by a Part_ID and a Time Value.
+     @param Part_ID_vpar of type size_t
+     @param Time_vpar of type double
+     @return Interpolated Time of type double
+     */
+    double Get_Interpolated_Count(const size_t Part_ID_vpar, double Time_vpar);
+    
+    /** Returns the LastTimeStep.
+     @return Time_LastTimeStep of type double
+     */
     double Get_LastTimeStep(){ return Time_LastTimeStep;}
     
     /**
@@ -148,38 +169,38 @@ public:
      * @param TS_ID_vpar of type unit64_t
      * @param ReportTime_rpar of type double& 
      * @param ReportCount_rpar of type double&
-     * @sa TimeSeries_Count_Reporter
+     * @sa TimeSeries_NoLimits_Reporter
      */
     void Print_Result(size_t TS_ID_vpar, double& ReportTime_rpar, double& ReportCount_rpar);
 
 private:
     /**
-     * @var LastTimeStep
+     * @var TimeSeries_Counts_Manager::LastTimeStep
      */
     
     double Time_LastTimeStep;
     
     /**
      * Reference to the ModelAnalyzer_abstract.
-     * @var Model_ref
+     * @var TimeSeries_Counts_Manager::Model_ref
      */
      ModelAnalyzer_abstract* Model_ref; 
     
     /**
      * TS_container of boost::shared_ptr pointers to file.
-     * @var TS_Files
+     * @var TimeSeries_Counts_Manager::TS_Files
      */ 
     std::vector<TS_container> TS_Files; 
     
     /**
-     * Fibonacci min-heap container sorted by TimeSeries_Count_Reporter::TSReport_Limit_Min_Time
-     * @var TSR_Time_Inactive_heap
+     * Fibonacci min-heap container sorted by TimeSeries_Count_Reporter::TSC_Min_Time.second
+     * @var TimeSeries_Counts_Manager::TSR_Time_Inactive_heap
      */
     TSR_Inactive_heap TSR_Time_Inactive_heap;
     
     /**
      * Fibonacci min-heap container sorted by double TimeSeries_Count_Reporter::TSReport_Limit_Max_Time
-     * @var TSR_Time_Active_heap
+     * @var TimeSeries_Counts_Manager::TSR_Time_Active_heap
      */    
     TSR_Active_heap TSR_Time_Active_heap; 
     
@@ -189,7 +210,7 @@ private:
      * @param Part_ID_vpar
      * @return The name of the file
      */
-    std::string Name_File(size_t TS_ID_vpar, size_t Part_ID_vpar);
+    std::string Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar);
 };
 
 #endif	/* TIMESERIES_COUNTS_MANAGER_H */

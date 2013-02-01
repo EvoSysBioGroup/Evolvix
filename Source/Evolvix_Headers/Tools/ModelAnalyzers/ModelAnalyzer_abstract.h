@@ -85,12 +85,12 @@ class ModelAnalyzer_abstract {
         virtual double Get_Time_Current() const = 0;
         
         /** Sets the time to stop the simulation.
-         @param Stop_Time_vpar Stop_Time will be set to this number.  It is a double and passed by value.
+         @param Time_Stop_vpar Time_Stop will be set to this number.  It is a double and passed by value.
          */
         virtual void Set_Time_Stop(const double) = 0;
         
         /** Returns the maximum time at which the simulation will stop.  It could terminate sooner.
-         @return Stop_Time  It is a double.
+         @return Time_Stop  It is a double.
          */
         virtual double Get_Time_Stop() const = 0;
         
