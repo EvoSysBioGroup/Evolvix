@@ -33,11 +33,11 @@ Make_Build_Folder() {
 		mkdir -p Libraries/Shared/Threading;
 		
 		mkdir -p Libraries/Tools/Integration_Tests/SDM_TSM;
-		mkdir -p Libraries/Tools/Integration_Tests/CVODE_TSM;
 		
-		mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODE;
+		mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODES;
 		mkdir -p Libraries/Tools/ModelAnalyzers/SSA_CNRM;
 		mkdir -p Libraries/Tools/ModelAnalyzers/SSA_SDM;
+		mkdir -p Libraries/Tools/ModelAnalyzers/ODE_IDAS;
 		
 		mkdir -p Libraries/Tools/ObservationManagers/ObservationManagers_TimeSeries;
 		
@@ -270,7 +270,7 @@ function Run_CMake() {
 		Build_Type="Debug"
 	fi
 	
-	printf "%b" "The message 'CMake Warning: Manually-specified variables were not used by the project: CMAKE_BUILD_TYPE' is expected when the CMake generator is an IDE (e.g. Xcode).  The warning should not appear when generating makefiles." >> "$ROOT_DIR"/Build/Error_Log.txt
+	printf "%b" "The message 'CMake Warning: Manually-specified variables were not used by the project: CMAKE_BUILD_TYPE' is expected when the CMake generator is an IDE (e.g. Xcode).  The warning should not appear when generating makefiles.\n" >> "$ROOT_DIR"/Build/Error_Log.txt
 	
 	#already made the right directories and made sure that they exist
 	
@@ -279,10 +279,10 @@ function Run_CMake() {
 	cd "$ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM 2>> "$ROOT_DIR"/Build/Error_Log.txt
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; } 
 
-	#Run CMake for ODE_CVODE
-	printf "%b" "\nRunning CMake for ODE_CVODE...\n"
-	cd "$ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODE 2>> "$ROOT_DIR"/Build/Error_Log.txt
-	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODE/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
+	#Run CMake for ODE_CVODES
+	printf "%b" "\nRunning CMake for ODE_CVODES...\n"
+	cd "$ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODES 2>> "$ROOT_DIR"/Build/Error_Log.txt
+	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODES/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
 	
 	#Run CMake for Evolvix_Parser
 	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
@@ -299,10 +299,10 @@ function Run_CMake() {
 	cd "$ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/SDM_TSM 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
 	
-	#Run CMake for CVODE_TSM_Test
-	printf "%b" "\nRunning CMake for the CVODE and TimeSeries_Counts_Manager Integration Test...\n"
-	cd "$ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/CVODE_TSM
-	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/CVODE_TSM 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
+	#Run CMake for ODE_IDAS
+	printf "%b" "\nRunning CMake for ODE_IDAS...\n"
+	cd "$ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/ODE_IDAS
+	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/ODE_IDAS/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
 	
 	printf "%b" "\n-----------------------------------------------------------------\n\n"	
 }

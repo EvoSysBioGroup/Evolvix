@@ -9,8 +9,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/ODE_IDAS_Tes
 project(ODE_IDAS)
 
 #Include all the headers
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_51_0/")
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/install/include/")
 include_directories("${ROOT_DIR}/Source/")
 
@@ -22,6 +22,6 @@ add_executable(ODE_IDAS_Test "./ODE_IDAS_Test.cpp")
 
 target_link_libraries(ODE_IDAS_Test ODE_IDAS_Library)
 target_link_libraries(ODE_IDAS_Test TSM_Library)
-target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.a")
+target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/lib/libmuparser.a")
 target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/install/lib/libsundials_idas.a")
 target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/install/lib/libsundials_nvecserial.a")

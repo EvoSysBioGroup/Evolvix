@@ -9,8 +9,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/ODE_CVODES_T
 project(ODE_CVODES)
 
 #Include all the headers
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_51_0/")
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/include/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/CVODE/cvodes-2.7.0/install/include/")
 include_directories("${ROOT_DIR}/Source/")
 
@@ -22,6 +22,6 @@ add_executable(ODE_CVODES_Test "./ODE_CVODES_Test.cpp")
 
 target_link_libraries(ODE_CVODES_Test ODE_CVODES_Library)
 target_link_libraries(ODE_CVODES_Test TSM_Library)
-target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_2/lib/libmuparser.a")
+target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/lib/libmuparser.a")
 target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/cvodes-2.7.0/install/lib/libsundials_cvodes.a")
 target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/cvodes-2.7.0/install/lib/libsundials_nvecserial.a")
