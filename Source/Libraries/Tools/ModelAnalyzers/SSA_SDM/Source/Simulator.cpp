@@ -23,6 +23,9 @@ Simulator::~Simulator() {}
 //not only are they in the correct order, starting with 0, the IDs must not skip numbers
 void Simulator::Initialize(const Evolvix_Internal_Representation& Evolvix_Internal_Representation_rpar) {
     //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
+    boost::shared_ptr<Part> Null_Part_ptr_(new Part);
+    Parts_Container.push_back(Null_Part_ptr_);
+    
     Add_Parts(Evolvix_Internal_Representation_rpar.Parts);
     
     

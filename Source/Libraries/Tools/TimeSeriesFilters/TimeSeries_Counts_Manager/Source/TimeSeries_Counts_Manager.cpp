@@ -95,7 +95,7 @@ std::string TimeSeries_Counts_Manager::Name_File(size_t TS_ID_vpar, std::string 
 
 void TimeSeries_Counts_Manager::Print_Result(size_t TS_ID_vpar, 
         double& ReportTime_rpar, double& ReportCount_rpar){
-    *TS_container(TS_Files.at(TS_ID_vpar)).get() << ReportTime_rpar << "\t" << ReportCount_rpar << std::endl;   
+    *TS_container(TS_Files.at(TS_ID_vpar)).get() << ReportTime_rpar << "\t" << ReportCount_rpar << std::endl;
 }
 
 

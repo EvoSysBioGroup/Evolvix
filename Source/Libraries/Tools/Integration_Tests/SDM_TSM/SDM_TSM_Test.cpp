@@ -25,7 +25,99 @@
  };
  
  BOOST_FIXTURE_TEST_SUITE(TimeSeriesManager_Test_Suite, TSM_Test_Fixture)
- 
+
+
+BOOST_AUTO_TEST_CASE(Predator_Prey) {
+    TS_Container.insert(
+        TimeSeries_input(
+                     1,          // Part_ID
+                     
+                     "Mol_A",    // Part_UserName
+                     
+                     "0.0.1",     //  Part_UserIndex
+                     
+                     0,          // TS_ID
+                     
+                     0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                     
+                     .01,          // StartTime
+                     
+                     20,          // EndTime
+                     
+                     0,          // LowerLimit_Value
+                     
+                     0,          // UpperLimit_Value
+                     
+                     0,          // ChangesExceeding_Measure
+                     
+                     0,          // ChangesExceeding Limit_1
+                     
+                     0,          // ChangesExceeding Limit_2
+                     
+                     0,          // ReportingTime_Interval
+                     
+                     "",         // Record_Counts_When_Crossing_Times
+                     
+                     "",         // Record_Times_When_Crossing_values
+                     
+                     0,          // File_Type
+                     
+                     "")// File_Name
+        );
+    
+        EvolvixModel__Part part1(1);
+        part1.Count_Global_Current = 100;
+        part1.Part_UserName = "Rabbits";
+        
+        EvolvixModel__Part part2(2);
+        part2.Count_Global_Current = 100;
+        part2.Part_UserName = "Foxes";
+        
+        EvolvixModel__Action Rabbit_Birth_Action;
+        Rabbit_Birth_Action.ActionID = 0;
+        Rabbit_Birth_Action.Law_MathFormula_AdaptedForThisAction = ".1*nCr(Rabbits,1)";
+        
+        EvolvixModel__Action Rabbits_Eaten_Action;
+        Rabbits_Eaten_Action.ActionID = 1;
+        Rabbits_Eaten_Action.Law_MathFormula_AdaptedForThisAction = ".01*nCr(Rabbits,1)*nCr(Foxes,1)";
+        
+        EvolvixModel__Action Foxes_Birth_Action;
+        Foxes_Birth_Action.ActionID = 2;
+        Foxes_Birth_Action.Law_MathFormula_AdaptedForThisAction = ".01*nCr(Rabbits,1)*nCr(Foxes,1)";
+        
+        EvolvixModel__Action Foxes_Die_Action;
+        Foxes_Die_Action.ActionID = 3;
+        Foxes_Die_Action.Law_MathFormula_AdaptedForThisAction = ".1*nCr(Foxes,1)";
+        
+        //we test a positive stoichiometry sign in a different test
+        //link(linkID, actionID, partID, sign, magnitude)
+        EvolvixModel__Link_Action_To_Part link0(0,0,1,1,1);
+        EvolvixModel__Link_Action_To_Part link1(1,1,1,-1,1);
+        EvolvixModel__Link_Action_To_Part link2(2,2,2,1,1);
+        EvolvixModel__Link_Action_To_Part link3(3,3,2,-1,1);
+        
+        Evolvix_Internal_Representation Parsed_Model;
+        Parsed_Model.Parts.insert(part1);
+        Parsed_Model.Parts.insert(part2);
+        
+        Parsed_Model.Actions.insert(Rabbit_Birth_Action);
+        Parsed_Model.Actions.insert(Rabbits_Eaten_Action);
+        Parsed_Model.Actions.insert(Foxes_Birth_Action);
+        Parsed_Model.Actions.insert(Foxes_Die_Action);
+        
+        Parsed_Model.Links_Action_To_Part.insert(link0);
+        Parsed_Model.Links_Action_To_Part.insert(link1);
+        Parsed_Model.Links_Action_To_Part.insert(link2);
+        Parsed_Model.Links_Action_To_Part.insert(link3);
+        
+        SSA_Sim.Initialize(Parsed_Model);
+        SSA_Sim.Set_Time_Stop(20);
+        
+        
+        TSM.Initialize(SSA_Sim, TS_Container);
+    
+        SSA_Sim.Start(TSM);
+}
 /*
  BOOST_AUTO_TEST_CASE(OneAction_OnePart_OneLink) {
      //create your own query here and put it into TSSet
@@ -87,7 +179,7 @@
      SSA_Sim.Start(TSM);
 }
 */
-
+/*
 BOOST_AUTO_TEST_CASE(TenActions_TenParts_ManyLinks) {
     //create your own query here and put it into TSSet
 TS_Container.insert(
@@ -376,6 +468,6 @@ TS_Container.insert(
     
     SSA_Sim.Start(TSM);
 }
- 
+ */
  BOOST_AUTO_TEST_SUITE_END()
  
