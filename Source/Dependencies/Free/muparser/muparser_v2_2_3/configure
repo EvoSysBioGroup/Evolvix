@@ -6658,7 +6658,7 @@ $as_echo "disabled" >&6; }
             DEPSMODE=gcc
             case "${BAKEFILE_HOST}" in
                 *-*-darwin* )
-                                                            DEPSFLAG="-no-cpp-precomp -MMD"
+                                                            DEPSFLAG="-MMD"
                 ;;
                 * )
                     DEPSFLAG="-MMD"

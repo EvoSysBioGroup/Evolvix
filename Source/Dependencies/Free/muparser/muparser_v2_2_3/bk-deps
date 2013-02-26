@@ -6,7 +6,7 @@
 # Permission is given to use this file in any way.
 
 DEPSMODE=gcc
-DEPSFLAG="-no-cpp-precomp -MMD"
+DEPSFLAG="-MMD"
 DEPSDIRBASE=.deps
 
 if test $DEPSMODE = gcc ; then
