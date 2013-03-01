@@ -123,6 +123,8 @@ class Part {
         */
         bool IsLazyUpdated() const;
     
+        void Set_Lazy_Update(const bool);
+    
     private:
         /**A unique ID for the part.
         */

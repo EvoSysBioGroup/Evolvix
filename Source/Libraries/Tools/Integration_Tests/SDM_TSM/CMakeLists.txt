@@ -21,6 +21,6 @@ add_executable(SDM_TSM_Test "./SDM_TSM_Test.cpp")
 
 target_link_libraries(SDM_TSM_Test Sorting_Direct_Method_Library)
 target_link_libraries(SDM_TSM_Test TSM_Library)
-#target_link_libraries(SDM_TSM_Test 
+target_link_libraries(SDM_TSM_Test "${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/Build/libs/libboost_unit_test_framework.a")
 
 target_link_libraries(SDM_TSM_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/lib/libmuparser.a")

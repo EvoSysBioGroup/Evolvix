@@ -209,7 +209,16 @@ function Check_muParser() {
 	
 	[ -z "$muParser_Directory" ] && { Display_Fatal_Error_Message "\n\nCould not find the muParser directory in ${ROOT_DIR}/Source/Dependencies/Free/muparser.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
 	
-	if [ $Clean_Dependencies == true ] || [ ! -f "$muParser_Directory"/lib/libmuparser.a ];
+	Found_muParser_Library=false
+	
+	if [ -f "$muParser_Directory"/Evolvix_Build/lib/libmuparser.a ] || [ -f "$muParser_Directory"/Evolvix_Build/lib/libmuparserd.a ];
+	then
+		Found_muParser_Library=true
+	else
+		Found_muParser_Library=false
+	fi
+	
+	if [ $Clean_Dependencies == true ] || ! $Found_muParser_Library;
 	then
 		printf "%b" "Cleaning and building muParser...\n"
 		
@@ -317,7 +326,7 @@ Get_User_Option_For_Cleaning
 Get_User_Option_For_CMake_Generator
 
 #if an IDE project is generated, then the type of build must be chosen within the IDE editor
-if [ "$Generator_Name" == "Unix Makefiles" ];
+if [ "$Generator_Name" == "Unix Makefiles" ] || [ $Clean_Dependencies == true ];
 then
 	Get_User_Option_For_Type_Of_Build	
 fi
