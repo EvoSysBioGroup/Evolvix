@@ -66,6 +66,10 @@ double Part::Get_Count() const {
     return Count;
 }
 
+void Part::Set_Lazy_Update(bool Lazy_Update_vpar) {
+    LazyUpdate = Lazy_Update_vpar;
+}
+
 void Part::Set_Count_PreviousTimeStep(const double Count_PreviousTimeStep_vpar) {
     Count_PreviousTimeStep = Count_PreviousTimeStep_vpar;
 }

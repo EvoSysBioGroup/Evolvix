@@ -13,7 +13,7 @@ Simulator::Simulator() : Uniform_Random_Number_Generator(MersenneGenerator, Unif
     
     //if we create two or more Simulator objects with a second of each other, then they might have the same seed.  How we handle seeding needs to take into 
     //account how often we create Simulator objects.
-    MersenneGenerator.seed((int)time(0));
+    MersenneGenerator.seed(std::clock());
 }
 
 Simulator::~Simulator() {}
@@ -23,11 +23,15 @@ Simulator::~Simulator() {}
 //not only are they in the correct order, starting with 0, the IDs must not skip numbers
 void Simulator::Initialize(const Evolvix_Internal_Representation& Evolvix_Internal_Representation_rpar) {
     //for each part in the multi-index container, we create and initialize a corresponding SDM Part object
-    boost::shared_ptr<Part> Null_Part_ptr_(new Part);
-    Parts_Container.push_back(Null_Part_ptr_);
     
     Add_Parts(Evolvix_Internal_Representation_rpar.Parts);
     
+    /*Parts_Container[0]->Set_LazyUpdate_RelativeTolerance(.01);
+    Parts_Container[0]->Set_Lazy_Update(true);
+    Parts_Container[0]->Add_DependentAction_ActionID(0);
+    PropensitiesToUpdate_LazyUpdateFlags_Container.resize(1);
+    PropensitiesToUpdate_LazyUpdateFlags_Container.reset();
+    */
     
     //for each action in the multi-index container, we create and initialize a corresponding SDM Action object
     Add_Actions(Evolvix_Internal_Representation_rpar.Actions);
@@ -69,6 +73,9 @@ void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
     double random_temp;    
     size_t temp_swap;
     
+    double Number_Of_Actions = 0;
+    clock_t Start_Time = clock();
+
     while(Time_Current < Time_Stop) {
         TSM_rpar.Report_Requested_Counts(Time_Current);
         
@@ -154,7 +161,11 @@ void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
                 SortedActionIDs_Container[SortedActionIDs_IndexOfNextAction - 1] = temp_swap;
             }
         }
+        
+        ++Number_Of_Actions;
     }
+    
+    std::cout << fixed <<  "Actions per second: " << double(Number_Of_Actions * CLOCKS_PER_SEC / (clock() - Start_Time));
 }
 
 void Simulator::PrepareForPause() {}
@@ -368,6 +379,10 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
             
             Current_PartAffectedID = Actions_Container[Current_ActionID]->Get_PartsAffected()[Current_PartAffected_Index]->Get_PartID();
             
+            if(Parts_Container[Current_PartAffectedID]->IsLazyUpdated()) {
+                continue;
+            }
+            
             //now we find every Action with a link to Current_PartAffectedID
             //we only add the Action to the list of dependent actions if the link's stoichiometry sign is -1 or 0.
             
@@ -384,19 +399,17 @@ void Simulator::Determine_Dependencies(const EvolvixModel__Links_Action_To_Part_
                 First_And_Last_Links_Iterators.first++) {
                 
                 /*check that the possibly dependent action either uses or is modified by the part
-                 If the part is produced, then the action is not dependent (hence we don't add the action if Stoichiometry_Sign == 1
+                 If the part is produced, then the action is not dependent (hence we don't add the action if Stoichiometry_Sign == 0
                  It's ok if the possibly dependent action is the same action we are currently build DependentActions_Immediate_Container for
                  an action is dependent on itself, so it makes sense.  We also check to make sure that the action was not already added to the 
                  vector of dependent actions.
                 */
-                if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 1
-                   && AddedDependentActions_Flags_Container[First_And_Last_Links_Iterators.first->ActionID] == 0) {
+                if(First_And_Last_Links_Iterators.first->Stoichiometry_Sign != 0 && AddedDependentActions_Flags_Container[First_And_Last_Links_Iterators.first->ActionID] == 0) {
                     size_t DependentAction_ActionID = First_And_Last_Links_Iterators.first->ActionID;
                     Actions_Container[Current_ActionID]->Add_DependentAction_ActionID_ImmediateUpdate(DependentAction_ActionID);
                     AddedDependentActions_Flags_Container[DependentAction_ActionID] = 1;
                 }
             }
-        
         }
     }
 }
