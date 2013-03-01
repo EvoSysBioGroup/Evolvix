@@ -23,4 +23,6 @@ target_link_libraries(SDM_TSM_Test Sorting_Direct_Method_Library)
 target_link_libraries(SDM_TSM_Test TSM_Library)
 target_link_libraries(SDM_TSM_Test "${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/Build/libs/libboost_unit_test_framework.a")
 
-target_link_libraries(SDM_TSM_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/lib/libmuparser.a")
+find_library(muParser_Library NAMES libmuparser.a libmuparserd.a PATHS "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/Evolvix_Build/lib")
+
+target_link_libraries(SDM_TSM_Test ${muParser_Library})

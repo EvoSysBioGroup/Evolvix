@@ -83,13 +83,15 @@ void Simulator::Start(TimeSeries_Counts_Manager& TSM_rpar) {
         //Before exiting, the code checks that Total_Propensity is in fact 0 by recalculating it.
         //It is important that it is not 0, because we divide by Total_Propensity within this method.
         //Chose some small number to compare Total_Propensity to just in case round-offs left Total_Propensity near 0 but not at 0.
-        if(Total_Propensity <= 0) {
+        if(Total_Propensity <= .001) {
             Total_Propensity = 0;
             for(size_t i = 0; i < Actions_Container.size(); i++) {
                 Total_Propensity += Actions_Container[i]->Get_Current_Propensity();
             }
             if(Total_Propensity == 0) {
-                return;
+                Time_Current = Time_Stop;
+                TSM_rpar.Report_Requested_Counts(Time_Current);
+                break;
             }
         }
         
