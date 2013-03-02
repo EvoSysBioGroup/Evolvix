@@ -191,10 +191,17 @@ function Check_Boost_Test() {
 		#the default build type is debug, so if Build_Type is not defined then we go with debug
 		if [ "$Build_Type" == "Release" ]
 		then
-			"$Boost_Directory"/bjam --libdir="$Boost_Directory"/Build/libs variant=release link=static install
+			"$Boost_Directory"/bjam --libdir="$Boost_Directory"/Build/libs variant=release link=static	
 		else
-			"$Boost_Directory"/bjam --libdir="$Boost_Directory"/Build/libs variant=debug link=static install
+			"$Boost_Directory"/bjam --libdir="$Boost_Directory"/Build/libs variant=debug link=static
 		fi
+		
+		mkdir -p "$Boost_Directory"/Build/libs
+		
+		for File_Name in $(find "$Boost_Directory"/bin.v2/libs/test/build -type f -name "libboost*")
+		do
+			cp "$File_Name" "$Boost_Directory"/Build/libs 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nFailed to copy the boost test libraries from ${Boost_Directory}/libs/test/build to ${Boost_Directory}/Build/libs/.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		done
 		
 		printf "%b" "\n-----------------------------------------------------------------\n\n"
 	fi
@@ -337,7 +344,7 @@ Check_muParser
 
 Check_ANTLR
 
-Run_CMake
+#Run_CMake
 
 if [ -s "$ROOT_DIR"/Build/Error_Log.txt ]
 then
