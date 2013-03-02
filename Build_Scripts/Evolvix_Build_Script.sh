@@ -344,7 +344,7 @@ Check_muParser
 
 Check_ANTLR
 
-#Run_CMake
+Run_CMake
 
 if [ -s "$ROOT_DIR"/Build/Error_Log.txt ]
 then
