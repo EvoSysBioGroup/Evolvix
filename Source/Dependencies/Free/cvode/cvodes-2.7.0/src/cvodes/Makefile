@@ -20,9 +20,9 @@ SHELL = /bin/sh
 
 srcdir       = .
 builddir     = .
-abs_builddir = /Users/iratxo/Evolvix-working/Source/Dependencies/Free/CVODE/cvodes-2.7.0/src/cvodes
+abs_builddir = /Users/iratxo/Evolvix-working/Source/Dependencies/Free/cvode/cvodes-2.7.0/src/cvodes
 top_builddir = ../../
-prefix       = /Users/iratxo/Evolvix-working/Build_Scripts/../Source/Dependencies/Free/CVODE/cvodes-2.7.0/install
+prefix       = /Users/iratxo/Evolvix-working/Source/Dependencies/Free/cvode/cvodes-2.7.0/install
 exec_prefix  = ${prefix}
 includedir   = ${prefix}/include
 libdir       = ${exec_prefix}/lib

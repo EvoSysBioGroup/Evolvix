@@ -9,7 +9,8 @@
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_IDAS/ODE_IDAS.h"
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include <boost/test/included/unit_test.hpp>
-
+#include <vector>
+#include <string>
 struct ODE_IDAS_Test_Fixture {
 public:
     ODE_IDAS_Test_Fixture() {}
@@ -17,7 +18,7 @@ public:
     ~ODE_IDAS_Test_Fixture() {}
 
     Evolvix_Internal_Representation Parsed_model;
-    ODE_IDAS CVODES_solver;
+    ODE_IDAS IDAS_solver;
     TS_set TS_Container;
     TimeSeries_Counts_Manager TSM;
     
@@ -27,8 +28,8 @@ public:
     double Relative_Tolerance;               // scalar relative tolerance
     double Initial_Time;                     // Initial Time
     double Time_Stop;                        // Stop Time
-    int Solver;                              // Type of Solver represented by an integer
-    bool DAE;                                // IDAS = true or CVODES = false
+    std::vector<std::string> muVariables;
+    std::vector<std::string> muEquations;
 };
 
 BOOST_FIXTURE_TEST_SUITE(ODE_IDAS_Test_Suite, ODE_IDAS_Test_Fixture)
@@ -39,14 +40,28 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
     Initial_Counts.push_back(1.0);
     Initial_Counts.push_back(0.0);
     Initial_Counts.push_back(1.0);
+    Initial_Counts.push_back(-0.04);
+    Initial_Counts.push_back(0.04);
+    Initial_Counts.push_back(0.0);
+    
     Absolute_Tolerance.push_back(1.0e-8);
     Absolute_Tolerance.push_back(1.0e-14);
     Absolute_Tolerance.push_back(1.0e-6);
     Relative_Tolerance = 1.0e-4;
     Initial_Time = 0.0;
     Time_Stop = 1.e6;
-    Solver = 5;
-    DAE = false;
+    
+    muVariables.push_back("ya1");
+    muVariables.push_back("ya2");
+    muVariables.push_back("ya3");
+    muVariables.push_back("yd1");
+    muVariables.push_back("yd2");
+    muVariables.push_back("yd3");
+    
+    muEquations.push_back("- yd1 - 0.04*ya1 + 1.0e4*ya2*ya3");
+    muEquations.push_back("- yd2 + 0.04*ya1 - 1.0e4*ya2*ya3 - 3.0e7*ya2*ya2");
+    muEquations.push_back("- yd3 + 3.0e7*ya2*ya2");
+    muEquations.push_back("ya1 + ya2 + ya3 - 1");
     
     ODE_Input_Index Input_container(
                     NumberOfEquations,
@@ -55,11 +70,11 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
                     Relative_Tolerance,
                     Initial_Time,
                     Time_Stop,
-                    Solver,
-                    DAE
+                    muVariables,
+                    muEquations
     );
     
-    TS_Container.insert(
+    TS_Container.push_back(
     TimeSeries_input(
          1,          // Part_ID
                      
@@ -96,7 +111,7 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
          "")// File_Name
 );
     
-        TS_Container.insert(
+        TS_Container.push_back(
     TimeSeries_input(
          2,          // Part_ID
                      
@@ -132,7 +147,7 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
          
          "")// File_Name
                             
-);    TS_Container.insert(
+);    TS_Container.push_back(
     TimeSeries_input(
          3,          // Part_ID
                      
@@ -170,9 +185,9 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
 );
     
     
-    CVODES_solver.Initialize(Input_container);
-    TSM.Initialize(CVODES_solver, TS_Container);
-    CVODES_solver.Start(TSM);
+    IDAS_solver.Initialize(Input_container);
+    TSM.Initialize(IDAS_solver, TS_Container);
+    IDAS_solver.Start(TSM);
     
 }
 

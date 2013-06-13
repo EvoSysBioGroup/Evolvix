@@ -1,39 +1,62 @@
-/* 
- * File:   ODE_IDAS.h
- * Author: Iratxo Flores-Lorca
+/*
+ * File:  ODE_IDAS.h
+ * Author(s): Iratxo Flores-Lorca <floreslorca@wisc.edu>
+ * Created on 01/08/2013
  *
- * Created on Jan 8, 2013, 12:22 PM
+ ************************
+ *
+ * Copyright (c) 2013, University of Wisconsin System Board of Regents
+ * All rights reserved.
+ *
+ ************************
+ *
+ * Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+ * Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+ * Neither the name of University of Wisconsin-Madison nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ ************************
+ *
+ * ToDo: Optimization of the muParser-related Objects
+ *
+ ************************
+ *
+ * Description: Use IDAS Sundials Solver to solve ODES
+ *
+ ************
  */
 
-/** ODE_IDAS is a derived class of ModelAnalyzer_abstract and it implements the DENSE solver from the SUNDIALS package CVODE. This is a solver for Ordinary differential Equations (ODE).
- @sa ModelAnalyzer_abstract
- */
 
 #ifndef ODEIDAS_H
 #define	ODEIDAS_H
 
 #include <vector>
 #include <fstream>
+#include <algorithm> 
 #include <stdio.h>
-#define Data_Container(v,i)    NV_Ith_S(v,i-1)
+#include "muParser.h"
+
+#define Data_container(v,i)    NV_Ith_S(v,i-1)
 
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_Input_Index.cpp"
 
-#include <idas/idas.h>             /* prototypes for CVODESfcts. and consts. */
-#include <idas/idas_dense.h>       /* prototype for CVDense */
-#include <idas/idas_band.h>       /* prototype for CVBand */
-#include <idas/idas_spbcgs.h>       /* prototype for CV */
-#include <idas/idas_spgmr.h>       /* prototype for CVDense */
-#include <idas/idas_sptfqmr.h>       /* prototype for CVDense */
+#include <IDAS/IDAS.h>             /* prototypes for IDASfcts. and consts. */
+#include <IDAS/IDAS_dense.h>       /* prototype for IDADense */
 
 #include <nvector/nvector_serial.h>  /* serial N_Vector types, functions, and macros */
 #include <sundials/sundials_dense.h> /* definitions DlsMat and DENSE_ELEM */
 #include <sundials/sundials_types.h> /* definition of type realtype */
 #include <sundials/sundials_math.h>  /* definition of ABS */
 
+
 class ModelAnalyzer_abstract;
 
+/** ODE_IDAS is a derived class of ModelAnalyzer_abstract and it implements the DENSE solver from the SUNDIALS package CVODE. This is a solver for Ordinary differential Equations (ODE).
+ @sa ModelAnalyzer_abstract
+ */
 class ODE_IDAS: public ModelAnalyzer_abstract {
 public:
     /** The constructor sets all of the data members to their default values.  The actual work of initializing all of the data members to their proper values is done by Initialize().
@@ -146,16 +169,20 @@ private:
      */
     double Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a,
             double NextPoint_b, double LastPoint_b);
+
+    /** Contains pointers to all of the current counts of the differential values. N_Vector is a container designed by Sundials and its used by the package to store data
+     */
+    N_Vector DifferentialVariables;
     
     /** Contains pointers to all of the current counts of the Parts. N_Vector is a container designed by Sundials and its used by the package to store data
-        @sa ODE_IDAS::SetOfCounts_PreviousTimeStep
+        @sa ODE_IDAS::AlgebraicVariables_PreviousTimeStep
      */
-    N_Vector SetOfCounts;
+    N_Vector AlgebraicVariables;
     
     /** Contains pointers to all of the counts of the previous step of the Parts. N_Vector is a container designed by Sundials and its used by the package to store data
-        @sa ODE_IDAS::SetOfCounts
+        @sa ODE_IDAS::AlgebraicVariables
      */
-    N_Vector SetOfCounts_PreviousTimeStep;
+    N_Vector AlgebraicVariables_PreviousTimeStep;
     
     /** Stores the user-specified Absolute tolerances for the analysis. This is an input required by the solver to generate data that affects a specific part. There is a value for each part in the system. N_Vector is a container designed by Sundials and its used by the package to store data
 
@@ -194,45 +221,43 @@ private:
      */
     realtype Time_Global_LastTimeStep;
     
-    /** This is a pointer to a memory block where the CVODES operations are done and the data is stored
+    /** This is a pointer to a memory block where the IDAS operations are done and the data is stored
      */
     void *ida_mem;
     
-    /** This integer is used to return a value that gives information about a CVODES function. Its used to determine if the CVODES method did what is supposed to and if not it gives information of what went wrong according to the value it returns.
+    /** This integer is used to return a value that gives information about a IDAS function. Its used to determine if the IDAS method did what is supposed to and if not it gives information of what went wrong according to the value it returns.
      */
-    int IDA_status;
+    int ida_status;
     
     /** Stores the number of equations of the system.
      */
     int NumberOfEquations;
     
-    /** Stores the upper half-bandwidth of the problem Jacobian (or of the approximation of it).
-     */
-    int Upper_Band;
     
-    /** Stores the lower half-bandwidth of the problem Jacobian (or of the approximation of it)..
+    /** Contains all the equations of the system. Its used as an input to initiate IDAS (IDAInit). It returns an integer with value 0.
      */
-    int Lower_Band;
-    
-    /** Stores the type of CVODES solver that will be used.
-     */
-    int Solver_type;
-    
-    /** Contains all the equations of the system. Its used as an input to initiate CVODE (CVodeInit). It returns an integer with value 0.
-     */
-    static int Function_Converted(realtype t, N_Vector y, N_Vector ydot, void *user_data);
+    static int Function_Converted(realtype t, N_Vector Algebraic, N_Vector Differential, N_Vector Residual, void *user_data);
 
-    /** Selects the Solver that will be used by CVODES. These are the options
-     1 = CVDense
-     2 = CVBand
-     3 = CVSpbcg
-     4 = CVSpgmr
-     5 = CVSptfqmr
-     
-     @sa ODE_IDAS::Time_Global_Current
+    /** The variables and Equations stored in the IDAS data structures are linked with muParser
      */
-    int IDASolver(int Solver_type_vpar);
+    void Function_Initialization();
+    
+    /** A muParser object that contains the mapping between equations and variables in the system, this are evaluated and return a double by doing the calcuation from the equation and its current values
+     */
+    std::vector<mu::Parser> muExpression;
+    
+    /** Set of values that muparser assigns to the variables in the muExpressions
+     */
+    std::vector<double> muValues;
+    
+    /** Strings of the identifiers of the Variables in the Equations
+     */
+    std::vector<std::string> muVariables;
+    
+    /** Strings of the System of Equations
+     */
+    std::vector<std::string> muEquations;
 };
 
-#endif	/* ODEIDAS_H */
+#endif	/* ODECVODEDENSE_H */
 

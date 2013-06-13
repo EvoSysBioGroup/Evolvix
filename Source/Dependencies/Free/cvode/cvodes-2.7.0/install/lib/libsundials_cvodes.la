@@ -32,4 +32,4 @@ dlopen=''
 dlpreopen=''
 
 # Directory that this library needs to be installed in:
-libdir='/Users/iratxo/Evolvix-working/Build_Scripts/../Source/Dependencies/Free/CVODE/cvodes-2.7.0/install/lib'
+libdir='/Users/iratxo/Evolvix-working/Source/Dependencies/Free/cvode/cvodes-2.7.0/install/lib'

@@ -6,6 +6,7 @@
  */
 
 #include <vector>
+#include <string>
 #if !defined(NDEBUG)
 #define INDEX
 #endif
@@ -18,21 +19,18 @@ struct ODE_Input_Index {
     double Relative_Tolerance;               // scalar relative tolerance
     double Initial_Time;                     // Initial Time
     double Time_Stop;                        // Stop Time
-    int Solver;                              // CVODES Solver
-    bool DAE;                                // IDAS = true or CVODES = false
-    
-    
-    
+    std::vector<std::string> muVariables;
+    std::vector<std::string> muEquations;
     
     ODE_Input_Index(
-                     size_t NumberOfEquations_vpar,
-                     std::vector<double> Initial_Counts_vpar,      
-                     std::vector<double> Absolute_Tolerance_vpar,  
-                     double Relative_Tolerance_vpar,               
-                     double Initial_Time_vpar,                     
-                     double Time_Stop_vpar,
-                     int Solver_vpar,
-                     bool DAE_vpar
+                    size_t NumberOfEquations_vpar,
+                    std::vector<double> Initial_Counts_vpar,
+                    std::vector<double> Absolute_Tolerance_vpar,
+                    double Relative_Tolerance_vpar,
+                    double Initial_Time_vpar,
+                    double Time_Stop_vpar,
+                    std::vector<std::string> muVariables_rpar,
+                    std::vector<std::string> muEquations_rpar
             ) 
     :
         NumberOfEquations (NumberOfEquations_vpar),
@@ -41,8 +39,8 @@ struct ODE_Input_Index {
         Relative_Tolerance (Relative_Tolerance_vpar),
         Initial_Time (Initial_Time_vpar),
         Time_Stop (Time_Stop_vpar),
-        Solver (Solver_vpar),
-        DAE (DAE_vpar)
+        muVariables(muVariables_rpar),
+        muEquations(muEquations_rpar)
     {
     }
 };

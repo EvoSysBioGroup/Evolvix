@@ -7,7 +7,7 @@
 //
 
 /**
- ModelAnalyzer_abstract is the base class of all the results generators.  It establishes the basic functionallity expected and required of specific results generators (e.g. the sorting direct method and CVODES).  The specific results generators must override every method of this class.
+ ModelAnalyzer_abstract is the base class of all the results generators.  It establishes the basic functionallity expected and required of specific results generators (e.g. the sorting direct method and IDAS).  The specific results generators must override every method of this class.
 */
 
 #ifndef ModelAnalyzer_abstract_h

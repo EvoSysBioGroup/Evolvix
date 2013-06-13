@@ -22,6 +22,6 @@ add_executable(ODE_CVODES_Test "./ODE_CVODES_Test.cpp")
 
 target_link_libraries(ODE_CVODES_Test ODE_CVODES_Library)
 target_link_libraries(ODE_CVODES_Test TSM_Library)
-target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/lib/libmuparser.a")
+target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/Evolvix_Build/lib/libmuparser.a")
 target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/cvodes-2.7.0/install/lib/libsundials_cvodes.a")
 target_link_libraries(ODE_CVODES_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/cvodes-2.7.0/install/lib/libsundials_nvecserial.a")

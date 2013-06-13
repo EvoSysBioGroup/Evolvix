@@ -22,6 +22,6 @@ add_executable(ODE_IDAS_Test "./ODE_IDAS_Test.cpp")
 
 target_link_libraries(ODE_IDAS_Test ODE_IDAS_Library)
 target_link_libraries(ODE_IDAS_Test TSM_Library)
-target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/lib/libmuparser.a")
+target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/Evolvix_build/lib/libmuparser.a")
 target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/install/lib/libsundials_idas.a")
 target_link_libraries(ODE_IDAS_Test "${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/install/lib/libsundials_nvecserial.a")

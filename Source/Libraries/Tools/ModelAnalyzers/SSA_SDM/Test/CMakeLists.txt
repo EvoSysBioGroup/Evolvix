@@ -22,6 +22,6 @@ add_executable(SDM_Test "./SDM_Test.cpp")
 target_link_libraries(SDM_Test Sorting_Direct_Method_Library)
 target_link_libraries(SDM_Test TSM_Library)
 
-find_library(muParser_Library NAMES libmuparser.a libmuparserd.a PATHS "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/Evolvix_Build/libs/")
+find_library(muParser_Library NAMES libmuparser.a libmuparserd.a PATHS "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/Evolvix_Build/lib/")
 
 target_link_libraries(SDM_Test muParser_Library)

@@ -16,17 +16,10 @@ TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
 void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, TS_set& TS_rpar) {
-    TS_list = std::auto_ptr<TS_set> (&TS_rpar);
-    Model_ref = std::auto_ptr<ModelAnalyzer_abstract> (&Model_rpar);
-    
-    for (TS_set::iterator TimeSeries_input_rpar = TS_list->begin();
-         TimeSeries_input_rpar != TS_list->end();
-         TimeSeries_input_rpar++) {
+    Model_ref = &Model_rpar;
+
+    for (TS_set::iterator it = TS_rpar.begin(); it != TS_rpar.end(); it++) {
         
-        TS_Inactive_queue.push(make_pair(TimeSeries_input_rpar->StartTime, TS_ptr(&*TimeSeries_input_rpar)));
-    }
-    
-    /*
      switch (it->TS_type) {
      case 0:
      TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(it->Part_ID, it->TS_ID,
@@ -53,7 +46,7 @@ void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, T
      *TS_container(TS_Files.back()).get() << "Time" << "\t" << it->Part_UserName << std::endl;
      
      }
-     */
+
 }
 
 void TimeSeries_Counts_Manager::Report_Requested_Counts(const double& Time_Global_Current_rpar) {

@@ -9,7 +9,8 @@
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_CVODES/ODE_CVODES.h"
 #include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
 #include <boost/test/included/unit_test.hpp>
-
+#include <vector>
+#include <string>
 struct ODE_CVODES_Test_Fixture {
 public:
     ODE_CVODES_Test_Fixture() {}
@@ -27,8 +28,8 @@ public:
     double Relative_Tolerance;               // scalar relative tolerance
     double Initial_Time;                     // Initial Time
     double Time_Stop;                        // Stop Time
-    int Solver;                              // Type of Solver represented by an integer
-    bool DAE;                                // IDAS = true or CVODES = false
+    std::vector<std::string> muVariables;
+    std::vector<std::string> muEquations;
 };
 
 BOOST_FIXTURE_TEST_SUITE(ODE_CVODES_Test_Suite, ODE_CVODES_Test_Fixture)
@@ -45,8 +46,14 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
     Relative_Tolerance = 1.0e-4;
     Initial_Time = 0.0;
     Time_Stop = 1.e6;
-    Solver = 5;
-    DAE = false;
+    
+    muVariables.push_back("y1");
+    muVariables.push_back("y2");
+    muVariables.push_back("y3");
+    
+    muEquations.push_back("-0.04*y1 + 1.0e4*y2*y3");
+    muEquations.push_back("0.04*y1 - 1.0e4*y2*y3 - 3.0e7*y2*y2");
+    muEquations.push_back("3.0e7*y2*y2");
     
     ODE_Input_Index Input_container(
                     NumberOfEquations,
@@ -55,11 +62,11 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
                     Relative_Tolerance,
                     Initial_Time,
                     Time_Stop,
-                    Solver,
-                    DAE
+                    muVariables,
+                    muEquations
     );
     
-    TS_Container.insert(
+    TS_Container.push_back(
     TimeSeries_input(
          1,          // Part_ID
                      
@@ -96,7 +103,7 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
          "")// File_Name
 );
     
-        TS_Container.insert(
+        TS_Container.push_back(
     TimeSeries_input(
          2,          // Part_ID
                      
@@ -132,7 +139,7 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
          
          "")// File_Name
                             
-);    TS_Container.insert(
+);    TS_Container.push_back(
     TimeSeries_input(
          3,          // Part_ID
                      

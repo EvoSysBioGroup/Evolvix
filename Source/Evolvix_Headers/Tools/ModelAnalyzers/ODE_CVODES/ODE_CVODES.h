@@ -5,7 +5,7 @@
  * Created on Jan 8, 2013, 12:22 PM
  */
 
-/** ODE_CVODES is a derived class of ModelAnalyzer_abstract and it implements the DENSE solver from the SUNDIALS package CVODE. This is a solver for Ordinary differential Equations (ODE).
+/** ODE_CVODES is a derived class of ModelAnalyzer_abstract and it implements the DENSE solver from the SUNDIALS package IDA. This is a solver for Ordinary differential Equations (ODE).
  @sa ModelAnalyzer_abstract
  */
 
@@ -14,26 +14,26 @@
 
 #include <vector>
 #include <fstream>
+#include <algorithm> 
+
 #include <stdio.h>
+#include "muParser.h"
+
 #define Data_container(v,i)    NV_Ith_S(v,i-1)
 
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_Input_Index.cpp"
 
 #include <cvodes/cvodes.h>             /* prototypes for CVODESfcts. and consts. */
-#include <cvodes/cvodes_dense.h>       /* prototype for CVDense */
-#include <cvodes/cvodes_band.h>       /* prototype for CVBand */
-#include <cvodes/cvodes_spbcgs.h>       /* prototype for CV */
-#include <cvodes/cvodes_spgmr.h>       /* prototype for CVDense */
-#include <cvodes/cvodes_sptfqmr.h>       /* prototype for CVDense */
+#include <cvodes/cvodes_dense.h>       /* prototype for CVODESDense */
 
 #include <nvector/nvector_serial.h>  /* serial N_Vector types, functions, and macros */
 #include <sundials/sundials_dense.h> /* definitions DlsMat and DENSE_ELEM */
 #include <sundials/sundials_types.h> /* definition of type realtype */
 #include <sundials/sundials_math.h>  /* definition of ABS */
 
-class ModelAnalyzer_abstract;
 
+class ModelAnalyzer_abstract;
 class ODE_CVODES: public ModelAnalyzer_abstract {
 public:
     /** The constructor sets all of the data members to their default values.  The actual work of initializing all of the data members to their proper values is done by Initialize().
@@ -206,33 +206,31 @@ private:
      */
     int NumberOfEquations;
     
-    /** Stores the upper half-bandwidth of the problem Jacobian (or of the approximation of it).
-     */
-    int Upper_Band;
     
-    /** Stores the lower half-bandwidth of the problem Jacobian (or of the approximation of it)..
-     */
-    int Lower_Band;
-    
-    /** Stores the type of CVODES solver that will be used.
-     */
-    int Solver_type;
-    
-    /** Contains all the equations of the system. Its used as an input to initiate CVODE (CVodeInit). It returns an integer with value 0.
+    /** Contains all the equations of the system. Its used as an input to initiate CVODES (CVodeInit). It returns an integer with value 0.
      */
     static int Function_Converted(realtype t, N_Vector y, N_Vector ydot, void *user_data);
 
-    /** Selects the Solver that will be used by CVODES. These are the options
-     1 = CVDense
-     2 = CVBand
-     3 = CVSpbcg
-     4 = CVSpgmr
-     5 = CVSptfqmr
-     
-     @sa ODE_CVODES::Time_Global_Current
+    /** The variables and Equations stored in the CVODES data structures are linked with muParser
      */
-    int CVodeSolver(int Solver_type_vpar);
+    void Function_Initialization();
+    
+    /** A muParser object that contains the mapping between equations and variables in the system, this are evaluated and return a double by doing the calcuation from the equation and its current values
+     */
+    std::vector<mu::Parser> muExpression;
+    
+    /** Set of values that muparser assigns to the variables in the muExpressions
+     */
+    std::vector<double> muValues;
+    
+    /** Strings of the identifiers of the Variables in the Equations
+     */
+    std::vector<std::string> muVariables;
+    
+    /** Strings of the System of Equations
+     */
+    std::vector<std::string> muEquations;
 };
 
-#endif	/* ODECVODEDENSE_H */
+#endif	/* ODECVODES_H */
 

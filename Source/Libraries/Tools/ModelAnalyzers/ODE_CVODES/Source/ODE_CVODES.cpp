@@ -6,6 +6,8 @@
  */
 
 #include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_CVODES/ODE_CVODES.h"
+#include "muParser.h"
+
 
 ODE_CVODES::ODE_CVODES() {
     SetOfCounts = NULL;
@@ -24,34 +26,43 @@ void ODE_CVODES::Initialize(const ODE_Input_Index& Input_rpar) {
     RelativeTolerance = Input_rpar.Relative_Tolerance;
     Initial_Time = Input_rpar.Initial_Time;
     Time_Stop = Input_rpar.Time_Stop;
-    Solver_type = Input_rpar.Solver;
+    muVariables = Input_rpar.muVariables;
+    muEquations = Input_rpar.muEquations;
+    muExpression.resize(muEquations.size());
+    muValues.resize(muVariables.size());
     
     for(std::vector<int>::size_type i = 0; i != Input_rpar.Initial_Counts.size(); i++) {
         Data_container(SetOfCounts,i+1) = Input_rpar.Initial_Counts[i];
+        muValues[i] = Data_container(SetOfCounts,i+1);
     }
     
     for(std::vector<int>::size_type i = 0; i != Input_rpar.Absolute_Tolerance.size(); i++) {
         Data_container(SetOfAbsoluteTolerances,i+1) = Input_rpar.Absolute_Tolerance[i];
     }
     
+    Function_Initialization();
+    
+    
     /* Call CVodeCreate to create the solver memory and specify the
      * Backward Differentiation Formula and the use of a Newton iteration */
     cvode_mem = CVodeCreate(CV_BDF, CV_NEWTON);
     
+    /* Gives a reference to the Object so the static Function "Function_Converted" can have access to the class member data structures required to parse the equations */
+    CVODE_status= CVodeSetUserData(cvode_mem, this);
+    
     /* Call CVodeInit to initialize the integrator memory and specify the
      * user's right hand side function in y'=f(t,y), the inital time T0, and
      * the initial dependent variable vector y. */
-   CVODE_status= CVodeInit(cvode_mem, Function_Converted, Initial_Time, SetOfCounts);
-    
+    CVODE_status= CVodeInit(cvode_mem, Function_Converted, Initial_Time, SetOfCounts);
     /* Call CVodeSVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
-   CVODE_status= CVodeSVtolerances(cvode_mem, RelativeTolerance, SetOfAbsoluteTolerances);
+    CVODE_status= CVodeSVtolerances(cvode_mem, RelativeTolerance, SetOfAbsoluteTolerances);
     
     /* Call CVDense to specify the CVDENSE dense linear solver */
-    CVODE_status= CVodeSolver(Solver_type);
+    CVODE_status= CVDense(cvode_mem, NumberOfEquations);
     
     /* Call CVodeSetStopTime to specify the Time_Stop */
-   CVODE_status= CVodeSetStopTime(cvode_mem, Time_Stop);
+    CVODE_status= CVodeSetStopTime(cvode_mem, Time_Stop);
 }
 
 double ODE_CVODES::Get_Part_Count(const size_t Part_ID_vpar) const {
@@ -76,7 +87,9 @@ void ODE_CVODES::Start(TimeSeries_Counts_Manager& TSM_rpar){
         }
     
        CVODE_status= CVode(cvode_mem, Initial_Time, SetOfCounts, &Time_Global_Current, CV_ONE_STEP);
+
         TSM_rpar.Report_Requested_Counts(Time_Global_Current);
+        
         
         if (CVODE_status == CV_TSTOP_RETURN) {
             break;
@@ -119,46 +132,41 @@ double ODE_CVODES::Interpolate(double KnownLimit_a, double NextPoint_a, double L
     return PointInLimit_b;
 }
 
- int ODE_CVODES::Function_Converted(realtype t, N_Vector y, N_Vector ydot, void *user_data)
+void ODE_CVODES::Function_Initialization()
 {
-    realtype y1, y2, y3, yd1, yd3;
+
+    try {
+
+        for (size_t i = 0; i < NumberOfEquations; i++){
+            for (size_t j = 0; j < NumberOfEquations; j++){
+                muExpression[i].DefineVar(muVariables[j], &muValues[j]);
+            }
+            muExpression[i].SetExpr(muEquations[i]);
+        }
     
-    y1 = Data_container(y,1);
-    y2 = Data_container(y,2);
-    y3 = Data_container(y,3);
+    } catch (mu::Parser::exception_type &e)
     
-    yd1 = Data_container(ydot,1) = RCONST(-0.04)*y1 + RCONST(1.0e4)*y2*y3;
-    yd3 = Data_container(ydot,3) = RCONST(3.0e7)*y2*y2;
-    Data_container(ydot,2) = -yd1 - yd3;
-    
-    return(0);
+    {
+        std::cout << e.GetMsg() << std::endl;
+    }
 }
 
-int ODE_CVODES::CVodeSolver(int Solver_type_vpar)
+ int ODE_CVODES::Function_Converted(realtype t, N_Vector SetOfCounts, N_Vector ydot, void *user_data)
 {
-    int Solver = 0;
-    switch (Solver_type_vpar){
-        case 1:
-            Solver = (CVDense(cvode_mem, NumberOfEquations));
-            break;
-            
-        case 2:
-            Upper_Band = NumberOfEquations-1; /* Must be less than the Number of Equations */
-            Lower_Band = NumberOfEquations-1; /* Must be less than the Number of Equations. Bands can not be both 0 simultaneously */
-            Solver = (CVBand(cvode_mem , NumberOfEquations, Upper_Band, Lower_Band));
-            break;
-            
-        case 3:
-            Solver = (CVSpbcg(cvode_mem, PREC_NONE, 0));
-            break;
-            
-        case 4:
-            Solver = (CVSpgmr(cvode_mem, PREC_NONE, 0));
-            break;
-            
-        case 5:
-            Solver = (CVSptfqmr(cvode_mem, PREC_NONE, 0));
-            break;
+    ODE_CVODES* Solver_ref = reinterpret_cast<ODE_CVODES*>(user_data);
+    for (size_t i = 0; i < Solver_ref->NumberOfEquations; i++){
+        Solver_ref->muValues[i] = Data_container(SetOfCounts,i+1);
     }
-    return Solver;
+    try {
+        for (size_t i = 0; i < Solver_ref->NumberOfEquations; i++){
+            Data_container(ydot,i+1) = Solver_ref->muExpression[i].Eval();
+        }
+    }
+    
+    catch (mu::Parser::exception_type &e)
+    {
+        std::cout << e.GetMsg() << std::endl;
+    }
+
+    return(0);
 }
