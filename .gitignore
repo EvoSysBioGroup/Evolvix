@@ -12,5 +12,5 @@ Source/Dependencies/Free/boost/boost_1_52_0/b2
 
 
 Source/Dependencies/Free/muparser/muparser_v2_2_3/Evolvix_Build/*
-
+Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_Build/*
 Source/Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/antlr3config.h
