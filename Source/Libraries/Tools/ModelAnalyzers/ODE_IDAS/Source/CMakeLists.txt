@@ -9,7 +9,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 #Include all the headers
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/CVODE/idas-1.1.0/install/include/")
+include_directories("${ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")
 include_directories("${ROOT_DIR}/Source/")
 
 

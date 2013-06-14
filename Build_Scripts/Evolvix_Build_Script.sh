@@ -249,6 +249,43 @@ function Check_muParser() {
 	fi	
 }
 
+
+function Check_IDAS(){
+    #before we look for the sundials directory, make sure the directory where the sundials directory should be actually exists
+    [ -d "${ROOT_DIR}"/Source/Dependencies/Free/sundials ] || { Display_Fatal_Error_Message "\n\nCould not find directory ${ROOT_DIR}/Source/Dependencies/Free/sundials Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+
+    #find the right idas directory
+    local IDAS_Directory=$(find "$ROOT_DIR"/Source/Dependencies/Free/sundials -type d -name "idas-*" -maxdepth 1)
+
+    [ -z "$IDAS_Directory" ] && { Display_Fatal_Error_Message "\n\nCould not find the IDAS directory in ${ROOT_DIR}/Source/Dependencies/Free/sundials.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+
+    Found_IDAS_Library=false
+
+    if [ -f "$IDAS_Directory"/Evolvix_Build/lib/libsundials_idas.a ] || [ -f "$IDAS_Directory"/Evolvix_Build/lib/libsundials_nvecserial.a ];
+    then
+    Found_IDAS_Library=true
+    else
+    Found_IDAS_Library=false
+    fi
+
+    if [ $Clean_Dependencies == true ] || ! $Found_IDAS_Library;
+    then
+    printf "%b" "Cleaning and building IDAS...\n"
+
+    rm -rf "$IDAS_Directory"/Evolvix_Build 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\n Failed to remove the Evolvix_Build directory in ${IDAS_Directory}.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+
+    mkdir "$IDAS_Directory"/Evolvix_Build 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\n Failed to create a build directory in ${IDAS_Directory}.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+
+    cd "$IDAS_Directory"/Evolvix_Build 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nCould not find the Evolvix_Build directory in ${IDAS_Directory}.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+
+    ../configure --prefix="$IDAS_Directory"/Evolvix_Build 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nFailed to run ${IDAS_Directory}/configure.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+
+    make 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nFailed to run make in ${IDAS_Directory}.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    make install
+    printf "%b" "\n-----------------------------------------------------------------\n\n"
+    fi
+}
+
 function Check_ANTLR() {
 	#before we look for the ANTLR directory, make sure the directory where the ANTLR directory should be actually exists
 	[ -d "${ROOT_DIR}"/Source/Dependencies/Free/ANTLR_C_Library ] || { Display_Fatal_Error_Message "\n\nCould not find the directory ${ROOT_DIR}/Source/Dependencies/Free/ANTLR_C_Library.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
@@ -341,6 +378,8 @@ fi
 Check_Boost_Test
 
 Check_muParser
+
+Check_IDAS
 
 Check_ANTLR
 
