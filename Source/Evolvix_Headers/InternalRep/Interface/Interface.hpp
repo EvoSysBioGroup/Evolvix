@@ -1,10 +1,145 @@
+///
+///  @file  Evolvix::InternalRep::Interface::Interface.hpp
+///
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement
+///  as described at http://evolvix.org/intro/legal
+///
+///  The license chosen for this file is the BSD-3-Clause
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///
+///  Copyright (c) 2013-06-17  Authors and contributors as listed in the corresponding
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification,
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice,
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice,
+///     this list of conditions and the following disclaimer in the documentation
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor
+///     the names of other contributors to the project may be used to endorse or promote
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+
+///  @todo      Provide an implementation for all these functions
+///  @bug       Not working yet
+
+////////////////////////////////////////////////////////////////////////////////
+
+///  @brief     Interface between ModelAnalyzers and InternalRepresentation in ProtoBuff
+
+///  @details   Interface as defined by functions used by ModelAnalyzers to extract
+///             Task, Query and Model data from the Protocol Buffers Internal Representation
+///             in order to construct the model in the ModelAnalyzer specific representation
+///             that is best used for the specific analysis task by the given analyzer.
+///
+///             Design principles for the Interface:
+///
+///             1. Avoid returning structs to keep the interface flexible:
+///                Define a new function for each elementary data type that needs to be returned.
+///                This simplifies any extensions that might come later.
+///
+///             2. Keep the interface stateless:
+///                The code calling the interface is responsible for storing the position
+///                in the internal representation when looping over collections.
+///                This simplifies any parallelization that might come later.
+///
+///             Recurring patterns in constructing the Interface:
+///
+///             Besides providing access to single elementary values (e.g. Time_Initial for
+///             a Simulation) the interface provides access to many collections of items
+///             that need to each be inspected separately. For this purpose we need some
+///             functionality that loops over the collection. To achieve this we make the
+///             following assumptions:
+///
+///             1. The smallest valid Item_ID of each collection is 0.
+///                We follow C and C++ arrays and start at 0 to simplify coding.
+///
+///             2. The largest Item_ID of each collection is given by
+///                >
+///                >     Item_ID    Get__CollectionName__ID_Maximal ( Task_ID )
+///                >
+///                The interface guarantees that there is no valid Item_ID larger than
+///                __ID_Maximal(). Other special cases:
+///                - If __ID_Maximal() == 0, then exactly one element exists.
+///                - If __ID_Maximal() <= -1, then exactly no element exists.
+///
+///             3. It is easy to iterate from 0 ... __ID_Maximal().
+///                A simple ++ increment of an Item_ID variable is all it takes to walk over
+///                the collection (just pass that variable on to the access functions as
+///                described below). Walking in steps of +1 is guaranteed get to the final ID.
+///
+///             4. There is no guarantee that each element of a collection exists.
+///                While each item exists in principle, it might not be active for a particular
+///                given task. Whether an item is active or not is determined by the Interface
+///                based on information stored in the ProtocolBuff file about a given Task.
+///                How this is done and whether the resulting model is correct is not the
+///                worry of the analyzer.
+///                What is the worry of the analyzer, is to make sure that only existing
+///                items are actually being incorporated into the model. Thus before
+///                extracting any data from an item, each ModelAnalyzer needs to test,
+///                whether that the Item in the Collection with that Item_ID actually exists.
+///                This is done by calling the following function:
+///                >
+///                >    bool    Get__CollectionName__Exists (Item_ID, Task_ID)
+///                >
+///                If this returns "true" or "1", then data extraction can go ahead using
+///                functions like for example (if requiring a Memo_ID)
+///                >
+///                >    Memo_ID     Get__CollectionName__Memo_ID ()
+///                >
+///
+///
+///
+///
+///
+///
+///
+///
+///
+///
+///
+
+
+///             Strategic decision: Implement this as functions only for now to avoid the
+///             engineering overhead that comes with defining this as an object oriented
+///             interface. Use descriptive and unique names to allow this interface to grow
+///             as needed. Probably at some point in the future this may get refactored into
+///             an object oriented design, at which point each of these functions will be
+///             replaced by some specific new Class.MethodCall. Probably at that point,
+///             >
+///             >     Each Category will get its own wrapper class
+///             >
+///             But since there are various functions that access information from more
+///             than one Category, additional classes may be needed and more design work
+///             will need to be done. Right now we do not yet know enough about
+///             how to structure this interface to have a good stab at designing it.
+///             Thus we go for the simplest non-object-oriented variant for now.
+///
+///
+////////////////////////////////////////////////////////////////////////////////
+
+
+
 
 
 Interface for Querying the Internal Representation of Evolvix
 ==============================================================
 
 
-V2 --- 2013-06-15  Laurence Loewe
+V1 --- 2013-06-14  Laurence Loewe
 
 
 This text here defines the interface for accessing simulation relevant data stored in the InternalRep
