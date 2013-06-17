@@ -9,7 +9,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 #Gather all the header files for the SDM library
 file(GLOB SDM_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/*.h")
 set(Tool_abstract_Header "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h")
-set(Evolvix_Internal_Representation_Header "${ROOT_DIR}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h")
+set(Evolvix_Internal_Representation_Header "${ROOT_DIR}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.hpp")
 set(Defined_Propensity_Functions_Header "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h")
 
 #Gather all the .cpp files for the SDM Library

@@ -1,0 +1,96 @@
+///////////////////////////////////////////////////////
+//
+// Filename:		Evolvix_Proto__Model_Action.proto
+//
+// Purpose:			Define the 		Evolvix_Proto__Model_Action   
+//					ProtocolBuffers Message.
+//
+// Context:			2012 Evolvix_InternalFormat_Proto
+//
+// Current owner:	Laurence Loewe (LLoewe)
+// Contributors:	
+//
+// License:			BSD
+//
+///////////////////////////////////////////////////////
+
+// Change Log
+// 2012-11-15 LLoewe: Created this file
+//
+
+
+// Todo
+// - 
+
+
+package Evolvix_Proto;
+
+message Evolvix_Proto__Model_Action {
+
+  // Fields 1-9 reserved for general house keeping /////////////////////////////
+  optional int64  Action_ID  								= 1  [default = 0];
+  optional string Action_UserIndex 							= 2  [default = ""];      
+  optional string Action_UserName	 						= 3  [default = ""];
+  
+  // Move to Law_Type didn't work. I need a way to import this into this file too. => for now copy the enum def here  
+  // Todo: Decide if that is final.
+  //
+  //   enum Action_Type_enu {
+  //   	Action_Has_Dynamic_Propensity_RateOfOccurrence_eni 		= 0;  // Default 
+  //   	Action_OccursInstantly_OncePartsExist_eni 				= 1;  // schedules no delayed events
+  //   	Action_OccursInstantly_OncePartsExist_And_SchedulesDelays_eni = 2;  // schedules delayed events
+  //   		// define other action types here eventually  
+  //   }
+  //			     [default = Evolvix_Proto__Model_Law.Law_Of_Dynamic_Propensity_RateOfOccurrence_eni ];     
+  enum Action_Law_Type_enu {  // is an exact copy of Law_Type_enu
+  	Law_Of_Dynamic_Propensity_RateOfOccurrence_eni 			= 0;  // Default 
+  	Law_ActsInstantly_OncePartsExist_NoDelays_eni 			= 1;  // schedules no delayed events
+  	Law_ActsInstantly_OncePartsExist_SchedulesDelays_eni 	= 2;  // schedules delayed events
+  		// Define other law/action types here eventually as needed for (Linear Regress, PCA, Boolean Networks etc)
+  		// Whatever is defined here will also be used to define Action Types in
+  		//    Evolvix_Proto__Model_Action.Law_Type_Is_Action_Type
+  }
+  optional Action_Law_Type_enu     			Action_Type_Is_Law_Type 	= 4  [default = 
+  											Law_Of_Dynamic_Propensity_RateOfOccurrence_eni ]; 			     	
+  
+  
+
+
+  optional int64  Parent_Model_ID 							= 5  [default = 0];
+
+  repeated string Action_Definition_Error 					= 6  ; // [default = ""];    
+  
+      
+  // Fields 10-19 reserved for reversibility related info /////////////////////
+  optional bool   ReversibilityPossible_AsSpecifiedInAction = 10 [default = false];        
+  optional bool   ReversibilityIsResolved_In_InternalFormat	= 11 [default = false];    
+  optional int64  Reverse_Action_ID  						= 12 [default = 0];        
+  
+
+  // Fields 20-29 reserved for Law related info /////////////////////
+  optional string Law_Forward_AsSpecifedInAction  			= 21 [default = ""];    // default equivalent to "MassAction"    
+  optional string Law_Reverse_AsSpecifedInAction  			= 22 [default = ""];    // default equivalent to "MassAction"
+  repeated string Law_Forward_InputType_AsSpecifiedInAction = 23 ; // [default = ""];    // default equivalent to "<rate>==={1}"      
+  repeated string Law_Reverse_InputType_AsSpecifiedInAction = 24 ; // [default = ""];    // default equivalent to "<rate>==={1}"  
+  
+  optional int64  Law_ID  									= 25 [default = 0];      
+    
+  optional string Law_Propensity_RateOfOccurrence_CompiledForThisAction  		= 26 [default = ""];        
+  optional string Law_Propensity_RateOfOccurrence_CompiledForThisAction_LaTeX  	= 27 [default = ""];   
+  
+  // Fields 30-39 reserved for reversibility related info /////////////////////     
+  repeated string Part_Consumed  							= 30 ; // [default = ""];        
+  repeated string Part_Modifying  							= 31 ; // [default = ""];        
+  repeated string Part_Produced  							= 32 ; // [default = ""];        
+  repeated string Parts_List_Overview  						= 33 ; // [default = ""];  
+  
+  // Fields 40-49 reserved for comments and documentation related info //////// 
+  repeated string Comment 									= 40 ; // [default = ""];        
+
+}
+
+
+// Define the container that keeps the table where each data structure above is like a single row.
+message    Evolvix_Proto__Model_Action_Table {
+  repeated Evolvix_Proto__Model_Action 			Action 	= 1;
+}

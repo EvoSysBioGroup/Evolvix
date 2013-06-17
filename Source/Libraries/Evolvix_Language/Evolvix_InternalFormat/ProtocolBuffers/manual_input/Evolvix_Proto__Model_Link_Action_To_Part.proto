@@ -1,0 +1,51 @@
+///////////////////////////////////////////////////////
+//
+// Filename:		Evolvix_Proto__Model_Link_Action_To_Part.proto
+//
+// Purpose:			Define the 		Evolvix_Proto__Model_Link_Action_To_Part   
+//					ProtocolBuffers Message.
+//
+// Context:			2012 Evolvix_InternalFormat_Proto
+//
+// Current owner:	Laurence Loewe (LLoewe)
+// Contributors:	
+//
+// License:			BSD
+//
+///////////////////////////////////////////////////////
+
+// Change Log
+// 2012-11-15 LLoewe: Created this file
+//
+
+
+// Todo
+// - 
+
+
+
+ package Evolvix_Proto;
+
+message Evolvix_Proto__Model_Link_Action_To_Part {
+
+
+  // Fields 1-9 The key IDs + Stoichiometry /////////////////////////////
+  optional int64  Link_Action_To_Part_ID  						= 1  [default = 0];
+  optional int64  Part_ID  										= 2  [default = 0];
+  optional int64  Action_ID  									= 3  [default = 0];
+
+  optional double Stoichiometry_Sign 							= 4  [default = 0];
+  optional double Stoichiometry_Magnitude 						= 5  [default = 0];
+
+      
+  // Fields 10-19 and beyond are open at moment  /////////////////////
+
+
+}
+
+
+// Define the container that keeps the table where each data structure above is like a single row.
+message 	Evolvix_Proto__Model_Link_Action_To_Part_Table {
+  repeated  Evolvix_Proto__Model_Link_Action_To_Part 	Link_Action_To_Part 	= 1;
+}
+

@@ -1,0 +1,372 @@
+///////////////////////////////////////////////////////
+//
+// Filename:		Evolvix_Proto__WorkUnit_Status.proto
+//
+// Purpose:			Define the 		Evolvix_Proto__WorkUnit_Status   
+//					ProtocolBuffers Message.
+//
+// Context:			2012 Evolvix_InternalFormat_Proto
+//
+// Current owner:	Laurence Loewe (LLoewe)
+// Contributors:	
+//
+// License:			BSD
+//
+///////////////////////////////////////////////////////
+
+// Change Log
+// 2012-11-15 LLoewe: Created this file
+//
+
+
+// Todo
+// - 
+
+
+
+package Evolvix_Proto;
+
+message Evolvix_Proto__WorkUnit{
+
+
+  // Fields 1-9 reserved for general house keeping /////////////////////////////
+  optional int64  WorkUnit_ID  													= 1  [default = 0];
+  optional string WorkUnit_UserIndex 											= 2  [default = ""];      
+  optional string WorkUnit_UserName	 											= 3  [default = ""];
+  
+  enum WorkUnit_Type_enu {
+  	WorkUnit_Single_Run_Network_Dynamic_Simulation_eni 		= 0;  // Default 
+  		// define other WorkUnit types here eventually (Linear, PCA, response surfaces, Boolean Networks, Error checking, ABC, etc)
+  		// Backend tasks are always a workunit if scheduled by a corresponding syntactic structure...
+  }
+  optional WorkUnit_Type_enu WorkUnit_Type 				     					= 4  [default = WorkUnit_Single_Run_Network_Dynamic_Simulation_eni];     
+  optional int64  Parent_WorkUnit_ID 											= 5  [default = 0]; 
+  repeated string WorkUnit_Definition_Error 									= 6  ; // [default = ""];    
+  
+      
+      
+  // Fields 10-19 reserved for storing file info related to this work unit. /////////////////////
+  //              Later we might also have: output files, error files, intermediate results files, temp files etc.. 
+      
+  repeated string   WorkUnit_EvolvixInputFileName_ThatNeedsParsing       		= 10  ; // [default = ""];    
+  repeated string   WorkUnit_EvolvixInputFileName_ThatHasBeenParsed				= 11  ; // [default = ""];    
+      
+      
+      
+      
+  // Fields 20-29 reserved for WorkFlowState related info /////////////////////
+      
+  enum WorkUnit_WorkFlowState_enu {
+  
+        // This enum marks the current WorkUnit_State in the big workflow diagram to
+        // make sure everything always moves deterministically to its desired end.
+        // *** Principles for developing this:
+        // - Each WorkFlowState falls into one of the following "Processing" categories
+        //   marked by "First/Last" enums: File / Model / Query / Task / Computing.
+        // - Reserve 10000 enums for each Processing category to allow growth,
+        //   but never use these in the code. ONLY use the "First/Last" enums!
+        // - Each Activity in the WorkFlow is marked by 3 enum WorkFlowStates:
+        // - "…_StillToBeDone" = The activity has not yet been started.
+        // - "…_IsBeingExecuted" = Activity has started, but not yet completed.
+        // - "…_Completed" = Everything in this activity has been finished.
+        // - If interrupted, saving/reloading a Proto file shall allow continuing workflow.
+        // - The sequence of processing WorkFlowStates is mainly sequential as
+        //   given below, but exceptions are possible as long as clearly defined.
+        //   Think: Finite State Machine with clearly defined transitions.
+        //   If the map of all states gets too complex for here, move it elsewhere!
+        // - List enum IDs here only for the "First/Last" markers. Changing them
+        //   will force changing the file format and break compatibility of Proto files.
+        // - Other enum numbers are defined sequencially in the Proto file and
+        //   NEVER changed (unless First/Last are changed).
+        //   Never refer to these numbers in the code!
+        //   ONLY EVER refer to a WorkFlowState by its enum-text-label!
+        
+        // *** The WorkFlowState List below is to be kept complete and up to date.
+        //     For a complete overview consult the big WorkFlowState Diagram elsehwere.
+        
+        
+        
+  	WorkFlowState_Not_Defined_eni 		                                                                = 0;   // Default 
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  	WorkFlowState_FilePreprocessing_FirstStateMinusOne_eni	                   = 1; /////////////////////////////////////
+  	
+        // 1000 add Raw File Preprocessing steps here
+
+  	WorkFlowState_File__Parse_RawEvolvixFiles__StillToBeDone_eni	                                    = 1001;  
+  	WorkFlowState_File__Parse_RawEvolvixFiles__IsBeingExecuted_eni	                                    = 1002;  
+  	WorkFlowState_File__Parse_RawEvolvixFiles__Completed_eni	                                        = 1003;  
+  	
+        // enough space for additional file processing as needed.
+
+  		              
+
+/*  // stored here as quick copy&past template
+  	WorkFlowState_File_X_StillToBeDone_eni                                                              = 0000;  
+  	WorkFlowState_File_X_IsBeingExecuted_eni                                                            = 0000;  
+  	WorkFlowState_File_X_Completed_eni                                                                  = 0000;  
+
+*/
+  	
+  		              
+  		              
+  	WorkFlowState_FilePreprocessing_LastStatePlusOne_eni	                   = 9999;  /////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  	WorkFlowState_ModelPreprocessing_FirstStateMinusOne_eni                    = 10000; /////////////////////////////////
+
+  	WorkFlowState_Model__CheckUniquenessOf_Models__StillToBeDone_eni                                    = 10001;  
+  	WorkFlowState_Model__CheckUniquenessOf_Models__IsBeingExecuted_eni                                  = 10002;  
+  	WorkFlowState_Model__CheckUniquenessOf_Models__Completed_eni                                        = 10003;  
+
+  	WorkFlowState_Model__CheckUniquenessOf_Laws__StillToBeDone_eni                                      = 10004;  
+  	WorkFlowState_Model__CheckUniquenessOf_Laws__IsBeingExecuted_eni                                    = 10005;  
+  	WorkFlowState_Model__CheckUniquenessOf_Laws__Completed_eni                                          = 10006;  
+
+  	WorkFlowState_Model__CheckUniquenessOf_Actions__StillToBeDone_eni                                   = 10007;  
+  	WorkFlowState_Model__CheckUniquenessOf_Actions__IsBeingExecuted_eni                                 = 10008;  
+  	WorkFlowState_Model__CheckUniquenessOf_Actions__Completed_eni                                       = 10009;  
+
+  	WorkFlowState_Model__Resolve_ReversibleActions__StillToBeDone_eni                                   = 10010;  
+  	WorkFlowState_Model__Resolve_ReversibleActions__IsBeingExecuted_eni                                 = 10011;  
+  	WorkFlowState_Model__Resolve_ReversibleActions__Completed_eni                                       = 10012;  
+
+  	WorkFlowState_Model__CheckUniquenessOf_Variables__StillToBeDone_eni                                 = 10013;  
+  	WorkFlowState_Model__CheckUniquenessOf_Variables__IsBeingExecuted_eni                               = 10014;  
+  	WorkFlowState_Model__CheckUniquenessOf_Variables__Completed_eni                                     = 10015;  
+
+  	WorkFlowState_Model__Merge_ExplicitVariables_Into_ImplicitVariables__StillToBeDone_eni              = 10016;  
+  	WorkFlowState_Model__Merge_ExplicitVariables_Into_ImplicitVariables__IsBeingExecuted_eni            = 10017;  
+  	WorkFlowState_Model__Merge_ExplicitVariables_Into_ImplicitVariables__Completed_eni                  = 10018;  
+
+  	WorkFlowState_Model__Copy_VariableDefaults_To_ActualVariablesLackingDetails__StillToBeDone_eni      = 10019;  
+  	WorkFlowState_Model__Copy_VariableDefaults_To_ActualVariablesLackingDetails__IsBeingExecuted_eni    = 10020;  
+  	WorkFlowState_Model__Copy_VariableDefaults_To_ActualVariablesLackingDetails__Completed_eni          = 10021;  
+
+  	WorkFlowState_Model__CheckUniquenessOf_ExplicitParts__StillToBeDone_eni                             = 10022;  
+  	WorkFlowState_Model__CheckUniquenessOf_ExplicitParts__IsBeingExecuted_eni                           = 10023;  
+  	WorkFlowState_Model__CheckUniquenessOf_ExplicitParts__Completed_eni                                 = 10024;  
+
+  	WorkFlowState_Model__Merge_ExplicitParts_Into_ImplicitParts__StillToBeDone_eni                      = 10025;  
+  	WorkFlowState_Model__Merge_ExplicitParts_Into_ImplicitParts__IsBeingExecuted_eni                    = 10026;  
+  	WorkFlowState_Model__Merge_ExplicitParts_Into_ImplicitParts__Completed_eni                          = 10027;  
+
+  	WorkFlowState_Model__CheckIntegrityOf_LinksOf_Actions_To_Parts__StillToBeDone_eni                   = 10028;  
+  	WorkFlowState_Model__CheckIntegrityOf_LinksOf_Actions_To_Parts__IsBeingExecuted_eni                 = 10029;  
+  	WorkFlowState_Model__CheckIntegrityOf_LinksOf_Actions_To_Parts__Completed_eni                       = 10030;  
+
+  	WorkFlowState_Model__Identify_LinksOf_Actions_To_Laws__StillToBeDone_eni                            = 10031;  
+  	WorkFlowState_Model__Identify_LinksOf_Actions_To_Laws__IsBeingExecuted_eni                          = 10032;  
+  	WorkFlowState_Model__Identify_LinksOf_Actions_To_Laws__Completed_eni                                = 10033;  
+
+  	WorkFlowState_Model__Identify_LinksOf_Actions_To_Variables__StillToBeDone_eni                       = 10034;  
+  	WorkFlowState_Model__Identify_LinksOf_Actions_To_Variables__IsBeingExecuted_eni                     = 10035;  
+  	WorkFlowState_Model__Identify_LinksOf_Actions_To_Variables__Completed_eni                           = 10036;  
+
+
+/*  // stored here as quick copy&past template
+  	WorkFlowState_Model_X_StillToBeDone_eni                                                             = 0000;  
+  	WorkFlowState_Model_X_IsBeingExecuted_eni                                                           = 0000;  
+  	WorkFlowState_Model_X_Completed_eni                                                                 = 0000;  
+*/
+
+
+  	WorkFlowState_ModelPreprocessing_LastStatePlusOne_eni	                   = 19999; /////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  	WorkFlowState_QueryPreprocessing_FirstStateMinusOne_eni                    = 20000; /////////////////////////////////
+
+        // checking sensibility of queries and make execution more efficient
+        
+  	WorkFlowState_Query__CheckUniquenessOf_Queries__StillToBeDone_eni                                   = 20001;  
+  	WorkFlowState_Query__CheckUniquenessOf_Queries__IsBeingExecuted_eni                                 = 20002;  
+  	WorkFlowState_Query__CheckUniquenessOf_Queries__Completed_eni                                       = 20003;  
+
+  	WorkFlowState_Query__CheckUniquenessOf_TimeSeriesCounts__StillToBeDone_eni                          = 20004;  
+  	WorkFlowState_Query__CheckUniquenessOf_TimeSeriesCounts__IsBeingExecuted_eni                        = 20005;  
+  	WorkFlowState_Query__CheckUniquenessOf_TimeSeriesCounts__Completed_eni                              = 20006;  
+
+  	WorkFlowState_Query__CheckExistenceOf_Parts_CitedIn_TimeSeriesCounts__StillToBeDone_eni             = 20007;  
+  	WorkFlowState_Query__CheckExistenceOf_Parts_CitedIn_TimeSeriesCounts__IsBeingExecuted_eni           = 20008;  
+  	WorkFlowState_Query__CheckExistenceOf_Parts_CitedIn_TimeSeriesCounts__Completed_eni                 = 20009;  
+
+  	WorkFlowState_Query__CheckExistenceOf_Actions_CitedIn_TimeSeriesCounts__StillToBeDone_eni           = 20010;  
+  	WorkFlowState_Query__CheckExistenceOf_Actions_CitedIn_TimeSeriesCounts__IsBeingExecuted_eni         = 20011;  
+  	WorkFlowState_Query__CheckExistenceOf_Actions_CitedIn_TimeSeriesCounts__Completed_eni               = 20012;  
+
+  	WorkFlowState_Query__RewriteModelToObserve_Actions_CitedIn_TimeSeriesCounts__StillToBeDone_eni      = 20013;  
+  	WorkFlowState_Query__RewriteModelToObserve_Actions_CitedIn_TimeSeriesCounts__IsBeingExecuted_eni    = 20014;  
+  	WorkFlowState_Query__RewriteModelToObserve_Actions_CitedIn_TimeSeriesCounts__Completed_eni          = 20015;  
+
+  	WorkFlowState_Query__CheckGeneralSanityOf_TimeSeriesCounts__StillToBeDone_eni                       = 20016;  
+  	WorkFlowState_Query__CheckGeneralSanityOf_TimeSeriesCounts__IsBeingExecuted_eni                     = 20017;  
+  	WorkFlowState_Query__CheckGeneralSanityOf_TimeSeriesCounts__Completed_eni                           = 20018;  
+  	
+  	WorkFlowState_Query__CheckComputingComplexityOf_TimeSeriesCounts__StillToBeDone_eni                 = 20019;  
+  	WorkFlowState_Query__CheckComputingComplexityOf_TimeSeriesCounts__IsBeingExecuted_eni               = 20020;  
+  	WorkFlowState_Query__CheckComputingComplexityOf_TimeSeriesCounts__Completed_eni                     = 20021;  
+
+
+
+/*  // stored here as quick copy&past template
+  	WorkFlowState_Query_X_StillToBeDone_eni                                                             = 0000;  
+  	WorkFlowState_Query_X_IsBeingExecuted_eni                                                           = 0000;  
+  	WorkFlowState_Query_X_Completed_eni                                                                 = 0000;  
+
+*/
+
+  	WorkFlowState_QueryPreprocessing_LastStatePlusOne_eni	                   = 29999; //////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  	WorkFlowState_TaskPreprocessing_FirstStateMinusOne_eni                     = 30000; //////////////////////////////////
+
+        // any preprocessing steps that help make the task more efficient
+
+  	WorkFlowState_Task__CheckUniquenessOf_WorkUnits__StillToBeDone_eni                                  = 30001;  
+  	WorkFlowState_Task__CheckUniquenessOf_WorkUnits__IsBeingExecuted_eni                                = 30002;  
+  	WorkFlowState_Task__CheckUniquenessOf_WorkUnits__Completed_eni                                      = 30003;  
+
+  	WorkFlowState_Task__CheckUniquenessOf_Tasks__StillToBeDone_eni                                      = 30004;  
+  	WorkFlowState_Task__CheckUniquenessOf_Tasks__IsBeingExecuted_eni                                    = 30005;  
+  	WorkFlowState_Task__CheckUniquenessOf_Tasks__Completed_eni                                          = 30006;  
+
+
+
+    ////// 31000 The following states are about checking Integrity
+    //   _CheckIntegrityOf_All_Links_ // jump into following sub-states
+
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Parts__StillToBeDone_eni                    = 31001;  
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Parts__IsBeingExecuted_eni                  = 31002;  
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Parts__Completed_eni                        = 31003;  
+
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Laws__StillToBeDone_eni                     = 31004;  
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Laws__IsBeingExecuted_eni                   = 31005;  
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Laws__Completed_eni                         = 31006;  
+
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Variables__StillToBeDone_eni                = 31007;  
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Variables__IsBeingExecuted_eni              = 31008;  
+  	WorkFlowState_Task__CheckIntegrityOf_LinksOf_Actions_To_Variables__Completed_eni                    = 31009;  
+
+
+
+    ////// 32000 The following states are about Checking for higher Modelling errors and issuing warnings...
+    //  _Final_HigherCheckFor_ModelQueryTask_ErrorWarnings_ // jump into following sub-states
+
+  	WorkFlowState_Task__Final_HigherCheckFor_ModelQueryTask_ErrorWarnings__StillToBeDone_eni            = 32001;  
+  	WorkFlowState_Task__Final_HigherCheckFor_ModelQueryTask_ErrorWarnings__IsBeingExecuted_eni          = 32002;  
+  	WorkFlowState_Task__Final_HigherCheckFor_ModelQueryTask_ErrorWarnings__Completed_eni                = 32003;  
+
+
+
+    ////// 33000  The following states are about Compiling details of models to make them ready for computation
+
+  	WorkFlowState_Task__Compile_SSA_ActionLaws_From_Actions_And_Laws__StillToBeDone_eni                 = 33001;  
+  	WorkFlowState_Task__Compile_SSA_ActionLaws_From_Actions_And_Laws__IsBeingExecuted_eni               = 33002;  
+  	WorkFlowState_Task__Compile_SSA_ActionLaws_From_Actions_And_Laws__Completed_eni                     = 33003;   
+
+  	WorkFlowState_Task__Compile_ODE_PartChangeLaws_DifferentialEquations__StillToBeDone_eni             = 33004;  
+  	WorkFlowState_Task__Compile_ODE_PartChangeLaws_DifferentialEquations__IsBeingExecuted_eni           = 33005;  
+  	WorkFlowState_Task__Compile_ODE_PartChangeLaws_DifferentialEquations__Completed_eni                 = 33006;  
+
+/*  // stored here as quick copy&past template
+  	WorkFlowState_Task_X_StillToBeDone_eni                                                              = 0000;  
+  	WorkFlowState_Task_X_IsBeingExecuted_eni                                                            = 0000;  
+  	WorkFlowState_Task_X_Completed_eni                                                                  = 0000;  
+
+*/
+
+
+
+  	WorkFlowState_TaskPreprocessing_LastStatePlusOne_eni	                   = 39999; //////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  	WorkFlowState_ComputingExecution_FirstStateMinusOne_eni                    = 40000; //////////////////////////////////
+
+        // all actual simulations are done here; states here mostly set up and call analyzers.
+
+  	WorkFlowState_Computing__SetUp_TimeSeriesCount_Manager__StillToBeDone_eni                           = 40001;  
+  	WorkFlowState_Computing__SetUp_TimeSeriesCount_Manager__IsBeingExecuted_eni                         = 40002;  
+  	WorkFlowState_Computing__SetUp_TimeSeriesCount_Manager__Completed_eni                               = 40003;  
+
+  	WorkFlowState_Computing__SetUp_Model_Analyzer__StillToBeDone_eni                                    = 40004;  
+  	WorkFlowState_Computing__SetUp_Model_Analyzer__IsBeingExecuted_eni                                  = 40005;  
+  	WorkFlowState_Computing__SetUp_Model_Analyzer__Completed_eni                                        = 40006;  
+
+  	WorkFlowState_Computing__Execute_Model_Analyzer__StillToBeDone_eni                                  = 40007;  
+  	WorkFlowState_Computing__Execute_Model_Analyzer__IsBeingExecuted_eni                                = 40008;  
+  	WorkFlowState_Computing__Execute_Model_Analyzer__Completed_eni                                      = 40009;  
+
+  	WorkFlowState_Computing__Interrupt_Model_Analyzer__StillToBeDone_eni                                = 40010;   
+  	WorkFlowState_Computing__Interrupt_Model_Analyzer__IsBeingExecuted_eni                              = 40011;  // in case execution takes too long...
+  	WorkFlowState_Computing__Interrupt_Model_Analyzer__Completed_eni                                    = 40012;  
+
+ 
+/*  // stored here as quick copy&past template
+  	WorkFlowState_Computing_X_StillToBeDone_eni                                                         = 0000;  
+  	WorkFlowState_Computing_X_IsBeingExecuted_eni                                                       = 0000;  
+  	WorkFlowState_Computing_X_Completed_eni                                                             = 0000;  
+
+*/
+
+  	WorkFlowState_ComputingExecution_LastStatePlusOne_eni	                   = 49999; //////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  	WorkFlowState_ResultsPostprocessing_FirstStateMinusOne_eni                 = 50000; //////////////////////////////////
+
+        // any processing of temporary results etc.
+
+/*  // stored here as quick copy&past template
+  	WorkFlowState_Results_X_StillToBeDone_eni                                                           = 0000;  
+  	WorkFlowState_Results_X_IsBeingExecuted_eni                                                         = 0000;  
+  	WorkFlowState_Results_X_Completed_eni                                                               = 0000;  
+
+*/
+
+  	WorkFlowState_ResultsPostprocessing_LastStatePlusOne_eni                   = 59999; //////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  	
+
+
+  }
+  optional WorkUnit_WorkFlowState_enu                   WorkUnit_WorkFlowState 		       = 20  [default = WorkFlowState_Not_Defined_eni];     
+      
+      
+      
+      
+      
+  //////////////// supporting enums    
+      
+  enum WorkFlow_Status_ReversibleActions_enu {
+  	No_Reversible_Actions_Encountered_During_Parsing_eni 		= 0;  // Default 
+  	Reversible_Actions_Exist_And_Need_Resolving_eni				= 1;  // Set during parsing...
+  		// define anything needed to understand and quickly resolve the current status of reversible actions
+  }
+  optional WorkFlow_Status_ReversibleActions_enu WorkFlow_Status_ReversibleActions 	       = 21  [default = No_Reversible_Actions_Encountered_During_Parsing_eni];
+
+
+  enum ModelAnalyzerType_enu {
+  	ModelAnalyzer_NotYetSelected_eni   = 0;
+  	ModelAnalyzer_Network_Dynamic_Simulation_Stochastic_SSA_SDM_eni   = 10;
+  	ModelAnalyzer_Network_Dynamic_Simulation_Deterministic_ODE_CVODE_eni   = 20;
+  		// list all available model analyzers here.
+  }
+  optional ModelAnalyzerType_enu    WorkFlow_Status_ModelAnalyzerType_Currently_Selected   = 22  [default = ModelAnalyzer_NotYetSelected_eni];     
+
+  
+    
+  // Fields 30-39 reserved for ??? /////////////////////     
+  
+  // Fields 40-49 reserved for comments and documentation related info //////// 
+  repeated string Comment 									= 40 ; // [default = ""];        
+  repeated string Question	 								= 41 ; // [default = ""];        
+  repeated string Purpose 									= 42 ; // [default = ""];        
+
+}
+
+// Define the container that keeps the table where each data structure above is like a single row.
+message 	Evolvix_Proto__WorkUnit_Table {
+  repeated  Evolvix_Proto__WorkUnit 			WorkUnit 			= 1;
+}
+
+
+
+
+
+
+
+
+

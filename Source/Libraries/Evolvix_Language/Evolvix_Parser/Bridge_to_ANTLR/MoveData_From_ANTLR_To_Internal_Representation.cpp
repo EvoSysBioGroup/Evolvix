@@ -6,8 +6,8 @@
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-#include "Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.h"
-#include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
+#include "Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.hpp"
+#include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.hpp"
  // ultimately this needs to be in a better location, but I need to get started. 
 //           was       extern eModel_parsed_in_BOOST    eModel_parsed_in_BOOST_singleton__go ;  
 // cleaner solution:
@@ -15,10 +15,6 @@
 // 2) Pass a pointer to that model to antlr ??? how??? (or have antlr init code call a function that retunrs this pointer, but that would be global....?)
 // 3) Then pass on that pointer each time one of the functions below is called...
 Evolvix_Internal_Representation     Evolvix_IR;
-
-
-// TODO: add our name spaces properly...
-using namespace std;
 
 
  
@@ -134,7 +130,7 @@ Error_ID  Move__Law__Data_From_ANTLR_To_Boost (
         
         if( Insert_Was_Successful.second == false ) { 
             
-            cout    << "*** Warning: Law_ID__New internal: " << Law_ID__New  << " ID#: "
+            std::cout    << "*** Warning: Law_ID__New internal: " << Law_ID__New  << " ID#: "
                         << Evolvix_Law_UserIndex___cstring_mod_ptr_rpar << " ID$: " << Evolvix_Law_UserName___cstring_mod_ptr_rpar      << " exists already.\n" ;
             return -1000001;  // TODO this return number needs a proper Error_ID
         } else {
@@ -254,7 +250,9 @@ Error_ID   Move__Part_Explicit__Data_From_ANTLR_To_Boost (
     char *   Evolvix_Part_Count_Global_Current___cstring_mod_ptr_rpar              //  Evolvix_Part_Count_Global_Current___cstring_mod_ptr  
 )
 {
-         cout    << "**** not yet implemented!\n" ;
+    cout    << "**** not yet implemented!\n" ;
+    
+    return NULL;
 
 }; // end of Move__Part_Explicit__Data_From_ANTLR_To_Boost
 
@@ -295,8 +293,9 @@ Action_ID Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost (
     char *    Evolvix_Action_Forward_UserIndex___cstring_mod_ptr_rpar     , //  Evolvix_Action_Forward_UserIndex___cstring_mod_ptr ,  
     char *    Evolvix_Action_Forward_UserName___cstring_mod_ptr_rpar        //  Evolvix_Action_Forward_UserName___cstring_mod_ptr    
 )
-{         cout    << "**** not yet implemented!\n" ;
+{         std::cout    << "**** not yet implemented!\n" ;
 
+    return NULL;
 
 }; // end of Move__Action_Register_Basics_Forward__Data_From_ANTLR_To_Boost
 
@@ -317,8 +316,10 @@ Part_ID Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And
     char *     Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr_rpar          , //  Evolvix_Link_Action_To_Part_Stoichiometry_Number___cstring_mod_ptr    ,
     int        Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod_rpar                      //  Evolvix_Link_Action_To_Part_Stoichiometry_Sign___int_mod
 )
-{         cout    << "**** not yet implemented!\n" ;
+{
+    std::cout    << "**** not yet implemented!\n" ;
 
+    return NULL;
 
 }; // end of Move__Action_Forward__Register_Part_Name_Implicit_AsSpecifedInAction_And_Link__Data_From_ANTLR_To_Boost
 
@@ -336,8 +337,10 @@ Error_ID  Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEnt
     char *    Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr_rpar            , //  Evolvix_Part_Name_Implicit_AsSpecifedInAction___cstring_mod_ptr , 
     char *    Evolvix_Part_Equation_Name_Generic___cstring_mod_ptr_rpar                         //  $action_partcounter_to_parameter_assignment.text->chars
 )
-{         cout    << "**** not yet implemented!\n" ;
+{
+    std::cout    << "**** not yet implemented!\n" ;
 
+    return NULL;
 
 }; // end of Move__Action_Forward__InputParametersList_AsSpecifedInAction_SingleEntry__Data_From_ANTLR_To_Boost
 
@@ -372,8 +375,10 @@ Error_ID   Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost (
                             // 	   $action_list_of_parts_modifying.text->chars ,  // Evolvix_Action_Reverse_Parts_List_Modifying___cstring_mod_ptr
                             // 	   $action_list_of_parts_consumed.text->chars    // Evolvix_Action_Reverse_Parts_List_Produced___cstring_mod_ptr
 )
-{         cout    << "**** not yet implemented!\n" ;
+{
+    std::cout    << "**** not yet implemented!\n" ;
 
+    return NULL;
 
 }; // end of Move__Action_Register_Final_Forward__Data_From_ANTLR_To_Boost
 

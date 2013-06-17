@@ -1,4 +1,0 @@
-For default behavior, press 'return'.
-
-If you want to clean the dependencies (e.g. Boost libraries) before building them, then type 'clean' and press 'return'.
-

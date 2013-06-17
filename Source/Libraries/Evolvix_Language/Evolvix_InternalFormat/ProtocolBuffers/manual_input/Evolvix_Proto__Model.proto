@@ -1,0 +1,68 @@
+///////////////////////////////////////////////////////
+//
+// Filename:		Evolvix_Proto__Model.proto
+//
+// Purpose:			Define the 		Evolvix_Proto__Model   
+//					ProtocolBuffers Message.
+//
+// Context:			2012 Evolvix_InternalFormat_Proto
+//
+// Current owner:	Laurence Loewe (LLoewe)
+// Contributors:	
+//
+// License:			BSD
+//
+///////////////////////////////////////////////////////
+
+// Change Log
+// 2012-11-15 LLoewe: Created this file
+//
+
+
+// Todo
+// - 
+
+
+ 
+package Evolvix_Proto;
+
+message Evolvix_Proto__Model {
+
+  // Fields 1-9 reserved for general house keeping /////////////////////////////
+  optional int64  Model_ID  								= 1  [default = 0];
+  optional string Model_UserIndex 							= 2  [default = ""];      
+  optional string Model_UserName	 						= 3  [default = ""];
+  
+  
+  enum Model_Type_enu {
+  	Model_Network_Dynamic_eni 								= 0;  // Default 
+  		// define other model types here eventually (Linear, PCA, Boolean Networks etc)
+  }
+  optional Model_Type_enu Model_Type 				     	= 4  [default = Model_Network_Dynamic_eni];     
+
+
+  optional int64  Parent_Model_ID 							= 5  [default = 0];
+
+  repeated string Model_Definition_Error 					= 6  ; // [default = ""];    
+  
+      
+  // Fields 10-19 reserved for ??? (open at moment) /////////////////////
+
+  // Fields 20-29 reserved for ??? (open at moment) /////////////////////
+  
+  // Fields 30-39 reserved for ??? (open at moment)/////////////////////     
+
+  
+  // Fields 40-49 reserved for comments and documentation related info //////// 
+  repeated string Comment 									= 40 ; // [default = ""];        
+  repeated string Question	 								= 41 ; // [default = ""];        
+  repeated string Purpose 									= 42 ; // [default = ""];        
+
+
+}
+
+
+// Define the container that keeps the table where each data structure above is like a single row.
+message 	Evolvix_Proto__Model_Table {
+  repeated  Evolvix_Proto__Model 			Model 			= 1;
+}

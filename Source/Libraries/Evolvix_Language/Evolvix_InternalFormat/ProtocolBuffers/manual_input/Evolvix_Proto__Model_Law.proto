@@ -1,0 +1,88 @@
+///////////////////////////////////////////////////////
+//
+// Filename:		Evolvix_Proto__Model_Law.proto
+//
+// Purpose:			Define the 		Evolvix_Proto__Model_Law   
+//					ProtocolBuffers Message.
+//
+// Context:			2012 Evolvix_InternalFormat_Proto
+//
+// Current owner:	Laurence Loewe (LLoewe)
+// Contributors:	
+//
+// License:			BSD
+//
+///////////////////////////////////////////////////////
+
+// Change Log
+// 2012-11-15 LLoewe: Created this file
+//
+
+
+// Todo
+// - 
+
+
+package Evolvix_Proto;
+
+message Evolvix_Proto__Model_Law {
+
+
+
+  // Fields 1-9 reserved for general house keeping /////////////////////////////
+  optional int64  Law_ID  											= 1  [default = 0];
+  optional string Law_UserIndex 									= 2  [default = ""];      
+  optional string Law_UserName	 									= 3  [default = ""];
+  
+  
+  enum Law_Type_enu {
+  	Law_Of_Dynamic_Propensity_RateOfOccurrence_eni 			= 0;  // Default 
+  	Law_ActsInstantly_OncePartsExist_NoDelays_eni 			= 1;  // schedules no delayed events
+  	Law_ActsInstantly_OncePartsExist_SchedulesDelays_eni 	= 2;  // schedules delayed events
+  		// Define other law/action types here eventually as needed for (Linear Regress, PCA, Boolean Networks etc)
+  		// Whatever is defined here will also be used to define Action Types in
+  		//    Evolvix_Proto__Model_Action.Law_Type_Is_Action_Type
+  }
+  optional Law_Type_enu 				Law_Type                    = 4   [default = 
+  										Law_Of_Dynamic_Propensity_RateOfOccurrence_eni];     
+
+  optional string Law_Type_AsSpecifiedInLaw	 						= 7  [default = ""];
+  optional int64  Parent_Model_ID 									= 5  [default = 0];
+  repeated string Law_Definition_Error 								= 6  ;  // [default = ""];    
+  
+      
+      
+      
+  // Fields 10-19 reserved for Actual Law Definition /////////////////////
+      
+  repeated string Law_InputType_AsSpecifiedInLaw 					= 10 ;  // [default = ""];        
+  repeated string Law_OutputType_AsSpecifiedInLaw 					= 11 ;  // [default = ""];        
+  optional string Law_Computation_AsSpecifiedInLaw	 				= 12  [default = ""];
+
+      
+
+
+
+
+  // Fields 20-29 reserved for ??? (open at moment) /////////////////////
+  
+  // Fields 30-39 reserved for ??? (open at moment)/////////////////////     
+
+  
+  // Fields 40-49 reserved for comments and documentation related info //////// 
+  repeated string Comment 											= 40 ;  // [default = ""];        
+  repeated string Question	 									    = 41 ;  // [default = ""];        
+  repeated string Purpose 										    = 42 ;  // [default = ""]; 
+  
+  
+  // Reserve fields for Jacobian, Hessian etc???       
+
+
+}
+
+
+// Define the container that keeps the table where each data structure above is like a single row.
+message 	Evolvix_Proto__Model_Law_Table {
+  repeated  Evolvix_Proto__Model_Law 			Law 			= 1;
+}
+
