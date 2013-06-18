@@ -13,8 +13,8 @@
 #ifndef ModelAnalyzer_abstract_h
 #define ModelAnalyzer_abstract_h
 
-#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
-#include "Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.h"
+#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 
 class TimeSeries_Counts_Manager;
 
@@ -40,7 +40,7 @@ class ModelAnalyzer_abstract {
          @param Evolvix_Internal_Representation_rpar An Evolvix_Internal_Representation object that was constructed by the parser.
          @sa Evolvix_Internal_Representation
          */
-        virtual void Initialize(const Evolvix_Internal_Representation&) = 0;
+        virtual void Initialize(const Interface&) = 0;
  
         /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to 
             pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After 

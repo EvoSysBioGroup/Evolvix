@@ -6,11 +6,13 @@
  */
 
 #define BOOST_TEST_MODULE ODE_IDAS_Test
-#include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_IDAS/ODE_IDAS.h"
-#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
+#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 #include <boost/test/included/unit_test.hpp>
+
 #include <vector>
 #include <string>
+
 struct ODE_IDAS_Test_Fixture {
 public:
     ODE_IDAS_Test_Fixture() {}
