@@ -1,23 +1,23 @@
-cmake_minimum_required(VERSION 2.8)
-cmake_policy(SET CMP0015 NEW)
+cmake_minimum_required(VERSION 2.8.11)
 
-set(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../..")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
+set(Evolvix_Headers_Dir "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers")
+
 #Gather all the header files for the SDM library
-file(GLOB SDM_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/SSA_SDM/*.h")
-set(Tool_abstract_Header "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h")
-set(Evolvix_Internal_Representation_Header "${ROOT_DIR}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.hpp")
-set(Defined_Propensity_Functions_Header "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h")
-
-#Gather all the .cpp files for the SDM Library
-file(GLOB SDM_CPP_FILES "./*.cpp")
-
-
-#Construct the library
-add_library(Sorting_Direct_Method_Library STATIC ${SDM_Headers} 
-	${Tool_abstract_Header} ${SDM_CPP_FILES} 
-	${Evolvix_Internal_Representation_Header}
-    ${Defined_Propensity_Functions_Header})
+file(GLOB SDM_Headers "${Evolvix_Headers_Dir}/Model_Analyzer/SSA_SDM/*.h")
+set(Model_Analyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h")
+# set(Evolvix_Internal_Representation_Header "${ROOT_DIR}/Source/Evolvix_Headers/Evolvix_Language/Evolvix_Internal_Representation.hpp")
+# set(Defined_Propensity_Functions_Header "${ROOT_DIR}/Source/Evolvix_Headers/Tools/ModelAnalyzers/Defined_Propensity_Functions.h")
+# 
+# #Gather all the .cpp files for the SDM Library
+# file(GLOB SDM_CPP_FILES "./*.cpp")
+# 
+# 
+# #Construct the library
+# add_library(Sorting_Direct_Method_Library STATIC ${SDM_Headers} 
+# 	${Tool_abstract_Header} ${SDM_CPP_FILES} 
+# 	${Evolvix_Internal_Representation_Header}
+#     ${Defined_Propensity_Functions_Header})

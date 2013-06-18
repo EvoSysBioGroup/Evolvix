@@ -4,6 +4,10 @@
 #need to add code to make sure that the script is running from the right spot
 EVOLVIX_ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 
+#used by the CMake files
+export EVOLVIX_ROOT_DIR=$EVOLVIX_ROOT_DIR
+
+
 function Display_Non_Fatal_Error_Message() {
 	printf "%b" "\n-----------------------------------------------------------------\n"
 	printf "%b" "\n[NON_FATAL_ERROR] ${1}\nCheck the error log for details, which is located in ${EVOLVIX_ROOT_DIR}/Build\n\n"
@@ -20,8 +24,8 @@ Make_Build_Folder() {
 	cd "$EVOLVIX_ROOT_DIR"/Build
 	
 	{
-	    mkdir -p _Documentation
-	    
+	    mkdir -p Documentation
+	
 		mkdir -p Libraries/Internal_Rep
 		
 		mkdir -p Libraries/Model_Analyzer
@@ -286,8 +290,8 @@ function Run_CMake() {
 	
 	#Run CMake for SSA_SDM
 	printf "%b" "\nRunning CMake for SSA_SDM...\n"
-	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
-	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; } 
+	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/SSA_SDM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
+	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/SSA_SDM/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; } 
 
 # 	#Run CMake for ODE_CVODES
 # 	printf "%b" "\nRunning CMake for ODE_CVODES...\n"
