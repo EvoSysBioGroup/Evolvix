@@ -25,7 +25,7 @@
 #include <queue>
 #include <utility>
 #include <vector>
-#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
+#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 
 class TimeSeries_Counts_Manager;
 

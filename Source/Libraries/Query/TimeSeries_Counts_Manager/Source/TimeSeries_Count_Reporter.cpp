@@ -6,7 +6,7 @@
  */
 
 
-#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
+#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.hpp"
 
 TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double StartTime_vpar, double EndTime_vpar,
@@ -26,15 +26,15 @@ TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, 
     if (ReportingTime_Interval_vpar == 0) {
         IntervalTime = false;
         if(EndTime_vpar != 0) {
-        TSC_Min_Time = make_pair(0, StartTime_vpar); //StepTime
-        TimePriority.push(make_pair(0, EndTime_vpar));
+            TSC_Min_Time = std::make_pair(0, StartTime_vpar); //StepTime
+        TimePriority.push(std::make_pair(0, EndTime_vpar));
         TimePriority.push(TSC_Min_Time);
         }
         
     } else {
         IntervalTime = true;
         if(EndTime_vpar != 0) {
-        Interval_time = make_pair(2, StartTime_vpar);
+        Interval_time = std::make_pair(2, StartTime_vpar);
         TSC_Min_Time = Interval_time; //IntervalTime
         TimePriority.push(TSC_Min_Time);
         }
@@ -47,7 +47,7 @@ TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, 
         strcpy(cstr, Record_Counts_When_Crossing_Times_vpar.c_str());
         p = strtok(cstr, ",");
         while (p != NULL) {
-            TimePriority.push(make_pair(1, atof(p))); //Fixed
+            TimePriority.push(std::make_pair(1, atof(p))); //Fixed
             p = strtok(NULL, ",");
         }
         

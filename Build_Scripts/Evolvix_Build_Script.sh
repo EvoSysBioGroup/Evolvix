@@ -20,7 +20,7 @@ Make_Build_Folder() {
 	cd "$ROOT_DIR"/Build
 	
 	{
-		mkdir -p Libraries/Evolvix_Language/Evolvix_Parser;
+		mkdir -p Libraries/Internal_Rep/Interface/;
 	
 		mkdir -p Libraries/Shared/Calculator;
 		mkdir -p Libraries/Shared/Console;
@@ -34,17 +34,11 @@ Make_Build_Folder() {
 		
 		mkdir -p Libraries/Tools/Integration_Tests/SDM_TSM;
 		
-		mkdir -p Libraries/Tools/ModelAnalyzers/ODE_CVODES;
-		mkdir -p Libraries/Tools/ModelAnalyzers/SSA_CNRM;
+		mkdir -p Libraries/Model_Analyzer/DAE_IDAS_Dense;
 		mkdir -p Libraries/Tools/ModelAnalyzers/SSA_SDM;
-		mkdir -p Libraries/Tools/ModelAnalyzers/ODE_IDAS;
-		
-		mkdir -p Libraries/Tools/ObservationManagers/ObservationManagers_TimeSeries;
-		
-		mkdir -p Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager;
-		
-		mkdir -p Libraries/Tools/SnapshotFilters;
-		
+
+		mkdir -p Libraries/Query/TimeSeries_Counts_Manager;
+
 		mkdir Worker; 
 	} 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nFailed to create the directory structure in the build folder located at ${ROOT_DIR}/Build.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
 }
@@ -286,36 +280,6 @@ function Check_IDAS(){
     fi
 }
 
-function Check_ANTLR() {
-	#before we look for the ANTLR directory, make sure the directory where the ANTLR directory should be actually exists
-	[ -d "${ROOT_DIR}"/Source/Dependencies/Free/ANTLR_C_Library ] || { Display_Fatal_Error_Message "\n\nCould not find the directory ${ROOT_DIR}/Source/Dependencies/Free/ANTLR_C_Library.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-	
-	#find the right muParser directory
-	local ANTLR_Directory=$(find "$ROOT_DIR"/Source/Dependencies/Free/ANTLR_C_Library -type d -name "libantlr*" -maxdepth 1)
-	
-	[ -z "$ANTLR_Directory" ] && { Display_Fatal_Error_Message "\n\nCould not find the ANTLR directory in ${ROOT_DIR}/Source/Dependencies/Free/ANTLR_C_Library.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-	
-	if [ $Clean_Dependencies == true ] || [ ! -f "$ANTLR_Directory"/.libs/libantlr3c.a ];
-	then
-		printf "%b" "Cleaning and building ANTLR...\n"
-		
-		cd $ANTLR_Directory 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nCould not find the ${ANTLR_Directory}.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-		
-		make distclean 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\n Failed to clean the ANTLR directory.  If the directory was previously cleaned, then this error message is expected.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
-		
-		if [ "$Build_Type" == "Release" ];
-		then
-			"$ANTLR_Directory"/configure --disable-debuginfo --enable-shared=no --enable-static=yes --disable-antlrdebug 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nFailed to run ${ANTLR_Directory}/configure.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-		else
-			"$ANTLR_Directory"/configure --enable-debuginfo --enable-shared=no --enable-static=yes --enable-antlrdebug 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nFailed to run ${ANTLR_Directory}/configure.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-		fi
-		
-		make 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "\n\nFailed to run make in ${ANTLR_DIRECTORY}.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-		
-		printf "%b" "\n-----------------------------------------------------------------\n\n"
-	fi
-}
-
 function Run_CMake() {
 	#set the default build type to debug
 	if [ "$Build_Type" != "Release" ];
@@ -332,10 +296,10 @@ function Run_CMake() {
 	cd "$ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/SSA_SDM 2>> "$ROOT_DIR"/Build/Error_Log.txt
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/SSA_SDM/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; } 
 
-	#Run CMake for ODE_CVODES
-	printf "%b" "\nRunning CMake for ODE_CVODES...\n"
-	cd "$ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/ODE_CVODES 2>> "$ROOT_DIR"/Build/Error_Log.txt
-	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/ODE_CVODES/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
+	#Run CMake for DAE_IDAS_Dense
+	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
+	cd "$ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "$ROOT_DIR"/Build/Error_Log.txt
+	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
 	
 	#Run CMake for Evolvix_Parser
 	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
@@ -344,18 +308,13 @@ function Run_CMake() {
 	
 	#Run CMake for TimeSeries_Counts_Manager
 	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
-	cd "$ROOT_DIR"/Build/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager
-	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
+	cd "$ROOT_DIR"/Build/Libraries/Query/TimeSeries_Counts_Manager
+	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Query/TimeSeries_Counts_Manager/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
 	
 	#Run CMake for SDM_TSM_Test
 	printf "%b" "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
 	cd "$ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/SDM_TSM 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
-	
-	#Run CMake for ODE_IDAS
-	printf "%b" "\nRunning CMake for ODE_IDAS...\n"
-	cd "$ROOT_DIR"/Build/Libraries/Tools/ModelAnalyzers/ODE_IDAS
-	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$ROOT_DIR"/Source/Libraries/Tools/ModelAnalyzers/ODE_IDAS/Test 2>> "$ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "\n\nCMake did not run properly.  Check the error log for details, which is located in ${ROOT_DIR}/Build\n\n" | tee -a "$ROOT_DIR"/Build/Error_Log.txt; }
 	
 	printf "%b" "\n-----------------------------------------------------------------\n\n"	
 }

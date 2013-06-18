@@ -19,9 +19,9 @@
 
 
 
-#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.h"
-#include "Evolvix_Headers/Tools/ModelAnalyzers/ModelAnalyzer_abstract.h"
-#include "Libraries/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/Source/MultiIndex.cpp"
+#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.hpp"
+#include "Evolvix_Headers/Model_Analyzer/ModelAnalyzer_abstract.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 
 
 class TimeSeries_NoLimits_Reporter;
@@ -123,7 +123,7 @@ public:
      * @param TS_rpar of type TS_set
      * @sa TimeSeries_Counts_Manager::TS_Input
      */
-    void Initialize(ModelAnalyzer_abstract& Model_rpar, TS_set& TS_rpar);
+    void Initialize(ModelAnalyzer_abstract& Model_rpar, Interface& TS_rpar);
     
     /** Report_Requested_Counts.
      * Manages the TSRs and also reports the Time_Global_Current to those Active TSRs that need it.

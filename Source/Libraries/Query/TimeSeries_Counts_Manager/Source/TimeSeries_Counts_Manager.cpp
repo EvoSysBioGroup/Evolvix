@@ -7,7 +7,7 @@
 
 
 
-#include "Evolvix_Headers/Tools/TimeSeriesFilters/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.h"
+#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 
 TimeSeries_Counts_Manager::TimeSeries_Counts_Manager() {
 }
@@ -15,10 +15,10 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager() {
 TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
-void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, TS_set& TS_rpar) {
+void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, Interface& TS_rpar) {
     Model_ref = &Model_rpar;
-
-    for (TS_set::iterator it = TS_rpar.begin(); it != TS_rpar.end(); it++) {
+/*
+    for (Interface::iterator it = TS_rpar.begin(); it != TS_rpar.end(); it++) {
         
      switch (it->TS_type) {
      case 0:
@@ -44,8 +44,10 @@ void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, T
      TS_Files.push_back(TS_container(new std::ofstream(Name_File(it->TS_ID, it->Part_UserName, it->Part_UserIndex).c_str())));
      
      *TS_container(TS_Files.back()).get() << "Time" << "\t" << it->Part_UserName << std::endl;
-     
+ 
      }
+ 
+*/
 
 }
 

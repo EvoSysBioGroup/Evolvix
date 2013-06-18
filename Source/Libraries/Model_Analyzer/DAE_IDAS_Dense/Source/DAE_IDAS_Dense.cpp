@@ -1,11 +1,46 @@
-/* 
- * File:   ODE_IDAS.cpp
- * Author: Iratxo Flores-Lorca
- * 
- * Created on Jan 8, 2013, 12:22 PM
- */
 
-#include "Evolvix_Headers/Tools/ModelAnalyzers/ODE_IDAS/ODE_IDAS.h"
+///
+///  @file  ODE_IDAS.cpp
+///
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement
+///  as described at http://evolvix.org/intro/legal
+///
+///  The license chosen for this file is the BSD-3-Clause
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///
+///  Copyright (c) 01/08/2013  Authors and contributors as listed in the corresponding
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification,
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice,
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice,
+///     this list of conditions and the following disclaimer in the documentation
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor
+///     the names of other contributors to the project may be used to endorse or promote
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+///  @todo      <#ToDo_here#>
+///  @bug       <#ToDo_here#>
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     <#ToDo_brief_description#>
+///  @details   <#ToDo_detailed_description#>
+////////////////////////////////////////////////////////////////////////////////
+
+#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 
 ODE_IDAS::ODE_IDAS() {
     AlgebraicVariables = NULL;
@@ -16,35 +51,35 @@ ODE_IDAS::ODE_IDAS() {
 ODE_IDAS::~ODE_IDAS() {
 }
 
-void ODE_IDAS::Initialize(const ODE_Input_Index& Input_rpar) {
-    NumberOfEquations = Input_rpar.NumberOfEquations;
-    AlgebraicVariables = N_VNew_Serial(NumberOfEquations);
-    DifferentialVariables = N_VNew_Serial(NumberOfEquations);
-    SetOfAbsoluteTolerances = N_VNew_Serial(NumberOfEquations);
-    AlgebraicVariables_PreviousTimeStep = N_VNew_Serial(NumberOfEquations);
-    RelativeTolerance = Input_rpar.Relative_Tolerance;
-    Initial_Time = Input_rpar.Initial_Time;
-    Time_Stop = Input_rpar.Time_Stop;
+void ODE_IDAS::Initialize(ODE_Input_Index& Input_rpar) {
+    NumberOfParts = Input_rpar.Get_NumberOfParts();
+    AlgebraicVariables = N_VNew_Serial(NumberOfParts);
+    DifferentialVariables = N_VNew_Serial(NumberOfParts);
+    //SetOfAbsoluteTolerances = N_VNew_Serial(NumberOfParts);
+    AlgebraicVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
+    RelativeTolerance = 1.0e-4;
+    
+    Initial_Time = Input_rpar.Get_StartTime();
+    Time_Stop = Input_rpar.Get_StopTime();
+    
     muVariables = Input_rpar.muVariables;
     muEquations = Input_rpar.muEquations;
     muValues.resize(muVariables.size());
     muExpression.resize(muEquations.size());
     
-    for(std::vector<int>::size_type i = 0; i != NumberOfEquations; i++) {
+    for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
         Data_container(AlgebraicVariables,i+1) = Input_rpar.Initial_Counts[i];
         muValues[i] = Data_container(AlgebraicVariables,i+1);
     }
 
-    for(std::vector<int>::size_type i = NumberOfEquations; i != Input_rpar.Initial_Counts.size(); i++) {
-        Data_container(DifferentialVariables,i-NumberOfEquations+1) = Input_rpar.Initial_Counts[i];
-        muValues[i] = Data_container(DifferentialVariables,i-NumberOfEquations+1);
+    for(std::vector<int>::size_type i = NumberOfParts; i != Input_rpar.Initial_Counts.size(); i++) {
+        Data_container(DifferentialVariables,i-NumberOfParts+1) = Input_rpar.Initial_Counts[i];
+        muValues[i] = Data_container(DifferentialVariables,i-NumberOfParts+1);
     }
     
     for(std::vector<int>::size_type i = 0; i != Input_rpar.Absolute_Tolerance.size(); i++) {
         Data_container(SetOfAbsoluteTolerances,i+1) = Input_rpar.Absolute_Tolerance[i];
     }
-    
-    Function_Initialization();
     
     
     /* Call idaCreate to create the solver memory and specify the
@@ -61,10 +96,10 @@ void ODE_IDAS::Initialize(const ODE_Input_Index& Input_rpar) {
    
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
-    ida_status= IDASVtolerances(ida_mem, RelativeTolerance, SetOfAbsoluteTolerances);
+    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance);
     
     /* Call CVDense to specify the CVDENSE dense linear solver */
-    ida_status= IDADense(ida_mem, NumberOfEquations);
+    ida_status= IDADense(ida_mem, NumberOfParts);
     
     /* Call IDASetStopTime to specify the Time_Stop */
     ida_status= IDASetStopTime(ida_mem, Time_Stop);
@@ -87,7 +122,7 @@ void ODE_IDAS::Start(TimeSeries_Counts_Manager& TSM_rpar){
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
         
-        for(int i = 0; i < NumberOfEquations; i++) {
+        for(int i = 0; i < NumberOfParts; i++) {
             Data_container(AlgebraicVariables_PreviousTimeStep,i+1) = Data_container(AlgebraicVariables,i+1);
         }
     
@@ -160,11 +195,11 @@ void ODE_IDAS::Function_Initialization()
  int ODE_IDAS::Function_Converted(realtype t, N_Vector Algebraic, N_Vector Differential, N_Vector Residual, void *user_data)
 {
     ODE_IDAS* Solver_ref = reinterpret_cast<ODE_IDAS*>(user_data);
-    for (size_t i = 0; i < Solver_ref->NumberOfEquations; i++){
+    for (size_t i = 0; i < Solver_ref->NumberOfParts; i++){
         Solver_ref->muValues[i] = Data_container(Algebraic,i+1);
     }
-    for (size_t i = Solver_ref->NumberOfEquations; i < Solver_ref->muValues.size(); i++){
-        Solver_ref->muValues[i] = Data_container(Differential,i-Solver_ref->NumberOfEquations+1);
+    for (size_t i = Solver_ref->NumberOfParts; i < Solver_ref->muValues.size(); i++){
+        Solver_ref->muValues[i] = Data_container(Differential,i-Solver_ref->NumberOfParts+1);
     }
     try {
         for (size_t i = 0; i < Solver_ref->muExpression.size(); i++){
