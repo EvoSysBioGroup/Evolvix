@@ -33,7 +33,7 @@
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 ///
-///  @todo      Replace Get__ in this file by Get_EIR_Interface__ to make search/replace easy.
+///  @todo      Replace Get_EIR__ in this file by Get_EIR_Interface__ to make search/replace easy.
 ///  @todo      Provide an implementation for all these functions
 ///  @bug       Not working yet
 ///
@@ -76,7 +76,7 @@
 ///
 ///             2. The largest Item_ID of each collection is given by
 ///                >
-///                >     Item_ID    Get__CollectionName__ID_Maximal ( Task_ID )
+///                >     Item_ID    Get_EIR__CollectionName__ID_Maximal ( Task_ID )
 ///                >
 ///                The interface guarantees that there is no valid Item_ID larger than
 ///                __ID_Maximal(). Other special cases:
@@ -100,12 +100,12 @@
 ///                whether that Item in the Collection with that Item_ID actually exists.
 ///                This is done by calling the following function:
 ///                >
-///                >    bool    Get__CollectionName__Exists ( Item_ID, Task_ID )
+///                >    bool    Get_EIR__CollectionName__Exists ( Item_ID, Task_ID )
 ///                >
 ///                If this returns "true" or "1", then data extraction can go ahead using
 ///                functions like for example (if requiring a Memo_ID):
 ///                >
-///                >    Memo_ID     Get__CollectionName__Memo_ID ( Item_ID, Task_ID )
+///                >    Memo_ID     Get_EIR__CollectionName__Memo_ID ( Item_ID, Task_ID )
 ///                >
 ///                If the analyzer forgets to check if a particular piece of data exists,
 ///                then the access method will throw an error.
@@ -115,8 +115,8 @@
 ///                that do not start at zero. If we do, we plan to implement the following
 ///                interface:
 ///                >
-///                >     Item_ID    Get__CollectionName__ID_First ( Task_ID )
-///                >     Item_ID    Get__CollectionName__ID_Last  ( Task_ID )
+///                >     Item_ID    Get_EIR__CollectionName__ID_First ( Task_ID )
+///                >     Item_ID    Get_EIR__CollectionName__ID_Last  ( Task_ID )
 ///                >
 ///                Where the _ID_First is the first Item_ID guaranteed to be valid and
 ///                _ID_Last is the last Item_ID guaranteed to be valid. Hence an Analyzer
@@ -132,26 +132,26 @@
 ///                Level C collection. As a real example think of walking across all Parts
 ///                involved in each of all the Actions. This will be implemented as follows:
 ///                >
-///                >    Item_ID     Get__Action__ID_Maximal         ( Task_ID )
-///                >    Item_ID     Get__Action__Part__ID_Maximal   ( Task_ID, Action_ID )
+///                >    Item_ID     Get_EIR__Action__ID_Maximal         ( Task_ID )
+///                >    Item_ID     Get_EIR__Action__Part__ID_Maximal   ( Task_ID, Action_ID )
 ///                >
 ///                Or in the general case:
 ///                >
-///                >    Item_ID     Get__LevelA__ID_Maximal                 ( Task_ID )
-///                >    Item_ID     Get__LevelA__LevelB__ID_Maximal         ( Task_ID, LevelA_ID )
-///                >    Item_ID     Get__LevelA__LevelB__LevelC__ID_Maximal ( Task_ID, LevelA_ID, LevelB_ID )
+///                >    Item_ID     Get_EIR__LevelA__ID_Maximal                 ( Task_ID )
+///                >    Item_ID     Get_EIR__LevelA__LevelB__ID_Maximal         ( Task_ID, LevelA_ID )
+///                >    Item_ID     Get_EIR__LevelA__LevelB__LevelC__ID_Maximal ( Task_ID, LevelA_ID, LevelB_ID )
 ///                >
 ///                Which will define the following existence functions:
 ///                >
-///                >    bool        Get__LevelA__Exists                     ( Task_ID, LevelA_ID  )
-///                >    bool        Get__LevelA__LevelB__Exists             ( Task_ID, LevelA_ID, LevelB_ID )
-///                >    bool        Get__LevelA__LevelB__LevelC__Exists     ( Task_ID, LevelA_ID, LevelB_ID, LevelC_ID )
+///                >    bool        Get_EIR__LevelA__Exists                     ( Task_ID, LevelA_ID  )
+///                >    bool        Get_EIR__LevelA__LevelB__Exists             ( Task_ID, LevelA_ID, LevelB_ID )
+///                >    bool        Get_EIR__LevelA__LevelB__LevelC__Exists     ( Task_ID, LevelA_ID, LevelB_ID, LevelC_ID )
 ///                >
 ///                And will use the following  functions for accessing DataFieldX:
 ///                >
-///                >    Item_ID     Get__LevelA__DataFieldX                 ( Task_ID, LevelA_ID )
-///                >    Item_ID     Get__LevelA__LevelB__DataFieldX         ( Task_ID, LevelA_ID, LevelB_ID)
-///                >    Item_ID     Get__LevelA__LevelB__LevelC__DataFieldX ( Task_ID, LevelA_ID, LevelB_ID, LevelC_ID )
+///                >    Item_ID     Get_EIR__LevelA__DataFieldX                 ( Task_ID, LevelA_ID )
+///                >    Item_ID     Get_EIR__LevelA__LevelB__DataFieldX         ( Task_ID, LevelA_ID, LevelB_ID)
+///                >    Item_ID     Get_EIR__LevelA__LevelB__LevelC__DataFieldX ( Task_ID, LevelA_ID, LevelB_ID, LevelC_ID )
 ///                >
 ///                This structure can be nested as deeply as necessary and is thus entirely general.
 ///              
@@ -175,6 +175,13 @@
 ///                in combination with the information extracted out of the Interface function calls
 ///                should be enough to access all data relevant for this task in the Internal Representation.
 ///             
+///             8. Common Prefix for all Interface functions.
+///                To make search and replace for Interface functions easy, all Interface functions shall
+///                have the following prefix:
+///             
+///                     Get_EIR__.....
+///             
+///                where EIR stands for "Evolvix_InternalRepresentation".
 ///             
 ///             
 ///             Interface structure overview 
@@ -183,12 +190,12 @@
 ///             An overview of the Interface functions needed to provide access to the 
 ///             DataField YYY of an item with Item_ID in a Collection of Category XXX:
 ///                >
-///                >    Item_ID         Get__XXX__ID_Maximal ( Task_ID )
-///                >    bool            Get__XXX__Exists ( Item_ID, Task_ID )
-///                >    Type_of_YYY     Get__XXX__YYY ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+///                >    Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID )
+///                >    bool            Get_EIR__XXX__Exists ( Item_ID, Task_ID )
+///                >    Type_of_YYY     Get_EIR__XXX__YYY ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
 ///                >
-///                >    Item_ID         Get__XXX__ID_First ( Task_ID )
-///                >    Item_ID         Get__XXX__ID_Last  ( Task_ID )
+///                >    Item_ID         Get_EIR__XXX__ID_First ( Task_ID )
+///                >    Item_ID         Get_EIR__XXX__ID_Last  ( Task_ID )
 ///                >
 ///             Here XXX is either a Category or some other quantity of interest for 
 ///             ModelAnalyzers. YYY is a DataField of XXX or denotes a specific
@@ -227,11 +234,11 @@
 ///                >
 ///                >    // walk over all Parts stored in the Internal Representation for the given Task_ID
 ///                >    for (   External_Index_Part_ID = 0;      External_Index_Part_ID++;
-///                >            External_Index_Part_ID  <  Get__Part__ID_Maximal ( Task_ID )   ) 
+///                >            External_Index_Part_ID  <  Get_EIR__Part__ID_Maximal ( Task_ID )   ) 
 ///                >    {
-///                >        if (  Get__Part__Exists ( External_Index_Part_ID, Task_ID ) == true ) { // The item exists. 
+///                >        if (  Get_EIR__Part__Exists ( External_Index_Part_ID, Task_ID ) == true ) { // The item exists. 
 ///                >                
-///                >            Part_Memo_ID_Colection [ Internal_Index_Part_ID ] = Get__Part__Memo_ID ( External_Index_Part_ID, Task_ID );
+///                >            Part_Memo_ID_Colection [ Internal_Index_Part_ID ] = Get_EIR__Part__Memo_ID ( External_Index_Part_ID, Task_ID );
 ///                >            // extract additional data here if that is necessary...
 ///                >            Internal_Index_Part_ID ++;  // keep track of how many parts were extracted
 ///                >    
@@ -248,10 +255,10 @@
 ///                >
 ///                >    // walk over all Tasks stored in the Internal Representation for the given Quest
 ///                >    for (   Item_ID  External_Index_Task_ID = 0;      External_Index_Task_ID++;
-///                >            External_Index_Task_ID  <  Get__Task__ID_Maximal ()   ) 
+///                >            External_Index_Task_ID  <  Get_EIR__Task__ID_Maximal ()   ) 
 ///                >    {
-///                >        if (  Get__Task__Exists ( Task_ID ) == true ) { // The item exists. 
-///                >        if (  Get__Task__ModelAnalyzer_ID ( Task_ID ) == MyCurrent_ModelAnalyzer_ID ) { // Task for this Analyzer. 
+///                >        if (  Get_EIR__Task__Exists ( Task_ID ) == true ) { // The item exists. 
+///                >        if (  Get_EIR__Task__ModelAnalyzer_ID ( Task_ID ) == MyCurrent_ModelAnalyzer_ID ) { // Task for this Analyzer. 
 ///                >                
 ///                >            MyCurrent_ModelAnalyzer.Initialize ( Task_ID ); // Construct everything from the Task_ID
 ///                >            MyCurrent_ModelAnalyzer.Start ( );              // Do what ever needs to be done to run the analysis.
@@ -325,11 +332,11 @@ namespace Evolvix::InternalRep::Interface {
     ///             limit for how many XXX items exist in this collection;
     ///             return is -1 if the collection is empty.
     ///             
-    ///  @sa        Get__XXX__ID_Maximal
-    ///  @sa        Get__XXX__Exists
-    ///  @sa        Get__XXX__YYY
+    ///  @sa        Get_EIR__XXX__ID_Maximal
+    ///  @sa        Get_EIR__XXX__Exists
+    ///  @sa        Get_EIR__XXX__YYY
     ///             
-    //   Item_ID         Get__XXX__ID_Maximal ( Task_ID ); 
+    //   Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID ); 
     
     
     /////// TODO clean up the code below by turning Item_IDs into specifically designed Part_IDs, Action_IDs etc.. for increased readability...
@@ -341,22 +348,22 @@ namespace Evolvix::InternalRep::Interface {
     /// Get all WorkUnit_Task that need to be done
     /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
     ///
-    Item_ID                 Get__Task__ID_Maximal ( Task_ID )
-    bool                    Get__Task__Exists ( Task_ID )
-    ModelAnalyzer_ID        Get__Task__ModelAnalyzer_ID ( Task_ID )  // throws an exception if access out of bounds.
-    double                  Get__Task__Time_Simulation_Start ( Task_ID )  // throws an exception if access out of bounds.
-    double                  Get__Task__Time_Simulation_Stop ( Task_ID )  // throws an exception if access out of bounds.
+    Item_ID                 Get_EIR__Task__ID_Maximal ( Task_ID )
+    bool                    Get_EIR__Task__Exists ( Task_ID )
+    ModelAnalyzer_ID        Get_EIR__Task__ModelAnalyzer_ID ( Task_ID )  // throws an exception if access out of bounds.
+    double                  Get_EIR__Task__Time_Simulation_Start ( Task_ID )  // throws an exception if access out of bounds.
+    double                  Get_EIR__Task__Time_Simulation_Stop ( Task_ID )  // throws an exception if access out of bounds.
     
     
     // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
     // You need to check this, else an exception is thrown.
-    bool            Get__DAE_IDAS_dense_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
-    double ?        Get__DAE_IDAS_dense_Task__Analyzer_Parameter__InitialStepsize ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double ?        Get__DAE_IDAS_dense_Task__Analyzer_Parameter__RelativeTolerance ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    bool            Get_EIR__DAE_IDAS_dense_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
+    double ?        Get_EIR__DAE_IDAS_dense_Task__Analyzer_Parameter__InitialStepsize ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double ?        Get_EIR__DAE_IDAS_dense_Task__Analyzer_Parameter__RelativeTolerance ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
     ////////////////...........expand to report whatever details are needed about time courses.......
     ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
-    bool            Get__SSA_SDM_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
-    double ?        Get__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    bool            Get_EIR__SSA_SDM_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
+    double ?        Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
     ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
    
     
@@ -365,11 +372,11 @@ namespace Evolvix::InternalRep::Interface {
     
     /// Get a list of all Parts for the Model_ID associated with this Task_ID      
     ///
-    Item_ID             Get__Part__ID_Maximal ( Task_ID )
-    bool                Get__Part__Exists ( Item_ID, Task_ID )
-    Item_ID             Get__Part__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double              Get__Part__Count_Initial ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double              Get__Part__Tolerance_Absolute ( Item_ID, Task_ID )  // For DAE/ODE solver, when an absolute tolerance is specified for each part.
+    Item_ID             Get_EIR__Part__ID_Maximal ( Task_ID )
+    bool                Get_EIR__Part__Exists ( Item_ID, Task_ID )
+    Item_ID             Get_EIR__Part__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double              Get_EIR__Part__Count_Initial ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double              Get_EIR__Part__Tolerance_Absolute ( Item_ID, Task_ID )  // For DAE/ODE solver, when an absolute tolerance is specified for each part.
     ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
     ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
 
@@ -378,44 +385,44 @@ namespace Evolvix::InternalRep::Interface {
     
     /// Get a list of all Timeseries for this Task_ID
     ///    
-    Item_ID         Get__TimecourseCountToObserve__ID_Maximal ( Task_ID )
-    bool            Get__TimecourseCountToObserve__Exists ( Item_ID, Task_ID )
-    double          Get__TimecourseCountToObserve__StartTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double          Get__TimecourseCountToObserve__StopTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double          Get__TimecourseCountToObserve__YYYY ( Item_ID, Task_ID )      // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__TimecourseCountToObserve__ID_Maximal ( Task_ID )
+    bool            Get_EIR__TimecourseCountToObserve__Exists ( Item_ID, Task_ID )
+    double          Get_EIR__TimecourseCountToObserve__StartTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double          Get_EIR__TimecourseCountToObserve__StopTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double          Get_EIR__TimecourseCountToObserve__YYYY ( Item_ID, Task_ID )      // throws an exception if access out of bounds.
     ////////////////...........expand to report whatever details are needed about time courses.......
     ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
                 
                     
     /// These equations use a Memo_ID for identifying Parts and Parameters in the equations
     ///    
-    Item_ID         Get__DAE_Equation__ID_Maximal ( Task_ID )
-    bool            Get__DAE_Equation__Exists ( Item_ID, Task_ID )
-    string          Get__DAE_Equation__MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__DAE_Equation__ID_Maximal ( Task_ID )
+    bool            Get_EIR__DAE_Equation__Exists ( Item_ID, Task_ID )
+    string          Get_EIR__DAE_Equation__MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
     
     
                     
                     
     /// Get a list of all Actions
     ///    
-    Item_ID         Get__Action__ID_Maximal ( Task_ID )
-    bool            Get__Action__Exists ( Item_ID, Task_ID )
-    Memo_ID         Get__Action__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    string          Get__Action__PropensityFunction_MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__Action__ID_Maximal ( Task_ID )
+    bool            Get_EIR__Action__Exists ( Item_ID, Task_ID )
+    Memo_ID         Get_EIR__Action__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    string          Get_EIR__Action__PropensityFunction_MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
     ////////////////..........Kurt, you will have a lot to say about what additional variables you need for each action ......
     
     /// list of all parts that affect an action
-    Item_ID         Get__Action__AffectedBy_Part__ID_Maximal   ( Task_ID, Action_ID )
-    bool            Get__Action__AffectedBy_Part__Exists       ( Task_ID, Action_ID )
-    Memo_ID         Get__Action__AffectedBy_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    Item_ID         Get__Action__AffectedBy_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__Action__AffectedBy_Part__ID_Maximal   ( Task_ID, Action_ID )
+    bool            Get_EIR__Action__AffectedBy_Part__Exists       ( Task_ID, Action_ID )
+    Memo_ID         Get_EIR__Action__AffectedBy_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__Action__AffectedBy_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
     
     /// list of all parts that are affected by an action
-    Item_ID         Get__Action__Affects_Part__ID_Maximal   ( Task_ID, Action_ID )
-    bool            Get__Action__Affects_Part__Exists       ( Task_ID, Action_ID )
-    Memo_ID         Get__Action__Affects_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    Item_ID         Get__Action__Affects_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    double          Get__Action__Affects_Part__NetChange_in_PartCount_AfterAction           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__Action__Affects_Part__ID_Maximal   ( Task_ID, Action_ID )
+    bool            Get_EIR__Action__Affects_Part__Exists       ( Task_ID, Action_ID )
+    Memo_ID         Get_EIR__Action__Affects_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__Action__Affects_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    double          Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
     
     
     
