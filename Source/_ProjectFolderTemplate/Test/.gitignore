@@ -1,8 +1,0 @@
-*
-!*.cpp
-!*.hpp
-!*.h
-!Source
-!Test_Input
-!.gitignore
-!_README.txt
