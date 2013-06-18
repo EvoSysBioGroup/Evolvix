@@ -33,12 +33,13 @@
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 ///
+///  @todo      Replace Get__ in this file by Get_EIR_Interface__ to make search/replace easy.
 ///  @todo      Provide an implementation for all these functions
 ///  @bug       Not working yet
 ///
 ////////////////////////////////////////////////////////////////////////////////
 ///
-///  @brief     Interface between ModelAnalyzers and InternalRepresentation in ProtoBuff
+///  @brief     Interface between ModelAnalyzers and the InternalRepresentation in ProtoBuff
 ///
 ///  @details   Interface as defined by functions used by ModelAnalyzers to extract
 ///             Task, Query and Model data from the Protocol Buffers Internal Representation
@@ -199,6 +200,18 @@
 ///             currently supported set of Analyzers.
 ///             
 ///             
+///
+///             Tasks for Analyzers and Users of this Interface
+///             -----------------------------------------------
+///             
+///             The following tasks will have to be done by any code using this Interface:
+///             1. Get the Task_ID to enable this Interface to find the correct context.
+///             2. For any given collection: Get the __ID_Maximal ( Task_ID ) to avoid acess beyond that.
+///             3. For any given access to any item: Check if the item exists using the __Exists (Item_ID, Task_ID) function.
+///             4. Catch any errors that the Interface may throw in case there are any existence or other problems. 
+///             5. Future: once the _ID_First () functions are implemented, start all loops there to avoid vain existence tests.
+///             
+///             
 ///             
 ///             Sample Code for getting a list of Memo_IDs for all Parts 
 ///             --------------------------------------------------------
@@ -278,256 +291,294 @@
 
 
 
-Interface for Querying the Internal Representation of Evolvix
-==============================================================
 
-
-V1 --- 2013-06-14  Laurence Loewe
-
-
-This text here defines the interface for accessing simulation relevant data stored in the InternalRep
-that is implemented by methods that belong to the various wrapper classes, where
-
-each Category has its own wrapper class
-
-Some interface queries may access more than one wrapper class in order to collect all
-information needed. These can be implemented by special classes that can be Category independent.
-
-
-
-Position of the interface classes in the Workflow (as of June 2013)
-===================================================================
-
-State:          Clock.EvolvixQuest.txt
-Activity:       - Transformer.Global.Parser -->
-State:          Clock.EvolvixQuest.InternalRep_Parsed.pb  (or later .evolvix)
-Activity:       .... many more actions by Transformers ....
-....
-State:          Clock.EvolvixQuest.InternalRep_Next2Full.pb  // just one step away from full
-Activity:       - Transformer.Global.Make_ItemsUnique_MemoID_IntegrityCheck -->
-State:          Clock.EvolvixQuest.InternalRep_Full.pb  // this is the Quest_Full
-
------------- above:  InternalRep_... denotes this is a step before Quest_Full
------------- simply copy the Quest_Full above to each Quest_Analyzer file needed ----------
------------- below:  InternalRep.SSA.pb ( the dot denotes this is a step after Quest_Full )
-
-
-Activity:       ----- nothing now, just copy as there is nothing to expand -----
-State:          Clock.EvolvixQuest.InternalRep.ExpandActions.pb  // this Quest expanded all actions etc into an explicit network
-
-
-Activity:       -  Prepare_Scheduling.SSA.Transformer -->    // the last step before scheduling for SSA
-State:          Clock.EvolvixQuest.InternalRep.SSA.pb  // the Quest in a form that works for SSA Simulators
-// this is a stepping stone on the way to getting it into DAE
-
-Activity:       -  Prepare_Scheduling.DAE.Transformer -->    // the last step before scheduling for DAE IDAS_dense
-State:          Clock.EvolvixQuest.InternalRep.DAE.pb  // the Quest in a form that works for DAE Simulators
-
-
-Activity:       -  Prepare_Scheduling.SSA_SDM.Transformer -->    // the last step before scheduling for SSA_SDM
-State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.All.pb        // the Quest fully prepared for SSA_SDM scheduling
-
-Activity:       -  Scheduling.SSA_SDM.Transformer -->            // produce _Core + _WorkUnits for SSA_SDM
-State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.Core.pb   // the Quest Core ready to run this parameter combination
-State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.WorkUnit.pb   // the Quest Core ready to run this parameter combination
-
-
-Activity:       -  Prepare_Scheduling.IDAS_dense.Transformer -->    // the last step before scheduling for IDAS_dense
-State:          Clock.EvolvixQuest.InternalRep.IDAS_dense.All.pb        // the Quest fully prepared for IDAS_dense scheduling
-
-Activity:       -  Scheduling.IDAS_dense.Transformer -->            // produce _Core + _WorkUnits for IDAS_dense
-State:          Clock.EvolvixQuest.InternalRep.IDAS_dense.Core.pb   // the Quest Core ready to run this parameter combination
-State:          Clock.EvolvixQuest.InternalRep.IDAS_dense.WorkUnit.pb   // the Quest Core ready to run this parameter combination
-
-
-_Core       = Everything about a Task to perform it once or repeat it many times without changing parameters.
-_WorkUnit   = Building on _Core, what do I need to change to run the next task that is similar to the previous one.
-
-The structure of the _WorkUnit ProtoBuf file:
-
-repeat WorkUnit_Task;
-
-WorkUnit_Task {
-    Item_ID             Task_Scheduled_ID;        ///< ID for this unique combination
-    Item_ID             Model_ID;
-    Item_ID             Model_ParameterCombination_ID;
-    Item_ID             Query_ID;
-    Item_ID             Query_ParameterCombination_ID;
-    Item_ID             Analyzer_Scheduled_ID;    ///< Queried by specific Worker to check if this can be done
-    Item_ID             Analyzer_Scheduled_ParameterCombination_ID;  ///< systematic changes in analyzer parameters
-    
-    repeated Variable_ParameterChange    {MemoID, Value}  ///< simple double parameters...  do other types later
-    MemoIDs are QuestUnique  (M...Q...T...)
-    
-    bytestream ??       RandomNumberSeed; ///< set Mersenne twister to something unique in seedlength...
-    double              CPU_Time_Prediction
-    // double           RAM... etc predictions.
-    
-    
-}
-
-
-
-
-Interface classes
-=================
-
-The interface classes access the last ProtoBuf InternalRep at its last stage
-in order to populate the Analyzers with the data needed for running the analyses.
-
-
-Iterator functions
-------------------
-
-Often below we will need to extract a list. This is done with the following functions for list XXX:
-- Get_XXX_First_Item_ID()  ///< returns an Item_ID = int pointing to the first element
-- Get_XXX_Last_Item_ID()  ///< returns an Item_ID = int pointing to the last element
-- Get_XXX_Element( Item_ID )  ///< returns the element belonging to this Item_ID = int
-
-So to get a complete list all you do is something like:
-
-for (       Item_ID index = Get_XXX_First_Item_ID();  index++;
-     index <= Get_XXX_Last_Item_ID()
-     ) {
-    Get_XXX_Element( index )  ; ///< access happens here...
-    
-}
-
-
-
-
-Functions
----------
-///                >    Item_ID         Get__XXX__ID_Maximal ( Task_ID )
-///                >    bool            Get__XXX__Exists ( Item_ID, Task_ID )
-///                >    Type_of_YYY     Get__XXX__YYY ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-
-
-
-
-Get_
-
-
-/// Get all WorkUnit_Task that need to be done
-/// compare scheduled analyzers to calling analyzer to see if the task can be performed.
-
-- Get_Task_First_Item_ID()  ///< returns an Item_ID = int pointing to the first element
-- Get_Task_Last_Item_ID()  ///< returns an Item_ID = int pointing to the last element
-- Get_Task_Element( Item_ID )  ///< returns the element belonging to this Item_ID = int
-
-
-//  get a list of all parts for this Model_ID (as retrieved from Task_ID )
-returning struct:
-Item_ID for this Part
-Memo_ID for this Part
-Initial Count for this Part
-
-- Get_Part_First_Item_ID( Model_ID )
-- Get_Part_Last_Item_ID(Model_ID )
-- Get_Part_Element( Item_ID,  Model_ID )
-
-
-
-/// get timeseries
-returns a struct with all details needed to know about this timecourse...
-
-- Get_TimecourseCountToObserve_First_Item_ID( Task_ID )
-- Get_TimecourseCountToObserve_Last_Item_ID( Task_ID )
-- Get_TimecourseCountToObserve_Element( Item_ID.  Task_ID )
-
-
-/// get start stop times
-- Get_Time_Simulation_Start(  Task_ID )
-- Get_Time_Simulation_Stop(  Task_ID )
-
-
-/// (later) get Event times + event actions
-returns:    event time + what parameters need to be changed at that time....
-- Get_ExternalEvent_First_Item_ID( Task_ID )
-- Get_ExternalEvent_Last_Item_ID( Task_ID )
-- Get_ExternalEvent_Element( Item_ID  Task_ID )
-
-
-/// (later) get parameter changes between runs
-returns:    Parameters_ID, MemorID, Initial value for this
-- Get_Parameter_First_Item_ID( Task_ID )
-- Get_Parameter_Last_Item_ID( Task_ID )
-- Get_Parameter_Element( Item_ID  Task_ID )
-
-
-
-// equations use MemoIDs for Parts and Parameters
-
-- Get_DAE_Equation_First_Item_ID( Task_ID )
-- Get_DAE_Equation_Last_Item_ID( Task_ID )
-- Get_DAE_Equation_Element( Item_ID.  Task_ID )
-
-
-
-// return all solver parameters...
-- Get_DAE_IDASdense_Task_Analyzer_Parameters( Task_ID )     /// initial step size, config tolerances, etc....
-- Get_SSA_SDM_Task_Analyzer_Parameters( Task_ID )              /// lazy update accuracy...
-
-
-
-
-
-
-// returns, ID, memoID, dependent parts list.... + net change by action along with the parts
-- Get_Actions_First_Item_ID( Task_ID )
-- Get_Actions_Last_Item_ID( Task_ID )
-- Get_Actions_Element( Item_ID.  Task_ID )
-
-
-// get all parts affected by an action ID
-return; part info + net change caused by this action.
-- Get_Part_Affected_by_Action_First_Item_ID( ActionID, Task_ID )
-- Get_Part_Affected_by_Action_Last_Item_ID( ActionID, Task_ID )
-- Get_Part_Affected_by_Action_Element( Item_ID, ActionID, Task_ID )
-
-
-
-
-
-
-- Get_SSA_PropensityFunction_First_Item_ID( Task_ID )
-- Get_SSA_PropensityFunction_Last_Item_ID( Task_ID )
-- Get_SSA_PropensityFunction_Element( Item_ID  Task_ID )
-
-
-
-
-
-
-
-Namespace + Classes
-------------------
-
-
-
+ 
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///  
+///  @brief   The interface between the Internal Representation and ModelAnalyzers.
+///  
+///  @details The complete set of functions that queries the Internal Representation to construct what ModelAnalyzers need to do.
+///           No object orientation for now.
+///           
+///           
+///           
+///  @sa      InternalRep
+///  
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 namespace Evolvix::InternalRep::Interface {
     
+
     
-    class
+    ///////// Maybe the following commentaries should only be put in the implementation file...???
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  
+    ///  @brief     Get an upper limit for XXX_ID
+    ///             
+    ///  @details   <#ToDo_detailed_description#>
+    ///             
+    ///  @param     Task_ID uniquely defines the Task in the Workunit that
+    ///             defines the context for all other queries to the Interface.
+    ///             
+    ///  @return    Item_ID that is basically a counter giving an upper 
+    ///             limit for how many XXX items exist in this collection;
+    ///             return is -1 if the collection is empty.
+    ///             
+    ///  @sa        Get__XXX__ID_Maximal
+    ///  @sa        Get__XXX__Exists
+    ///  @sa        Get__XXX__YYY
+    ///             
+    //   Item_ID         Get__XXX__ID_Maximal ( Task_ID ); 
+    
+    
+    /////// TODO clean up the code below by turning Item_IDs into specifically designed Part_IDs, Action_IDs etc.. for increased readability...
+    /////// TODO clean up all function signatures (( parameters mix up all sorts of inconsistencies...)) 
     
     
     
-    - Get_XXX_First_Item_ID()  ///< returns an Item_ID = int pointing to the first element
-    - Get_XXX_Last_Item_ID()  ///< returns an Item_ID = int pointing to the last element
-    - Get_XXX_Element( Item_ID )  ///< returns the element belonging to this Item_ID = int
+    
+    /// Get all WorkUnit_Task that need to be done
+    /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
+    ///
+    Item_ID                 Get__Task__ID_Maximal ( Task_ID )
+    bool                    Get__Task__Exists ( Task_ID )
+    ModelAnalyzer_ID        Get__Task__ModelAnalyzer_ID ( Task_ID )  // throws an exception if access out of bounds.
+    double                  Get__Task__Time_Simulation_Start ( Task_ID )  // throws an exception if access out of bounds.
+    double                  Get__Task__Time_Simulation_Stop ( Task_ID )  // throws an exception if access out of bounds.
+    
+    
+    // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
+    // You need to check this, else an exception is thrown.
+    bool            Get__DAE_IDAS_dense_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
+    double ?        Get__DAE_IDAS_dense_Task__Analyzer_Parameter__InitialStepsize ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double ?        Get__DAE_IDAS_dense_Task__Analyzer_Parameter__RelativeTolerance ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    ////////////////...........expand to report whatever details are needed about time courses.......
+    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
+    bool            Get__SSA_SDM_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
+    double ?        Get__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
+   
+    
+
+    
+    
+    /// Get a list of all Parts for the Model_ID associated with this Task_ID      
+    ///
+    Item_ID             Get__Part__ID_Maximal ( Task_ID )
+    bool                Get__Part__Exists ( Item_ID, Task_ID )
+    Item_ID             Get__Part__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double              Get__Part__Count_Initial ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double              Get__Part__Tolerance_Absolute ( Item_ID, Task_ID )  // For DAE/ODE solver, when an absolute tolerance is specified for each part.
+    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
+    ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
+
+    
+    
+    
+    /// Get a list of all Timeseries for this Task_ID
+    ///    
+    Item_ID         Get__TimecourseCountToObserve__ID_Maximal ( Task_ID )
+    bool            Get__TimecourseCountToObserve__Exists ( Item_ID, Task_ID )
+    double          Get__TimecourseCountToObserve__StartTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double          Get__TimecourseCountToObserve__StopTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    double          Get__TimecourseCountToObserve__YYYY ( Item_ID, Task_ID )      // throws an exception if access out of bounds.
+    ////////////////...........expand to report whatever details are needed about time courses.......
+    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
+                
+                    
+    /// These equations use a Memo_ID for identifying Parts and Parameters in the equations
+    ///    
+    Item_ID         Get__DAE_Equation__ID_Maximal ( Task_ID )
+    bool            Get__DAE_Equation__Exists ( Item_ID, Task_ID )
+    string          Get__DAE_Equation__MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    
+    
+                    
+                    
+    /// Get a list of all Actions
+    ///    
+    Item_ID         Get__Action__ID_Maximal ( Task_ID )
+    bool            Get__Action__Exists ( Item_ID, Task_ID )
+    Memo_ID         Get__Action__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    string          Get__Action__PropensityFunction_MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    ////////////////..........Kurt, you will have a lot to say about what additional variables you need for each action ......
+    
+    /// list of all parts that affect an action
+    Item_ID         Get__Action__AffectedBy_Part__ID_Maximal   ( Task_ID, Action_ID )
+    bool            Get__Action__AffectedBy_Part__Exists       ( Task_ID, Action_ID )
+    Memo_ID         Get__Action__AffectedBy_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    Item_ID         Get__Action__AffectedBy_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    
+    /// list of all parts that are affected by an action
+    Item_ID         Get__Action__Affects_Part__ID_Maximal   ( Task_ID, Action_ID )
+    bool            Get__Action__Affects_Part__Exists       ( Task_ID, Action_ID )
+    Memo_ID         Get__Action__Affects_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    Item_ID         Get__Action__Affects_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
+    double          Get__Action__Affects_Part__NetChange_in_PartCount_AfterAction           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
     
     
     
     
     
+/////////// add those at some later date....
+//    
+//    /// (later) get Event times + event actions
+//returns:    event time + what parameters need to be changed at that time....
+//    - Get_ExternalEvent_First_Item_ID( Task_ID )
+//    - Get_ExternalEvent_Last_Item_ID( Task_ID )
+//    - Get_ExternalEvent_Element( Item_ID  Task_ID )
+//    
+//    
+//    /// (later) get parameter changes between runs
+//returns:    Parameters_ID, MemorID, Initial value for this
+//    - Get_Parameter_First_Item_ID( Task_ID )
+//    - Get_Parameter_Last_Item_ID( Task_ID )
+//    - Get_Parameter_Element( Item_ID  Task_ID )
+//    
+
     
     
     
     
-    
-    
-    
-    
-    
-    
-} // end Evolvix::InternalRep::Interface
+} // end namespace - Evolvix::InternalRep::Interface
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//================================================================================
+//================================================================================
+//================================================================================
+//================================================================================
+//================================================================================
+//
+//            There is stuff about the latest workflow design below.
+//
+//================================================================================
+//================================================================================
+//================================================================================
+//================================================================================
+//================================================================================
+//
+//
+//
+//
+//
+//
+//
+//Position of the Interface classes in the Workflow (as of June 2013)
+//================================================================================
+//
+//State:          Clock.EvolvixQuest.txt
+//Activity:       - Parser -->
+//State:          Clock.EvolvixQuest.InternalRep_Parsed.pb  (or later .evolvix)
+//Activity:       .... many more actions by Transformers ....
+//....
+//- Transformer.Global.NameReflectingWhatTheTransformerDoes -->
+//...
+//State:          Clock.EvolvixQuest.InternalRep_Next2Full.pb  // just one step away from full
+//Activity:       - Transformer.Global.Make_ItemsUnique_MemoID_IntegrityCheck -->
+//State:          Clock.EvolvixQuest.InternalRep_Full.pb  // this is the Quest_Full
+//
+//------------ above:  InternalRep_... denotes this is a step before Quest_Full
+//------------ simply copy the Quest_Full above to each Quest_Analyzer file needed ----------
+//------------ below:  InternalRep.SSA.pb ( the dot denotes this is a step after Quest_Full )
+//
+//
+//
+//Transformer.Global.Expand.ReversibleActions  // Any Expand transformer comes after the Quest_Full state has been reached. 
+//Transformer.Global.Expand.Rules              // if we want to make rule based models explicit...
+//
+//
+//
+//Activity:       ----- nothing now, just copy as there is nothing to expand -----
+//State:          Clock.EvolvixQuest.InternalRep.AllActionsExpanded.pb  // this Quest expanded all actions etc into an explicit network
+//
+//
+//Activity:       -  Transformer.SSA.InstantiatePropensityEquations -->    // the last step for SSA in general
+//State:          Clock.EvolvixQuest.InternalRep.SSA.PropensitiesComputed.pb  // the Quest in a form that works for SSA Simulators
+//// this is a stepping stone on the way to getting it into DAE
+//
+//Activity:       -  Transformer.DAE.CompileRateAndAlgebraicEquations  -->    // the last step for DAE in general
+//State:          Clock.EvolvixQuest.InternalRep.DAE.EquationsCompiled.pb  // the Quest in a form that works for DAE Simulators
+//
+//
+//Activity:       -  Transformer.SSA.SDM.GenerateSingleRuns -->           // producing all tasks for SSA_SDM
+//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.All.pb           // the Quest fully prepared for SSA_SDM scheduling
+//
+//
+//Activity:       -  Transformer.DAE.IDAS_dense.GenerateSingleRuns -->    // producing all tasks for DAE_IDAS_dense
+//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.All.pb        // the Quest fully prepared for IDAS_dense scheduling
+//
+//
+//
+//// Packaging Workunits could be done by a common transformer that expects only certain standards that are not model specific.
+//
+//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.All.pb           // the Quest fully prepared for SSA_SDM scheduling
+//Activity:       -  Transformer.Workunit_Packer  -->                     // produce _Core + _WorkUnits for SSA_SDM, DAE_IDAS_dense and all other types of Analyzers. 
+//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.Core.pb          // the Quest Core ready to run this parameter combination
+//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.Workunit.pb      // the Quest Core ready to run this parameter combination
+//
+//// and the same Transformer does this for DAE_IDAS_dense
+//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.All.pb           // the Quest fully prepared for SSA_SDM scheduling
+//Activity:       -  Transformer.Workunit_Packer  -->                     // produce _Core + _WorkUnits for SSA_SDM, DAE_IDAS_dense and all other types of Analyzers. 
+//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.Core.pb          // the Quest Core ready to run this parameter combination
+//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.Workunit.pb      // the Quest Core ready to run this parameter combination
+//
+//_Core       = Everything about a Task to perform it once or repeat it many times without changing parameters.
+//_WorkUnit   = Building on _Core, what do I need to change to run the next task that is similar to the previous one.
+//
+//
+//================================================================================
+//
+//
+//
+//The structure of the WorkUnit_SingleRunTask structures in ProtoBuf file:
+//
+//repeat WorkUnit_SingleRunTask;
+//
+//WorkUnit_SingleRunTask {
+//    Item_ID             Task_Scheduled_ID;        ///< ID for this unique combination
+//    Item_ID             Model_ID;                 ///< Point to the one single Model that is being computed
+//    Item_ID             Model_ParameterCombination_ID; ///< Parameter combination ID that makes this run unique.
+//    Item_ID             Query_ID;                 ///< Point to the top query that includes all sub queries for this Task
+//    Item_ID             Query_ParameterCombination_ID; ///< Modifications of the query specific to this Task.
+//    Item_ID             Analyzer_Scheduled_ID;    ///< Queried by specific Worker to check if this can be done
+//    Item_ID             Analyzer_Scheduled_ParameterCombination_ID;  ///< systematic changes in analyzer parameters
+//    
+//    repeated Variable_ParameterChange    {MemoID, Value}  ///< simple double parameters...  do other types later
+//    MemoIDs are QuestUnique  (M...Q...T...)
+//    
+//    // find a way to change ANY parameter in Quest that could affect this Task (or its Model or Queries)
+//    
+//    bytestream ??       RandomNumberSeed; ///< set Mersenne twister to something unique in seedlength...
+//    double              CPU_Time_Prediction
+//    // double           RAM... etc predictions.  == standartizsed Global computing variabels...
+//    
+//    
+//}
+//
+//
+//================================================================================
+//
+//
+
+
+
+
+
