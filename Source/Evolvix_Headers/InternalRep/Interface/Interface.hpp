@@ -32,20 +32,23 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-
+///
 ///  @todo      Provide an implementation for all these functions
 ///  @bug       Not working yet
-
+///
 ////////////////////////////////////////////////////////////////////////////////
-
+///
 ///  @brief     Interface between ModelAnalyzers and InternalRepresentation in ProtoBuff
-
+///
 ///  @details   Interface as defined by functions used by ModelAnalyzers to extract
 ///             Task, Query and Model data from the Protocol Buffers Internal Representation
 ///             in order to construct the model in the ModelAnalyzer specific representation
 ///             that is best used for the specific analysis task by the given analyzer.
 ///
-///             Design principles for the Interface:
+///
+///
+///             Design principles for the Interface
+///             -----------------------------------
 ///
 ///             1. Avoid returning structs to keep the interface flexible:
 ///                Define a new function for each elementary data type that needs to be returned.
@@ -56,7 +59,10 @@
 ///                in the internal representation when looping over collections.
 ///                This simplifies any parallelization that might come later.
 ///
-///             Recurring patterns in constructing the Interface:
+///
+///
+///             Recurring patterns in constructing the Interface
+///             ------------------------------------------------
 ///
 ///             Besides providing access to single elementary values (e.g. Time_Initial for
 ///             a Simulation) the interface provides access to many collections of items
@@ -82,38 +88,173 @@
 ///                described below). Walking in steps of +1 is guaranteed get to the final ID.
 ///
 ///             4. There is no guarantee that each element of a collection exists.
-///                While each item exists in principle, it might not be active for a particular
+///                While each item exists in principle, it might not be active for any particular
 ///                given task. Whether an item is active or not is determined by the Interface
-///                based on information stored in the ProtocolBuff file about a given Task.
+///                based on information stored about a given Task in the Internal Representation.
 ///                How this is done and whether the resulting model is correct is not the
 ///                worry of the analyzer.
 ///                What is the worry of the analyzer, is to make sure that only existing
 ///                items are actually being incorporated into the model. Thus before
 ///                extracting any data from an item, each ModelAnalyzer needs to test,
-///                whether that the Item in the Collection with that Item_ID actually exists.
+///                whether that Item in the Collection with that Item_ID actually exists.
 ///                This is done by calling the following function:
 ///                >
-///                >    bool    Get__CollectionName__Exists (Item_ID, Task_ID)
+///                >    bool    Get__CollectionName__Exists ( Item_ID, Task_ID )
 ///                >
 ///                If this returns "true" or "1", then data extraction can go ahead using
-///                functions like for example (if requiring a Memo_ID)
+///                functions like for example (if requiring a Memo_ID):
 ///                >
-///                >    Memo_ID     Get__CollectionName__Memo_ID ()
+///                >    Memo_ID     Get__CollectionName__Memo_ID ( Item_ID, Task_ID )
 ///                >
-///
-///
-///
-///
-///
-///
-///
-///
-///
-///
-///
-
-
-///             Strategic decision: Implement this as functions only for now to avoid the
+///                If the analyzer forgets to check if a particular piece of data exists,
+///                then the access method will throw an error.
+///                
+///             5. Guaranteed bounds on valid Item_IDs will be implemented later (if ever).
+///                It is currently not clear if we will ever need collections of items
+///                that do not start at zero. If we do, we plan to implement the following
+///                interface:
+///                >
+///                >     Item_ID    Get__CollectionName__ID_First ( Task_ID )
+///                >     Item_ID    Get__CollectionName__ID_Last  ( Task_ID )
+///                >
+///                Where the _ID_First is the first Item_ID guaranteed to be valid and
+///                _ID_Last is the last Item_ID guaranteed to be valid. Hence an Analyzer
+///                can safely ignore all Item_IDs outside of the range defined by this
+///                pair of _ID_First and _ID_Last. 
+///                Since the use of a limited _ID_First to _ID_Last range does NOT guarantee
+///                that all Item_IDs inbetween exist, the Analyzer will still need to check 
+///                the existence of data for each Item_ID that is used to retrieve data.
+///                
+///             6. Walking across multiply nested structures.
+///                Suppose there was a LevelA Collection, where each element in A has
+///                an associated LevelB Collection and each element in B has an associated
+///                Level C collection. As a real example think of walking across all Parts
+///                involved in each of all the Actions. This will be implemented as follows:
+///                >
+///                >    Item_ID     Get__Action__ID_Maximal         ( Task_ID )
+///                >    Item_ID     Get__Action__Part__ID_Maximal   ( Task_ID, Action_ID )
+///                >
+///                Or in the general case:
+///                >
+///                >    Item_ID     Get__LevelA__ID_Maximal                 ( Task_ID )
+///                >    Item_ID     Get__LevelA__LevelB__ID_Maximal         ( Task_ID, LevelA_ID )
+///                >    Item_ID     Get__LevelA__LevelB__LevelC__ID_Maximal ( Task_ID, LevelA_ID, LevelB_ID )
+///                >
+///                Which will define the following existence functions:
+///                >
+///                >    bool        Get__LevelA__Exists                     ( Task_ID, LevelA_ID  )
+///                >    bool        Get__LevelA__LevelB__Exists             ( Task_ID, LevelA_ID, LevelB_ID )
+///                >    bool        Get__LevelA__LevelB__LevelC__Exists     ( Task_ID, LevelA_ID, LevelB_ID, LevelC_ID )
+///                >
+///                And will use the following  functions for accessing DataFieldX:
+///                >
+///                >    Item_ID     Get__LevelA__DataFieldX                 ( Task_ID, LevelA_ID )
+///                >    Item_ID     Get__LevelA__LevelB__DataFieldX         ( Task_ID, LevelA_ID, LevelB_ID)
+///                >    Item_ID     Get__LevelA__LevelB__LevelC__DataFieldX ( Task_ID, LevelA_ID, LevelB_ID, LevelC_ID )
+///                >
+///                This structure can be nested as deeply as necessary and is thus entirely general.
+///              
+///             7. Always pass on the Task_ID.
+///                To allow the Interface and the Internal Representation to unambiguously identify
+///                every item, a series of IDs needs to be passed on that specify the precise location
+///                of the data in the Evolvix Quest submitted by the user. How to do this exactly
+///                is beyond the scope of this document, but the following simple principles may 
+///                help understand this. 
+///                     
+///                     Each SingleRunTask has 1 uniqe Model, 1 Parameter Combination and a set of queries. 
+///                
+///                The Task_ID specifies a unique SingleRunTask and hence specifies a 
+///                unique Model and a unique Parameter Combination. The internal representation will
+///                keep track of these tasks in a Workunit definition and can hence identify 
+///                which model applies to a SingleRunTask specified via Task_ID. 
+///                Since simple models have only a single list of Parts, a Task_ID can be used 
+///                to fully specify a list of Parts and other model related lists.
+///                
+///                Thus, Analyzers need to get the Task_ID they are working on and that
+///                in combination with the information extracted out of the Interface function calls
+///                should be enough to access all data relevant for this task in the Internal Representation.
+///             
+///             
+///             
+///             Interface structure overview 
+///             ---------------------------- 
+///             
+///             An overview of the Interface functions needed to provide access to the 
+///             DataField YYY of an item with Item_ID in a Collection of Category XXX:
+///                >
+///                >    Item_ID         Get__XXX__ID_Maximal ( Task_ID )
+///                >    bool            Get__XXX__Exists ( Item_ID, Task_ID )
+///                >    Type_of_YYY     Get__XXX__YYY ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+///                >
+///                >    Item_ID         Get__XXX__ID_First ( Task_ID )
+///                >    Item_ID         Get__XXX__ID_Last  ( Task_ID )
+///                >
+///             Here XXX is either a Category or some other quantity of interest for 
+///             ModelAnalyzers. YYY is a DataField of XXX or denotes a specific
+///             quantity of interest that the ModelAnalyzer needs to know about XXX. 
+///             
+///             We will not repeat here how this scheme expands to retieving nested  
+///             lists (see point 6 above). The rest of this interface file spells out 
+///             all XXX and YYY etc combinations that are needed for the 
+///             currently supported set of Analyzers.
+///             
+///             
+///             
+///             Sample Code for getting a list of Memo_IDs for all Parts 
+///             --------------------------------------------------------
+///             
+///             Here XXX == Part and YYY == Memo_ID. To loop over all Parts in the Model 
+///             associated with a particular given Task_ID: 
+///                >
+///                >
+///                >    // preparations
+///                >    Item_ID     External_Index_Part_ID = 0;
+///                >    Item_ID     Internal_Index_Part_ID = 0;
+///                >    vector <string> Part_Memo_ID_Colection; 
+///                >
+///                >    // walk over all Parts stored in the Internal Representation for the given Task_ID
+///                >    for (   External_Index_Part_ID = 0;      External_Index_Part_ID++;
+///                >            External_Index_Part_ID  <  Get__Part__ID_Maximal ( Task_ID )   ) 
+///                >    {
+///                >        if (  Get__Part__Exists ( External_Index_Part_ID, Task_ID ) == true ) { // The item exists. 
+///                >                
+///                >            Part_Memo_ID_Colection [ Internal_Index_Part_ID ] = Get__Part__Memo_ID ( External_Index_Part_ID, Task_ID );
+///                >            // extract additional data here if that is necessary...
+///                >            Internal_Index_Part_ID ++;  // keep track of how many parts were extracted
+///                >    
+///                >        }   // Nothing to do if the item did not exist. 
+///                >    }   // look at the next (external) item, as defined by the Internal Representation.    
+///                >    // now Part_Memo_ID_Colection contains a list of Memo_IDs for all existing Parts.
+///                >
+///             
+///             This code in the Worker will get the first valid task for the current Analyzer:
+///                >
+///                >    // preparations
+///                >    MyCurrent_ModelAnalyzer_ID == Evolvix::InternalRep::
+///                >            ProtoBuff:: GoTo_Enum_Uniquely_Identifying_Your_ModelAnalyzer ; 
+///                >
+///                >    // walk over all Tasks stored in the Internal Representation for the given Quest
+///                >    for (   Item_ID  External_Index_Task_ID = 0;      External_Index_Task_ID++;
+///                >            External_Index_Task_ID  <  Get__Task__ID_Maximal ()   ) 
+///                >    {
+///                >        if (  Get__Task__Exists ( Task_ID ) == true ) { // The item exists. 
+///                >        if (  Get__Task__ModelAnalyzer_ID ( Task_ID ) == MyCurrent_ModelAnalyzer_ID ) { // Task for this Analyzer. 
+///                >                
+///                >            MyCurrent_ModelAnalyzer.Initialize ( Task_ID ); // Construct everything from the Task_ID
+///                >            MyCurrent_ModelAnalyzer.Start ( );              // Do what ever needs to be done to run the analysis.
+///                >    
+///                >        }   // Nothing to do if the task was not for MyCurrent_ModelAnalyzer
+///                >        }   // Nothing to do if the task did not exist. 
+///                >    }   // look at the next task, as defined by the Internal Representation.    
+///                >    // by now all tasks for MyCurrent_ModelAnalyzer in the quest will have been computed.
+///                >
+///                >
+///             
+///             
+///             Strategic decision
+///             ------------------ 
+///                
+///             Implement this as functions only for now to avoid the
 ///             engineering overhead that comes with defining this as an object oriented
 ///             interface. Use descriptive and unique names to allow this interface to grow
 ///             as needed. Probably at some point in the future this may get refactored into
@@ -127,7 +268,9 @@
 ///             will need to be done. Right now we do not yet know enough about
 ///             how to structure this interface to have a good stab at designing it.
 ///             Thus we go for the simplest non-object-oriented variant for now.
-///
+///             Even if that means that there will be a large number of functions in 
+///             the Evolvix::InternalRep::Interface namespace.
+///             
 ///
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -255,6 +398,11 @@ for (       Item_ID index = Get_XXX_First_Item_ID();  index++;
 
 Functions
 ---------
+///                >    Item_ID         Get__XXX__ID_Maximal ( Task_ID )
+///                >    bool            Get__XXX__Exists ( Item_ID, Task_ID )
+///                >    Type_of_YYY     Get__XXX__YYY ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+
+
 
 
 Get_
