@@ -1,4 +1,4 @@
-*********#!/bin/bash
+#!/bin/bash
 
 #Store the full path to the directory
 #need to add code to make sure that the script is running from the right spot
@@ -32,7 +32,7 @@ Make_Build_Folder() {
 		mkdir -p Libraries/Model_Analyzer/DAE_IDAS_Dense
 		mkdir -p Libraries/Model_Analyzer/SSA_SDM
 		
-		mkdir -p Libraries/Parser****
+		mkdir -p Libraries/Parser
 		
 		mkdir -p Libraries/Query
 		mkdir -p Libraries/Query/TimeSeries_Counts_Manager
@@ -293,21 +293,21 @@ function Run_CMake() {
 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/SSA_SDM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/SSA_SDM/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; } 
 
- 	#Run CMake for DAE_IDAS_Dense
- 	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
- 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
- 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#  	#Run CMake for DAE_IDAS_Dense
+#  	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
+#  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
+#  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
 # 	
 # 	#Run CMake for Evolvix_Parser
 # 	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
 # 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Evolvix_Language/Evolvix_Parser
 # 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Evolvix_Language/Evolvix_Parser 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
 
- 	#Run CMake for TimeSeries_Counts_Manager
- 	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
- 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Query/TimeSeries_Counts_Manager
- 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Querys/TimeSeries_Counts_Manager/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
-# 	
+ 	# #Run CMake for TimeSeries_Counts_Manager
+#  	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
+#  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Query/TimeSeries_Counts_Manager
+#  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Querys/TimeSeries_Counts_Manager/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+# # 	
 # 	#Run CMake for SDM_TSM_Test
 # 	printf "%b" "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
 # 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
@@ -335,7 +335,7 @@ Check_Boost_Test
 
 Check_muParser
 
-Check_IDAS
+#Check_IDAS
 
 Run_CMake
 
