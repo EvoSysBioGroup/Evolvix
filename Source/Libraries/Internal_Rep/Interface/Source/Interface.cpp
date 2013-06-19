@@ -40,8 +40,6 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
-using namespace Evolvix;
-using namespace InternalRep;
 
 Interface::Interface() {}
 
