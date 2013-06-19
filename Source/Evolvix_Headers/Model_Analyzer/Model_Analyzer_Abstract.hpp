@@ -18,21 +18,21 @@
 
 class TimeSeries_Counts_Manager;
 
-class ModelAnalyzer_abstract {
+class Model_Analyzer_Abstract {
     public:    
         /** The constructors of specific results generators should only do minimal work.  In other words, the constructors of specific results generators should set all of the data members to their default 
             values but not actually set up any of model.  Intialize() is meant to do the actual work of setting up the model.  Letting Initialize() handle the major work of setting up the 
             model allows for smooth handling of any errors.
         @sa ModelAnalyzer_abstract::Initialize()
         */
-        ModelAnalyzer_abstract() {};
+        Model_Analyzer_Abstract() {};
     
         /** The destructors of the specific results generators are not expected to do anything besides perform the normal clean-up duties of a destructor (e.g. releasing memory).  Most of the 
             clean-up work should be done by the Finalize() method.  If there is any memory that needs to be released, the destructor should take responsibility for it, because Finalize() 
             may not necessarily be called if any errors arise.
         @sa ModelAnalyzer_abstract::Finalize()
         */
-        virtual ~ModelAnalyzer_abstract() {};
+        virtual ~Model_Analyzer_Abstract() {};
  
         /** The purpose of Initialize() is to set up the entire model and all of the necessary default and non-default parameters.  The expectation is that after calling Initialize(), the 
             specific results generators are ready to start generating results.  Any errors enCounted during 
