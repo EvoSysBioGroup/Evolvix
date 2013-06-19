@@ -9,3 +9,7 @@ if(MUPARSER_INCLUDE_DIR AND MUPARSER_LIBRARY)
 else()
     set(MUPARSER_FOUND FALSE)
 endif()
+
+if(muParser_FIND_REQUIRED AND NOT MUPARSER_FOUND)
+    message(FATAL_ERROR "Could not find muparser.")
+endif()
