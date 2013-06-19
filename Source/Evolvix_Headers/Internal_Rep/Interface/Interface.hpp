@@ -313,9 +313,19 @@
 ///  @sa      InternalRep
 ///  
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-namespace Evolvix::InternalRep::Interface {
-    
 
+#ifndef INTERFACE_H
+#define	INTERFACE_H
+#include "Evolvix_Headers/Model_Analyzer/ModelAnalyzer_abstract.hpp"
+
+
+namespace Evolvix { namespace InternalRep {
+    
+    class Interface {
+    public:
+        Interface();
+        virtual ~Interface();
+    
     
     ///////// Maybe the following commentaries should only be put in the implementation file...???
     
@@ -444,11 +454,12 @@ namespace Evolvix::InternalRep::Interface {
 //    - Get_Parameter_Element( Item_ID  Task_ID )
 //    
 
+private:
+        
+};
     
     
-    
-    
-} // end namespace - Evolvix::InternalRep::Interface
+} } // end namespace - Evolvix::InternalRep::Interface
 
 
 
@@ -586,6 +597,6 @@ namespace Evolvix::InternalRep::Interface {
 //
 
 
-
+#endif	/* INTERFACE_H */
 
 
