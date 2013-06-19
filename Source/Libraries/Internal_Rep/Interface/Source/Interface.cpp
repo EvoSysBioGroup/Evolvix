@@ -39,8 +39,61 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
+
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 
-Interface::Interface() {}
 
-Interface::~Interface(){}
+Interface::Interface() {
+}
+
+Interface::~Interface(){
+}
+
+Item_ID EIR::Interface::Get_EIR__Task__ID_Maximal (){
+    return 0;
+}
+
+bool Interface::Get_EIR__Task__Exists ( Task_ID ){
+    return 0;
+}
+
+ModelAnalyzer_ID EIR::Interface::Get_EIR__Task__ModelAnalyzer_ID ( Task_ID ){
+    return 0;
+}
+
+double Interface::Get_EIR__Task__Time_Simulation_Start ( Task_ID ){
+    return 0;
+}
+
+double Interface::Get_EIR__Task__Time_Simulation_Stop ( Task_ID ){
+    return 0;
+}
+
+bool Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists ( Task_ID ){
+}
+
+double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize ( Item_ID, Task_ID ){
+}
+
+Item_ID Interface::Get_EIR__Part__ID_Maximal ( Task_ID ){
+}
+
+bool nterface::Get_EIR__Part__Exists ( Item_ID, Task_ID ){
+}
+
+Item_ID Interface::Get_EIR__Part__Memo_ID ( Item_ID, Task_ID ){
+}
+
+double Interface::Get_EIR__Part__Count_Initial ( Item_ID, Task_ID ){
+}
+
+double Interface::Get_EIR__Part__Tolerance_Absolute ( Item_ID, Task_ID ){
+}
+
+
+
+
+
+
+
+

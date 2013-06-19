@@ -1,6 +1,6 @@
 
 ///
-///  @file  ODE_IDAS.cpp
+///  @file  DAE_IDAS_Dense.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -42,16 +42,18 @@
 
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 
-ODE_IDAS::ODE_IDAS() {
+
+DAE_IDAS_Dense::DAE_IDAS_Dense() {
     AlgebraicVariables = NULL;
     ida_mem = NULL;
     
 }
 
-ODE_IDAS::~ODE_IDAS() {
+DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 }
 
-void ODE_IDAS::Initialize(ODE_Input_Index& Input_rpar) {
+void DAE_IDAS_Dense::Initialize(Interface& Input_rpar) {
+    /*
     NumberOfParts = Input_rpar.Get_NumberOfParts();
     AlgebraicVariables = N_VNew_Serial(NumberOfParts);
     DifferentialVariables = N_VNew_Serial(NumberOfParts);
@@ -68,7 +70,7 @@ void ODE_IDAS::Initialize(ODE_Input_Index& Input_rpar) {
     muExpression.resize(muEquations.size());
     
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
-        Data_container(AlgebraicVariables,i+1) = Input_rpar.Initial_Counts[i];
+      //  Data_container(AlgebraicVariables,i+1) = Input_rpar.Initial_Counts[i];
         muValues[i] = Data_container(AlgebraicVariables,i+1);
     }
 
@@ -80,7 +82,7 @@ void ODE_IDAS::Initialize(ODE_Input_Index& Input_rpar) {
     for(std::vector<int>::size_type i = 0; i != Input_rpar.Absolute_Tolerance.size(); i++) {
         Data_container(SetOfAbsoluteTolerances,i+1) = Input_rpar.Absolute_Tolerance[i];
     }
-    
+    */
     
     /* Call idaCreate to create the solver memory and specify the
      * Backward Differentiation Formula and the use of a Newton iteration */
@@ -105,18 +107,15 @@ void ODE_IDAS::Initialize(ODE_Input_Index& Input_rpar) {
     ida_status= IDASetStopTime(ida_mem, Time_Stop);
 }
 
-double ODE_IDAS::Get_Part_Count(const size_t Part_ID_vpar) const {
+double DAE_IDAS_Dense::Get_Part_Count(const size_t Part_ID_vpar) const {
     return Data_container(AlgebraicVariables, Part_ID_vpar);
 }
 
-double ODE_IDAS::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const {
+double DAE_IDAS_Dense::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const {
     return Data_container(AlgebraicVariables_PreviousTimeStep, Part_ID_vpar);    
 }
 
-void ODE_IDAS::Initialize(const Evolvix_Internal_Representation&){   
-}
-
-void ODE_IDAS::Start(TimeSeries_Counts_Manager& TSM_rpar){
+void DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
     
     Initial_Time += 0.4;
     while(1) {
@@ -147,33 +146,33 @@ void ODE_IDAS::Start(TimeSeries_Counts_Manager& TSM_rpar){
     
 }
 
-void ODE_IDAS::PrepareForPause(){
+void DAE_IDAS_Dense::PrepareForPause(){
     
 }
-void ODE_IDAS::Finalize(){
+void DAE_IDAS_Dense::Finalize(){
     
 }
-void ODE_IDAS::Set_Time_Stop(double){
+void DAE_IDAS_Dense::Set_Time_Stop(double){
     
 }
 
-double ODE_IDAS::Get_Interpolated_Time(const size_t Part_ID_vpar, const double Count_Input_vpar) {
+double DAE_IDAS_Dense::Get_Interpolated_Time(const size_t Part_ID_vpar, const double Count_Input_vpar) {
     return Interpolate(Count_Input_vpar, Get_Part_Count_PreviousTimeStep(Part_ID_vpar), Get_Part_Count(Part_ID_vpar), 
             Time_Global_LastTimeStep, Time_Global_Current);
 }
 
-double ODE_IDAS::Get_Interpolated_Count(const size_t Part_ID_vpar, const double Time_Input_vpar) {
+double DAE_IDAS_Dense::Get_Interpolated_Count(const size_t Part_ID_vpar, const double Time_Input_vpar) {
     return Interpolate(Time_Input_vpar, Time_Global_Current, Time_Global_LastTimeStep,
             Get_Part_Count(Part_ID_vpar), Get_Part_Count_PreviousTimeStep(Part_ID_vpar));
 }
 
-double ODE_IDAS::Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b) { // spliting interpolation.
+double DAE_IDAS_Dense::Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b) { // spliting interpolation.
     double PointInLimit_b;
     PointInLimit_b = (((KnownLimit_a - LastPoint_a)*(NextPoint_b - LastPoint_b)) / (NextPoint_a - LastPoint_a)) + LastPoint_b;
     return PointInLimit_b;
 }
 
-void ODE_IDAS::Function_Initialization()
+void DAE_IDAS_Dense::Function_Initialization()
 {
 
     try {
@@ -192,9 +191,9 @@ void ODE_IDAS::Function_Initialization()
     }
 }
 
- int ODE_IDAS::Function_Converted(realtype t, N_Vector Algebraic, N_Vector Differential, N_Vector Residual, void *user_data)
+ int DAE_IDAS_Dense::Function_Converted(realtype t, N_Vector Algebraic, N_Vector Differential, N_Vector Residual, void *user_data)
 {
-    ODE_IDAS* Solver_ref = reinterpret_cast<ODE_IDAS*>(user_data);
+    DAE_IDAS_Dense* Solver_ref = reinterpret_cast<DAE_IDAS_Dense*>(user_data);
     for (size_t i = 0; i < Solver_ref->NumberOfParts; i++){
         Solver_ref->muValues[i] = Data_container(Algebraic,i+1);
     }

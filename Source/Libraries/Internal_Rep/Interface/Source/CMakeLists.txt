@@ -12,7 +12,7 @@ include_directories("${ROOT_DIR}/Source/")
 
 #Gather all the header files for the Interface library
 file(GLOB Interface_Header "${ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Interface.hpp")
-set(ModelAnalyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/ModelAnalyzer_abstract.hpp")
+set(ModelAnalyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer_abstract.hpp")
 
 #Gather all the .cpp files for the Interface Library
 file(GLOB Interface_CPP_FILES "./*.cpp")

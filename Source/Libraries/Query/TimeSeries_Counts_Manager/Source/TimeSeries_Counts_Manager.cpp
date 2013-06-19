@@ -9,13 +9,14 @@
 
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 
+
 TimeSeries_Counts_Manager::TimeSeries_Counts_Manager() {
 }
 
 TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
-void TimeSeries_Counts_Manager::Initialize(ModelAnalyzer_abstract& Model_rpar, Interface& TS_rpar) {
+void TimeSeries_Counts_Manager::Initialize(Model_Analyzer_Abstract& Model_rpar, Interface& TS_rpar) {
     Model_ref = &Model_rpar;
 /*
     for (Interface::iterator it = TS_rpar.begin(); it != TS_rpar.end(); it++) {

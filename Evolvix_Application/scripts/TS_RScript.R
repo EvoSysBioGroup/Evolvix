@@ -6,7 +6,7 @@ require(ggplot2)
 print(1)
 #set directories and Timestamp
 Timestamp <- commandArgs(TRUE)[2]
-Directory <- paste(commandArgs(TRUE)[1], "Most_Recent_Output", sep="/")
+Directory <- paste(commandArgs(TRUE)[1], "Results_Most_Recent", sep="/")
 PDF_Directory <- paste(Directory, "/", "PDFs_", Timestamp, sep="")
 TS_Directory  <- paste(Directory, "/", "Raw_Time_Series_", Timestamp, sep="")
 print(2)

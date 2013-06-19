@@ -42,9 +42,47 @@
 
 #include "Evolvix_Headers/Worker/Worker.hpp"
 
+
 Worker::Worker() {
 }
 
 Worker::~Worker(){
 }
 
+void Worker::Initialize() {
+    Task_ID Current_Task;
+    Current_Task = 0;
+    while(Current_Task != Interface_Worker.Get_EIR__Task__ID_Maximal()){
+        switch(Interface_Worker.Get_EIR__Task__ModelAnalyzer_ID(Current_Task)){
+            case 0:
+                Model_Analyzer = SSA_SDM(new SSA_Solver);
+                ;
+            case 1:
+                Model_Analyzer = DAE_IDAS_Dense(new DAE_Solver);
+                ;
+            
+        }
+    }
+  ///             This code in the Worker will get the first valid task for the current Analyzer:
+    ///                >
+    ///                >    // preparations
+    ///                >    MyCurrent_ModelAnalyzer_ID == Evolvix::InternalRep::
+    ///                >            ProtoBuff:: GoTo_Enum_Uniquely_Identifying_Your_ModelAnalyzer ;
+    ///                >
+    ///                >    // walk over all Tasks stored in the Internal Representation for the given Quest
+    ///                >    for (   Item_ID  External_Index_Task_ID = 0;      External_Index_Task_ID++;
+    ///                >            External_Index_Task_ID  <  Get_EIR__Task__ID_Maximal ()   )
+    ///                >    {
+    ///                >        if (  Get_EIR__Task__Exists ( Task_ID ) == true ) { // The item exists.
+    ///                >        if (  Get_EIR__Task__ModelAnalyzer_ID ( Task_ID ) == MyCurrent_ModelAnalyzer_ID ) { // Task for this Analyzer.
+    ///                >
+    ///                >            MyCurrent_ModelAnalyzer.Initialize ( Task_ID ); // Construct everything from the Task_ID
+    ///                >            MyCurrent_ModelAnalyzer.Start ( );              // Do what ever needs to be done to run the analysis.
+    ///                >
+    ///                >        }   // Nothing to do if the task was not for MyCurrent_ModelAnalyzer
+    ///                >        }   // Nothing to do if the task did not exist.
+    ///                >    }   // look at the next task, as defined by the Internal Representation.
+    ///                >    // by now all tasks for MyCurrent_ModelAnalyzer in the quest will have been computed.
+    ///                >
+    ///                >
+}
