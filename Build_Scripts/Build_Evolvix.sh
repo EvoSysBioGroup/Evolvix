@@ -27,7 +27,7 @@ Make_Build_Folder() {
 	    mkdir -p Documentation
 	
 		mkdir -p Libraries/Internal_Rep
-		
+		mkdir -p Libraries/Internal_Rep/Interface
 		mkdir -p Libraries/Model_Analyzer
 		mkdir -p Libraries/Model_Analyzer/DAE_IDAS_Dense
 		mkdir -p Libraries/Model_Analyzer/SSA_SDM
@@ -312,8 +312,18 @@ function Run_CMake() {
 # 	printf "%b" "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
 # 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
 # 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/SDM_TSM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
-	
-	printf "%b" "\n-----------------------------------------------------------------\n\n"	
+
+    #Run CMake for Interface
+    printf "%b" "\nRunning CMake for Interface...\n"
+    cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Internal_Rep/Interface
+    cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Internal_Rep/Interface/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+
+    #Run CMake for Worker
+    printf "%b" "\nRunning CMake for Worker...\n"
+    cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Worker
+    cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Worker/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+
+	printf "%b" "\n-----------------------------------------------------------------\n\n"
 }
 
 #clean the build folder
@@ -339,8 +349,8 @@ Check_muParser
 
 Run_CMake
 
-# if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
-# then
-# 	printf "%b" "Encountered errors during the build process."
-# 	printf "%b" "\n-----------------------------------------------------------------\n\n"
-# fi
+ if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
+ then
+ 	printf "%b" "Encountered errors during the build process."
+ 	printf "%b" "\n-----------------------------------------------------------------\n\n"
+ fi
