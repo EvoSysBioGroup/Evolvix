@@ -1,5 +1,5 @@
 /// 
-///  @file  SDM_Simulator.hpp
+///  @file  SSA_SDM_Simulator.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -32,16 +32,20 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
 #ifndef SSA_SDM_Test_SDM_Simulator_hpp
 #define SSA_SDM_Test_SDM_Simulator_hpp
 
+////////////////////////////////////////////////////////////////////////////////
+///  @brief   Produces stochastic time series of a system of parts and actions.
+///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
+////////////////////////////////////////////////////////////////////////////////
 class SSA_SDM_Simulator {
     
 };

@@ -1,5 +1,5 @@
 /// 
-///  @file  SDM_Simulator_Test.cpp
+///  @file  SSA_SDM_Simulator_Test.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -32,8 +32,8 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief     Tests the SDM simulator.
 ////////////////////////////////////////////////////////////////////////////////
