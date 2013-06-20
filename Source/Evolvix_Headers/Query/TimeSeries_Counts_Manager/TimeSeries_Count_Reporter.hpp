@@ -80,7 +80,9 @@
          */
         TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
                 double StartTime_vpar, double EndTime_vpar,
-                int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
+                int ChangesExceeding_Measure_vpar,
+                double ChangesExceeding_Limit_1_vpar,
+                double ChangesExceeding_Limit_2_vpar,
                 double ReportingTime_Interval_vpar,
                 std::string Record_Counts_When_Crossing_Times_vpar,
                 TimeSeries_Counts_Manager& TSM_rpar);    

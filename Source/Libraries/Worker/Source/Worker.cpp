@@ -50,39 +50,57 @@ Worker::~Worker(){
 }
 
 void Worker::Initialize() {
-    Task_ID Current_Task;
-    Current_Task = 0;
-    while(Current_Task != Interface_Worker.Get_EIR__Task__ID_Maximal()){
-        switch(Interface_Worker.Get_EIR__Task__ModelAnalyzer_ID(Current_Task)){
+
+    Task_ID External_Index_Task_ID = 0;
+    Interface_Worker.Set_EIR__Task__Task_ID(External_Index_Task_ID);
+    while(External_Index_Task_ID != Interface_Worker.Get_EIR__Task__ID_Maximal()){
+        if ( !Interface_Worker.Get_EIR__Task__Exists( External_Index_Task_ID )){ /*throw exception*/}
+        switch(Interface_Worker.Get_EIR__Task__Model_Analyzer_ID()){
             case 0:
-                Model_Analyzer = SSA_SDM(new SSA_Solver);
+                if(!Interface_Worker.Get_EIR__SSA_SDM_Task__Exists(External_Index_Task_ID)){/*throw exception*/}
+//                Analyzer = new SSA_SDM_Solver;
                 ;
             case 1:
-                Model_Analyzer = DAE_IDAS_Dense(new DAE_Solver);
+                if(!Interface_Worker.Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
+                Analyzer = new DAE_IDAS_Dense;
                 ;
             
         }
+        TSM.Initialize(Interface_Worker);
+        Analyzer->Initialize(Interface_Worker);
+        External_Index_Task_ID++;
+        Interface_Worker.Set_EIR__Task__Task_ID(External_Index_Task_ID);
     }
-  ///             This code in the Worker will get the first valid task for the current Analyzer:
-    ///                >
-    ///                >    // preparations
-    ///                >    MyCurrent_ModelAnalyzer_ID == Evolvix::InternalRep::
-    ///                >            ProtoBuff:: GoTo_Enum_Uniquely_Identifying_Your_ModelAnalyzer ;
-    ///                >
-    ///                >    // walk over all Tasks stored in the Internal Representation for the given Quest
-    ///                >    for (   Item_ID  External_Index_Task_ID = 0;      External_Index_Task_ID++;
-    ///                >            External_Index_Task_ID  <  Get_EIR__Task__ID_Maximal ()   )
-    ///                >    {
-    ///                >        if (  Get_EIR__Task__Exists ( Task_ID ) == true ) { // The item exists.
-    ///                >        if (  Get_EIR__Task__ModelAnalyzer_ID ( Task_ID ) == MyCurrent_ModelAnalyzer_ID ) { // Task for this Analyzer.
-    ///                >
-    ///                >            MyCurrent_ModelAnalyzer.Initialize ( Task_ID ); // Construct everything from the Task_ID
-    ///                >            MyCurrent_ModelAnalyzer.Start ( );              // Do what ever needs to be done to run the analysis.
-    ///                >
-    ///                >        }   // Nothing to do if the task was not for MyCurrent_ModelAnalyzer
-    ///                >        }   // Nothing to do if the task did not exist.
-    ///                >    }   // look at the next task, as defined by the Internal Representation.
-    ///                >    // by now all tasks for MyCurrent_ModelAnalyzer in the quest will have been computed.
-    ///                >
-    ///                >
 }
+
+void Worker::Start() {
+    Task_ID External_Index_Task_ID = 0;
+    while(External_Index_Task_ID != Interface_Worker.Get_EIR__Task__ID_Maximal()){
+        if ( !Interface_Worker.Get_EIR__Task__Exists( External_Index_Task_ID )){ /*throw exception*/}
+        switch(Interface_Worker.Get_EIR__Task__Model_Analyzer_ID()){
+            case 0:
+                if(!Interface_Worker.Get_EIR__SSA_SDM_Task__Exists(External_Index_Task_ID)){/*throw exception*/}
+                ;
+            case 1:
+                if(!Interface_Worker.Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
+        }
+        Analyzer->Start(TSM);
+        External_Index_Task_ID++;
+        Interface_Worker.Set_EIR__Task__Task_ID(External_Index_Task_ID);
+    }
+}
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        

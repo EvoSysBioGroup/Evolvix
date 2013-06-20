@@ -16,39 +16,51 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager() {
 TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
-void TimeSeries_Counts_Manager::Initialize(Model_Analyzer_Abstract& Model_rpar, Interface& TS_rpar) {
-    Model_ref = &Model_rpar;
-/*
-    for (Interface::iterator it = TS_rpar.begin(); it != TS_rpar.end(); it++) {
-        
-     switch (it->TS_type) {
-     case 0:
-     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(it->Part_ID, it->TS_ID,
-     it->StartTime, it->EndTime,
-     it->ChangesExceeding_Measure, it->ChangesExceeding_Limit_1, it->ChangesExceeding_Limit_2,
-     it->ReportingTime_Interval,
-     it->Record_Counts_When_Crossing_Times,
-     *this)));
-     break;
-     case 1:
-     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(it->Part_ID, it->TS_ID,
-     it->StartTime, it->EndTime,
-     it->LowerLimit_Value, it->UpperLimit_Value,
-     it->ChangesExceeding_Measure, it->ChangesExceeding_Limit_1, it->ChangesExceeding_Limit_2,
-     it->ReportingTime_Interval,
-     it->Record_Counts_When_Crossing_Times,
-     it->Record_Times_When_Crossing_Counts,
-     *this)));
-     break;
-     }
+void TimeSeries_Counts_Manager::Initialize(Interface& TS_rpar) {
+
+    
+    for (size_t Current_Item = 0; Current_Item < TS_rpar.Get_EIR__TimecourseCountToObserve__ID_Maximal(); Current_Item++){
+        if(TS_rpar.Get_EIR__TimecourseCountToObserve__Exists ( Current_Item )){
+            switch (TS_rpar.Get_EIR__TimecourseCountToObserve__TS_type(Current_Item)){
+                case 0:
+                    TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__Part_ID(Current_Item),
+                    Current_Item,
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__StartTime(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__StopTime(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ChangesExceeding_Measure(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ChangesExceeding_Limit_1(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ChangesExceeding_Limit_2(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ReportingTime_Interval(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__Record_Counts_When_Crossing_Times(Current_Item),
+                    *this)));
+                break;
+                case 1:
+                    TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__Part_ID(Current_Item),
+                    Current_Item,
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__StartTime(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__StopTime(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__LowerLimit_Value(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__UpperLimit_Value(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ChangesExceeding_Measure(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ChangesExceeding_Limit_1(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ChangesExceeding_Limit_2(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__ReportingTime_Interval(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__Record_Counts_When_Crossing_Times(Current_Item),
+                    TS_rpar.Get_EIR__TimecourseCountToObserve__Record_Counts_When_Crossing_Times(Current_Item),
+               *this)));
+                break;
+                
+            }
+        }
+         
+     TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_Item, TS_rpar.Get_EIR__Part__Memo_ID (Current_Item), TS_rpar.Get_EIR__Part__User_Index(Current_Item)).c_str())));
      
-     TS_Files.push_back(TS_container(new std::ofstream(Name_File(it->TS_ID, it->Part_UserName, it->Part_UserIndex).c_str())));
-     
-     *TS_container(TS_Files.back()).get() << "Time" << "\t" << it->Part_UserName << std::endl;
+     *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__Memo_ID (Current_Item) << std::endl;
  
      }
- 
-*/
+
 
 }
 

@@ -14,7 +14,7 @@
 
 #include <vector>
 #include <string>
-
+/*
 struct DAE_IDAS_Dense_Test_Fixture {
 public:
     DAE_IDAS_Dense_Test_Fixture() {}
@@ -64,7 +64,7 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
     muEquations.push_back("- yd2 + 0.04*ya1 - 1.0e4*ya2*ya3 - 3.0e7*ya2*ya2");
     muEquations.push_back("- yd3 + 3.0e7*ya2*ya2");
     muEquations.push_back("ya1 + ya2 + ya3 - 1");
-    /*
+
     ODE_Input_Index Input_container(
                     NumberOfEquations,
                     Initial_Counts,
@@ -185,13 +185,12 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
          
          "")// File_Name
 );
-    */
     
  //   IDAS_solver.Initialize(Input_container);
  //   TSM.Initialize(IDAS_solver, TS_Container);
  //   IDAS_solver.Start(TSM);
-    
+
 }
 
 BOOST_AUTO_TEST_SUITE_END()
-
+*/

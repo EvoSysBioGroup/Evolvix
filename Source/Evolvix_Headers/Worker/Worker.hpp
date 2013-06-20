@@ -44,7 +44,7 @@
 
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
+//#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
@@ -53,18 +53,19 @@
 ///  @sa      <#ToDo_see_also_name#>
 ////////////////////////////////////////////////////////////////////////////////
 
-namespace Evolvix {
+
 class Worker {
 public:
     Worker();
     virtual ~Worker();
     void Initialize();
+    void Start();
     Interface Interface_Worker;
-    ModelAnalyzer_ID Model_ID;
-    Model_Analyzer_abstract* Model_Analyzer;
+    TimeSeries_Counts_Manager TSM;
+    Model_Analyzer_Abstract* Analyzer;
 private:
 
 };
-} /* end Evolvix namespace */
+ /* end Evolvix namespace */
 
 #endif	/* WORKER_H */

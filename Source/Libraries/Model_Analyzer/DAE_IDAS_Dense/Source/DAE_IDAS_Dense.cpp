@@ -53,36 +53,34 @@ DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 }
 
 void DAE_IDAS_Dense::Initialize(Interface& Input_rpar) {
-    /*
-    NumberOfParts = Input_rpar.Get_NumberOfParts();
+
+    NumberOfParts = Input_rpar.Get_EIR__Part__ID_Maximal();
     AlgebraicVariables = N_VNew_Serial(NumberOfParts);
     DifferentialVariables = N_VNew_Serial(NumberOfParts);
-    //SetOfAbsoluteTolerances = N_VNew_Serial(NumberOfParts);
     AlgebraicVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
     RelativeTolerance = 1.0e-4;
-    
-    Initial_Time = Input_rpar.Get_StartTime();
-    Time_Stop = Input_rpar.Get_StopTime();
-    
-    muVariables = Input_rpar.muVariables;
-    muEquations = Input_rpar.muEquations;
-    muValues.resize(muVariables.size());
-    muExpression.resize(muEquations.size());
+    Initial_Time = Input_rpar.Get_EIR__Time__Simulation_Start();
+    Time_Stop = Input_rpar.Get_EIR__Time__Simulation_Stop();
+    Step_Size = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize();
     
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
-      //  Data_container(AlgebraicVariables,i+1) = Input_rpar.Initial_Counts[i];
-        muValues[i] = Data_container(AlgebraicVariables,i+1);
+        Data_container(AlgebraicVariables,i+1) = Input_rpar.Get_EIR__Part__Count_Initial(i);
+        muValues.push_back(Data_container(AlgebraicVariables,i+1));
+        muVariables[i] = Input_rpar.Get_EIR__Part__Memo_ID(i);
     }
 
-    for(std::vector<int>::size_type i = NumberOfParts; i != Input_rpar.Initial_Counts.size(); i++) {
-        Data_container(DifferentialVariables,i-NumberOfParts+1) = Input_rpar.Initial_Counts[i];
-        muValues[i] = Data_container(DifferentialVariables,i-NumberOfParts+1);
+    for(std::vector<int>::size_type i = NumberOfParts; i != 2*NumberOfParts; i++) {
+        Data_container(DifferentialVariables,i-NumberOfParts+1) = Input_rpar.Get_EIR__Part__Count_Initial(i);
+        muValues.push_back(Data_container(DifferentialVariables,i-NumberOfParts+1));
+        muVariables[i] = Input_rpar.Get_EIR__Part__Memo_ID(i);
     }
-    
-    for(std::vector<int>::size_type i = 0; i != Input_rpar.Absolute_Tolerance.size(); i++) {
-        Data_container(SetOfAbsoluteTolerances,i+1) = Input_rpar.Absolute_Tolerance[i];
+    for(std::vector<int>::size_type i = 0; i != Input_rpar.Get_EIR__DAE_Equation__ID_Maximal(); i++){
+        if( Input_rpar.Get_EIR__DAE_Equation__Exists(i)){
+            muEquations[i] = Input_rpar.Get_EIR__DAE_Equation__MuParserString (i);
+        }
+        
     }
-    */
+    muExpression.resize(muEquations.size());
     
     /* Call idaCreate to create the solver memory and specify the
      * Backward Differentiation Formula and the use of a Newton iteration */
@@ -116,8 +114,8 @@ double DAE_IDAS_Dense::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar
 }
 
 void DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
-    
-    Initial_Time += 0.4;
+    TSM_rpar.Model_ref = this;
+    Initial_Time += Step_Size;
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
         
@@ -139,7 +137,6 @@ void DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
     N_VDestroy_Serial(AlgebraicVariables);
     N_VDestroy_Serial(DifferentialVariables);
     N_VDestroy_Serial(AlgebraicVariables_PreviousTimeStep);
-    N_VDestroy_Serial(SetOfAbsoluteTolerances);
 
     /* Free integrator memory */
     IDAFree(&ida_mem);

@@ -23,6 +23,7 @@
 
     class TimeSeries_NoLimits_Reporter;
     class Model_Analyzer_Abstract;
+    class Interface;
 
     template <class Arg1, class Arg2, class Result>
     struct TimeSeries_binary_function {
@@ -119,7 +120,7 @@
          * @param TS_rpar of type TS_set
          * @sa TimeSeries_Counts_Manager::TS_Input
          */
-        void Initialize(Model_Analyzer_Abstract& Model_rpar, Interface& TS_rpar);
+        void Initialize(Interface& TS_rpar);
         
         /** Report_Requested_Counts.
          * Manages the TSRs and also reports the Time_Global_Current to those Active TSRs that need it.
@@ -183,6 +184,12 @@
          */
         void Print_Result(size_t TS_ID_vpar, double& ReportTime_rpar, double& ReportCount_rpar);
         
+        /**
+         * Reference to the ModelAnalyzer_abstract.
+         * @var TimeSeries_Counts_Manager::Model_ref
+         */
+        Model_Analyzer_Abstract* Model_ref;
+        
     private:
         
         /**
@@ -191,11 +198,6 @@
         
         double Time_LastTimeStep;
         
-        /**
-         * Reference to the ModelAnalyzer_abstract.
-         * @var TimeSeries_Counts_Manager::Model_ref
-         */
-        Model_Analyzer_Abstract* Model_ref;
         
         /**
          * TS_container of boost::shared_ptr pointers to file.

@@ -12,7 +12,7 @@ include_directories("${ROOT_DIR}/Source/")
 
 #Gather all the header files for the Worker library
 file(GLOB Worker_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Worker/*.hpp")
-set(ModelAnalyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer_abstract.hpp")
+set(Model_Analyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp")
 set(Interface_Header "${ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Interface.hpp")
 
 #Gather all the .cpp files for the Worker Library
@@ -22,5 +22,5 @@ file(GLOB Worker_CPP_FILES "./*.cpp")
 add_library(Worker_Library STATIC 
 	${Worker_Headers} 
 	${Worker_CPP_FILES} 
-	${ModelAnalyzer_Header} 
+	${Model_Analyzer_Header} 
 	${Interface_Header})

@@ -49,7 +49,12 @@ Interface::Interface() {
 Interface::~Interface(){
 }
 
-Item_ID EIR::Interface::Get_EIR__Task__ID_Maximal (){
+
+void Interface::Set_EIR__Task__Task_ID(Task_ID New_Task){
+    Current_Task = New_Task;
+}
+
+Item_ID Interface::Get_EIR__Task__ID_Maximal (){
     return 0;
 }
 
@@ -57,37 +62,58 @@ bool Interface::Get_EIR__Task__Exists ( Task_ID ){
     return 0;
 }
 
-ModelAnalyzer_ID EIR::Interface::Get_EIR__Task__ModelAnalyzer_ID ( Task_ID ){
+
+Model_Analyzer_ID Interface::Get_EIR__Task__Model_Analyzer_ID (){
     return 0;
 }
 
-double Interface::Get_EIR__Task__Time_Simulation_Start ( Task_ID ){
+double Interface::Get_EIR__Time__Simulation_Start (){
     return 0;
 }
 
-double Interface::Get_EIR__Task__Time_Simulation_Stop ( Task_ID ){
+double Interface::Get_EIR__Time__Simulation_Stop (){
     return 0;
 }
 
-bool Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists ( Task_ID ){
+
+
+bool Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists (){
+    return true;
 }
 
-double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize ( Item_ID, Task_ID ){
+double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize (){
+    return 0;
 }
 
-Item_ID Interface::Get_EIR__Part__ID_Maximal ( Task_ID ){
+
+
+
+Item_ID Interface::Get_EIR__Part__ID_Maximal ( ){
+    return 0;
 }
 
-bool nterface::Get_EIR__Part__Exists ( Item_ID, Task_ID ){
+bool Interface::Get_EIR__Part__Exists ( Item_ID ){
+    return true;
 }
 
-Item_ID Interface::Get_EIR__Part__Memo_ID ( Item_ID, Task_ID ){
+Memo_ID Interface::Get_EIR__Part__Memo_ID ( Item_ID ){
+    return 0;
 }
 
-double Interface::Get_EIR__Part__Count_Initial ( Item_ID, Task_ID ){
+double Interface::Get_EIR__Part__Count_Initial ( Item_ID ){
+    return 0;
 }
 
-double Interface::Get_EIR__Part__Tolerance_Absolute ( Item_ID, Task_ID ){
+
+
+Item_ID Interface::Get_EIR__DAE_Equation__ID_Maximal (){
+    return 0;
+}
+bool Interface::Get_EIR__DAE_Equation__Exists (Item_ID){
+    return true;
+}
+std::string Interface::Get_EIR__DAE_Equation__MuParserString( Item_ID){
+    return "a";
 }
 
 

@@ -69,7 +69,7 @@
     ///  @details DAE_IDAS_Dense is a derived class of ModelAnalyzer_abstract and it implements the DENSE solver from the SUNDIALS package CVODE. This is a solver for Ordinary differential Equations (ODE)
     /// @sa ModelAnalyzer_abstract
     ////////////////////////////////////////////////////////////////////////////////
-    class DAE_IDAS_Dense: public Model_Analyzer_Abstract {
+    class DAE_IDAS_Dense : public Model_Analyzer_Abstract {
     public:
         
         ////////////////////////////////////////////////////////////////////////////////
@@ -84,7 +84,7 @@
         virtual ~DAE_IDAS_Dense();
         
         /** Temporal Solution for Initializing the Solver */
-        virtual void Initialize(Interface& Input_rpar);
+        virtual void Initialize( Interface& Input_rpar);
             
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     arries out the recursive steps to compute the counts for every part
@@ -175,8 +175,6 @@
 
         N_Vector AlgebraicVariables_PreviousTimeStep; ///<Contains pointers to all of the algebraic counts of the previous step of the Parts. N_Vector is a container designed by Sundials and its used by the package to store data
         
-        N_Vector SetOfAbsoluteTolerances; ///<Stores the user-specified Absolute tolerances for the analysis
-        
         realtype RelativeTolerance; ///<Stores the user-specified Relative tolerance for the analysis.
         
         realtype Initial_Time; ///<Stores the user-specified time to start the analysis
@@ -186,6 +184,8 @@
         realtype Time_Global_Current; ///<Stores the current simulation time.
         
         realtype Time_Global_LastTimeStep; ///<Stores the last time step
+        
+        realtype Step_Size; ///<Step size
         
         void *ida_mem; ///<This is a pointer to a memory block where the IDAS operations are done and the data is stored
 
