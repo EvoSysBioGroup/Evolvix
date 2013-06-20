@@ -18,6 +18,16 @@ function Display_Fatal_Error_Message() {
 	printf "%b" "[FATAL_ERROR] ${1}\nCheck the error log for details, which is located in ${EVOLVIX_ROOT_DIR}/Build\n\n"
 }
 
+function Generate_Documentation() {
+    printf "%b" "Generating documentation...\n\n"
+
+    cd "${EVOLVIX_ROOT_DIR}/Build/Documentation" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not find the developer documentation directory in ${EVOLVIX_ROOT_DIR}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    
+    doxygen "${EVOLVIX_ROOT_DIR}/Build_Scripts/Evolvix_Doxygen_Config" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not generate the doxygen documentation" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    
+    printf "%b" "\n-----------------------------------------------------------------\n"
+}
+
 Make_Build_Folder() {
 	mkdir "$EVOLVIX_ROOT_DIR"/Build || { Display_Fatal_Error_Message "\n\nUnable to create the directory '${EVOLVIX_ROOT_DIR}/Build'." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
 	
@@ -326,27 +336,6 @@ function Run_CMake() {
 	printf "%b" "\n-----------------------------------------------------------------\n\n"
 }
 
-function Generate_Documentation() {
-    cd "${EVOLVIX_ROOT_DIR}/Documentation/Developer" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not find the developer documentation directory in ${EVOLVIX_ROOT_DIR}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-    
-    doxygen "${EVOLVIX_ROOT_DIR}/Build_Scripts/Evolvix_Doxygen_Config" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not generate the doxygen documentation" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-}
-
-#check to see if the doc flag was set
-while getopts "dh" opt; do
-    case $opt in
-        d)
-            #Need to be able to call doxygen from terminal
-            echo "gen docs"
-            Generate_Documentation
-            ;;
-        \?)
-            Display_Fatal_Error_Message "Invalid option: -$OPTARG" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1
-            ;;
-    esac
-done
-
-
 #clean the build folder
 rm -rf "$EVOLVIX_ROOT_DIR"/Build || Display_Non_Fatal_Error_Message "Could not delete the Build folder.  This might prevent the script from working properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
 
@@ -368,14 +357,23 @@ Check_muParser
 
 #Check_IDAS
 
-#Run_CMake
+Run_CMake
 
+#check to see if the doc flag was set
+while getopts "dh" opt; do
+    case $opt in
+        d)
+            #Need to be able to call doxygen from terminal
+            Generate_Documentation
+            ;;
+        \?)
+            Display_Fatal_Error_Message "Invalid option: -$OPTARG" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1
+            ;;
+    esac
+done
 
-
-
-
- if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
- then
- 	printf "%b" "Encountered errors during the build process."
- 	printf "%b" "\n-----------------------------------------------------------------\n\n"
- fi
+if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
+then
+    printf "%b" "Encountered errors during the build process."
+    printf "%b" "\n-----------------------------------------------------------------\n\n"
+fi
