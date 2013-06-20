@@ -319,10 +319,10 @@
 
     
     typedef size_t Item_ID;
-    typedef size_t Task_ID;
-    typedef size_t Part_ID;
-    typedef size_t Action_ID;
-    typedef size_t Model_Analyzer_ID;
+    typedef Item_ID Task_ID;
+    typedef Item_ID Part_ID;
+    typedef Item_ID Action_ID;
+    typedef Item_ID Model_Analyzer_ID;
     typedef std::string Memo_ID;
     typedef std::string muParser_string;
 

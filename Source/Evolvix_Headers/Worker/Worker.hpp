@@ -61,8 +61,8 @@ public:
     void Initialize();
     void Start();
     Interface Interface_Worker;
-    TimeSeries_Counts_Manager TSM;
-    Model_Analyzer_Abstract* Analyzer;
+    std::vector<TimeSeries_Counts_Manager> TSM;
+    std::vector<Model_Analyzer_Abstract*> Analyzer;
 private:
 
 };
