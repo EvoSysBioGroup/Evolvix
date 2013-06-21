@@ -5,27 +5,279 @@
 //  Created by Kurt Ehlert on 6/20/12.
 //  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 
-#define BOOST_TEST_MODULE Worker_Test
 
-#include <boost/test/unit_test.hpp>
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
 #include "Evolvix_Headers/Worker/Worker.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
+#include <vector>
+#include <string>
 
-struct Coordinator {
-public:
-    Coordinator() {}
-    
-    ~Coordinator() {}
+int main(int argc, char *argv[]){
+
     Interface InterData;
     Worker Worker_DAE;
-};
+    Mock_up Mock;
 
-BOOST_FIXTURE_TEST_SUITE(Coordinator_Suite, Coordinator)
+    size_t NumberOfEquations;                // number of equations
+    std::vector<double> Initial_Counts;      // initial y components
+    std::vector<double> Absolute_Tolerance;  // absolute Tolerance
+    double Relative_Tolerance;               // scalar relative tolerance
+    double Initial_Time;                     // Initial Time
+    double Time_Stop;                        // Stop Time
+    double InitialStepsize;                  // Initial Stepsize
+    std::vector<std::string> muVariables;
+    std::vector<std::string> muEquations;
+    
+    Absolute_Tolerance.push_back(1.0e-8);
+    Absolute_Tolerance.push_back(1.0e-14);
+    Absolute_Tolerance.push_back(1.0e-6);
+    Relative_Tolerance = 1.0e-4;
+    Initial_Time = 0.0;
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    //ROBERTS MODEL
+    
+    Time_Stop = 1.e6;
+    InitialStepsize = .04;
+     NumberOfEquations = 3;
+    Initial_Counts.push_back(1.0);
+    Initial_Counts.push_back(0.0);
+    Initial_Counts.push_back(1.0);
+    Initial_Counts.push_back(-0.04);
+    Initial_Counts.push_back(0.04);
+    Initial_Counts.push_back(0.0);
+    
+    muVariables.push_back("Mol_A");
+    muVariables.push_back("Mol_B");
+    muVariables.push_back("Mol_C");
+    muVariables.push_back("yd1");
+    muVariables.push_back("yd2");
+    muVariables.push_back("yd3");
+    
+    muEquations.push_back("- yd1 - 0.04*Mol_A + 1.0e4*Mol_B*Mol_C");
+    muEquations.push_back("- yd2 + 0.04*Mol_A - 1.0e4*Mol_B*Mol_C - 3.0e7*Mol_B*Mol_B");
+    muEquations.push_back("- yd3 + 3.0e7*Mol_B*Mol_B");
+    muEquations.push_back("Mol_A + Mol_B + Mol_C - 1");
+    
+     Mock.TimeSeries_input(
+     1,          // Part_ID
+     
+     "Mol_A",    // Part_Memo_ID
+     
+     "0.0.1",     //  Part_UserIndex
+     
+     0,          // TS_type 0:No_CountLimits 1:Count_Limits
+     
+     1,          // StartTime
+     
+     1.e6,          // EndTime
+     
+     0,          // LowerLimit_Value
+     
+     0,          // UpperLimit_Value
+     
+     1,          // ChangesExceeding_Measure
+     
+     0,          // ChangesExceeding Limit_1
+     
+     0,          // ChangesExceeding Limit_2
+     
+     0,          // ReportingTime_Interval
+     
+     "",         // Record_Counts_When_Crossing_Times
+     
+     "",         // Record_Times_When_Crossing_values
+     
+     0,          // File_Type
+     
+     "");// File_Name
+     
+     
+     Mock.TimeSeries_input(
+     2,          // Part_ID
+     
+     "Mol_B",    // Part_Memo_ID
+     
+     "0.0.2",     //  Part_UserIndex
+     
+     0,          // TS_type 0:No_CountLimits 1:Count_Limits
+     
+     1,          // StartTime
+     
+     1.e6,          // EndTime
+     
+     0,          // LowerLimit_Value
+     
+     0,          // UpperLimit_Value
+     
+     0,          // ChangesExceeding_Measure
+     
+     0,          // ChangesExceeding Limit_1
+     
+     0,          // ChangesExceeding Limit_2
+     
+     5,          // ReportingTime_Interval
+     
+     "",         // Record_Counts_When_Crossing_Times
+     
+     "",         // Record_Times_When_Crossing_values
+     
+     0,          // File_Type
+     
+     "");// File_Name
+     
+     
+     Mock.TimeSeries_input(
+     3,          // Part_ID
+     
+     "Mol_C",    // Part_Memo_ID
+     
+     "0.0.3",     //  Part_UserIndex
+     
+     0,          // TS_type 0:No_CountLimits 1:Count_Limits
+     
+     1,          // StartTime
+     
+     1.e6,          // EndTime
+     
+     0,          // LowerLimit_Value
+     
+     0,          // UpperLimit_Value
+     
+     0,          // ChangesExceeding_Measure
+     
+     0,          // ChangesExceeding Limit_1
+     
+     0,          // ChangesExceeding Limit_2
+     
+     0,          // ReportingTime_Interval
+     
+     "500,5000,50000,100000",         // Record_Counts_When_Crossing_Times
+     
+     "",         // Record_Times_When_Crossing_values
+     
+     0,          // File_Type
+     
+     "");// File_Name
+     
+     
+     
+    ////////////////////////////////////////////////////////////////////////////////
+    //PREDATOR-PREY MODEL
+    /*
+    InitialStepsize = 1;
+    Time_Stop = 500;
+    NumberOfEquations = 2;
+    Initial_Counts.push_back(10);
+    Initial_Counts.push_back(5);
+    Initial_Counts.push_back(0);
+    Initial_Counts.push_back(0);
+    
+    muVariables.push_back("Prey");
+    muVariables.push_back("Predator");
+    muVariables.push_back("xd");
+    muVariables.push_back("yd");
+    
+    muEquations.push_back("-xd + Prey * ( 2 - Predator )");
+    muEquations.push_back("-yd + Predator * ( 3*Prey + 1 )");
+    
+    Mock.TimeSeries_input(
+                          1,          // Part_ID
+                          
+                          "Prey",    // Part_Memo_ID
+                          
+                          "0.0.1",     //  Part_UserIndex
+                          
+                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          
+                          0,          // StartTime
+                          
+                          500,          // EndTime
+                          
+                          0,          // LowerLimit_Value
+                          
+                          0,          // UpperLimit_Value
+                          
+                          0,          // ChangesExceeding_Measure
+                          
+                          0,          // ChangesExceeding Limit_1
+                          
+                          0,          // ChangesExceeding Limit_2
+                          
+                          0,          // ReportingTime_Interval
+                          
+                          "",         // Record_Counts_When_Crossing_Times
+                          
+                          "",         // Record_Times_When_Crossing_values
+                          
+                          0,          // File_Type
+                          
+                          "");// File_Name
+    
+    
+    Mock.TimeSeries_input(
+                          2,          // Part_ID
+                          
+                          "Predator",    // Part_Memo_ID
+                          
+                          "0.0.2",     //  Part_UserIndex
+                          
+                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          
+                          0,          // StartTime
+                          
+                          500,          // EndTime
+                          
+                          0,          // LowerLimit_Value
+                          
+                          0,          // UpperLimit_Value
+                          
+                          0,          // ChangesExceeding_Measure
+                          
+                          0,          // ChangesExceeding Limit_1
+                          
+                          0,          // ChangesExceeding Limit_2
+                          
+                          0,          // ReportingTime_Interval
+                          
+                          "",         // Record_Counts_When_Crossing_Times
+                          
+                          "",         // Record_Times_When_Crossing_values
+                          
+                          0,          // File_Type
+                          
+                          "");// File_Name
+    */
+    ////////////////////////////////////////////////////////////////////////////////
+    
+    Mock.Task_input(0,
+                    1,
+                    true,
+                    1);
+    
+    Mock.DAE_Input_Index(
+                      NumberOfEquations,
+                      Initial_Counts,
+                      Absolute_Tolerance,
+                      Relative_Tolerance,
+                      Initial_Time,
+                      Time_Stop,
+                      InitialStepsize,
+                      muVariables,
+                      muEquations
+                         );
+    
+    
+    InterData.Link(Mock);
+    Worker_DAE.Initialize(InterData);
+    Worker_DAE.Start();
 
-BOOST_AUTO_TEST_CASE(DAE) {
-  //  Worker_DAE.Initialize();
-  //  Worker_DAE.Start();
+ return 0;
+ 
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+
  
