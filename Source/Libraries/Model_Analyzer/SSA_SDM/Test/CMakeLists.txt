@@ -18,7 +18,9 @@ include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Source" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 
-add_executable(SSA_SDM_Simulator_Test "${CMAKE_CURRENT_SOURCE_DIR}/SSA_SDM_Simulator_Test.cpp")
+file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+
+add_executable(SSA_SDM_Simulator_Test ${SSA_SDM_Test_CPP_Files})
 
 target_link_libraries(SSA_SDM_Simulator_Test SSA_SDM_Library)
 target_link_libraries(SSA_SDM_Simulator_Test ${MUPARSER_LIBRARY})

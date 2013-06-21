@@ -40,3 +40,23 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM_Simulator.hpp"
+
+SSA_SDM_Simulator::SSA_SDM_Simulator() {}
+
+SSA_SDM_Simulator::~SSA_SDM_Simulator() {}
+
+void SSA_SDM_Simulator::Initialize() {}
+
+void SSA_SDM_Simulator::Start() {}
+
+void SSA_SDM_Simulator::Set_RandomNumberGenerator(RandomNumberGenerator& RNG_rpar) {
+    RNG = RNG_rpar;
+}
+
+double SSA_SDM_Simulator::Get_Part_Count(const Part_ID) const {
+    return 0;
+}
+
+double SSA_SDM_Simulator::Get_Part_Count_PreviousTimeStep(const Part_ID) const {
+    return 0;
+}

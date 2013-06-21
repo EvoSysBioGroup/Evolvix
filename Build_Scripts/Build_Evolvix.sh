@@ -351,14 +351,6 @@ then
 	Get_User_Option_For_Type_Of_Build	
 fi
 
-Check_Boost_Test
-
-Check_muParser
-
-#Check_IDAS
-
-Run_CMake
-
 #check to see if the doc flag was set
 while getopts "dh" opt; do
     case $opt in
@@ -371,6 +363,14 @@ while getopts "dh" opt; do
             ;;
     esac
 done
+
+Check_Boost_Test
+
+Check_muParser
+
+#Check_IDAS
+
+Run_CMake
 
 if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
 then

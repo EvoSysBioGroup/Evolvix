@@ -36,13 +36,21 @@
 ///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief     Tests the SDM simulator.
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
 #define BOOST_TEST_MODULE "SSA_SDM_Tests"
 
 #include "boost/test/unit_test.hpp"
+
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM_Simulator.hpp"
 
 BOOST_AUTO_TEST_CASE(SSA_SDM_Simulator_Constructor) {
     SSA_SDM_Simulator Sim = SSA_SDM_Simulator();
+    
+    Sim.Initialize();
+    Sim.Start();
+    
+    BOOST_CHECK_EQUAL(Sim.Get_Part_Count(0), 0);
 }
+

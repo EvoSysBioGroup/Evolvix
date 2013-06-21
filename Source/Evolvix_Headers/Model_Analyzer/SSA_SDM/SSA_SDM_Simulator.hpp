@@ -42,14 +42,78 @@
 #ifndef SSA_SDM_Test_SDM_Simulator_hpp
 #define SSA_SDM_Test_SDM_Simulator_hpp
 
+#include "Evolvix_Headers/Model_Analyzer/Mock_Model_Analyzer.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
+#include <cstddef>
+
+typedef std::size_t Part_ID;
+
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   Produces stochastic time series of a system of parts and actions.
 ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
 ////////////////////////////////////////////////////////////////////////////////
-class SSA_SDM_Simulator {
+class SSA_SDM_Simulator: public Mock_Model_Analyzer {
+public:
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Default constructor.
+    ///  @details   Actual initialization is done by Initialize()
+    ///
+    SSA_SDM_Simulator();
     
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Destructor.
+    ///
+    virtual ~SSA_SDM_Simulator();
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Initializes the simulator, and afterwards it is ready to start.
+    ///  @details   Uses the interface to get information about the Evolvix model, and uses that information to initialize the simulator.
+    ///  @param     Interface Interface to the Evolvix internal representation.
+    ///
+    virtual void Initialize();
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Starts the simulation.
+    ///  @details   Can be called after Initialize() completes.  Returns when the simulation time exceeds the stop time.
+    ///
+    virtual void Start();
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Sets the pseudorandom number generator.
+    ///  @details   The pseudorandom number generator is used to produce stochastic time courses.
+    ///  @param     RandomNumberGenerator When the generator is used by the simulator, the state of the generator changes.
+    ///
+    void Set_RandomNumberGenerator(RandomNumberGenerator&);
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Returns the current part amount.
+    ///  @param     The Part_ID determines which part's count will be returned.
+    ///  @return    The part's current count.
+    ///
+    virtual double Get_Part_Count(const Part_ID) const;
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Returns the part amount at the previous time step.
+    ///  @param     The Part_ID determines which part's previous count will be returned.
+    ///  @return    The part count at the previous time step.
+    ///
+    virtual double Get_Part_Count_PreviousTimeStep(const Part_ID) const;
+    
+private:
+    RandomNumberGenerator RNG;
 };
 
-
-
 #endif
+
+
+
+
+
+
+
+
+
+
+
+
+
