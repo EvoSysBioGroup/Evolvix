@@ -44,13 +44,20 @@
 #include "boost/test/unit_test.hpp"
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM_Simulator.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
 
-BOOST_AUTO_TEST_CASE(SSA_SDM_Simulator_Constructor) {
-    SSA_SDM_Simulator Sim = SSA_SDM_Simulator();
-    
-    Sim.Initialize();
-    Sim.Start();
-    
-    BOOST_CHECK_EQUAL(Sim.Get_Part_Count(0), 0);
+namespace EMA = Evolvix::Model_Analyzer;
+
+struct Sim_Fixture {
+    EMA::SSA_SDM_Simulator Sim = EMA::SSA_SDM_Simulator();
+};
+
+BOOST_FIXTURE_TEST_SUITE(SSA_SDM_Simulator_Test_Suite, Sim_Fixture)
+
+BOOST_AUTO_TEST_CASE(Setting_RandomNumberGenerator) {
+    EMA::RandomNumberGenerator RNG;
+    Sim.Set_RandomNumberGenerator(RNG);
+    Sim.Step_Forward();
 }
 
+BOOST_AUTO_TEST_SUITE_END()

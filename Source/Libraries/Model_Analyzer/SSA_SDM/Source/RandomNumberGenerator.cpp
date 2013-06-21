@@ -32,25 +32,25 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      A copy constructor will eventually be needed.
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
 
-RandomNumberGenerator::RandomNumberGenerator() {
+namespace EMA = Evolvix::Model_Analyzer;
 
-}
+EMA::RandomNumberGenerator::RandomNumberGenerator() {}
 
-RandomNumberGenerator::~RandomNumberGenerator() {}
+EMA::RandomNumberGenerator::~RandomNumberGenerator() {}
 
-void RandomNumberGenerator::Seed(uint32_t Seed_vpar) {
+void EMA::RandomNumberGenerator::Seed(uint32_t Seed_vpar) {
     MT_Gen.seed(Seed_vpar);
 }
 
-double RandomNumberGenerator::operator()() {
+EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::operator()() {
     return MT_Gen();
 }

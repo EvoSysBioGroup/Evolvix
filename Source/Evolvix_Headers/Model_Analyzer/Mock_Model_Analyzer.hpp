@@ -32,11 +32,11 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
 #ifndef SSA_SDM_Tests_Mock_Model_Analyzer_hpp

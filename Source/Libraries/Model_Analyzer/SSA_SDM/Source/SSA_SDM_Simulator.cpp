@@ -41,22 +41,54 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM_Simulator.hpp"
 
-SSA_SDM_Simulator::SSA_SDM_Simulator() {}
+namespace EMA = Evolvix::Model_Analyzer;
 
-SSA_SDM_Simulator::~SSA_SDM_Simulator() {}
+EMA::SSA_SDM_Simulator::SSA_SDM_Simulator() {
+    RNG = RandomNumberGenerator();
+}
 
-void SSA_SDM_Simulator::Initialize() {}
+EMA::SSA_SDM_Simulator::~SSA_SDM_Simulator() {}
 
-void SSA_SDM_Simulator::Start() {}
+void EMA::SSA_SDM_Simulator::Initialize() {
+    Total_Propensity = 3;
+    Time_Current = 0;
+    Time_End = 10000;
+}
 
-void SSA_SDM_Simulator::Set_RandomNumberGenerator(RandomNumberGenerator& RNG_rpar) {
+void EMA::SSA_SDM_Simulator::Start() {
+    while(Step_Forward());
+}
+
+bool EMA::SSA_SDM_Simulator::Step_Forward() {
+    Exponential_Distribution.param(1./3.);
+    
+    double Total = 0;
+    for(size_t i = 0; i < 1000; i++) {
+        Total += Exponential_Distribution(RNG);
+    }
+    std::cout << Total / 1001;
+    
+    Time_Current += Exponential_Distribution(RNG);
+    
+    if(Time_Current < Time_End) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+void EMA::SSA_SDM_Simulator::Set_RandomNumberGenerator(RandomNumberGenerator& RNG_rpar) {
     RNG = RNG_rpar;
 }
 
-double SSA_SDM_Simulator::Get_Part_Count(const Part_ID) const {
+double EMA::SSA_SDM_Simulator::Get_Time_Current() const {
+    return Time_Current;
+}
+
+double EMA::SSA_SDM_Simulator::Get_Part_Count(const Part_ID) const {
     return 0;
 }
 
-double SSA_SDM_Simulator::Get_Part_Count_PreviousTimeStep(const Part_ID) const {
+double EMA::SSA_SDM_Simulator::Get_Part_Count_PreviousTimeStep(const Part_ID) const {
     return 0;
 }

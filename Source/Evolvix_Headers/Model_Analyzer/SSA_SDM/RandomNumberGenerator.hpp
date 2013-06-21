@@ -32,11 +32,11 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
 #ifndef SSA_SDM_Tests_RandomNumberGenerator_hpp
@@ -45,60 +45,55 @@
 #include "boost/random/mersenne_twister.hpp"
 #include "boost/random/variate_generator.hpp"
 
-
-
-class RandomNumberGenerator {
-public:
+namespace Evolvix {
+namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Sets the generator to Boost's Mersenne Twister.
-    ///
-    RandomNumberGenerator();
-    
+    ///  @brief   Can be used to generate pseudorandom numbers.  Use in conjunction with a boost random variable distribution, such as boost::random::uniform_real_distribution.
+    ///  @details Wraps a pseudorandom number generator; for example, boost::random::mt19937.
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Destructor.
-    ///  @details   <#ToDo_detailed_description#>
-    ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-    ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
-    ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
-    ///  @sa        <#ToDo_see_also_name#>
-    ///
-    virtual ~RandomNumberGenerator();
-    
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     <#ToDo_brief_description#>
-    ///  @details   <#ToDo_detailed_description#>
-    ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-    ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
-    ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
-    ///  @sa        <#ToDo_see_also_name#>
-    ///
-    virtual double operator()();
-    
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     <#ToDo_brief_description#>
-    ///  @details   <#ToDo_detailed_description#>
-    ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-    ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
-    ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
-    ///  @sa        <#ToDo_see_also_name#>
-    ///
-    void Seed(uint32_t);
-    
-    typedef boost::random::mt19937::result_type result_type;
-    
-    result_type min() {
-        return MT_Gen.min();
-    }
-    
-    result_type max() {
-        return MT_Gen.max();
-    }
-    
-    
-
-private:
-    boost::random::mt19937 MT_Gen;
-    
-};
+    class RandomNumberGenerator {
+    public:
+        typedef boost::random::mt19937::result_type result_type; ///< At the time of writing, it is a uint32_t.
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Default constructor
+        ///
+        RandomNumberGenerator();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Destructor      ￼
+        ///
+        virtual ~RandomNumberGenerator();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @details   The number returned by this function should be given to a boost distribution, such as boost::random::uniform_real_distribution.
+        ///  @return    ￼A pseudorandom number, which is provided by the underlying generator.￼
+        ///
+        virtual result_type operator()();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Seed the generator.
+        ///  @param     uint32_t seed
+        ///
+        virtual void Seed(uint32_t);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Returns the smallest possible pseudorandom number, which is defined by the underlying generator.
+        ///
+        result_type min() BOOST_PREVENT_MACRO_SUBSTITUTION {
+            return MT_Gen.min();
+        }
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Returns the largest possible pseudorandom number, which is defined by the underlying generator.
+        ///
+        result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION {
+            return MT_Gen.max();
+        }
+        
+    private:
+        boost::random::mt19937 MT_Gen; ///< The generator wrapped by this RandomNumberGenerator class.
+    };
+}}
 
 #endif
