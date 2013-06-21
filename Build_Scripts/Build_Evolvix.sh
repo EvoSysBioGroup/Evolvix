@@ -1,5 +1,35 @@
 #!/bin/bash
 
+
+# Here Doc Hack - For block commenting, use the here doc hack.  It makes code review and merging a lot easier.
+# Here's an example, with it's own documentation:
+
+: <<'#A_UNIQUE_STRING_THAT_ENDS_THE_COMMENT_BLOCK'
+
+This is a comment.  And here are a few things you might want to know about this comment style.
+The string in quotes on the first line doesn't actually need to be unique. It only needs to be unique *and* on a single
+line by itself to end the comment block.  Technically this is a here doc block that is being sent nowhere...
+
+Make sure you use ' single quotes around the terminating string, or bad things could happen, like it won't work and
+the code will execute.
+
+You can add a # sign to the start of the ending string in order for the ending to always be a comment, regardless
+of whether or not the here doc block is active.  That way, you can leave the here doc block in the code and just
+add or remove a single # sign in front of the first line to switch the comment on or off, like this:
+
+This is an active block and the script code will not be executed:
+: <<'#ENDING_LINE_ALWAYS_COMMENTED'
+<Inactivated script code>
+#ENDING_LINE_ALWAYS_COMMENTED
+
+This is an inactive block and the script code will be executed like usual:
+#: <<'#ENDING_LINE_ALWAYS_COMMENTED'
+<Active script code>
+#ENDING_LINE_ALWAYS_COMMENTED
+
+#A_UNIQUE_STRING_THAT_ENDS_THE_COMMENT_BLOCK
+
+
 #Store the full path to the directory
 #need to add code to make sure that the script is running from the right spot
 EVOLVIX_ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
@@ -16,6 +46,16 @@ function Display_Non_Fatal_Error_Message() {
 function Display_Fatal_Error_Message() {
 	printf "%b" "\n-----------------------------------------------------------------\n"
 	printf "%b" "[FATAL_ERROR] ${1}\nCheck the error log for details, which is located in ${EVOLVIX_ROOT_DIR}/Build\n\n"
+}
+
+function Generate_Documentation() {
+    printf "%b" "Generating documentation...\n\n"
+
+    cd "${EVOLVIX_ROOT_DIR}/Build/Documentation" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not find the developer documentation directory in ${EVOLVIX_ROOT_DIR}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    
+    doxygen "${EVOLVIX_ROOT_DIR}/Build_Scripts/Evolvix_Doxygen_Config" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not generate the doxygen documentation" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    
+    printf "%b" "\n-----------------------------------------------------------------\n"
 }
 
 Make_Build_Folder() {
@@ -287,41 +327,55 @@ function Run_CMake() {
 	printf "%b" "The message 'CMake Warning: Manually-specified variables were not used by the project: CMAKE_BUILD_TYPE' is expected when the CMake generator is an IDE \(e.g. Xcode\).  The warning should not appear when generating makefiles.\n" >> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
 	
 	#already made the right directories and made sure that they exist
-	
+
+: <<'#COMMENT_SDM'
 	#Run CMake for SSA_SDM
 	printf "%b" "\nRunning CMake for SSA_SDM...\n"
 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/SSA_SDM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/SSA_SDM/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; } 
+#COMMENT_SDM
 
+: <<'#COMMENT_DAE_IDAS'
   	#Run CMake for DAE_IDAS_Dense
   	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
   	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
-# 	
-# 	#Run CMake for Evolvix_Parser
-# 	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
-# 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Evolvix_Language/Evolvix_Parser
-# 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Evolvix_Language/Evolvix_Parser 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_DAE_IDAS
 
- 	# #Run CMake for TimeSeries_Counts_Manager
+: <<'#COMMENT_PARSER'
+ 	#Run CMake for Evolvix_Parser
+ 	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
+ 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Evolvix_Language/Evolvix_Parser
+ 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Evolvix_Language/Evolvix_Parser 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_PARSER
+
+: <<'#COMMENT_TSM'
+    #Run CMake for TimeSeries_Counts_Manager
   	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
   	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Query/TimeSeries_Counts_Manager
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Query/TimeSeries_Counts_Manager/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
-#
-# 	#Run CMake for SDM_TSM_Test
-# 	printf "%b" "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
-# 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
-# 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/SDM_TSM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_TSM
 
+: <<'#COMMENT_SDM_TSM_TEST'
+ 	#Run CMake for SDM_TSM_Test
+ 	printf "%b" "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
+ 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
+ 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/SDM_TSM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_SDM_TSM_TEST
+
+: <<'#COMMENT_INTERFACE'
     #Run CMake for Interface
     printf "%b" "\nRunning CMake for Interface...\n"
     cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Internal_Rep/Interface
     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Internal_Rep/Interface/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_INTERFACE
 
-    #Run CMake for Worker
-    printf "%b" "\nRunning CMake for Worker...\n"
-    cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Worker
-    cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Worker/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+: <<'#COMMENT_WORKER'
+     #Run CMake for Worker
+     printf "%b" "\nRunning CMake for Worker...\n"
+     cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Worker
+     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Worker/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_WORKER
 
 	printf "%b" "\n-----------------------------------------------------------------\n\n"
 }
@@ -341,6 +395,19 @@ then
 	Get_User_Option_For_Type_Of_Build	
 fi
 
+#check to see if the doc flag was set
+while getopts "dh" opt; do
+    case $opt in
+        d)
+            #Need to be able to call doxygen from terminal
+            Generate_Documentation
+            ;;
+        \?)
+            Display_Fatal_Error_Message "Invalid option: -$OPTARG" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1
+            ;;
+    esac
+done
+
 Check_Boost_Test
 
 Check_muParser
@@ -349,8 +416,8 @@ Check_muParser
 
 Run_CMake
 
- if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
- then
- 	printf "%b" "Encountered errors during the build process."
- 	printf "%b" "\n-----------------------------------------------------------------\n\n"
- fi
+if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
+then
+    printf "%b" "Encountered errors during the build process."
+    printf "%b" "\n-----------------------------------------------------------------\n\n"
+fi
