@@ -86,37 +86,44 @@ namespace Evolvix
     // Item_ID - size_t, uint64_t, or uint_fast32_t?  I'm going to use size_t for now, since it's really an index.
     
     ///  @brief     The generic ID type that is used with Evolvix Categories
-    ///  @details   Evolvix Categories are fundamental enough to Evolvix that we are going to use special types to represent them.  This allows us to overload functions.  Item_ID should probably not be used.  Instead, use the specific Category_ID types that follow.
+    ///  @details   Evolvix Categories are fundamental enough to Evolvix that we are going to use special types to represent them.
+    ///             This allows us to overload functions.  Item_ID should probably not be used.  Instead, use the specific Category_ID types that follow.
     typedef std::size_t Item_ID;
     ///  @brief     The maximum size that the Item_ID type can possibly be
     const   std::size_t Item_ID_Max_Size = SIZE_MAX;
     
     // The actual implementation of the Item_ID for each Category.
-    // We would
-    typedef ItemID Action_ID;                           ///< ID for Action items
-    const   std::size_t Action_ID_Max_Size = SIZE_MAX;  ///< Maximum possible size for Action_ID
+    typedef ItemID Action_ID;                               ///< ID for Action items
+    const   std::size_t Action_ID_Max_Size = SIZE_MAX;      ///< Maximum possible size for Action_ID
 
-    typedef ItemID Part_ID;                             ///< ID for Part items
-    const   std::size_t Part_ID_Max_Size = SIZE_MAX;    ///< Maximum possible size for Part_ID
+    typedef ItemID Part_ID;                                 ///< ID for Part items
+    const   std::size_t Part_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Part_ID
 
-    typedef ItemID Model_ID;                            ///< ID for Model items
-    const   std::size_t Model_ID_Max_Size = SIZE_MAX;   ///< Maximum possible size for Model_ID
+    typedef ItemID Model_ID;                                ///< ID for Model items
+    const   std::size_t Model_ID_Max_Size = SIZE_MAX;       ///< Maximum possible size for Model_ID
 
-    typedef ItemID Query_ID;                            ///< ID for Query items
-    const   std::size_t Query_ID_Max_Size = SIZE_MAX;   ///< Maximum possible size for Query_ID
+    typedef ItemID Query_ID;                                ///< ID for Query items
+    const   std::size_t Query_ID_Max_Size = SIZE_MAX;       ///< Maximum possible size for Query_ID
 
-    typedef ItemID Task_ID;                             ///< ID for Task items
-    const   std::size_t Task_ID_Max_Size = SIZE_MAX;    ///< Maximum possible size for Task_ID
+    typedef ItemID Task_ID;                                 ///< ID for Task items
+    const   std::size_t Task_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Task_ID
 
-    typedef ItemID Data_ID;                             ///< ID for Data items
-    const   std::size_t Data_ID_Max_Size = SIZE_MAX;    ///< Maximum possible size for Data_ID
-
+    typedef ItemID Rule_ID;                                 ///< ID for Rule items
+    const   std::size_t Rule_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Rule_ID
     
-    //  These might also be useful, depending on implementation.  Laurence will uncomment as necessary.
+    typedef ItemID TimeSeries_ID;                           ///< ID for TimeSeries items
+    const   std::size_t TimeSeries_ID_Max_Size = SIZE_MAX;  ///< Maximum possible size for TimeSeries_ID
+    
+    typedef ItemID Simulation_ID;                           ///< ID for Simulation items
+    const   std::size_t Simulation_ID_Max_Size = SIZE_MAX;  ///< Maximum possible size for Simulation_ID
+    
+    
+    //  These might also be useful, depending on implementation.  Uncomment as necessary.
     
     // typedef std::uint8_fast_t  Section_ID;                ///< ID for use with Category Sections
     // const   std::size_t Section_ID_Max_Size = SIZE_MAX;   ///< Maximum possible size for Section_ID
     
+    /// @todo There is some question about whether or not this should be Field or Field_Type or both
     // typedef std::uint16_fast_t Field_ID;                  ///< ID for use with Fields
     // const   std::size_t Field_ID_Max_Size = SIZE_MAX;     ///< Maximum possible size for Field_ID
     
@@ -157,15 +164,20 @@ namespace Evolvix
     typedef boost::uint_least32_t uint_least32;
     typedef boost::uint_least64_t uint_least64;
     typedef boost::uintmax_t      uintmax;
-    
-    typedef std::intptr_t         intptr;  ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
-    typedef std::uintptr_t        uintptr; ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
 
     
     
-    
     ///////////////////////////////////////////////
-    // More types that we should use, but that will not be redefined.  (I'm pretty sure these are Windows safe, but I'm not 100% sure if these are in the global namespace or in std on Windows)
+    //
+    // Pointer types
+    //
+
+    typedef std::intptr_t         intptr;  ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
+    typedef std::uintptr_t        uintptr; ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
+
+    //
+    // More pointer types that we should use, but that will not be redefined.  (I'm pretty sure these are Windows safe, but I'm not 100% sure if these are in the global namespace or in std on Windows)
+    //
     // std::size_t    is the maximum addressable size of an array or the maximum return value of sizeof(), the value of which is stored in SIZE_MAX.  This is an unsigned value.
     // std::ptrdiff_t is synonymous with intptr_t, but should be used for variables that are the difference between pointer address subtraction
     
@@ -178,12 +190,12 @@ namespace Evolvix
     //
     //      C++     ->  Protobuf
     //      ------      ---------------------
-    //      double		double
-    //      float       float
-    //      int32       int32 sint32 sfixed32
-    //      int64       int64 sint64 sfixed64
-    //      uint32      uint32 fixed32
-    //      uint64      uint64 fixed64
+    //      double		double          (Don't use the types under this comment
+    //      float       float           unless you know why you are using them)
+    //      int32       int32           sint32 sfixed32
+    //      int64       int64           sint64 sfixed64
+    //      uint32      uint32          fixed32
+    //      uint64      uint64          fixed64
     //      bool        bool
     //      string      string
     //      string      bytes
@@ -192,6 +204,7 @@ namespace Evolvix
     
     
     ////////////////////////////////////////////////
+    //
     //  In case we want to change float type precision, we have proposed using a "real" type that we can define
     //  as appropriate.  The typedefs would look something like this pseudo-pseudo-code example:
     
