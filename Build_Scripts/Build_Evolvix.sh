@@ -36,7 +36,8 @@ EVOLVIX_ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 
 # Store the often used paths in global variable so they are easy to change in a single location.
 EVOLVIX_ROOT_BUILD_DIR="${EVOLVIX_ROOT_DIR}/Build"
-EVOLVIX_BUILD_DIR="${EVOLVIX_ROOT_DIR}/Evolvix"
+EVOLVIX_BUILD_DIR="${EVOLVIX_ROOT_BUILD_DIR}"
+EVOLVIX_LIB_DIR="${EVOLVIX_BUILD_DIR}/Libraries"
 EVOLVIX_DEPS_BUILD_DIR="${EVOLVIX_ROOT_BUILD_DIR}/Dependencies"
 EVOLVIX_BUILD_ERROR_LOG="${EVOLVIX_ROOT_BUILD_DIR}/Error_Log.txt"
 EVOLVIX_BUILD_WARNING_LOG="${EVOLVIX_ROOT_BUILD_DIR}/Warning_Log.txt"
@@ -123,31 +124,25 @@ function Generate_Documentation() {
 
 Make_Build_Folders() {
 	mkdir -p "$EVOLVIX_ROOT_BUILD_DIR" || { Display_Fatal_Error_Message "\n\nUnable to create the directory '${EVOLVIX_ROOT_BUILD_DIR}'." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-	
+
 	cd "$EVOLVIX_ROOT_BUILD_DIR"
 	
 	{
         mkdir -p "${EVOLVIX_DOCUMENTATION}"
-        mkdir -p "${EVOLVIX_BUILD_DIR}"
-	
-		mkdir -p Libraries/Internal_Rep
-		mkdir -p Libraries/Internal_Rep/Interface
-		mkdir -p Libraries/Model_Analyzer
-		mkdir -p Libraries/Model_Analyzer/DAE_IDAS_Dense
-		mkdir -p Libraries/Model_Analyzer/SSA_SDM
-		
-		mkdir -p Libraries/Parser
-		
-		mkdir -p Libraries/Query
-		mkdir -p Libraries/Query/TimeSeries_Counts_Manager
-		
-		mkdir -p Libraries/Tool
-		
-		mkdir -p Libraries/Transformer
-		
-		mkdir -p Libraries/Worker
 
-		mkdir -p Libraries/Dependencies
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Internal_Rep/Interface
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Model_Analyzer/DAE_IDAS_Dense
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Model_Analyzer/SSA_SDM
+		
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Parser
+		
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Query/TimeSeries_Counts_Manager
+		
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Tool
+		
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Transformer
+		
+		mkdir -p "${EVOLVIX_LIB_DIR}"/Worker
 
 	} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the directory structure in the build folder located at ${EVOLVIX_ROOT_BUILD_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 }
@@ -157,7 +152,12 @@ Make_Build_Folders() {
 #################################################################################
 
 function Get_User_Option_For_Cleaning() {
+
     Print_Section_Divider
+
+    Clean_Evolvix_Build_Dir=false
+    Clean_Dependencies_Build_Dir=false
+    
 
     # Set the prompt text
     PS3='Please type a number on the list and press Enter: '
@@ -172,10 +172,10 @@ function Get_User_Option_For_Cleaning() {
     while true; do
         read -p "Please type a number on the list and press Enter: " clean_response
         case ${clean_response} in
-            1|All )           Clean_Evolvix=true; Clean_Dependencies=true; break;;
-            2|Evolvix )       Clean_Evolvix=true; break;;
-            3|Dependencies )  Clean_Dependencies=true;  break;;
-            4|Nothing|"" )    Clean_Evolvix=false; Clean_Dependencies=false; break;;
+            1|All )           Clean_Evolvix_Build_Dir=true; Clean_Dependencies_Build_Dir=true;   break;;
+            2|Evolvix )       Clean_Evolvix_Build_Dir=true;         break;;
+            3|Dependencies )  Clean_Dependencies_Build_Dir=true;    break;;
+            4|Nothing|"" )    Clean_Evolvix_Build_Dir=false; Clean_Dependencies_Build_Dir=false; break;;
             * )               printf "%b" "***Invalid Selection.  Please try again.\n\n";;
         esac
     done
@@ -365,7 +365,7 @@ function Check_muParser() {
 function Check_Protobuf() {
 
     local Protobuf_Root_Dir="$EVOLVIX_ROOT_DIR/Source/Dependencies/Free/ProtocolBuffers"
-    local Protobuf_Build_Dir="${EVOLVIX_DEPS_BUILD_DIR}/Protobuf"
+    Protobuf_Build_Dir="${EVOLVIX_DEPS_BUILD_DIR}/Protobuf"
 
     #before we look for the Protobuf directory, make sure the directory where the Protobuf directory should be actually exists
     [ -d "$Protobuf_Root_Dir" ] || { Display_Fatal_Error_Message "Could not find directory $Protobuf_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
@@ -386,7 +386,7 @@ function Check_Protobuf() {
     fi
     #DISABLE_FIND_LIB_CHECK
 
-    if [ $Clean_Dependencies == true ] || ! $Found_Protobuf_Library; then
+    if $Clean_Dependencies_Build_Dir || ! $Found_Protobuf_Library; then
         printf "%b" "Cleaning and building Protocol Buffers...\n"
 
         rm -rf "${Protobuf_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the Protobuf directory in ${EVOLVIX_DEPS_BUILD_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
@@ -530,16 +530,6 @@ function Check_And_Build_Dependencies() {
 
 function Get_User_Options() {
 
-    Get_User_Option_For_Cleaning
-
-    Get_User_Option_For_CMake_Generator
-
-    #if an IDE project is generated, then the type of build must be chosen within the IDE editor
-    if [ "$Generator_Name" == "Unix Makefiles" ] || [ $Clean_Dependencies == true ];
-    then
-        Get_User_Option_For_Type_Of_Build
-    fi
-
     #check to see if the doc flag was set
     while getopts "dh" opt; do
         case $opt in
@@ -553,6 +543,16 @@ function Get_User_Options() {
         esac
     done
 
+    Get_User_Option_For_Cleaning
+
+    Get_User_Option_For_CMake_Generator
+
+    #if an IDE project is generated, then the type of build must be chosen within the IDE editor
+    if [ "$Generator_Name" == "Unix Makefiles" ] || [ $Clean_Dependencies_Build_Dir ];
+    then
+        Get_User_Option_For_Type_Of_Build
+    fi
+
 }
 
 
@@ -561,16 +561,16 @@ function Get_User_Options() {
 
 function Clean_Build_Dirs() {
 
-    if $Clean_Evolvix; then
-        if $Clean_Dependencies; then
+    if $Clean_Evolvix_Build_Dir; then
+        if $Clean_Dependencies_Build_Dir; then
             #clean the entire build folder
             rm -rf "$EVOLVIX_ROOT_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
         else
-            #clean the entire build folder
+            #clean just the Evolvix build folder and leave the dependencies alone
             rm -rf "$EVOLVIX_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Evolvix Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
         fi
     else
-        if $Clean_Dependencies; then
+        if $Clean_Dependencies_Build_Dir; then
             #clean the entire build folder
             rm -rf "$EVOLVIX_DEPS_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Dependencies Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
         fi
@@ -582,9 +582,28 @@ function Clean_Build_Dirs() {
 
 #################################################################################
 
+function Generate_Protocol_Buffer_Message_Code() {
+
+    local pb_source="${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/ProtocolBuffers/manual_input"
+    local pb_dest="${EVOLVIX_BUILD_DIR}/Libraries/Internal_Rep/ProtocolBuffers"
+
+    mkdir -p "${pb_dest}"
+
+    for current_message in "${pb_source}"/*.proto; do
+        printf "%b" "Processing protobuf file: ${current_message}\n"
+        printf "%b" "Output Dir: ${pb_dest}\n"
+        "${Protobuf_Build_Dir}"/src/protoc -I="${pb_source}" --cpp_out="${pb_dest}" "${current_message}"
+    done
+ 
+}
+
+
+
+#################################################################################
+
 function Generate_Autogenerated_Code() {
 
-    #Generate_Protocol_Buffer_Message_Code
+    Generate_Protocol_Buffer_Message_Code
 
     if type -p java; then
         java_exe=java
