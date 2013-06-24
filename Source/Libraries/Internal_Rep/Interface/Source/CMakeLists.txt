@@ -11,8 +11,7 @@ include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("${ROOT_DIR}/Source/")
 
 #Gather all the header files for the Interface library
-file(GLOB Interface_Header "${ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Interface.hpp")
-set(ModelAnalyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer_abstract.hpp")
+file(GLOB Interface_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/*.hpp")
 
 #Gather all the .cpp files for the Interface Library
 file(GLOB Interface_CPP_FILES "./*.cpp")
@@ -20,5 +19,7 @@ file(GLOB Interface_CPP_FILES "./*.cpp")
 #Construct the library
 add_library(Interface_Library STATIC 
 	${Interface_CPP_FILES} 
-	${ModelAnalyzer_Header} 
-	${Interface_Header})
+	${Interface_Headers})
+	
+target_link_libraries(Interface_Library TSM_Library)
+target_link_libraries(Interface_Library DAE_IDAS_Dense_Library)

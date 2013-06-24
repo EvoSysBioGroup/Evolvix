@@ -41,7 +41,7 @@ class Model_Analyzer_Abstract {
              @param Evolvix_Internal_Representation_rpar An Evolvix_Internal_Representation object that was constructed by the parser.
              @sa Evolvix_Internal_Representation
              */
-        virtual void Initialize(Interface&) = 0;
+        virtual void Initialize(Interface*) = 0;
      
             /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to 
                 pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After 

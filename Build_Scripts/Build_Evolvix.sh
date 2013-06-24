@@ -461,6 +461,13 @@ function Run_CMake() {
 	
 	#already made the right directories and made sure that they exist
 
+: <<'#COMMENT_INTERFACE'
+    #Run CMake for Interface
+    printf "%b" "\nRunning CMake for Interface...\n"
+    cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Internal_Rep/Interface
+    cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Internal_Rep/Interface/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_INTERFACE
+
 : <<'#COMMENT_SDM'
 	#Run CMake for SSA_SDM
 	printf "%b" "\nRunning CMake for SSA_SDM...\n"
@@ -471,8 +478,8 @@ function Run_CMake() {
 : <<'#COMMENT_DAE_IDAS'
   	#Run CMake for DAE_IDAS_Dense
   	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
-  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
-  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
+  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
 #COMMENT_DAE_IDAS
 
 #: <<'#COMMENT_PARSER'
@@ -489,13 +496,6 @@ function Run_CMake() {
   	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Query/TimeSeries_Counts_Manager
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Query/TimeSeries_Counts_Manager/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_TSM
-
-: <<'#COMMENT_SDM_TSM_TEST'
- 	#Run CMake for SDM_TSM_Test
- 	printf "%b" "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
- 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
- 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/SDM_TSM 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
-#COMMENT_SDM_TSM_TEST
 
 : <<'#COMMENT_INTERFACE'
     #Run CMake for Interface
@@ -524,7 +524,7 @@ function Check_And_Build_Dependencies() {
 
     #Check_muParser
 
-    #Check_IDAS
+    Check_IDAS
 
     Check_Protobuf
 
@@ -677,8 +677,6 @@ then
     printf "%b" "Encountered errors during the build process."
     Print_Section_Divider
 fi
-
-
 
 
 

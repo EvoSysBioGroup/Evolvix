@@ -316,24 +316,26 @@
 #ifndef INTERFACE_H
 #define	INTERFACE_H
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
-
+#include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
     
     typedef size_t Item_ID;
-    typedef size_t Task_ID;
-    typedef size_t Part_ID;
-    typedef size_t Action_ID;
-    typedef size_t Model_Analyzer_ID;
+    typedef Item_ID Task_ID;
+    typedef Item_ID Part_ID;
+    typedef Item_ID Action_ID;
+    typedef Item_ID Model_Analyzer_ID;
     typedef std::string Memo_ID;
     typedef std::string muParser_string;
 
 
     class Interface {
     public:
+        Mock_up* MA;
         Interface();
         virtual ~Interface();
-        Task_ID Current_Task;
 
-    
+        Task_ID Current_Task;
+        void Link(Mock_up &Mock_rpar);
+        
     ///////// Maybe the following commentaries should only be put in the implementation file...???
     
     ////////////////////////////////////////////////////////////////////////////////
@@ -379,8 +381,7 @@
     double              Get_EIR__Time__Simulation_Stop (); // throws an exception if access out of bounds.
     /// Get a list of all Parts for the Model_ID associated with this Task_ID
     ///
-    Part_ID             Get_EIR__Part__Part_ID(Item_ID);
-        std::string     Get_EIR__Part__User_Index(Item_ID);
+    std::string         Get_EIR__Part__User_Index(Item_ID);
     Item_ID             Get_EIR__Part__ID_Maximal ( );
     bool                Get_EIR__Part__Exists ( Item_ID );
     Memo_ID             Get_EIR__Part__Memo_ID ( Item_ID );  // throws an exception if access out of bounds.
@@ -395,11 +396,13 @@
     /// DAE_IDAS_Dense Required Inputs
     // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
     // You need to check this, else an exception is thrown.
-    bool            Get_EIR__DAE_IDAS_Dense_Task__Exists ();  // i.e. the Task is indeed for this Analyzer
-    double          Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize ();  // throws an exception if access out of bounds.
-    Item_ID         Get_EIR__DAE_Equation__ID_Maximal ();
-    bool            Get_EIR__DAE_Equation__Exists ( Item_ID );
-    muParser_string Get_EIR__DAE_Equation__MuParserString ( Item_ID );  // throws an exception if access out of bounds.
+    bool                Get_EIR__DAE_IDAS_Dense_Task__Exists ();  // i.e. the Task is indeed for this Analyzer
+    double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize ();  // throws an exception if access out of bounds.
+    double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance ();
+    std::vector<double> Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance ();
+    Item_ID             Get_EIR__DAE_Equation__ID_Maximal ();
+    bool                Get_EIR__DAE_Equation__Exists ( Item_ID );
+    muParser_string     Get_EIR__DAE_Equation__MuParserString ( Item_ID );  // throws an exception if access out of bounds.
     ////////////////////////////////////////////////////////////////////////////////     
         
         
@@ -407,23 +410,24 @@
     ////////////////////////////////////////////////////////////////////////////////
     /// Get a list of all Timeseries for this Task_ID
     ///
-    Item_ID         Get_EIR__TimecourseCountToObserve__ID_Maximal ( );
-    Part_ID         Get_EIR__TimecourseCountToObserve__Part_ID(Item_ID);
-    bool            Get_EIR__TimecourseCountToObserve__Exists ( Item_ID );
-    double          Get_EIR__TimecourseCountToObserve__StartTime ( Item_ID );  // throws an exception if access out of bounds.
-    double          Get_EIR__TimecourseCountToObserve__StopTime ( Item_ID ); // throws an exception if access out of bounds.
-    size_t          Get_EIR__TimecourseCountToObserve__TS_type ( Item_ID );     // throws an exception if access out of bounds.
-    double          Get_EIR__TimecourseCountToObserve__ReportingTime_Interval ( Item_ID );     // throws an exception if access out of bounds.
-    std::string     Get_EIR__TimecourseCountToObserve__Record_Counts_When_Crossing_Times ( Item_ID );
-    std::string     Get_EIR__TimecourseCountToObserve__Record_Times_When_Crossing_Counts ( Item_ID );
-    double          Get_EIR__TimecourseCountToObserve__LowerLimit_Value ( Item_ID );
-    double          Get_EIR__TimecourseCountToObserve__UpperLimit_Value ( Item_ID );
-    size_t          Get_EIR__TimecourseCountToObserve__ChangesExceeding_Measure ( Item_ID );
-    double          Get_EIR__TimecourseCountToObserve__ChangesExceeding_Limit_1 ( Item_ID );
-    double          Get_EIR__TimecourseCountToObserve__ChangesExceeding_Limit_2 ( Item_ID );
+    Item_ID         Get_EIR__TimeSeriesCountManager__ID_Maximal ( );
+    Part_ID         Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID);
+    std::string     Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID);
+    bool            Get_EIR__TimeSeriesCountManager__Exists ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__StartTime ( Item_ID );  // throws an exception if access out of bounds.
+    double          Get_EIR__TimeSeriesCountManager__StopTime ( Item_ID ); // throws an exception if access out of bounds.
+    size_t          Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID );     // throws an exception if access out of bounds.
+    double          Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID );     // throws an exception if access out of bounds.
+    std::string     Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID );
+    std::string     Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID );
+    size_t          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID );
     ////////////////////////////////////////////////////////////////////////////////
    
-        
+   /*
         
     ////////////////////////////////////////////////////////////////////////////////
     /// SSA_SDM Required Inputs
@@ -452,7 +456,7 @@
     Memo_ID         Get_EIR__Action__Affects_Part__Memo_ID      ( Action_ID, Part_ID );  // throws an exception if access out of bounds.
     Item_ID         Get_EIR__Action__Affects_Part__ID           ( Action_ID, Part_ID ); // throws an exception if access out of bounds.
     double          Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction  ( Action_ID, Part_ID  );  // throws an exception if access out of bounds.
-    
+    */
 /////////// add those at some later date....
 //    
 //    /// (later) get Event times + event actions

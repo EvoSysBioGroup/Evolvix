@@ -58,11 +58,11 @@ class Worker {
 public:
     Worker();
     virtual ~Worker();
-    void Initialize();
+    void Initialize(Interface &InterData_rpar);
     void Start();
-    Interface Interface_Worker;
-    TimeSeries_Counts_Manager TSM;
-    Model_Analyzer_Abstract* Analyzer;
+    Interface* Interface_Worker;
+    std::vector<TimeSeries_Counts_Manager> TSM;
+    std::vector<Model_Analyzer_Abstract*> Analyzer;
 private:
 
 };

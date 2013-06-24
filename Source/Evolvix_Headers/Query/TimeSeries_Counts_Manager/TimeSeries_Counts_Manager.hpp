@@ -120,7 +120,7 @@
          * @param TS_rpar of type TS_set
          * @sa TimeSeries_Counts_Manager::TS_Input
          */
-        void Initialize(Interface& TS_rpar);
+        void Initialize(Interface* TS_rpar);
         
         /** Report_Requested_Counts.
          * Manages the TSRs and also reports the Time_Global_Current to those Active TSRs that need it.

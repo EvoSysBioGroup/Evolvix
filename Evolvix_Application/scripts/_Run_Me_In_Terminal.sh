@@ -5,16 +5,19 @@
 #Store the full path to the Evolvix-working directory
 #need to add code to make sure that the script is running from the right spot
 ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
+EXEC_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/../.."
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
-chmod +x "${ROOT_DIR}/bin/Worker"
 
+NEWNAME=Worker
+cp ${EXEC_DIR}/Build/Libraries/Worker/bin/Worker_Test/Debug/Worker_Test ${EXEC_DIR}/Evolvix_Application/bin/$NEWNAME
+chmod +x "${ROOT_DIR}/bin/Worker"
 echo -e "\n\n\n*****************\n"
 
 #remove and make the temporary_data_folder
 #the folder should not be there but it is removed just in case
-if [ ! -d "${ROOT_DIR}/Results_Most_Recent" ] 
+if [ ! -d "${ROOT_DIR}/Results_Most_Recent" ]
 then
-	mkdir "${ROOT_DIR}/Results_Most_Recent"
+mkdir "${ROOT_DIR}/Results_Most_Recent"
 fi
 
 rm -rf "${ROOT_DIR}/Results_Most_Recent/"
