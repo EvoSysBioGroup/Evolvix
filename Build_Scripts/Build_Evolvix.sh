@@ -35,9 +35,15 @@ This is an inactive block and the script code will be executed like usual:
 EVOLVIX_ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 
 # Store the often used paths in global variable so they are easy to change in a single location.
+# Source Dirs
+EVOLVIX_SOURCE_DIR="${EVOLVIX_ROOT_DIR}/Source"
+EVOLVIX_SOURCE_LIB_DIR="${EVOLVIX_SOURCE_DIR}/Libraries"
+EVOLVIX_SOURCE_DEPS_DIR="${EVOLVIX_SOURCE_DIR}/Dependencies"
+
+
+# Build Dirs
 EVOLVIX_ROOT_BUILD_DIR="${EVOLVIX_ROOT_DIR}/Build"
-EVOLVIX_BUILD_DIR="${EVOLVIX_ROOT_BUILD_DIR}"
-EVOLVIX_LIB_DIR="${EVOLVIX_BUILD_DIR}/Libraries"
+EVOLVIX_BUILD_LIB_DIR="${EVOLVIX_ROOT_BUILD_DIR}/Libraries"
 EVOLVIX_DEPS_BUILD_DIR="${EVOLVIX_ROOT_BUILD_DIR}/Dependencies"
 EVOLVIX_BUILD_ERROR_LOG="${EVOLVIX_ROOT_BUILD_DIR}/Error_Log.txt"
 EVOLVIX_BUILD_WARNING_LOG="${EVOLVIX_ROOT_BUILD_DIR}/Warning_Log.txt"
@@ -130,19 +136,19 @@ Make_Build_Folders() {
 	{
         mkdir -p "${EVOLVIX_DOCUMENTATION}"
 
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Internal_Rep/Interface
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Model_Analyzer/DAE_IDAS_Dense
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Model_Analyzer/SSA_SDM
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Internal_Rep/Interface
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Model_Analyzer/DAE_IDAS_Dense
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Model_Analyzer/SSA_SDM
 		
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Parser
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Parser
 		
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Query/TimeSeries_Counts_Manager
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Query/TimeSeries_Counts_Manager
 		
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Tool
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Tool
 		
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Transformer
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Transformer
 		
-		mkdir -p "${EVOLVIX_LIB_DIR}"/Worker
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Worker
 
 	} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the directory structure in the build folder located at ${EVOLVIX_ROOT_BUILD_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 }
@@ -157,10 +163,6 @@ function Get_User_Option_For_Cleaning() {
 
     Clean_Evolvix_Build_Dir=false
     Clean_Dependencies_Build_Dir=false
-    
-
-    # Set the prompt text
-    PS3='Please type a number on the list and press Enter: '
 
 	#Ask the user what, if anything, they want to clean
 	printf "%b" "Type the number of the cleaning option you prefer and press 'Enter' or type 'Enter to select the default option.\n\n"
@@ -175,7 +177,7 @@ function Get_User_Option_For_Cleaning() {
             1|All )           Clean_Evolvix_Build_Dir=true; Clean_Dependencies_Build_Dir=true;   break;;
             2|Evolvix )       Clean_Evolvix_Build_Dir=true;         break;;
             3|Dependencies )  Clean_Dependencies_Build_Dir=true;    break;;
-            4|Nothing|"" )    Clean_Evolvix_Build_Dir=false; Clean_Dependencies_Build_Dir=false; break;;
+            4|Nothing|"" )    break;;
             * )               printf "%b" "***Invalid Selection.  Please try again.\n\n";;
         esac
     done
@@ -249,14 +251,17 @@ function Get_User_Option_For_CMake_Generator() {
 
 function Get_User_Option_For_Type_Of_Build() {
 
+	# Prompt the user for the build configuration they want to use
     printf "%b" "Choose a build configuration.  This option only affects the libaries of the dependencies \(e.g. a boost library\) if the libraries are going to be built.  To guarantee that they are built, either clean all or clean dependencies must have been chosen earlier.\n\n"
+    printf "%b" "1) Debug (Default)\n"
+    printf "%b" "2) Release\n\n"
 
-    select built_type_response in "Debug" "Release"; do
-        casevar=${term:-$REPLY}
-        case ${casevar} in
-            1|Debug )         Build_Type = "Debug";   break;;
-            2|Release )       Build_Type = "Release"; break;;
-            * )               printf "%b" "Invalid Selection.  Please try again.\n";;
+    while true; do
+        read -p "Please type a number on the list and press Enter: " build_response
+        case ${build_response} in
+            1|Debug|debug|"" )     Build_Type = "Debug";   break;;
+            2|Release|release ) Build_Type = "Release"; break;;
+            * )                 printf "%b" "Invalid Selection.  Please try again.\n";;
         esac
     done
 
@@ -470,11 +475,12 @@ function Run_CMake() {
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_DAE_IDAS
 
-: <<'#COMMENT_PARSER'
+#: <<'#COMMENT_PARSER'
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
- 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Evolvix_Language/Evolvix_Parser
- 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Evolvix_Language/Evolvix_Parser 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+ 	cd "$EVOLVIX_BUILD_LIB_DIR/Parser"
+    printf "%b" "\ncmake -G ${Generator_Name} -D CMAKE_BUILD_TYPE=${Build_Type} ${EVOLVIX_SOURCE_LIB_DIR}/Parser\n\n"
+ 	cmake -G "${Generator_Name}" -D CMAKE_BUILD_TYPE="${Build_Type}" "${EVOLVIX_SOURCE_LIB_DIR}/Parser" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_PARSER
 
 : <<'#COMMENT_TSM'
@@ -494,7 +500,7 @@ function Run_CMake() {
 : <<'#COMMENT_INTERFACE'
     #Run CMake for Interface
     printf "%b" "\nRunning CMake for Interface...\n"
-    cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Internal_Rep/Interface
+    cd "${EVOLVIX_BUILD_LIB_DIR}"/Internal_Rep/Interface
     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Internal_Rep/Interface/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_INTERFACE
 
@@ -548,7 +554,7 @@ function Get_User_Options() {
     Get_User_Option_For_CMake_Generator
 
     #if an IDE project is generated, then the type of build must be chosen within the IDE editor
-    if [ "$Generator_Name" == "Unix Makefiles" ] || [ $Clean_Dependencies_Build_Dir ];
+    if [ "$Generator_Name" == "Unix Makefiles" ] || ${Clean_Dependencies_Build_Dir} || [ ! -d "${EVOLVIX_DEPS_BUILD_DIR}" ] ;
     then
         Get_User_Option_For_Type_Of_Build
     fi
@@ -567,7 +573,7 @@ function Clean_Build_Dirs() {
             rm -rf "$EVOLVIX_ROOT_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
         else
             #clean just the Evolvix build folder and leave the dependencies alone
-            rm -rf "$EVOLVIX_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Evolvix Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
+            rm -rf "$EVOLVIX_ROOT_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Evolvix Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
         fi
     else
         if $Clean_Dependencies_Build_Dir; then
@@ -601,9 +607,7 @@ function Generate_Protocol_Buffer_Message_Code() {
 
 #################################################################################
 
-function Generate_Autogenerated_Code() {
-
-    Generate_Protocol_Buffer_Message_Code
+function Generate_Evolvix_Cpp_Sources_From_ANTLR() {
 
     if type -p java; then
         java_exe=java
@@ -615,10 +619,33 @@ function Generate_Autogenerated_Code() {
 
     if [ ! $java_exe == "" ]; then
         #Generate_Language_Headers_Using_ANTLRWorks
-        echo "ToDo: Implement ANTLRWorks Parser grammar compilation"
+        ANTLR_OPTIONS="  -report -verbose  "  # other potential options:  -debug
+
+        echo -e "Attempting to compile the C++ sources for the ANTLR lexer and parser for the Evolvix grammar.\n"
+        echo -e "Using the following ANTLR options:    "${ANTLR_OPTIONS}" \n"
+
+        java -jar "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar" -o "${EVOLVIX_BUILD_LIB_DIR}/Parser"  ${ANTLR_OPTIONS} "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g"
+
+        cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "$EVOLVIX_BUILD_LIB_DIR/Parser"
+
+        echo -e "If you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:   \n"
+        echo -e "java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g\n"
+
     else
         printf "%b" "java was not found on this system, skipping building the parser headers"
     fi
+
+}
+
+
+#################################################################################
+
+function Generate_Autogenerated_Code() {
+
+    Generate_Protocol_Buffer_Message_Code
+
+    Generate_Evolvix_Cpp_Sources_From_ANTLR
+
 }
 
 #################################################################################
@@ -628,8 +655,10 @@ function Generate_Autogenerated_Code() {
 #   Main code of the shell script starts here
 #
 
-# This is an ugly hack to get this to work for now.  We run the risk of deleting error and warning logs that are valid for this build, and we need to do something about that.  This makes sure the path is available to write the log files, but it could be deleted during clean...
-Make_Build_Folders
+# This is an ugly hack to get writing to logs to work when the build dir does not exist yet.  We run the risk of deleting error and warning logs that are valid for this build, and we need to do something about that.  This makes sure the path is available to write the log files, but they could be deleted during clean...
+#ToDo: Write log output somewhere it won't be deleted or use temp storage until after clean is done
+mkdir -p "${EVOLVIX_ROOT_BUILD_DIR}"
+
 
 Get_User_Options
 
