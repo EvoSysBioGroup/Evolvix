@@ -40,6 +40,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM_Simulator.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 
@@ -56,25 +57,61 @@ void EMA::SSA_SDM_Simulator::Initialize() {
 }
 
 void EMA::SSA_SDM_Simulator::Start() {
-    while(Step_Forward());
+    double Threshold = .0000001; //need to recalculate propensity if 
+    
+    while(Time_Current < Time_End) {
+        if(Total_Propensity < Threshold) {
+            Recalculate_Total_Propensity();
+            if(Total_Propensity == 0) break;
+        }
+        Step_Forward_In_Time();
+        Action_ID Next_Action = Get_Next_Action();
+        Actions_Container[Next_Action].Execute();
+        Update_Propensities(Next_Action);
+    }
 }
 
-bool EMA::SSA_SDM_Simulator::Step_Forward() {
-    Exponential_Distribution.param(1./3.);
-    
-    double Total = 0;
-    for(size_t i = 0; i < 1000; i++) {
-        Total += Exponential_Distribution(RNG);
+void EMA::SSA_SDM_Simulator::Recalculate_Total_Propensity() {
+    Total_Propensity = 0;
+    for(std::vector<Action>::iterator Action_it = Actions_Container.begin();
+        Action_it != Actions_Container.end();
+        Action_it++) {
+        Total_Propensity += Action_it->Get_Propensity();
     }
-    std::cout << Total / 1001;
+}
+
+void EMA::SSA_SDM_Simulator::Step_Forward_In_Time() {
+    boost::random::exponential_distribution<> Exp_Dist;
+    Exp_Dist.param(Total_Propensity);
+    Time_Current += Exp_Dist(RNG);
+}
+
+Action_ID EMA::SSA_SDM_Simulator::Get_Next_Action() {
+    boost::random::uniform_real_distribution<> U01_Dist;
+    double Random_Num = Total_Propensity * U01_Dist(RNG);
+    double Partial_Sum = 0;
     
-    Time_Current += Exponential_Distribution(RNG);
-    
-    if(Time_Current < Time_End) {
-        return true;
-    } else {
-        return false;
+    //When we exit the loop, Action_it tells us the next Action
+    std::vector<Action*>::iterator Action_it;
+    for(Action_it = Sorted_Actions_Container.begin();
+        Action_it != Sorted_Actions_Container.end();
+        Action_it++) {
+        Partial_Sum += (*Action_it)->Get_Propensity();
+        if(Random_Num < Partial_Sum) break;
     }
+    Move_Action_Forward(Action_it);
+    return (*Action_it)->Get_ID();
+}
+
+void EMA::SSA_SDM_Simulator::Move_Action_Forward(std::vector<Action*>::iterator Action_it_vpar) {
+    if(*Action_it_vpar != Sorted_Actions_Container.front()) {
+        std::swap(*Action_it_vpar, *(Action_it_vpar - 1));
+    }
+}
+
+void EMA::SSA_SDM_Simulator::Update_Propensities(Action_ID ID_vpar) {
+    //go through each affected propensity
+    //update the total propensity
 }
 
 void EMA::SSA_SDM_Simulator::Set_RandomNumberGenerator(RandomNumberGenerator& RNG_rpar) {
@@ -85,10 +122,10 @@ double EMA::SSA_SDM_Simulator::Get_Time_Current() const {
     return Time_Current;
 }
 
-double EMA::SSA_SDM_Simulator::Get_Part_Count(const Part_ID) const {
+double EMA::SSA_SDM_Simulator::Get_Part_Count(const Part_ID ID_vpar) const {
     return 0;
 }
 
-double EMA::SSA_SDM_Simulator::Get_Part_Count_PreviousTimeStep(const Part_ID) const {
+double EMA::SSA_SDM_Simulator::Get_Part_Count_PreviousTimeStep(const Part_ID ID_vpar) const {
     return 0;
 }

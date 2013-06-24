@@ -57,7 +57,30 @@ BOOST_FIXTURE_TEST_SUITE(SSA_SDM_Simulator_Test_Suite, Sim_Fixture)
 BOOST_AUTO_TEST_CASE(Setting_RandomNumberGenerator) {
     EMA::RandomNumberGenerator RNG;
     Sim.Set_RandomNumberGenerator(RNG);
-    Sim.Step_Forward();
+    Sim.Start();
+}
+
+BOOST_AUTO_TEST_CASE(Swap) {
+    int* a = new int(0);
+    int* b = new int(1);
+    int* c = new int(2);
+    std::vector<int*> vec;
+    vec.push_back(a);
+    vec.push_back(b);
+    vec.push_back(c);
+    
+    std::cout << "before swap: " << std::endl;
+    for(size_t i = 0; i < vec.size(); i++) {
+        std::cout << *vec[i] << std::endl;
+    }
+    
+    std::vector<int*>::iterator it = ++vec.begin();
+    std::swap(*it, *(--it));
+    
+    std::cout << std::endl << "after swap: " << std::endl;
+    for(size_t i = 0; i < vec.size(); i++) {
+        std::cout << *vec[i] << std::endl;
+    }
 }
 
 BOOST_AUTO_TEST_SUITE_END()

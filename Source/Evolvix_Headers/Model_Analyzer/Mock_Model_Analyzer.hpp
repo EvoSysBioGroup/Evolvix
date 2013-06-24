@@ -42,9 +42,7 @@
 #ifndef SSA_SDM_Tests_Mock_Model_Analyzer_hpp
 #define SSA_SDM_Tests_Mock_Model_Analyzer_hpp
 
-#include <cstddef>
-
-typedef std::size_t Part_ID;
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
 
 class Mock_Model_Analyzer {
 public:

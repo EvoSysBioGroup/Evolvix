@@ -80,16 +80,12 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Returns the smallest possible pseudorandom number, which is defined by the underlying generator.
         ///
-        result_type min() BOOST_PREVENT_MACRO_SUBSTITUTION {
-            return MT_Gen.min();
-        }
+        result_type min() BOOST_PREVENT_MACRO_SUBSTITUTION;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Returns the largest possible pseudorandom number, which is defined by the underlying generator.
         ///
-        result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION {
-            return MT_Gen.max();
-        }
+        result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION;
         
     private:
         boost::random::mt19937 MT_Gen; ///< The generator wrapped by this RandomNumberGenerator class.

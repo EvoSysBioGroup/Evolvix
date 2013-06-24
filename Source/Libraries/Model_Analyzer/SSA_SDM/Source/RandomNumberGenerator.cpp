@@ -47,10 +47,18 @@ EMA::RandomNumberGenerator::RandomNumberGenerator() {}
 
 EMA::RandomNumberGenerator::~RandomNumberGenerator() {}
 
+EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::operator()() {
+    return MT_Gen();
+}
+
 void EMA::RandomNumberGenerator::Seed(uint32_t Seed_vpar) {
     MT_Gen.seed(Seed_vpar);
 }
 
-EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::operator()() {
-    return MT_Gen();
+EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::min() BOOST_PREVENT_MACRO_SUBSTITUTION {
+    return MT_Gen.min();
+}
+
+EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::max() BOOST_PREVENT_MACRO_SUBSTITUTION {
+    return MT_Gen.max();
 }

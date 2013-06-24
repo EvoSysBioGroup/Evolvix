@@ -44,15 +44,18 @@
 
 #include "Evolvix_Headers/Model_Analyzer/Mock_Model_Analyzer.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 
 #include "boost/random/exponential_distribution.hpp"
+#include "boost/random/uniform_real_distribution.hpp"
 
-typedef std::size_t Part_ID;
+#include <vector>
 
 namespace Evolvix{
 namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief   Produces a stochastic time series of a system of parts and actions.
+    ///  @brief   Produces a stochastic time series of a system of parts and Actions.
     ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
     ////////////////////////////////////////////////////////////////////////////////
     class SSA_SDM_Simulator: public Mock_Model_Analyzer {
@@ -83,7 +86,7 @@ namespace Model_Analyzer {
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Take one step forward in the simulation.
-        ///  @details   Advances the time to the time of the next action, then executes the action.
+        ///  @details   Advances the time to the time of the next Action, then executes the Action.
         ///  @return    bool which is True if Time_Current < Time_End
         ///
         bool Step_Forward();
@@ -115,13 +118,48 @@ namespace Model_Analyzer {
     private:
         Evolvix::Model_Analyzer::RandomNumberGenerator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
         
-        boost::random::exponential_distribution<> Exponential_Distribution;
         
         double Total_Propensity; ///< The total propensity at the current time within the simulation.
         
         double Time_Current; ///< Current time within the simulation.  Not wall clock time.
         
         double Time_End; ///< Time to end the simulation.  Not wall clock time.
+        
+        std::vector<Action> Actions_Container; ///< Stores all of the Actions in the model.
+        
+        std::vector<Action*> Sorted_Actions_Container; ///< The Actions are loosely sorted by how often they occur.
+        
+        std::vector<Part> Parts_Container; ///< Stores all of the parts in the model.
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Recalculates the Total_Propensity.
+        ///
+        void Recalculate_Total_Propensity();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     The time to the next Action is exponentially distributed, and the parameter is equal to the Total_Propensity.
+        ///  @return    Time to the next Action.
+        ///
+        void Step_Forward_In_Time();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     The next Action is chosen based on the Actions' propensities.
+        ///  @return    Action_ID of the next reAction.
+        ///
+        Action_ID Get_Next_Action();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Move the Action toward the front of the Sorted_Actions_Container.
+        ///  @param     The iterator indicates which Action should be moved forward.
+        ///
+        void Move_Action_Forward(std::vector<Action*>::iterator);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Updates Action propensities and the Total_Propensity.
+        ///  @details   Only updates the propensities that change after an Action occurs.
+        ///  @param     Action_ID tells the function which Action occurred, so it can determined which propensities need to be updated.
+        ///
+        void Update_Propensities(Action_ID);
     };
 }}
 
