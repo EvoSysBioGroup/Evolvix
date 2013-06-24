@@ -45,7 +45,7 @@
 namespace Evolvix {
 namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief   Stores information about a part.
+    ///  @brief   Stores information about a Part.
     ////////////////////////////////////////////////////////////////////////////////
     class Part {
     public:
@@ -60,10 +60,16 @@ namespace Model_Analyzer {
         ~Part();
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Changes the amount of the part.
-        ///  @param     How much to change the part's amount by
+        ///  @brief     Changes the amount of the Part.
+        ///  @param     How much to change the Part's amount by
         ///
         void Change_Amount(double);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    The amount of the Part.
+        ///
+        double Get_Amount() const;
+        
     private:
         double Amount;
     };

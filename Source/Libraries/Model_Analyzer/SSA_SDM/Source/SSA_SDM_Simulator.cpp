@@ -18,7 +18,7 @@
 ///   - Redistributions in binary form must reproduce the above copyright notice, 
 ///     this list of conditions and the following disclaimer in the documentation 
 ///     and/or other materials provided with the distribution.
-///   - Neither the names of authors nor the names of their organizations nor 
+///   - Neither the names of authors nor the names of their organizations nor
 ///     the names of other contributors to the project may be used to endorse or promote 
 ///     products derived from this software without specific prior written permission.
 ///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
@@ -40,7 +40,6 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM_Simulator.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 
@@ -51,13 +50,15 @@ EMA::SSA_SDM_Simulator::SSA_SDM_Simulator() {
 EMA::SSA_SDM_Simulator::~SSA_SDM_Simulator() {}
 
 void EMA::SSA_SDM_Simulator::Initialize() {
+    /// \todo Write Initialize().
     Total_Propensity = 3;
     Time_Current = 0;
     Time_End = 10000;
 }
 
 void EMA::SSA_SDM_Simulator::Start() {
-    double Threshold = .0000001; //need to recalculate propensity if 
+    /// \todo Find a better way to handle Total_Propensity's floating point errors.
+    double Threshold = .0000001; //need to recalculate propensity if the propensity is near 0
     
     while(Time_Current < Time_End) {
         if(Total_Propensity < Threshold) {
@@ -110,8 +111,15 @@ void EMA::SSA_SDM_Simulator::Move_Action_Forward(std::vector<Action*>::iterator 
 }
 
 void EMA::SSA_SDM_Simulator::Update_Propensities(Action_ID ID_vpar) {
-    //go through each affected propensity
-    //update the total propensity
+    for(std::vector<Action*>::iterator Action_it = Propensity_Dependencies_Container[ID_vpar].begin();
+        Action_it != Propensity_Dependencies_Container[ID_vpar].end();
+        Action_it++) {
+        Action* Action_ptr = *Action_it;
+        double Old_Propensity = Action_ptr->Get_Propensity();
+        Action_ptr->Update_Propensity();
+        double New_Propensity = Action_ptr->Get_Propensity();
+        Total_Propensity += New_Propensity - Old_Propensity;
+    }
 }
 
 void EMA::SSA_SDM_Simulator::Set_RandomNumberGenerator(RandomNumberGenerator& RNG_rpar) {
@@ -122,10 +130,11 @@ double EMA::SSA_SDM_Simulator::Get_Time_Current() const {
     return Time_Current;
 }
 
-double EMA::SSA_SDM_Simulator::Get_Part_Count(const Part_ID ID_vpar) const {
-    return 0;
+double EMA::SSA_SDM_Simulator::Get_Part_Amount(const Part_ID ID_vpar) const {
+    return Parts_Container[ID_vpar].Get_Amount();
 }
 
-double EMA::SSA_SDM_Simulator::Get_Part_Count_PreviousTimeStep(const Part_ID ID_vpar) const {
+double EMA::SSA_SDM_Simulator::Get_Part_Amount_PreviousTimeStep(const Part_ID ID_vpar) const {
+    /// \todo Write Get_Part_Amount_PreviousTimeStep().
     return 0;
 }

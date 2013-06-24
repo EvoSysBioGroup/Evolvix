@@ -45,6 +45,8 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 
+#include "muparser.h"
+
 #include <vector>
 #include <utility>
 
@@ -74,11 +76,26 @@ namespace Model_Analyzer {
         ///  @return    Action_ID        ///
         Action_ID Get_ID() const;
         
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Executes the Action.
+        ///  @details   Changes the amounts of the Parts consumed or produced by this Action.
+        ///
         void Execute();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Updates the propensity of the Action.
+        ///  @details   The propensity is determined by evaluation the Action's propensity function.
+        ///
+        void Update_Propensity();
+        
     private:
         Action_ID ID; ///< Unique identifier of the Action
         
-        std::vector<std::pair<Part*, double> > Parts_Affected_Container; ///< Indicates which parts are produced/consumed by the Action
+        std::vector<std::pair<Part*, double> > Parts_Affected_Container; ///< Indicates which Parts are produced/consumed by the Action
+        
+        double Propensity;
+        
+        mu::Parser Propensity_Function;
     };
 }}
 

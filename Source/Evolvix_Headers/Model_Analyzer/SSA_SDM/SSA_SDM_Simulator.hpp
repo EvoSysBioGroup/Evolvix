@@ -46,16 +46,16 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
 
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
-
-#include <vector>
+#include "boost/unordered_map.hpp"
 
 namespace Evolvix{
 namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief   Produces a stochastic time series of a system of parts and Actions.
+    ///  @brief   Produces a stochastic time series of a system of Parts and Actions.
     ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
     ////////////////////////////////////////////////////////////////////////////////
     class SSA_SDM_Simulator: public Mock_Model_Analyzer {
@@ -104,20 +104,19 @@ namespace Model_Analyzer {
         double Get_Time_Current() const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which part's count will be returned.
-        ///  @return    The part's current count.
+        ///  @param     Part_ID that determines which Part's count will be returned.
+        ///  @return    The Part's current count.
         ///
-        virtual double Get_Part_Count(const Part_ID) const;
+        virtual double Get_Part_Amount(const Part_ID) const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which part's previous count will be returned.
-        ///  @return    The part count at the previous time step.
+        ///  @param     Part_ID that determines which Part's previous count will be returned.
+        ///  @return    The Part count at the previous time step.
         ///
-        virtual double Get_Part_Count_PreviousTimeStep(const Part_ID) const;
+        virtual double Get_Part_Amount_PreviousTimeStep(const Part_ID) const;
         
     private:
         Evolvix::Model_Analyzer::RandomNumberGenerator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
-        
         
         double Total_Propensity; ///< The total propensity at the current time within the simulation.
         
@@ -129,7 +128,9 @@ namespace Model_Analyzer {
         
         std::vector<Action*> Sorted_Actions_Container; ///< The Actions are loosely sorted by how often they occur.
         
-        std::vector<Part> Parts_Container; ///< Stores all of the parts in the model.
+        std::vector<Part> Parts_Container; ///< Stores all of the Parts in the model.
+        
+        boost::unordered_map<Action_ID, std::vector<Action*> > Propensity_Dependencies_Container; ///< use an Action ID to look up which propensities are dependent on the Action
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Recalculates the Total_Propensity.

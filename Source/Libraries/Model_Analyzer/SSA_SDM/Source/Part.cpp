@@ -51,5 +51,6 @@ void EMA::Part::Change_Amount(double Difference_vpar) {
     Amount += Difference_vpar;
 }
 
-
-
+double EMA::Part::Get_Amount() const {
+    return Amount;
+}

@@ -48,7 +48,7 @@ EMA::Action::Action() {}
 EMA::Action::~Action() {}
 
 double EMA::Action::Get_Propensity() const {
-    return 1;
+    return Propensity;
 }
 
 Action_ID EMA::Action::Get_ID() const {
@@ -62,5 +62,13 @@ void EMA::Action::Execute() {
         Part* Part_ptr = Pair_it->first;
         double Net_Change = Pair_it->second;
         Part_ptr->Change_Amount(Net_Change);
+    }
+}
+
+void EMA::Action::Update_Propensity() {
+    try {
+        Propensity = Propensity_Function.Eval();
+    } catch(mu::Parser::exception_type &e) {
+        std::cout << e.GetMsg() << std::endl;
     }
 }

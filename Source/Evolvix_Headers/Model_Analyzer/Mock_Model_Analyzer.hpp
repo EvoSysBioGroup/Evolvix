@@ -54,9 +54,9 @@ public:
 
     virtual void Start() = 0;
 
-    virtual double Get_Part_Count(const Part_ID) const = 0;
+    virtual double Get_Part_Amount(const Part_ID) const = 0;
 
-    virtual double Get_Part_Count_PreviousTimeStep(const Part_ID) const  = 0;
+    virtual double Get_Part_Amount_PreviousTimeStep(const Part_ID) const  = 0;
 };
 
 #endif

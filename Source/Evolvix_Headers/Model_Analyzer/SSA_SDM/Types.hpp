@@ -44,7 +44,7 @@
 
 #include <stdint.h>
 
-typedef  uint64_t Part_ID;
-typedef uint64_t Action_ID;
+typedef  uint64_t Part_ID; ///< Unique ID for a Part.
+typedef uint64_t Action_ID; ///< Unique ID for an Action.
 
 #endif
