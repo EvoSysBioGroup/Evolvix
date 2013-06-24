@@ -1,0 +1,60 @@
+
+
+
+// Purpose of file: Define all  datastructures special to the various Categories
+
+
+
+
+//  The following line determines the namespace.  
+package Evolvix.Internal_Rep.ProtocolBuffers;
+
+//  No imports needed for the Basics file, which will be imported by all other files.
+
+
+
+
+
+
+message ParseLocation {  
+    optional int64      File_ID             = 1;    //  
+    optional int64      LineNumber          = 2;    //   
+    optional int64      StartPosition       = 3;    //   
+}
+ 
+
+
+
+message ItemCategory {  
+
+    enum ItemCategory_Enum {                    // Hardcoded complete list of all built-in Categories
+    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection
+		    Model           = 1	;	
+    		Query           = 2	;	
+    		Task            = 3	;
+    		Action          = 4	;	
+    		Part            = 5	;	
+    		Rate            = 6	;	
+    		TimeSeries      = 7	;	
+    		Simulation      = 8	;	
+    		//  Variable    = 9	;	
+ 	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
+    }
+    
+    optional ItemCategory_Enum Value    = 1 [default = OneBeforeFirstValidEntry_eni];
+}
+ 
+
+
+}
+
+//  More details can be found here:
+//  https://developers.google.com/protocol-buffers/docs/proto
+//  There is a lot of very helpful info here with a lot of relavent examples
+
+//  Jump to the types protocol buffers supports:
+//  https://developers.google.com/protocol-buffers/docs/proto#scalar
+
+//  Short style guide:
+//  https://developers.google.com/protocol-buffers/docs/style
+
