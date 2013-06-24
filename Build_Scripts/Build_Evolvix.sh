@@ -584,8 +584,8 @@ function Clean_Build_Dirs() {
 
 function Generate_Protocol_Buffer_Message_Code() {
 
-    local pb_source="${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/ProtocolBuffers/manual_input"
-    local pb_dest="${EVOLVIX_BUILD_DIR}/Libraries/Internal_Rep/ProtocolBuffers"
+    local pb_source="${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf"
+    local pb_dest="${EVOLVIX_BUILD_DIR}/Libraries/Internal_Rep/Protobuf"
 
     mkdir -p "${pb_dest}"
 
