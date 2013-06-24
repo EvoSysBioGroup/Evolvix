@@ -39,7 +39,7 @@ int main(int argc, char *argv[]){
     
     ////////////////////////////////////////////////////////////////////////////////
     //ROBERTS MODEL
-    
+    /*
     Time_Stop = 1.e6;
     InitialStepsize = .04;
      NumberOfEquations = 3;
@@ -162,32 +162,32 @@ int main(int argc, char *argv[]){
      0,          // File_Type
      
      "");// File_Name
-     
+     */
      
      
     ////////////////////////////////////////////////////////////////////////////////
     //PREDATOR-PREY MODEL
-    /*
+    
     InitialStepsize = 1;
-    Time_Stop = 500;
+    Time_Stop = 50;
     NumberOfEquations = 2;
-    Initial_Counts.push_back(10);
-    Initial_Counts.push_back(5);
+    Initial_Counts.push_back(15);
+    Initial_Counts.push_back(4);
     Initial_Counts.push_back(0);
     Initial_Counts.push_back(0);
     
-    muVariables.push_back("Prey");
-    muVariables.push_back("Predator");
+    muVariables.push_back("Rabbits");
+    muVariables.push_back("Foxes");
     muVariables.push_back("xd");
     muVariables.push_back("yd");
     
-    muEquations.push_back("-xd + Prey * ( 2 - Predator )");
-    muEquations.push_back("-yd + Predator * ( 3*Prey + 1 )");
+    muEquations.push_back("-xd + 0.65*Rabbits - 0.10*Rabbits*Foxes");
+    muEquations.push_back("-yd + 0.06*Rabbits*Foxes - 0.32*Foxes");
     
     Mock.TimeSeries_input(
                           1,          // Part_ID
                           
-                          "Prey",    // Part_Memo_ID
+                          "Rabbits",    // Part_Memo_ID
                           
                           "0.0.1",     //  Part_UserIndex
                           
@@ -195,15 +195,15 @@ int main(int argc, char *argv[]){
                           
                           0,          // StartTime
                           
-                          500,          // EndTime
+                          50,          // EndTime
                           
                           0,          // LowerLimit_Value
                           
                           0,          // UpperLimit_Value
                           
-                          0,          // ChangesExceeding_Measure
+                          1,          // ChangesExceeding_Measure
                           
-                          0,          // ChangesExceeding Limit_1
+                          0.5,          // ChangesExceeding Limit_1
                           
                           0,          // ChangesExceeding Limit_2
                           
@@ -221,7 +221,7 @@ int main(int argc, char *argv[]){
     Mock.TimeSeries_input(
                           2,          // Part_ID
                           
-                          "Predator",    // Part_Memo_ID
+                          "Foxes",    // Part_Memo_ID
                           
                           "0.0.2",     //  Part_UserIndex
                           
@@ -229,15 +229,15 @@ int main(int argc, char *argv[]){
                           
                           0,          // StartTime
                           
-                          500,          // EndTime
+                          50,          // EndTime
                           
                           0,          // LowerLimit_Value
                           
                           0,          // UpperLimit_Value
                           
-                          0,          // ChangesExceeding_Measure
+                          1,          // ChangesExceeding_Measure
                           
-                          0,          // ChangesExceeding Limit_1
+                          0.5,          // ChangesExceeding Limit_1
                           
                           0,          // ChangesExceeding Limit_2
                           
@@ -250,7 +250,7 @@ int main(int argc, char *argv[]){
                           0,          // File_Type
                           
                           "");// File_Name
-    */
+    
     ////////////////////////////////////////////////////////////////////////////////
     
     Mock.Task_input(0,
