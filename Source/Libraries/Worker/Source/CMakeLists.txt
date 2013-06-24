@@ -12,15 +12,20 @@ include_directories("${ROOT_DIR}/Source/")
 
 #Gather all the header files for the Worker library
 file(GLOB Worker_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Worker/*.hpp")
-set(ModelAnalyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/ModelAnalyzer_abstract.hpp")
-set(Interface_Header "${ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Interface.hpp")
 
 #Gather all the .cpp files for the Worker Library
 file(GLOB Worker_CPP_FILES "./*.cpp")
 
+add_subdirectory("${ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "${ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Library")
+add_subdirectory("${ROOT_DIR}/Source/Libraries/Query/TimeSeries_Counts_Manager/Source" "${ROOT_DIR}/Build/Libraries/Query/TimeSeries_Counts_Manager/bin/TSM_Library")
+add_subdirectory("${ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source" "${ROOT_DIR}/Build/Libraries/Internal_Rep/Interface/bin/Interface_Library")
+
 #Construct the library
 add_library(Worker_Library STATIC 
 	${Worker_Headers} 
-	${Worker_CPP_FILES} 
-	${ModelAnalyzer_Header} 
-	${Interface_Header})
+	${Worker_CPP_FILES})
+
+
+target_link_libraries(Worker_Library DAE_IDAS_Dense_Library)
+target_link_libraries(Worker_Library TSM_Library)
+target_link_libraries(Worker_Library Interface_Library)

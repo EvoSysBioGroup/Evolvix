@@ -12,14 +12,7 @@ project(Interface)
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("${ROOT_DIR}/Source/")
 
-add_subdirectory("${ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "${ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Library")
 add_subdirectory("${ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source" "${ROOT_DIR}/Build/Libraries/Internal_Rep/Interface/bin/Interface_Library")
-add_subdirectory("${ROOT_DIR}/Source/Libraries/Query/TimeSeries_Counts_Manager/Source" "${ROOT_DIR}/Build/Libraries/Query/TimeSeries_Counts_Manager/bin/TSM_Library")
-
 add_executable(Interface_Test "./Interface_Test.cpp")
 
-target_link_libraries(Interface_Test TSM_Library)
 target_link_libraries(Interface_Test Interface_Library)
-target_link_libraries(Interface_Test DAE_IDAS_Dense_Library)
-
-target_link_libraries(Interface_Test "${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/Build/libs/libboost_unit_test_framework.a")

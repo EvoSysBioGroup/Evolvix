@@ -42,7 +42,9 @@
 #ifndef WORKER_H
 #define	WORKER_H
 
-#include "Evolvix_Headers/Model_Analyzer/ModelAnalyzer_abstract.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
+#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
+//#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
@@ -50,13 +52,20 @@
 ///  @details <#ToDo_detailed_description#>
 ///  @sa      <#ToDo_see_also_name#>
 ////////////////////////////////////////////////////////////////////////////////
+
+
 class Worker {
 public:
     Worker();
     virtual ~Worker();
-    
+    void Initialize(Interface &InterData_rpar);
+    void Start();
+    Interface* Interface_Worker;
+    std::vector<TimeSeries_Counts_Manager> TSM;
+    std::vector<Model_Analyzer_Abstract*> Analyzer;
 private:
 
 };
+ /* end Evolvix namespace */
 
 #endif	/* WORKER_H */

@@ -16,12 +16,6 @@ include_directories("${ROOT_DIR}/Source/")
 
 add_subdirectory("${ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "${ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Library")
 
-add_subdirectory("${ROOT_DIR}/Source/Libraries/Query/TimeSeries_Counts_Manager/Source" "${ROOT_DIR}/Build/Libraries/Query/TimeSeries_Counts_Manager/bin/TSM_Library")
-
 add_executable(DAE_IDAS_Dense_Test "./DAE_IDAS_Dense_Test.cpp")
 
 target_link_libraries(DAE_IDAS_Dense_Test DAE_IDAS_Dense_Library)
-target_link_libraries(DAE_IDAS_Dense_Test TSM_Library)
-target_link_libraries(DAE_IDAS_Dense_Test "${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/Evolvix_build/lib/libmuparser.a")
-target_link_libraries(DAE_IDAS_Dense_Test "${ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/lib/libsundials_idas.a")
-target_link_libraries(DAE_IDAS_Dense_Test "${ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/lib/libsundials_nvecserial.a")

@@ -1,94 +1,201 @@
 #!/bin/bash
 
+
+# Here Doc Hack - For block commenting, use the here doc hack.  It makes code review and merging a lot easier.
+# Here's an example, with it's own documentation:
+
+: <<'#A_UNIQUE_STRING_THAT_ENDS_THE_COMMENT_BLOCK'
+
+This is a comment.  And here are a few things you might want to know about this comment style.
+The string in quotes on the first line doesn't actually need to be unique. It only needs to be unique *and* on a single
+line by itself to end the comment block.  Technically this is a here doc block that is being sent nowhere...
+
+Make sure you use ' single quotes around the terminating string, or bad things could happen, like it won't work and
+the code will execute.
+
+You can add a # sign to the start of the ending string in order for the ending to always be a comment, regardless
+of whether or not the here doc block is active.  That way, you can leave the here doc block in the code and just
+add or remove a single # sign in front of the first line to switch the comment on or off, like this:
+
+This is an active block and the script code will not be executed:
+: <<'#ENDING_LINE_ALWAYS_COMMENTED'
+<Inactivated script code>
+#ENDING_LINE_ALWAYS_COMMENTED
+
+This is an inactive block and the script code will be executed like usual:
+#: <<'#ENDING_LINE_ALWAYS_COMMENTED'
+<Active script code>
+#ENDING_LINE_ALWAYS_COMMENTED
+
+#A_UNIQUE_STRING_THAT_ENDS_THE_COMMENT_BLOCK
+
+
 #Store the full path to the directory
 #need to add code to make sure that the script is running from the right spot
 EVOLVIX_ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 
-#used by the CMake files
-export EVOLVIX_ROOT_DIR=$EVOLVIX_ROOT_DIR
+# Store the often used paths in global variable so they are easy to change in a single location.
+# Source Dirs
+EVOLVIX_SOURCE_DIR="${EVOLVIX_ROOT_DIR}/Source"
+EVOLVIX_SOURCE_LIB_DIR="${EVOLVIX_SOURCE_DIR}/Libraries"
+EVOLVIX_SOURCE_DEPS_DIR="${EVOLVIX_SOURCE_DIR}/Dependencies"
 
+
+# Build Dirs
+EVOLVIX_ROOT_BUILD_DIR="${EVOLVIX_ROOT_DIR}/Build"
+EVOLVIX_BUILD_LIB_DIR="${EVOLVIX_ROOT_BUILD_DIR}/Libraries"
+EVOLVIX_DEPS_BUILD_DIR="${EVOLVIX_ROOT_BUILD_DIR}/Dependencies"
+EVOLVIX_BUILD_ERROR_LOG="${EVOLVIX_ROOT_BUILD_DIR}/Error_Log.txt"
+EVOLVIX_BUILD_WARNING_LOG="${EVOLVIX_ROOT_BUILD_DIR}/Warning_Log.txt"
+EVOLVIX_DOCUMENTATION="${EVOLVIX_ROOT_BUILD_DIR}/Documentation"
+
+#used by the CMake files
+export EVOLVIX_ROOT_DIR=${EVOLVIX_ROOT_DIR}
+
+
+
+#################################################################################
+
+function Print_Section_Divider() {
+# Takes 0 to 3 args.
+#  if 0, use default vals
+#  if 1, arg1 is the number of trailing newlines
+#  if 2, arg1 is the number of leading newlines, arg2 is trailing newlines
+#  if 3, arg1 is the number of leading newlines, arg2 is length of dashes, arg3 is trailing newlines
+#  if >3 then just use defaults
+
+    local leading_newline=1
+    local num_dashes=80
+    local trailing_newline=2
+
+    if [ $# -eq 1 ]; then
+        trailing_newline=$1
+
+    elif [ $# -eq 2 ]; then
+        leading_newline=$1
+        trailing_newline=$2
+
+    elif [ $# -eq 3 ]; then
+        leading_newline=$1
+        num_dashes=$2
+        trailing_newline=$3
+    fi
+
+    for iterator in $(jot $leading_newline); do
+        printf "%b" "\n"
+    done
+
+    for iterator in $(jot $num_dashes); do
+        printf "%b" "-"
+    done
+
+    for iterator in $(jot $trailing_newline); do
+        printf "%b" "\n"
+    done
+
+}
+
+
+
+#################################################################################
 
 function Display_Non_Fatal_Error_Message() {
-	printf "%b" "\n-----------------------------------------------------------------\n"
-	printf "%b" "\n[NON_FATAL_ERROR] ${1}\nCheck the error log for details, which is located in ${EVOLVIX_ROOT_DIR}/Build\n\n"
+	Print_Section_Divider
+	printf "%b" "[NON_FATAL_ERROR] ${1}\nCheck the error and warning log for details, which is located in ${EVOLVIX_ROOT_BUILD_DIR}\n\n"
 }
 
+
+
+#################################################################################
+
 function Display_Fatal_Error_Message() {
-	printf "%b" "\n-----------------------------------------------------------------\n"
-	printf "%b" "[FATAL_ERROR] ${1}\nCheck the error log for details, which is located in ${EVOLVIX_ROOT_DIR}/Build\n\n"
+	Print_Section_Divider
+	printf "%b" "[FATAL_ERROR] ${1}\nCheck the error log for details, which is located in ${EVOLVIX_ROOT_BUILD_DIR}\n\n"
 }
+
+
+#################################################################################
 
 function Generate_Documentation() {
     printf "%b" "Generating documentation...\n\n"
 
-    cd "${EVOLVIX_ROOT_DIR}/Build/Documentation" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not find the developer documentation directory in ${EVOLVIX_ROOT_DIR}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    cd "${EVOLVIX_DOCUMENTATION}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "Could not find the developer documentation directory in ${EVOLVIX_ROOT_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
     
-    doxygen "${EVOLVIX_ROOT_DIR}/Build_Scripts/Evolvix_Doxygen_Config" 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "Could not generate the doxygen documentation" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    doxygen "${EVOLVIX_ROOT_DIR}/Build_Scripts/Evolvix_Doxygen_Config" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "Could not generate the doxygen documentation" | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
     
-    printf "%b" "\n-----------------------------------------------------------------\n"
+    Print_Section_Divider
 }
 
-Make_Build_Folder() {
-	mkdir "$EVOLVIX_ROOT_DIR"/Build || { Display_Fatal_Error_Message "\n\nUnable to create the directory '${EVOLVIX_ROOT_DIR}/Build'." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
-	
-	cd "$EVOLVIX_ROOT_DIR"/Build
+#################################################################################
+
+Make_Build_Folders() {
+	mkdir -p "$EVOLVIX_ROOT_BUILD_DIR" || { Display_Fatal_Error_Message "\n\nUnable to create the directory '${EVOLVIX_ROOT_BUILD_DIR}'." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+	cd "$EVOLVIX_ROOT_BUILD_DIR"
 	
 	{
-	    mkdir -p Documentation
-	
-		mkdir -p Libraries/Internal_Rep
-		mkdir -p Libraries/Internal_Rep/Interface
-		mkdir -p Libraries/Model_Analyzer
-		mkdir -p Libraries/Model_Analyzer/DAE_IDAS_Dense
-		mkdir -p Libraries/Model_Analyzer/SSA_SDM
+        mkdir -p "${EVOLVIX_DOCUMENTATION}"
+
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Internal_Rep/Interface
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Model_Analyzer/DAE_IDAS_Dense
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Model_Analyzer/SSA_SDM
 		
-		mkdir -p Libraries/Parser
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Parser
 		
-		mkdir -p Libraries/Query
-		mkdir -p Libraries/Query/TimeSeries_Counts_Manager
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Query/TimeSeries_Counts_Manager
 		
-		mkdir -p Libraries/Tool
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Tool
 		
-		mkdir -p Libraries/Transformer
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Transformer
 		
-		mkdir -p Libraries/Worker
-	} 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to create the directory structure in the build folder located at ${EVOLVIX_ROOT_DIR}/Build." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Worker
+
+	} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the directory structure in the build folder located at ${EVOLVIX_ROOT_BUILD_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 }
+
+
+
+#################################################################################
 
 function Get_User_Option_For_Cleaning() {
-	printf "%b" "\n-----------------------------------------------------------------\n\n"
+
+    Print_Section_Divider
+
+    Clean_Evolvix_Build_Dir=false
+    Clean_Dependencies_Build_Dir=false
+
+	#Ask the user what, if anything, they want to clean
+	printf "%b" "Type the number of the cleaning option you prefer and press 'Enter' or type 'Enter to select the default option.\n\n"
+    printf "%b" "1) All\n"
+    printf "%b" "2) Evolvix\n"
+    printf "%b" "3) Dependencies\n"
+    printf "%b" "4) Nothing (default)\n"
+
+    while true; do
+        read -p "Please type a number on the list and press Enter: " clean_response
+        case ${clean_response} in
+            1|All )           Clean_Evolvix_Build_Dir=true; Clean_Dependencies_Build_Dir=true;   break;;
+            2|Evolvix )       Clean_Evolvix_Build_Dir=true;         break;;
+            3|Dependencies )  Clean_Dependencies_Build_Dir=true;    break;;
+            4|Nothing|"" )    break;;
+            * )               printf "%b" "***Invalid Selection.  Please try again.\n\n";;
+        esac
+    done
 	
-	#Ask the user if they want to clean the dependencies
-	printf "%b" "For default behavior, press 'return'.\n\nIf you want to clean the dependencies (e.g. Boost libraries) before building them, then type 'clean' and press 'return'.\n\n"
-	
-	Clean_Dependencies=false
-	
-	local User_Input_Is_Validated=false
-	
-	while [ $User_Input_Is_Validated == false ];
-	do
-		read User_Input
-		
-		if [ "$User_Input" == "clean" ];
-		then
-			Clean_Dependencies=true
-			User_Input_Is_Validated=true
-		elif [ -z "$User_Input" ];
-		then
-			User_Input_Is_Validated=true
-			Clean_Dependencies=false
-		else
-			Display_Non_Fatal_Error_Message "Unrecognized Input: $User_Input\n\nFor default behavior, press 'return'.\n\nIf you want to clean the dependencies (e.g. Boost libraries) before building them, then type 'clean' and press 'return'."
-		fi
-	done
-	
-	printf "%b" "\n-----------------------------------------------------------------\n"
+	Print_Section_Divider
 }
 
+
+
+#################################################################################
+
 function Get_User_Option_For_CMake_Generator() {
+
+    EVOLVIX_CMAKE_TERMINAL="${EVOLVIX_ROOT_BUILD_DIR}/CMakeTerminalOutput.txt"
+
 	#Ask the user what kind of CMake output they would like (e.g. Xcode projects or makefiles)
 	printf "%b" "\nThese are the choices for the final CMake output:\n\n"
-	cmake >> "$EVOLVIX_ROOT_DIR"/Build/CMakeTerminalOutput.txt 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to display the possible CMake generators.  Make sure CMake is installed and the directory containing the CMake binary is in the PATH variable.  Installing the 'command line links' during the Cmake installation should fix this problem." | tee -a "${EVOLVIX_ROOT_DIR}"/Build/Error_Log.txt; exit 1; }
+	cmake >> "${EVOLVIX_CMAKE_TERMINAL}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to display the possible CMake generators.  Make sure CMake is installed and the directory containing the CMake binary is in the PATH variable.  Installing the 'command line links' during the Cmake installation should fix this problem." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 	User_Input_Is_Validated=false
 	
 	while [ $User_Input_Is_Validated == false ];
@@ -108,7 +215,7 @@ function Get_User_Option_For_CMake_Generator() {
 					printf "%b" "$Line\n"
 				done
 			fi
-		done < "$EVOLVIX_ROOT_DIR"/Build/CMakeTerminalOutput.txt
+		done < "${EVOLVIX_CMAKE_TERMINAL}"
 		
 		printf "%b" "\nTo choose on of the generators listed above, type 'GENERATOR_NAME' and then press 'return', or immediately press 'return' to choose Xcode.\n\n"
 		
@@ -133,39 +240,46 @@ function Get_User_Option_For_CMake_Generator() {
 		fi
 	done
 
-	rm "$EVOLVIX_ROOT_DIR"/Build/CMakeTerminalOutput.txt
+	rm "${EVOLVIX_CMAKE_TERMINAL}"
 	
-	printf "%b" "\n-----------------------------------------------------------------\n\n"	
+	Print_Section_Divider	
 }
+
+
+
+#################################################################################
 
 function Get_User_Option_For_Type_Of_Build() {
-	local User_Input_Is_Validated=false
-	
-	while [ $User_Input_Is_Validated == false ];
-	do
-		printf "%b" "Type 'Release' or 'Debug' to choose a build configuration.  This option only affects the libaries of the dependencies \(e.g. a boost library\) if the libraries are going to be built.  To guarantee that they are built, then the 'clean' option must have been chosen earlier.\n\n"
-		
-		read Build_Type
-		
-		if [ "$Build_Type" == "Release" ] || [ "$Build_Type" == "Debug" ];
-		then
-			User_Input_Is_Validated=true
-		else
-			Display_Non_Fatal_Error_Message "Unrecognized Input: $Build_Type"
-		fi
-	done
 
-	printf "%b" "\n-----------------------------------------------------------------\n\n"
+	# Prompt the user for the build configuration they want to use
+    printf "%b" "Choose a build configuration.  This option only affects the libaries of the dependencies \(e.g. a boost library\) if the libraries are going to be built.  To guarantee that they are built, either clean all or clean dependencies must have been chosen earlier.\n\n"
+    printf "%b" "1) Debug (Default)\n"
+    printf "%b" "2) Release\n\n"
+
+    while true; do
+        read -p "Please type a number on the list and press Enter: " build_response
+        case ${build_response} in
+            1|Debug|debug|"" )     Build_Type = "Debug";   break;;
+            2|Release|release ) Build_Type = "Release"; break;;
+            * )                 printf "%b" "Invalid Selection.  Please try again.\n";;
+        esac
+    done
+
+	Print_Section_Divider
 }
+
+
+
+#################################################################################
 
 function Check_Boost_Test() {
 	#before we look for the boost directory, make sure the directory where the boost directory should be actually exists
-	[ -d "${EVOLVIX_ROOT_DIR}"/Source/Dependencies/Free/boost ] || { Display_Fatal_Error_Message "Could not find directory ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+	[ -d "${EVOLVIX_ROOT_DIR}"/Source/Dependencies/Free/boost ] || { Display_Fatal_Error_Message "Could not find directory ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 	
 	#find the right boost directory
 	local Boost_Directory=$(find "${EVOLVIX_ROOT_DIR}"/Source/Dependencies/Free/boost -type d -name "boost_*" -maxdepth 1)
 	
-	[ -z "$Boost_Directory" ] && { Display_Fatal_Error_Message "Could not find the boost directory in ${EVOLVIX_ROOT_DIR}/Dependencies." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+	[ -z "$Boost_Directory" ] && { Display_Fatal_Error_Message "Could not find the boost directory in ${EVOLVIX_ROOT_DIR}/Dependencies." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 	
 	if [ $Clean_Dependencies == true ] || [ ! -f "$Boost_Directory"/Build/libs/libboost_unit_test_framework.a ];
 	then
@@ -180,14 +294,14 @@ function Check_Boost_Test() {
 		rm -f "$Boost_Directory"/b2
 		rm -f "$Boost_Directory"/bjam
 		rm -rf "$Boost_Directory"/bin.v2
-		rm -rf "$Boost_Directory"/Build/
+		rm -rf "$Boost_Directory"/Build
 		rm -f "$Boost_Directory"/project-config*
 		
 		cd "$Boost_Directory"
 		
-		./bootstrap.sh 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "bootstrap.sh failed to run.  Make sure bootstrap.sh is in $Boost_Directory." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		./bootstrap.sh 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "bootstrap.sh failed to run.  Make sure bootstrap.sh is in $Boost_Directory." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 			
-		cd "$Boost_Directory"/libs/test/build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/test/build." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		cd "$Boost_Directory"/libs/test/build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/test/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		
 		#the default build type is debug, so if Build_Type is not defined then we go with debug
 		if [ "$Build_Type" == "Release" ]
@@ -201,21 +315,22 @@ function Check_Boost_Test() {
 		
 		for File_Name in $(find "$Boost_Directory"/bin.v2/libs/test/build -type f -name "libboost*")
 		do
-			cp "$File_Name" "$Boost_Directory"/Build/libs 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to copy the boost test libraries from ${Boost_Directory}/libs/test/build to ${Boost_Directory}/Build/libs/." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+			cp "$File_Name" "$Boost_Directory"/Build/libs 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to copy the boost test libraries from ${Boost_Directory}/libs/test/build to ${Boost_Directory}/Build/libs/." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		done
 		
-		printf "%b" "\n-----------------------------------------------------------------\n\n"
+		Print_Section_Divider
 	fi
 }
 
+#################################################################################
 function Check_muParser() {
 	#before we look for the muParser directory, make sure the directory where the muParser directory should be actually exists
-	[ -d "${EVOLVIX_ROOT_DIR}"/Source/Dependencies/Free/muparser ] || { Display_Fatal_Error_Message "Could not find directory ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+	[ -d "${EVOLVIX_ROOT_DIR}"/Source/Dependencies/Free/muparser ] || { Display_Fatal_Error_Message "Could not find directory ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 	
 	#find the right muParser directory
 	local muParser_Directory=$(find "$EVOLVIX_ROOT_DIR"/Source/Dependencies/Free/muparser -type d -name "muparser_*" -maxdepth 1)
 	
-	[ -z "$muParser_Directory" ] && { Display_Fatal_Error_Message "Could not find the muParser directory in ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+	[ -z "$muParser_Directory" ] && { Display_Fatal_Error_Message "Could not find the muParser directory in ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 	
 	Found_muParser_Library=false
 	
@@ -230,35 +345,79 @@ function Check_muParser() {
 	then
 		printf "%b" "Cleaning and building muParser...\n"
 		
-		rm -rf "$muParser_Directory"/Evolvix_Build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to remove the Evolvix_Build directory in ${muParser_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		rm -rf "$muParser_Directory"/Evolvix_Build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the Evolvix_Build directory in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		
-		mkdir "$muParser_Directory"/Evolvix_Build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to create a build directory in ${muParser_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		mkdir "$muParser_Directory"/Evolvix_Build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a build directory in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		
-		cd "$muParser_Directory"/Evolvix_Build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Could not find the Evolvix_Build directory in ${muParser_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		cd "$muParser_Directory"/Evolvix_Build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the Evolvix_Build directory in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		
 		#if build type is set to Release or Debug
 		if [ "$Build_Type" == "Release" ];
 		then
-			"$muParser_Directory"/configure --enable-shared=no --enable-samples=no --enable-debug=no 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to run ${muParser_Directory}/configure." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+			"$muParser_Directory"/configure --enable-shared=no --enable-samples=no --enable-debug=no 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${muParser_Directory}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		else
-			../configure --enable-shared=no --enable-samples=no --enable-debug=yes 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to run ${muParser_Directory}/configure." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+			../configure --enable-shared=no --enable-samples=no --enable-debug=yes 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${muParser_Directory}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		fi
 		
-		make 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to run make in ${muParser_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+		make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		
-		printf "%b" "\n-----------------------------------------------------------------\n\n"
+		Print_Section_Divider
 	fi	
 }
 
 
+#################################################################################
+function Check_Protobuf() {
+
+    local Protobuf_Root_Dir="$EVOLVIX_ROOT_DIR/Source/Dependencies/Free/ProtocolBuffers"
+    Protobuf_Build_Dir="${EVOLVIX_DEPS_BUILD_DIR}/Protobuf"
+
+    #before we look for the Protobuf directory, make sure the directory where the Protobuf directory should be actually exists
+    [ -d "$Protobuf_Root_Dir" ] || { Display_Fatal_Error_Message "Could not find directory $Protobuf_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+    #find the right muParser directory
+    local Protobuf_Version_Directory=$(find "$Protobuf_Root_Dir" -type d -name "protobuf-*" -maxdepth 1)
+
+    [ -z "$Protobuf_Version_Directory" ] && { Display_Fatal_Error_Message "Could not find the protobuf directory in $Protobuf_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+    Found_Protobuf_Library=false
+
+    #: <<'#DISABLE_FIND_LIB_CHECK'
+    shopt -s dotglob
+    if [ -f "${Protobuf_Build_Dir}/src/.libs/libprotobuf.a" ] || [ -f "${Protobuf_Build_Dir}/src/.libs/libprotobuf-lite.a" ]; then
+        Found_Protobuf_Library=true
+    else
+        Found_Protobuf_Library=false
+    fi
+    #DISABLE_FIND_LIB_CHECK
+
+    if $Clean_Dependencies_Build_Dir || ! $Found_Protobuf_Library; then
+        printf "%b" "Cleaning and building Protocol Buffers...\n"
+
+        rm -rf "${Protobuf_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the Protobuf directory in ${EVOLVIX_DEPS_BUILD_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        mkdir -p "${Protobuf_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a build directory in ${EVOLVIX_BUILD_ERROR_LOG}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cd "$Protobuf_Build_Dir" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not locate ${Protobuf_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        "${Protobuf_Version_Directory}/configure" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run configure in ${Protobuf_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        Print_Section_Divider
+    fi
+}
+
+
+#################################################################################
 function Check_IDAS(){
     #before we look for the sundials directory, make sure the directory where the sundials directory should be actually exists
-    [ -d "${EVOLVIX_ROOT_DIR}"/Source/Dependencies/Free/sundials ] || { Display_Fatal_Error_Message "Could not find directory ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    [ -d "${EVOLVIX_ROOT_DIR}"/Source/Dependencies/Free/sundials ] || { Display_Fatal_Error_Message "Could not find directory ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials" | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
     #find the right idas directory
     local IDAS_Directory=$(find "$EVOLVIX_ROOT_DIR"/Source/Dependencies/Free/sundials -type d -name "idas-*" -maxdepth 1)
 
-    [ -z "$IDAS_Directory" ] && { Display_Fatal_Error_Message "Could not find the IDAS directory in ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    [ -z "$IDAS_Directory" ] && { Display_Fatal_Error_Message "Could not find the IDAS directory in ${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
     Found_IDAS_Library=false
 
@@ -273,19 +432,23 @@ function Check_IDAS(){
     then
     printf "%b" "Cleaning and building IDAS...\n"
 
-    rm -rf "$IDAS_Directory"/Evolvix_Build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to remove the Evolvix_Build directory in ${IDAS_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    rm -rf "$IDAS_Directory"/Evolvix_Build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the Evolvix_Build directory in ${IDAS_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-    mkdir "$IDAS_Directory"/Evolvix_Build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to create a build directory in ${IDAS_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    mkdir "$IDAS_Directory"/Evolvix_Build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a build directory in ${IDAS_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-    cd "$IDAS_Directory"/Evolvix_Build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Could not find the Evolvix_Build directory in ${IDAS_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    cd "$IDAS_Directory"/Evolvix_Build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the Evolvix_Build directory in ${IDAS_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-    ../configure --prefix="$IDAS_Directory"/Evolvix_Build 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to run ${IDAS_Directory}/configure." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    ../configure --prefix="$IDAS_Directory"/Evolvix_Build 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${IDAS_Directory}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-    make 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Fatal_Error_Message "Failed to run make in ${IDAS_Directory}." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1; }
+    make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${IDAS_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
     make install
-    printf "%b" "\n-----------------------------------------------------------------\n\n"
+    Print_Section_Divider
     fi
 }
+
+
+
+#################################################################################
 
 function Run_CMake() {
 	#set the default build type to debug
@@ -294,86 +457,228 @@ function Run_CMake() {
 		Build_Type="Debug"
 	fi
 	
-	printf "%b" "The message 'CMake Warning: Manually-specified variables were not used by the project: CMAKE_BUILD_TYPE' is expected when the CMake generator is an IDE \(e.g. Xcode\).  The warning should not appear when generating makefiles.\n" >> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
+	printf "%b" "The message 'CMake Warning: Manually-specified variables were not used by the project: CMAKE_BUILD_TYPE' is expected when the CMake generator is an IDE \(e.g. Xcode\).  The warning should not appear when generating makefiles.\n" >> "${EVOLVIX_BUILD_WARNING_LOG}"
 	
 	#already made the right directories and made sure that they exist
-	
+
+: <<'#COMMENT_INTERFACE'
+    #Run CMake for Interface
+    printf "%b" "\nRunning CMake for Interface...\n"
+    cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Internal_Rep/Interface
+    cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Internal_Rep/Interface/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_INTERFACE
+
+: <<'#COMMENT_SDM'
 	#Run CMake for SSA_SDM
 	printf "%b" "\nRunning CMake for SSA_SDM...\n"
-	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/SSA_SDM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
-	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/SSA_SDM/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; } 
+	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/SSA_SDM 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
+	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/SSA_SDM/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; } 
+#COMMENT_SDM
 
-#  	#Run CMake for DAE_IDAS_Dense
-#  	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
-#  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
-#  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
-# 	
-# 	#Run CMake for Evolvix_Parser
-# 	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
-# 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Evolvix_Language/Evolvix_Parser
-# 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Evolvix_Language/Evolvix_Parser 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+: <<'#COMMENT_DAE_IDAS'
+  	#Run CMake for DAE_IDAS_Dense
+  	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
+  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
+  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#COMMENT_DAE_IDAS
 
- 	# #Run CMake for TimeSeries_Counts_Manager
-#  	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
-#  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Query/TimeSeries_Counts_Manager
-#  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Querys/TimeSeries_Counts_Manager/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
-# # 	
-# 	#Run CMake for SDM_TSM_Test
-# 	printf "%b" "\nRunning CMake for the SDM and TimeSeries_Counts_Manager Integration Test...\n"
-# 	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Tools/Integration_Tests/SDM_TSM
-# 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Tools/Integration_Tests/SDM_TSM 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+#: <<'#COMMENT_PARSER'
+ 	#Run CMake for Evolvix_Parser
+ 	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
+ 	cd "$EVOLVIX_BUILD_LIB_DIR/Parser"
+    printf "%b" "\ncmake -G ${Generator_Name} -D CMAKE_BUILD_TYPE=${Build_Type} ${EVOLVIX_SOURCE_LIB_DIR}/Parser\n\n"
+ 	cmake -G "${Generator_Name}" -D CMAKE_BUILD_TYPE="${Build_Type}" "${EVOLVIX_SOURCE_LIB_DIR}/Parser" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+#COMMENT_PARSER
 
-  #   #Run CMake for Interface
-#     printf "%b" "\nRunning CMake for Interface...\n"
-#     cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Internal_Rep/Interface
-#     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Internal_Rep/Interface/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
-# 
-#     #Run CMake for Worker
-#     printf "%b" "\nRunning CMake for Worker...\n"
-#     cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Worker
-#     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Worker/Test 2>> "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; }
+: <<'#COMMENT_TSM'
+    #Run CMake for TimeSeries_Counts_Manager
+  	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
+  	cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Query/TimeSeries_Counts_Manager
+  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Query/TimeSeries_Counts_Manager/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+#COMMENT_TSM
 
-	printf "%b" "\n-----------------------------------------------------------------\n\n"
+: <<'#COMMENT_INTERFACE'
+    #Run CMake for Interface
+    printf "%b" "\nRunning CMake for Interface...\n"
+    cd "${EVOLVIX_BUILD_LIB_DIR}"/Internal_Rep/Interface
+    cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Internal_Rep/Interface/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+#COMMENT_INTERFACE
+
+: <<'#COMMENT_WORKER'
+     #Run CMake for Worker
+     printf "%b" "\nRunning CMake for Worker...\n"
+     cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Worker
+     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "$EVOLVIX_ROOT_DIR"/Source/Libraries/Worker/Test 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+#COMMENT_WORKER
+
+	Print_Section_Divider
 }
 
-#clean the build folder
-rm -rf "$EVOLVIX_ROOT_DIR"/Build || Display_Non_Fatal_Error_Message "Could not delete the Build folder.  This might prevent the script from working properly." | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt
 
-Make_Build_Folder
 
-Get_User_Option_For_Cleaning
+#################################################################################
 
-Get_User_Option_For_CMake_Generator
+function Check_And_Build_Dependencies() {
 
-#if an IDE project is generated, then the type of build must be chosen within the IDE editor
-if [ "$Generator_Name" == "Unix Makefiles" ] || [ $Clean_Dependencies == true ];
-then
-	Get_User_Option_For_Type_Of_Build	
-fi
+    #Check_Boost_Test
 
-#check to see if the doc flag was set
-while getopts "dh" opt; do
-    case $opt in
-        d)
-            #Need to be able to call doxygen from terminal
-            Generate_Documentation
-            ;;
-        \?)
-            Display_Fatal_Error_Message "Invalid option: -$OPTARG" | tee -a "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt; exit 1
-            ;;
-    esac
-done
+    #Check_muParser
 
-Check_Boost_Test
+    Check_IDAS
 
-Check_muParser
+    Check_Protobuf
 
-#Check_IDAS
+}
+
+
+
+#################################################################################
+
+function Get_User_Options() {
+
+    #check to see if the doc flag was set
+    while getopts "dh" opt; do
+        case $opt in
+            d)
+                #Need to be able to call doxygen from terminal
+                Generate_Documentation
+                ;;
+            \?)
+                Display_Fatal_Error_Message "Invalid option: -$OPTARG" | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1
+                ;;
+        esac
+    done
+
+    Get_User_Option_For_Cleaning
+
+    Get_User_Option_For_CMake_Generator
+
+    #if an IDE project is generated, then the type of build must be chosen within the IDE editor
+    if [ "$Generator_Name" == "Unix Makefiles" ] || ${Clean_Dependencies_Build_Dir} || [ ! -d "${EVOLVIX_DEPS_BUILD_DIR}" ] ;
+    then
+        Get_User_Option_For_Type_Of_Build
+    fi
+
+}
+
+
+
+#################################################################################
+
+function Clean_Build_Dirs() {
+
+    if $Clean_Evolvix_Build_Dir; then
+        if $Clean_Dependencies_Build_Dir; then
+            #clean the entire build folder
+            rm -rf "$EVOLVIX_ROOT_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
+        else
+            #clean just the Evolvix build folder and leave the dependencies alone
+            rm -rf "$EVOLVIX_ROOT_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Evolvix Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
+        fi
+    else
+        if $Clean_Dependencies_Build_Dir; then
+            #clean the entire build folder
+            rm -rf "$EVOLVIX_DEPS_BUILD_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Dependencies Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
+        fi
+    fi
+
+}
+
+
+
+#################################################################################
+
+function Generate_Protocol_Buffer_Message_Code() {
+
+    local pb_source="${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf"
+    local pb_dest="${EVOLVIX_BUILD_DIR}/Libraries/Internal_Rep/Protobuf"
+
+    mkdir -p "${pb_dest}"
+
+    for current_message in "${pb_source}"/*.proto; do
+        printf "%b" "Processing protobuf file: ${current_message}\n"
+        printf "%b" "Output Dir: ${pb_dest}\n"
+        "${Protobuf_Build_Dir}"/src/protoc -I="${pb_source}" --cpp_out="${pb_dest}" "${current_message}"
+    done
+ 
+}
+
+
+
+#################################################################################
+
+function Generate_Evolvix_Cpp_Sources_From_ANTLR() {
+
+    if type -p java; then
+        java_exe=java
+    elif [[ -n "$JAVA_HOME" ]] && [[ -x "$JAVA_HOME/bin/java" ]];  then
+        java_exe="$JAVA_HOME/bin/java"
+    else
+        java_exe=""
+    fi
+
+    if [ ! $java_exe == "" ]; then
+        #Generate_Language_Headers_Using_ANTLRWorks
+        ANTLR_OPTIONS="  -report -verbose  "  # other potential options:  -debug
+
+        echo -e "Attempting to compile the C++ sources for the ANTLR lexer and parser for the Evolvix grammar.\n"
+        echo -e "Using the following ANTLR options:    "${ANTLR_OPTIONS}" \n"
+
+        java -jar "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar" -o "${EVOLVIX_BUILD_LIB_DIR}/Parser"  ${ANTLR_OPTIONS} "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g"
+
+        cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "$EVOLVIX_BUILD_LIB_DIR/Parser"
+
+        echo -e "If you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:   \n"
+        echo -e "java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g\n"
+
+    else
+        printf "%b" "java was not found on this system, skipping building the parser headers"
+    fi
+
+}
+
+
+#################################################################################
+
+function Generate_Autogenerated_Code() {
+
+    Generate_Protocol_Buffer_Message_Code
+
+    Generate_Evolvix_Cpp_Sources_From_ANTLR
+
+}
+
+#################################################################################
+#################################################################################
+#################################################################################
+#
+#   Main code of the shell script starts here
+#
+
+# This is an ugly hack to get writing to logs to work when the build dir does not exist yet.  We run the risk of deleting error and warning logs that are valid for this build, and we need to do something about that.  This makes sure the path is available to write the log files, but they could be deleted during clean...
+#ToDo: Write log output somewhere it won't be deleted or use temp storage until after clean is done
+mkdir -p "${EVOLVIX_ROOT_BUILD_DIR}"
+
+
+Get_User_Options
+
+Clean_Build_Dirs
+
+Make_Build_Folders
+
+Check_And_Build_Dependencies
+
+Generate_Autogenerated_Code
 
 Run_CMake
 
-if [ -s "$EVOLVIX_ROOT_DIR"/Build/Error_Log.txt ];
+if [ -s "${EVOLVIX_BUILD_ERROR_LOG}" ];
 then
     printf "%b" "Encountered errors during the build process."
-    printf "%b" "\n-----------------------------------------------------------------\n\n"
+    Print_Section_Divider
 fi
+
+
+
+
+

@@ -33,7 +33,6 @@
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 ///
-///  @todo      Replace Get_EIR__ in this file by Get_EIR_Interface__ to make search/replace easy.
 ///  @todo      Provide an implementation for all these functions
 ///  @bug       Not working yet
 ///
@@ -316,17 +315,27 @@
 
 #ifndef INTERFACE_H
 #define	INTERFACE_H
-#include "Evolvix_Headers/Model_Analyzer/ModelAnalyzer_abstract.hpp"
-
-
-namespace Evolvix { namespace InternalRep {
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
     
+    typedef size_t Item_ID;
+    typedef Item_ID Task_ID;
+    typedef Item_ID Part_ID;
+    typedef Item_ID Action_ID;
+    typedef Item_ID Model_Analyzer_ID;
+    typedef std::string Memo_ID;
+    typedef std::string muParser_string;
+
+
     class Interface {
     public:
+        Mock_up* MA;
         Interface();
         virtual ~Interface();
-    
-    
+
+        Task_ID Current_Task;
+        void Link(Mock_up &Mock_rpar);
+        
     ///////// Maybe the following commentaries should only be put in the implementation file...???
     
     ////////////////////////////////////////////////////////////////////////////////
@@ -354,90 +363,100 @@ namespace Evolvix { namespace InternalRep {
     
     
     
-    
+    ////////////////////////////////////////////////////////////////////////////////
     /// Get all WorkUnit_Task that need to be done
     /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
     ///
-    Item_ID                 Get_EIR__Task__ID_Maximal ( Task_ID )
-    bool                    Get_EIR__Task__Exists ( Task_ID )
-    ModelAnalyzer_ID        Get_EIR__Task__ModelAnalyzer_ID ( Task_ID )  // throws an exception if access out of bounds.
-    double                  Get_EIR__Task__Time_Simulation_Start ( Task_ID )  // throws an exception if access out of bounds.
-    double                  Get_EIR__Task__Time_Simulation_Stop ( Task_ID )  // throws an exception if access out of bounds.
+    void                Set_EIR__Task__Task_ID(Task_ID);
+    Item_ID             Get_EIR__Task__ID_Maximal ();
+    bool                Get_EIR__Task__Exists (Task_ID);
+    Model_Analyzer_ID   Get_EIR__Task__Model_Analyzer_ID ();  // throws an exception if access out of bounds.
+    ////////////////////////////////////////////////////////////////////////////////
     
-    
+        
+        
+    ////////////////////////////////////////////////////////////////////////////////
+    /// DAE_IDAS_Dense and SSA_SDM Required Inputs
+    double              Get_EIR__Time__Simulation_Start ();  // throws an exception if access out of bounds.
+    double              Get_EIR__Time__Simulation_Stop (); // throws an exception if access out of bounds.
+    /// Get a list of all Parts for the Model_ID associated with this Task_ID
+    ///
+    std::string         Get_EIR__Part__User_Index(Item_ID);
+    Item_ID             Get_EIR__Part__ID_Maximal ( );
+    bool                Get_EIR__Part__Exists ( Item_ID );
+    Memo_ID             Get_EIR__Part__Memo_ID ( Item_ID );  // throws an exception if access out of bounds.
+    double              Get_EIR__Part__Count_Initial ( Item_ID );  // throws an exception if access out of bounds.
+    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
+    ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
+    ////////////////////////////////////////////////////////////////////////////////
+
+        
+        
+    ////////////////////////////////////////////////////////////////////////////////
+    /// DAE_IDAS_Dense Required Inputs
     // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
     // You need to check this, else an exception is thrown.
-    bool            Get_EIR__DAE_IDAS_dense_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
-    double ?        Get_EIR__DAE_IDAS_dense_Task__Analyzer_Parameter__InitialStepsize ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double ?        Get_EIR__DAE_IDAS_dense_Task__Analyzer_Parameter__RelativeTolerance ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    ////////////////...........expand to report whatever details are needed about time courses.......
-    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
-    bool            Get_EIR__SSA_SDM_Task__Exists ( Task_ID )  // i.e. the Task is indeed for this Analyzer
-    double ?        Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
-   
-    
-
-    
-    
-    /// Get a list of all Parts for the Model_ID associated with this Task_ID      
-    ///
-    Item_ID             Get_EIR__Part__ID_Maximal ( Task_ID )
-    bool                Get_EIR__Part__Exists ( Item_ID, Task_ID )
-    Item_ID             Get_EIR__Part__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double              Get_EIR__Part__Count_Initial ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double              Get_EIR__Part__Tolerance_Absolute ( Item_ID, Task_ID )  // For DAE/ODE solver, when an absolute tolerance is specified for each part.
-    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
-    ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
-
-    
-    
-    
+    bool                Get_EIR__DAE_IDAS_Dense_Task__Exists ();  // i.e. the Task is indeed for this Analyzer
+    double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize ();  // throws an exception if access out of bounds.
+    double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance ();
+    std::vector<double> Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance ();
+    Item_ID             Get_EIR__DAE_Equation__ID_Maximal ();
+    bool                Get_EIR__DAE_Equation__Exists ( Item_ID );
+    muParser_string     Get_EIR__DAE_Equation__MuParserString ( Item_ID );  // throws an exception if access out of bounds.
+    ////////////////////////////////////////////////////////////////////////////////     
+        
+        
+        
+    ////////////////////////////////////////////////////////////////////////////////
     /// Get a list of all Timeseries for this Task_ID
-    ///    
-    Item_ID         Get_EIR__TimecourseCountToObserve__ID_Maximal ( Task_ID )
-    bool            Get_EIR__TimecourseCountToObserve__Exists ( Item_ID, Task_ID )
-    double          Get_EIR__TimecourseCountToObserve__StartTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double          Get_EIR__TimecourseCountToObserve__StopTime ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    double          Get_EIR__TimecourseCountToObserve__YYYY ( Item_ID, Task_ID )      // throws an exception if access out of bounds.
-    ////////////////...........expand to report whatever details are needed about time courses.......
-    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
-                
-                    
-    /// These equations use a Memo_ID for identifying Parts and Parameters in the equations
-    ///    
-    Item_ID         Get_EIR__DAE_Equation__ID_Maximal ( Task_ID )
-    bool            Get_EIR__DAE_Equation__Exists ( Item_ID, Task_ID )
-    string          Get_EIR__DAE_Equation__MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    
-    
-                    
-                    
+    ///
+    Item_ID         Get_EIR__TimeSeriesCountManager__ID_Maximal ( );
+    Part_ID         Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID);
+    std::string     Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID);
+    bool            Get_EIR__TimeSeriesCountManager__Exists ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__StartTime ( Item_ID );  // throws an exception if access out of bounds.
+    double          Get_EIR__TimeSeriesCountManager__StopTime ( Item_ID ); // throws an exception if access out of bounds.
+    size_t          Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID );     // throws an exception if access out of bounds.
+    double          Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID );     // throws an exception if access out of bounds.
+    std::string     Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID );
+    std::string     Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID );
+    size_t          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID );
+    double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID );
+    ////////////////////////////////////////////////////////////////////////////////
+   
+   /*
+        
+    ////////////////////////////////////////////////////////////////////////////////
+    /// SSA_SDM Required Inputs
+    bool            Get_EIR__SSA_SDM_Task__Exists ( Task_ID );  // i.e. the Task is indeed for this Analyzer
+    double          Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID );  // throws an exception if access out of bounds.
+    ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
+        
     /// Get a list of all Actions
-    ///    
-    Item_ID         Get_EIR__Action__ID_Maximal ( Task_ID )
-    bool            Get_EIR__Action__Exists ( Item_ID, Task_ID )
-    Memo_ID         Get_EIR__Action__Memo_ID ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
-    string          Get_EIR__Action__PropensityFunction_MuParserString ( Item_ID, Task_ID )  // throws an exception if access out of bounds.
+    ///
+    Action_ID       Get_EIR__Action_ID(Item_ID);
+    Item_ID         Get_EIR__Action__ID_Maximal ( );
+    bool            Get_EIR__Action__Exists ( Item_ID );
+    Memo_ID         Get_EIR__Action__Memo_ID ( Item_ID );  // throws an exception if access out of bounds.
+    muParser_string Get_EIR__Action__PropensityFunction_MuParserString ( Item_ID ); // throws an exception if access out of bounds.
     ////////////////..........Kurt, you will have a lot to say about what additional variables you need for each action ......
     
-    /// list of all parts that affect an action
-    Item_ID         Get_EIR__Action__AffectedBy_Part__ID_Maximal   ( Task_ID, Action_ID )
-    bool            Get_EIR__Action__AffectedBy_Part__Exists       ( Task_ID, Action_ID )
-    Memo_ID         Get_EIR__Action__AffectedBy_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    Item_ID         Get_EIR__Action__AffectedBy_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    
-    /// list of all parts that are affected by an action
-    Item_ID         Get_EIR__Action__Affects_Part__ID_Maximal   ( Task_ID, Action_ID )
-    bool            Get_EIR__Action__Affects_Part__Exists       ( Task_ID, Action_ID )
-    Memo_ID         Get_EIR__Action__Affects_Part__Memo_ID      ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    Item_ID         Get_EIR__Action__Affects_Part__ID           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    double          Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction           ( Task_ID, Action_ID, Part_ID  )  // throws an exception if access out of bounds.
-    
-    
-    
-    
-    
+/// list of all parts that affect an action
+    Item_ID         Get_EIR__Action__AffectedBy_Part__ID_Maximal   ( Action_ID );
+    bool            Get_EIR__Action__AffectedBy_Part__Exists       ( Action_ID );
+    Memo_ID         Get_EIR__Action__AffectedBy_Part__Memo_ID      ( Action_ID, Part_ID  );  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__Action__AffectedBy_Part__ID           ( Action_ID, Part_ID  ) ; // throws an exception if access out of bounds.
+
+/// list of all parts that are affected by an action
+    Item_ID         Get_EIR__Action__Affects_Part__ID_Maximal   ( Action_ID );
+    bool            Get_EIR__Action__Affects_Part__Exists       ( Action_ID );
+    Memo_ID         Get_EIR__Action__Affects_Part__Memo_ID      ( Action_ID, Part_ID );  // throws an exception if access out of bounds.
+    Item_ID         Get_EIR__Action__Affects_Part__ID           ( Action_ID, Part_ID ); // throws an exception if access out of bounds.
+    double          Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction  ( Action_ID, Part_ID  );  // throws an exception if access out of bounds.
+    */
 /////////// add those at some later date....
 //    
 //    /// (later) get Event times + event actions
@@ -458,8 +477,7 @@ private:
         
 };
     
-    
-} } // end namespace - Evolvix::InternalRep::Interface
+// end namespace - Evolvix::InternalRep::Interface
 
 
 

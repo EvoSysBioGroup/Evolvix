@@ -1,27 +1,27 @@
 /*
- * File:   ODE_IDAS_Test.cpp
+ * File:   DAE_IDAS_Dense_Test.cpp
  * Author: Iratxo Flores-Lorca
  *
  * Created on Jan 8, 2013, 12:22 PM
  */
 
-#define BOOST_TEST_MODULE ODE_IDAS_Test
+#define BOOST_TEST_MODULE DAE_IDAS_Dense_Test
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+
 #include <boost/test/included/unit_test.hpp>
 
 #include <vector>
 #include <string>
-
-struct ODE_IDAS_Test_Fixture {
+/*
+struct DAE_IDAS_Dense_Test_Fixture {
 public:
-    ODE_IDAS_Test_Fixture() {}
+    DAE_IDAS_Dense_Test_Fixture() {}
     
-    ~ODE_IDAS_Test_Fixture() {}
+    ~DAE_IDAS_Dense_Test_Fixture() {}
 
-    Evolvix_Internal_Representation Parsed_model;
-    ODE_IDAS IDAS_solver;
-    TS_set TS_Container;
+    Interface Parsed_Data;
     TimeSeries_Counts_Manager TSM;
     
     size_t NumberOfEquations;                // number of equations
@@ -34,7 +34,7 @@ public:
     std::vector<std::string> muEquations;
 };
 
-BOOST_FIXTURE_TEST_SUITE(ODE_IDAS_Test_Suite, ODE_IDAS_Test_Fixture)
+BOOST_FIXTURE_TEST_SUITE(DAE_IDAS_Dense_Test_Suite, DAE_IDAS_Dense_Test_Fixture)
 
 BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
 
@@ -64,7 +64,7 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
     muEquations.push_back("- yd2 + 0.04*ya1 - 1.0e4*ya2*ya3 - 3.0e7*ya2*ya2");
     muEquations.push_back("- yd3 + 3.0e7*ya2*ya2");
     muEquations.push_back("ya1 + ya2 + ya3 - 1");
-    
+
     ODE_Input_Index Input_container(
                     NumberOfEquations,
                     Initial_Counts,
@@ -186,12 +186,11 @@ BOOST_AUTO_TEST_CASE(Roberts_dns_Test) {
          "")// File_Name
 );
     
-    
-    IDAS_solver.Initialize(Input_container);
-    TSM.Initialize(IDAS_solver, TS_Container);
-    IDAS_solver.Start(TSM);
-    
+ //   IDAS_solver.Initialize(Input_container);
+ //   TSM.Initialize(IDAS_solver, TS_Container);
+ //   IDAS_solver.Start(TSM);
+
 }
 
 BOOST_AUTO_TEST_SUITE_END()
-
+*/

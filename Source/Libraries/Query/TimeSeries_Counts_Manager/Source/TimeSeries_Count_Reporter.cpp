@@ -8,6 +8,7 @@
 
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.hpp"
 
+
 TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double StartTime_vpar, double EndTime_vpar,
         int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
