@@ -29,7 +29,7 @@ target_link_libraries(Worker_Library SSA_SDM_Library)
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 
 find_package(Boost REQUIRED)
-include_directories("${BOOST_INCLUDE_DIR}")
+include_directories(${BOOST_INCLUDE_DIR})
 
-find_package(muParser REQUIRED)
-include_directories("${MUPARSER_INCLUDE_DIR}")
+#find_package(muParser REQUIRED)
+#include_directories(${MUPARSER_INCLUDE_DIR})

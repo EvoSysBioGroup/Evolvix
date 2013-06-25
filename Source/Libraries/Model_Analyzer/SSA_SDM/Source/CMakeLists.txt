@@ -13,8 +13,6 @@ file(GLOB SSA_SDM_Headers "${Evolvix_Headers_Dir}/Model_Analyzer/SSA_SDM/*.hpp")
 #Gather all the .cpp files for the SDM Library
 file(GLOB SSA_SDM_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
-#include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
-
 #Construct the library
 add_library(SSA_SDM_Library STATIC
     ${Model_Analyzer_Header}

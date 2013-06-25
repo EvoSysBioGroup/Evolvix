@@ -65,7 +65,7 @@
 ///  @param     Task_ID uniquely defines the Task in the Workunit that
 ///             defines the context for all other queries to the Interface.
 ///
-///  @return    Item_ID that is basically a counter giving an upper
+///  @return    Evolvix::Item_ID that is basically a counter giving an upper
 ///             limit for how many XXX items exist in this collection;
 ///             return is -1 if the collection is empty.
 ///
@@ -73,14 +73,14 @@
 ///  @sa        Get_EIR__XXX__Exists
 ///  @sa        Get_EIR__XXX__YYY
 ///
-//   Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID );
+//   Evolvix::Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID );
 class Interface {
 public:
     Mock_up* MA;
     Interface();
     virtual ~Interface();
 
-        Task_ID Current_Task;
+        Evolvix::Task_ID Current_Task;
         void Link(Mock_up &Mock_rpar);
         
     ///////// Maybe the following commentaries should only be put in the implementation file...???
@@ -89,36 +89,25 @@ public:
     /// Get all WorkUnit_Task that need to be done
     /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
     ///
-    void                Set_EIR__Task__Task_ID( const Task_ID );
-    Item_ID             Get_EIR__Task__ID_Maximal () const;
-    bool                Get_EIR__Task__Exists ( const Task_ID ) const;
-    Model_Analyzer_ID   Get_EIR__Task__Model_Analyzer_ID () const;  // throws an exception if access out of bounds.
+    void                Set_EIR__Task__Task_ID( const Evolvix::Task_ID );
+    Evolvix::Item_ID             Get_EIR__Task__ID_Maximal () const;
+    bool                Get_EIR__Task__Exists ( const Evolvix::Task_ID ) const;
+    int   Get_EIR__Task__Model_Analyzer_ID () const;  // throws an exception if access out of bounds.
     ////////////////////////////////////////////////////////////////////////////////
 
         
         
     ////////////////////////////////////////////////////////////////////////////////
     /// DAE_IDAS_Dense and SSA_SDM Required Inputs
-    double              Get_EIR__Time__Simulation_Start () const;  // throws an exception if access out of bounds.
-    double              Get_EIR__Time__Simulation_Stop () const; // throws an exception if access out of bounds.
-    /// Get a list of all Parts for the Model_ID associated with this Task_ID
-    ///
-    std::string         Get_EIR__Part__User_Index( const Item_ID ) const;
-    Item_ID             Get_EIR__Part__ID_Maximal ( ) const;
-    bool                Get_EIR__Part__Exists ( const Item_ID ) const;
-    Memo_ID             Get_EIR__Part__Memo_ID ( const Item_ID ) const;  // throws an exception if access out of bounds.
-    double              Get_EIR__Part__Count_Initial ( const Item_ID ) const;  // throws an exception if access out of bounds.
-=======
     const double              Get_EIR__Time__Simulation_Start () const;  // throws an exception if access out of bounds.
     const double              Get_EIR__Time__Simulation_Stop () const; // throws an exception if access out of bounds.
     /// Get a list of all Parts for the Model_ID associated with this Task_ID
     ///
-    const std::string         Get_EIR__Part__User_Index(Item_ID) const;
-    const Item_ID             Get_EIR__Part__ID_Maximal ( ) const;
-    const bool                Get_EIR__Part__Exists ( Item_ID ) const;
-    const std::string         Get_EIR__Part__Memo_ID ( Item_ID ) const;  // throws an exception if access out of bounds.
-    const double              Get_EIR__Part__Count_Initial ( Item_ID ) const;  // throws an exception if access out of bounds.
->>>>>>> edd6d5a48f646452dc284117d8b082967f3495e2
+    const std::string         Get_EIR__Part__User_Index(Evolvix::Item_ID) const;
+    const Evolvix::Item_ID             Get_EIR__Part__ID_Maximal ( ) const;
+    const bool                Get_EIR__Part__Exists ( Evolvix::Item_ID ) const;
+    const std::string         Get_EIR__Part__Memo_ID ( Evolvix::Item_ID ) const;  // throws an exception if access out of bounds.
+    const double              Get_EIR__Part__Count_Initial ( Evolvix::Item_ID ) const;  // throws an exception if access out of bounds.
     ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
     ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
     ////////////////////////////////////////////////////////////////////////////////
@@ -129,22 +118,13 @@ public:
     /// DAE_IDAS_Dense Required Inputs
     // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
     // You need to check this, else an exception is thrown.
-    bool                Get_EIR__DAE_IDAS_Dense_Task__Exists () const;  // i.e. the Task is indeed for this Analyzer
-    double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const;  // throws an exception if access out of bounds.
-    double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const;
-    std::vector<double> Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance () const;
-    Item_ID             Get_EIR__DAE_Equation__ID_Maximal () const;
-    bool                Get_EIR__DAE_Equation__Exists ( const Item_ID ) const;
-    muParser_string     Get_EIR__DAE_Equation__MuParserString ( const Item_ID ) const;  // throws an exception if access out of bounds.
-=======
     const bool                Get_EIR__DAE_IDAS_Dense_Task__Exists () const;  // i.e. the Task is indeed for this Analyzer
     const double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const;  // throws an exception if access out of bounds.
     const double              Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const;
     const std::vector<double> Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance () const;
-    const Item_ID             Get_EIR__DAE_Equation__ID_Maximal () const;
-    const bool                Get_EIR__DAE_Equation__Exists ( Item_ID ) const;
-    const std::string         Get_EIR__DAE_Equation__MuParserString ( Item_ID ) const;  // throws an exception if access out of bounds.
->>>>>>> edd6d5a48f646452dc284117d8b082967f3495e2
+    const Evolvix::Item_ID             Get_EIR__DAE_Equation__ID_Maximal () const;
+    const bool                Get_EIR__DAE_Equation__Exists ( Evolvix::Item_ID ) const;
+    const std::string         Get_EIR__DAE_Equation__MuParserString ( Evolvix::Item_ID ) const;  // throws an exception if access out of bounds.
     ////////////////////////////////////////////////////////////////////////////////     
         
         
@@ -152,38 +132,21 @@ public:
     ////////////////////////////////////////////////////////////////////////////////
     /// Get a list of all Timeseries for this Task_ID
     ///
-    Item_ID         Get_EIR__TimeSeriesCountManager__ID_Maximal ( ) const;
-    Part_ID         Get_EIR__TimeSeriesCountManager__Part_ID( const Item_ID) const;
-    std::string     Get_EIR__TimeSeriesCountManager__Part_Memo_ID( const Item_ID) const;
-    bool            Get_EIR__TimeSeriesCountManager__Exists ( const Item_ID ) const;
-    double          Get_EIR__TimeSeriesCountManager__StartTime ( const Item_ID ) const;  // throws an exception if access out of bounds.
-    double          Get_EIR__TimeSeriesCountManager__StopTime ( const Item_ID ) const; // throws an exception if access out of bounds.
-    size_t          Get_EIR__TimeSeriesCountManager__TS_type ( const Item_ID ) const;     // throws an exception if access out of bounds.
-    double          Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( const Item_ID ) const;     // throws an exception if access out of bounds.
-    std::string     Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( const Item_ID ) const;
-    std::string     Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( const Item_ID ) const;
-    double          Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( const Item_ID ) const;
-    double          Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( const Item_ID ) const;
-    size_t          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( const Item_ID ) const;
-    double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( const Item_ID ) const;
-    double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( const Item_ID ) const;
-=======
-    const Item_ID         Get_EIR__TimeSeriesCountManager__ID_Maximal( ) const;
-    const Part_ID         Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID) const;
-    const std::string     Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID) const;
-    const bool            Get_EIR__TimeSeriesCountManager__Exists ( Item_ID ) const;
-    const double          Get_EIR__TimeSeriesCountManager__StartTime ( Item_ID ) const;  // throws an exception if access out of bounds.
-    const double          Get_EIR__TimeSeriesCountManager__StopTime ( Item_ID ) const; // throws an exception if access out of bounds.
-    const size_t          Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID ) const;     // throws an exception if access out of bounds.
-    const double          Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID ) const;     // throws an exception if access out of bounds.
-    const std::string     Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID ) const;
-    const std::string     Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID ) const;
-    const double          Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID ) const;
-    const double          Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID ) const;
-    const size_t          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID ) const;
-    const double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID ) const;
-    const double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID ) const;
->>>>>>> edd6d5a48f646452dc284117d8b082967f3495e2
+    const Evolvix::Item_ID         Get_EIR__TimeSeriesCountManager__ID_Maximal( ) const;
+    const Evolvix::Part_ID         Get_EIR__TimeSeriesCountManager__Part_ID(Evolvix::Item_ID) const;
+    const std::string     Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Evolvix::Item_ID) const;
+    const bool            Get_EIR__TimeSeriesCountManager__Exists ( Evolvix::Item_ID ) const;
+    const double          Get_EIR__TimeSeriesCountManager__StartTime ( Evolvix::Item_ID ) const;  // throws an exception if access out of bounds.
+    const double          Get_EIR__TimeSeriesCountManager__StopTime ( Evolvix::Item_ID ) const; // throws an exception if access out of bounds.
+    const size_t          Get_EIR__TimeSeriesCountManager__TS_type ( Evolvix::Item_ID ) const;     // throws an exception if access out of bounds.
+    const double          Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Evolvix::Item_ID ) const;     // throws an exception if access out of bounds.
+    const std::string     Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Evolvix::Item_ID ) const;
+    const std::string     Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Evolvix::Item_ID ) const;
+    const double          Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Evolvix::Item_ID ) const;
+    const double          Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Evolvix::Item_ID ) const;
+    const size_t          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Evolvix::Item_ID ) const;
+    const double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Evolvix::Item_ID ) const;
+    const double          Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Evolvix::Item_ID ) const;
     ////////////////////////////////////////////////////////////////////////////////
 
     /*
@@ -191,45 +154,45 @@ public:
     ////////////////////////////////////////////////////////////////////////////////
     /// SSA_SDM Required Inputs
     bool            Get_EIR__SSA_SDM_Task__Exists ( Task_ID );  // i.e. the Task is indeed for this Analyzer
-    double          Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID );  // throws an exception if access out of bounds.
+    double          Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Evolvix::Item_ID );  // throws an exception if access out of bounds.
     ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
         
     /// Get a list of all Actions
     ///
-    Action_ID       Get_EIR__Action_ID(Item_ID);
-    Item_ID         Get_EIR__Action__ID_Maximal ( );
-    bool            Get_EIR__Action__Exists ( Item_ID );
-    Memo_ID         Get_EIR__Action__Memo_ID ( Item_ID );  // throws an exception if access out of bounds.
-    muParser_string Get_EIR__Action__PropensityFunction_MuParserString ( Item_ID ); // throws an exception if access out of bounds.
+    Action_ID       Get_EIR__Action_ID(Evolvix::Item_ID);
+    Evolvix::Item_ID         Get_EIR__Action__ID_Maximal ( );
+    bool            Get_EIR__Action__Exists ( Evolvix::Item_ID );
+    Memo_ID         Get_EIR__Action__Memo_ID ( Evolvix::Item_ID );  // throws an exception if access out of bounds.
+    muParser_string Get_EIR__Action__PropensityFunction_MuParserString ( Evolvix::Item_ID ); // throws an exception if access out of bounds.
     ////////////////..........Kurt, you will have a lot to say about what additional variables you need for each action ......
 
     /// list of all parts that affect an action
-    Item_ID         Get_EIR__Action__AffectedBy_Part__ID_Maximal   ( Action_ID );
+    Evolvix::Item_ID         Get_EIR__Action__AffectedBy_Part__ID_Maximal   ( Action_ID );
     bool            Get_EIR__Action__AffectedBy_Part__Exists       ( Action_ID );
     Memo_ID         Get_EIR__Action__AffectedBy_Part__Memo_ID      ( Action_ID, Part_ID  );  // throws an exception if access out of bounds.
-    Item_ID         Get_EIR__Action__AffectedBy_Part__ID           ( Action_ID, Part_ID  ) ; // throws an exception if access out of bounds.
+    Evolvix::Item_ID         Get_EIR__Action__AffectedBy_Part__ID           ( Action_ID, Part_ID  ) ; // throws an exception if access out of bounds.
 
     /// list of all parts that are affected by an action
-    Item_ID         Get_EIR__Action__Affects_Part__ID_Maximal   ( Action_ID );
+    Evolvix::Item_ID         Get_EIR__Action__Affects_Part__ID_Maximal   ( Action_ID );
     bool            Get_EIR__Action__Affects_Part__Exists       ( Action_ID );
     Memo_ID         Get_EIR__Action__Affects_Part__Memo_ID      ( Action_ID, Part_ID );  // throws an exception if access out of bounds.
-    Item_ID         Get_EIR__Action__Affects_Part__ID           ( Action_ID, Part_ID ); // throws an exception if access out of bounds.
+    Evolvix::Item_ID         Get_EIR__Action__Affects_Part__ID           ( Action_ID, Part_ID ); // throws an exception if access out of bounds.
     double          Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction  ( Action_ID, Part_ID  );  // throws an exception if access out of bounds.
     */
     /////////// add those at some later date....
     //    
     //    /// (later) get Event times + event actions
     //returns:    event time + what parameters need to be changed at that time....
-    //    - Get_ExternalEvent_First_Item_ID( Task_ID )
-    //    - Get_ExternalEvent_Last_Item_ID( Task_ID )
-    //    - Get_ExternalEvent_Element( Item_ID  Task_ID )
+    //    - Get_ExternalEvent_First_Evolvix::Item_ID( Task_ID )
+    //    - Get_ExternalEvent_Last_Evolvix::Item_ID( Task_ID )
+    //    - Get_ExternalEvent_Element( Evolvix::Item_ID  Task_ID )
     //    
     //    
     //    /// (later) get parameter changes between runs
     //returns:    Parameters_ID, MemorID, Initial value for this
-    //    - Get_Parameter_First_Item_ID( Task_ID )
-    //    - Get_Parameter_Last_Item_ID( Task_ID )
-    //    - Get_Parameter_Element( Item_ID  Task_ID )
+    //    - Get_Parameter_First_Evolvix::Item_ID( Task_ID )
+    //    - Get_Parameter_Last_Evolvix::Item_ID( Task_ID )
+    //    - Get_Parameter_Element( Evolvix::Item_ID  Task_ID )
     //    
 
 private:
@@ -348,13 +311,13 @@ private:
 //repeat WorkUnit_SingleRunTask;
 //
 //WorkUnit_SingleRunTask {
-//    Item_ID             Task_Scheduled_ID;        ///< ID for this unique combination
-//    Item_ID             Model_ID;                 ///< Point to the one single Model that is being computed
-//    Item_ID             Model_ParameterCombination_ID; ///< Parameter combination ID that makes this run unique.
-//    Item_ID             Query_ID;                 ///< Point to the top query that includes all sub queries for this Task
-//    Item_ID             Query_ParameterCombination_ID; ///< Modifications of the query specific to this Task.
-//    Item_ID             Analyzer_Scheduled_ID;    ///< Queried by specific Worker to check if this can be done
-//    Item_ID             Analyzer_Scheduled_ParameterCombination_ID;  ///< systematic changes in analyzer parameters
+//    Evolvix::Item_ID             Task_Scheduled_ID;        ///< ID for this unique combination
+//    Evolvix::Item_ID             Model_ID;                 ///< Point to the one single Model that is being computed
+//    Evolvix::Item_ID             Model_ParameterCombination_ID; ///< Parameter combination ID that makes this run unique.
+//    Evolvix::Item_ID             Query_ID;                 ///< Point to the top query that includes all sub queries for this Task
+//    Evolvix::Item_ID             Query_ParameterCombination_ID; ///< Modifications of the query specific to this Task.
+//    Evolvix::Item_ID             Analyzer_Scheduled_ID;    ///< Queried by specific Worker to check if this can be done
+//    Evolvix::Item_ID             Analyzer_Scheduled_ParameterCombination_ID;  ///< systematic changes in analyzer parameters
 //    
 //    repeated Variable_ParameterChange    {MemoID, Value}  ///< simple double parameters...  do other types later
 //    MemoIDs are QuestUnique  (M...Q...T...)

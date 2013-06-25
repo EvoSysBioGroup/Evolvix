@@ -19,7 +19,7 @@ TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 void TimeSeries_Counts_Manager::Initialize(const Interface &TS_rpar) {
 
     
-    for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesCountManager__ID_Maximal(); Current_TimeSeries++){
+    for (Evolvix::TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesCountManager__ID_Maximal(); Current_TimeSeries++){
         if(TS_rpar.Get_EIR__TimeSeriesCountManager__Exists ( Current_TimeSeries )){
             switch (TS_rpar.Get_EIR__TimeSeriesCountManager__TS_type(Current_TimeSeries)){
                 case 0:
