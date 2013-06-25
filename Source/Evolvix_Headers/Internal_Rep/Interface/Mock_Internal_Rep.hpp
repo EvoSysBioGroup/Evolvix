@@ -1,5 +1,5 @@
 /**
-  File:  Mock_up.hpp
+  File:  Mock_Internal_Rep.hpp
   Author(s): Iratxo <EMAIL>
   Created on 6/20/13
  ************************
@@ -31,11 +31,11 @@
 
 struct  TimeSeries_Index;
 
-class Mock_up {
+class Mock_Internal_Rep {
 public:
     
-    Mock_up();
-    ~Mock_up();
+    Mock_Internal_Rep();
+    ~Mock_Internal_Rep();
     ////////////////////////////////////////////////
     //
     // Task Inputs

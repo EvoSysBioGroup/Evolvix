@@ -42,17 +42,18 @@
 
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 
+namespace EMA = Evolvix::Model_Analyzer;
 
-DAE_IDAS_Dense::DAE_IDAS_Dense() {
+EMA::DAE_IDAS_Dense::DAE_IDAS_Dense() {
     AlgebraicVariables = NULL;
     ida_mem = NULL;
     
 }
 
-DAE_IDAS_Dense::~DAE_IDAS_Dense() {
+EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 }
 
-void DAE_IDAS_Dense::Initialize(const Interface& Input_rpar) {
+void EMA::DAE_IDAS_Dense::Initialize(const Interface& Input_rpar) {
 
     NumberOfParts = Input_rpar.Get_EIR__Part__ID_Maximal();
     AlgebraicVariables = N_VNew_Serial(NumberOfParts);
@@ -106,15 +107,15 @@ void DAE_IDAS_Dense::Initialize(const Interface& Input_rpar) {
     
 }
 
-double DAE_IDAS_Dense::Get_Part_Count(const size_t Part_ID_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Part_Count(const size_t Part_ID_vpar) const {
     return Data_container(AlgebraicVariables, Part_ID_vpar+1);
 }
 
-double DAE_IDAS_Dense::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const {
     return Data_container(AlgebraicVariables_PreviousTimeStep, Part_ID_vpar+1);
 }
 
-void DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
+void EMA::DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
     TSM_rpar.Model_ref = this;
     Initial_Time += Step_Size;
     while(1) {
@@ -144,33 +145,33 @@ void DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
     
 }
 
-void DAE_IDAS_Dense::PrepareForPause(){
+void EMA::DAE_IDAS_Dense::PrepareForPause(){
     
 }
-void DAE_IDAS_Dense::Finalize(){
+void EMA::DAE_IDAS_Dense::Finalize(){
     
 }
-void DAE_IDAS_Dense::Set_Time_Stop(double){
+void EMA::DAE_IDAS_Dense::Set_Time_Stop(double){
     
 }
 
-double DAE_IDAS_Dense::Get_Interpolated_Time(const size_t Part_ID_vpar, const double Count_Input_vpar) {
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Evolvix::Part_ID Part_ID_vpar, const double Count_Input_vpar) const {
     return Interpolate(Count_Input_vpar, Get_Part_Count_PreviousTimeStep(Part_ID_vpar), Get_Part_Count(Part_ID_vpar), 
             Time_Global_LastTimeStep, Time_Global_Current);
 }
-
-double DAE_IDAS_Dense::Get_Interpolated_Count(const size_t Part_ID_vpar, const double Time_Input_vpar) {
+ 
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Count(const Evolvix::Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
     return Interpolate(Time_Input_vpar, Time_Global_Current, Time_Global_LastTimeStep,
             Get_Part_Count(Part_ID_vpar), Get_Part_Count_PreviousTimeStep(Part_ID_vpar));
 }
 
-double DAE_IDAS_Dense::Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b) { // spliting interpolation.
+double EMA::DAE_IDAS_Dense::Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b) const { // spliting interpolation.
     double PointInLimit_b;
     PointInLimit_b = (((KnownLimit_a - LastPoint_a)*(NextPoint_b - LastPoint_b)) / (NextPoint_a - LastPoint_a)) + LastPoint_b;
     return PointInLimit_b;
 }
 
-void DAE_IDAS_Dense::Function_Initialization()
+void EMA::DAE_IDAS_Dense::Function_Initialization()
 {
 
     try {
@@ -189,7 +190,7 @@ void DAE_IDAS_Dense::Function_Initialization()
     }
 }
 
- int DAE_IDAS_Dense::Function_Converted(realtype t, N_Vector Algebraic, N_Vector Differential, N_Vector Residual, void *user_data)
+int EMA::DAE_IDAS_Dense::Function_Converted(realtype t, N_Vector Algebraic, N_Vector Differential, N_Vector Residual, void *user_data)
 {
     DAE_IDAS_Dense* Solver_ref = reinterpret_cast<DAE_IDAS_Dense*>(user_data);
     for (size_t i = 0; i < Solver_ref->NumberOfParts; i++){

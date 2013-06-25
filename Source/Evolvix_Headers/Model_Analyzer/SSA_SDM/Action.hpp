@@ -45,7 +45,7 @@
 #include "Evolvix_Headers/Types.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 
-#include "muparser.h"
+#include "muParser.h"
 
 #include <vector>
 #include <utility>

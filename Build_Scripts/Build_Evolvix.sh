@@ -461,35 +461,35 @@ function Run_CMake() {
 	
 	#already made the right directories and made sure that they exist
 
-#: <<'#COMMENT_INTERFACE'
+: <<'#COMMENT_INTERFACE'
     #Run CMake for Interface
     printf "%b" "\nRunning CMake for Interface...\n"
     cd "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Interface"
     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Interface/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_INTERFACE
 
-#: <<'#COMMENT_SDM'
+: <<'#COMMENT_SDM'
 	#Run CMake for SSA_SDM
 	printf "%b" "\nRunning CMake for SSA_SDM...\n"
 	cd "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; } 
 #COMMENT_SDM
 
-#: <<'#COMMENT_DAE_IDAS'
+: <<'#COMMENT_DAE_IDAS'
   	#Run CMake for DAE_IDAS_Dense
   	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
   	cd "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_BUILD_ERROR_LOG"; }
 #COMMENT_DAE_IDAS
 
-#: <<'#COMMENT_PARSER'
+: <<'#COMMENT_PARSER'
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
  	cd "${EVOLVIX_BUILD_LIB_DIR}/Parser"
  	cmake -G "${Generator_Name}" -D CMAKE_BUILD_TYPE="${Build_Type}" "${EVOLVIX_SOURCE_LIB_DIR}/Parser" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_PARSER
 
-#: <<'#COMMENT_TSM'
+: <<'#COMMENT_TSM'
     #Run CMake for TimeSeries_Counts_Manager
   	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
   	cd "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Counts_Manager"

@@ -28,3 +28,4 @@ include_directories("${BOOST_INCLUDE_DIR}")
 find_package(muParser REQUIRED)
 include_directories(${MUPARSER_INCLUDE_DIR})
 target_link_libraries(SSA_SDM_Library ${MUPARSER_LIBRARY})
+

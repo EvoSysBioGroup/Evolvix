@@ -62,13 +62,13 @@
 #include <sundials/sundials_types.h> /* definition of type realtype */
 #include <sundials/sundials_math.h>  /* definition of ABS */
 
-    class Model_Analyzer;
-    class Interface;
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   This is a solver for differential algebraic equations (DAE).
     ///  @details DAE_IDAS_Dense is a derived class of ModelAnalyzer_abstract and it implements the DENSE solver from the SUNDIALS package CVODE. This is a solver for Ordinary differential Equations (ODE)
     /// @sa ModelAnalyzer_abstract
     ////////////////////////////////////////////////////////////////////////////////
+namespace Evolvix {
+namespace Model_Analyzer {
     class DAE_IDAS_Dense : public Model_Analyzer {
     public:
         
@@ -148,14 +148,14 @@
         ///  @param PartID_vpar of type size_t
         ///  @param Count_Input_vpar
         ///  @return    Interpolated Time
-        virtual double Get_Interpolated_Time( const size_t Part_ID_vpar, const double Count_Input_vpar);
+        virtual double Get_Interpolated_Time( const Evolvix::Part_ID Part_ID_vpar, const double Count_Input_vpar) const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief The Analyzer computes the Count for a respective Time
         ///  @param PartID_vpar
         ///  @param Time_Input_vpar
         ///  @return Interpolated Count
-        virtual double Get_Interpolated_Count( const size_t Part_ID_vpar, const double Time_Input_vpar);
+        virtual double Get_Interpolated_Count( const Evolvix::Part_ID Part_ID_vpar, const double Time_Input_vpar) const;
 
     private:    
         ////////////////////////////////////////////////////////////////////////////////
@@ -167,7 +167,7 @@
         ///  @param LastPoint_b
         ///  @return Linear Interpolated value
         double Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a,
-                double NextPoint_b, double LastPoint_b);
+                double NextPoint_b, double LastPoint_b) const;
         
         N_Vector DifferentialVariables; ///< Contains pointers to all of the current counts of the differential variables. N_Vector is a container designed by Sundials and its used by the package to store data
         
@@ -227,6 +227,7 @@
         ///  @details Set of values that muparser assigns to the variables in the muEquations
         std::vector<std::string> muEquations;
     };
+}}
 
 #endif	/* ODECVODEDENSE_H */
 

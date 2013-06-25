@@ -52,7 +52,7 @@
 #ifndef INTERFACE_H
 #define	INTERFACE_H
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 #include "Evolvix_Headers/Types.hpp"
 
 
@@ -76,12 +76,12 @@
 //   Evolvix::Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID );
 class Interface {
 public:
-    Mock_up* MA;
+    Mock_Internal_Rep* MA;
     Interface();
     virtual ~Interface();
 
         Evolvix::Task_ID Current_Task;
-        void Link(Mock_up &Mock_rpar);
+        void Link(Mock_Internal_Rep &Mock_rpar);
         
     ///////// Maybe the following commentaries should only be put in the implementation file...???
     

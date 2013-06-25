@@ -12,7 +12,7 @@ file(GLOB Worker_CPP_Files "./*.cpp")
 
 
 	
-#add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/")
+add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/")
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Query/TimeSeries_Counts_Manager/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Query/TimeSeries_Counts_Manager/bin/")
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Interface/bin/")
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/SSA_SDM/Source/" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/SSA_SDM/bin")
@@ -25,11 +25,14 @@ add_library(Worker_Library STATIC
 target_link_libraries(Worker_Library TSM_Library)
 target_link_libraries(Worker_Library Interface_Library)
 target_link_libraries(Worker_Library SSA_SDM_Library)
+target_link_libraries(Worker_Library DAE_IDAS_Dense_Library)
 
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 
 find_package(Boost REQUIRED)
 include_directories(${BOOST_INCLUDE_DIR})
 
-#find_package(muParser REQUIRED)
-#include_directories(${MUPARSER_INCLUDE_DIR})
+find_package(muParser REQUIRED)
+include_directories(${MUPARSER_INCLUDE_DIR})
+
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")

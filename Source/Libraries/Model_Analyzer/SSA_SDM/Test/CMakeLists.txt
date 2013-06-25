@@ -21,5 +21,4 @@ include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 
 find_package(Boost COMPONENTS Unit_Test REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
-
-target_link_libraries(SSA_SDM_Tests ${BOOST_UNIT_TEST_LIBRARY} ${MUPARSER_LIBRARY})
+target_link_libraries(SSA_SDM_Tests ${BOOST_UNIT_TEST_LIBRARY})

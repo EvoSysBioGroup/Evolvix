@@ -50,7 +50,7 @@ Interface::Interface() {
 Interface::~Interface(){
 }
 
-void Interface::Link(Mock_up &Mock_rpar) {
+void Interface::Link(Mock_Internal_Rep &Mock_rpar) {
     MA = &Mock_rpar;
 }
 void Interface::Set_EIR__Task__Task_ID(const Evolvix::Task_ID New_Task) {

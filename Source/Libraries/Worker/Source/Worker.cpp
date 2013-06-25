@@ -63,7 +63,7 @@ void Worker::Initialize(Interface &InterData_rpar) {
                 ;
             case 1:
                 //if(!Interface_Worker->Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
-                //Analyzer.push_back(new EMA::DAE_IDAS_Dense);
+                Analyzer.push_back(new EMA::DAE_IDAS_Dense);
                 ;
             
         }

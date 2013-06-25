@@ -43,7 +43,7 @@
 #define	WORKER_H
 
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-//#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
+#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
  

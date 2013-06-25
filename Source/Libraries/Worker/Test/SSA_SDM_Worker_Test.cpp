@@ -1,17 +1,25 @@
+#define BOOST_TEST_MODULE "SSA_SDM_Worker_Tests" 
+
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Worker/Worker.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 #include <vector>
 #include <string>
+
+#include "boost/test/unit_test.hpp"
+
+BOOST_AUTO_TEST_CASE(asdad) {
+    int a = 5;
+}
 /*
 int main(int argc, char *argv[]){
 
     Interface InterData;
     Worker Worker_DAE;
-    Mock_up Mock;
+    Mock_Internal_Rep Mock;
 
     size_t NumberOfEquations;                // number of equations
     std::vector<double> Initial_Counts;      // initial y components

@@ -5,21 +5,22 @@
 //  Created by Kurt Ehlert on 6/20/12.
 //  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 
+#include "boost/test/unit_test.hpp"
 
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Worker/Worker.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 #include <vector>
 #include <string>
 
-int main(int argc, char *argv[]){
 
+BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
     Interface InterData;
     Worker Worker_DAE;
-    Mock_up Mock;
+    Mock_Internal_Rep Mock;
 
     size_t NumberOfEquations;                // number of equations
     std::vector<double> Initial_Counts;      // initial y components
@@ -274,10 +275,8 @@ int main(int argc, char *argv[]){
     InterData.Link(Mock);
     Worker_DAE.Initialize(InterData);
     Worker_DAE.Start();
-
- return 0;
- 
 }
+
 
 
  

@@ -1,5 +1,5 @@
 /**
-  File:  Mock_up.cpp
+  File:  Mock_Internal_Rep.cpp
   Author(s): Iratxo <EMAIL>
   Created on 6/20/13
  ************************
@@ -19,15 +19,15 @@
  ************
  */
 
-#include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 
-Mock_up::Mock_up(){
+Mock_Internal_Rep::Mock_Internal_Rep(){
 }
 
-Mock_up::~Mock_up(){
+Mock_Internal_Rep::~Mock_Internal_Rep(){
 }
 
-void Mock_up::Task_input(
+void Mock_Internal_Rep::Task_input(
                      const size_t  Task_vpar,
                      const size_t  Task_ID_Maximal_vpar,
                      const bool    Task_bool_vpar,
@@ -41,7 +41,7 @@ void Mock_up::Task_input(
 }
 
 
-void Mock_up::TimeSeries_input(
+void Mock_Internal_Rep::TimeSeries_input(
                              const size_t Part_ID_vpar,
                              const std::string Part_Memo_ID_vpar,
                              const std::string Part_UserIndex_vpar,
@@ -81,7 +81,7 @@ void Mock_up::TimeSeries_input(
 
 
 
-void Mock_up::DAE_Input_Index(
+void Mock_Internal_Rep::DAE_Input_Index(
                                  size_t NumberOfParts_vpar,
                                  std::vector<double> Initial_Counts_vpar,
                                  std::vector<double> Absolute_Tolerance_vpar,
@@ -105,7 +105,7 @@ void Mock_up::DAE_Input_Index(
 
 }
 
-void Mock_up::SDM_Input_Index(
+void Mock_Internal_Rep::SDM_Input_Index(
                               size_t NumberOfParts_vpar,
                               size_t NumberOfActions_vpar,
                               std::vector<double> Initial_Counts_vpar,
