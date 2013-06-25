@@ -51,7 +51,7 @@ double EMA::Action::Get_Propensity() const {
     return Propensity;
 }
 
-Action_ID EMA::Action::Get_ID() const {
+Evolvix::Action_ID EMA::Action::Get_ID() const {
     return ID;
 }
 

@@ -42,7 +42,7 @@
 #ifndef SSA_SDM_Tests_Action_hpp
 #define SSA_SDM_Tests_Action_hpp
 
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
+#include "Evolvix_Headers/Types.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 
 #include "muparser.h"
@@ -73,8 +73,8 @@ namespace Model_Analyzer {
         double Get_Propensity() const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @return    Action_ID        ///
-        Action_ID Get_ID() const;
+        ///  @return    Evolvix::Action_ID        ///
+        Evolvix::Action_ID Get_ID() const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Executes the Action.
@@ -89,7 +89,7 @@ namespace Model_Analyzer {
         void Update_Propensity();
         
     private:
-        Action_ID ID; ///< Unique identifier of the Action
+        Evolvix::Action_ID ID; ///< Unique identifier of the Action
         
         std::vector<std::pair<Part*, double> > Parts_Affected_Container; ///< Indicates which Parts are produced/consumed by the Action
         

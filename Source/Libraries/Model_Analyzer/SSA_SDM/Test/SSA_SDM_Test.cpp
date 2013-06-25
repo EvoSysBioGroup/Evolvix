@@ -1,5 +1,5 @@
 /// 
-///  @file  Mock_Model_Analyzer.hpp
+///  @file  SSA_SDM_Test.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 6/20/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 6/19/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -19,7 +19,7 @@
 ///     this list of conditions and the following disclaimer in the documentation 
 ///     and/or other materials provided with the distribution.
 ///   - Neither the names of authors nor the names of their organizations nor 
-///     the names of other contributors to the project may be used to endorse or promote 
+///     the names of other contributors to the project may be used to endorse or promote
 ///     products derived from this software without specific prior written permission.
 ///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
 ///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
@@ -35,28 +35,28 @@
 ///  @todo      none
 ///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     none
+///  @brief     Tests the SDM simulator.
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef SSA_SDM_Tests_Mock_Model_Analyzer_hpp
-#define SSA_SDM_Tests_Mock_Model_Analyzer_hpp
+#define BOOST_TEST_MODULE "SSA_SDM_Tests"
 
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
+#include "boost/test/unit_test.hpp"
 
-class Mock_Model_Analyzer {
-public:
-    Mock_Model_Analyzer() {};
-    
-    virtual ~Mock_Model_Analyzer() {};
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
 
-    virtual void Initialize() = 0;
+namespace EMA = Evolvix::Model_Analyzer;
 
-    virtual void Start() = 0;
-
-    virtual double Get_Part_Amount(const Part_ID) const = 0;
-
-    virtual double Get_Part_Amount_PreviousTimeStep(const Part_ID) const  = 0;
+struct Sim_Fixture {
+    EMA::SSA_SDM Sim = EMA::SSA_SDM();
 };
 
-#endif
+BOOST_FIXTURE_TEST_SUITE(SSA_SDM_Test_Suite, Sim_Fixture)
+
+BOOST_AUTO_TEST_CASE(Set_RandomNumberGenerator) {
+    EMA::RandomNumberGenerator RNG;
+    Sim.Set_RandomNumberGenerator(RNG);
+}
+
+BOOST_AUTO_TEST_SUITE_END()

@@ -6,14 +6,27 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
 #Gather all the header files for the SSA_SDM library
 set(Evolvix_Headers_Dir "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers")
-set(Model_Analyzer_Header "${Evolvix_Headers_Dir}/Model_Analyzer/Mock_Model_Analyzer.hpp")
+set(Model_Analyzer_Header "${Evolvix_Headers_Dir}/Model_Analyzer/Model_Analyzer.hpp")
+set(Types_Header "${Evolvix_Headers_Dir}/Types.hpp")
 file(GLOB SSA_SDM_Headers "${Evolvix_Headers_Dir}/Model_Analyzer/SSA_SDM/*.hpp")
 
 #Gather all the .cpp files for the SDM Library
 file(GLOB SSA_SDM_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
+#include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
+
 #Construct the library
 add_library(SSA_SDM_Library STATIC
     ${Model_Analyzer_Header}
+    ${Types_Header}
     ${SSA_SDM_Headers}  
     ${SSA_SDM_CPP_Files})
+
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
+
+find_package(Boost REQUIRED)
+include_directories("${BOOST_INCLUDE_DIR}")
+
+find_package(muParser REQUIRED)
+include_directories(${MUPARSER_INCLUDE_DIR})
+target_link_libraries(SSA_SDM_Library ${MUPARSER_LIBRARY})

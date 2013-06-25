@@ -1,5 +1,5 @@
 /// 
-///  @file  SSA_SDM_Simulator.hpp
+///  @file  SSA_SDM.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -42,54 +42,47 @@
 #ifndef SSA_SDM_Test_SDM_Simulator_hpp
 #define SSA_SDM_Test_SDM_Simulator_hpp
 
-#include "Evolvix_Headers/Model_Analyzer/Mock_Model_Analyzer.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Types.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
 #include "boost/unordered_map.hpp"
 
-namespace Evolvix{
+namespace Evolvix {
 namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Produces a stochastic time series of a system of Parts and Actions.
     ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
     ////////////////////////////////////////////////////////////////////////////////
-    class SSA_SDM_Simulator: public Mock_Model_Analyzer {
+    class SSA_SDM : public Model_Analyzer {
     public:
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Default constructor.
         ///  @details   Actual initialization is done by Initialize()
         ///
-        SSA_SDM_Simulator();
+        SSA_SDM();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Destructor.
         ///
-        virtual ~SSA_SDM_Simulator();
+        virtual ~SSA_SDM();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the simulator, and afterwards it is ready to start.
         ///  @details   Uses the interface to get information about the Evolvix model, and uses that information to initialize the simulator.
         ///  @param     Interface to the Evolvix internal representation.
         ///
-        virtual void Initialize();
+        virtual void Initialize(const Interface&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Starts the simulation.
         ///  @details   Can be called after Initialize() completes.  Returns when the simulation time exceeds the stop time.
         ///
-        virtual void Start();
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Take one step forward in the simulation.
-        ///  @details   Advances the time to the time of the next Action, then executes the Action.
-        ///  @return    bool which is True if Time_Current < Time_End
-        ///
-        bool Step_Forward();
+        virtual void Start(TimeSeries_Counts_Manager&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Sets the pseudorandom number generator.
@@ -104,16 +97,31 @@ namespace Model_Analyzer {
         double Get_Time_Current() const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's count will be returned.
+        ///  @param     Evolvix::Part_ID that determines which Part's count will be returned.
         ///  @return    The Part's current count.
         ///
-        virtual double Get_Part_Amount(const Part_ID) const;
+        virtual double Get_Part_Count(const Evolvix::Part_ID) const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's previous count will be returned.
+        ///  @param     Evolvix::Part_ID that determines which Part's previous count will be returned.
         ///  @return    The Part count at the previous time step.
         ///
-        virtual double Get_Part_Amount_PreviousTimeStep(const Part_ID) const;
+        virtual double Get_Part_Count_PreviousTimeStep(const Evolvix::Part_ID) const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @param     Evolvix::Part_ID that determines which Part's previous count will be returned.
+        ///  @param     double that is not used
+        ///  @return    The Part count at the previous time step.
+        ///
+        virtual double Get_Interpolated_Count(const Evolvix::Part_ID, const double) const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Returns the previous time before the most recent time step.
+        ///  @param     Evolvix::Part_ID of the part whose count we are interested in
+        ///  @param     double which is the count of the part
+        ///  @return    double which is the time before the most recent time step.
+        ///
+        virtual double Get_Interpolated_Time(const Evolvix::Part_ID, const double) const;
         
     private:
         Evolvix::Model_Analyzer::RandomNumberGenerator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
@@ -130,7 +138,7 @@ namespace Model_Analyzer {
         
         std::vector<Part> Parts_Container; ///< Stores all of the Parts in the model.
         
-        boost::unordered_map<Action_ID, std::vector<Action*> > Propensity_Dependencies_Container; ///< use an Action ID to look up which propensities are dependent on the Action
+        boost::unordered_map<Evolvix::Action_ID, std::vector<Action*> > Propensity_Dependencies_Container; ///< use an Action ID to look up which propensities are dependent on the Action
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Recalculates the Total_Propensity.
@@ -145,9 +153,9 @@ namespace Model_Analyzer {
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     The next Action is chosen based on the Actions' propensities.
-        ///  @return    Action_ID of the next reAction.
+        ///  @return    Evolvix::Action_ID of the next reaction.
         ///
-        Action_ID Get_Next_Action();
+        Evolvix::Action_ID Get_Next_Action();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Move the Action toward the front of the Sorted_Actions_Container.
@@ -158,9 +166,14 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Updates Action propensities and the Total_Propensity.
         ///  @details   Only updates the propensities that change after an Action occurs.
-        ///  @param     Action_ID tells the function which Action occurred, so it can determined which propensities need to be updated.
+        ///  @param     Evolvix::Action_ID tells the function which Action occurred, so it can determined which propensities need to be updated.
         ///
-        void Update_Propensities(Action_ID);
+        void Update_Propensities(Evolvix::Action_ID);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Initializes the Parts_Container.
+        ///
+        void Initialize_Parts(const Interface&);
     };
 }}
 

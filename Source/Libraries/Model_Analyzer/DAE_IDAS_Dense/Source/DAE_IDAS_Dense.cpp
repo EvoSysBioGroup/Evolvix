@@ -52,7 +52,7 @@ DAE_IDAS_Dense::DAE_IDAS_Dense() {
 DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 }
 
-void DAE_IDAS_Dense::Initialize(Interface* Input_rpar) {
+void DAE_IDAS_Dense::Initialize(const Interface& Input_rpar) {
 
     NumberOfParts = Input_rpar->Get_EIR__Part__ID_Maximal();
     AlgebraicVariables = N_VNew_Serial(NumberOfParts);

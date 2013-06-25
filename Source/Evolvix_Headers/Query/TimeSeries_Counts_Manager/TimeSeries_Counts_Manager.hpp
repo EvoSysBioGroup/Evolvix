@@ -22,7 +22,10 @@
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 
     class TimeSeries_NoLimits_Reporter;
-    class Model_Analyzer;
+    namespace Evolvix {
+    namespace Model_Analyzer {
+        class Model_Analyzer;
+    }}
     class Interface;
 
     template <class Arg1, class Arg2, class Result>
@@ -188,7 +191,7 @@
          * Reference to the ModelAnalyzer_abstract.
          * @var TimeSeries_Counts_Manager::Model_ref
          */
-        Model_Analyzer* Model_ref;
+        Evolvix::Model_Analyzer::Model_Analyzer* Model_ref;
         
     private:
         
