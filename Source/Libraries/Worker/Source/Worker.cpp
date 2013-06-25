@@ -70,6 +70,10 @@ void Worker::Initialize(Interface &InterData_rpar) {
         TSM.push_back(TimeSeries_Counts_Manager());
         TSM.back().Initialize(Interface_Worker);
         Analyzer.back()->Initialize(*Interface_Worker);
+=======
+        TSM.back().Initialize(InterData_rpar);
+        Analyzer.back()->Initialize(InterData_rpar);
+>>>>>>> edd6d5a48f646452dc284117d8b082967f3495e2
         External_Index_Task_ID++;
         Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);
     }

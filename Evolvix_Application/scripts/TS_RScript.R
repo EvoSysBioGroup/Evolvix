@@ -5,15 +5,11 @@ require(ggplot2)
 
 cat("\nSetting directories and Timestamp..\n")
 #set directories and Timestamp
-Timestamp <- commandArgs(TRUE)[2]
 Directory <- paste(commandArgs(TRUE)[1], "Results_Most_Recent", sep="/")
-
-#Timestamp <- "2013-06-21__14h50m44s"
-#Directory <- "/Users/iratxo/Evolvix/Evolvix_Application/Results_Most_Recent"
-
-PDF_Directory <- paste(Directory, "/", "PDFs_", Timestamp, sep="")
-TS_Directory  <- paste(Directory, "/", "Raw_Time_Series_", Timestamp, sep="")
+PDF_Directory <- paste(Directory, "/", "PDFs", sep="")
+TS_Directory  <- paste(Directory, "/", "Raw_Time_Series", sep="")
 cat("Gathering the Time Series files..\n")
+
 #gather the Time Series files
 TS.Files <- list.files(TS_Directory, 
                        pattern="\\.txt$", full=TRUE)
@@ -28,9 +24,11 @@ names(TS.MData)[names(TS.MData)=="value"] <- "Count"
 
 cat("Setting the output Filenames..\n")
 #set the output Filenames
-TS.OutputFileNames <- paste(PDF_Directory, "/", "TSC_", 
-                            levels(TS.MData$Part), "_ID-", 
-                            levels(factor(TS.MData$TS_ID)), "_", ".pdf", sep="") # Part Names
+TS.MData$TS_ID <- TS.MData$TS_ID-1
+TimeSeries_ID <- unique(TS.MData$TS_ID)
+TS.OutputFileNames <- paste(PDF_Directory, "/", "TSC_",
+                            levels(TS.MData$Part), "_TS_ID-",
+                            TimeSeries_ID, ".pdf", sep="") # Part Names
 
 cat("Obtaining the Time and Count Limits for Fixed Plotting..\n")
 #obtain the Time and Count Limits for Fixed Plotting
@@ -45,10 +43,10 @@ TS.Full <- ggplot(TS.MData, aes(Time, Count)) +
   scale_x_continuous("Time", limits= Time_lim) + 
   scale_y_continuous("Count", limits= Count_lim) +
   theme(legend.position = "none") +
-  labs(title = paste("Timeseries Overview", "    ", Timestamp))
+  labs(title = paste("Timeseries Overview", "    "))
 
 #open PDF file
-pdf(file = paste(PDF_Directory, "/", "TSC_Overview", "_", ".pdf", sep=""))
+pdf(file = paste(PDF_Directory, "/", "TSC_Overview", ".pdf", sep=""))
 print(TS.Full)
 cat("Plotting the Single graphs..\n")
 #Plot the Single Graphs with fixed and unfixed axis, in the Overview pdf for the former and in separate files for the latter
@@ -61,7 +59,7 @@ for(i in 1:length(TS.OutputFileNames)) {
     scale_x_continuous("Time", limits= Time_lim) + 
     scale_y_continuous("Count", limits= Count_lim) +
     theme(legend.position = "none") +
-    labs(title = paste(as.character(TS.SingleData$Part[1]), "    ", Timestamp))
+    labs(title = paste(as.character(TS.SingleData$Part[1]), "    "))
   
   print(TS.SinglePlot)
   
@@ -71,7 +69,7 @@ for(i in 1:length(TS.OutputFileNames)) {
     scale_x_continuous("Time") + 
     scale_y_continuous("Count") +
     theme(legend.position = "none") +
-    labs(title = paste(as.character(TS.SingleData$Part[1]), "    ", Timestamp))
+    labs(title = paste(as.character(TS.SingleData$Part[1]), "    "))
   
   suppressMessages(ggsave(TS.OutputFileNames[i], TS.SinglePlot))
 }

@@ -185,7 +185,7 @@ int main(int argc, char *argv[]){
     muEquations.push_back("-yd + 0.06*Rabbits*Foxes - 0.32*Foxes");
     
     Mock.TimeSeries_input(
-                          1,          // Part_ID
+                          0,          // Part_ID
                           
                           "Rabbits",    // Part_Memo_ID
                           
@@ -219,7 +219,7 @@ int main(int argc, char *argv[]){
     
     
     Mock.TimeSeries_input(
-                          2,          // Part_ID
+                          1,          // Part_ID
                           
                           "Foxes",    // Part_Memo_ID
                           
