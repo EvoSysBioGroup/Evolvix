@@ -82,27 +82,49 @@ void Mock_up::TimeSeries_input(
 
 
 void Mock_up::DAE_Input_Index(
-                                 size_t NumberOfEquations_vpar,
+                                 size_t NumberOfParts_vpar,
                                  std::vector<double> Initial_Counts_vpar,
                                  std::vector<double> Absolute_Tolerance_vpar,
                                  double Relative_Tolerance_vpar,
                                  double Initial_Time_vpar,
                                  double Time_Stop_vpar,
                                  double InitialStepsize_vpar,
-                                 std::vector<std::string> muVariables_rpar,
+                                 std::vector<std::string> Memo_IDs_rpar,
                                  std::vector<std::string> muEquations_rpar
                                  )
 {
-    NumberOfEquations = NumberOfEquations_vpar;
+    NumberOfParts = NumberOfParts_vpar;
     Initial_Counts = Initial_Counts_vpar;
     Absolute_Tolerance = Absolute_Tolerance_vpar;
     Relative_Tolerance = Relative_Tolerance_vpar;
     Initial_Time = Initial_Time_vpar;
     Time_Stop = Time_Stop_vpar;
     InitialStepsize = InitialStepsize_vpar;
-    muVariables = muVariables_rpar;
+    Memo_IDs = Memo_IDs_rpar;
     muEquations = muEquations_rpar;
 
 }
 
-
+void Mock_up::SDM_Input_Index(
+                              size_t NumberOfParts_vpar,
+                              size_t NumberOfActions_vpar,
+                              std::vector<double> Initial_Counts_vpar,
+                              double Initial_Time_vpar,
+                              double Time_Stop_vpar,
+                              std::vector<double> NetChange_vpar,
+                              std::vector<int> PartsAffected_vpar,
+                              std::vector<std::string> Memo_IDs_rpar,
+                              std::vector<std::string> Propensityfunctions_rpar
+                              )
+{
+    NumberOfParts = NumberOfParts_vpar;
+    NumberOfActions = NumberOfActions_vpar;
+    Initial_Counts = Initial_Counts_vpar;
+    Initial_Time = Initial_Time_vpar;
+    Time_Stop = Time_Stop_vpar;
+    NetChange = NetChange_vpar;
+    PartsAffected = PartsAffected_vpar;
+    Memo_IDs = Memo_IDs_rpar;
+    Propensityfunctions = Propensityfunctions_rpar;
+    
+}

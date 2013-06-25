@@ -36,7 +36,9 @@ public:
     
     Mock_up();
     ~Mock_up();
-
+    ////////////////////////////////////////////////
+    //
+    // Task Inputs
     size_t  Task;
     size_t  Task_ID_Maximal;
     bool    Task_bool;
@@ -48,28 +50,64 @@ public:
                     const bool    Task_bool_vpar,
                     const size_t  Model_Analyzer_ID_vpar
                     );
+    ////////////////////////////////////////////////
     
-    size_t NumberOfEquations;                // number of equations
+
+    ////////////////////////////////////////////////
+    //
+    // Common Inputs
+    size_t NumberOfParts;                // number of equations
     std::vector<double> Initial_Counts;      // initial y components
-    std::vector<double> Absolute_Tolerance;  // absolute Tolerance
-    double Relative_Tolerance;               // scalar relative tolerance
     double Initial_Time;                     // Initial Time
     double Time_Stop;                        // Stop Time
+    std::vector<std::string> Memo_IDs;
+    ////////////////////////////////////////////////
+
+    ////////////////////////////////////////////////
+    //
+    // DAE inputs
     double InitialStepsize;                  // Initial Stepsize
-    std::vector<std::string> muVariables;
     std::vector<std::string> muEquations;
+    std::vector<double> Absolute_Tolerance;  // absolute Tolerance
+    double Relative_Tolerance;               // scalar relative tolerance
     
     void DAE_Input_Index(
-                         size_t NumberOfEquations_vpar,
+                         size_t NumberOfParts_vpar,
                          std::vector<double> Initial_Counts_vpar,
                          std::vector<double> Absolute_Tolerance_vpar,
                          double Relative_Tolerance_vpar,
                          double Initial_Time_vpar,
                          double Time_Stop_vpar,
                          double InitialStepsize_vpar,
-                         std::vector<std::string> muVariables_rpar,
+                         std::vector<std::string> Memo_IDs_rpar,
                          std::vector<std::string> muEquations_rpar
                          );
+    ////////////////////////////////////////////////
+    
+    ////////////////////////////////////////////////
+    //
+    // SDM inputs
+    size_t NumberOfActions;
+    std::vector<std::string> Propensityfunctions;
+    std::vector<double> NetChange;
+    std::vector<int> PartsAffected;
+    
+    void SDM_Input_Index(
+                         size_t NumberOfParts_vpar,
+                         size_t NumberOfActions_vpar,
+                         std::vector<double> Initial_Counts_vpar,
+                         double Initial_Time_vpar,
+                         double Time_Stop_vpar,
+                         std::vector<double> NetChange_vpar,
+                         std::vector<int> PartsAffected_vpar,
+                         std::vector<std::string> Memo_IDs_rpar,
+                         std::vector<std::string> Propensityfunctions_rpar
+                         );
+    
+    ////////////////////////////////////////////////
+    //
+    // TSM inputs
+        std::vector<TimeSeries_Index> TSM_input;
     
     void TimeSeries_input(
                           const size_t Part_ID_vpar,
@@ -89,8 +127,8 @@ public:
                           const int File_Type_vpar,
                           const std::string File_Name_vpar
                           );
-    
-    std::vector<TimeSeries_Index> TSM_input;
+    ////////////////////////////////////////////////    
+
 };
 
 struct  TimeSeries_Index {
