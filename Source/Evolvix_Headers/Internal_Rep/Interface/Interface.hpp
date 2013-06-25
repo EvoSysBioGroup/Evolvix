@@ -315,7 +315,7 @@
 
 #ifndef INTERFACE_H
 #define	INTERFACE_H
-#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Mock_up.hpp"
     
     typedef size_t Item_ID;

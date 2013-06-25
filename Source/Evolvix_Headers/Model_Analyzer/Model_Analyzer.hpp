@@ -38,7 +38,7 @@ class Model_Analyzer {
         /** The destructors of the specific results generators are not expected to do anything besides perform the normal clean-up duties of a destructor (e.g. releasing memory).  Most of the
          clean-up work should be done by the Finalize() method.  If there is any memory that needs to be released, the destructor should take responsibility for it, because Finalize()
          may not necessarily be called if any errors arise.
-         @sa Model_Analyzer_abstract::Finalize()
+         @sa Model_Analyzer::Finalize()
          */
         virtual void Initialize(Interface*) = 0;
     
@@ -47,9 +47,9 @@ class Model_Analyzer {
          PrepareForPause() completes, Start() returns and hands control back to the method that called it.  After pausing Start(), the caller should be able to resume analysis from
          where it left off.  Start() is not expected to "clean up" after it finishes, because that is the job of Finalize().
          @param TSM_rpar of type TimeSeries_Counts_Manager&
-         @sa Model_Analyzer_abstract::PauseFlag
-         @sa Model_Analyzer_abstract::PrepareForPause()
-         @sa Model_Analyzer_abstract::Finalize()
+         @sa Model_Analyzer::PauseFlag
+         @sa Model_Analyzer::PrepareForPause()
+         @sa Model_Analyzer::Finalize()
          */
         virtual void Start(TimeSeries_Counts_Manager&) = 0;
 
@@ -72,6 +72,8 @@ class Model_Analyzer {
          * @return Interpolated Count of type double
          */
         virtual double Get_Interpolated_Count(const size_t, const double) = 0;
+    
+        virtual double Get_Interpolated_Time(const size_t, const double) = 0;
 };
 
 #endif

@@ -7,7 +7,7 @@
 
 
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
-#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Worker/Worker.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"

@@ -18,11 +18,11 @@
 #include <boost/heap/fibonacci_heap.hpp>
 
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Count_Reporter.hpp"
-#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 
     class TimeSeries_NoLimits_Reporter;
-    class Model_Analyzer_Abstract;
+    class Model_Analyzer;
     class Interface;
 
     template <class Arg1, class Arg2, class Result>
@@ -130,10 +130,10 @@
         
         /**
          * Used by TSRs to get data.
-         * Parameter = 0 : calls Model_Analyzer_abstract::Get_Part_Count()
-         * Parameter = 1 : calls Model_Analyzer_abstract::Get_Part_Count_PreviousTimeStep()
-         * Parameter = 2 : calls Model_Analyzer_abstract::Get_Interpolated_Time()
-         * Parameter = 3 : calls Model_Analyzer_abstract::Get_Interpolated_Count()
+         * Parameter = 0 : calls Model_Analyzer::Get_Part_Count()
+         * Parameter = 1 : calls Model_Analyzer::Get_Part_Count_PreviousTimeStep()
+         * Parameter = 2 : calls Model_Analyzer::Get_Interpolated_Time()
+         * Parameter = 3 : calls Model_Analyzer::Get_Interpolated_Count()
          *
          * @param Part_ID_vpar
          * @param Fixed_Value_vpar
@@ -188,7 +188,7 @@
          * Reference to the ModelAnalyzer_abstract.
          * @var TimeSeries_Counts_Manager::Model_ref
          */
-        Model_Analyzer_Abstract* Model_ref;
+        Model_Analyzer* Model_ref;
         
     private:
         

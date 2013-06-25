@@ -13,7 +13,7 @@ include_directories("${ROOT_DIR}/Source/")
 #Gather all the header files for the TSM library
 file(GLOB TSM_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Query/TimeSeries_Counts_Manager/*.hpp")
 
-#set(ModelAnalyzer_abstract_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer_abstract.hpp")
+#set(Model_Analyzer_Header "${ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp")
 
 #set(Interface_Header "${ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Interface.hpp")
 
@@ -22,6 +22,6 @@ file(GLOB TSM_CPP_FIles "./*.cpp")
 
 #Construct the library
 add_library(TSM_Library STATIC ${TSM_Headers} 
-#	${ModelAnalyzer_abstract_Header} 
+#	${Model_Analyzer_Header} 
 #	${Interface_Header}
 	${TSM_CPP_FIles})

@@ -50,7 +50,7 @@
 
 #define Data_container(v,i)    NV_Ith_S(v,i-1)
 
-#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer_Abstract.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 
@@ -62,14 +62,14 @@
 #include <sundials/sundials_types.h> /* definition of type realtype */
 #include <sundials/sundials_math.h>  /* definition of ABS */
 
-    class Model_Analyzer_Abstract;
+    class Model_Analyzer;
     class Interface;
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   This is a solver for differential algebraic equations (DAE).
     ///  @details DAE_IDAS_Dense is a derived class of ModelAnalyzer_abstract and it implements the DENSE solver from the SUNDIALS package CVODE. This is a solver for Ordinary differential Equations (ODE)
     /// @sa ModelAnalyzer_abstract
     ////////////////////////////////////////////////////////////////////////////////
-    class DAE_IDAS_Dense : public Model_Analyzer_Abstract {
+    class DAE_IDAS_Dense : public Model_Analyzer {
     public:
         
         ////////////////////////////////////////////////////////////////////////////////
