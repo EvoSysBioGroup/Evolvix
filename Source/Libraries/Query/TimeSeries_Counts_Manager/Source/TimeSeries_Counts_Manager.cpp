@@ -16,48 +16,48 @@ TimeSeries_Counts_Manager::TimeSeries_Counts_Manager() {
 TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
-void TimeSeries_Counts_Manager::Initialize(Interface* TS_rpar) {
+void TimeSeries_Counts_Manager::Initialize(const Interface &TS_rpar) {
 
     
-    for (size_t Current_Item = 0; Current_Item < TS_rpar->Get_EIR__TimeSeriesCountManager__ID_Maximal(); Current_Item++){
-        if(TS_rpar->Get_EIR__TimeSeriesCountManager__Exists ( Current_Item )){
-            switch (TS_rpar->Get_EIR__TimeSeriesCountManager__TS_type(Current_Item)){
+    for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesCountManager__ID_Maximal(); Current_TimeSeries++){
+        if(TS_rpar.Get_EIR__TimeSeriesCountManager__Exists ( Current_TimeSeries )){
+            switch (TS_rpar.Get_EIR__TimeSeriesCountManager__TS_type(Current_TimeSeries)){
                 case 0:
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__Part_ID(Current_Item),
-                    Current_Item,
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__StartTime(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__StopTime(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ReportingTime_Interval(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times(Current_Item),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Part_ID(Current_TimeSeries),
+                    Current_TimeSeries,
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__StartTime(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__StopTime(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ReportingTime_Interval(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times(Current_TimeSeries),
                     *this)));
                 break;
                 case 1:
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__Part_ID(Current_Item),
-                    Current_Item,
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__StartTime(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__StopTime(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__LowerLimit_Value(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__UpperLimit_Value(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__ReportingTime_Interval(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times(Current_Item),
-                    TS_rpar->Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times(Current_Item),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Part_ID(Current_TimeSeries),
+                    Current_TimeSeries,
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__StartTime(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__StopTime(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__LowerLimit_Value(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__UpperLimit_Value(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__ReportingTime_Interval(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times(Current_TimeSeries),
                *this)));
                 break;
                 
             }
         }
          
-     TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_Item, TS_rpar->Get_EIR__Part__Memo_ID (Current_Item), TS_rpar->Get_EIR__Part__User_Index(Current_Item)).c_str())));
+     TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__Part__Memo_ID (Current_TimeSeries), TS_rpar.Get_EIR__Part__User_Index(Current_TimeSeries)).c_str())));
      
-     *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar->Get_EIR__Part__Memo_ID (Current_Item) << std::endl;
+     *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__Memo_ID (Current_TimeSeries) << std::endl;
  
      }
 

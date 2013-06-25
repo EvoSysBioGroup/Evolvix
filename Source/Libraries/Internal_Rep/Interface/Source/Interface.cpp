@@ -65,7 +65,7 @@ bool Interface::Get_EIR__Task__Exists ( Task_ID ){
     return MA->Task_bool;
 }
 
-Model_Analyzer_ID Interface::Get_EIR__Task__Model_Analyzer_ID (){
+int Interface::Get_EIR__Task__Model_Analyzer_ID (){
     return MA->Model_Analyzer_ID;
 }
 
@@ -74,31 +74,31 @@ Model_Analyzer_ID Interface::Get_EIR__Task__Model_Analyzer_ID (){
 
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense and SSA_SDM Required Inputs
-double Interface::Get_EIR__Time__Simulation_Start (){
+const double Interface::Get_EIR__Time__Simulation_Start () const{
     return MA->Initial_Time;
 }
 
-double Interface::Get_EIR__Time__Simulation_Stop (){
+const double Interface::Get_EIR__Time__Simulation_Stop () const{
     return MA->Time_Stop;
 }
 
-std::string Interface::Get_EIR__Part__User_Index(Item_ID ID_vpar){
+const std::string Interface::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].Part_UserIndex;
 }
 
-Item_ID Interface::Get_EIR__Part__ID_Maximal ( ){
+const Item_ID Interface::Get_EIR__Part__ID_Maximal ( ) const{
     return MA->NumberOfEquations;
 }
 
-bool Interface::Get_EIR__Part__Exists ( Item_ID ){
+const bool Interface::Get_EIR__Part__Exists ( Item_ID ) const{
     return true;
 }
 
-Memo_ID Interface::Get_EIR__Part__Memo_ID ( Item_ID ID_vpar ){
+const std::string Interface::Get_EIR__Part__Memo_ID ( Item_ID ID_vpar ) const{
     return MA->muVariables[ID_vpar];
 }
 
-double Interface::Get_EIR__Part__Count_Initial ( Item_ID ID_vpar ){
+const double Interface::Get_EIR__Part__Count_Initial ( Item_ID ID_vpar ) const{
     return MA->Initial_Counts[ID_vpar];
 }
 ////////////////////////////////////////////////////////////////////////////////
@@ -107,29 +107,29 @@ double Interface::Get_EIR__Part__Count_Initial ( Item_ID ID_vpar ){
 
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense Required Inputs
-bool Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists (){
+const bool Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists () const{
     return true;
 }
 
-double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize (){
+const double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const{
     return MA->InitialStepsize;
 }
 
-double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance (){
+const double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const{
     return MA->Relative_Tolerance;
 }
 
-std::vector<double> Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (){
+const std::vector<double> Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance () const{
     return MA->Absolute_Tolerance;
 }
 
-Item_ID Interface::Get_EIR__DAE_Equation__ID_Maximal (){
+const Item_ID Interface::Get_EIR__DAE_Equation__ID_Maximal () const{
     return MA->muEquations.size();
 }
-bool Interface::Get_EIR__DAE_Equation__Exists (Item_ID){
+const bool Interface::Get_EIR__DAE_Equation__Exists (Item_ID) const{
     return true;
 }
-std::string Interface::Get_EIR__DAE_Equation__MuParserString( Item_ID ID_vpar ){
+const std::string Interface::Get_EIR__DAE_Equation__MuParserString( Item_ID ID_vpar ) const{
     return MA->muEquations[ID_vpar];
 }
 ////////////////////////////////////////////////////////////////////////////////
@@ -138,50 +138,50 @@ std::string Interface::Get_EIR__DAE_Equation__MuParserString( Item_ID ID_vpar ){
 ////////////////////////////////////////////////////////////////////////////////
 /// Get a list of all Timeseries for this Task_ID
 ///
-Item_ID Interface::Get_EIR__TimeSeriesCountManager__ID_Maximal ( ){
+const Item_ID Interface::Get_EIR__TimeSeriesCountManager__ID_Maximal ( ) const{
     return MA->TSM_input.size();
 }
-Part_ID Interface::Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID ID_vpar ){
+const Part_ID Interface::Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].Part_ID;
 }
-std::string Interface::Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID ID_vpar){
+const std::string Interface::Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].Part_Memo_ID;
 }
-bool Interface::Get_EIR__TimeSeriesCountManager__Exists ( Item_ID ID_vpar ){
+const bool Interface::Get_EIR__TimeSeriesCountManager__Exists ( Item_ID ID_vpar ) const{
     return true;
 }
-double Interface::Get_EIR__TimeSeriesCountManager__StartTime ( Item_ID ID_vpar ){
+const double Interface::Get_EIR__TimeSeriesCountManager__StartTime ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].StartTime;
 }
-double Interface::Get_EIR__TimeSeriesCountManager__StopTime ( Item_ID ID_vpar ){
+const double Interface::Get_EIR__TimeSeriesCountManager__StopTime ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].EndTime;
 }
-size_t Interface::Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID ID_vpar){
+const size_t Interface::Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].TS_type;
 }
-double Interface::Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID ID_vpar){
+const double Interface::Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].ReportingTime_Interval;
 }
-std::string Interface::Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID ID_vpar ){
+const std::string Interface::Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].Record_Counts_When_Crossing_Times;
 }
 
-std::string Interface::Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID ID_vpar ){
+const std::string Interface::Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].Record_Times_When_Crossing_Counts;
 }
-double Interface::Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID ID_vpar ){
+const double Interface::Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].LowerLimit_Value;
 }
-double Interface::Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID ID_vpar ){
+const double Interface::Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].UpperLimit_Value;
 }
-size_t Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID ID_vpar ){
+const size_t Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].ChangesExceeding_Measure;
 }
-double Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID ID_vpar ){
+const double Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].ChangesExceeding_Limit_1;
 }
-double Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID ID_vpar ){
+const double Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].ChangesExceeding_Limit_2;
 }
 ////////////////////////////////////////////////////////////////////////////////

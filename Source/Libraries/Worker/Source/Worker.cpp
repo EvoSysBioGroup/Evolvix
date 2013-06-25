@@ -57,8 +57,8 @@ void Worker::Initialize(Interface &InterData_rpar) {
         if ( !Interface_Worker->Get_EIR__Task__Exists( External_Index_Task_ID )){ /*throw exception*/}
         switch(Interface_Worker->Get_EIR__Task__Model_Analyzer_ID()){
             case 0:
-//                if(!Interface_Worker->Get_EIR__SSA_SDM_Task__Exists(External_Index_Task_ID)){/*throw exception*/}
-//                Analyzer.push_back(new SSA_SDM);
+ //               if(!Interface_Worker->Get_EIR__SSA_SDM_Task__Exists(External_Index_Task_ID)){/*throw exception*/}
+ //               Analyzer.push_back(new SSA_SDM);
                 ;
             case 1:
                 if(!Interface_Worker->Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
@@ -67,8 +67,8 @@ void Worker::Initialize(Interface &InterData_rpar) {
             
         }
         TSM.push_back(TimeSeries_Counts_Manager());
-        TSM.back().Initialize(Interface_Worker);
-        Analyzer.back()->Initialize(Interface_Worker);
+        TSM.back().Initialize(InterData_rpar);
+        Analyzer.back()->Initialize(InterData_rpar);
         External_Index_Task_ID++;
         Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);
     }

@@ -40,7 +40,7 @@ class Model_Analyzer {
          may not necessarily be called if any errors arise.
          @sa Model_Analyzer::Finalize()
          */
-        virtual void Initialize(Interface*) = 0;
+        virtual void Initialize(const Interface&) = 0;
     
         /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to
          pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After

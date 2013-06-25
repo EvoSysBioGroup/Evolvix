@@ -14,14 +14,6 @@ set(Evolvix_Headers_Dir "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers")
 set(Model_Analyzer_Header "${Evolvix_Headers_Dir}/Model_Analyzer/Mock_Model_Analyzer.hpp")
 file(GLOB DAE_IDAS_Dense_Headers "${Evolvix_Headers_Dir}/Model_Analyzer/DAE_IDAS_Dense/*.hpp")
 
-#Include all the headers
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
-
-
-
 #Gather all the .cpp files for the DAE_IDAS_Dense Library
 file(GLOB DAE_IDAS_Dense_CPP_FILES "./*.cpp")
 

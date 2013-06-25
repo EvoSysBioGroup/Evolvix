@@ -70,7 +70,8 @@
 
 #include <boost/cstdint.hpp>
 #include <climits>
-#include <cstdint>            ///< @todo Either remove this after upgrading boost or make this portable as described above
+#include <tr1/cstdint>
+///< @todo Either remove this after upgrading boost or make this portable as described above
 
 namespace Evolvix
 {
@@ -93,28 +94,28 @@ namespace Evolvix
     const   std::size_t Item_ID_Max_Size = SIZE_MAX;
     
     // The actual implementation of the Item_ID for each Category.
-    typedef ItemID Action_ID;                               ///< ID for Action items
+    typedef Item_ID Action_ID;                               ///< ID for Action items
     const   std::size_t Action_ID_Max_Size = SIZE_MAX;      ///< Maximum possible size for Action_ID
 
-    typedef ItemID Part_ID;                                 ///< ID for Part items
+    typedef Item_ID Part_ID;                                 ///< ID for Part items
     const   std::size_t Part_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Part_ID
 
-    typedef ItemID Model_ID;                                ///< ID for Model items
+    typedef Item_ID Model_ID;                                ///< ID for Model items
     const   std::size_t Model_ID_Max_Size = SIZE_MAX;       ///< Maximum possible size for Model_ID
 
-    typedef ItemID Query_ID;                                ///< ID for Query items
+    typedef Item_ID Query_ID;                                ///< ID for Query items
     const   std::size_t Query_ID_Max_Size = SIZE_MAX;       ///< Maximum possible size for Query_ID
 
-    typedef ItemID Task_ID;                                 ///< ID for Task items
+    typedef Item_ID Task_ID;                                 ///< ID for Task items
     const   std::size_t Task_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Task_ID
 
-    typedef ItemID Rule_ID;                                 ///< ID for Rule items
+    typedef Item_ID Rule_ID;                                 ///< ID for Rule items
     const   std::size_t Rule_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Rule_ID
     
-    typedef ItemID TimeSeries_ID;                           ///< ID for TimeSeries items
+    typedef Item_ID TimeSeries_ID;                           ///< ID for TimeSeries items
     const   std::size_t TimeSeries_ID_Max_Size = SIZE_MAX;  ///< Maximum possible size for TimeSeries_ID
     
-    typedef ItemID Simulation_ID;                           ///< ID for Simulation items
+    typedef Item_ID Simulation_ID;                           ///< ID for Simulation items
     const   std::size_t Simulation_ID_Max_Size = SIZE_MAX;  ///< Maximum possible size for Simulation_ID
     
     
@@ -172,8 +173,8 @@ namespace Evolvix
     // Pointer types
     //
 
-    typedef std::intptr_t         intptr;  ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
-    typedef std::uintptr_t        uintptr; ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
+    typedef std::tr1::intptr_t         intptr;  ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
+    typedef std::tr1::uintptr_t        uintptr; ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
 
     //
     // More pointer types that we should use, but that will not be redefined.  (I'm pretty sure these are Windows safe, but I'm not 100% sure if these are in the global namespace or in std on Windows)

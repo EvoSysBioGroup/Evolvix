@@ -42,7 +42,7 @@
 #ifndef SSA_SDM_Test_SDM_Simulator_hpp
 #define SSA_SDM_Test_SDM_Simulator_hpp
 
-#include "Evolvix_Headers/Model_Analyzer/Mock_Model_Analyzer.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"

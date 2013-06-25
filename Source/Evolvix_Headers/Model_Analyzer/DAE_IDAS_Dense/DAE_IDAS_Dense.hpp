@@ -84,7 +84,7 @@
         virtual ~DAE_IDAS_Dense();
         
         /** Temporal Solution for Initializing the Solver */
-        virtual void Initialize( Interface* Input_rpar);
+        virtual void Initialize(const Interface &Input_rpar);
             
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     arries out the recursive steps to compute the counts for every part
