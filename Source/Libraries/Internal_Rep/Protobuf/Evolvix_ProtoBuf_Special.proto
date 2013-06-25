@@ -1,7 +1,7 @@
 
 
 
-// Purpose of file: Define all  datastructures special to the various Categories
+// Purpose of file: Define all datastructures special to the various Categories
 
 
 
@@ -9,52 +9,342 @@
 //  The following line determines the namespace.  
 package Evolvix.Internal_Rep.ProtocolBuffers;
 
-//  No imports needed for the Basics file, which will be imported by all other files.
+// Imported files
+import "Evolvix_ProtoBuf_Basic.proto";
+import "Evolvix_ProtoBuf_General.proto";
 
 
 
 
-
-
-message ParseLocation {  
-    optional int64      File_ID             = 1;    //  
-    optional int64      LineNumber          = 2;    //   
-    optional int64      StartPosition       = 3;    //   
+/////////////////////////// Category specific section composition ////////////////////// 
+ 
+message Model_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    // redesign these later
+    optional string               Model_Type                    = 1;    //  
+    optional string               Model_Definition_Error        = 2;    //  
 }
  
+message Query_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    // redesign these later
+    optional string               Query_Type                    = 1;    //  
+    optional string               Query_Definition_Error        = 2;    //  
+}
+ 
+message Task_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    // redesign these later
+    optional string               Task_Type                    = 1;    //  
+    optional string               Task_Definition_Error        = 2;    //  
+}
 
 
 
-message ItemCategory {  
 
-    enum ItemCategory_Enum {                    // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection
-		    Model           = 1	;	
-    		Query           = 2	;	
-    		Task            = 3	;
-    		Action          = 4	;	
-    		Part            = 5	;	
-    		Rate            = 6	;	
-    		TimeSeries      = 7	;	
-    		Simulation      = 8	;	
-    		//  Variable    = 9	;	
- 	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
-    }
+
+message Part_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    optional Part_Is_Section_Fields             Is                      = 1;    //  
+    optional Part_Does_Section_Fields           Does                    = 3;    //  
+}
+message Part_Is_Section_Fields {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    // redesign these later
+    optional string               Part_Type                    = 1;    //  
+    optional string               Part_Definition_Error        = 2;    //  
+}
+message Part_Does_Section_Fields {  
+    optional Field_Part_Population              Population              = 1;    //  
+}
+
+
+
+
+
+message Action_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    optional Action_Is_Section_Fields           Is                      = 1;    //  
+    optional Action_Does_Section_Fields         Does                    = 3;    //  
+}
+message Action_Is_Section_Fields {  
+    // redesign these later
+    optional bool                               Action_Is_Reversible    = 1;    //  need to rewrite later
+}
+message Action_Does_Section_Fields {  
+
+    // the following details are only valid for actions in Continuous Time Markov Chains
+    // which means they are characterized by exponential waiting times between instances 
+    // at which this action occurs. Other types of actions require different fields to store data.
+    // The information is stored twice in case Forward and Backward reactions are specified in Evolvix.    
+    optional Field_Action_PartTransformation_ExponentialWaitingTime           PartTransformation_ExponentialWaitingTime_Forward       = 1;    //  
+    optional Field_Action_PartTransformation_ExponentialWaitingTime           PartTransformation_ExponentialWaitingTime_Backward      = 2;    //  
     
-    optional ItemCategory_Enum Value    = 1 [default = OneBeforeFirstValidEntry_eni];
 }
+
+
+
+message Rate_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    optional Rate_Is_Section_Fields         Is                  = 1;    //  
+    optional Rate_Does_Section_Fields       Does                = 3;    //  
+}
+message Rate_Is_Section_Fields {  
+    // redesign these later
+    optional string               Rate_Type                    = 1;    //  
+    optional string               Rate_Definition_Error        = 2;    //  
+}
+message Rate_Does_Section_Fields {  
+
+    optional Field_Rate_Equation_ExponentialWaitingTime   Equation_ExponentialWaitingTime   = 1;  //
+
+}
+
+
+
  
 
 
+
+message  TimeSeries_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    optional  TimeSeries_Is_Section_Fields          Is              = 1;    //  
+    optional  TimeSeries_Does_Section_Fields        Does            = 3;    //  
+}
+message  TimeSeries_Is_Section_Fields {  
+    // redesign these later
+    optional string                 TimeSeries_Type                 = 1;    //  
+    optional string                 TimeSeries_Definition_Error     = 2;    //  
+}
+message  TimeSeries_Does_Section_Fields {  
+    optional Field_TimeSeries_Count_Details                    Count_Details         = 1;    //  
 }
 
-//  More details can be found here:
-//  https://developers.google.com/protocol-buffers/docs/proto
-//  There is a lot of very helpful info here with a lot of relavent examples
 
-//  Jump to the types protocol buffers supports:
-//  https://developers.google.com/protocol-buffers/docs/proto#scalar
 
-//  Short style guide:
-//  https://developers.google.com/protocol-buffers/docs/style
+message Simulation_Sections {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    optional Simulation_Is_Section_Fields           Is              = 1;    //  
+    optional Simulation_Does_Section_Fields         Does            = 3;    //  
+}
+message Simulation_Is_Section_Fields {  
+    // redesign these later
+    optional string                 Simulation_Type                 = 1;    //  
+    optional string                 Simulation_Definition_Error     = 2;    //  
+    
+    // Fields to stay
+    optional Field_Simulation_Details_SSA_SDM                   Details_SSA_SDM                 = 3;    //  
+    optional Field_Simulation_Details_DAE_IDAS_dense            Details_DAE_IDAS_dense          = 4;    //  
+}
+message Simulation_Does_Section_Fields {  
+    optional Number_Source          Time_Duration_Maxmum_Source     = 1;    //  
+    optional double                 Time_Duration_Maxmum            = 2;    //  
+    
+    optional Number_Source          Time_Start_Source              = 3;    //  
+    optional double                 Time_Start                      = 4;    //  
+    
+    optional Number_Source          Time_Stop_Source                = 5;    //  
+    optional double                 Time_Stop                       = 6;    //  
+}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/////////////////////////// Category specific Field definitions ////////////////////// 
+
+
+
+    // describes the identity of the population associated with this part
+    message Field_Part_Population {
+
+        
+        String_Source       PopulationType_Source  = 1; 
+        
+        enum PopulationType_Enum {                      // Hardcoded complete list of all types of populations
+            OneBeforeFirstValidEntry_eni    = 0  ;      // Loop start + invalid selection
+                NoPopulation                = 1	;	
+                Population_Unspecified      = 2	;	    // can be applied to anything without warning (i.e. 
+                Macro_CountODE              = 3	;	
+                Meso_CountFlex              = 4	;
+                Meso_CountNormal            = 5	;	
+                Meso_CountPoisson           = 6	;	
+                Meso_CountExact             = 7	;	
+                Micro_IndividualBased       = 8	;	
+            OneAfterLastValidEntry_eni      = 9  ;      // adjust ONLY this if values are added.   
+            
+            
+            //      Default= 0 = Invalid Section => Force setting of default by syntactic elements.
+            //      Possible Values: Do not overwrite old values! Only assign new ones!
+            //                        // See other posters for the implications of this choice.
+            //                        // The first and last entry enable automated loops to easily find
+            //                        // various types of e.g. missing values.
+            //              OneBeforeFirstValidEntry_eni = 0   	// Loop start + invalid selection
+            //          Evolvix Keyword = EnumEntry		Meaning: Compute counts using
+            //              NoPop	NoPopulation = 1 	    // nothing as no population exists
+            //              Macro	Macro_CountODE = 1		// ODE solvers
+            //              Flex	Meso_CountFlex = 2		// Harris Flex ODE…SSA method
+            //              Normal	Meso_CountNormal = 3	// Langevin Normal Approx.
+            //              Poisson	Meso_CountPoisson = 4	// Midpoint leap Poisson Approx
+            //              Meso	Meso_CountExact = 5		// Exact SSA equivalent algorithm
+            //              Micro	Micro_IndividualBased = 6	// Exact individual based simulation
+            //          OneAfterLastValidEntry_eni = 7    // adjust ONLY this if values are added. 
+            //              // Todo: Find better keywords??
+            //      // This selector fixes which algorithm is used to simulate the population.
+            //      // => pay the cost of choice in Flex only, if the user wants that.
+            
+        }
+        
+        optional PopulationType_Enum         PopulationType     = 2 [default = OneBeforeFirstValidEntry_eni];
+
+
+
+        optional Number_Source               Count_Initial_Population_Source   = 1; 
+        optional double                      Count_Initial_Population          = 1; 
+
+        optional ErrorTolerance_Source       Count_ErrorTolerance_Source   = 1; 
+        optional ErrorTolerance              Count_ErrorTolerance          = 1; 
+
+        optional ErrorTolerance_Source       LazyUpdate_ErrorTolerance_Source   = 1; 
+        optional ErrorTolerance              LazyUpdate_ErrorTolerance          = 1; 
+
+
+        // Record the contribution of each action that matters to changes in this part. These are the elementary building blocks of ODEs
+        // ODEs will be the sum of these contributions.
+        message Part_Count_Change_Rate_CausedBy_Action {
+            
+            // reference to action ID and give equation for rate of change and for size of change (stoichimetry) + type of change (sign)
+            
+            Item_ID     Action_Causing_Change = 1 ;  // which action causes this change: give a reference                   (TODO: add MemoID?)
+            Item_ID     Rate_Equation_Type_Causing_Change = 2;  // which Type of Rate Equation causes this change: give a reference (e.g. differentiate Mass action from Michaelis menten ...)  
+            
+            double      Change_Sign = 3 ; // direction of change: -1 = consuming; +1 = producing; all others are invalid.    TODO could be bool or int or better enum; 
+            double      Change_Size = 4 ; // size of change when it occurs; equivalent to stoichiometry, but is not bound to integers in case of DAEs and ODEs; sign is determined by Change_Sign;
+            string      Change_Frequency_Equation_Fragement = 5 ;   // The instantiated equation of the rate at which the Action occurs to change Part counts by the Change Size.
+        
+            string      Change_Total_Equation_Fragement = 6 ;  // This is the building block that includes all pieces of the equation: sign, size and frequency.
+        
+        } end Part_Count_Change_Rate_CausedBy_Action
+        repeated Part_Count_Change_Rate_CausedBy_Action             Count_Change_Rate_CausedBy_Action_Compiled           = 1;    // for compiling directly
+        
+        // compile the individual action contributions in the containers above into usable equations
+        optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_ODE  = 1 ;
+        optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_DAE  = 1 ;
+        optional string                         Part_Count_Change_Rate_Total_Compiled_Latex_ODE  = 1 ;
+        optional string                         Part_Count_Change_Rate_Total_Compiled_Latex_DAE  = 1 ;
+
+
+
+        // Actions depending on this part...
+        repeated Part_Affects_Action_Rate           Action_Consuming = 5;  // This action consumes this part   Part_Consumed_Source
+        repeated Part_Affects_Action_Rate           Action_Modifying = 5;  // Part_RateModifying_Source
+        repeated Part_Affects_Action_Rate           Action_Inhibiting = 5;  // Part_RateDecreasing_Source
+        repeated Part_Affects_Action_Rate           Action_Stimulating = 5;  // Part_RateIncreasing_Source
+        
+        
+        // Actions affecting on this part...
+        repeated Part_IsAffectedBy_Action_Rate           Action_Producing = 5;  // This action produces this part
+        
+
+
+        // TODO later:  Specify Copy mode for Population field...
+
+        // TODO later:    repeated Part_Count_Change_Rate_CausedBy_Action_Source      Count_Change_Rate_CausedBy_Action_Source    = 1;    // for recording directly in Evolvix Parts
+
+
+    } // end Field_Part_Population
+
+
+
+
+
+
+
+
+
+
+    // the following details are only valid for actions in Continuous Time Markov Chains
+    // which means they are characterized by exponential waiting times between instances 
+    // at which this action occurs. Other types of actions require different fields to store data.
+    message Field_Action_PartTransformation_ExponentialWaitingTime {
+    
+        optional String_Source                      Rate_Equation_Name_Source   = 1;    //  
+        optional Item_ID                            Rate_Equation_Current_ID    = 2;    //  
+        optional Item_ID                            Rate_Equation_FinalID       = 3;    //  
+        optional MemoID                             Rate_Equation_MemoID        = 4;    //  
+        
+        message Action_Rate_Equation_Input {
+        
+            optional String_Source                  Type_Source         = 1;    //  Type    of the Rate input parameter known to the Action
+            optional String_Source                  Content_Source      = 2;    //  Content of the Rate input parameter known to the Action
+        
+        }
+        repeated Action_Rate_Equation_Input         Rate_Equation_Input     = 5;   //  define all Rate input parameters, including roles of enzymes
+        
+        
+        // List of all Parts that participate in the Action
+        // Design choice:
+        //      a. go with one global list, where the type of interaction is stored as enum in the basic structure
+        //         Example:    Action_Part_Participating_Source    Part_Participating_Source;
+        //      b. give separate lists for each type of interaction. This is more explicit and requires more code to loop over everything.
+        //         However, it avoids the need to check an enum when accessing a certain type of part. 
+        // Decision: Here we choose option (b) to make types of parts more explicit and avoid the need to check enums.
+        repeated Action_Part_Affected_Source        Part_Consumed_Source        = 6;    //   
+        repeated Action_Part_Affected_Source        Part_Produced_Source        = 7;    //   
+        repeated Action_Part_Modifying_Source       Part_RateModifying_Source   = 8;    //   
+        repeated Action_Part_Modifying_Source       Part_RateIncreasing_Source  = 9;    //   
+        repeated Action_Part_Modifying_Source       Part_RateDecreasing_Source  = 10;   //  
+        
+    
+    } // end message Field_Action_PartTransformation_ExponentialWaitingTime
+
+
+
+
+
+
+
+
+
+
+define: 
+
+Action_Part_Affected_Source
+Action_Part_Modifying_Source
+
+
+
+
+
+    optional Field_Rate_Equation_ExponentialWaitingTime   Equation_ExponentialWaitingTime   = 1;  //
+    optional Field_TimeSeries_Count_Details                    Count_Details         = 1;    //  
+    optional Field_Simulation_Details_SSA_SDM                   Details_SSA_SDM                 = 3;    //  
+    optional Field_Simulation_Details_DAE_IDAS_dense            Details_DAE_IDAS_dense          = 4;    //  
