@@ -196,7 +196,7 @@ function Get_User_Option_For_CMake_Generator() {
 
 	#Ask the user what kind of CMake output they would like (e.g. Xcode projects or makefiles)
 	printf "%b" "\nThese are the choices for the final CMake output:\n\n"
-	cmake >> "${EVOLVIX_CMAKE_TERMINAL}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to display the possible CMake generators.  Make sure CMake is installed and the directory containing the CMake binary is in the PATH variable.  Installing the 'command line links' during the Cmake installation should fix this problem." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+	cmake > "${EVOLVIX_CMAKE_TERMINAL}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to display the possible CMake generators.  Make sure CMake is installed and the directory containing the CMake binary is in the PATH variable.  Installing the 'command line links' during the Cmake installation should fix this problem." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 	User_Input_Is_Validated=false
 	
 	while [ $User_Input_Is_Validated == false ];
@@ -306,7 +306,7 @@ function Check_Boost_Test() {
 
         mkdir -p "${Boost_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to make the directory ${Boost_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        Boost_Run_Command="${Boost_Directory}/b2 --build-dir=${EVOLVIX_BUILD_DEPS_DIR} link=static"
+        Boost_Run_Command="${Boost_Directory}/b2 install --prefix=${Boost_Build_Dir} --build-dir=${EVOLVIX_BUILD_DEPS_DIR} link=static"
 
 		#the default build type is debug, so if Build_Type is not defined then we go with debug
 		if [ "$Build_Type" == "Release" ]; then
@@ -445,9 +445,9 @@ function Check_IDAS(){
 
         cd "${IDAS_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the IDAS build directory in ${IDAS_Current_Version_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        "${IDAS_Current_Version_Dir}/configure" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${IDAS_Current_Version_Dir}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        "${IDAS_Current_Version_Dir}/configure" "--prefix=${IDAS_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${IDAS_Current_Version_Dir}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${IDAS_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        make install 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make install in ${IDAS_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         Print_Section_Divider
     fi
@@ -468,7 +468,7 @@ function Run_CMake() {
 	
 	#already made the right directories and made sure that they exist
 
-#: <<'#COMMENT_INTERFACE'
+: <<'#COMMENT_INTERFACE'
     #Run CMake for Interface
     printf "%b" "\nRunning CMake for Interface...\n"
     cd "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Interface"

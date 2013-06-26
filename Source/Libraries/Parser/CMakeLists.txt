@@ -17,7 +17,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 #######
 #include all of the headers
 # include the main include files as well
-include_directories ("${ROOT_DIR}/Source/")
+include_directories ("${ROOT_DIR}/Source/Evolvix_Headers/")
 
 # Make sure the compiler can find include files from the ANTLR Cpp library  
 include_directories ("${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/") 
