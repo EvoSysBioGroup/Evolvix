@@ -16,6 +16,8 @@ file(GLOB DAE_IDAS_Dense_Headers "${Evolvix_Headers_Dir}/Model_Analyzer/DAE_IDAS
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 
 #Gather all the .cpp files for the DAE_IDAS_Dense Library

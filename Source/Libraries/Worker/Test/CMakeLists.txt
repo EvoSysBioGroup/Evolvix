@@ -17,7 +17,6 @@ add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Worker/Source" "${CMAK
 target_link_libraries(Worker_Tests Worker_Library)
 
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")
 
 find_package(Boost COMPONENTS Unit_Test REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
@@ -25,3 +24,7 @@ target_link_libraries(Worker_Tests ${BOOST_UNIT_TEST_LIBRARY})
 
 find_package(muParser REQUIRED)
 include_directories(${MUPARSER_INCLUDE_DIR})
+
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")

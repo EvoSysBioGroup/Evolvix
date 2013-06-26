@@ -5,26 +5,18 @@
 
 
 
-
-//  The following line determines the namespace.  
-package Evolvix.Internal_Rep.ProtocolBuffers;
+/*
+//  The following line determines the namespace.
+package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
 import "Evolvix_ProtoBuf_Basic.proto";
-
-
-
-
-
 
 message ParseLocation {  
     optional int64      File_ID             = 1;    //  
     optional int64      LineNumber          = 2;    //   
     optional int64      StartPosition       = 3;    //   
 }
- 
-
-
 
 message ItemCategory {  
 
@@ -46,9 +38,6 @@ message ItemCategory {
 }
  
 
-
-}
-
 //  More details can be found here:
 //  https://developers.google.com/protocol-buffers/docs/proto
 //  There is a lot of very helpful info here with a lot of relavent examples
@@ -59,3 +48,4 @@ message ItemCategory {
 //  Short style guide:
 //  https://developers.google.com/protocol-buffers/docs/style
 
+*/

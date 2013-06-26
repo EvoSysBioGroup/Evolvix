@@ -55,6 +55,11 @@
 #include <string>
 #include <vector>
 
+#include "Evolvix_ProtoBuf_Basic.pb.h"
+#include "Evolvix_ProtoBuf_Full.pb.h"
+#include "Evolvix_ProtoBuf_General.pb.h"
+#include "Evolvix_ProtoBuf_Special.pb.h"
+
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 #include "Evolvix_Headers/Types.hpp"

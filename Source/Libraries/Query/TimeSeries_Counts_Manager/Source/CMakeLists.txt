@@ -9,6 +9,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 #Include all the headers
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("${ROOT_DIR}/Source/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 
 #Gather all the header files for the TSM library
 file(GLOB TSM_Headers "${ROOT_DIR}/Source/Evolvix_Headers/Query/TimeSeries_Counts_Manager/*.hpp")
@@ -25,3 +27,4 @@ add_library(TSM_Library STATIC ${TSM_Headers}
 #	${Model_Analyzer_Header} 
 #	${Interface_Header}
 	${TSM_CPP_FIles})
+	
