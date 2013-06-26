@@ -15,7 +15,9 @@ file(GLOB DAE_IDAS_Dense_Headers "${Evolvix_Headers_Dir}/Model_Analyzer/DAE_IDAS
 #Include all the headers
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/include")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 
 #Gather all the .cpp files for the DAE_IDAS_Dense Library
@@ -27,8 +29,8 @@ add_library(DAE_IDAS_Dense_Library STATIC
 	${Model_Header} 
 	${DAE_IDAS_Dense_CPP_FILES})
 	
-target_link_libraries(DAE_IDAS_Dense_Library "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/lib/libsundials_idas.a")
-target_link_libraries(DAE_IDAS_Dense_Library "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/lib/libsundials_nvecserial.a")
+target_link_libraries(DAE_IDAS_Dense_Library "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/lib/libsundials_idas.a")
+target_link_libraries(DAE_IDAS_Dense_Library "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/lib/libsundials_nvecserial.a")
 target_link_libraries(DAE_IDAS_Dense_Library ${MUPARSER_LIBRARY})
 
 find_package(muParser REQUIRED)

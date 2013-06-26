@@ -11,7 +11,7 @@ project(DAE_IDAS_Dense)
 #Include all the headers
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
 include_directories("${ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
-include_directories("${ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/include")
 include_directories("${ROOT_DIR}/Source/")
 
 add_subdirectory("${ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "${ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Library")

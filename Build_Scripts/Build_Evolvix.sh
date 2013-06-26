@@ -42,11 +42,14 @@ EVOLVIX_SOURCE_DEPS_DIR="${EVOLVIX_SOURCE_DIR}/Dependencies"
 
 
 # Build Dirs
-EVOLVIX_ROOT_BUILD_DIR="${EVOLVIX_ROOT_DIR}/Build"
-EVOLVIX_BUILD_LIB_DIR="${EVOLVIX_ROOT_BUILD_DIR}/Libraries"
-EVOLVIX_BUILD_DEPS_DIR="${EVOLVIX_ROOT_BUILD_DIR}/Dependencies"
-EVOLVIX_BUILD_ERROR_LOG="${EVOLVIX_ROOT_BUILD_DIR}/Error_Log.txt"
-EVOLVIX_DOCUMENTATION="${EVOLVIX_ROOT_BUILD_DIR}/Documentation"
+EVOLVIX_BUILD_ROOT_DIR="${EVOLVIX_ROOT_DIR}/Build"
+EVOLVIX_BUILD_LIB_DIR="${EVOLVIX_BUILD_ROOT_DIR}/Libraries"
+EVOLVIX_BUILD_DEPS_DIR="${EVOLVIX_BUILD_ROOT_DIR}/Dependencies"
+EVOLVIX_BUILD_ERROR_LOG="${EVOLVIX_BUILD_ROOT_DIR}/Error_Log.txt"
+
+EVOLVIX_DOCUMENTATION="${EVOLVIX_BUILD_ROOT_DIR}/Documentation"
+
+EVOLVIX_BUILD_WORKERS_DIR="${EVOLVIX_BUILD_ROOT_DIR}/Worker"
 
 #used by the CMake files
 export EVOLVIX_ROOT_DIR=${EVOLVIX_ROOT_DIR}
@@ -129,9 +132,9 @@ function Generate_Documentation() {
 #################################################################################
 
 Make_Build_Folders() {
-	mkdir -p "$EVOLVIX_ROOT_BUILD_DIR" || { Display_Fatal_Error_Message "\n\nUnable to create the directory '${EVOLVIX_ROOT_BUILD_DIR}'." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+	mkdir -p "$EVOLVIX_BUILD_ROOT_DIR" || { Display_Fatal_Error_Message "\n\nUnable to create the directory '${EVOLVIX_BUILD_ROOT_DIR}'." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-	cd "$EVOLVIX_ROOT_BUILD_DIR"
+	cd "$EVOLVIX_BUILD_ROOT_DIR"
 	
 	{
         mkdir -p "${EVOLVIX_BUILD_DEPS_DIR}"
@@ -148,10 +151,8 @@ Make_Build_Folders() {
 		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Tool
 		
 		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Transformer
-		
-		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Worker
 
-	} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the directory structure in the build folder located at ${EVOLVIX_ROOT_BUILD_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+	} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the directory structure in the build folder located at ${EVOLVIX_BUILD_ROOT_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 }
 
 
@@ -192,7 +193,7 @@ function Get_User_Option_For_Cleaning() {
 
 function Get_User_Option_For_CMake_Generator() {
 
-    EVOLVIX_CMAKE_TERMINAL="${EVOLVIX_ROOT_BUILD_DIR}/CMakeTerminalOutput.txt"
+    EVOLVIX_CMAKE_TERMINAL="${EVOLVIX_BUILD_ROOT_DIR}/CMakeTerminalOutput.txt"
 
 	#Ask the user what kind of CMake output they would like (e.g. Xcode projects or makefiles)
 	printf "%b" "\nThese are the choices for the final CMake output:\n\n"
@@ -315,7 +316,7 @@ function Check_Boost_Test() {
 			${Boost_Run_Command} variant=debug
 		fi
 		
-		rm -rf ${Boost_Build_Dir}/bin.v2 ${Boost_Build_Dir}/include 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the directory ${Boost_Build_Dir}/bin.v2 after boost install." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+		rm -rf ${Boost_Build_Dir}/bin.v2 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the directory ${Boost_Build_Dir}/bin.v2 after boost install." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
 		Print_Section_Divider
 	fi
@@ -489,7 +490,7 @@ function Run_CMake() {
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_BUILD_ERROR_LOG"; }
 #COMMENT_DAE_IDAS
 
-#: <<'#COMMENT_PARSER'
+: <<'#COMMENT_PARSER'
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
  	cd "${EVOLVIX_BUILD_LIB_DIR}/Parser"
@@ -503,11 +504,19 @@ function Run_CMake() {
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Counts_Manager/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_TSM
 
+
 #: <<'#COMMENT_WORKER'
      #Run CMake for Worker
      printf "%b" "\nRunning CMake for Worker...\n"
-     cd "$EVOLVIX_ROOT_DIR"/Build/Libraries/Worker
-     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Worker/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+
+    local Worker_Build_Dir="${EVOLVIX_BUILD_ROOT_DIR}/Worker"
+
+     mkdir "${Worker_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Worker build directory ${Worker_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+     cd "${Worker_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to cd into ${Worker_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_DIR}/Worker/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run roperly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+
 #COMMENT_WORKER
 
 	Print_Section_Divider
@@ -570,8 +579,9 @@ function Clean_Build_Dirs() {
 
     if $Clean_Evolvix_Build_Dir; then
         #clean just the Evolvix build folders
-        rm -rf "${EVOLVIX_BUILD_LIB_DIR}" || Display_Non_Fatal_Error_Message "Could not delete the ${EVOLVIX_ROOT_BUILD_DIR}/Libraries folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
+        rm -rf "${EVOLVIX_BUILD_LIB_DIR}" || Display_Non_Fatal_Error_Message "Could not delete the ${EVOLVIX_BUILD_ROOT_DIR}/Libraries folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
         rm -rf "${EVOLVIX_DOCUMENTATION}" || Display_Non_Fatal_Error_Message "Could not delete the ${EVOLVIX_DOCUMENTATION} folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
+        rm -rf "${EVOLVIX_BUILD_WORKERS_DIR}" || Display_Non_Fatal_Error_Message "Could not delete the ${EVOLVIX_BUILD_WORKERS_DIR} folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
     fi
 
     if $Clean_Dependencies_Build_Dir; then
@@ -654,7 +664,7 @@ function Generate_Autogenerated_Code() {
 
 
 # Make sure the root build dir is created so we have someplace to store the logs
-mkdir -p "${EVOLVIX_ROOT_BUILD_DIR}" || { Display_Fatal_Error_Message "Could not create the Build folder.  This will prevent the script from working properly."; exit 1; }
+mkdir -p "${EVOLVIX_BUILD_ROOT_DIR}" || { Display_Fatal_Error_Message "Could not create the Build folder.  This will prevent the script from working properly."; exit 1; }
 
 # Clear out the error log
 printf "%s" "" > "${EVOLVIX_BUILD_ERROR_LOG}"

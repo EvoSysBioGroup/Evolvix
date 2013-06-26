@@ -21,6 +21,8 @@ add_library(SSA_SDM_Library STATIC
     ${SSA_SDM_CPP_Files})
 
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 
 find_package(Boost REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
