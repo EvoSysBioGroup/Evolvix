@@ -9,7 +9,8 @@
 //  The following line determines the namespace.  
 package Evolvix.Internal_Rep.ProtocolBuffers;
 
-//  No imports needed for the Basics file, which will be imported by all other files.
+// Imported files
+import "Evolvix_ProtoBuf_Basic.proto";
 
 
 
