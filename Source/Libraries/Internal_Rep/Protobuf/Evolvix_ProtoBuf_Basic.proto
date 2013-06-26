@@ -1,19 +1,7 @@
-
-
-
-
-
-
-
-
 //  The following line determines the namespace.  
-package Evolvix.Internal_Rep.ProtocolBuffers;
+package Evolvix.Internal_Rep.Protobuf;
 
 //  No imports needed for the Basics file, which will be imported by all other files.
-
-
-
-
 
 
 message ParseLocation {  
@@ -22,8 +10,6 @@ message ParseLocation {
     optional int64      StartPosition       = 3;    //   
 }
  
-
-
 
 message ItemCategory {  
 
@@ -72,53 +58,43 @@ message SectionType {
 message FieldCategory {  
 
     enum FieldCategory_Enum {                   // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;         // Loop start + invalid selection
-            Identity    = 1		
-            Info        = 2		
+        OneBeforeFirstValidEntry_eni = 0  ;         // Loop start + invalid selection
+            Identity    = 1  ;
+            Info        = 2  ;
     
-            Bool        = 3		
-            Enum        = 4		
-            Int32       = 5		
-            Int64       = 6		
-            Float64     = 7		
-            String      = 8		
-            Identifier  = 9		
+            Bool        = 3  ;		
+            Enum        = 4  ;		
+            Int32       = 5  ;		
+            Int64       = 6  ;		
+            Float64     = 7  ;		
+            String      = 8  ;		
+            Identifier  = 9  ;		
     
-            Algorithm       = 10		
-            Function        = 11		
-            Expression      = 12		
-            Equation        = 13		
-            Connector       = 14	
+            Algorithm       = 10  ;		
+            Function        = 11  ;		
+            Expression      = 12  ;		
+            Equation        = 13  ;		
+            Connector       = 14  ;	
         
-            FileReference               = 15		
-            ItemCopyDefinedHere         = 16		
-            ItemCopyDefinedElsewhere    = 17		
-            ItemReference               = 18		
+            FileReference               = 15  ;		
+            ItemCopyDefinedHere         = 16  ;		
+            ItemCopyDefinedElsewhere    = 17  ;		
+            ItemReference               = 18  ;		
     
-            PartTransformation          = 19		// Basic building block of Actions…
-            Population                  = 20		// Only in Part_Is_…
+            PartTransformation          = 19  ;		// Basic building block of Actions…
+            Population                  = 20  ;		// Only in Part_Is_…
  	    OneAfterLastValidEntry_eni = 21  ;      // adjust ONLY this if values are added.    
     }
     
     optional FieldCategory_Enum Value     = 1 [default = OneBeforeFirstValidEntry_eni];
 }
  
-
-
-
-
-
-
-
 message Expression_Source {  
     optional string         Value_Parsed        = 1;    //  
     optional string         Value               = 2;    //   
     optional ParseLocation  Value_ParseStart    = 3;    //   
     optional double         Value_Preview       = 4;    //   
 }
- 
-
-
 
 message ActionParticipation_Source  {  
     optional string         Value_Parsed        = 1;    //  
@@ -126,49 +102,69 @@ message ActionParticipation_Source  {
     optional ParseLocation  Value_ParseStart    = 3;    //   
     optional double         Value_Preview       = 4;    //   
 }
- 
 
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
+message Number_Source {
     optional string         Value_Parsed        = 1;    //  
     optional string         Value               = 2;    //   
     optional ParseLocation  Value_ParseStart    = 3;    //   
     optional double         Value_Preview       = 4;    //   
 }
 
+message String_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
 
+message ErrorTolerance_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
 
+message Identifier_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
 
+message InfoBlock_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
 
+message ErrorTolerance {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message Item_ID {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message MemoID {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message Item_Sections {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
 
 message RepeatedField_LikeAStruct { //  but still really just another message
     optional uint64     an_ID            = 1;    //  An id for this repeated field.  This probably doesn't make sense, but maybe depending on the context.
@@ -209,7 +205,7 @@ message Message1 {
 message CompoundMessage {
     optional int32      message1_int32_style_raw_checksum     = 1;
     optional Message1   message1                              = 2;
-    optional Imported   imported                              = 3;
+//  optional Imported   imported                              = 3;
 }
 
 //  More details can be found here:
