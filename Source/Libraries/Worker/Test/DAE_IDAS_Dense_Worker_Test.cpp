@@ -28,7 +28,6 @@ struct DAE_Fixture {
 
 BOOST_FIXTURE_TEST_SUITE(DAE_IDAS_Dense_Test_Suite, DAE_Fixture)
 
-
 BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     
     Absolute_Tolerance.push_back(1.0e-8);

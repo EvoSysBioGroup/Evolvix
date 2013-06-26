@@ -79,117 +79,117 @@ namespace Evolvix {
 ///  @sa        Get_EIR__XXX__YYY
 ///
 //   Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID );
-class Interface {
-public:
-    Mock_Internal_Rep* MA;
-    Interface();
-    virtual ~Interface();
+        class Interface {
+        public:
+            Mock_Internal_Rep* MA;
+            Interface();
+            virtual ~Interface();
 
-        Task_ID Current_Task;
-        void Link(Mock_Internal_Rep &Mock_rpar);
-        
-    ///////// Maybe the following commentaries should only be put in the implementation file...???
-    
-    ////////////////////////////////////////////////////////////////////////////////
-    /// Get all WorkUnit_Task that need to be done
-    /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
-    ///
-    void                Set_EIR__Task__Task_ID( const Task_ID );
-    Item_ID             Get_EIR__Task__ID_Maximal () const;
-    bool                Get_EIR__Task__Exists ( const Task_ID ) const;
-    int                 Get_EIR__Task__Model_Analyzer_ID () const;  // throws an exception if access out of bounds.
-    ////////////////////////////////////////////////////////////////////////////////
+                Task_ID Current_Task;
+                void Link(Mock_Internal_Rep &Mock_rpar);
+                
+            ///////// Maybe the following commentaries should only be put in the implementation file...???
+            
+            ////////////////////////////////////////////////////////////////////////////////
+            /// Get all WorkUnit_Task that need to be done
+            /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
+            ///
+            void                Set_EIR__Task__Task_ID( const Task_ID );
+            Item_ID             Get_EIR__Task__ID_Maximal () const;
+            bool                Get_EIR__Task__Exists ( const Task_ID ) const;
+            int                 Get_EIR__Task__Model_Analyzer_ID () const;  // throws an exception if access out of bounds.
+            ////////////////////////////////////////////////////////////////////////////////
 
-        
-        
-    ////////////////////////////////////////////////////////////////////////////////
-    /// DAE_IDAS_Dense and SSA_SDM Required Inputs
-    const double         Get_EIR__Time__Simulation_Start () const;  // throws an exception if access out of bounds.
-    const double         Get_EIR__Time__Simulation_Stop () const; // throws an exception if access out of bounds.
-    /// Get a list of all Parts for the Model_ID associated with this Task_ID
-    ///
-    const std::string    Get_EIR__Part__User_Index(Item_ID) const;
-    const Item_ID        Get_EIR__Part__ID_Maximal ( ) const;
-    const bool           Get_EIR__Part__Exists ( Item_ID ) const;
-    const std::string    Get_EIR__Part__Memo_ID ( Item_ID ) const;  // throws an exception if access out of bounds.
-    const double         Get_EIR__Part__Count_Initial ( Item_ID ) const;  // throws an exception if access out of bounds.
-    ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
-    ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
-    ////////////////////////////////////////////////////////////////////////////////
+                
+                
+            ////////////////////////////////////////////////////////////////////////////////
+            /// DAE_IDAS_Dense and SSA_SDM Required Inputs
+            const double         Get_EIR__Time__Simulation_Start () const;  // throws an exception if access out of bounds.
+            const double         Get_EIR__Time__Simulation_Stop () const; // throws an exception if access out of bounds.
+            /// Get a list of all Parts for the Model_ID associated with this Task_ID
+            ///
+            const std::string    Get_EIR__Part__User_Index(Item_ID) const;
+            const Item_ID        Get_EIR__Part__ID_Maximal ( ) const;
+            const bool           Get_EIR__Part__Exists ( Item_ID ) const;
+            const std::string    Get_EIR__Part__Memo_ID ( Item_ID ) const;  // throws an exception if access out of bounds.
+            const double         Get_EIR__Part__Count_Initial ( Item_ID ) const;  // throws an exception if access out of bounds.
+            ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
+            ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
+            ////////////////////////////////////////////////////////////////////////////////
 
-        
-        
-    ////////////////////////////////////////////////////////////////////////////////
-    /// DAE_IDAS_Dense Required Inputs
-    // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
-    // You need to check this, else an exception is thrown.
-    const bool          Get_EIR__DAE_IDAS_Dense_Task__Exists () const;  // i.e. the Task is indeed for this Analyzer
-    const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const;
-    const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const;
-    const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (Item_ID) const;
-    const Item_ID       Get_EIR__DAE_Equation__ID_Maximal () const;
-    const bool          Get_EIR__DAE_Equation__Exists (Item_ID) const;
-    const std::string   Get_EIR__DAE_Equation__MuParserString (Item_ID) const;  // throws an exception if access out of bounds.
-    ////////////////////////////////////////////////////////////////////////////////     
-    
-        
-    ////////////////////////////////////////////////////////////////////////////////
-    /// Get a list of all Timeseries for this Task_ID
-    ///
-    const Item_ID       Get_EIR__TimeSeriesCountManager__ID_Maximal( ) const;
-    const Part_ID       Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID) const;
-    const std::string   Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID) const;
-    const bool          Get_EIR__TimeSeriesCountManager__Exists ( Item_ID ) const;
-    const double        Get_EIR__TimeSeriesCountManager__Time_Start ( Item_ID ) const;  // throws an exception if access out of bounds. 
-    const double        Get_EIR__TimeSeriesCountManager__Time_Stop ( Item_ID ) const; // throws an exception if access out of bounds.
-    const size_t        Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID ) const;     // throws an exception if access out of bounds.
-    const double        Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID ) const;     // throws an exception if access out of bounds.
-    const std::string   Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID ) const;
-    const std::string   Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID ) const;
-    const double        Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID ) const;
-    const double        Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID ) const;
-    const size_t        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID ) const;
-    const double        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID ) const;
-    const double        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID ) const;
-    ////////////////////////////////////////////////////////////////////////////////
+                
+                
+            ////////////////////////////////////////////////////////////////////////////////
+            /// DAE_IDAS_Dense Required Inputs
+            // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
+            // You need to check this, else an exception is thrown.
+            const bool          Get_EIR__DAE_IDAS_Dense_Task__Exists () const;  // i.e. the Task is indeed for this Analyzer
+            const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const;
+            const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const;
+            const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (Item_ID) const;
+            const Item_ID       Get_EIR__DAE_Equation__ID_Maximal () const;
+            const bool          Get_EIR__DAE_Equation__Exists (Item_ID) const;
+            const std::string   Get_EIR__DAE_Equation__MuParserString (Item_ID) const;  // throws an exception if access out of bounds.
+            ////////////////////////////////////////////////////////////////////////////////     
+            
+                
+            ////////////////////////////////////////////////////////////////////////////////
+            /// Get a list of all Timeseries for this Task_ID
+            ///
+            const Item_ID       Get_EIR__TimeSeriesCountManager__ID_Maximal( ) const;
+            const Part_ID       Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID) const;
+            const std::string   Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID) const;
+            const bool          Get_EIR__TimeSeriesCountManager__Exists ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesCountManager__Time_Start ( Item_ID ) const;  // throws an exception if access out of bounds. 
+            const double        Get_EIR__TimeSeriesCountManager__Time_Stop ( Item_ID ) const; // throws an exception if access out of bounds.
+            const size_t        Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID ) const;     // throws an exception if access out of bounds.
+            const double        Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID ) const;     // throws an exception if access out of bounds.
+            const std::string   Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID ) const;
+            const std::string   Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID ) const;
+            const size_t        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID ) const;
+            ////////////////////////////////////////////////////////////////////////////////
 
 
-        
-    ////////////////////////////////////////////////////////////////////////////////
-    /// SSA_SDM Required Inputs
-    const bool                  Get_EIR__SSA_SDM_Task__Exists ( Task_ID ) const;
-    const double                Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ) const;   
-    const Item_ID               Get_EIR__Action__ID_Maximal() const;
-    const bool                  Get_EIR__Action__Exists ( Item_ID ) const;
-    const std::string           Get_EIR__Action__PropensityFunction_MuParserString( Item_ID ) const; 
-    const std::vector<Item_ID>  Get_EIR__Action__AffectedBy_Part__ID( Action_ID) const;
-    const bool                  Get_EIR__Action__AffectedBy_Part__Exists( Action_ID) const;
-    const std::string           Get_EIR__Action__AffectedBy_Part__Memo_ID( Action_ID, Part_ID) const;
-    const Item_ID               Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID) const;
-    const bool                  Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
-    const Item_ID               Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;
-    const double                Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction( Action_ID, Part_ID ) const;
-    ////////////////////////////////////////////////////////////////////////////////  
-    
-    /////////// add those at some later date....
-    //    
-    //    /// (later) get Event times + event actions
-    //returns:    event time + what parameters need to be changed at that time....
-    //    - Get_ExternalEvent_First_Item_ID( Task_ID )
-    //    - Get_ExternalEvent_Last_Item_ID( Task_ID )
-    //    - Get_ExternalEvent_Element( Item_ID  Task_ID )
-    //    
-    //    
-    //    /// (later) get parameter changes between runs
-    //returns:    Parameters_ID, MemorID, Initial value for this
-    //    - Get_Parameter_First_Item_ID( Task_ID )
-    //    - Get_Parameter_Last_Item_ID( Task_ID )
-    //    - Get_Parameter_Element( Item_ID  Task_ID )
-    //    
+                
+            ////////////////////////////////////////////////////////////////////////////////
+            /// SSA_SDM Required Inputs
+            const bool                  Get_EIR__SSA_SDM_Task__Exists ( Task_ID ) const;
+            const double                Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ) const;   
+            const Item_ID               Get_EIR__Action__ID_Maximal() const;
+            const bool                  Get_EIR__Action__Exists ( Item_ID ) const;
+            const std::string           Get_EIR__Action__PropensityFunction_MuParserString( Item_ID ) const; 
+            const std::vector<Item_ID>  Get_EIR__Action__AffectedBy_Part__ID( Action_ID) const;
+            const bool                  Get_EIR__Action__AffectedBy_Part__Exists( Action_ID) const;
+            const std::string           Get_EIR__Action__AffectedBy_Part__Memo_ID( Action_ID, Part_ID) const;
+            const Item_ID               Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID) const;
+            const bool                  Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
+            const Item_ID               Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;
+            const double                Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction( Action_ID, Part_ID ) const;
+            ////////////////////////////////////////////////////////////////////////////////  
+            
+            /////////// add those at some later date....
+            //    
+            //    /// (later) get Event times + event actions
+            //returns:    event time + what parameters need to be changed at that time....
+            //    - Get_ExternalEvent_First_Item_ID( Task_ID )
+            //    - Get_ExternalEvent_Last_Item_ID( Task_ID )
+            //    - Get_ExternalEvent_Element( Item_ID  Task_ID )
+            //    
+            //    
+            //    /// (later) get parameter changes between runs
+            //returns:    Parameters_ID, MemorID, Initial value for this
+            //    - Get_Parameter_First_Item_ID( Task_ID )
+            //    - Get_Parameter_Last_Item_ID( Task_ID )
+            //    - Get_Parameter_Element( Item_ID  Task_ID )
+            //    
 
-private:
-    
-};
+        private:
+            
+        };
 }}
 
 
