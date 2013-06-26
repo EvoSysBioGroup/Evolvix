@@ -53,14 +53,14 @@ EMA::DAE_IDAS_Dense::DAE_IDAS_Dense() {
 EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 }
 
-void EMA::DAE_IDAS_Dense::Initialize(const Interface& Input_rpar) {
+void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) {
 
     NumberOfParts = Input_rpar.Get_EIR__Part__ID_Maximal();
     AlgebraicVariables = N_VNew_Serial(NumberOfParts);
     DifferentialVariables = N_VNew_Serial(NumberOfParts);
     AlgebraicVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
     RelativeTolerance = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance();
-    Initial_Time = Input_rpar.Get_EIR__Time__Simulation_Start();
+    Time_Start = Input_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Input_rpar.Get_EIR__Time__Simulation_Stop();
     Step_Size = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize();
     
@@ -93,7 +93,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Interface& Input_rpar) {
     /* Call idaInit to initialize the integrator memory and specify the
      * user's right hand side function in y'=f(t,y), the inital time T0, and
      * the initial dependent variable vector y. */
-    ida_status= IDAInit(ida_mem, Function_Converted, Initial_Time, AlgebraicVariables, DifferentialVariables);
+    ida_status= IDAInit(ida_mem, Function_Converted, Time_Start, AlgebraicVariables, DifferentialVariables);
    
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
@@ -115,9 +115,9 @@ double EMA::DAE_IDAS_Dense::Get_Part_Count_PreviousTimeStep(const size_t Part_ID
     return Data_container(AlgebraicVariables_PreviousTimeStep, Part_ID_vpar+1);
 }
 
-void EMA::DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
+void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Counts_Manager& TSM_rpar){
     TSM_rpar.Model_ref = this;
-    Initial_Time += Step_Size;
+    Time_Start += Step_Size;
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
         
@@ -125,7 +125,7 @@ void EMA::DAE_IDAS_Dense::Start(TimeSeries_Counts_Manager& TSM_rpar){
             Data_container(AlgebraicVariables_PreviousTimeStep,i+1) = Data_container(AlgebraicVariables,i+1);
         }
     
-       ida_status= IDASolve(ida_mem, Initial_Time, &Time_Global_Current, AlgebraicVariables, DifferentialVariables, IDA_ONE_STEP);
+       ida_status= IDASolve(ida_mem, Time_Start, &Time_Global_Current, AlgebraicVariables, DifferentialVariables, IDA_ONE_STEP);
 
         TSM_rpar.Report_Requested_Counts(Time_Global_Current);
         
@@ -155,12 +155,12 @@ void EMA::DAE_IDAS_Dense::Set_Time_Stop(double){
     
 }
 
-double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Evolvix::Part_ID Part_ID_vpar, const double Count_Input_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Part_ID Part_ID_vpar, const double Count_Input_vpar) const {
     return Interpolate(Count_Input_vpar, Get_Part_Count_PreviousTimeStep(Part_ID_vpar), Get_Part_Count(Part_ID_vpar), 
             Time_Global_LastTimeStep, Time_Global_Current);
 }
  
-double EMA::DAE_IDAS_Dense::Get_Interpolated_Count(const Evolvix::Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Count(const Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
     return Interpolate(Time_Input_vpar, Time_Global_Current, Time_Global_LastTimeStep,
             Get_Part_Count(Part_ID_vpar), Get_Part_Count_PreviousTimeStep(Part_ID_vpar));
 }

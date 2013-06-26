@@ -84,13 +84,13 @@ namespace Model_Analyzer {
         virtual ~DAE_IDAS_Dense();
         
         /** Temporal Solution for Initializing the Solver */
-        virtual void Initialize(const Interface& Input_rpar);
+        virtual void Initialize(const Internal_Rep::Interface& Input_rpar);
             
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     arries out the recursive steps to compute the counts for every part
         ///  @details   The Time generated in each step is given to TimeSeries_Counts_Manager so further operations can be taken. Such operations vary from acquaring Counts of particular parts to Interpolating Counts or Time. This function stops when the solver reaches the Time_Stop specified by the user
         ///  @param TSM_rpar of type TimeSeries_Counts_Manager&
-        virtual void Start(TimeSeries_Counts_Manager& TSM_rpar);
+        virtual void Start(Query::TimeSeries_Counts_Manager& TSM_rpar);
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     called when Start() sees that PauseFlag has been set.
         ///  @details   The job of PrepareForPause() is to clean up and save and necessary states in order to allow a smooth transfer of control back to the function that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() left
@@ -148,14 +148,14 @@ namespace Model_Analyzer {
         ///  @param PartID_vpar of type size_t
         ///  @param Count_Input_vpar
         ///  @return    Interpolated Time
-        virtual double Get_Interpolated_Time( const Evolvix::Part_ID Part_ID_vpar, const double Count_Input_vpar) const;
+        virtual double Get_Interpolated_Time( const Part_ID Part_ID_vpar, const double Count_Input_vpar) const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief The Analyzer computes the Count for a respective Time
         ///  @param PartID_vpar
         ///  @param Time_Input_vpar
         ///  @return Interpolated Count
-        virtual double Get_Interpolated_Count( const Evolvix::Part_ID Part_ID_vpar, const double Time_Input_vpar) const;
+        virtual double Get_Interpolated_Count( const Part_ID Part_ID_vpar, const double Time_Input_vpar) const;
 
     private:    
         ////////////////////////////////////////////////////////////////////////////////
@@ -177,7 +177,7 @@ namespace Model_Analyzer {
         
         realtype RelativeTolerance; ///<Stores the user-specified Relative tolerance for the analysis.
         
-        realtype Initial_Time; ///<Stores the user-specified time to start the analysis
+        realtype Time_Start; ///<Stores the user-specified time to start the analysis
         
         realtype Time_Stop; ///<Stores the user-specified time to stop the analysis
 

@@ -41,31 +41,33 @@
 
 
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+namespace EIR = Evolvix::Internal_Rep;
+
 
 ////////////////////////////////////////////////////////////////////////////////
 /// Get all WorkUnit_Task that need to be done
-Interface::Interface() {
+EIR::Interface::Interface() {
 }
 
-Interface::~Interface(){
+EIR::Interface::~Interface(){
 }
 
-void Interface::Link(Mock_Internal_Rep &Mock_rpar) {
+void EIR::Interface::Link(Mock_Internal_Rep &Mock_rpar) {
     MA = &Mock_rpar;
 }
-void Interface::Set_EIR__Task__Task_ID(const Evolvix::Task_ID New_Task) {
+void EIR::Interface::Set_EIR__Task__Task_ID(const Task_ID New_Task) {
     Current_Task = New_Task;
 }
 
-Evolvix::Item_ID Interface::Get_EIR__Task__ID_Maximal () const {
+Evolvix::Item_ID EIR::Interface::Get_EIR__Task__ID_Maximal () const {
     return MA->Task_ID_Maximal;
 }
 
-bool Interface::Get_EIR__Task__Exists ( const Evolvix::Task_ID ) const {
+bool EIR::Interface::Get_EIR__Task__Exists ( const Task_ID ) const {
     return MA->Task_bool;
 }
 
-int Interface::Get_EIR__Task__Model_Analyzer_ID () const {
+int EIR::Interface::Get_EIR__Task__Model_Analyzer_ID () const {
     return MA->Model_Analyzer_ID;
 }
 
@@ -74,31 +76,25 @@ int Interface::Get_EIR__Task__Model_Analyzer_ID () const {
 
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense and SSA_SDM Required Inputs
-const double Interface::Get_EIR__Time__Simulation_Start () const{
-    return MA->Initial_Time;
+const double EIR::Interface::Get_EIR__Time__Simulation_Start () const{
+    return MA->Time_Start;
 }
-
-const double Interface::Get_EIR__Time__Simulation_Stop () const{
+const double EIR::Interface::Get_EIR__Time__Simulation_Stop () const{
     return MA->Time_Stop;
 }
-
-const std::string Interface::Get_EIR__Part__User_Index(Evolvix::Item_ID ID_vpar) const{
+const std::string EIR::Interface::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].Part_UserIndex;
 }
-
-const Evolvix::Item_ID Interface::Get_EIR__Part__ID_Maximal ( ) const{
+const Evolvix::Item_ID EIR::Interface::Get_EIR__Part__ID_Maximal ( ) const{
     return MA->NumberOfParts;
 }
-
-const bool Interface::Get_EIR__Part__Exists ( Evolvix::Item_ID ) const{
+const bool EIR::Interface::Get_EIR__Part__Exists ( Item_ID ) const{
     return true;
 }
-
-const std::string Interface::Get_EIR__Part__Memo_ID ( Evolvix::Item_ID ID_vpar ) const{
-    return MA->Memo_IDs[ID_vpar];
+const std::string EIR::Interface::Get_EIR__Part__Memo_ID ( Item_ID ID_vpar ) const{
+    return MA->Part_Memo_IDs[ID_vpar];
 }
-
-const double Interface::Get_EIR__Part__Count_Initial ( Evolvix::Item_ID ID_vpar ) const{
+const double EIR::Interface::Get_EIR__Part__Count_Initial ( Item_ID ID_vpar ) const{
     return MA->Initial_Counts[ID_vpar];
 }
 ////////////////////////////////////////////////////////////////////////////////
@@ -107,87 +103,114 @@ const double Interface::Get_EIR__Part__Count_Initial ( Evolvix::Item_ID ID_vpar 
 
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense Required Inputs
-const bool Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists () const{
+const bool EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists () const{
     return true;
 }
-
-const double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const{
+const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const{
     return MA->InitialStepsize;
 }
-
-const double Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const{
+const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const{
     return MA->Relative_Tolerance;
 }
-
-const std::vector<double> Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance () const{
-    return MA->Absolute_Tolerance;
+const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (Item_ID ID_vpar) const{
+    return MA->Absolute_Tolerance[ID_vpar];
 }
-
-const Evolvix::Item_ID Interface::Get_EIR__DAE_Equation__ID_Maximal () const{
+const Evolvix::Item_ID EIR::Interface::Get_EIR__DAE_Equation__ID_Maximal () const{
     return MA->muEquations.size();
 }
-const bool Interface::Get_EIR__DAE_Equation__Exists (Evolvix::Item_ID) const{
+const bool EIR::Interface::Get_EIR__DAE_Equation__Exists (Item_ID) const{
     return true;
 }
-const std::string Interface::Get_EIR__DAE_Equation__MuParserString( Evolvix::Item_ID ID_vpar ) const{
+const std::string EIR::Interface::Get_EIR__DAE_Equation__MuParserString( Item_ID ID_vpar ) const{
     return MA->muEquations[ID_vpar];
 }
 ////////////////////////////////////////////////////////////////////////////////
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/// Get a list of all Timeseries for this Evolvix::Task_ID
+/// Get a list of all Timeseries for this Task_ID
 ///
-const Evolvix::Item_ID Interface::Get_EIR__TimeSeriesCountManager__ID_Maximal ( ) const{
+const Evolvix::Item_ID EIR::Interface::Get_EIR__TimeSeriesCountManager__ID_Maximal ( ) const{
     return MA->TSM_input.size();
 }
-const Evolvix::Part_ID Interface::Get_EIR__TimeSeriesCountManager__Part_ID(Evolvix::Item_ID ID_vpar ) const{
+const Evolvix::Part_ID EIR::Interface::Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].Part_ID;
 }
-const std::string Interface::Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Evolvix::Item_ID ID_vpar) const{
+const std::string EIR::Interface::Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].Part_Memo_ID;
 }
-const bool Interface::Get_EIR__TimeSeriesCountManager__Exists ( Evolvix::Item_ID ID_vpar ) const{
+const bool EIR::Interface::Get_EIR__TimeSeriesCountManager__Exists ( Item_ID ID_vpar ) const{
     return true;
 }
-const double Interface::Get_EIR__TimeSeriesCountManager__StartTime ( Evolvix::Item_ID ID_vpar ) const{
-    return MA->TSM_input[ID_vpar].StartTime;
+const double EIR::Interface::Get_EIR__TimeSeriesCountManager__Time_Start ( Item_ID ID_vpar ) const{
+    return MA->TSM_input[ID_vpar].Time_Start;
 }
-const double Interface::Get_EIR__TimeSeriesCountManager__StopTime ( Evolvix::Item_ID ID_vpar ) const{
-    return MA->TSM_input[ID_vpar].EndTime;
+const double EIR::Interface::Get_EIR__TimeSeriesCountManager__Time_Stop ( Item_ID ID_vpar ) const{
+    return MA->TSM_input[ID_vpar].Time_Stop;
 }
-const size_t Interface::Get_EIR__TimeSeriesCountManager__TS_type ( Evolvix::Item_ID ID_vpar) const{
+const size_t EIR::Interface::Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].TS_type;
 }
-const double Interface::Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Evolvix::Item_ID ID_vpar) const{
+const double EIR::Interface::Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].ReportingTime_Interval;
 }
-const std::string Interface::Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Evolvix::Item_ID ID_vpar ) const{
+const std::string EIR::Interface::Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].Record_Counts_When_Crossing_Times;
 }
-
-const std::string Interface::Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Evolvix::Item_ID ID_vpar ) const{
+const std::string EIR::Interface::Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].Record_Times_When_Crossing_Counts;
 }
-const double Interface::Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Evolvix::Item_ID ID_vpar ) const{
+const double EIR::Interface::Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].LowerLimit_Value;
 }
-const double Interface::Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Evolvix::Item_ID ID_vpar ) const{
+const double EIR::Interface::Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].UpperLimit_Value;
 }
-const size_t Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Evolvix::Item_ID ID_vpar ) const{
+const size_t EIR::Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].ChangesExceeding_Measure;
 }
-const double Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Evolvix::Item_ID ID_vpar ) const{
+const double EIR::Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].ChangesExceeding_Limit_1;
 }
-const double Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Evolvix::Item_ID ID_vpar ) const{
+const double EIR::Interface::Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID ID_vpar ) const{
     return MA->TSM_input[ID_vpar].ChangesExceeding_Limit_2;
 }
 ////////////////////////////////////////////////////////////////////////////////
 
-
-
+////////////////////////////////////////////////////////////////////////////////
+/// SSA_SDM Evolvix inputs
+///
+const bool EIR::Interface::Get_EIR__SSA_SDM_Task__Exists ( Task_ID ID_vpar ) const{
+    return true;
+}
+const double EIR::Interface::Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ID_vpar ) const{
+    return 0;
+}
+const Evolvix::Item_ID EIR::Interface::Get_EIR__Action__ID_Maximal ( ) const{
+    return MA->ActionsPartsTable.size();
+}
+const bool EIR::Interface::Get_EIR__Action__Exists ( Item_ID Action_ID_vpar ) const{
+    return true;
+}
+const std::string EIR::Interface::Get_EIR__Action__PropensityFunction_MuParserString( Item_ID Action_ID_vpar ) const{
+    return MA->PropensityFunctions[Action_ID_vpar];
+}
+const std::vector<Evolvix::Part_ID> EIR::Interface::Get_EIR__Action__AffectedBy_Part__ID(Action_ID Action_ID_vpar) const{
+    return MA->PartsAffected(Action_ID_vpar);
+}
+const bool EIR::Interface::Get_EIR__Action__AffectedBy_Part__Exists( Action_ID Action_ID_vpar) const{
+     return true;
+}
+const Evolvix::Item_ID EIR::Interface::Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID Action_ID_vpar) const{
+    return MA->ActionsPartsTable[Action_ID_vpar].size();
+}
+const bool EIR::Interface::Get_EIR__Action__Affects_Part__Exists(Action_ID Action_ID_vpar) const{
+     return true;
+}
+const double EIR::Interface::Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction( Action_ID Action_ID_vpar, Part_ID Part_ID_vpar) const{
+    return MA->ActionsPartsTable[Action_ID_vpar][Part_ID_vpar];
+}
+////////////////////////////////////////////////////////////////////////////////
 
 
 

@@ -27,6 +27,10 @@
 #include <vector>
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 
+
+namespace Evolvix {
+    namespace Query {
+        
     
     class TimeSeries_Counts_Manager;
 
@@ -51,7 +55,7 @@
      * @details TimeSeries_NoLimits_Reporter is the base class in the TimeSeries Counts Reporter Object or TSR. For every part of the system that is going to be observed a TSR is created. This class in particular contains the most general definition of a TSR, one that does not include parameters that observe anything related to Counts. This reporter contain the following parameters:
             size_t Part_ID.
             size_t TS_ID.
-            double StartTime.
+            double Time_Start.
             double EndTime,
             int ChangesExceeding_Measure,
             double ChangesExceeding_Limit_1,
@@ -69,7 +73,7 @@
          @details TimeSeries_NoLimits_Reporter Constructor details
          @param Part_ID_vpar of type size_t The Part Identifier
          @param TS_ID_vpar of type size_t TimeSeries ID
-         @param StartTime_vpar of type double Start Time
+         @param Time_Start_vpar of type double Start Time
          @param EndTime_vpar of type double Stop Time
          @param ChangesExceeding_Measure_vpar of type int
          @param ChangesExceeding_Limit_1_vpar of type double
@@ -79,7 +83,7 @@
          @param TSM_rpar of type TimeSeries_Counts_Manager&
          */
         TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
-                double StartTime_vpar, double EndTime_vpar,
+                double Time_Start_vpar, double EndTime_vpar,
                 int ChangesExceeding_Measure_vpar,
                 double ChangesExceeding_Limit_1_vpar,
                 double ChangesExceeding_Limit_2_vpar,
@@ -299,7 +303,7 @@
          @details TimeSeries_NoLimits_Reporter Constructor details
          @param Part_ID_vpar of type size_t The Part Identifier
          @param TS_ID_vpar of type size_t TimeSeries ID
-         @param StartTime_vpar of type double Start Time
+         @param Time_Start_vpar of type double Start Time
          @param EndTime_vpar of type double Stop Time
          @param LowerLimit_Value_vpar of type double
          @param UpperLimit_Value_vpar of type double
@@ -312,7 +316,7 @@
          @param TSM_rpar of type TimeSeries_Counts_Manager&
          */
         TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
-            double StartTime_vpar, double EndTime_vpar,
+            double Time_Start_vpar, double EndTime_vpar,
             double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
             int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
             double ReportingTime_Interval_vpar,
@@ -372,6 +376,7 @@
         inline bool Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar);
        
     };
+}}
 
 #endif	/* TIMESERIESCOUNTREPORTER_H */
 

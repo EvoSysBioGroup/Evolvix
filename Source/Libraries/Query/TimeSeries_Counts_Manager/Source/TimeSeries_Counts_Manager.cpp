@@ -8,26 +8,26 @@
 
 
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+namespace EQ = Evolvix::Query;
 
-
-TimeSeries_Counts_Manager::TimeSeries_Counts_Manager() {
+EQ::TimeSeries_Counts_Manager::TimeSeries_Counts_Manager() {
 }
 
-TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
+EQ::TimeSeries_Counts_Manager::~TimeSeries_Counts_Manager() {
 }
 
-void TimeSeries_Counts_Manager::Initialize(const Interface &TS_rpar) {
+void EQ::TimeSeries_Counts_Manager::Initialize(const Internal_Rep::Interface &TS_rpar) {
 
     
-    for (Evolvix::TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesCountManager__ID_Maximal(); Current_TimeSeries++){
+    for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesCountManager__ID_Maximal(); Current_TimeSeries++){
         if(TS_rpar.Get_EIR__TimeSeriesCountManager__Exists ( Current_TimeSeries )){
             switch (TS_rpar.Get_EIR__TimeSeriesCountManager__TS_type(Current_TimeSeries)){
                 case 0:
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
                     TS_rpar.Get_EIR__TimeSeriesCountManager__Part_ID(Current_TimeSeries),
                     Current_TimeSeries,
-                    TS_rpar.Get_EIR__TimeSeriesCountManager__StartTime(Current_TimeSeries),
-                    TS_rpar.Get_EIR__TimeSeriesCountManager__StopTime(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Time_Start(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Time_Stop(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2(Current_TimeSeries),
@@ -39,8 +39,8 @@ void TimeSeries_Counts_Manager::Initialize(const Interface &TS_rpar) {
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
                     TS_rpar.Get_EIR__TimeSeriesCountManager__Part_ID(Current_TimeSeries),
                     Current_TimeSeries,
-                    TS_rpar.Get_EIR__TimeSeriesCountManager__StartTime(Current_TimeSeries),
-                    TS_rpar.Get_EIR__TimeSeriesCountManager__StopTime(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Time_Start(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesCountManager__Time_Stop(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesCountManager__LowerLimit_Value(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesCountManager__UpperLimit_Value(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure(Current_TimeSeries),
@@ -64,7 +64,7 @@ void TimeSeries_Counts_Manager::Initialize(const Interface &TS_rpar) {
 
 }
 
-void TimeSeries_Counts_Manager::Report_Requested_Counts(const double& Time_Global_Current_rpar) {
+void EQ::TimeSeries_Counts_Manager::Report_Requested_Counts(const double& Time_Global_Current_rpar) {
     
     while (!TSR_Time_Inactive_heap.empty() &&
            Time_Global_Current_rpar > TSR_Time_Inactive_heap.top()->Get_TSC_Min_Time()) {
@@ -95,7 +95,7 @@ void TimeSeries_Counts_Manager::Report_Requested_Counts(const double& Time_Globa
     Time_LastTimeStep = Time_Global_Current_rpar;
 }
 
-std::string TimeSeries_Counts_Manager::Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar) {
+std::string EQ::TimeSeries_Counts_Manager::Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar) {
     
     std::string TS_Name = "TSC_";
     std::stringstream string_TS_ID;
@@ -107,24 +107,24 @@ std::string TimeSeries_Counts_Manager::Name_File(size_t TS_ID_vpar, std::string 
     return TS_Filename;
 }
 
-void TimeSeries_Counts_Manager::Print_Result(size_t TS_ID_vpar,
+void EQ::TimeSeries_Counts_Manager::Print_Result(size_t TS_ID_vpar,
                                              double& ReportTime_rpar, double& ReportCount_rpar){
     *TS_container(TS_Files.at(TS_ID_vpar)).get() << ReportTime_rpar << "\t" << ReportCount_rpar << std::endl;
 }
 
 
-double TimeSeries_Counts_Manager::Get_Part_Count(const size_t Part_ID_vpar){
+double EQ::TimeSeries_Counts_Manager::Get_Part_Count(const size_t Part_ID_vpar){
     return Model_ref->Get_Part_Count(Part_ID_vpar);
 }
 
-double TimeSeries_Counts_Manager::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar){
+double EQ::TimeSeries_Counts_Manager::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar){
     return Model_ref->Get_Part_Count_PreviousTimeStep(Part_ID_vpar);
 }
 
-double TimeSeries_Counts_Manager::Get_Interpolated_Time(const size_t Part_ID_vpar, double Part_Count_vpar){
+double EQ::TimeSeries_Counts_Manager::Get_Interpolated_Time(const size_t Part_ID_vpar, double Part_Count_vpar){
     return Model_ref->Get_Interpolated_Time(Part_ID_vpar, Part_Count_vpar);
 }
 
-double TimeSeries_Counts_Manager::Get_Interpolated_Count(const size_t Part_ID_vpar, double Time_vpar){
+double EQ::TimeSeries_Counts_Manager::Get_Interpolated_Count(const size_t Part_ID_vpar, double Time_vpar){
     return Model_ref->Get_Interpolated_Count(Part_ID_vpar, Time_vpar);
 }

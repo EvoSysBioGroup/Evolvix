@@ -28,6 +28,7 @@
 
 #include <vector>
 #include <string>
+#include <map>
 
 struct  TimeSeries_Index;
 
@@ -58,9 +59,9 @@ public:
     // Common Inputs
     size_t NumberOfParts;                // number of equations
     std::vector<double> Initial_Counts;      // initial y components
-    double Initial_Time;                     // Initial Time
+    double Time_Start;                     // Initial Time
     double Time_Stop;                        // Stop Time
-    std::vector<std::string> Memo_IDs;
+    std::vector<std::string> Part_Memo_IDs;
     ////////////////////////////////////////////////
 
     ////////////////////////////////////////////////
@@ -76,10 +77,10 @@ public:
                          std::vector<double> Initial_Counts_vpar,
                          std::vector<double> Absolute_Tolerance_vpar,
                          double Relative_Tolerance_vpar,
-                         double Initial_Time_vpar,
+                         double Time_Start_vpar,
                          double Time_Stop_vpar,
                          double InitialStepsize_vpar,
-                         std::vector<std::string> Memo_IDs_rpar,
+                         std::vector<std::string> Part_Memo_IDss_rpar,
                          std::vector<std::string> muEquations_rpar
                          );
     ////////////////////////////////////////////////
@@ -87,23 +88,19 @@ public:
     ////////////////////////////////////////////////
     //
     // SDM inputs
-    size_t NumberOfActions;
-    std::vector<std::string> Propensityfunctions;
-    std::vector<double> NetChange;
-    std::vector<int> PartsAffected;
-    
+    std::vector<std::string> PropensityFunctions;
+    std::vector<std::map<size_t, double > > ActionsPartsTable;
+    std::vector<size_t> PartsAffected(size_t Action_ID_vpar);
     void SDM_Input_Index(
                          size_t NumberOfParts_vpar,
-                         size_t NumberOfActions_vpar,
                          std::vector<double> Initial_Counts_vpar,
-                         double Initial_Time_vpar,
+                         double Time_Start_vpar,
                          double Time_Stop_vpar,
-                         std::vector<double> NetChange_vpar,
-                         std::vector<int> PartsAffected_vpar,
-                         std::vector<std::string> Memo_IDs_rpar,
-                         std::vector<std::string> Propensityfunctions_rpar
+                         std::vector<std::map<size_t, double> > ActionsPartsTable_vpar,
+                         std::vector<std::string> Part_Memo_IDs_rpar,
+                         std::vector<std::string> PropensityFunctions_rpar
                          );
-    
+
     ////////////////////////////////////////////////
     //
     // TSM inputs
@@ -114,7 +111,7 @@ public:
                           const std::string Part_UserName_vpar,
                           const std::string Part_UserIndex_vpar,
                           const size_t TS_type_vpar,
-                          const double StartTime_vpar,
+                          const double Time_Start_vpar,
                           const double EndTime_vpar,
                           const double LowerLimit_Value_vpar,
                           const double UpperLimit_Value_vpar,
@@ -136,8 +133,8 @@ struct  TimeSeries_Index {
     std::string Part_Memo_ID;
     std::string Part_UserIndex;
     size_t TS_type;
-    double StartTime;
-    double EndTime;
+    double Time_Start;
+    double Time_Stop;
     double LowerLimit_Value;
     double UpperLimit_Value;
     int ChangesExceeding_Measure;
@@ -154,7 +151,7 @@ struct  TimeSeries_Index {
                      const std::string Part_Memo_ID_vpar,
                      const std::string Part_UserIndex_vpar,
                      const size_t TS_type_vpar,
-                     const double StartTime_vpar,
+                     const double Time_Start_vpar,
                      const double EndTime_vpar,
                      const double LowerLimit_Value_vpar,
                      const double UpperLimit_Value_vpar,
@@ -172,8 +169,8 @@ struct  TimeSeries_Index {
     Part_Memo_ID (Part_Memo_ID_vpar),
     Part_UserIndex(Part_UserIndex_vpar),
     TS_type (TS_type_vpar),
-    StartTime (StartTime_vpar),
-    EndTime (EndTime_vpar),
+    Time_Start (Time_Start_vpar),
+    Time_Stop (EndTime_vpar),
     LowerLimit_Value (LowerLimit_Value_vpar),
     UpperLimit_Value (UpperLimit_Value_vpar),
     ChangesExceeding_Measure (ChangesExceeding_Measure_vpar),

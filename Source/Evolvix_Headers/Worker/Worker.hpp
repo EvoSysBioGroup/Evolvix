@@ -53,19 +53,20 @@
 ///  @sa      <#ToDo_see_also_name#>
 ////////////////////////////////////////////////////////////////////////////////
 
+namespace Evolvix {
 
-class Worker {
-public:
-    Worker();
-    virtual ~Worker();
-    void Initialize(Interface &InterData_rpar);
-    void Start();
-    Interface* Interface_Worker;
-    std::vector<TimeSeries_Counts_Manager> TSM;
-    std::vector<Evolvix::Model_Analyzer::Model_Analyzer*> Analyzer;
-private:
+    class Worker {
+    public:
+        Worker();
+        virtual ~Worker();
+        void Initialize(Internal_Rep::Interface &InterData_rpar);
+        void Start();
+        Internal_Rep::Interface* Interface_Worker;
+        std::vector<Query::TimeSeries_Counts_Manager> TSM;
+        std::vector<Model_Analyzer::Model_Analyzer*> Analyzer;
+    private:
 
-};
- /* end Evolvix namespace */
-
+    };
+     /* end Evolvix namespace */
+}
 #endif	/* WORKER_H */

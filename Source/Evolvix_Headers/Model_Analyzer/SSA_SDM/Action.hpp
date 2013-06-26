@@ -73,8 +73,8 @@ namespace Model_Analyzer {
         double Get_Propensity() const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @return    Evolvix::Action_ID        ///
-        Evolvix::Action_ID Get_ID() const;
+        ///  @return    Action_ID        ///
+        Action_ID Get_ID() const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Executes the Action.
@@ -89,7 +89,7 @@ namespace Model_Analyzer {
         void Update_Propensity();
         
     private:
-        Evolvix::Action_ID ID; ///< Unique identifier of the Action
+        Action_ID ID; ///< Unique identifier of the Action
         
         std::vector<std::pair<Part*, double> > Parts_Affected_Container; ///< Indicates which Parts are produced/consumed by the Action
         

@@ -21,13 +21,18 @@
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 
-    class TimeSeries_NoLimits_Reporter;
-    namespace Evolvix {
+
+namespace Evolvix {
     namespace Model_Analyzer {
         class Model_Analyzer;
-    }}
-    class Interface;
+    }
+    namespace Internal_Rep {
+            class Interface;
+    }
+    namespace Query {
 
+
+    class TimeSeries_NoLimits_Reporter;
     template <class Arg1, class Arg2, class Result>
     struct TimeSeries_binary_function {
         typedef Arg1 first_argument_type;
@@ -123,7 +128,7 @@
          * @param TS_rpar of type TS_set
          * @sa TimeSeries_Counts_Manager::TS_Input
          */
-        void Initialize(const Interface &TS_rpar);
+        void Initialize(const Internal_Rep::Interface &TS_rpar);
         
         /** Report_Requested_Counts.
          * Manages the TSRs and also reports the Time_Global_Current to those Active TSRs that need it.
@@ -191,7 +196,7 @@
          * Reference to the ModelAnalyzer_abstract.
          * @var TimeSeries_Counts_Manager::Model_ref
          */
-        Evolvix::Model_Analyzer::Model_Analyzer* Model_ref;
+        Model_Analyzer::Model_Analyzer* Model_ref;
         
     private:
         
@@ -228,6 +233,6 @@
          */
         std::string Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar);
     };
-
+}}
 #endif	/* TIMESERIES_COUNTS_MANAGER_H */
 

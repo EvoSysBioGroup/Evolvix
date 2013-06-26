@@ -49,7 +49,7 @@ EMA::SSA_SDM::SSA_SDM() {
 
 EMA::SSA_SDM::~SSA_SDM() {}
 
-void EMA::SSA_SDM::Initialize(const Interface& Interface_rpar) {
+void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface& Interface_rpar) {
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
     
@@ -67,11 +67,11 @@ void EMA::SSA_SDM::Initialize(const Interface& Interface_rpar) {
     Time_End = 10000;
 }
 
-void EMA::SSA_SDM::Initialize_Parts(const Interface& Interface_rpar) {
+void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface& Interface_rpar) {
     Parts_Container.resize(Interface_rpar.Get_EIR__Part__ID_Maximal());
 }
 
-void EMA::SSA_SDM::Start(TimeSeries_Counts_Manager& TSM_rpar) {
+void EMA::SSA_SDM::Start(Query::TimeSeries_Counts_Manager& TSM_rpar) {
     /// \todo Find a better way to handle Total_Propensity's floating point errors.
     double Threshold = .0000001; //need to recalculate propensity if the propensity is near 0
     
@@ -81,7 +81,7 @@ void EMA::SSA_SDM::Start(TimeSeries_Counts_Manager& TSM_rpar) {
             if(Total_Propensity == 0) break;
         }
         Step_Forward_In_Time();
-        Evolvix::Action_ID Next_Action = Get_Next_Action();
+        Action_ID Next_Action = Get_Next_Action();
         Actions_Container[Next_Action].Execute();
         Update_Propensities(Next_Action);
     }
@@ -125,7 +125,7 @@ void EMA::SSA_SDM::Move_Action_Forward(std::vector<Action*>::iterator Action_it_
     }
 }
 
-void EMA::SSA_SDM::Update_Propensities(Evolvix::Action_ID ID_vpar) {
+void EMA::SSA_SDM::Update_Propensities(Action_ID ID_vpar) {
     for(std::vector<Action*>::iterator Action_it = Propensity_Dependencies_Container[ID_vpar].begin();
         Action_it != Propensity_Dependencies_Container[ID_vpar].end();
         Action_it++) {
@@ -145,21 +145,21 @@ double EMA::SSA_SDM::Get_Time_Current() const {
     return Time_Current;
 }
 
-double EMA::SSA_SDM::Get_Part_Count(const Evolvix::Part_ID ID_vpar) const {
+double EMA::SSA_SDM::Get_Part_Count(const Part_ID ID_vpar) const {
     return Parts_Container[ID_vpar].Get_Amount();
 }
 
-double EMA::SSA_SDM::Get_Part_Count_PreviousTimeStep(const Evolvix::Part_ID ID_vpar) const {
+double EMA::SSA_SDM::Get_Part_Count_PreviousTimeStep(const Part_ID ID_vpar) const {
     /// \todo Write Get_Part_Amount_PreviousTimeStep().
     return 0;
 }
 
-double EMA::SSA_SDM::Get_Interpolated_Count(const Evolvix::Part_ID ID_vpar, const double Time_vpar) const {
+double EMA::SSA_SDM::Get_Interpolated_Count(const Part_ID ID_vpar, const double Time_vpar) const {
     /// \todo Write Get_Interpolated_Count().
     return 0;
 }
 
-double EMA::SSA_SDM::Get_Interpolated_Time(const Evolvix::Part_ID ID_vpar, const double Count_vpar) const {
+double EMA::SSA_SDM::Get_Interpolated_Time(const Part_ID ID_vpar, const double Count_vpar) const {
     /// \todo Write Get_Interpolated_Time().
     return 0;
 }

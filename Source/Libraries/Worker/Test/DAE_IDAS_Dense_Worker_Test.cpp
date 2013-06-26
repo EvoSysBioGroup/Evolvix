@@ -1,9 +1,3 @@
-//
-//  main.cpp
-//  SDM
-//
-//  Created by Kurt Ehlert on 6/20/12.
-//  Copyright (c) 2012 __MyCompanyName__. All rights reserved.
 
 #include "boost/test/unit_test.hpp"
 
@@ -16,34 +10,150 @@
 #include <vector>
 #include <string>
 
-
-BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
-    Interface InterData;
-    Worker Worker_DAE;
-    Mock_Internal_Rep Mock;
-
-    size_t NumberOfEquations;                // number of equations
+struct DAE_Fixture {
+    Evolvix::Internal_Rep::Interface InterData;
+    Evolvix::Worker Worker_DAE;
+    Mock_Internal_Rep EIR;
+    
+    size_t NumberOfParts;                    // number of parts
     std::vector<double> Initial_Counts;      // initial y components
     std::vector<double> Absolute_Tolerance;  // absolute Tolerance
     double Relative_Tolerance;               // scalar relative tolerance
-    double Initial_Time;                     // Initial Time
+    double Time_Start;                     // Initial Time
     double Time_Stop;                        // Stop Time
     double InitialStepsize;                  // Initial Stepsize
-    std::vector<std::string> muVariables;
+    std::vector<std::string> Part_Memo_IDs;
     std::vector<std::string> muEquations;
+};
+
+BOOST_FIXTURE_TEST_SUITE(DAE_IDAS_Dense_Test_Suite, DAE_Fixture)
+
+
+BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     
     Absolute_Tolerance.push_back(1.0e-8);
     Absolute_Tolerance.push_back(1.0e-14);
     Absolute_Tolerance.push_back(1.0e-6);
     Relative_Tolerance = 1.0e-4;
-    Initial_Time = 0.0;
+    Time_Start = 0.0;
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    //PREDATOR-PREY MODEL
+    
+    InitialStepsize = 1;
+    Time_Stop = 50;
+    NumberOfParts = 2;
+    Initial_Counts.push_back(15);
+    Initial_Counts.push_back(4);
+    Initial_Counts.push_back(0);
+    Initial_Counts.push_back(0);
+    
+    Part_Memo_IDs.push_back("Rabbits");
+    Part_Memo_IDs.push_back("Foxes");
+    Part_Memo_IDs.push_back("xd");
+    Part_Memo_IDs.push_back("yd");
+    
+    muEquations.push_back("-xd + 0.65*Rabbits - 0.10*Rabbits*Foxes");
+    muEquations.push_back("-yd + 0.06*Rabbits*Foxes - 0.32*Foxes");
+    
+    EIR.TimeSeries_input(
+                          0,          // Part_ID
+                          
+                          "Rabbits",    // Part_Memo_ID
+                          
+                          "0.0.1",     //  Part_UserIndex
+                          
+                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          
+                          0,          // Time_Start
+                          
+                          50,          // EndTime
+                          
+                          0,          // LowerLimit_Value
+                          
+                          0,          // UpperLimit_Value
+                          
+                          1,          // ChangesExceeding_Measure
+                          
+                          0.5,          // ChangesExceeding Limit_1
+                          
+                          0,          // ChangesExceeding Limit_2
+                          
+                          0,          // ReportingTime_Interval
+                          
+                          "",         // Record_Counts_When_Crossing_Times
+                          
+                          "",         // Record_Times_When_Crossing_values
+                          
+                          0,          // File_Type
+                          
+                          "");// File_Name
+    
+    
+    EIR.TimeSeries_input(
+                          1,          // Part_ID
+                          
+                          "Foxes",    // Part_Memo_ID
+                          
+                          "0.0.2",     //  Part_UserIndex
+                          
+                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          
+                          0,          // Time_Start
+                          
+                          50,          // EndTime
+                          
+                          0,          // LowerLimit_Value
+                          
+                          0,          // UpperLimit_Value
+                          
+                          1,          // ChangesExceeding_Measure
+                          
+                          0.5,          // ChangesExceeding Limit_1
+                          
+                          0,          // ChangesExceeding Limit_2
+                          
+                          0,          // ReportingTime_Interval
+                          
+                          "",         // Record_Counts_When_Crossing_Times
+                          
+                          "",         // Record_Times_When_Crossing_values
+                          
+                          0,          // File_Type
+                          
+                          "");// File_Name
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    
+    EIR.Task_input(0,
+                    1,
+                    true,
+                    1);
+    
+    EIR.DAE_Input_Index(
+                         NumberOfParts,
+                         Initial_Counts,
+                         Absolute_Tolerance,
+                         Relative_Tolerance,
+                         Time_Start,
+                         Time_Stop,
+                         InitialStepsize,
+                         Part_Memo_IDs,
+                         muEquations
+                         );
+    
+    
+    InterData.Link(EIR);
+    Worker_DAE.Initialize(InterData);
+    Worker_DAE.Start();
+}
+BOOST_AUTO_TEST_CASE(Roberts_Model) {
     
     ////////////////////////////////////////////////////////////////////////////////
     //ROBERTS MODEL
-    /*
     Time_Stop = 1.e6;
     InitialStepsize = .04;
-     NumberOfEquations = 3;
+    NumberOfParts = 3;
     Initial_Counts.push_back(1.0);
     Initial_Counts.push_back(0.0);
     Initial_Counts.push_back(1.0);
@@ -51,19 +161,19 @@ BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
     Initial_Counts.push_back(0.04);
     Initial_Counts.push_back(0.0);
     
-    muVariables.push_back("Mol_A");
-    muVariables.push_back("Mol_B");
-    muVariables.push_back("Mol_C");
-    muVariables.push_back("yd1");
-    muVariables.push_back("yd2");
-    muVariables.push_back("yd3");
+    Part_Memo_IDs.push_back("Mol_A");
+    Part_Memo_IDs.push_back("Mol_B");
+    Part_Memo_IDs.push_back("Mol_C");
+    Part_Memo_IDs.push_back("yd1");
+    Part_Memo_IDs.push_back("yd2");
+    Part_Memo_IDs.push_back("yd3");
     
     muEquations.push_back("- yd1 - 0.04*Mol_A + 1.0e4*Mol_B*Mol_C");
     muEquations.push_back("- yd2 + 0.04*Mol_A - 1.0e4*Mol_B*Mol_C - 3.0e7*Mol_B*Mol_B");
     muEquations.push_back("- yd3 + 3.0e7*Mol_B*Mol_B");
     muEquations.push_back("Mol_A + Mol_B + Mol_C - 1");
     
-     Mock.TimeSeries_input(
+     EIR.TimeSeries_input(
      1,          // Part_ID
      
      "Mol_A",    // Part_Memo_ID
@@ -72,7 +182,7 @@ BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
      
      0,          // TS_type 0:No_CountLimits 1:Count_Limits
      
-     1,          // StartTime
+     1,          // Time_Start
      
      1.e6,          // EndTime
      
@@ -97,7 +207,7 @@ BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
      "");// File_Name
      
      
-     Mock.TimeSeries_input(
+     EIR.TimeSeries_input(
      2,          // Part_ID
      
      "Mol_B",    // Part_Memo_ID
@@ -106,7 +216,7 @@ BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
      
      0,          // TS_type 0:No_CountLimits 1:Count_Limits
      
-     1,          // StartTime
+     1,          // Time_Start
      
      1.e6,          // EndTime
      
@@ -131,7 +241,7 @@ BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
      "");// File_Name
      
      
-     Mock.TimeSeries_input(
+     EIR.TimeSeries_input(
      3,          // Part_ID
      
      "Mol_C",    // Part_Memo_ID
@@ -140,7 +250,7 @@ BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
      
      0,          // TS_type 0:No_CountLimits 1:Count_Limits
      
-     1,          // StartTime
+     1,          // Time_Start
      
      1.e6,          // EndTime
      
@@ -163,120 +273,7 @@ BOOST_AUTO_TEST_CASE(DAE_IDAS_Dense_Worker_Test) {
      0,          // File_Type
      
      "");// File_Name
-     */
-     
-     
-    ////////////////////////////////////////////////////////////////////////////////
-    //PREDATOR-PREY MODEL
-    
-    InitialStepsize = 1;
-    Time_Stop = 50;
-    NumberOfEquations = 2;
-    Initial_Counts.push_back(15);
-    Initial_Counts.push_back(4);
-    Initial_Counts.push_back(0);
-    Initial_Counts.push_back(0);
-    
-    muVariables.push_back("Rabbits");
-    muVariables.push_back("Foxes");
-    muVariables.push_back("xd");
-    muVariables.push_back("yd");
-    
-    muEquations.push_back("-xd + 0.65*Rabbits - 0.10*Rabbits*Foxes");
-    muEquations.push_back("-yd + 0.06*Rabbits*Foxes - 0.32*Foxes");
-    
-    Mock.TimeSeries_input(
-                          0,          // Part_ID
-                          
-                          "Rabbits",    // Part_Memo_ID
-                          
-                          "0.0.1",     //  Part_UserIndex
-                          
-                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
-                          
-                          0,          // StartTime
-                          
-                          50,          // EndTime
-                          
-                          0,          // LowerLimit_Value
-                          
-                          0,          // UpperLimit_Value
-                          
-                          1,          // ChangesExceeding_Measure
-                          
-                          0.5,          // ChangesExceeding Limit_1
-                          
-                          0,          // ChangesExceeding Limit_2
-                          
-                          0,          // ReportingTime_Interval
-                          
-                          "",         // Record_Counts_When_Crossing_Times
-                          
-                          "",         // Record_Times_When_Crossing_values
-                          
-                          0,          // File_Type
-                          
-                          "");// File_Name
-    
-    
-    Mock.TimeSeries_input(
-                          1,          // Part_ID
-                          
-                          "Foxes",    // Part_Memo_ID
-                          
-                          "0.0.2",     //  Part_UserIndex
-                          
-                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
-                          
-                          0,          // StartTime
-                          
-                          50,          // EndTime
-                          
-                          0,          // LowerLimit_Value
-                          
-                          0,          // UpperLimit_Value
-                          
-                          1,          // ChangesExceeding_Measure
-                          
-                          0.5,          // ChangesExceeding Limit_1
-                          
-                          0,          // ChangesExceeding Limit_2
-                          
-                          0,          // ReportingTime_Interval
-                          
-                          "",         // Record_Counts_When_Crossing_Times
-                          
-                          "",         // Record_Times_When_Crossing_values
-                          
-                          0,          // File_Type
-                          
-                          "");// File_Name
-    
-    ////////////////////////////////////////////////////////////////////////////////
-    
-    Mock.Task_input(0,
-                    1,
-                    true,
-                    1);
-    
-    Mock.DAE_Input_Index(
-                      NumberOfEquations,
-                      Initial_Counts,
-                      Absolute_Tolerance,
-                      Relative_Tolerance,
-                      Initial_Time,
-                      Time_Stop,
-                      InitialStepsize,
-                      muVariables,
-                      muEquations
-                         );
-    
-    
-    InterData.Link(Mock);
-    Worker_DAE.Initialize(InterData);
-    Worker_DAE.Start();
 }
 
 
-
- 
+BOOST_AUTO_TEST_SUITE_END()

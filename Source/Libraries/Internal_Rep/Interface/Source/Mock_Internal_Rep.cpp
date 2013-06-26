@@ -46,7 +46,7 @@ void Mock_Internal_Rep::TimeSeries_input(
                              const std::string Part_Memo_ID_vpar,
                              const std::string Part_UserIndex_vpar,
                              const size_t TS_type_vpar,
-                             const double StartTime_vpar,
+                             const double Time_Start_vpar,
                              const double EndTime_vpar,
                              const double LowerLimit_Value_vpar,
                              const double UpperLimit_Value_vpar,
@@ -65,7 +65,7 @@ void Mock_Internal_Rep::TimeSeries_input(
                                          Part_Memo_ID_vpar,
                                          Part_UserIndex_vpar,
                                          TS_type_vpar,
-                                         StartTime_vpar,
+                                         Time_Start_vpar,
                                          EndTime_vpar,
                                          LowerLimit_Value_vpar,
                                          UpperLimit_Value_vpar,
@@ -86,10 +86,10 @@ void Mock_Internal_Rep::DAE_Input_Index(
                                  std::vector<double> Initial_Counts_vpar,
                                  std::vector<double> Absolute_Tolerance_vpar,
                                  double Relative_Tolerance_vpar,
-                                 double Initial_Time_vpar,
+                                 double Time_Start_vpar,
                                  double Time_Stop_vpar,
                                  double InitialStepsize_vpar,
-                                 std::vector<std::string> Memo_IDs_rpar,
+                                 std::vector<std::string> Part_Memo_IDs_rpar,
                                  std::vector<std::string> muEquations_rpar
                                  )
 {
@@ -97,34 +97,38 @@ void Mock_Internal_Rep::DAE_Input_Index(
     Initial_Counts = Initial_Counts_vpar;
     Absolute_Tolerance = Absolute_Tolerance_vpar;
     Relative_Tolerance = Relative_Tolerance_vpar;
-    Initial_Time = Initial_Time_vpar;
+    Time_Start = Time_Start_vpar;
     Time_Stop = Time_Stop_vpar;
     InitialStepsize = InitialStepsize_vpar;
-    Memo_IDs = Memo_IDs_rpar;
+    Part_Memo_IDs = Part_Memo_IDs_rpar;
     muEquations = muEquations_rpar;
 
 }
 
 void Mock_Internal_Rep::SDM_Input_Index(
                               size_t NumberOfParts_vpar,
-                              size_t NumberOfActions_vpar,
                               std::vector<double> Initial_Counts_vpar,
-                              double Initial_Time_vpar,
+                              double Time_Start_vpar,
                               double Time_Stop_vpar,
-                              std::vector<double> NetChange_vpar,
-                              std::vector<int> PartsAffected_vpar,
-                              std::vector<std::string> Memo_IDs_rpar,
-                              std::vector<std::string> Propensityfunctions_rpar
+                              std::vector<std::map<size_t, double> > ActionsPartsTable_vpar,
+                              std::vector<std::string> Part_Memo_IDs_rpar,
+                              std::vector<std::string> PropensityFunctions_rpar
                               )
 {
     NumberOfParts = NumberOfParts_vpar;
-    NumberOfActions = NumberOfActions_vpar;
     Initial_Counts = Initial_Counts_vpar;
-    Initial_Time = Initial_Time_vpar;
+    Time_Start = Time_Start_vpar;
     Time_Stop = Time_Stop_vpar;
-    NetChange = NetChange_vpar;
-    PartsAffected = PartsAffected_vpar;
-    Memo_IDs = Memo_IDs_rpar;
-    Propensityfunctions = Propensityfunctions_rpar;
+    ActionsPartsTable = ActionsPartsTable_vpar;
+    Part_Memo_IDs = Part_Memo_IDs_rpar;
+    PropensityFunctions = PropensityFunctions_rpar;
     
+}
+
+std::vector<size_t> Mock_Internal_Rep::PartsAffected(size_t Action_ID_vpar){
+    std::vector<size_t> Parts;
+    for(std::map<size_t,double>::iterator it = ActionsPartsTable[Action_ID_vpar].begin(); it != ActionsPartsTable[Action_ID_vpar].end(); ++it) {
+        Parts.push_back(it->first);
+    }
+    return Parts;
 }
