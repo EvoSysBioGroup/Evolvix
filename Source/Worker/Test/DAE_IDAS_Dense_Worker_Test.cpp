@@ -65,14 +65,14 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     //PREDATOR-PREY MODEL
     
     NumberOfParts = 2;
-    Part_ProtoBuf.add_Amount_initial_population(15);
-    Part_ProtoBuf.add_Amount_initial_population(4);
-    Part_ProtoBuf.add_Amount_initial_population(0);
-    Part_ProtoBuf.add_Amount_initial_population(0);
-    Part_ProtoBuf.add_part_memoid("Rabbits");
-    Part_ProtoBuf.add_part_memoid("Foxes");
-    Part_ProtoBuf.add_part_memoid("xd");
-    Part_ProtoBuf.add_part_memoid("yd");
+    Part_ProtoBuf.add_amount_initial_population(15);
+    Part_ProtoBuf.add_amount_initial_population(4);
+    Part_ProtoBuf.add_amount_initial_population(0);
+    Part_ProtoBuf.add_amount_initial_population(0);
+ //   Part_ProtoBuf.add_part_memoid("Rabbits");
+ //   Part_ProtoBuf.add_part_memoid("Foxes");
+ //   Part_ProtoBuf.add_part_memoid("xd");
+ //   Part_ProtoBuf.add_part_memoid("yd");
     
     Part_ProtoBuf.SerializeToOstream(&output);
     
