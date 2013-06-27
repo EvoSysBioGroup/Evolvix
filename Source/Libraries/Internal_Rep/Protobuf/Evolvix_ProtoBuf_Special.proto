@@ -563,9 +563,7 @@ message Field_TimeSeries_Count_Details {
         message Observed_Item {
         
             optional String_Source      Observed_Item_Name_Source       = 1;    //  
-            optional Item_ID            Observed_Item_Current_ID        = 2;    //  
-            optional Item_ID            Observed_Item_Final_ID          = 3;    //  
-            optional MemoID             Observed_Item_MemoID            = 4;    //  
+            optional Item_ID            Observed_Item_ID                = 2;    //  
         
             optional String_Source      Observed_Item_Category_Source   = 5;    //  If the Category was not (well) specified, use searches
             optional ItemCategory       Observed_Item_Category          = 6;    //  to find and store the right one here...

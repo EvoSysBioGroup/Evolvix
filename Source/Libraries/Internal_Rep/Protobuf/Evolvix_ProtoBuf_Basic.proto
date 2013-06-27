@@ -7,7 +7,7 @@
 
 
 //  The following line determines the namespace.  
-package Evolvix.Internal_Rep.ProtocolBuffers;
+package Evolvix.Internal_Rep.Protobuf;
 
 //  No imports needed for the Basics file, which will be imported by all other files.
 
@@ -22,7 +22,49 @@ message ParseLocation {
     optional int64      StartPosition       = 3;    //   
 }
  
+ 
+ 
+ 
+// Item_ID is renamed to Item_ID_Core
+message Item_ID_Core {
 
+    optional int64          Current_ID          = 1;    //  The currently valid ID needed to access the item in *this* protobuf file
+    optional int64          Final_ID            = 2;    //  Set to zero if not yet known or to something closer to Final if that helps. The ID needed to access this (or the related ancestral) item in the Quest_Full protobuf file, may not be valid in current file.
+    optional string         Memo_ID             = 3;    //  Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
+
+
+    // Memo_ID use philosophy:
+    //
+    // The Memo_ID is an internal Item name as derived from UserNameShort or similar, the Item's Namespace and automated modifications thereof. 
+    // This is preserved throughout Quest processing and ends up in the HDF5 results files for uniquely identifying reported data. 
+    // Each Memo_ID is unique within a Quest. To facilitate this, the Item category, namespace, auto-expansions etc 
+    // all modify the shortest available Item name according to preset rules.
+ This facilitates one global namespace for input and output parameters of 
+    // a single run result as reported in the SRR_Table in HDF5 files. The uniqueness of Memo_ID in a Quest allows 
+    // construction of such a table for easy access of results in the end (plot any vs any parameter). 
+It also makes it easy to 
+    // report meaningful Item IDs at runtime if errors occur. 
+Linking Memo_ID back to where it comes from can be done by 
+    // using the details stored in Quest_Full. If requested such relevant info could be send along with a Workunit. 
+    // 
+Keep the Memo_ID as short as possible, but still use as much memorable symbols as possible, as these names will be 
+    // everywhere but may also be read by humans. Use external info for explaining more. 
+Maintain a Quest wide index on Memo_IDs to find 
+    // related info quickly.
+
+
+
+
+
+
+    // rename to make messages read nicer??
+    // optional int64          Current           = 1;    //  The currently valid ID needed to access the item in *this* protobuf file
+    //     optional int64          Final             = 2;    //  The ID needed to access this (or the related ancestral) item in the Quest_Full protobuf file, may not be valid in current file.
+     //    optional string         Memo             = 3;    //  The globally unique memorable ID string in the Quest_Full protobuf file 
+
+
+    
+}
 
 
 message ItemCategory {  
@@ -72,31 +114,31 @@ message SectionType {
 message FieldCategory {  
 
     enum FieldCategory_Enum {                   // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;         // Loop start + invalid selection
-            Identity    = 1		
-            Info        = 2		
+        OneBeforeFirstValidEntry_eni = 0  ;         // Loop start + invalid selection
+            Identity    = 1  ;
+            Info        = 2  ;
     
-            Bool        = 3		
-            Enum        = 4		
-            Int32       = 5		
-            Int64       = 6		
-            Float64     = 7		
-            String      = 8		
-            Identifier  = 9		
+            Bool        = 3  ;		
+            Enum        = 4  ;		
+            Int32       = 5  ;		
+            Int64       = 6  ;		
+            Float64     = 7  ;		
+            String      = 8  ;		
+            Identifier  = 9  ;		
     
-            Algorithm       = 10		
-            Function        = 11		
-            Expression      = 12		
-            Equation        = 13		
-            Connector       = 14	
+            Algorithm       = 10  ;		
+            Function        = 11  ;		
+            Expression      = 12  ;		
+            Equation        = 13  ;		
+            Connector       = 14  ;	
         
-            FileReference               = 15		
-            ItemCopyDefinedHere         = 16		
-            ItemCopyDefinedElsewhere    = 17		
-            ItemReference               = 18		
+            FileReference               = 15  ;		
+            ItemCopyDefinedHere         = 16  ;		
+            ItemCopyDefinedElsewhere    = 17  ;		
+            ItemReference               = 18  ;		
     
-            PartTransformation          = 19		// Basic building block of Actions…
-            Population                  = 20		// Only in Part_Is_…
+            PartTransformation          = 19  ;		// Basic building block of Actions…
+            Population                  = 20  ;		// Only in Part_Is_…
  	    OneAfterLastValidEntry_eni = 21  ;      // adjust ONLY this if values are added.    
     }
     
@@ -119,52 +161,45 @@ message Expression_Source {
  
 
 
-
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
- 
-
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-message ActionParticipation_Source  {  
+message Number_Source {
     optional string         Value_Parsed        = 1;    //  
     optional string         Value               = 2;    //   
     optional ParseLocation  Value_ParseStart    = 3;    //   
     optional double         Value_Preview       = 4;    //   
 }
 
+message String_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message Identifier_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+
+
+
+
+message ErrorTolerance_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+
+message ErrorTolerance {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
 
 
 
@@ -209,7 +244,7 @@ message Message1 {
 message CompoundMessage {
     optional int32      message1_int32_style_raw_checksum     = 1;
     optional Message1   message1                              = 2;
-    optional Imported   imported                              = 3;
+//  optional Imported   imported                              = 3;
 }
 
 //  More details can be found here:
