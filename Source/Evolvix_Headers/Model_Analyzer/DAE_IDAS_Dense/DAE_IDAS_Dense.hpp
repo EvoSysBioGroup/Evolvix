@@ -54,7 +54,7 @@
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 
-#include <IDAS/IDAS.h>             /* prototypes for IDASfcts. and consts. */
+#include <IDAS/idas.h>             /* prototypes for IDASfcts. and consts. */
 #include <IDAS/IDAS_dense.h>       /* prototype for IDADense */
 
 #include <nvector/nvector_serial.h>  /* serial N_Vector types, functions, and macros */

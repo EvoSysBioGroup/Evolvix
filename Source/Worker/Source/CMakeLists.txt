@@ -1,4 +1,6 @@
+
 cmake_minimum_required(VERSION 2.8.10)
+cmake_policy(SET CMP0015 NEW)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
@@ -27,14 +29,22 @@ target_link_libraries(Worker_Library Interface_Library)
 target_link_libraries(Worker_Library SSA_SDM_Library)
 target_link_libraries(Worker_Library DAE_IDAS_Dense_Library)
 
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 
-find_package(Boost REQUIRED)
-include_directories(${BOOST_INCLUDE_DIR})
+#Include project header dirs
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+
+
+#Include all the dependency packages
+find_package(Protobuf REQUIRED)
+include_directories("${PROTOBUF_INCLUDE_DIR}")
+
+find_package(IDAS REQUIRED)
+include_directories("${IDAS_INCLUDE_DIR}")
+
+find_package(Boost COMPONENTS Unit_Test REQUIRED)
+include_directories("${BOOST_INCLUDE_DIR}")
+target_link_libraries(Worker_Tests ${BOOST_UNIT_TEST_LIBRARY})
 
 find_package(muParser REQUIRED)
 include_directories(${MUPARSER_INCLUDE_DIR})
-
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/sundials/idas-1.1.0/Evolvix_build/include/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")

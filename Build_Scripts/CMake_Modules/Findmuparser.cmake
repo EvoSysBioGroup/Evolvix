@@ -1,9 +1,9 @@
-set(MUPARSER_VERSION "2_2_3")
 
-set(MUPARSER_INCLUDE_DIR "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v${MUPARSER_VERSION}/include/")
 set(MUPARSER_BUILD_DIR   "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/muparser")
+set(MUPARSER_INCLUDE_DIR "${MUPARSER_BUILD_DIR}/include/")
+set(MUPARSER_LIB_DIR     "${MUPARSER_BUILD_DIR}/lib/")
 
-find_library(MUPARSER_LIBRARY NAMES libmuparser.a libmuparserd.a PATHS "${MUPARSER_BUILD_DIR}/lib/")
+find_library(MUPARSER_LIBRARY NAMES muparser muparserd PATHS "${MUPARSER_LIB_DIR}")
 
 if(MUPARSER_INCLUDE_DIR AND MUPARSER_LIBRARY)
     set(MUPARSER_FOUND TRUE)

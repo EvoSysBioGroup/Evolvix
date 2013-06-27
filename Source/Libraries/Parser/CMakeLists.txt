@@ -1,99 +1,99 @@
-# Loewe 2012-07-29 CMakeList.txt file for producing Evolvix_Library
-# Loewe 2012-08-05 adjusted name of Evolvix_Parsed_Model.h
-# Loewe 2012-09-27 Completely Rewritten
-# Loewe 2012-11-28 Adjusted to new locations of Antlr output files
 
 cmake_minimum_required(VERSION 2.8)
-
-# Fix how CMake passes relative directories to the linker. see "cmake --help-policy CMP0015" for details.
 cmake_policy(SET CMP0015 NEW) 
 
 # Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
-set(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../..")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 
-#######
-#include all of the headers
-# include the main include files as well
-include_directories ("${ROOT_DIR}/Source/")
+set(CMAKE_MODULE_PATH "$ENV{EVOLVIX_ROOT_DIR}/Build_Scripts/CMake_Modules")
 
-# Make sure the compiler can find include files from the ANTLR Cpp library  
-include_directories ("${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/") 
+project(Parser)
+
+#Include project header dirs
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+
 
 # include ANTLR output
-include_directories ("${ROOT_DIR}/Build/Libraries/Parser/") 
+include_directories ("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Parser/") 
 
-# Make sure the compiler can find include files from our Boost library. 
-include_directories ("${ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/") 
+
+#Include all the dependency packages
+
+include_directories ("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/")
+
+find_package(Protobuf REQUIRED)
+include_directories("${PROTOBUF_INCLUDE_DIR}")
+
+find_package(Boost COMPONENTS Unit_Test REQUIRED)
+include_directories("${BOOST_INCLUDE_DIR}")
+
 
 ## add headers below to make CMake add headers to projects.
 # define set of sources
-set ( Evolvix_Parser_Library_Sources 
+
+set ( Evolvix_Parser_Library_Sources
+
+    "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRParser.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRParser.cpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRLexer.cpp"
+
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/Evolvix_File_Parsing.cpp"
+
+)
 
 
+set ( ANTLR_Cpp_Headers
 
-"${ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRParser.hpp"
-"${ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRParser.cpp"
-
-"${ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
-"${ROOT_DIR}/Build/Libraries/Parser/Evolvix_Language_Definition_ANTLRLexer.cpp"
-
-"${ROOT_DIR}/Source/Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
-"${ROOT_DIR}/Source/Libraries/Parser/Evolvix_File_Parsing.cpp"
-
-"${ROOT_DIR}/Source/Evolvix_Headers/Parser/MoveData_From_ANTLR_To_Internal_Representation.hpp"
-"${ROOT_DIR}/Source/Libraries/Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.cpp"
-
-"${ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Evolvix_Internal_Representation.hpp"
-
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3baserecognizer.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3baserecognizer.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3bitset.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3bitset.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3collections.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3collections.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontoken.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontoken.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontree.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontree.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreeadaptor.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreeadaptor.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreenodestream.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreenodestream.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3convertutf.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3cyclicdfa.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3cyclicdfa.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3debugeventlistener.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3defs.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3errors.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3exception.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3exception.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3filestream.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3filestream.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3input.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3input.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3interfaces.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3intstream.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3intstream.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3lexer.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3lexer.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3memory.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3parser.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3parser.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3recognizersharedstate.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3recognizersharedstate.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3rewritestreams.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3rewritestreams.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3tokenstream.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3tokenstream.inl"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3traits.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3treeparser.hpp"
-"${ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3treeparser.inl"
-
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3baserecognizer.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3baserecognizer.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3bitset.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3bitset.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3collections.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3collections.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontoken.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontoken.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontree.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontree.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreeadaptor.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreeadaptor.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreenodestream.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3commontreenodestream.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3convertutf.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3cyclicdfa.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3cyclicdfa.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3debugeventlistener.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3defs.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3errors.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3exception.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3exception.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3filestream.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3filestream.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3input.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3input.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3interfaces.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3intstream.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3intstream.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3lexer.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3lexer.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3memory.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3parser.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3parser.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3recognizersharedstate.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3recognizersharedstate.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3rewritestreams.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3rewritestreams.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3tokenstream.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3tokenstream.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3traits.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3treeparser.hpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3treeparser.inl"
 )
 
 
