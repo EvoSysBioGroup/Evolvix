@@ -107,7 +107,8 @@ const bool EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists () const{
     return true;
 }
 const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const{
-    return MA->InitialStepsize;
+    Protobuf::Quest MyQuest;
+    return MyQuest.simulation(0).specific().is().details_dae_idas_dense().relativetolerance();
 }
 const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const{
     return MA->Relative_Tolerance;

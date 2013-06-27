@@ -63,7 +63,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) 
     Time_Start = Input_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Input_rpar.Get_EIR__Time__Simulation_Stop();
     Step_Size = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize();
-    
+    std::cout << RelativeTolerance;
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
         Data_container(AlgebraicVariables,i+1) = Input_rpar.Get_EIR__Part__Count_Initial(i);
         muValues.push_back(Data_container(AlgebraicVariables,i+1));

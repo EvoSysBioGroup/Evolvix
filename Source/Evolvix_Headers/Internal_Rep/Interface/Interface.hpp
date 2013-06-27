@@ -54,6 +54,7 @@
 
 #include <string>
 #include <vector>
+#include <fstream>
 
 #include "Evolvix_ProtoBuf_Basic.pb.h"
 #include "Evolvix_ProtoBuf_Full.pb.h"
@@ -86,6 +87,7 @@ namespace Evolvix {
 //   Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID );
         class Interface {
         public:
+            Protobuf::Quest ProtoQuest;
             Mock_Internal_Rep* MA;
             Interface();
             virtual ~Interface();

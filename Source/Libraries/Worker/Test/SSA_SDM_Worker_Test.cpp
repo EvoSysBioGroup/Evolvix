@@ -31,7 +31,7 @@ struct SSA_Fixture {
 BOOST_FIXTURE_TEST_SUITE(SSA_SDM_Test_Suite, SSA_Fixture)
 
 BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
-    
+    /*
     NumberOfParts = 2;
 
     Initial_Counts.push_back(15);
@@ -132,7 +132,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     InterData.Link(EIR);
     Worker_SSA.Initialize(InterData);
     Worker_SSA.Start();
-
+*/
 }
 
 BOOST_AUTO_TEST_SUITE_END()

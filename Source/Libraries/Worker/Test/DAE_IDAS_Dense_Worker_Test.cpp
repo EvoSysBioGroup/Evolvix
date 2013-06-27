@@ -7,14 +7,24 @@
 #include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
+#include "Evolvix_ProtoBuf_Special.pb.h"
 #include <vector>
 #include <string>
+#include <fstream>
 
 struct DAE_Fixture {
     Evolvix::Internal_Rep::Interface InterData;
     Evolvix::Worker Worker_DAE;
     Mock_Internal_Rep EIR;
-    
+    Evolvix::Internal_Rep::Protobuf::Quest Quest_ProtoBuf;
+    Evolvix::Internal_Rep::Protobuf::Field_Simulation_Details_DAE_IDAS_dense DAE_IDAS_ProtoBuf;
+    Evolvix::Internal_Rep::Protobuf::Simulation_Is_Section_Fields DAE_Sec_ProtoBuf;
+    Evolvix::Internal_Rep::Protobuf::Simulation_Does_Section_Fields Time_ProtoBuf;
+    Evolvix::Internal_Rep::Protobuf::Field_Part_Population Part_ProtoBuf;
+
+    Evolvix::Internal_Rep::Protobuf::Simulation_Category SimCat_ProtoBuf;
+    Evolvix::Internal_Rep::Protobuf::Simulation_Sections SimSec_ProtoBuf;
+
     size_t NumberOfParts;                    // number of parts
     std::vector<double> Initial_Counts;      // initial y components
     std::vector<double> Absolute_Tolerance;  // absolute Tolerance
@@ -24,36 +34,63 @@ struct DAE_Fixture {
     double InitialStepsize;                  // Initial Stepsize
     std::vector<std::string> Part_Memo_IDs;
     std::vector<std::string> muEquations;
+
 };
 
 BOOST_FIXTURE_TEST_SUITE(DAE_IDAS_Dense_Test_Suite, DAE_Fixture)
 
 BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
+    std::fstream output("ProtoTest", std::ios::out | std::ios::binary);
+    std::cout << "lelel face" << std::endl;
+    Quest_ProtoBuf.add_part();
+    Quest_ProtoBuf.add_simulation();
+    Quest_ProtoBuf.SerializeToOstream(&output);
     
-    Absolute_Tolerance.push_back(1.0e-8);
-    Absolute_Tolerance.push_back(1.0e-14);
-    Absolute_Tolerance.push_back(1.0e-6);
-    Relative_Tolerance = 1.0e-4;
-    Time_Start = 0.0;
+    if(SimCat_ProtoBuf.has_specific()){
+    std::cout << "owowowowow" << std::endl;
+    }
+    if(SimSec_ProtoBuf.has_does() && SimSec_ProtoBuf.has_is()){
+      std::cout << "lelelelel" << std::endl;      
+    };
+    
+    if(DAE_Sec_ProtoBuf.has_details_dae_idas_dense()){
+       std::cout << "hueheuheuh" << std::endl;        
+    }
+    
+    Time_ProtoBuf.set_time_start(0.0);
+    Time_ProtoBuf.set_time_stop(50);
+    Time_ProtoBuf.SerializeToOstream(&output);
     
     ////////////////////////////////////////////////////////////////////////////////
     //PREDATOR-PREY MODEL
     
-    InitialStepsize = 1;
-    Time_Stop = 50;
     NumberOfParts = 2;
-    Initial_Counts.push_back(15);
-    Initial_Counts.push_back(4);
-    Initial_Counts.push_back(0);
-    Initial_Counts.push_back(0);
+    Part_ProtoBuf.add_count_initial_population(15);
+    Part_ProtoBuf.add_count_initial_population(4);
+    Part_ProtoBuf.add_count_initial_population(0);
+    Part_ProtoBuf.add_count_initial_population(0);
+    Part_ProtoBuf.add_part_memoid("Rabbits");
+    Part_ProtoBuf.add_part_memoid("Foxes");
+    Part_ProtoBuf.add_part_memoid("xd");
+    Part_ProtoBuf.add_part_memoid("yd");
+    
+    Part_ProtoBuf.SerializeToOstream(&output);
+    
+    DAE_IDAS_ProtoBuf.set_initialstepsize(1);
+    DAE_IDAS_ProtoBuf.set_relativetolerance(1.0e-4);
+    DAE_IDAS_ProtoBuf.add_dae_equation_muparserstring();
+    DAE_IDAS_ProtoBuf.set_dae_equation_muparserstring(0, "-xd + 0.65*Rabbits - 0.10*Rabbits*Foxes");
+
+    DAE_IDAS_ProtoBuf.add_dae_equation_muparserstring();
+    DAE_IDAS_ProtoBuf.set_dae_equation_muparserstring(1, "-yd + 0.06*Rabbits*Foxes - 0.32*Foxes");
+    
+    DAE_IDAS_ProtoBuf.SerializeToOstream(&output);
+    Time_ProtoBuf.SerializeToOstream(&output);
     
     Part_Memo_IDs.push_back("Rabbits");
     Part_Memo_IDs.push_back("Foxes");
     Part_Memo_IDs.push_back("xd");
     Part_Memo_IDs.push_back("yd");
-    
-    muEquations.push_back("-xd + 0.65*Rabbits - 0.10*Rabbits*Foxes");
-    muEquations.push_back("-yd + 0.06*Rabbits*Foxes - 0.32*Foxes");
     
     EIR.TimeSeries_input(
                           0,          // Part_ID
@@ -147,7 +184,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     Worker_DAE.Start();
 }
 BOOST_AUTO_TEST_CASE(Roberts_Model) {
-    
+    /*
     ////////////////////////////////////////////////////////////////////////////////
     //ROBERTS MODEL
     Time_Stop = 1.e6;
@@ -272,6 +309,7 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      0,          // File_Type
      
      "");// File_Name
+     */
 }
 
 

@@ -36,14 +36,11 @@ message Task_Sections {
 }
 
 
-
-
-
 message Part_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional Part_Is_Section_Fields             Is                      = 1;    //  
-    optional Part_Does_Section_Fields           Does                    = 3;    //  
+    optional Part_Does_Section_Fields           Does                    = 2;    //  
 }
 message Part_Is_Section_Fields {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
@@ -53,7 +50,7 @@ message Part_Is_Section_Fields {
     optional string               Part_Definition_Error        = 2;    //  
 }
 message Part_Does_Section_Fields {  
-    optional Field_Part_Population              Population              = 1;    //  
+    optional Field_Part_Population              Population              = 1;    //
     
     // Future:  If ever we need any action participation independent form population count changes...
     //          Consider bundeling them with whatever the property is that is being affected (e.g. molecular states, mutation counts,... vs part counts)    
@@ -68,7 +65,7 @@ message Action_Sections {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional Action_Is_Section_Fields           Is                      = 1;    //  
-    optional Action_Does_Section_Fields         Does                    = 3;    //  
+    optional Action_Does_Section_Fields         Does                    = 2;    //  
 }
 message Action_Is_Section_Fields {  
     // redesign these later
@@ -91,7 +88,7 @@ message Rate_Sections {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional Rate_Is_Section_Fields         Is                  = 1;    //  
-    optional Rate_Does_Section_Fields       Does                = 3;    //  
+    optional Rate_Does_Section_Fields       Does                = 2;    //  
 }
 message Rate_Is_Section_Fields {  
     // redesign these later
@@ -104,16 +101,11 @@ message Rate_Does_Section_Fields {
 }
 
 
-
- 
-
-
-
 message  TimeSeries_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional  TimeSeries_Is_Section_Fields          Is              = 1;    //  
-    optional  TimeSeries_Does_Section_Fields        Does            = 3;    //  
+    optional  TimeSeries_Does_Section_Fields        Does            = 2;    //  
 }
 message  TimeSeries_Is_Section_Fields {  
     // redesign these later
@@ -129,8 +121,8 @@ message  TimeSeries_Does_Section_Fields {
 message Simulation_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
-    optional Simulation_Is_Section_Fields               Is              = 1;    //  
-    optional Simulation_Does_Section_Fields             Does            = 3;    //  
+    required Simulation_Is_Section_Fields               Is              = 1;    //
+    required Simulation_Does_Section_Fields             Does            = 3;    //
 }
 message Simulation_Is_Section_Fields {  
     // redesign these later
@@ -146,7 +138,7 @@ message Simulation_Does_Section_Fields {
     optional double                 Time_Duration_Maxmum            = 2;    //  
     
     optional Number_Source          Time_Start_Source               = 3;    //  
-    optional double                 Time_Start                      = 4;    //  
+    optional double                 Time_Start                      = 4;    //
     
     optional Number_Source          Time_Stop_Source                = 5;    //  
     optional double                 Time_Stop                       = 6;    //  
@@ -162,15 +154,14 @@ message Simulation_Does_Section_Fields {
 // describes what the population associated with this part DOES
 message Field_Part_Population {
 
-    optional Number_Source               Count_Initial_Population_Source    = 3; 
-    optional double                      Count_Initial_Population           = 4; 
+    optional Number_Source               Count_Initial_Population_Source    = 1;
+    repeated double                      Count_Initial_Population           = 2; // This has the initial count for the varible and for the dot
+    optional ErrorTolerance_Source       Count_ErrorTolerance_Source        = 3;
+    optional ErrorTolerance              Count_ErrorTolerance               = 4;
 
-    optional ErrorTolerance_Source       Count_ErrorTolerance_Source        = 5; 
-    optional ErrorTolerance              Count_ErrorTolerance               = 6; 
-
-    optional ErrorTolerance_Source       LazyUpdate_ErrorTolerance_Source   = 7; 
-    optional ErrorTolerance              LazyUpdate_ErrorTolerance          = 8; 
-
+    optional ErrorTolerance_Source       LazyUpdate_ErrorTolerance_Source   = 5;
+    optional ErrorTolerance              LazyUpdate_ErrorTolerance          = 6; 
+    optional PopulationType_Enum         PopulationType     = 8 [ default = OneBeforeFirstValidEntry_eni ];
 
 
     // Record the contribution of each action that matters to changes in this part. These are the elementary building blocks of ODEs
@@ -195,15 +186,15 @@ message Field_Part_Population {
     
     } // end Part_Count_Change_Rate_CausedBy_Action
     
-    repeated Part_Count_Change_Rate_CausedBy_Action      Count_Change_Rate_CausedBy_Action_Compiled     = 9 ;    // produced by a Transformer that instantiates Rate equations
+    repeated Part_Count_Change_Rate_CausedBy_Action      Count_Change_Rate_CausedBy_Action_Compiled     = 7 ;    // produced by a Transformer that instantiates Rate equations
         
     // compile the individual action contributions in the containers above into usable equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_ODE          = 10 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_DAE          = 11 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexShort_ODE        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexShort_DAE        = 15 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_ODE          = 8 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_DAE          = 9 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 10 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 11 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexShort_ODE        = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexShort_DAE        = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
 
     message Part_Affects_Rate_Of_Action {
     optional Item_ID     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
@@ -220,9 +211,7 @@ message Field_Part_Population {
     
     // Actions affecting on this part...
     repeated Part_IsAffectedBy_Action       Action_Producing            = 20;  // Part_Produced
-    
-
-    optional String_Source       PopulationType_Source  = 1;
+    optional String_Source       PopulationType_Source  = 21;
     
     enum PopulationType_Enum {                      // Hardcoded complete list of all types of populations
         OneBeforeFirstValidEntry_eni    = 0  ;      // Loop start + invalid selection
@@ -258,15 +247,6 @@ message Field_Part_Population {
         //      // => pay the cost of choice in Flex only, if the user wants that.
         
     }
-    
-    optional PopulationType_Enum         PopulationType     = 2 [ default = OneBeforeFirstValidEntry_eni ];
-
-    
-
-    // Future ideas - Ignore this for now...
-        // TODO later:  Specify Copy mode for Population field...
-        // TODO later:  repeated Part_Count_Change_Rate_CausedBy_Action_Source   Count_Change_Rate_CausedBy_Action_Source = 21??;    // for recording directly in Evolvix Parts
-
 
 } // end Field_Part_Population
 
@@ -670,11 +650,21 @@ message Field_Simulation_Details_DAE_IDAS_dense {
 
 
     // for example Initial Stepsize can look like this:
-		optional    Number_Source       Stepsize_Initial_Source                   = 1 ; 
-		optional    double              Stepsize_Initial                          = 2 ;   
+		optional    Number_Source       InitialStepsize_Source                   = 1 ;
+		optional    double              InitialStepsize                          = 2 [ default = 1 ] ;
 		
+        optional    Number_Source       RelativeTolerance_Source                 = 3 ;
+		optional    double              RelativeTolerance                        = 5 [ default = 1.0e-4 ];
+		
+        optional    Number_Source       NumberofEquations_Source                 = 6 ;
+        optional    Item_ID             NumberofEquations                        = 7 ;
+		
+        repeated    String_Source       DAE_Equation_MuParserString_Source       = 8 ;
+        repeated    string              DAE_Equation_MuParserString              = 9 ;
+
+
 		// add more in the same pattern... and keep increasing the numbers... 
-		
+
 
 } // end message Field_Simulation_Details_DAE_IDAS_dense
 
