@@ -5,47 +5,261 @@
 
 
 
-/*
-//  The following line determines the namespace.
+
+//  The following line determines the namespace.  
 package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
 import "Evolvix_ProtoBuf_Basic.proto";
 
-message ParseLocation {  
-    optional int64      File_ID             = 1;    //  
-    optional int64      LineNumber          = 2;    //   
-    optional int64      StartPosition       = 3;    //   
+
+
+
+
+
+///// general 
+
+
+message Item_Sections {
+    optional Item_Is_Section_Fields             Is                      = 1;    //  
+    optional Item_Has_Section_Fields            Has                     = 2;    //  
+    optional Item_Does_Section_Fields           Does                    = 3;    //  
+    
+    // other sections follow here...
 }
 
-message ItemCategory {  
 
-    enum ItemCategory_Enum {                    // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection
-		    Model           = 1	;	
-    		Query           = 2	;	
-    		Task            = 3	;
-    		Action          = 4	;	
-    		Part            = 5	;	
-    		Rate            = 6	;	
-    		TimeSeries      = 7	;	
-    		Simulation      = 8	;	
-    		//  Variable    = 9	;	
- 	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
-    }
+message Item_Is_Section_Fields {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Fields defined in Evolvix
+    // Out-comment the Fields that are not currently needed in this section.
+
+    optional Info_Block_Source                  Info                    = 1;    //  
+    optional Field_Identity_of_Item             Identity                = 2;    //  
+
+}
+message Item_Has_Section_Fields {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Fields defined in Evolvix
+    // Out-comment the Fields that are not currently needed in this section.
+    optional Info_Block_Source                  Info                    = 1;    //  
+}
+message Item_Does_Section_Fields {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Fields defined in Evolvix
+    // Out-comment the Fields that are not currently needed in this section.
+    optional Info_Block_Source                  Info                    = 1;    //  
+}
+
+
+//////////////////////// Detailed Info blocks.
+
+message InfoBlock_Source {
+    // TODO...
+    optional string         RamblingComment_to_be_renamed        = 1;    //  
+}
+
+
+
+
+
+// Everything about identity in an evolvix file is put in here by the parser
+// and then needs to be processed by transformer to be read out by analyzer initiation methods.
+// 
+// All fields are optional except Category_ID and Item_ID. 
+//
+// Some can be made mandatory by 
+// setting category specific flags to force completeness like e.g. LatexMathNameShort, Speaking etc. 
+// 
+message Field_Identity_of_Item_Source {
     
-    optional ItemCategory_Enum Value    = 1 [default = OneBeforeFirstValidEntry_eni];
+    
+
+    /// TODO: ??? Seth: Which of the following enum solutions should I use???  ==> decide then apply same change to all definitions below....
+    // 
+
+        // The Internal	Category_ID is internally assigned during parsing as the parser recognized the Category. 
+        // Because this ID is so important, a copy is stored in each Item Record. 
+        // 
+        optional    ItemCategory                    Category_ID     = 1 ;   
+        optional    ItemCategory_Enum               Category_ID     = 1  [default = OneBeforeFirstValidEntry_eni] ;   
+    
+        optional    String_Source                   SubCategory_ID_Source   = 1 ;   // maybe point to Quest wide registry of subcategories that makes implementation easy...
+        optional    Item_ID_Core                    SubCategory_ID          = 1 ;   
+    
+    
+
+        // The Internal Item_ID is identical to the RecordNumber and to the VectorIndex in the Category_Container. It can be used to access the Item from the Interface.
+        // It is internally assigned during parsing. Because this ID is so important, it will be copied into the general classes of _Core representations to enable checks.
+        // This also contains the Memo_ID.
+        //
+        optional    Item_ID_Core                    Item_ID     = 1 ;   // TODO: Item_ID Item_ID does clash with type name; rename class to Item_ID_Core or rename this element to "ID"
+                    // alternatives considered by LL;
+                    // optional    Item_ID                      Item     = 1 ;   
+                    // optional    Item_ID                      ID     = 1 ;   
+                    // optional    Item_ID_Core                 ID     = 1 ;   
+
+		
+		
+		
+		// User given names for this Item ////////////////////////////////////////////////
+		
+		
+		// Unique Identifier
+		// Calling an identifier "unique" below means that this label is auto-checked by 
+		// a Transformer for uniqueness among all other identifiers for Items 
+		// in this Category in the Namespace of this unique identifier.
+		
+		// UserIndex
+		// Unique Item Identifier given at the top. Format: (#)*((.)*(#)*)*   // e.g. 1.2.4 for a mix of numbering and versioning of Items.
+        optional    String_Source                   UserIndex   = 1 ;   
+        
+		// UserName
+		// Unique Item Identifier given at the top. Determines default for UserNameShort etc.
+        optional    Identifier_Source                   UserName   = 1 ;   
+        
+		// Version
+		// Use if a separate Version counter is needed; has to be set directly by User, different from User Index. 
+        optional    String_Source                   Item_Version   = 1 ;   // does not have to be unique.
+        
+		// UserNameShort
+		// Unique Short Item Identifier can be given by User; if set by user this will determine the Memo_ID.
+		// Evolvix implements a default policy for determining this (1. UserName 2. UserNameSpeaking or
+		// 3. The shortest reasonable identifier for reuse allover. 
+		// UserNameShort is maintained in the form of the MemoID in the _Core representation and in Analyzers 
+		// to make debugging messages from there more meaningful.
+        // 
+        optional    String_Source                   UserNameShort   = 1 ;   
+        
+		// UserNameSpeaking
+		// Unique most reasonable speaking identifier for reuse allover. 
+		// Is passed on to plotting etc or documentation 
+        optional    String_Source                   UserNameSpeaking   = 1 ;   
+        
+		// LatexMathNameShort
+		// Unique Item Identifier MathSymbol recommended for compiling super concise Latex.
+        optional    String_Source                   LatexMathNameShort   = 1 ;   
+        
+		// LatexMathNameSpeaking
+		// Unique Item Identifier MathSymbol recommended for compiling better documented Latex.
+		// Default value: 1. UserNameSpeaking 2. LatexMathNameShort 3. Auto-generated MathSymbol recommended for compiling long Latex.
+        optional    String_Source                   UserName   = 1 ;   
+        
+		// Synonym
+		// Unique Item Identifier that should also point to the same Item as all other IDs here.
+		// Define as many synonyms as desired; add the source of the synonym to its name if important.
+	    // E.g. \"EC 2.4.3.4\"
+// Currently no separate space to define a \"type of synonym\" like \"EC\".
+	    // Put it all into \"….\", may include Latex; 
+	    // Limitations to this approach: There may be too many types across all categories to make this useful.  
+	    // Synonyms are difficult to handle as they evolve over long periods of time and in different communities.
+	    // So any approach will have limitations...
+	    //
+        repeated    String_Source                   Synonym   = 1 ;   
+        
+
+
+
+        // Class hierarchy /////////////////////////////////////////////////////////////// 
+		// All Types associated with an Item must have the same Category as the Item.
+		// These enable type checking and controlled object oriented class hierarchies.
+		// Whether copying from other Categories will every be allowed remains a question; it can't be precluded now. 
+		// Multiple Inheritance is allowed as long as it does not lead to discrepancies between names and definitions.
+		//
+        // Purpose:    Make it easy to flatten the copy hierarchy and error msgs.
+        //
+        
+		// Copy_Mode_Default
+		//  This allows setting the default for OO "inheritance" == "copy" behavior if specific fields do not override this.
+        optional    String_Source                       CopyModeDefault   = 1 ;   
+        
+		// Copy_Hierarchy_Next_General_Type
+		// Unique Item Identifier given at the top. Determines default for UserNameShort etc.
+		// If no type exists that is more general, then there is nothing to copy or flatten. 
+		// This is specified by the user. 
+        repeated    Identifier_Source                   Copy_Hierarchy_Next_General_Type_Source     = 1 ;   
+        repeated    Item_ID_Core                        Copy_Hierarchy_Next_General_Type            = 1 ;   
+
+		// Copy_Hierarchy_Next_Specific_Type
+		// If no type exists that is more specific, then there is nothing to copy or flatten. 
+        
+// This Info is added by the parser or a transformer, whenever a new Item uses this Item as a Type.  
+
+        // This cannot be specified direcly by the user. Hence no string is stored, but just the IDs. 
+        //
+        repeated    Item_ID_Core                        Copy_Hierarchy_Next_Specific_Type   = 1 ;   
+        
+        
+        
+        
+		///////////////////////////////////////////////////////////////////////////  
+        //////////////// Todo: LL: Implement later: /////////////////
+        ///////////////////////////////////////////////////////////////////////////
+        //
+        // The following need more work and are not immediately necessary for getting started:
+        //
+		
+		// bool Switchable  (Is_Invalid_Item // if there are low level problems....etc)
+		
+		// Existence fields for automatically turnining on/off
+		
+		// Array fields for automatically turning this into an array ; Careful about how that interacts with Populations (Array of Populations...); check the Field_ArrayDef... etc... and my notes..
+		
+		// Unit  // what unit does the "Amount" of this Item have...
+		
+        //    repeated"}, "EnclosingItem_ID
+= 20"
+        //    = Default = NoEnclosingItem, but if an entry is defined here, it is valid.
+
+        //    Automatically set by parser if this Item is defined in another Item.
+
+        //    After Integration all _AsParsed entries are converted to EnclosingItem_ID.
+// "},
+	 
+        //    repeated
+"},  "EnclosingItem"
+        //    // same as EnclosingItem_ID, only that this is used if the user provides anything 
+        //    that can be parsed and used to identify an enclosing item. During Integration, all these 
+        //    entries are removed while adding equivalent EnclosingItem_IDs."}, 
+
+	    // Repeat: Plot Style
+	    
+	    // repeat Map Location
+	    
+	    // Repeat Icon Graphics
+	    
+	    // Do NOT provide a default error tolerance here that is auto applied to all fields; that is too dangerous; override in Task if that is needed...
+	  
+	  
+
+} // end Field_Identity_of_Item
+
+
+
+
+
+
+
+///////////// Future work //////////////
+
+
+// An optimization that would probably be premature now ....
+//
+// Summary of all essential details about identity; Is automatically generated by transformers
+// in preparation for the consistent model representation needed for model analyzers to work on.
+message Field_Identity_of_Item__Super_Fast_Compact_Representation_of_Identity_to_be_Developed_in_the_future {
+
+    // only if we feel there is a use case for this and it is worth the complications; needs extra transformers to copy data over...
+    
+}
+
+
+
+////// the following may be special
+
+
+
+message ActionParticipation_Source  {  
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
 }
  
-
-//  More details can be found here:
-//  https://developers.google.com/protocol-buffers/docs/proto
-//  There is a lot of very helpful info here with a lot of relavent examples
-
-//  Jump to the types protocol buffers supports:
-//  https://developers.google.com/protocol-buffers/docs/proto#scalar
-
-//  Short style guide:
-//  https://developers.google.com/protocol-buffers/docs/style
-
-*/

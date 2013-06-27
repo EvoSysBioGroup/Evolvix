@@ -1,7 +1,19 @@
+
+
+
+
+
+
+
+
 //  The following line determines the namespace.  
 package Evolvix.Internal_Rep.Protobuf;
 
 //  No imports needed for the Basics file, which will be imported by all other files.
+
+
+
+
 
 
 message ParseLocation {  
@@ -10,6 +22,50 @@ message ParseLocation {
     optional int64      StartPosition       = 3;    //   
 }
  
+ 
+ 
+ 
+// Item_ID is renamed to Item_ID_Core
+message Item_ID_Core {
+
+    optional int64          Current_ID          = 1;    //  The currently valid ID needed to access the item in *this* protobuf file
+    optional int64          Final_ID            = 2;    //  Set to zero if not yet known or to something closer to Final if that helps. The ID needed to access this (or the related ancestral) item in the Quest_Full protobuf file, may not be valid in current file.
+    optional string         Memo_ID             = 3;    //  Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
+
+
+    // Memo_ID use philosophy:
+    //
+    // The Memo_ID is an internal Item name as derived from UserNameShort or similar, the Item's Namespace and automated modifications thereof. 
+    // This is preserved throughout Quest processing and ends up in the HDF5 results files for uniquely identifying reported data. 
+    // Each Memo_ID is unique within a Quest. To facilitate this, the Item category, namespace, auto-expansions etc 
+    // all modify the shortest available Item name according to preset rules.
+ This facilitates one global namespace for input and output parameters of 
+    // a single run result as reported in the SRR_Table in HDF5 files. The uniqueness of Memo_ID in a Quest allows 
+    // construction of such a table for easy access of results in the end (plot any vs any parameter). 
+It also makes it easy to 
+    // report meaningful Item IDs at runtime if errors occur. 
+Linking Memo_ID back to where it comes from can be done by 
+    // using the details stored in Quest_Full. If requested such relevant info could be send along with a Workunit. 
+    // 
+Keep the Memo_ID as short as possible, but still use as much memorable symbols as possible, as these names will be 
+    // everywhere but may also be read by humans. Use external info for explaining more. 
+Maintain a Quest wide index on Memo_IDs to find 
+    // related info quickly.
+
+
+
+
+
+
+    // rename to make messages read nicer??
+    // optional int64          Current           = 1;    //  The currently valid ID needed to access the item in *this* protobuf file
+    //     optional int64          Final             = 2;    //  The ID needed to access this (or the related ancestral) item in the Quest_Full protobuf file, may not be valid in current file.
+     //    optional string         Memo             = 3;    //  The globally unique memorable ID string in the Quest_Full protobuf file 
+
+
+    
+}
+
 
 message ItemCategory {  
 
@@ -89,19 +145,21 @@ message FieldCategory {
     optional FieldCategory_Enum Value     = 1 [default = OneBeforeFirstValidEntry_eni];
 }
  
+
+
+
+
+
+
+
 message Expression_Source {  
     optional string         Value_Parsed        = 1;    //  
     optional string         Value               = 2;    //   
     optional ParseLocation  Value_ParseStart    = 3;    //   
     optional double         Value_Preview       = 4;    //   
 }
+ 
 
-message ActionParticipation_Source  {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
 
 message Number_Source {
     optional string         Value_Parsed        = 1;    //  
@@ -117,13 +175,6 @@ message String_Source {
     optional double         Value_Preview       = 4;    //   
 }
 
-message ErrorTolerance_Source {
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
-
 message Identifier_Source {
     optional string         Value_Parsed        = 1;    //  
     optional string         Value               = 2;    //   
@@ -131,12 +182,17 @@ message Identifier_Source {
     optional double         Value_Preview       = 4;    //   
 }
 
-message InfoBlock_Source {
+
+
+
+
+message ErrorTolerance_Source {
     optional string         Value_Parsed        = 1;    //  
     optional string         Value               = 2;    //   
     optional ParseLocation  Value_ParseStart    = 3;    //   
     optional double         Value_Preview       = 4;    //   
 }
+
 
 message ErrorTolerance {
     optional string         Value_Parsed        = 1;    //  
@@ -146,18 +202,8 @@ message ErrorTolerance {
 }
 
 
-message Item_Sections {
-    optional Item_Identity  Identity           = 1;    //
-}
 
-message Item_Identity {
-    optional Item_ID  Info           = 1;    //
-}
 
-message Item_ID {
-    optional string         Memo_ID        = 1;    //
-    optional int64          ID               = 2;    //
-}
 
 message RepeatedField_LikeAStruct { //  but still really just another message
     optional uint64     an_ID            = 1;    //  An id for this repeated field.  This probably doesn't make sense, but maybe depending on the context.
