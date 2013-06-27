@@ -11,7 +11,6 @@ options
 {
 
 #include "Evolvix_Language_Definition_ANTLRLexer.hpp"
-#include "Evolvix_Headers/Evolvix_Language/Evolvix_Parser/Bridge_to_ANTLR/MoveData_From_ANTLR_To_Internal_Representation.hpp"
 
 #define IdentifierLength_DEFINED 10000
 #define ANTLR_text_size_minimum_DEFINED 0  // bytecount of actual string + null-byte  as given by  identifier.text->size
@@ -107,7 +106,7 @@ parseEStory returns []
 		std::cout << "Model initialization is complete. \n";
 	}
 	:
-	COMMENT* 'StoryZ' ID '{'(verb_block|COMMENT)*'}' {$parseEStory::name = $ID.text; std::cout << "This is the story name: " << $ID.text << std::endl;}
+	COMMENT* 'Story' ID '{'(verb_block|COMMENT)*'}' {$parseEStory::name = $ID.text; std::cout << "This is the story name: " << $ID.text << std::endl;}
 	;
 
 verb_block
