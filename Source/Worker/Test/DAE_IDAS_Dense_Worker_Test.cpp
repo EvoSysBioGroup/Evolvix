@@ -45,6 +45,7 @@ struct DAE_Fixture {
     std::vector<std::string> muEquations;
     
     void AddPartToProto(double Init_Value, std::string Memo_Name){
+        
         PartCat_ProtoBuf =  Quest_ProtoBuf.add_part();
         Item_ProtoBuf.set_memo_id(Memo_Name);
         Identity_ProtoBuf.set_allocated_info(&Item_ProtoBuf);

@@ -33,19 +33,19 @@ message Item_Is_Section_Fields {
     // Use protocol buffer tag numbers that correspond to the sequence of Fields defined in Evolvix
     // Out-comment the Fields that are not currently needed in this section.
 
-    optional Info_Block_Source                  Info                    = 1;    //  
-    optional Field_Identity_of_Item             Identity                = 2;    //  
+    optional InfoBlock_Source                  Info                    = 1;    //
+    optional Field_Identity_of_Item            Identity                = 2;    //  
 
 }
 message Item_Has_Section_Fields {  
     // Use protocol buffer tag numbers that correspond to the sequence of Fields defined in Evolvix
     // Out-comment the Fields that are not currently needed in this section.
-    optional Info_Block_Source                  Info                    = 1;    //  
+    optional InfoBlock_Source                  Info                    = 1;    //  
 }
 message Item_Does_Section_Fields {  
     // Use protocol buffer tag numbers that correspond to the sequence of Fields defined in Evolvix
     // Out-comment the Fields that are not currently needed in this section.
-    optional Info_Block_Source                  Info                    = 1;    //  
+    optional InfoBlock_Source                  Info                    = 1;    //
 }
 
 
@@ -68,7 +68,7 @@ message InfoBlock_Source {
 // Some can be made mandatory by 
 // setting category specific flags to force completeness like e.g. LatexMathNameShort, Speaking etc. 
 // 
-message Field_Identity_of_Item_Source {
+message Field_Identity_of_Item {
     
     
 
@@ -78,11 +78,11 @@ message Field_Identity_of_Item_Source {
         // The Internal	Category_ID is internally assigned during parsing as the parser recognized the Category. 
         // Because this ID is so important, a copy is stored in each Item Record. 
         // 
-        optional    ItemCategory                    Category_ID     = 1 ;   
-        optional    ItemCategory_Enum               Category_ID     = 1  [default = OneBeforeFirstValidEntry_eni] ;   
+        optional    ItemCategory                    Category_ID             = 1 ;
+ //TODO:optional    ItemCategory_Enum               Category_ID_enum        = 2  [default = OneBeforeFirstValidEntry_eni] ;
     
-        optional    String_Source                   SubCategory_ID_Source   = 1 ;   // maybe point to Quest wide registry of subcategories that makes implementation easy...
-        optional    Item_ID_Core                    SubCategory_ID          = 1 ;   
+        optional    String_Source                   SubCategory_ID_Source   = 3 ;   // maybe point to Quest wide registry of subcategories that makes implementation easy...
+        optional    Item_ID_Core                    SubCategory_ID          = 4 ;   
     
     
 
@@ -90,7 +90,7 @@ message Field_Identity_of_Item_Source {
         // It is internally assigned during parsing. Because this ID is so important, it will be copied into the general classes of _Core representations to enable checks.
         // This also contains the Memo_ID.
         //
-        optional    Item_ID_Core                    Item_ID     = 1 ;   // TODO: Item_ID Item_ID does clash with type name; rename class to Item_ID_Core or rename this element to "ID"
+        optional    Item_ID_Core                    Item_ID     = 5 ;   // TODO: Item_ID Item_ID does clash with type name; rename class to Item_ID_Core or rename this element to "ID"
                     // alternatives considered by LL;
                     // optional    Item_ID                      Item     = 1 ;   
                     // optional    Item_ID                      ID     = 1 ;   
@@ -109,15 +109,15 @@ message Field_Identity_of_Item_Source {
 		
 		// UserIndex
 		// Unique Item Identifier given at the top. Format: (#)*((.)*(#)*)*   // e.g. 1.2.4 for a mix of numbering and versioning of Items.
-        optional    String_Source                   UserIndex   = 1 ;   
+        optional    String_Source                   UserIndex   = 6 ;   
         
 		// UserName
 		// Unique Item Identifier given at the top. Determines default for UserNameShort etc.
-        optional    Identifier_Source                   UserName   = 1 ;   
+        optional    Identifier_Source                UserName   = 7 ;   
         
 		// Version
 		// Use if a separate Version counter is needed; has to be set directly by User, different from User Index. 
-        optional    String_Source                   Item_Version   = 1 ;   // does not have to be unique.
+        optional    String_Source                   Item_Version   = 8 ;   // does not have to be unique.
         
 		// UserNameShort
 		// Unique Short Item Identifier can be given by User; if set by user this will determine the Memo_ID.
@@ -126,33 +126,33 @@ message Field_Identity_of_Item_Source {
 		// UserNameShort is maintained in the form of the MemoID in the _Core representation and in Analyzers 
 		// to make debugging messages from there more meaningful.
         // 
-        optional    String_Source                   UserNameShort   = 1 ;   
+        optional    String_Source                   UserNameShort   = 9 ;   
         
 		// UserNameSpeaking
 		// Unique most reasonable speaking identifier for reuse allover. 
 		// Is passed on to plotting etc or documentation 
-        optional    String_Source                   UserNameSpeaking   = 1 ;   
+        optional    String_Source                   UserNameSpeaking   = 10 ;   
         
 		// LatexMathNameShort
 		// Unique Item Identifier MathSymbol recommended for compiling super concise Latex.
-        optional    String_Source                   LatexMathNameShort   = 1 ;   
+        optional    String_Source                   LatexMathNameShort   = 11 ;   
         
 		// LatexMathNameSpeaking
 		// Unique Item Identifier MathSymbol recommended for compiling better documented Latex.
 		// Default value: 1. UserNameSpeaking 2. LatexMathNameShort 3. Auto-generated MathSymbol recommended for compiling long Latex.
-        optional    String_Source                   UserName   = 1 ;   
+        optional    String_Source                   LatexMathNameSpeaking   = 12 ;   
         
 		// Synonym
 		// Unique Item Identifier that should also point to the same Item as all other IDs here.
 		// Define as many synonyms as desired; add the source of the synonym to its name if important.
 	    // E.g. \"EC 2.4.3.4\"
-// Currently no separate space to define a \"type of synonym\" like \"EC\".
+        // Currently no separate space to define a \"type of synonym\" like \"EC\".
 	    // Put it all into \"….\", may include Latex; 
 	    // Limitations to this approach: There may be too many types across all categories to make this useful.  
 	    // Synonyms are difficult to handle as they evolve over long periods of time and in different communities.
 	    // So any approach will have limitations...
 	    //
-        repeated    String_Source                   Synonym   = 1 ;   
+        repeated    String_Source                   Synonym   = 13 ;   
         
 
 
@@ -168,14 +168,14 @@ message Field_Identity_of_Item_Source {
         
 		// Copy_Mode_Default
 		//  This allows setting the default for OO "inheritance" == "copy" behavior if specific fields do not override this.
-        optional    String_Source                       CopyModeDefault   = 1 ;   
+        optional    String_Source                       CopyModeDefault   = 14 ;   
         
 		// Copy_Hierarchy_Next_General_Type
 		// Unique Item Identifier given at the top. Determines default for UserNameShort etc.
 		// If no type exists that is more general, then there is nothing to copy or flatten. 
 		// This is specified by the user. 
-        repeated    Identifier_Source                   Copy_Hierarchy_Next_General_Type_Source     = 1 ;   
-        repeated    Item_ID_Core                        Copy_Hierarchy_Next_General_Type            = 1 ;   
+        repeated    Identifier_Source                   Copy_Hierarchy_Next_General_Type_Source     = 15 ;   
+        repeated    Item_ID_Core                        Copy_Hierarchy_Next_General_Type            = 16 ;   
 
 		// Copy_Hierarchy_Next_Specific_Type
 		// If no type exists that is more specific, then there is nothing to copy or flatten. 
@@ -184,7 +184,7 @@ message Field_Identity_of_Item_Source {
 
         // This cannot be specified direcly by the user. Hence no string is stored, but just the IDs. 
         //
-        repeated    Item_ID_Core                        Copy_Hierarchy_Next_Specific_Type   = 1 ;   
+        repeated    Item_ID_Core                        Copy_Hierarchy_Next_Specific_Type   = 17 ;   
         
         
         
@@ -204,17 +204,15 @@ message Field_Identity_of_Item_Source {
 		
 		// Unit  // what unit does the "Amount" of this Item have...
 		
-        //    repeated"}, "EnclosingItem_ID
-= 20"
+        //    repeated"}, "EnclosingItem_ID = 20"
         //    = Default = NoEnclosingItem, but if an entry is defined here, it is valid.
 
         //    Automatically set by parser if this Item is defined in another Item.
 
         //    After Integration all _AsParsed entries are converted to EnclosingItem_ID.
-// "},
+        // "},
 	 
-        //    repeated
-"},  "EnclosingItem"
+        //    repeated "},  "EnclosingItem"
         //    // same as EnclosingItem_ID, only that this is used if the user provides anything 
         //    that can be parsed and used to identify an enclosing item. During Integration, all these 
         //    entries are removed while adding equivalent EnclosingItem_IDs."}, 

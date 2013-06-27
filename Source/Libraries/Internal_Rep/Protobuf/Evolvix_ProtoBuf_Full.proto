@@ -7,7 +7,7 @@
 
 
 //  The following line determines the namespace.  
-package Evolvix.Internal_Rep.ProtocolBuffers;
+package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
 import "Evolvix_ProtoBuf_Basic.proto";
@@ -19,7 +19,7 @@ import "Evolvix_ProtoBuf_Special.proto";
 
 message Quest {  
     repeated string                         SourceFile      = 1;    //  all files parsed as part of this Quest
-    optional InfoBlock_Source               Info            = 2;    //  
+    optional InfoBlock_Source              Info            = 2;    //  
     
     repeated Model_Category                 Model           = 3;    //  
     repeated Query_Category                 Query           = 4;    //  
