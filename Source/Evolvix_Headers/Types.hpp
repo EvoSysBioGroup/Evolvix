@@ -51,7 +51,7 @@
 ///  not include it or stdint.h, so that header needs to be provided for compatibility.
 ///
 ///  What variables/trpes do we want to be able to change dynamically?  And in this
-///  context I don't mean dynamically at run-time.  Usually ints for counts, and possibly
+///  context I don't mean dynamically at run-time.  Usually ints for Amounts, and possibly
 ///  float size for precision.  What else?
 ///
 ///  6/20/2013 - We are going to use boost/cstdint.hpp for cross-platform compatibility and redefine all the types into our Evolvix namespace.  We'll keep the general naming format, but drop the _t.

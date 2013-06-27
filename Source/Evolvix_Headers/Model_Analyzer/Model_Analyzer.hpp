@@ -13,14 +13,14 @@
 #ifndef Model_Analyzer_h
 #define Model_Analyzer_h
 
-#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Types.hpp"
 
 
 namespace Evolvix {
     namespace Query {
-        class TimeSeries_Counts_Manager;
+        class TimeSeries_Amounts_Manager;
     }
     namespace Internal_Rep {
         class Interface;
@@ -54,32 +54,32 @@ namespace Evolvix {
              pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After
              PrepareForPause() completes, Start() returns and hands control back to the method that called it.  After pausing Start(), the caller should be able to resume analysis from
              where it left off.  Start() is not expected to "clean up" after it finishes, because that is the job of Finalize().
-             @param TSM_rpar of type TimeSeries_Counts_Manager&
+             @param TSM_rpar of type TimeSeries_Amounts_Manager&
              @sa Model_Analyzer::PauseFlag
              @sa Model_Analyzer::PrepareForPause()
              @sa Model_Analyzer::Finalize()
              */
-            virtual void Start(Query::TimeSeries_Counts_Manager&) = 0;
+            virtual void Start(Query::TimeSeries_Amounts_Manager&) = 0;
             
-            /** Returns the part count of the Part that is given as an input as Part_ID
+            /** Returns the part Amount of the Part that is given as an input as Part_ID
              @param PartID_vpar of type size_t
-             @return Part_Count_Current of type double
+             @return Part_Amount_Current of type double
              */
-            virtual double Get_Part_Count(const Part_ID) const = 0;
+            virtual double Get_Part_Amount(const Part_ID) const = 0;
             
-            /** The parameter tells the function which part we would like the previous count of.
+            /** The parameter tells the function which part we would like the previous Amount of.
              @param PartID_vpar of type size_t
-             @return Part_Count_PreviousTimeStep of type double
+             @return Part_Amount_PreviousTimeStep of type double
              */
-            virtual double Get_Part_Count_PreviousTimeStep(const Part_ID) const = 0;
+            virtual double Get_Part_Amount_PreviousTimeStep(const Part_ID) const = 0;
             
             /**
-             * The Analyzer computes the Count for a respective Time
+             * The Analyzer computes the Amount for a respective Time
              * @param PartID_vpar of type size_t
              * @param Time_Input_vpar of type double
-             * @return Interpolated Count of type double
+             * @return Interpolated Amount of type double
              */
-            virtual double Get_Interpolated_Count(const Part_ID, const double) const = 0;
+            virtual double Get_Interpolated_Amount(const Part_ID, const double) const = 0;
             
             virtual double Get_Interpolated_Time(const Part_ID, const double) const = 0;
         };

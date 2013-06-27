@@ -147,7 +147,7 @@ Make_Build_Folders() {
 		
 		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Parser
 		
-		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Query/TimeSeries_Counts_Manager
+		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Query/TimeSeries_Amounts_Manager
 		
 		mkdir -p "${EVOLVIX_BUILD_LIB_DIR}"/Tool
 		
@@ -485,36 +485,36 @@ function Run_CMake() {
     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Interface/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_INTERFACE
 
-#: <<'#COMMENT_SDM'
+: <<'#COMMENT_SDM'
 	#Run CMake for SSA_SDM
 	printf "%b" "\nRunning CMake for SSA_SDM...\n"
 	cd "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
 	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; } 
 #COMMENT_SDM
 
-#: <<'#COMMENT_DAE_IDAS'
+: <<'#COMMENT_DAE_IDAS'
   	#Run CMake for DAE_IDAS_Dense
   	printf "%b" "\nRunning CMake for DAE_IDAS_Dense...\n"
   	cd "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_BUILD_ERROR_LOG"; }
 #COMMENT_DAE_IDAS
 
-#: <<'#COMMENT_PARSER'
+: <<'#COMMENT_PARSER'
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
  	cd "${EVOLVIX_BUILD_LIB_DIR}/Parser"
  	cmake -G "${Generator_Name}" -D CMAKE_BUILD_TYPE="${Build_Type}" "${EVOLVIX_SOURCE_LIB_DIR}/Parser" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_PARSER
 
-#: <<'#COMMENT_TSM'
-    #Run CMake for TimeSeries_Counts_Manager
-  	printf "%b" "\nRunning CMake for TimeSeries_Counts_Manager...\n"
-  	cd "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Counts_Manager"
-  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Counts_Manager/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+: <<'#COMMENT_TSM'
+    #Run CMake for TimeSeries_Amounts_Manager
+  	printf "%b" "\nRunning CMake for TimeSeries_Amounts_Manager...\n"
+  	cd "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager"
+  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_TSM
 
 
-: <<'#COMMENT_WORKER'
+#: <<'#COMMENT_WORKER'
      #Run CMake for Worker
      printf "%b" "\nRunning CMake for Worker...\n"
 

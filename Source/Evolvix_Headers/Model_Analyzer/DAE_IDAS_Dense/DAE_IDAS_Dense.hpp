@@ -52,7 +52,7 @@
 
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 
 #include <IDAS/idas.h>             /* prototypes for IDASfcts. and consts. */
 #include <IDAS/IDAS_dense.h>       /* prototype for IDADense */
@@ -87,10 +87,10 @@ namespace Model_Analyzer {
         virtual void Initialize(const Internal_Rep::Interface& Input_rpar);
             
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     arries out the recursive steps to compute the counts for every part
-        ///  @details   The Time generated in each step is given to TimeSeries_Counts_Manager so further operations can be taken. Such operations vary from acquaring Counts of particular parts to Interpolating Counts or Time. This function stops when the solver reaches the Time_Stop specified by the user
-        ///  @param TSM_rpar of type TimeSeries_Counts_Manager&
-        virtual void Start(Query::TimeSeries_Counts_Manager& TSM_rpar);
+        ///  @brief     arries out the recursive steps to compute the Amounts for every part
+        ///  @details   The Time generated in each step is given to TimeSeries_Amounts_Manager so further operations can be taken. Such operations vary from acquaring Amounts of particular parts to Interpolating Amounts or Time. This function stops when the solver reaches the Time_Stop specified by the user
+        ///  @param TSM_rpar of type TimeSeries_Amounts_Manager&
+        virtual void Start(Query::TimeSeries_Amounts_Manager& TSM_rpar);
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     called when Start() sees that PauseFlag has been set.
         ///  @details   The job of PrepareForPause() is to clean up and save and necessary states in order to allow a smooth transfer of control back to the function that called Start().  PrepareForPause() must make sure that calling Start() again results in resuming from where Start() left
@@ -132,30 +132,30 @@ namespace Model_Analyzer {
         virtual double Get_Time_Stop()const {return 0;}
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Returns the Count of the Part that cooresponds to the Part_ID parameter.
+        ///  @brief     Returns the Amount of the Part that cooresponds to the Part_ID parameter.
         ///  @param PartID
-        ///  @return Part_Count
-        virtual double Get_Part_Count(const size_t Part_ID_vpar) const ;
+        ///  @return Part_Amount
+        virtual double Get_Part_Amount(const size_t Part_ID_vpar) const ;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     The parameter tells the function which part we would like the prevous count of
+        ///  @brief     The parameter tells the function which part we would like the prevous Amount of
         ///  @param     PartID_vpar 
-        ///  @return    Part_Count_PreviousTimeStep
-        virtual double Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const;
+        ///  @return    Part_Amount_PreviousTimeStep
+        virtual double Get_Part_Amount_PreviousTimeStep(const size_t Part_ID_vpar) const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     The Analyzer computes the Time for a respective Count
+        ///  @brief     The Analyzer computes the Time for a respective Amount
         ///  @param PartID_vpar of type size_t
-        ///  @param Count_Input_vpar
+        ///  @param Amount_Input_vpar
         ///  @return    Interpolated Time
-        virtual double Get_Interpolated_Time( const Part_ID Part_ID_vpar, const double Count_Input_vpar) const;
+        virtual double Get_Interpolated_Time( const Part_ID Part_ID_vpar, const double Amount_Input_vpar) const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief The Analyzer computes the Count for a respective Time
+        ///  @brief The Analyzer computes the Amount for a respective Time
         ///  @param PartID_vpar
         ///  @param Time_Input_vpar
-        ///  @return Interpolated Count
-        virtual double Get_Interpolated_Count( const Part_ID Part_ID_vpar, const double Time_Input_vpar) const;
+        ///  @return Interpolated Amount
+        virtual double Get_Interpolated_Amount( const Part_ID Part_ID_vpar, const double Time_Input_vpar) const;
 
     private:    
         ////////////////////////////////////////////////////////////////////////////////
@@ -169,11 +169,11 @@ namespace Model_Analyzer {
         double Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a,
                 double NextPoint_b, double LastPoint_b) const;
         
-        N_Vector DifferentialVariables; ///< Contains pointers to all of the current counts of the differential variables. N_Vector is a container designed by Sundials and its used by the package to store data
+        N_Vector DifferentialVariables; ///< Contains pointers to all of the current Amounts of the differential variables. N_Vector is a container designed by Sundials and its used by the package to store data
         
-        N_Vector AlgebraicVariables; ///< Contains pointers to all of the current counts of the algebraic variables. N_Vector is a container designed by Sundials and its used by the package to store data
+        N_Vector AlgebraicVariables; ///< Contains pointers to all of the current Amounts of the algebraic variables. N_Vector is a container designed by Sundials and its used by the package to store data
 
-        N_Vector AlgebraicVariables_PreviousTimeStep; ///<Contains pointers to all of the algebraic counts of the previous step of the Parts. N_Vector is a container designed by Sundials and its used by the package to store data
+        N_Vector AlgebraicVariables_PreviousTimeStep; ///<Contains pointers to all of the algebraic Amounts of the previous step of the Parts. N_Vector is a container designed by Sundials and its used by the package to store data
         
         realtype RelativeTolerance; ///<Stores the user-specified Relative tolerance for the analysis.
         

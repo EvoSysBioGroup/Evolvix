@@ -65,13 +65,13 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) 
     Step_Size = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize();
     std::cout << RelativeTolerance;
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
-        Data_container(AlgebraicVariables,i+1) = Input_rpar.Get_EIR__Part__Count_Initial(i);
+        Data_container(AlgebraicVariables,i+1) = Input_rpar.Get_EIR__Part__Amount_Initial(i);
         muValues.push_back(Data_container(AlgebraicVariables,i+1));
         muVariables.push_back(Input_rpar.Get_EIR__Part__Memo_ID(i));
     }
 
     for(std::vector<int>::size_type i = NumberOfParts; i != 2*NumberOfParts; i++) {
-        Data_container(DifferentialVariables,i-NumberOfParts+1) = Input_rpar.Get_EIR__Part__Count_Initial(i);
+        Data_container(DifferentialVariables,i-NumberOfParts+1) = Input_rpar.Get_EIR__Part__Amount_Initial(i);
         muValues.push_back(Data_container(DifferentialVariables,i-NumberOfParts+1));
         muVariables.push_back(Input_rpar.Get_EIR__Part__Memo_ID(i));
     }
@@ -107,15 +107,15 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) 
     
 }
 
-double EMA::DAE_IDAS_Dense::Get_Part_Count(const size_t Part_ID_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Part_Amount(const size_t Part_ID_vpar) const {
     return Data_container(AlgebraicVariables, Part_ID_vpar+1);
 }
 
-double EMA::DAE_IDAS_Dense::Get_Part_Count_PreviousTimeStep(const size_t Part_ID_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Part_Amount_PreviousTimeStep(const size_t Part_ID_vpar) const {
     return Data_container(AlgebraicVariables_PreviousTimeStep, Part_ID_vpar+1);
 }
 
-void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Counts_Manager& TSM_rpar){
+void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
     TSM_rpar.Model_ref = this;
     Time_Start += Step_Size;
     while(1) {
@@ -127,7 +127,7 @@ void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Counts_Manager& TSM_rpar){
     
        ida_status= IDASolve(ida_mem, Time_Start, &Time_Global_Current, AlgebraicVariables, DifferentialVariables, IDA_ONE_STEP);
 
-        TSM_rpar.Report_Requested_Counts(Time_Global_Current);
+        TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
         
         
         if (ida_status == IDA_TSTOP_RETURN) {
@@ -155,14 +155,14 @@ void EMA::DAE_IDAS_Dense::Set_Time_Stop(double){
     
 }
 
-double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Part_ID Part_ID_vpar, const double Count_Input_vpar) const {
-    return Interpolate(Count_Input_vpar, Get_Part_Count_PreviousTimeStep(Part_ID_vpar), Get_Part_Count(Part_ID_vpar), 
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Part_ID Part_ID_vpar, const double Amount_Input_vpar) const {
+    return Interpolate(Amount_Input_vpar, Get_Part_Amount_PreviousTimeStep(Part_ID_vpar), Get_Part_Amount(Part_ID_vpar), 
             Time_Global_LastTimeStep, Time_Global_Current);
 }
  
-double EMA::DAE_IDAS_Dense::Get_Interpolated_Count(const Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Amount(const Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
     return Interpolate(Time_Input_vpar, Time_Global_Current, Time_Global_LastTimeStep,
-            Get_Part_Count(Part_ID_vpar), Get_Part_Count_PreviousTimeStep(Part_ID_vpar));
+            Get_Part_Amount(Part_ID_vpar), Get_Part_Amount_PreviousTimeStep(Part_ID_vpar));
 }
 
 double EMA::DAE_IDAS_Dense::Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a, double NextPoint_b, double LastPoint_b) const { // spliting interpolation.

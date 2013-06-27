@@ -58,7 +58,7 @@ public:
     //
     // Common Inputs
     size_t NumberOfParts;                // number of equations
-    std::vector<double> Initial_Counts;      // initial y components
+    std::vector<double> Initial_Amounts;      // initial y components
     double Time_Start;                     // Initial Time
     double Time_Stop;                        // Stop Time
     std::vector<std::string> Part_Memo_IDs;
@@ -74,7 +74,7 @@ public:
     
     void DAE_Input_Index(
                          size_t NumberOfParts_vpar,
-                         std::vector<double> Initial_Counts_vpar,
+                         std::vector<double> Initial_Amounts_vpar,
                          std::vector<double> Absolute_Tolerance_vpar,
                          double Relative_Tolerance_vpar,
                          double Time_Start_vpar,
@@ -93,7 +93,7 @@ public:
     std::vector<size_t> PartsAffected(size_t Action_ID_vpar);
     void SDM_Input_Index(
                          size_t NumberOfParts_vpar,
-                         std::vector<double> Initial_Counts_vpar,
+                         std::vector<double> Initial_Amounts_vpar,
                          double Time_Start_vpar,
                          double Time_Stop_vpar,
                          std::vector<std::map<size_t, double> > ActionsPartsTable_vpar,
@@ -119,8 +119,8 @@ public:
                           const double ChangesExceeding_Limit_1_vpar,
                           const double ChangesExceeding_Limit_2_vpar,
                           const double ReportingTime_Interval_vpar,
-                          const std::string Record_Counts_When_Crossing_Times_vpar,
-                          const std::string Record_Times_When_Crossing_Counts_vpar,
+                          const std::string Record_Amounts_When_Crossing_Times_vpar,
+                          const std::string Record_Times_When_Crossing_Amounts_vpar,
                           const int File_Type_vpar,
                           const std::string File_Name_vpar
                           );
@@ -141,8 +141,8 @@ struct  TimeSeries_Index {
     double ChangesExceeding_Limit_1;
     double ChangesExceeding_Limit_2;
     double ReportingTime_Interval;
-    std::string Record_Counts_When_Crossing_Times;
-    std::string Record_Times_When_Crossing_Counts;
+    std::string Record_Amounts_When_Crossing_Times;
+    std::string Record_Times_When_Crossing_Amounts;
     int File_Type;
     std::string File_Name;
     
@@ -159,8 +159,8 @@ struct  TimeSeries_Index {
                      const double ChangesExceeding_Limit_1_vpar,
                      const double ChangesExceeding_Limit_2_vpar,
                      const double ReportingTime_Interval_vpar,
-                     const std::string Record_Counts_When_Crossing_Times_vpar,
-                     const std::string Record_Times_When_Crossing_Counts_vpar,
+                     const std::string Record_Amounts_When_Crossing_Times_vpar,
+                     const std::string Record_Times_When_Crossing_Amounts_vpar,
                      const int File_Type_vpar,
                      const std::string File_Name_vpar
                      )
@@ -177,8 +177,8 @@ struct  TimeSeries_Index {
     ChangesExceeding_Limit_1 (ChangesExceeding_Limit_1_vpar),
     ChangesExceeding_Limit_2 (ChangesExceeding_Limit_2_vpar),
     ReportingTime_Interval (ReportingTime_Interval_vpar),
-    Record_Counts_When_Crossing_Times (Record_Counts_When_Crossing_Times_vpar),
-    Record_Times_When_Crossing_Counts (Record_Times_When_Crossing_Counts_vpar),
+    Record_Amounts_When_Crossing_Times (Record_Amounts_When_Crossing_Times_vpar),
+    Record_Times_When_Crossing_Amounts (Record_Times_When_Crossing_Amounts_vpar),
     File_Type (File_Type_vpar),
     File_Name (File_Name_vpar)
     {

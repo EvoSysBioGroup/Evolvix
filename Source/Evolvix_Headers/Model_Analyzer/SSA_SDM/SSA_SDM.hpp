@@ -82,7 +82,7 @@ namespace Model_Analyzer {
         ///  @brief     Starts the simulation.
         ///  @details   Can be called after Initialize() completes.  Returns when the simulation time exceeds the stop time.
         ///
-        virtual void Start(Query::TimeSeries_Counts_Manager&);
+        virtual void Start(Query::TimeSeries_Amounts_Manager&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Sets the pseudorandom number generator.
@@ -97,28 +97,28 @@ namespace Model_Analyzer {
         double Get_Time_Current() const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's count will be returned.
-        ///  @return    The Part's current count.
+        ///  @param     Part_ID that determines which Part's Amount will be returned.
+        ///  @return    The Part's current Amount.
         ///
-        virtual double Get_Part_Count(const Part_ID) const;
+        virtual double Get_Part_Amount(const Part_ID) const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's previous count will be returned.
-        ///  @return    The Part count at the previous time step.
+        ///  @param     Part_ID that determines which Part's previous Amount will be returned.
+        ///  @return    The Part Amount at the previous time step.
         ///
-        virtual double Get_Part_Count_PreviousTimeStep(const Part_ID) const;
+        virtual double Get_Part_Amount_PreviousTimeStep(const Part_ID) const;
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's previous count will be returned.
+        ///  @param     Part_ID that determines which Part's previous Amount will be returned.
         ///  @param     double that is not used
-        ///  @return    The Part count at the previous time step.
+        ///  @return    The Part Amount at the previous time step.
         ///
-        virtual double Get_Interpolated_Count(const Part_ID, const double) const;
+        virtual double Get_Interpolated_Amount(const Part_ID, const double) const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Returns the previous time before the most recent time step.
-        ///  @param     Part_ID of the part whose count we are interested in
-        ///  @param     double which is the count of the part
+        ///  @param     Part_ID of the part whose Amount we are interested in
+        ///  @param     double which is the Amount of the part
         ///  @return    double which is the time before the most recent time step.
         ///
         virtual double Get_Interpolated_Time(const Part_ID, const double) const;

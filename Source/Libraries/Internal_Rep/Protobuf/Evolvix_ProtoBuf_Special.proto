@@ -52,8 +52,8 @@ message Part_Is_Section_Fields {
 message Part_Does_Section_Fields {  
     optional Field_Part_Population              Population              = 1;    //
     
-    // Future:  If ever we need any action participation independent form population count changes...
-    //          Consider bundeling them with whatever the property is that is being affected (e.g. molecular states, mutation counts,... vs part counts)    
+    // Future:  If ever we need any action participation independent form population Amount changes...
+    //          Consider bundeling them with whatever the property is that is being affected (e.g. molecular states, mutation Amounts,... vs part Amounts)    
     // TODO     repeated Field_Part_Action_Participation    Action_Participation    = 2;    
 }
 
@@ -113,7 +113,7 @@ message  TimeSeries_Is_Section_Fields {
     optional string                                 TimeSeries_Definition_Error     = 2;    //  
 }
 message  TimeSeries_Does_Section_Fields {  
-    optional Field_TimeSeries_Count_Details         Count_Details         = 1;    //  
+    optional Field_TimeSeries_Amount_Details         Amount_Details         = 1;    //  
 }
 
 
@@ -154,20 +154,20 @@ message Simulation_Does_Section_Fields {
 // describes what the population associated with this part DOES
 message Field_Part_Population {
 
-    optional Number_Source               Count_Initial_Population_Source    = 1;
-    repeated double                      Count_Initial_Population           = 2; // This has the initial count for the varible and for the dot
-    optional ErrorTolerance_Source       Count_ErrorTolerance_Source        = 3;
-    optional ErrorTolerance              Count_ErrorTolerance               = 4;
+    optional Number_Source               Amount_Initial_Population_Source    = 1;
+    repeated double                      Amount_Initial_Population           = 2; // This has the initial Amount for the varible and for the dot
+    optional ErrorTolerance_Source       Amount_ErrorTolerance_Source        = 3;
+    optional ErrorTolerance              Amount_ErrorTolerance               = 4;
 
     optional ErrorTolerance_Source       LazyUpdate_ErrorTolerance_Source   = 5;
     optional ErrorTolerance              LazyUpdate_ErrorTolerance          = 6; 
-    optional PopulationType_Enum         PopulationType     = 8 [ default = OneBeforeFirstValidEntry_eni ];
+    optional PopulationType_Enum         PopulationType     = 7 [ default = OneBeforeFirstValidEntry_eni ];
 
 
     // Record the contribution of each action that matters to changes in this part. These are the elementary building blocks of ODEs
     // ODEs will be the sum of these contributions.
 
-    message Part_Count_Change_Rate_CausedBy_Action {
+    message Part_Amount_Change_Rate_CausedBy_Action {
         
         // reference to action ID and give equation for rate of change and for size of change (stoichimetry) + type of change (sign)
         
@@ -176,25 +176,25 @@ message Field_Part_Population {
         
     optional double      Change_Sign = 3 ;                           // direction of change: -1 = consuming; +1 = producing; all others are invalid.    TODO could be bool or int or better enum;
     optional double      Change_Size = 4 ;                           // size of change when it occurs; equivalent to stoichiometry, but is not bound to integers in case of DAEs and ODEs; sign is determined by Change_Sign;
-    optional string      Change_Action_Rate_Equation_Fragement_MuParser      = 5 ; // The instantiated equation of the rate at which the Action occurs to change Part counts by the Change_Size.
-    optional string      Change_Action_Rate_Equation_Fragement_LatexSpeaking = 6 ; // The instantiated equation of the rate at which the Action occurs to change Part counts by the Change_Size.
-    optional string      Change_Action_Rate_Equation_Fragement_LatexShort    = 7 ; // The instantiated equation of the rate at which the Action occurs to change Part counts by the Change_Size.
+    optional string      Change_Action_Rate_Equation_Fragement_MuParser      = 5 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
+    optional string      Change_Action_Rate_Equation_Fragement_LatexSpeaking = 6 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
+    optional string      Change_Action_Rate_Equation_Fragement_LatexShort    = 7 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
     
     optional string      Change_Total_Equation_Fragement_MuParser            = 8 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
     optional string      Change_Total_Equation_Fragement_LatexSpeaking       = 9 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
     optional string      Change_Total_Equation_Fragement_LatexShort          = 10 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
     
-    } // end Part_Count_Change_Rate_CausedBy_Action
+    } // end Part_Amount_Change_Rate_CausedBy_Action
     
-    repeated Part_Count_Change_Rate_CausedBy_Action      Count_Change_Rate_CausedBy_Action_Compiled     = 7 ;    // produced by a Transformer that instantiates Rate equations
+    repeated Part_Amount_Change_Rate_CausedBy_Action      Amount_Change_Rate_CausedBy_Action_Compiled     = 8 ;    // produced by a Transformer that instantiates Rate equations
         
     // compile the individual action contributions in the containers above into usable equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_ODE          = 8 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_MuParser_DAE          = 9 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 10 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 11 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexShort_ODE        = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Count_Change_Rate_Total_Compiled_LatexShort_DAE        = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Amount_Change_Rate_Total_Compiled_MuParser_ODE          = 9 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Amount_Change_Rate_Total_Compiled_MuParser_DAE          = 10 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 11 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexShort_ODE        = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexShort_DAE        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
 
     message Part_Affects_Rate_Of_Action {
     optional Item_ID     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
@@ -204,24 +204,24 @@ message Field_Part_Population {
     } 
 
     // Actions depending on this part...  lists computed by a Transformer 
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Consuming   = 16;  // Part_Consumed
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Modifying   = 17;  // Part_RateModifying
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Inhibiting  = 18;  // Part_RateDecreasing
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Stimulating = 19;  // Part_RateIncreasing
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Consuming   = 15;  // Part_Consumed
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Modifying   = 16;  // Part_RateModifying
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Inhibiting  = 17;  // Part_RateDecreasing
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Stimulating = 18;  // Part_RateIncreasing
     
     // Actions affecting on this part...
-    repeated Part_IsAffectedBy_Action       Action_Producing            = 20;  // Part_Produced
-    optional String_Source       PopulationType_Source  = 21;
+    repeated Part_IsAffectedBy_Action       Action_Producing            = 19;  // Part_Produced
+    optional String_Source       PopulationType_Source  = 20;
     
     enum PopulationType_Enum {                      // Hardcoded complete list of all types of populations
         OneBeforeFirstValidEntry_eni    = 0  ;      // Loop start + invalid selection
             NoPopulation                = 1	;	
             Population_Unspecified      = 2	;	    // can be applied to anything without warning (i.e. 
-            Macro_CountODE              = 3	;	
-            Meso_CountFlex              = 4	;
-            Meso_CountNormal            = 5	;	
-            Meso_CountPoisson           = 6	;	
-            Meso_CountExact             = 7	;	
+            Macro_AmountODE              = 3	;	
+            Meso_AmountFlex              = 4	;
+            Meso_AmountNormal            = 5	;	
+            Meso_AmountPoisson           = 6	;	
+            Meso_AmountExact             = 7	;	
             Micro_IndividualBased       = 8	;	
         OneAfterLastValidEntry_eni      = 9  ;      // adjust ONLY this if values are added.   
         
@@ -232,14 +232,14 @@ message Field_Part_Population {
         //                        // The first and last entry enable automated loops to easily find
         //                        // various types of e.g. missing values.
         //          OneBeforeFirstValidEntry_eni        = 0   	// Loop start + invalid selection
-        //              Evolvix Keyword             = EnumEntry // Meaning: Compute counts using
+        //              Evolvix Keyword             = EnumEntry // Meaning: Compute Amounts using
         //              NoPop	NoPopulation            = 1 	// nothing as no population exists
         //              PopAny	Population_Unspecified  = 2	    // Any unspecified population
-        //              Macro	Macro_CountODE          = 3	    // ODE solvers
-        //              Flex	Meso_CountFlex          = 4		// Harris Flex ODE…SSA method
-        //              Normal	Meso_CountNormal        = 5	    // Langevin Normal Approx.
-        //              Poisson	Meso_CountPoisson       = 6	    // Midpoint leap Poisson Approx
-        //              Meso	Meso_CountExact         = 7		// Exact SSA equivalent algorithm
+        //              Macro	Macro_AmountODE          = 3	    // ODE solvers
+        //              Flex	Meso_AmountFlex          = 4		// Harris Flex ODE…SSA method
+        //              Normal	Meso_AmountNormal        = 5	    // Langevin Normal Approx.
+        //              Poisson	Meso_AmountPoisson       = 6	    // Midpoint leap Poisson Approx
+        //              Meso	Meso_AmountExact         = 7		// Exact SSA equivalent algorithm
         //              Micro	Micro_IndividualBased   = 6	    // Exact individual based simulation
         //          OneAfterLastValidEntry_eni          = 9    // adjust ONLY this if values are added. 
         //              // Todo: Find better keywords??
@@ -306,11 +306,11 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
         optional Item_ID                            Part_Final_ID      = 3;    //  
         optional MemoID                             Part_MemoID        = 4;    //  
         
-        // Propensity relevant Counts
-        // While the Count of these parts does not change, their propensity related count is of big importance 
+        // Propensity relevant Amounts
+        // While the Amount of these parts does not change, their propensity related Amount is of big importance 
         // for mass action and for other types of actions. Listing more than one part here means that for the action cannot happen if too few parts are available.
-        optional String_Source      Part_Count_for_Propensity_Source = 5 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
-        optional double             Part_Count_for_Propensity_Static = 6 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
+        optional String_Source      Part_Amount_for_Propensity_Source = 5 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
+        optional double             Part_Amount_for_Propensity_Static = 6 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
         
 
         // TODO Future expansions for dealing with uncertainty (e.g. is this enzyme really doing what we think it does...)
@@ -330,9 +330,9 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
             // No      Event_time           // not needed here, since Rate modification is by definition only instantaneous (no delays)
 
             
-            // No Changes in Part_Count
+            // No Changes in Part_Amount
             // Since these Parts are listed inside of the arrow like enzymes and are not modified by the action,
-            // by definition their counts do not change. Hence no need to store the details required by consumed and produced parts.
+            // by definition their Amounts do not change. Hence no need to store the details required by consumed and produced parts.
         
            
     }
@@ -349,45 +349,45 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
         optional Item_ID                            Part_Final_ID      = 3;    //  
         optional MemoID                             Part_MemoID        = 4;    //  
         
-        // Direction of count change from position of parsing (which side of action arrow): 
+        // Direction of Amount change from position of parsing (which side of action arrow): 
         // -1 = consuming; +1 = producing; all others are invalid.    
         // TODO could be bool or int or better enum; 
         optional double                             Change_Sign = 5 ;                           
 
 
-        // Size of change in part count when the event occurs; equivalent to stoichiometry, 
+        // Size of change in part Amount when the event occurs; equivalent to stoichiometry, 
         // but is not bound to integers in case of DAEs and ODEs (could be floats or even equations); 
         // In fact, this could be computed live from an expression put in here by using the "Compute()" keyword.
         // WARNING: Introducing dynamic equations here can make this equation dependent on many more external factors. 
         //          Transformers will have to catch this to compile right dependency lists.
         // In any case, the sign is determined by Change_Sign;
-        optional String_Source      Part_Count_Change_Size_Source = 6 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
-        optional double             Part_Count_Change_Size_Static = 7 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
+        optional String_Source      Part_Amount_Change_Size_Source = 6 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
+        optional double             Part_Amount_Change_Size_Static = 7 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
         
         
-        // Part count used to determine the Rate of Action. Could be dynamic in the future...
+        // Part Amount used to determine the Rate of Action. Could be dynamic in the future...
         // Usually this is equal to the number of consumed parts.
         // It is not bound to integers in case of DAEs and ODEs (could be floats or even equations); 
         // In fact, this could be computed live from an expression put in here by using the "Compute()" keyword.
         // WARNING: Introducing dynamic equations here can make this equation dependent on many more external factors. 
         //          Transformers will have to catch this to compile right dependency lists.
-        optional String_Source      Part_Count_for_Propensity_Source = 8 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
-        optional double             Part_Count_for_Propensity_Static = 9 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
+        optional String_Source      Part_Amount_for_Propensity_Source = 8 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
+        optional double             Part_Amount_for_Propensity_Static = 9 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
         
         
-        // Justification for separating     Part_Count_for_Propensity_Source  from   Part_Count_Change_Size_Source:
+        // Justification for separating     Part_Amount_for_Propensity_Source  from   Part_Amount_Change_Size_Source:
             // 
             // Shall we allow for differences between:
-            //   a. Partcount relevant for Change of Counts when action occurs (== the net change)
-            //   b. Partcount relevant for determining Propensity and rate of an action
+            //   a. PartAmount relevant for Change of Amounts when action occurs (== the net change)
+            //   b. PartAmount relevant for determining Propensity and rate of an action
             //      
             //   Cases and work arounds:
-            //   a.  Part_Count_for_Propensity = Part_Count_for_ConsumedParts   == the standard setting.
-            //   b1. Part_Count_for_Propensity > Part_Count_for_ConsumedParts   == Option 1: Consume as many as needed for Propensity computation; later add them again as Produced...
-            //   b2. Part_Count_for_Propensity > Part_Count_for_ConsumedParts   == Option 2: Consume only what is needed; add the rest as Stimulating Catalysts to increase Propensity.
+            //   a.  Part_Amount_for_Propensity = Part_Amount_for_ConsumedParts   == the standard setting.
+            //   b1. Part_Amount_for_Propensity > Part_Amount_for_ConsumedParts   == Option 1: Consume as many as needed for Propensity computation; later add them again as Produced...
+            //   b2. Part_Amount_for_Propensity > Part_Amount_for_ConsumedParts   == Option 2: Consume only what is needed; add the rest as Stimulating Catalysts to increase Propensity.
             //   The following options are only possibly by crafting corresponding special Rate laws; they do not work with default mass action. 
-            //   c1. Part_Count_for_Propensity < Part_Count_for_ConsumedParts   == Not really possible with simple modifications of std setting. 
-            //   c1. Part_Count_for_Propensity==0 << Part_Count_for_ConsumedParts   == Do not give this part a role (or make the role unused in the actual equation computing the rate)
+            //   c1. Part_Amount_for_Propensity < Part_Amount_for_ConsumedParts   == Not really possible with simple modifications of std setting. 
+            //   c1. Part_Amount_for_Propensity==0 << Part_Amount_for_ConsumedParts   == Do not give this part a role (or make the role unused in the actual equation computing the rate)
             //   Best: specify separately: 
             //   d.  Example:    { 3 A {Role: 1 enzyme} --[Rate: MM]-> X } or for default mass action:  { 3 A {Role: 1} --> X } 
             //                   Here the first number after Role ("1") specifies how many parts should be passed on to the Rate computing equations.
@@ -400,7 +400,7 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
             // Event pseudo_observations       // can be computed at time of action
             // Event pseudo_nononservations    // can be computed at time of action
 
-    } // end Part_Count_Change_Rate_CausedBy_Action
+    } // end Part_Amount_Change_Rate_CausedBy_Action
 
 
 } // end message Field_Action_PartTransformation_ExponentialWaitingTime
@@ -476,13 +476,13 @@ message Field_Rate_Equation_ExponentialWaitingTime {
 
 
 //////////////////////////////////////////////////////////////////////////////////////////
-// All details needed for describing what a TimeSeries of type "Count" Does:
+// All details needed for describing what a TimeSeries of type "Amount" Does:
 //
-message Field_TimeSeries_Count_Details {
+message Field_TimeSeries_Amount_Details {
 
         
-        // Fundamental decision 1 : Is this a time series of counts or of fluxes through actions
-        // Default = 0; // Timeseries of Counts of Parts (and not of Flux through Actions)
+        // Fundamental decision 1 : Is this a time series of Amounts or of fluxes through actions
+        // Default = 0; // Timeseries of Amounts of Parts (and not of Flux through Actions)
         //  TODO: Currently these cannot be mixed (Is that a necessary restriction????)
         //  TODO: Find an enum or something better than a bool to decide... ??
         //
@@ -597,7 +597,7 @@ message Field_TimeSeries_Count_Details {
 		
 		
 		optional string         Record_Value_When_Crossing_Time = 25;
-		// ="" // At the precise time of crossing, the value gets recorded. Transform into array that can be read by TimeSeriesCountManagers and Reporters.
+		// ="" // At the precise time of crossing, the value gets recorded. Transform into array that can be read by TimeSeriesAmountManagers and Reporters.
 		// PhaseDiagrams: If multiple values are requested, all values and times are recorded at all requested times.  
 		// Allows easy plots of stochastic distributions of where is X,Y at time t.
 
@@ -606,7 +606,7 @@ message Field_TimeSeries_Count_Details {
 		// ="" // At the precise time of crossing a threshold value, the time and the threshold gets added to the recorded TimeSeries.  
 		// PhaseDiagrams: If multiple values are requested, all values are recorded when any of the specified thresholds is  
 		// crossed by any of the specified values. Allows thorough but easy analyses of the state of the system at the exact moment,  
-		// when a given threshold is crossed (plot time & counts).		
+		// when a given threshold is crossed (plot time & Amounts).		
 		
 		
     
@@ -617,7 +617,7 @@ message Field_TimeSeries_Count_Details {
 		// TODO  	File_Type
 		optional string         File_Name = 27; 
 
-} // end message Field_TimeSeries_Count_Details
+} // end message Field_TimeSeries_Amount_Details
 
 
 

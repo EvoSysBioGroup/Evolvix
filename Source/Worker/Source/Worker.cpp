@@ -67,7 +67,7 @@ void E::Worker::Initialize(Internal_Rep::Interface &InterData_rpar) {
                 ;
             
         }
-        TSM.push_back(Query::TimeSeries_Counts_Manager());
+        TSM.push_back(Query::TimeSeries_Amounts_Manager());
 
         TSM.back().Initialize(InterData_rpar);
         Analyzer.back()->Initialize(InterData_rpar);

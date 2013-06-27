@@ -4,7 +4,7 @@
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Worker/Worker.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 #include "Evolvix_ProtoBuf_Special.pb.h"
@@ -26,7 +26,7 @@ struct DAE_Fixture {
     Evolvix::Internal_Rep::Protobuf::Simulation_Sections SimSec_ProtoBuf;
 
     size_t NumberOfParts;                    // number of parts
-    std::vector<double> Initial_Counts;      // initial y components
+    std::vector<double> Initial_Amounts;      // initial y components
     std::vector<double> Absolute_Tolerance;  // absolute Tolerance
     double Relative_Tolerance;               // scalar relative tolerance
     double Time_Start;                     // Initial Time
@@ -65,10 +65,10 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     //PREDATOR-PREY MODEL
     
     NumberOfParts = 2;
-    Part_ProtoBuf.add_count_initial_population(15);
-    Part_ProtoBuf.add_count_initial_population(4);
-    Part_ProtoBuf.add_count_initial_population(0);
-    Part_ProtoBuf.add_count_initial_population(0);
+    Part_ProtoBuf.add_Amount_initial_population(15);
+    Part_ProtoBuf.add_Amount_initial_population(4);
+    Part_ProtoBuf.add_Amount_initial_population(0);
+    Part_ProtoBuf.add_Amount_initial_population(0);
     Part_ProtoBuf.add_part_memoid("Rabbits");
     Part_ProtoBuf.add_part_memoid("Foxes");
     Part_ProtoBuf.add_part_memoid("xd");
@@ -99,7 +99,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           "0.0.1",     //  Part_UserIndex
                           
-                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
                           
                           0,          // Time_Start
                           
@@ -117,7 +117,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           0,          // ReportingTime_Interval
                           
-                          "",         // Record_Counts_When_Crossing_Times
+                          "",         // Record_Amounts_When_Crossing_Times
                           
                           "",         // Record_Times_When_Crossing_values
                           
@@ -133,7 +133,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           "0.0.2",     //  Part_UserIndex
                           
-                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
                           
                           0,          // Time_Start
                           
@@ -151,7 +151,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           0,          // ReportingTime_Interval
                           
-                          "",         // Record_Counts_When_Crossing_Times
+                          "",         // Record_Amounts_When_Crossing_Times
                           
                           "",         // Record_Times_When_Crossing_values
                           
@@ -168,7 +168,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     
     EIR.DAE_Input_Index(
                          NumberOfParts,
-                         Initial_Counts,
+                         Initial_Amounts,
                          Absolute_Tolerance,
                          Relative_Tolerance,
                          Time_Start,
@@ -190,12 +190,12 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
     Time_Stop = 1.e6;
     InitialStepsize = .04;
     NumberOfParts = 3;
-    Initial_Counts.push_back(1.0);
-    Initial_Counts.push_back(0.0);
-    Initial_Counts.push_back(1.0);
-    Initial_Counts.push_back(-0.04);
-    Initial_Counts.push_back(0.04);
-    Initial_Counts.push_back(0.0);
+    Initial_Amounts.push_back(1.0);
+    Initial_Amounts.push_back(0.0);
+    Initial_Amounts.push_back(1.0);
+    Initial_Amounts.push_back(-0.04);
+    Initial_Amounts.push_back(0.04);
+    Initial_Amounts.push_back(0.0);
     
     Part_Memo_IDs.push_back("Mol_A");
     Part_Memo_IDs.push_back("Mol_B");
@@ -216,7 +216,7 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      
      "0.0.1",     //  Part_UserIndex
      
-     0,          // TS_type 0:No_CountLimits 1:Count_Limits
+     0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
      
      1,          // Time_Start
      
@@ -234,7 +234,7 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      
      0,          // ReportingTime_Interval
      
-     "",         // Record_Counts_When_Crossing_Times
+     "",         // Record_Amounts_When_Crossing_Times
      
      "",         // Record_Times_When_Crossing_values
      
@@ -250,7 +250,7 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      
      "0.0.2",     //  Part_UserIndex
      
-     0,          // TS_type 0:No_CountLimits 1:Count_Limits
+     0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
      
      1,          // Time_Start
      
@@ -268,7 +268,7 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      
      5,          // ReportingTime_Interval
      
-     "",         // Record_Counts_When_Crossing_Times
+     "",         // Record_Amounts_When_Crossing_Times
      
      "",         // Record_Times_When_Crossing_values
      
@@ -284,7 +284,7 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      
      "0.0.3",     //  Part_UserIndex
      
-     0,          // TS_type 0:No_CountLimits 1:Count_Limits
+     0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
      
      1,          // Time_Start
      
@@ -302,7 +302,7 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      
      0,          // ReportingTime_Interval
      
-     "500,5000,50000,100000",         // Record_Counts_When_Crossing_Times
+     "500,5000,50000,100000",         // Record_Amounts_When_Crossing_Times
      
      "",         // Record_Times_When_Crossing_values
      

@@ -15,7 +15,7 @@ file(GLOB Worker_CPP_Files "./*.cpp")
 
 	
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/")
-add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Query/TimeSeries_Counts_Manager/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Query/TimeSeries_Counts_Manager/bin/")
+add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Query/TimeSeries_Amounts_Manager/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Query/TimeSeries_Amounts_Manager/bin/")
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Interface/bin/")
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/SSA_SDM/Source/" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/SSA_SDM/bin")
 
@@ -44,7 +44,7 @@ include_directories("${IDAS_INCLUDE_DIR}")
 
 find_package(Boost COMPONENTS Unit_Test REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
-target_link_libraries(Worker_Tests ${BOOST_UNIT_TEST_LIBRARY})
+
 
 find_package(muParser REQUIRED)
 include_directories(${MUPARSER_INCLUDE_DIR})

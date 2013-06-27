@@ -54,8 +54,8 @@ void Mock_Internal_Rep::TimeSeries_input(
                              const double ChangesExceeding_Limit_1_vpar,
                              const double ChangesExceeding_Limit_2_vpar,
                              const double ReportingTime_Interval_vpar,
-                             const std::string Record_Counts_When_Crossing_Times_vpar,
-                             const std::string Record_Times_When_Crossing_Counts_vpar,
+                             const std::string Record_Amounts_When_Crossing_Times_vpar,
+                             const std::string Record_Times_When_Crossing_Amounts_vpar,
                              const int File_Type_vpar,
                              const std::string File_Name_vpar
                              )
@@ -73,8 +73,8 @@ void Mock_Internal_Rep::TimeSeries_input(
                                          ChangesExceeding_Limit_1_vpar,
                                          ChangesExceeding_Limit_2_vpar,
                                          ReportingTime_Interval_vpar,
-                                         Record_Counts_When_Crossing_Times_vpar,
-                                         Record_Times_When_Crossing_Counts_vpar,
+                                         Record_Amounts_When_Crossing_Times_vpar,
+                                         Record_Times_When_Crossing_Amounts_vpar,
                                          File_Type_vpar,
                                          File_Name_vpar));
 }
@@ -83,7 +83,7 @@ void Mock_Internal_Rep::TimeSeries_input(
 
 void Mock_Internal_Rep::DAE_Input_Index(
                                  size_t NumberOfParts_vpar,
-                                 std::vector<double> Initial_Counts_vpar,
+                                 std::vector<double> Initial_Amounts_vpar,
                                  std::vector<double> Absolute_Tolerance_vpar,
                                  double Relative_Tolerance_vpar,
                                  double Time_Start_vpar,
@@ -94,7 +94,7 @@ void Mock_Internal_Rep::DAE_Input_Index(
                                  )
 {
     NumberOfParts = NumberOfParts_vpar;
-    Initial_Counts = Initial_Counts_vpar;
+    Initial_Amounts = Initial_Amounts_vpar;
     Absolute_Tolerance = Absolute_Tolerance_vpar;
     Relative_Tolerance = Relative_Tolerance_vpar;
     Time_Start = Time_Start_vpar;
@@ -107,7 +107,7 @@ void Mock_Internal_Rep::DAE_Input_Index(
 
 void Mock_Internal_Rep::SDM_Input_Index(
                               size_t NumberOfParts_vpar,
-                              std::vector<double> Initial_Counts_vpar,
+                              std::vector<double> Initial_Amounts_vpar,
                               double Time_Start_vpar,
                               double Time_Stop_vpar,
                               std::vector<std::map<size_t, double> > ActionsPartsTable_vpar,
@@ -116,7 +116,7 @@ void Mock_Internal_Rep::SDM_Input_Index(
                               )
 {
     NumberOfParts = NumberOfParts_vpar;
-    Initial_Counts = Initial_Counts_vpar;
+    Initial_Amounts = Initial_Amounts_vpar;
     Time_Start = Time_Start_vpar;
     Time_Stop = Time_Stop_vpar;
     ActionsPartsTable = ActionsPartsTable_vpar;

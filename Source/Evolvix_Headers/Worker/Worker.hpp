@@ -62,7 +62,7 @@ namespace Evolvix {
         void Initialize(Internal_Rep::Interface &InterData_rpar);
         void Start();
         Internal_Rep::Interface* Interface_Worker;
-        std::vector<Query::TimeSeries_Counts_Manager> TSM;
+        std::vector<Query::TimeSeries_Amounts_Manager> TSM;
         std::vector<Model_Analyzer::Model_Analyzer*> Analyzer;
     private:
 

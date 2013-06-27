@@ -76,7 +76,7 @@ namespace Evolvix {
 ///  @param     Task_ID uniquely defines the Task in the Workunit that
 ///             defines the context for all other queries to the Interface.
 ///
-///  @return    Item_ID that is basically a counter giving an upper
+///  @return    Item_ID that is basically a Amounter giving an upper
 ///             limit for how many XXX items exist in this collection;
 ///             return is -1 if the collection is empty.
 ///
@@ -119,7 +119,7 @@ namespace Evolvix {
             const Item_ID        Get_EIR__Part__ID_Maximal ( ) const;
             const bool           Get_EIR__Part__Exists ( Item_ID ) const;
             const std::string    Get_EIR__Part__Memo_ID ( Item_ID ) const;  // throws an exception if access out of bounds.
-            const double         Get_EIR__Part__Count_Initial ( Item_ID ) const;  // throws an exception if access out of bounds.
+            const double         Get_EIR__Part__Amount_Initial ( Item_ID ) const;  // throws an exception if access out of bounds.
             ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
             ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
             ////////////////////////////////////////////////////////////////////////////////
@@ -143,21 +143,21 @@ namespace Evolvix {
             ////////////////////////////////////////////////////////////////////////////////
             /// Get a list of all Timeseries for this Task_ID
             ///
-            const Item_ID       Get_EIR__TimeSeriesCountManager__ID_Maximal( ) const;
-            const Part_ID       Get_EIR__TimeSeriesCountManager__Part_ID(Item_ID) const;
-            const std::string   Get_EIR__TimeSeriesCountManager__Part_Memo_ID(Item_ID) const;
-            const bool          Get_EIR__TimeSeriesCountManager__Exists ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesCountManager__Time_Start ( Item_ID ) const;  // throws an exception if access out of bounds. 
-            const double        Get_EIR__TimeSeriesCountManager__Time_Stop ( Item_ID ) const; // throws an exception if access out of bounds.
-            const size_t        Get_EIR__TimeSeriesCountManager__TS_type ( Item_ID ) const;     // throws an exception if access out of bounds.
-            const double        Get_EIR__TimeSeriesCountManager__ReportingTime_Interval ( Item_ID ) const;     // throws an exception if access out of bounds.
-            const std::string   Get_EIR__TimeSeriesCountManager__Record_Counts_When_Crossing_Times ( Item_ID ) const;
-            const std::string   Get_EIR__TimeSeriesCountManager__Record_Times_When_Crossing_Counts ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesCountManager__LowerLimit_Value ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesCountManager__UpperLimit_Value ( Item_ID ) const;
-            const size_t        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Measure ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_1 ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesCountManager__ChangesExceeding_Limit_2 ( Item_ID ) const;
+            const Item_ID       Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
+            const Part_ID       Get_EIR__TimeSeriesAmountsManager__Part_ID(Item_ID) const;
+            const std::string   Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(Item_ID) const;
+            const bool          Get_EIR__TimeSeriesAmountsManager__Exists ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( Item_ID ) const;  // throws an exception if access out of bounds. 
+            const double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( Item_ID ) const; // throws an exception if access out of bounds.
+            const size_t        Get_EIR__TimeSeriesAmountsManager__TS_type ( Item_ID ) const;     // throws an exception if access out of bounds.
+            const double        Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( Item_ID ) const;     // throws an exception if access out of bounds.
+            const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( Item_ID ) const;
+            const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( Item_ID ) const;
+            const size_t        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1 ( Item_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2 ( Item_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////
 
 
@@ -175,7 +175,7 @@ namespace Evolvix {
             const Item_ID               Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID) const;
             const bool                  Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
             const Item_ID               Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;
-            const double                Get_EIR__Action__Affects_Part__NetChange_in_PartCount_AfterAction( Action_ID, Part_ID ) const;
+            const double                Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID, Part_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////  
             
             /////////// add those at some later date....
@@ -198,141 +198,6 @@ namespace Evolvix {
             
         };
 }}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//================================================================================
-//================================================================================
-//================================================================================
-//================================================================================
-//================================================================================
-//
-//            There is stuff about the latest workflow design below.
-//
-//================================================================================
-//================================================================================
-//================================================================================
-//================================================================================
-//================================================================================
-//
-//
-//
-//
-//
-//
-//
-//Position of the Interface classes in the Workflow (as of June 2013)
-//================================================================================
-//
-//State:          Clock.EvolvixQuest.txt
-//Activity:       - Parser -->
-//State:          Clock.EvolvixQuest.InternalRep_Parsed.pb  (or later .evolvix)
-//Activity:       .... many more actions by Transformers ....
-//....
-//- Transformer.Global.NameReflectingWhatTheTransformerDoes -->
-//...
-//State:          Clock.EvolvixQuest.InternalRep_Next2Full.pb  // just one step away from full
-//Activity:       - Transformer.Global.Make_ItemsUnique_MemoID_IntegrityCheck -->
-//State:          Clock.EvolvixQuest.InternalRep_Full.pb  // this is the Quest_Full
-//
-//------------ above:  InternalRep_... denotes this is a step before Quest_Full
-//------------ simply copy the Quest_Full above to each Quest_Analyzer file needed ----------
-//------------ below:  InternalRep.SSA.pb ( the dot denotes this is a step after Quest_Full )
-//
-//
-//
-//Transformer.Global.Expand.ReversibleActions  // Any Expand transformer comes after the Quest_Full state has been reached. 
-//Transformer.Global.Expand.Rules              // if we want to make rule based models explicit...
-//
-//
-//
-//Activity:       ----- nothing now, just copy as there is nothing to expand -----
-//State:          Clock.EvolvixQuest.InternalRep.AllActionsExpanded.pb  // this Quest expanded all actions etc into an explicit network
-//
-//
-//Activity:       -  Transformer.SSA.InstantiatePropensityEquations -->    // the last step for SSA in general
-//State:          Clock.EvolvixQuest.InternalRep.SSA.PropensitiesComputed.pb  // the Quest in a form that works for SSA Simulators
-//// this is a stepping stone on the way to getting it into DAE
-//
-//Activity:       -  Transformer.DAE.CompileRateAndAlgebraicEquations  -->    // the last step for DAE in general
-//State:          Clock.EvolvixQuest.InternalRep.DAE.EquationsCompiled.pb  // the Quest in a form that works for DAE Simulators
-//
-//
-//Activity:       -  Transformer.SSA.SDM.GenerateSingleRuns -->           // producing all tasks for SSA_SDM
-//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.All.pb           // the Quest fully prepared for SSA_SDM scheduling
-//
-//
-//Activity:       -  Transformer.DAE.IDAS_dense.GenerateSingleRuns -->    // producing all tasks for DAE_IDAS_dense
-//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.All.pb        // the Quest fully prepared for IDAS_dense scheduling
-//
-//
-//
-//// Packaging Workunits could be done by a common transformer that expects only certain standards that are not model specific.
-//
-//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.All.pb           // the Quest fully prepared for SSA_SDM scheduling
-//Activity:       -  Transformer.Workunit_Packer  -->                     // produce _Core + _WorkUnits for SSA_SDM, DAE_IDAS_dense and all other types of Analyzers. 
-//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.Core.pb          // the Quest Core ready to run this parameter combination
-//State:          Clock.EvolvixQuest.InternalRep.SSA_SDM.Workunit.pb      // the Quest Core ready to run this parameter combination
-//
-//// and the same Transformer does this for DAE_IDAS_dense
-//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.All.pb           // the Quest fully prepared for SSA_SDM scheduling
-//Activity:       -  Transformer.Workunit_Packer  -->                     // produce _Core + _WorkUnits for SSA_SDM, DAE_IDAS_dense and all other types of Analyzers. 
-//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.Core.pb          // the Quest Core ready to run this parameter combination
-//State:          Clock.EvolvixQuest.InternalRep.DAE_IDAS_dense.Workunit.pb      // the Quest Core ready to run this parameter combination
-//
-//_Core       = Everything about a Task to perform it once or repeat it many times without changing parameters.
-//_WorkUnit   = Building on _Core, what do I need to change to run the next task that is similar to the previous one.
-//
-//
-//================================================================================
-//
-//
-//
-//The structure of the WorkUnit_SingleRunTask structures in ProtoBuf file:
-//
-//repeat WorkUnit_SingleRunTask;
-//
-//WorkUnit_SingleRunTask {
-//    Item_ID             Task_Scheduled_ID;        ///< ID for this unique combination
-//    Item_ID             Model_ID;                 ///< Point to the one single Model that is being computed
-//    Item_ID             Model_ParameterCombination_ID; ///< Parameter combination ID that makes this run unique.
-//    Item_ID             Query_ID;                 ///< Point to the top query that includes all sub queries for this Task
-//    Item_ID             Query_ParameterCombination_ID; ///< Modifications of the query specific to this Task.
-//    Item_ID             Analyzer_Scheduled_ID;    ///< Queried by specific Worker to check if this can be done
-//    Item_ID             Analyzer_Scheduled_ParameterCombination_ID;  ///< systematic changes in analyzer parameters
-//    
-//    repeated Variable_ParameterChange    {MemoID, Value}  ///< simple double parameters...  do other types later
-//    MemoIDs are QuestUnique  (M...Q...T...)
-//    
-//    // find a way to change ANY parameter in Quest that could affect this Task (or its Model or Queries)
-//    
-//    bytestream ??       RandomNumberSeed; ///< set Mersenne twister to something unique in seedlength...
-//    double              CPU_Time_Prediction
-//    // double           RAM... etc predictions.  == standartizsed Global computing variabels...
-//    
-//    
-//}
-//
-//
-//================================================================================
-//
-//
 
 
 #endif	/* INTERFACE_H */

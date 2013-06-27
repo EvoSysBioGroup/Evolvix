@@ -71,7 +71,7 @@ void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface& Interface_rpa
     Parts_Container.resize(Interface_rpar.Get_EIR__Part__ID_Maximal());
 }
 
-void EMA::SSA_SDM::Start(Query::TimeSeries_Counts_Manager& TSM_rpar) {
+void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     /// \todo Find a better way to handle Total_Propensity's floating point errors.
     double Threshold = .0000001; //need to recalculate propensity if the propensity is near 0
     
@@ -145,21 +145,21 @@ double EMA::SSA_SDM::Get_Time_Current() const {
     return Time_Current;
 }
 
-double EMA::SSA_SDM::Get_Part_Count(const Part_ID ID_vpar) const {
+double EMA::SSA_SDM::Get_Part_Amount(const Part_ID ID_vpar) const {
     return Parts_Container[ID_vpar].Get_Amount();
 }
 
-double EMA::SSA_SDM::Get_Part_Count_PreviousTimeStep(const Part_ID ID_vpar) const {
+double EMA::SSA_SDM::Get_Part_Amount_PreviousTimeStep(const Part_ID ID_vpar) const {
     /// \todo Write Get_Part_Amount_PreviousTimeStep().
     return 0;
 }
 
-double EMA::SSA_SDM::Get_Interpolated_Count(const Part_ID ID_vpar, const double Time_vpar) const {
-    /// \todo Write Get_Interpolated_Count().
+double EMA::SSA_SDM::Get_Interpolated_Amount(const Part_ID ID_vpar, const double Time_vpar) const {
+    /// \todo Write Get_Interpolated_Amount().
     return 0;
 }
 
-double EMA::SSA_SDM::Get_Interpolated_Time(const Part_ID ID_vpar, const double Count_vpar) const {
+double EMA::SSA_SDM::Get_Interpolated_Time(const Part_ID ID_vpar, const double Amount_vpar) const {
     /// \todo Write Get_Interpolated_Time().
     return 0;
 }

@@ -4,7 +4,7 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Worker/Worker.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Counts_Manager/TimeSeries_Counts_Manager.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 #include <vector>
@@ -19,7 +19,7 @@ struct SSA_Fixture {
     Mock_Internal_Rep EIR;
     
     size_t NumberOfParts;                                       // Number of parts
-    std::vector<double> Initial_Counts;                         // Initial y components
+    std::vector<double> Initial_Amounts;                         // Initial y components
     double Time_Start;                                          // Initial Time
     double Time_Stop;                                           // Stop Time
     std::vector<std::map<size_t, double> > ActionsPartsTable;   // AffectedActions and Net Chang
@@ -34,8 +34,8 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     /*
     NumberOfParts = 2;
 
-    Initial_Counts.push_back(15);
-    Initial_Counts.push_back(4);
+    Initial_Amounts.push_back(15);
+    Initial_Amounts.push_back(4);
     
     Time_Start = 0;
     Time_Stop = 50;
@@ -52,7 +52,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     
     EIR.SDM_Input_Index(
                         NumberOfParts,
-                        Initial_Counts,
+                        Initial_Amounts,
                         Time_Start,
                         Time_Stop,
                         ActionsPartsTable,
@@ -67,7 +67,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           "0.0.1",     //  Part_UserIndex
                           
-                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
                           
                           0,          // Time_Start
                           
@@ -85,7 +85,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           0,          // ReportingTime_Interval
                           
-                          "",         // Record_Counts_When_Crossing_Times
+                          "",         // Record_Amounts_When_Crossing_Times
                           
                           "",         // Record_Times_When_Crossing_values
                           
@@ -101,7 +101,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           "0.0.2",     //  Part_UserIndex
                           
-                          0,          // TS_type 0:No_CountLimits 1:Count_Limits
+                          0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
                           
                           0,          // Time_Start
                           
@@ -119,7 +119,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           0,          // ReportingTime_Interval
                           
-                          "",         // Record_Counts_When_Crossing_Times
+                          "",         // Record_Amounts_When_Crossing_Times
                           
                           "",         // Record_Times_When_Crossing_values
                           
