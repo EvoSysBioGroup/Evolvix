@@ -155,7 +155,7 @@ message Simulation_Does_Section_Fields {
 message Field_Part_Population {
 
     optional Number_Source               Amount_Initial_Population_Source    = 1;
-    repeated double                      Amount_Initial_Population           = 2; // This has the initial Amount for the varible and for the dot
+    optional double                      Amount_Initial_Population           = 2; // This has the initial Amount for the varible and for the dot
     optional ErrorTolerance_Source       Amount_ErrorTolerance_Source        = 3;
     optional ErrorTolerance              Amount_ErrorTolerance               = 4;
 
@@ -265,9 +265,8 @@ message Field_Part_Population {
 message Field_Action_PartTransformation_ExponentialWaitingTime {
 
     optional String_Source                      Rate_Equation_Name_Source   = 1;    //  
-    optional Item_ID                            Rate_Equation_Current_ID    = 2;    //  
-    optional Item_ID                            Rate_Equation_Final_ID      = 3;    //
-    optional MemoID                             Rate_Equation_MemoID        = 4;    //  
+    optional Item_ID                            Rate_Equation_ID    = 2;    //
+
     
     message Action_Rate_Equation_Input {
     
@@ -304,7 +303,7 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
         optional String_Source                      Part_Name_Source   = 1;    //  
         optional Item_ID                            Part_Current_ID    = 2;    //  
         optional Item_ID                            Part_Final_ID      = 3;    //  
-        optional MemoID                             Part_MemoID        = 4;    //  
+        optional string                             Part_MemoID        = 4;    //
         
         // Propensity relevant Amounts
         // While the Amount of these parts does not change, their propensity related Amount is of big importance 
@@ -345,9 +344,8 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
         // type of change (sign) + timing of the event relative to time at which the action occurs.
         
         optional String_Source                      Part_Name_Source   = 1;    //  
-        optional Item_ID                            Part_Current_ID    = 2;    //  
-        optional Item_ID                            Part_Final_ID      = 3;    //  
-        optional MemoID                             Part_MemoID        = 4;    //  
+        optional Item_ID                            Part_ID    = 2;    //  
+
         
         // Direction of Amount change from position of parsing (which side of action arrow): 
         // -1 = consuming; +1 = producing; all others are invalid.    
@@ -507,11 +505,11 @@ message Field_TimeSeries_Amount_Details {
             optional String_Source      Observed_Item_Name_Source       = 1;    //  
             optional Item_ID            Observed_Item_Current_ID        = 2;    //  
             optional Item_ID            Observed_Item_Final_ID          = 3;    //  
-            optional MemoID             Observed_Item_MemoID            = 4;    //  
+            optional string             Observed_Item_MemoID            = 4;    //
         
             optional String_Source      Observed_Item_Category_Source   = 5;    //  If the Category was not (well) specified, use searches
             optional ItemCategory       Observed_Item_Category          = 6;    //  to find and store the right one here...
-            
+
         }        
                 
         repeated    Observed_Item       Observed_Part                   = 3 ;
@@ -655,9 +653,6 @@ message Field_Simulation_Details_DAE_IDAS_dense {
 		
         optional    Number_Source       RelativeTolerance_Source                 = 3 ;
 		optional    double              RelativeTolerance                        = 5 [ default = 1.0e-4 ];
-		
-        optional    Number_Source       NumberofEquations_Source                 = 6 ;
-        optional    Item_ID             NumberofEquations                        = 7 ;
 		
         repeated    String_Source       DAE_Equation_MuParserString_Source       = 8 ;
         repeated    string              DAE_Equation_MuParserString              = 9 ;

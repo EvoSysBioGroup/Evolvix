@@ -52,7 +52,9 @@ EIR::Interface::Interface() {
 EIR::Interface::~Interface(){
 }
 
-void EIR::Interface::Link(Mock_Internal_Rep &Mock_rpar) {
+void EIR::Interface::Link(Mock_Internal_Rep &Mock_rpar, std::string FileName) {
+    std::fstream input("ProtoTest", std::ios::in | std::ios::binary);
+    ProtoQuest.ParseFromIstream(&input);
     MA = &Mock_rpar;
 }
 void EIR::Interface::Set_EIR__Task__Task_ID(const Task_ID New_Task) {
@@ -77,10 +79,10 @@ int EIR::Interface::Get_EIR__Task__Model_Analyzer_ID () const {
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense and SSA_SDM Required Inputs
 const double EIR::Interface::Get_EIR__Time__Simulation_Start () const{
-    return MA->Time_Start;
+    return ProtoQuest.simulation(0).specific().does().time_start();
 }
 const double EIR::Interface::Get_EIR__Time__Simulation_Stop () const{
-    return MA->Time_Stop;
+    return ProtoQuest.simulation(0).specific().does().time_stop();
 }
 const std::string EIR::Interface::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].Part_UserIndex;
@@ -92,10 +94,10 @@ const bool EIR::Interface::Get_EIR__Part__Exists ( Item_ID ) const{
     return true;
 }
 const std::string EIR::Interface::Get_EIR__Part__Memo_ID ( Item_ID ID_vpar ) const{
-    return MA->Part_Memo_IDs[ID_vpar];
+    return ProtoQuest.part(ID_vpar).general().identity().info().memo_id();
 }
 const double EIR::Interface::Get_EIR__Part__Amount_Initial ( Item_ID ID_vpar ) const{
-    return MA->Initial_Amounts[ID_vpar];
+    return ProtoQuest.part(ID_vpar).specific().does().population().amount_initial_population();
 }
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -108,22 +110,22 @@ const bool EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Exists () const{
 }
 const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const{
     Protobuf::Quest MyQuest;
-    return MyQuest.simulation(0).specific().is().details_dae_idas_dense().relativetolerance();
+    return ProtoQuest.simulation(0).specific().is().details_dae_idas_dense().initialstepsize();
 }
 const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const{
-    return MA->Relative_Tolerance;
+    return ProtoQuest.simulation(0).specific().is().details_dae_idas_dense().relativetolerance();
 }
 const double EIR::Interface::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (Item_ID ID_vpar) const{
     return MA->Absolute_Tolerance[ID_vpar];
 }
 const Evolvix::Item_ID EIR::Interface::Get_EIR__DAE_Equation__ID_Maximal () const{
-    return MA->muEquations.size();
+    return ProtoQuest.simulation(0).specific().is().details_dae_idas_dense().dae_equation_muparserstring_size();
 }
 const bool EIR::Interface::Get_EIR__DAE_Equation__Exists (Item_ID) const{
     return true;
 }
 const std::string EIR::Interface::Get_EIR__DAE_Equation__MuParserString( Item_ID ID_vpar ) const{
-    return MA->muEquations[ID_vpar];
+    return ProtoQuest.simulation(0).specific().is().details_dae_idas_dense().dae_equation_muparserstring(ID_vpar);
 }
 ////////////////////////////////////////////////////////////////////////////////
 

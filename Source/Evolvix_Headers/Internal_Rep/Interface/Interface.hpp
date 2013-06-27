@@ -93,7 +93,7 @@ namespace Evolvix {
             virtual ~Interface();
 
                 Task_ID Current_Task;
-                void Link(Mock_Internal_Rep &Mock_rpar);
+                void Link(Mock_Internal_Rep &Mock_rpar, std::string FileName);
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             

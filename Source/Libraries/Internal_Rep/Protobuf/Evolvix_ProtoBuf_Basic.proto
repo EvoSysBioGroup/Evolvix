@@ -145,25 +145,18 @@ message ErrorTolerance {
     optional double         Value_Preview       = 4;    //   
 }
 
-message Item_ID {
-    optional string         Value_Parsed        = 1;    //
-    optional int64          Value               = 2;    //
-    optional ParseLocation  Value_ParseStart    = 3;    //
-    optional int64          Value_Preview       = 4;    //
-}
-
-message MemoID {
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
 
 message Item_Sections {
-    optional Item_ID        MyItem_ID           = 1;    //
-    optional MemoID         MyMemoID            = 2;    //
-    optional ParseLocation  Value_ParseStart    = 3;    //
-    optional double         Value_Preview       = 4;    //   
+    optional Item_Identity  Identity           = 1;    //
+}
+
+message Item_Identity {
+    optional Item_ID  Info           = 1;    //
+}
+
+message Item_ID {
+    optional string         Memo_ID        = 1;    //
+    optional int64          ID               = 2;    //
 }
 
 message RepeatedField_LikeAStruct { //  but still really just another message
