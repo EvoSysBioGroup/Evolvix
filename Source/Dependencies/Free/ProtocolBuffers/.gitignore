@@ -13,6 +13,7 @@ protobuf-*/*/*/*/.deps
 protobuf-*/src/google/protobuf/unittest*.cc
 protobuf-*/src/google/protobuf/unittest*.h
 
+protobuf-*/autom4te.cache
 protobuf-*/Makefile
 protobuf-*/config.h
 protobuf-*/config.log

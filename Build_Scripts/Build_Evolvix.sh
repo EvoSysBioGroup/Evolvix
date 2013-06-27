@@ -348,11 +348,13 @@ function Check_muParser() {
 	then
 		printf "%b" "Cleaning and building muParser...\n"
 
-		mkdir -p "${muParser_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the muParser build directory in ${muParser_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+		rm -rf "${muParser_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to delete the muParser build directory ${muParser_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		
-		cd "${muParser_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the muParser build dir: ${muParser_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+		mkdir -p "${muParser_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the muParser temp build directory in ${muParser_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+		
+		cd "${muParser_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the muParser temp build dir: ${muParser_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        muParser_Cmd_Line="$muParser_Directory/configure --enable-shared=no --enable-samples=no"
+        muParser_Cmd_Line="$muParser_Directory/configure --prefix=${muParser_Build_Dir} --enable-shared=no --enable-samples=no"
 
 		#if build type is set to Release or Debug
 		if [ "$Build_Type" == "Release" ];
@@ -362,7 +364,9 @@ function Check_muParser() {
 			${muParser_Cmd_Line} --enable-debug=yes 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${muParser_Directory}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		fi
 
-		make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+		make install 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+		
+		rm -rf "${muParser_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to delete the muParser temp build directory ${muParser_Build_Dir}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		
 		Print_Section_Divider
 	fi	
@@ -387,7 +391,7 @@ function Check_Protobuf() {
 
     #: <<'#DISABLE_FIND_LIB_CHECK'
     shopt -s dotglob
-    if [ -f "${Protobuf_Build_Dir}/src/.libs/libprotobuf.a" ] || [ -f "${Protobuf_Build_Dir}/src/.libs/libprotobuf-lite.a" ]; then
+    if [ -f "${Protobuf_Build_Dir}/lib/libprotobuf.a" ] || [ -f "${Protobuf_Build_Dir}/lib/libprotobuf-lite.a" ]; then
         Found_Protobuf_Library=true
     else
         Found_Protobuf_Library=false
@@ -399,15 +403,17 @@ function Check_Protobuf() {
 
         rm -rf "${Protobuf_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the Protobuf directory in ${EVOLVIX_BUILD_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        mkdir -p "${Protobuf_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a build directory in ${EVOLVIX_BUILD_ERROR_LOG}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        mkdir -p "${Protobuf_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a temp build directory in ${Protobuf_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        cd "$Protobuf_Build_Dir" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not locate ${Protobuf_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        cd "${Protobuf_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not locate ${Protobuf_Build_Dir}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        "${Protobuf_Version_Directory}/configure" --disable-shared 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run configure in ${Protobuf_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        "${Protobuf_Version_Directory}/configure" --disable-shared "--prefix=${Protobuf_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run configure in ${Protobuf_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         printf "%b" "ToDo: Setup up debug and release version of protocol buffers"
         
-        make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        make install 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make install in ${Protobuf_Build_Dir}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        rm -rf "${Protobuf_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not delete ${Protobuf_Build_Dir}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         Print_Section_Divider
     fi
@@ -442,13 +448,15 @@ function Check_IDAS(){
 
         rm -rf "${IDAS_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the IDAS build directory in ${IDAS_Current_Version_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        mkdir "${IDAS_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a build directory ${IDAS_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        mkdir -p "${IDAS_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a temp build directory in ${IDAS_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        cd "${IDAS_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the IDAS build directory in ${IDAS_Current_Version_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+        cd "${IDAS_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the IDAS temp build directory in ${IDAS_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         "${IDAS_Current_Version_Dir}/configure" "--prefix=${IDAS_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${IDAS_Current_Version_Dir}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         make install 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make install in ${IDAS_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        rm -rf "${IDAS_Build_Dir}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the IDAS temp build directory ${IDAS_Build_Dir}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         Print_Section_Divider
     fi
@@ -605,7 +613,7 @@ function Generate_Protocol_Buffer_Message_Code() {
     for current_message in "${pb_source}"/*.proto; do
         printf "%b" "Processing protobuf file: ${current_message}\n"
         printf "%b" "Output Dir: ${pb_dest}\n"
-        "${Protobuf_Build_Dir}"/src/protoc -I="${pb_source}" --cpp_out="${pb_dest}" "${current_message}"
+        "${Protobuf_Build_Dir}"/bin/protoc -I="${pb_source}" --cpp_out="${pb_dest}" "${current_message}"
     done
  
 }
@@ -624,6 +632,10 @@ function Generate_Evolvix_Cpp_Sources_From_ANTLR() {
         java_exe=""
     fi
 
+    # Java needs a valid CWD, so just to be safe make sure we're in a valid directory
+    # An error occurs when the CWD is rm'ed without cd'ing out first, like when building in the dependencies
+    cd "${EVOLVIX_BUILD_ROOT_DIR}"
+
     if [ ! $java_exe == "" ]; then
         #Generate_Language_Headers_Using_ANTLRWorks
         ANTLR_OPTIONS="  -report -verbose  "  # other potential options:  -debug
@@ -635,7 +647,7 @@ function Generate_Evolvix_Cpp_Sources_From_ANTLR() {
 
         cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "$EVOLVIX_BUILD_LIB_DIR/Parser"
 
-        echo -e "If you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:   \n"
+        echo -e "\n\nIf you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:   \n"
         echo -e "java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g\n"
 
     else

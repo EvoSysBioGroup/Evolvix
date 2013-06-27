@@ -1,6 +1,6 @@
+
 cmake_minimum_required(VERSION 2.8)
 cmake_policy(SET CMP0015 NEW)
-
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
@@ -12,13 +12,24 @@ set(Evolvix_Headers_Dir "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers")
 set(Model_Analyzer_Header "${Evolvix_Headers_Dir}/Model_Analyzer/Mock_Model_Analyzer.hpp")
 file(GLOB DAE_IDAS_Dense_Headers "${Evolvix_Headers_Dir}/Model_Analyzer/DAE_IDAS_Dense/*.hpp")
 
-#Include all the headers
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/muparser/muparser_v2_2_3/include/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/include")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+#Include project header dirs
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+
+
+#Include all the dependency packages
+find_package(Protobuf REQUIRED)
+include_directories("${PROTOBUF_INCLUDE_DIR}")
+
+find_package(Boost COMPONENTS Unit_Test REQUIRED)
+include_directories("${BOOST_INCLUDE_DIR}")
+
+find_package(muParser REQUIRED)
+include_directories("${MUPARSER_INCLUDE_DIR}")
+
+find_package(IDAS REQUIRED)
+include_directories("${IDAS_INCLUDE_DIR}")
+
 
 #Gather all the .cpp files for the DAE_IDAS_Dense Library
 file(GLOB DAE_IDAS_Dense_CPP_FILES "./*.cpp")
