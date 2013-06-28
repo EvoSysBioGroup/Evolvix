@@ -12,27 +12,13 @@
 #include <string>
 #include <fstream>
 
+using namespace Evolvix::Internal_Rep::Protobuf;
+
 struct DAE_Fixture {
     Evolvix::Internal_Rep::Interface InterData;
     Evolvix::Worker Worker_DAE;
     Mock_Internal_Rep EIR;
     Evolvix::Internal_Rep::Protobuf::Quest Quest_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Field_Simulation_Details_DAE_IDAS_dense DAE_IDAS_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Simulation_Is_Section_Fields SimIs_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Simulation_Does_Section_Fields SimDoes_ProtoBuf;
-
-    Evolvix::Internal_Rep::Protobuf::Item_ID Item_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Item_Identity Identity_ProtoBuf;
-    
-    Evolvix::Internal_Rep::Protobuf::Part_Does_Section_Fields PartDoes_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Field_Part_Population Part_ProtoBuf;
-    
-    Evolvix::Internal_Rep::Protobuf::Simulation_Sections SimSec_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Item_Sections ItemSec_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Part_Sections PartSec_ProtoBuf;
-    
-    Evolvix::Internal_Rep::Protobuf::Part_Category *PartCat_ProtoBuf;
-    Evolvix::Internal_Rep::Protobuf::Simulation_Category *SimCat_ProtoBuf;
 
     size_t NumberOfParts;                    // number of parts
     std::vector<double> Initial_Amounts;      // initial y components
@@ -44,17 +30,34 @@ struct DAE_Fixture {
     std::vector<std::string> Part_Memo_IDs;
     std::vector<std::string> muEquations;
     
-    void AddPartToProto(double Init_Value, std::string Memo_Name){
+    Simulation_Category *SimCat_ProtoBuf;
+    Part_Category* PartCat_ProtoBuf;
+    
+    void AddPartToProto(double Init_Value, std::string Memo_Name, std::string UserIndex_Name){
+            
+        Item_Sections *ItemSec_ProtoBuf = new Item_Sections ;
+        Item_Is_Section_Fields *ItemIs_ProtoBuf = new Item_Is_Section_Fields ;
+        Field_Identity_of_Item *ItemField_ProtoBuf = new Field_Identity_of_Item ;
+        Item_ID_Core *Item_ProtoBuf = new Item_ID_Core;
+        String_Source *String_ProtoBuf = new String_Source;
+        
+        Part_Sections *PartSec_ProtoBuf = new Part_Sections ;
+        Part_Does_Section_Fields *PartDoes_ProtoBuf = new Part_Does_Section_Fields ;
+        Field_Part_Population *Part_ProtoBuf = new Field_Part_Population;
         
         PartCat_ProtoBuf =  Quest_ProtoBuf.add_part();
-        Item_ProtoBuf.set_memo_id(Memo_Name);
-        Identity_ProtoBuf.set_allocated_info(&Item_ProtoBuf);
-        ItemSec_ProtoBuf.set_allocated_identity(&Identity_ProtoBuf);
-        Part_ProtoBuf.set_amount_initial_population(Init_Value);
-        PartDoes_ProtoBuf.set_allocated_population(&Part_ProtoBuf);
-        PartSec_ProtoBuf.set_allocated_does(&PartDoes_ProtoBuf);
-        PartCat_ProtoBuf = Quest_ProtoBuf.add_part();
-        PartCat_ProtoBuf->set_allocated_specific(&PartSec_ProtoBuf);
+        Item_ProtoBuf->set_memo_id(Memo_Name);
+        String_ProtoBuf->set_value(UserIndex_Name);
+        ItemField_ProtoBuf->set_allocated_item_id(Item_ProtoBuf);
+        ItemField_ProtoBuf->set_allocated_userindex(String_ProtoBuf);
+        ItemIs_ProtoBuf->set_allocated_identity(ItemField_ProtoBuf);
+        ItemSec_ProtoBuf->set_allocated_is(ItemIs_ProtoBuf);
+        PartCat_ProtoBuf->set_allocated_general(ItemSec_ProtoBuf);
+
+        Part_ProtoBuf->set_amount_initial_population(Init_Value);
+        PartDoes_ProtoBuf->set_allocated_population(Part_ProtoBuf);
+        PartSec_ProtoBuf->set_allocated_does(PartDoes_ProtoBuf);
+        PartCat_ProtoBuf->set_allocated_specific(PartSec_ProtoBuf);
     }
 
 };
@@ -62,40 +65,43 @@ struct DAE_Fixture {
 BOOST_FIXTURE_TEST_SUITE(DAE_IDAS_Dense_Test_Suite, DAE_Fixture)
 
 BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
-    std::fstream output("ProtoTest", std::ios::out | std::ios::binary);
+    std::string Filename = "ProtoTest";
+    NumberOfParts =2;
+    Simulation_Sections *SimSec_ProtoBuf =  new Simulation_Sections ;
+    Simulation_Is_Section_Fields *SimIs_ProtoBuf = new Simulation_Is_Section_Fields ;
+    Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new Simulation_Does_Section_Fields;
+    Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new Field_Simulation_Details_DAE_IDAS_dense;
 
     SimCat_ProtoBuf =  Quest_ProtoBuf.add_simulation();
         
     ////////////////////////////////////////////////////////////////////////////////
     //PREDATOR-PREY MODEL
+        
+    AddPartToProto(15, "Rabbits", "0.0.1");
+    AddPartToProto(4, "Foxes", "0.0.2");
     
-    NumberOfParts = 2;
+    std::fstream output(Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
     
-    AddPartToProto(15, "Rabbits");
-    AddPartToProto(4, "Foxes");
-    AddPartToProto(0, "xd");
-    AddPartToProto(0, "yd");
+    SimDoes_ProtoBuf->set_time_start(0.0);
+    SimDoes_ProtoBuf->set_time_stop(50);
     
-    SimDoes_ProtoBuf.set_time_start(0.0);
-    SimDoes_ProtoBuf.set_time_stop(50);
+    DAE_IDAS_ProtoBuf->set_initialstepsize(1);
+    DAE_IDAS_ProtoBuf->set_relativetolerance(1.0e-4);
+    DAE_IDAS_ProtoBuf->add_dae_equation_muparserstring("-Rabbitsd + 0.65*Rabbits - 0.10*Rabbits*Foxes");
+    DAE_IDAS_ProtoBuf->add_dae_equation_muparserstring("-Foxesd + 0.06*Rabbits*Foxes - 0.32*Foxes");
     
-    DAE_IDAS_ProtoBuf.set_initialstepsize(1);
-    DAE_IDAS_ProtoBuf.set_relativetolerance(1.0e-4);
-    DAE_IDAS_ProtoBuf.add_dae_equation_muparserstring("-xd + 0.65*Rabbits - 0.10*Rabbits*Foxes");
-    DAE_IDAS_ProtoBuf.add_dae_equation_muparserstring("-yd + 0.06*Rabbits*Foxes - 0.32*Foxes");
+    SimIs_ProtoBuf->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
+    SimSec_ProtoBuf->set_allocated_is(SimIs_ProtoBuf);
+    SimSec_ProtoBuf->set_allocated_does(SimDoes_ProtoBuf);
+    SimCat_ProtoBuf->set_allocated_specific(SimSec_ProtoBuf);
     
-    SimIs_ProtoBuf.set_allocated_details_dae_idas_dense(&DAE_IDAS_ProtoBuf);
-    SimSec_ProtoBuf.set_allocated_is(&SimIs_ProtoBuf);
-    SimSec_ProtoBuf.set_allocated_does(&SimDoes_ProtoBuf);
-    SimCat_ProtoBuf->set_allocated_specific(&SimSec_ProtoBuf);
-    
-    Quest_ProtoBuf.SerializeToOstream(&output);
-    
-    Part_Memo_IDs.push_back("Rabbits");
-    Part_Memo_IDs.push_back("Foxes");
-    Part_Memo_IDs.push_back("xd");
-    Part_Memo_IDs.push_back("yd");
-    
+    if(!Quest_ProtoBuf.SerializeToOstream(&output)){
+        std::cout << "not returning anything lel";
+    }
+    output.close();
+
+    std::cout << Quest_ProtoBuf.DebugString();
+    std::cout << "DONE" << std::endl;
     EIR.TimeSeries_input(
                           0,          // Part_ID
                           
@@ -147,9 +153,9 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           
                           0,          // UpperLimit_Value
                           
-                          1,          // ChangesExceeding_Measure
+                          0,          // ChangesExceeding_Measure
                           
-                          0.5,          // ChangesExceeding Limit_1
+                          0,          // ChangesExceeding Limit_1
                           
                           0,          // ChangesExceeding Limit_2
                           
@@ -183,7 +189,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                          );
     
     
-    InterData.Link(EIR, "ProtoTest");
+    InterData.Link(EIR, Filename.c_str());
     Worker_DAE.Initialize(InterData);
     Worker_DAE.Start();
 }

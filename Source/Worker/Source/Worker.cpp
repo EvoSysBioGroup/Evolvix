@@ -69,6 +69,7 @@ void E::Worker::Initialize(Internal_Rep::Interface &InterData_rpar) {
         TSM.push_back(Query::TimeSeries_Amounts_Manager());
 
         TSM.back().Initialize(InterData_rpar);
+        TSM.back().Model_ref = Analyzer.back();
         Analyzer.back()->Initialize(InterData_rpar);
 
         External_Index_Task_ID++;

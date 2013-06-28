@@ -47,7 +47,7 @@ namespace EMA = Evolvix::Model_Analyzer;
 EMA::DAE_IDAS_Dense::DAE_IDAS_Dense() {
     AlgebraicVariables = NULL;
     ida_mem = NULL;
-    
+    Time_Start = 1.0e-10;
 }
 
 EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
@@ -55,32 +55,35 @@ EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 
 void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) {
 
-    NumberOfParts = Input_rpar.Get_EIR__Part__ID_Maximal();
+    NumberOfParts = Input_rpar.Get_EIR__Part__ID_Maximal(); //It takes the dots into consideration so thats why it divides
+    
     AlgebraicVariables = N_VNew_Serial(NumberOfParts);
     DifferentialVariables = N_VNew_Serial(NumberOfParts);
     AlgebraicVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
+    
     RelativeTolerance = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance();
-    Time_Start = Input_rpar.Get_EIR__Time__Simulation_Start();
+    Time_Start += Input_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Input_rpar.Get_EIR__Time__Simulation_Stop();
     Step_Size = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize();
-    std::cout << RelativeTolerance;
+
+    
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
         Data_container(AlgebraicVariables,i+1) = Input_rpar.Get_EIR__Part__Amount_Initial(i);
         muValues.push_back(Data_container(AlgebraicVariables,i+1));
         muVariables.push_back(Input_rpar.Get_EIR__Part__Memo_ID(i));
     }
 
-    for(std::vector<int>::size_type i = NumberOfParts; i != 2*NumberOfParts; i++) {
-        Data_container(DifferentialVariables,i-NumberOfParts+1) = Input_rpar.Get_EIR__Part__Amount_Initial(i);
-        muValues.push_back(Data_container(DifferentialVariables,i-NumberOfParts+1));
-        muVariables.push_back(Input_rpar.Get_EIR__Part__Memo_ID(i));
+    for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
+        Data_container(DifferentialVariables, NumberOfParts) = 0;
+        muValues.push_back(0);
+        muVariables.push_back(Input_rpar.Get_EIR__Part__Memo_ID(i) + "d");
     }
     for(std::vector<int>::size_type i = 0; i != Input_rpar.Get_EIR__DAE_Equation__ID_Maximal(); i++){
         if( Input_rpar.Get_EIR__DAE_Equation__Exists(i)){
             muEquations.push_back(Input_rpar.Get_EIR__DAE_Equation__MuParserString(i));
         }
-        
     }
+    
     muExpression.resize(muEquations.size());
     Function_Initialization();
     /* Call idaCreate to create the solver memory and specify the

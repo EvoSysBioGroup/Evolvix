@@ -146,10 +146,10 @@ message ErrorTolerance_Source {
 }
 
 message ErrorTolerance {
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //
+    optional uint32         ChangesExceeding_Measure        = 1;    //
+    optional double         ChangesExceeding_Limit_1        = 2;    //
+    optional double         ChangesExceeding_Limit_2        = 3;    //
+
 }
 
 
