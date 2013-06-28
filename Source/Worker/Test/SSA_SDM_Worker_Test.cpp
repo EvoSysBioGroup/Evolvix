@@ -3,7 +3,7 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Worker/Worker.hpp"
+#include "Evolvix_Headers/Worker.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"

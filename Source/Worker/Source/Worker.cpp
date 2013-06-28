@@ -40,7 +40,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 
-#include "Evolvix_Headers/Worker/Worker.hpp"
+#include "Evolvix_Headers/Worker.hpp"
 
 namespace E = Evolvix;
 

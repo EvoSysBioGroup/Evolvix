@@ -275,7 +275,7 @@ function Get_User_Option_For_Type_Of_Build() {
 
 #################################################################################
 
-function Check_Boost_Test() {
+function Check_Boost_Libs() {
 
     local Boost_Root_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost"
     Boost_Build_Dir="${EVOLVIX_BUILD_DEPS_DIR}/boost"
@@ -288,35 +288,58 @@ function Check_Boost_Test() {
 	
 	[ -z "$Boost_Directory" ] && { Display_Fatal_Error_Message "Could not find the boost directory in ${EVOLVIX_SOURCE_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-	if [ $Clean_Dependencies_Build_Dir == true ] || [ ! -f "${Boost_Build_Dir}/lib/libboost_unit_test_framework.a" ]; then
+	if [ $Clean_Dependencies_Build_Dir == true ]; then
 
-		printf "%b" "Building boost_unit_test_framework...\n\n"
+		printf "%b" "Cleaning boost...\n\n"
+
+        rm -rf ${Boost_Build_Dir} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the directory ${Boost_Build_Dir} before installing." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         cd "$Boost_Directory"
 
 		if [ -f "./b2" ];
 		then
-			./b2 --clean
+			./b2 --clean 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ./b2 --clean." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 		fi
 		
-		rm -f  b2 bjam project-config*
-		rm -rf bin.v2
+		rm -f  b2 bjam project-config* 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run: rm -f b2 bjam project-config*." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+		rm -rf bin.v2 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run: rm -rf bin.v2" | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+    fi
+
+    if [ ! -f "${Boost_Build_Dir}/lib/libboost_unit_test_framework.a" ] || [ ! -f "${Boost_Build_Dir}/lib/libboost_filesystem.a" ] || [ ! -f "${Boost_Build_Dir}/lib/libboost_system.a" ] ; then
+
+		printf "%b" "Building boost libs...\n\n"
+
+        cd "$Boost_Directory"
 				
 		./bootstrap.sh 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "bootstrap.sh failed to run.  Make sure bootstrap.sh is in $Boost_Directory." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-			
-		cd "${Boost_Directory}/libs/test/build" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/test/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
         mkdir -p "${Boost_Build_Dir}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to make the directory ${Boost_Build_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
-        Boost_Run_Command="${Boost_Directory}/b2 install --prefix=${Boost_Build_Dir} --build-dir=${EVOLVIX_BUILD_DEPS_DIR} link=static"
 
+        local Boost_Run_Command_Base="${Boost_Directory}/b2 install --prefix=${Boost_Build_Dir} --build-dir=${EVOLVIX_BUILD_DEPS_DIR} link=static"
 		#the default build type is debug, so if Build_Type is not defined then we go with debug
 		if [ "$Build_Type" == "Release" ]; then
-			${Boost_Run_Command} variant=release 
+			local Boost_Run_Command="${Boost_Run_Command_Base} variant=release"
 		else
-			${Boost_Run_Command} variant=debug
+			local Boost_Run_Command="${Boost_Run_Command_Base} variant=debug"
 		fi
-		
+
+
+        # Boost unit test
+		cd "${Boost_Directory}/libs/test/build" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/test/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        ${Boost_Run_Command} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to build the boost test lib." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        # Boost filesystem
+		cd "${Boost_Directory}/libs/filesystem/build" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/filesystem/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        ${Boost_Run_Command} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to build the boost filesystem lib." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        # Boost system
+		cd "${Boost_Directory}/libs/system/build" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/system/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        ${Boost_Run_Command} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to build the boost filesystem lib." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
 		rm -rf ${Boost_Build_Dir}/bin.v2 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the directory ${Boost_Build_Dir}/bin.v2 after boost install." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
 		Print_Section_Divider
@@ -551,7 +574,7 @@ function Run_CMake() {
 
 function Check_And_Build_Dependencies() {
 
-    Check_Boost_Test
+    Check_Boost_Libs
 
     Check_muParser
 
