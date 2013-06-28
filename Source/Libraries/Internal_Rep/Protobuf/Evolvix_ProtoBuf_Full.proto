@@ -4,25 +4,6 @@
 // Purpose of file: Define *each* Category and include all general and special data structures
 
 
-// TODO add proper file header for E files...
-
-
-
-/////////////////////////////////////////////////////////////////////////
-//
-//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
-//  
-//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
-//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
-//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
-//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
-//  
-
-
-
-
-//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
-
 
 
 //  The following line determines the namespace.  
@@ -34,12 +15,11 @@ import "Evolvix_ProtoBuf_General.proto";
 import "Evolvix_ProtoBuf_Special.proto";
  
 
-//////////////////////////  Protobuf defs of Quest and all Categories  /////////////////// 
 
 
 message Quest {  
     repeated string                         SourceFile      = 1;    //  all files parsed as part of this Quest
-    optional InfoBlock_Source               Info            = 2;    //  
+    optional InfoBlock_Source              Info            = 2;    //  
     
     repeated Model_Category                 Model           = 3;    //  
     repeated Query_Category                 Query           = 4;    //  
@@ -69,9 +49,9 @@ message Task_Category {
     optional Task_Sections                  Specific           = 2;    //  
 }
  
-message Part_Category {
-    required Item_Sections                  General            = 1;    //  
-    required Part_Sections                  Specific           = 2;    //  
+message Part_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Part_Sections                  Specific           = 2;    //  
 }
  
 message Action_Category {  
@@ -90,7 +70,7 @@ message TimeSeries_Category {
 }
  
 message Simulation_Category {  
-    optional Item_Sections                  General            = 1;    //
-    optional Simulation_Sections            Specific           = 2;    //
+    optional Item_Sections                  General            = 1;    //  
+    optional Simulation_Sections            Specific           = 2;    //  
 }
  

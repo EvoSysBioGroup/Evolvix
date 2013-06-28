@@ -56,6 +56,8 @@ set ( Evolvix_Coordinator_Sources
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source/Interface.cpp"
     "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
     "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source/Mock_Internal_Rep.cpp"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/ANTLR/e.txt"
 )
 
 #Construct executables
@@ -68,7 +70,7 @@ target_link_libraries (
 		Interface_Library
 		"${PROTOBUF_LIB_DIR}/libprotobuf.a"
 		"${PROTOBUF_LIB_DIR}/libprotoc.a"
-		"${BOOST_LIB_DIR}/test/libboost_unit_test_framework.a"
+		"${BOOST_LIB_DIR}/libboost_unit_test_framework.a"
 		"${BOOST_LIB_DIR}/libboost_filesystem.a"
-		"${BOOST_LIB_DIR}/system/libboost_system.a"
+		"${BOOST_LIB_DIR}/libboost_system.a"
 )

@@ -687,7 +687,7 @@ function Generate_Evolvix_Cpp_Sources_From_ANTLR() {
         cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "${EVOLVIX_BUILD_LIB_DIR}/Parser"
 
         echo -e "\n\nIf you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:   \n"
-        echo -e "java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g\n"
+        echo -e "java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g; cp ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt ${EVOLVIX_BUILD_LIB_DIR}/Parser/\n"
 
     else
         printf "%b" "java was not found on this system, skipping building the parser headers"
@@ -719,8 +719,6 @@ mkdir -p "${EVOLVIX_BUILD_ROOT_DIR}" || { Display_Fatal_Error_Message "Could not
 
 # Clear out the error log
 printf "%s" "" > "${EVOLVIX_BUILD_ERROR_LOG}"
-
-Print_Error_Log_Header
 
 Get_User_Options
 

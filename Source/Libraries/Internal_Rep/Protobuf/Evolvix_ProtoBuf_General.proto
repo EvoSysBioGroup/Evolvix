@@ -5,25 +5,6 @@
 
 
 
-// TODO add proper file header for E files...
-
-
-
-/////////////////////////////////////////////////////////////////////////
-//
-//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
-//  
-//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
-//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
-//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
-//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
-//  
-
-
-
-
-//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
-
 
 //  The following line determines the namespace.  
 package Evolvix.Internal_Rep.Protobuf;
@@ -89,39 +70,45 @@ message InfoBlock_Source {
 // 
 message Field_Identity_of_Item {
     
+    
 
-        // Category_ID 
-        // is internally assigned during parsing as the parser recognized the Category. 
+    /// TODO: ??? Seth: Which of the following enum solutions should I use???  ==> decide then apply same change to all definitions below....
+    // 
+
+        // The Internal	Category_ID is internally assigned during parsing as the parser recognized the Category. 
         // Because this ID is so important, a copy is stored in each Item Record. 
         // 
-        optional    ItemCategory_Enum               Category_ID             = 1  [default = OneBeforeFirstValidEntry_eni] ;
+        optional    ItemCategory                    Category_ID             = 1 ;
+ //TODO:optional    ItemCategory_Enum               Category_ID_enum        = 2  [default = OneBeforeFirstValidEntry_eni] ;
     
-        // Subcategories
-        // TODO: maybe point to Quest wide registry of subcategories that makes implementation easy...
-        optional    String_Source                   SubCategory_ID_Source   = 3 ;   
+        optional    String_Source                   SubCategory_ID_Source   = 3 ;   // maybe point to Quest wide registry of subcategories that makes implementation easy...
         optional    Item_ID_Core                    SubCategory_ID          = 4 ;   
     
-        // Item_ID_Core
-        // The Internal Item_ID is identical to the RecordNumber and to the VectorIndex in the Category_Container. 
-        // It can be used to access the Item from the Interface. It is internally assigned during parsing. 
-        // Because this ID is so important, it will be copied into the general classes of _Core representations to enable checks.
+    
+
+        // The Internal Item_ID is identical to the RecordNumber and to the VectorIndex in the Category_Container. It can be used to access the Item from the Interface.
+        // It is internally assigned during parsing. Because this ID is so important, it will be copied into the general classes of _Core representations to enable checks.
         // This also contains the Memo_ID.
         //
-        optional    Item_ID_Core                    Item_ID     = 5 ;   
-		
+        optional    Item_ID_Core                    Item_ID     = 5 ;   // TODO: Item_ID Item_ID does clash with type name; rename class to Item_ID_Core or rename this element to "ID"
+                    // alternatives considered by LL;
+                    // optional    Item_ID                      Item     = 1 ;   
+                    // optional    Item_ID                      ID     = 1 ;   
+                    // optional    Item_ID_Core                 ID     = 1 ;   
+
 		
 		
 		
 		// User given names for this Item ////////////////////////////////////////////////
 		
-		// Unique Identifiers
+		
+		// Unique Identifier
 		// Calling an identifier "unique" below means that this label is auto-checked by 
 		// a Transformer for uniqueness among all other identifiers for Items 
 		// in this Category in the Namespace of this unique identifier.
 		
 		// UserIndex
-		// Unique Item Identifier given at the top. Format: (#)*((.)*(#)*)*   
-		// e.g. 1.2.4 for a mix of numbering and versioning of Items.
+		// Unique Item Identifier given at the top. Format: (#)*((.)*(#)*)*   // e.g. 1.2.4 for a mix of numbering and versioning of Items.
         optional    String_Source                   UserIndex   = 6 ;   
         
 		// UserName
@@ -193,7 +180,7 @@ message Field_Identity_of_Item {
 		// Copy_Hierarchy_Next_Specific_Type
 		// If no type exists that is more specific, then there is nothing to copy or flatten. 
         
-        // This Info is added by the parser or a transformer, whenever a new Item uses this Item as a Type.  
+// This Info is added by the parser or a transformer, whenever a new Item uses this Item as a Type.  
 
         // This cannot be specified direcly by the user. Hence no string is stored, but just the IDs. 
         //
@@ -217,15 +204,18 @@ message Field_Identity_of_Item {
 		
 		// Unit  // what unit does the "Amount" of this Item have...
 		
-        //    repeated  "EnclosingItem_ID = 20"
+        //    repeated"}, "EnclosingItem_ID = 20"
         //    = Default = NoEnclosingItem, but if an entry is defined here, it is valid.
+
         //    Automatically set by parser if this Item is defined in another Item.
+
         //    After Integration all _AsParsed entries are converted to EnclosingItem_ID.
+        // "},
 	 
-        //    repeated   "EnclosingItem"
+        //    repeated "},  "EnclosingItem"
         //    // same as EnclosingItem_ID, only that this is used if the user provides anything 
         //    that can be parsed and used to identify an enclosing item. During Integration, all these 
-        //    entries are removed while adding equivalent EnclosingItem_IDs. 
+        //    entries are removed while adding equivalent EnclosingItem_IDs."}, 
 
 	    // Repeat: Plot Style
 	    
@@ -252,10 +242,22 @@ message Field_Identity_of_Item {
 //
 // Summary of all essential details about identity; Is automatically generated by transformers
 // in preparation for the consistent model representation needed for model analyzers to work on.
-message Field_Identity_of_Item____in_a_Super_Fast_Compact_Representation_of_Identity_____to_be_Developed_in_the_future_if_ever_needed {
+message Field_Identity_of_Item__Super_Fast_Compact_Representation_of_Identity_to_be_Developed_in_the_future {
 
     // only if we feel there is a use case for this and it is worth the complications; needs extra transformers to copy data over...
     
 }
 
 
+
+////// the following may be special
+
+
+
+message ActionParticipation_Source  {  
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+ 
