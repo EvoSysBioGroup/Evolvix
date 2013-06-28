@@ -56,8 +56,6 @@ set ( Evolvix_Coordinator_Sources
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source/Interface.cpp"
     "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
     "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source/Mock_Internal_Rep.cpp"
-    "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g"
-    "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/ANTLR/e.txt"
 )
 
 #Construct executables

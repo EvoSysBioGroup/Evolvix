@@ -94,6 +94,8 @@ set ( ANTLR_Cpp_Headers
     "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3traits.hpp"
     "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3treeparser.hpp"
     "$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTLR_Cpp_Library/include/antlr3treeparser.inl"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g"
+    "$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/ANTLR/e.txt"
 )
 
 
