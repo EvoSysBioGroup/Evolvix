@@ -115,11 +115,11 @@ namespace Evolvix {
             const double         Get_EIR__Time__Simulation_Stop () const; // throws an exception if access out of bounds.
             /// Get a list of all Parts for the Model_ID associated with this Task_ID
             ///
-            const std::string    Get_EIR__Part__User_Index(Item_ID) const;
+            const std::string    Get_EIR__Part__User_Index(Part_ID) const;
             const Item_ID        Get_EIR__Part__ID_Maximal ( ) const;
-            const bool           Get_EIR__Part__Exists ( Item_ID ) const;
-            const std::string    Get_EIR__Part__Memo_ID ( Item_ID ) const;  // throws an exception if access out of bounds.
-            const double         Get_EIR__Part__Amount_Initial ( Item_ID ) const;  // throws an exception if access out of bounds.
+            const bool           Get_EIR__Part__Exists( Part_ID ) const;
+            const std::string    Get_EIR__Part__Memo_ID ( Part_ID ) const;  // throws an exception if access out of bounds.
+            const double         Get_EIR__Part__Amount_Initial ( Part_ID ) const;  // throws an exception if access out of bounds.
             ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
             ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
             ////////////////////////////////////////////////////////////////////////////////
@@ -144,20 +144,20 @@ namespace Evolvix {
             /// Get a list of all Timeseries for this Task_ID
             ///
             const Item_ID       Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
-            const Part_ID       Get_EIR__TimeSeriesAmountsManager__Part_ID(Item_ID) const;
-            const std::string   Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(Item_ID) const;
-            const bool          Get_EIR__TimeSeriesAmountsManager__Exists ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( Item_ID ) const;  // throws an exception if access out of bounds. 
-            const double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( Item_ID ) const; // throws an exception if access out of bounds.
-            const size_t        Get_EIR__TimeSeriesAmountsManager__TS_type ( Item_ID ) const;     // throws an exception if access out of bounds.
-            const double        Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( Item_ID ) const;     // throws an exception if access out of bounds.
-            const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( Item_ID ) const;
-            const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( Item_ID ) const;
-            const size_t        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1 ( Item_ID ) const;
-            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2 ( Item_ID ) const;
+            const Part_ID       Get_EIR__TimeSeriesAmountsManager__Part_ID(TimeSeries_ID) const;
+            const std::string   Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID) const;
+            const bool          Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( TimeSeries_ID ) const;  // throws an exception if access out of bounds. 
+            const double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( TimeSeries_ID ) const; // throws an exception if access out of bounds.
+            const size_t        Get_EIR__TimeSeriesAmountsManager__TS_type ( TimeSeries_ID ) const;     // throws an exception if access out of bounds.
+            const double        Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( TimeSeries_ID ) const;     // throws an exception if access out of bounds.
+            const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( TimeSeries_ID ) const;
+            const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( TimeSeries_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( TimeSeries_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( TimeSeries_ID ) const;
+            const size_t        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure ( TimeSeries_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1 ( TimeSeries_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2 ( TimeSeries_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////
 
 

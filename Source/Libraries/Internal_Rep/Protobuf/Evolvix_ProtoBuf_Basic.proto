@@ -85,7 +85,7 @@ message Item_ID_Core {
 
 
     enum ItemCategory_Enum {                    // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
+    	ItemCategoryUnknown = 0  ;          // Loop start + invalid selection  (usually default)
 		    Model           = 1	;	
     		Query           = 2	;	
     		Task            = 3	;
@@ -94,15 +94,12 @@ message Item_ID_Core {
     		Rate            = 6	;	
     		TimeSeries      = 7	;	
     		Simulation      = 8	;	
-    		//  Variable    = 9	;	
- 	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
+            Variable        = 9	;
+ 	//    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
     }
     
- 
-
-
     enum SectionType_Enum {                    // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
+    	SectionTypeUnknown  = 0  ;     // Loop start + invalid selection  (usually default)
 		    Is              = 1 ;
     		Has             = 2 ;
     		Does            = 3 ;		
@@ -115,14 +112,11 @@ message Item_ID_Core {
     		Space           = 10 ;		
     		Simplified      = 11 ;		
     		Tests           = 12 ;		
- 	    OneAfterLastValidEntry_eni = 13  ;      // adjust ONLY this if values are added.    
+ 	 //   OneAfterLastValidEntry_eni = 13  ;      // adjust ONLY this if values are added.    
     }
     
-
-
-
     enum FieldCategory_Enum {                   // Hardcoded complete list of all built-in Categories
-        OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
+        FieldCategoryUnknown = 0  ;     // Loop start + invalid selection  (usually default)
             Identity    = 1  ;
             Info        = 2  ;
     
@@ -147,7 +141,7 @@ message Item_ID_Core {
     
             PartTransformation          = 19  ;		// Basic building block of Actions…
             Population                  = 20  ;		// Only in Part_Is_…
- 	    OneAfterLastValidEntry_eni = 21  ;      // adjust ONLY this if values are added.    
+ 	 //   OneAfterLastValidEntry_eni    = 21  ;      // adjust ONLY this if values are added.    
     }
 
 
@@ -157,25 +151,25 @@ message Item_ID_Core {
         // Possible Values: Do not overwrite old values! Only assign new ones!
         // The first and last entry enable automated loops to easily find
         // various types of e.g. missing etc values.
-        OneBeforeFirstValidEntry_eni    = 0 ;         // Loop start + invalid selection  (usually default)
+        Error_ComputationMethodUnknown  = 0 ;         // Loop start + invalid selection  (usually default)
 		    ErrorRelative               = 1 ;
     		ErrorAbsolute               = 2 ;
     		ErrorOfMagnitude            = 3 ;
     		ErrorMixedRelativeAbsolute  = 4	;	// see methods in Sundials library
-	    OneAfterLastValidEntry_eni      = 5 ;   // adjust ONLY this if values are added. 
+	 //   OneAfterLastValidEntry_eni      = 5 ;   // adjust ONLY this if values are added. 
 
     } // end Error_ComputationMethod_Enum
 
 
     // TODO need to clean up the following (see design posters...)
     enum CopyMode_Enum {                        // Hardcoded complete list of all built-in types of Object-oriented inheritance
-    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
+    	CopyModeUnknown       = 0  ;     // Loop start + invalid selection  (usually default)
 		    Default           = 1	;	
 		        
 		    // TODO add other modes....
 		    
 		    
- 	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
+ 	//    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
     }
     
  
@@ -216,14 +210,6 @@ message Number_Source {
 
 
 
-
-
-
-
-
-
-
-
 message ErrorTolerance_Source {
 
     optional String_Source                      CopyMode_Source                 = 1 ; 
@@ -246,13 +232,6 @@ message ErrorTolerance {
     optional double                             Error_Tolerance_2               = 8 ; 
 
 }
-
-
-
-
-
-
-
 
 
 ////////////////////////////////////////////////////////////////////////

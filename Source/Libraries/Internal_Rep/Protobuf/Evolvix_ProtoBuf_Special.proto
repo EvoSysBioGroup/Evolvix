@@ -174,7 +174,7 @@ message Simulation_Does_Section_Fields {
 message Field_Part_Population {
 
     optional String_Source               PopulationType                      = 1 ; // Put parsed info on population type here if available. 
-    optional PopulationType_Enum         PopulationType                      = 2 [ default = OneBeforeFirstValidEntry_eni ];
+    optional PopulationType_Enum         PopulationType_Category             = 2 [ default = PopulationTypeUnknown ];
 
     optional Number_Source               Amount_Initial_Population_Source    = 3;
     optional double                      Amount_Initial_Population           = 4; // This has the initial Amount for the varible; use this to compute the initial derivative in DAE analyzers
@@ -207,15 +207,15 @@ message Field_Part_Population {
     
     } // end Part_Amount_Change_Rate_CausedBy_Action
     
-    repeated Part_Amount_Change_Rate_CausedBy_Action      Amount_Change_Rate_CausedBy_Action_Compiled     = 8 ;    // produced by a Transformer that instantiates Rate equations
+    repeated Part_Amount_Change_Rate_CausedBy_Action      Amount_Change_Rate_CausedBy_Action_Compiled     = 9 ;    // produced by a Transformer that instantiates Rate equations
         
     // compile the individual action contributions in the containers above into usable equations
-    optional string     Part_Amount_Change_Rate_Total_Compiled_MuParser_ODE          = 9 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string     Part_Amount_Change_Rate_Total_Compiled_MuParser_DAE          = 10 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 11 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_ODE        = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_DAE        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_MuParser_ODE          = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_MuParser_DAE          = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 15 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_ODE        = 16 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_DAE        = 17 ;    // produced by a Transformer that compiles instantiated Rate equations
 
 
     // TODO: Define a format for that in the most compact Evolvix style reflecting BioPEPA conciseness:
@@ -224,7 +224,7 @@ message Field_Part_Population {
     //  or : X = +(Act1) -(Act2) +-(Act3) ++(Act4)  --(Act5) 
     //  or : X = +Act1 -Act2 +-Act3 ++Act4 --Act5   <<<===== Best??
     //  or : X=+Act1-Act2+-Act3++Act4--Act5         <<<===== Too Short??
-    optional string     Part_Amount_Change_MicroOverview        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_MicroOverview        = 18 ;    // produced by a Transformer that compiles instantiated Rate equations
 
 
 
@@ -236,17 +236,17 @@ message Field_Part_Population {
     } 
 
     // Actions depending on this part...  lists computed by a Transformer 
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Consuming   = 15;  // Part_Consumed
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Modifying   = 16;  // Part_RateModifying
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Inhibiting  = 17;  // Part_RateDecreasing
-    repeated Part_Affects_Rate_Of_Action    Affected_Action_Stimulating = 18;  // Part_RateIncreasing
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Consuming   = 19;  // Part_Consumed
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Modifying   = 20;  // Part_RateModifying
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Inhibiting  = 21;  // Part_RateDecreasing
+    repeated Part_Affects_Rate_Of_Action    Affected_Action_Stimulating = 22;  // Part_RateIncreasing
     
     // Actions affecting on this part...
-    repeated Part_IsAffectedBy_Action       Action_Producing            = 19;  // Part_Produced
-    optional String_Source       PopulationType_Source  = 20;
+    repeated Part_IsAffectedBy_Action       Action_Producing            = 23;  // Part_Produced
+    optional String_Source       PopulationType_Source  = 24;
     
     enum PopulationType_Enum {                      // Hardcoded complete list of all types of populations
-        OneBeforeFirstValidEntry_eni    = 0  ;      // Loop start + invalid selection
+        PopulationTypeUnknown           = 0  ;      // Loop start + invalid selection
             NoPopulation                = 1	;	
             Population_Unspecified      = 2	;	    // can be applied to anything without warning (i.e. 
             Macro_AmountODE             = 3	;	
@@ -255,7 +255,7 @@ message Field_Part_Population {
             Meso_AmountPoisson          = 6	;	
             Meso_AmountExact            = 7	;	
             Micro_IndividualBased       = 8	;	
-        OneAfterLastValidEntry_eni      = 9  ;      // adjust ONLY this if values are added.   
+     //   OneAfterLastValidEntry_eni      = 9  ;      // adjust ONLY this if values are added.   
         
         
         //      Default= 0 = Invalid Section => Force setting of default by syntactic elements.

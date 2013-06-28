@@ -53,7 +53,7 @@ message Item_Is_Section_Fields {
     // Out-comment the Fields that are not currently needed in this section.
 
     optional InfoBlock_Source                  Info                    = 1;    //
-    optional Field_Identity_of_Item            Identity                = 2;    //  
+    optional Field_Identity_of_Item            Identity                = 2;    //
 
 }
 message Item_Has_Section_Fields {  
@@ -94,7 +94,7 @@ message Field_Identity_of_Item {
         // is internally assigned during parsing as the parser recognized the Category. 
         // Because this ID is so important, a copy is stored in each Item Record. 
         // 
-        optional    ItemCategory_Enum               Category_ID             = 1  [default = OneBeforeFirstValidEntry_eni] ;
+        optional    ItemCategory_Enum               Category_ID             = 1  [default = ItemCategoryUnknown] ;
     
         // Subcategories
         // TODO: maybe point to Quest wide registry of subcategories that makes implementation easy...
