@@ -1,0 +1,207 @@
+//  The following line determines the namespace.  
+package Evolvix.Internal_Rep.Protobuf;
+
+//  No imports needed for the Basics file, which will be imported by all other files.
+
+message ParseLocation {  
+    optional int64      File_ID             = 1;    //  
+    optional int64      LineNumber          = 2;    //   
+    optional int64      StartPosition       = 3;    //   
+}
+ 
+ 
+// Item_ID is renamed to Item_ID_Core
+message Item_ID_Core {
+
+    optional int64          Current_ID          = 1;    //  The currently valid ID needed to access the item in *this* protobuf file
+    optional int64          Final_ID            = 2;    //  Set to zero if not yet known or to something closer to Final if that helps. The ID needed to access this (or the related ancestral) item in the Quest_Full protobuf file, may not be valid in current file.
+    optional string         Memo_ID             = 3;    //  Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
+
+
+    // Memo_ID use philosophy:
+    //
+    // The Memo_ID is an internal Item name as derived from UserNameShort or similar, the Item's Namespace and automated modifications thereof. 
+    // This is preserved throughout Quest processing and ends up in the HDF5 results files for uniquely identifying reported data. 
+    // Each Memo_ID is unique within a Quest. To facilitate this, the Item category, namespace, auto-expansions etc 
+    // all modify the shortest available Item name according to preset rules.
+    // This facilitates one global namespace for input and output parameters of
+    // a single run result as reported in the SRR_Table in HDF5 files. The uniqueness of Memo_ID in a Quest allows 
+    // construction of such a table for easy access of results in the end (plot any vs any parameter). 
+    // It also makes it easy to
+    // report meaningful Item IDs at runtime if errors occur. 
+    // Linking Memo_ID back to where it comes from can be done by
+    // using the details stored in Quest_Full. If requested such relevant info could be send along with a Workunit. 
+    // 
+    // Keep the Memo_ID as short as possible, but still use as much memorable symbols as possible, as these names will be
+    // everywhere but may also be read by humans. Use external info for explaining more. 
+    // Maintain a Quest wide index on Memo_IDs to find
+    // related info quickly.
+    
+}
+
+    enum FieldCategory_Enum {                   // Hardcoded complete list of all built-in Categories
+        OneBeforeFirstValidEntry_eni = 0  ;         // Loop start + invalid selection
+            Identity    = 1  ;
+            Info        = 2  ;
+    
+            Bool        = 3  ;		
+            Enum        = 4  ;		
+            Int32       = 5  ;		
+            Int64       = 6  ;		
+            Float64     = 7  ;		
+            String      = 8  ;		
+            Identifier  = 9  ;		
+    
+            Algorithm       = 10  ;		
+            Function        = 11  ;		
+            Expression      = 12  ;		
+            Equation        = 13  ;		
+            Connector       = 14  ;	
+        
+            FileReference               = 15  ;		
+            ItemCopyDefinedHere         = 16  ;		
+            ItemCopyDefinedElsewhere    = 17  ;		
+            ItemReference               = 18  ;		
+    
+            PartTransformation          = 19  ;		// Basic building block of Actions…
+            Population                  = 20  ;		// Only in Part_Is_…
+ 	    OneAfterLastValidEntry_eni = 21  ;      // adjust ONLY this if values are added.    
+    }
+
+message ItemCategory {  
+
+    enum ItemCategory_Enum {                    // Hardcoded complete list of all built-in Categories
+    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection
+		    Model           = 1	;	
+    		Query           = 2	;	
+    		Task            = 3	;
+    		Action          = 4	;	
+    		Part            = 5	;	
+    		Rate            = 6	;	
+    		TimeSeries      = 7	;	
+    		Simulation      = 8	;	
+    		//  Variable    = 9	;	
+ 	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
+    }
+    
+    optional ItemCategory_Enum Value    = 1 [default = OneBeforeFirstValidEntry_eni];
+}
+ 
+
+message SectionType {  
+
+    enum SectionType_Enum {                    // Hardcoded complete list of all built-in Categories
+    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection
+		    Is              = 1 ;
+    		Has             = 2 ;
+    		Does            = 3 ;		
+    		Initialization  = 4 ;		
+    		Time            = 5 ;		
+    		Termination     = 6 ;		
+    		Data            = 7 ;		
+    		Knows           = 8 ;		
+    		Hides           = 9 ;		
+    		Space           = 10 ;		
+    		Simplified      = 11 ;		
+    		Tests           = 12 ;		
+ 	    OneAfterLastValidEntry_eni = 13  ;      // adjust ONLY this if values are added.    
+    }
+    
+    optional SectionType_Enum Value     = 1 [default = OneBeforeFirstValidEntry_eni];
+}
+ 
+message Expression_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+ 
+message Number_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message String_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message Identifier_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message ErrorTolerance_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+message ErrorTolerance {
+    optional uint32         ChangesExceeding_Measure        = 1;    //
+    optional double         ChangesExceeding_Limit_1        = 2;    //
+    optional double         ChangesExceeding_Limit_2        = 3;    //
+
+}
+
+
+message RepeatedField_LikeAStruct { //  but still really just another message
+    optional uint64     an_ID            = 1;    //  An id for this repeated field.  This probably doesn't make sense, but maybe depending on the context.
+    optional string     a_String         = 2;    //  You know, data that you want to store in string form
+    optional double     a_data_Field     = 3;    //  And a double, just like what you would expect in C++
+
+    enum SomeEnumeratedOption {                  //  This represents a flag for something
+        OPTION1  = 0;                            //  And this is one of the possible values
+        OPTION7  = 1;                            //  And this is another one of the possible values
+        OPTION43 = 2;                            //  The third and final value, until another value is entered
+    }
+    
+    optional SomeEnumeratedOption enumOption = 4 [default = OPTION7];
+}
+ 
+
+message Message1 {
+    optional string     message_id                                        = 1;  // This is the primary key of Message_1.  It should be unique, maybe.
+
+    // Some repeated field examples
+    repeated RepeatedField_LikeAStruct example1                            = 2;  // Struct like sub-messages are the basis for ProtoBuf complexity and nesting, whether they repeat or not
+    repeated RepeatedField_LikeAStruct example2                            = 3;  // This is like Example1, but it's only used on opposite day in reverse
+
+    //  More non-repeating or sub-message fields
+    optional string     a_string                                           = 4;  //  Just to show one more field
+    optional double     a_double                                           = 5;  //  And another.
+
+    message NestedMessage {
+        optional sfixed32    nested_fixed_width_signed_int    = 1;  // No idea what this field is for, but it's a forced 4 byte field
+        optional sint64      nested_signed_64_bit_int         = 2;  // sint fields are more efficient for negative values
+        optional bool        nested_bool_field                = 3;  // Who doesn't need the occassional boolean value?
+    }
+
+    optional NestedMessage an_example_of_using_a_nested_message            = 6;  // Here we're using the message we just defined inside this message
+    repeated NestedMessage an_example_using_a_repeated_nested_message      = 7;  // And again, only this time repeated for demonstrative purposes
+}
+
+message CompoundMessage {
+    optional int32      message1_int32_style_raw_checksum     = 1;
+    optional Message1   message1                              = 2;
+//  optional Imported   imported                              = 3;
+}
+
+//  More details can be found here:
+//  https://developers.google.com/protocol-buffers/docs/proto
+//  There is a lot of very helpful info here with a lot of relavent examples
+
+//  Jump to the types protocol buffers supports:
+//  https://developers.google.com/protocol-buffers/docs/proto#scalar
+
+//  Short style guide:
+//  https://developers.google.com/protocol-buffers/docs/style
+

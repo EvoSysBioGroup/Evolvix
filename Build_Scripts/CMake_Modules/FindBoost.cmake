@@ -10,12 +10,31 @@ else()
 endif()
 
 foreach(Component ${Boost_FIND_COMPONENTS})
+
     if(${Component} MATCHES "Unit_Test")
-        find_library(BOOST_UNIT_TEST_LIBRARY NAMES boost_unit_test_framework PATHS "${BOOST_LIB_DIR}")
-        if(NOT BOOST_UNIT_TEST_LIBRARY)
+        find_library(BOOST_UNIT_TEST_LIB NAMES boost_unit_test_framework PATHS "${BOOST_LIB_DIR}")
+        find_path(BOOST_UNIT_TEST_INCLUDE unit_test.hpp "${BOOST_INCLUDE_DIR}/boost/test")
+        if( NOT (BOOST_UNIT_TEST_LIB AND BOOST_UNIT_TEST_INCLUDE))
             set(BOOST_FOUND FALSE)
         endif()
     endif()
+
+    if(${Component} MATCHES "Filesystem")
+        find_library(BOOST_FILESYSTEM_LIB NAMES boost_filesystem PATHS "${BOOST_LIB_DIR}")
+        find_path(BOOST_FILESYSTEM_INCLUDE filesystem.hpp "${BOOST_INCLUDE_DIR}/boost")
+        if( NOT (BOOST_FILESYSTEM_LIB AND BOOST_FILESYSTEM_INCLUDE))
+            set(BOOST_FOUND FALSE)
+        endif()
+    endif()
+
+    if(${Component} MATCHES "System")
+        find_library(BOOST_SYSTEM_LIB NAMES boost_system PATHS "${BOOST_LIB_DIR}")
+        find_path(BOOST_SYSTEM_INCLUDE config.hpp "${BOOST_INCLUDE_DIR}/boost/system")
+        if( NOT (BOOST_SYSTEM_LIB AND BOOST_SYSTEM_INCLUDE))
+            set(BOOST_FOUND FALSE)
+        endif()
+    endif()
+
 endforeach()
 
 if(Boost_FIND_REQUIRED AND NOT BOOST_FOUND)

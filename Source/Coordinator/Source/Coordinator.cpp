@@ -39,4 +39,4 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Coordinator/Coordinator.hpp"
+#include "Evolvix_Headers/Coordinator.hpp"

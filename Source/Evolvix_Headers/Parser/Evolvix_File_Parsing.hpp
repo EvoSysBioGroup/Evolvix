@@ -19,18 +19,9 @@
 //
 
 
-
-// #include "../../../Dependencies/Free/ANTLR_C_Library/libantlr3c-3.4/include/antlr3.h"
-
-// original return
-// int ANTLR3_CDECL
-// Evolvix_File_Initial_Parsing_glob (char Filename_rPar[] ) ; // default should be == NULL
-
-
 // ANTLR_call_to_start_parsing
     
-int
-Evolvix_File_Parsing_glob   (
+int Evolvix_File_Parsing_glob   (
      char  Filename_Specified_ByUser_rpar[],  // What the User wanted
      char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
 );

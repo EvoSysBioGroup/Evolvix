@@ -1,0 +1,76 @@
+
+
+
+// Purpose of file: Define *each* Category and include all general and special data structures
+
+
+
+
+//  The following line determines the namespace.  
+package Evolvix.Internal_Rep.Protobuf;
+
+// Imported files
+import "Evolvix_ProtoBuf_Basic.proto";
+import "Evolvix_ProtoBuf_General.proto";
+import "Evolvix_ProtoBuf_Special.proto";
+ 
+
+
+
+message Quest {  
+    repeated string                         SourceFile      = 1;    //  all files parsed as part of this Quest
+    optional InfoBlock_Source              Info            = 2;    //  
+    
+    repeated Model_Category                 Model           = 3;    //  
+    repeated Query_Category                 Query           = 4;    //  
+    repeated Task_Category                  Task            = 5;    //  
+    
+    repeated Part_Category                  Part            = 6;    //  
+    repeated Action_Category                Action          = 7;    //  
+    repeated Rate_Category                  Rate            = 8;    //  
+    
+    repeated TimeSeries_Category            TimeSeries      = 9;    // 
+     
+    repeated Simulation_Category            Simulation      = 10;   //  
+}
+ 
+message Model_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Model_Sections                 Specific           = 2;    //  
+}
+ 
+message Query_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Query_Sections                 Specific           = 2;    //  
+}
+ 
+message Task_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Task_Sections                  Specific           = 2;    //  
+}
+ 
+message Part_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Part_Sections                  Specific           = 2;    //  
+}
+ 
+message Action_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Action_Sections                Specific           = 2;    //  
+}
+ 
+message Rate_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Rate_Sections                  Specific           = 2;    //  
+}
+ 
+message TimeSeries_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional TimeSeries_Sections            Specific           = 2;    //  
+}
+ 
+message Simulation_Category {  
+    optional Item_Sections                  General            = 1;    //  
+    optional Simulation_Sections            Specific           = 2;    //  
+}
+ 
