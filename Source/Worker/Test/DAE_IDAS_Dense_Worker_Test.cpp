@@ -32,9 +32,12 @@ struct DAE_Fixture {
     
     Simulation_Category *SimCat_ProtoBuf;
     Part_Category* PartCat_ProtoBuf;
+    TimeSeries_Category* TSCat_ProtoBuf;
+    Evolvix::TimeSeries_ID TS_ID;
+    Evolvix::Part_ID Prt_ID;
+    Evolvix::Action_ID Actn_ID;
     
-    void AddPartToProto(double Init_Value, std::string Memo_Name, std::string UserIndex_Name){
-            
+    void AddNewPartToProto(double Init_Value, std::string Memo_Name, std::string UserIndex_Name){        
         Item_Sections *ItemSec_ProtoBuf = new Item_Sections ;
         Item_Is_Section_Fields *ItemIs_ProtoBuf = new Item_Is_Section_Fields ;
         Field_Identity_of_Item *ItemField_ProtoBuf = new Field_Identity_of_Item ;
@@ -47,7 +50,7 @@ struct DAE_Fixture {
         
         PartCat_ProtoBuf =  Quest_ProtoBuf.add_part();
         Item_ProtoBuf->set_memo_id(Memo_Name);
-        String_ProtoBuf->set_value(UserIndex_Name);
+        String_ProtoBuf->set_value_current(UserIndex_Name);
         ItemField_ProtoBuf->set_allocated_item_id(Item_ProtoBuf);
         ItemField_ProtoBuf->set_allocated_userindex(String_ProtoBuf);
         ItemIs_ProtoBuf->set_allocated_identity(ItemField_ProtoBuf);
@@ -58,6 +61,77 @@ struct DAE_Fixture {
         PartDoes_ProtoBuf->set_allocated_population(Part_ProtoBuf);
         PartSec_ProtoBuf->set_allocated_does(PartDoes_ProtoBuf);
         PartCat_ProtoBuf->set_allocated_specific(PartSec_ProtoBuf);
+
+    }
+    
+    bool to_bool(std::string const& s) {
+        return s != "0";
+    }
+    
+    double to_double;
+    
+    void AddNewTimeSeriesToProto(
+                                  Evolvix::Part_ID Observed_Part,   // Part_ID
+                                 
+                                  bool TS_Type,                     // TS_type False :No_AmountLimits True:Amount_Limits [ DEFAULT = 0 ];
+                                  
+                                  double StartTime,                 // Time_Start
+                                  
+                                  double StopTime,                  // EndTime
+                                  
+                                  double LowerLimit,                // LowerLimit_Value
+                                  
+                                  double UpperLimit,                // UpperLimit_Value
+                                  
+                                  Evolvix::int32 Error_ComputationMethod_ID,// ChangesExceeding_Measure [ DEFAULT = 0 ]
+                                  
+                                  size_t ErrorTolerance,            // ChangesExceeding Limit_1 [ DEFAULT = 0 ]
+                                  
+                                  size_t ErrorTolerance_2,          // ChangesExceeding Limit_2 [ DEFAULT = 0 ]
+                                  
+                                  double ReportingTime_Interval,    // ReportingTime_Interval [ DEFAULT = 0 ]
+                                 
+                                  std::string Crossing_Times,       // Record_Amounts_When_Crossing_Times [ DEFAULT empty ]
+                                  
+                                  std::string Crossing_Amounts,     // Record_Times_When_Crossing_values [ DEFAULT empty ]
+                                  
+                                  double File_type,                 // File_Type [ DEFAULT = 0 ]
+                                  
+                                  std::string Filename )              // File_Name  [ DEFAULT empty ]
+    {
+
+        Item_Sections *ItemSec_ProtoBuf = new Item_Sections ;
+        Item_Is_Section_Fields *ItemIs_ProtoBuf = new Item_Is_Section_Fields ;
+        Field_Identity_of_Item *ItemField_ProtoBuf = new Field_Identity_of_Item ;
+        Item_ID_Core *Item_ProtoBuf = new Item_ID_Core;
+        
+        TimeSeries_Sections *TSSec_ProtoBuf = new TimeSeries_Sections ;
+        TimeSeries_Does_Section_Fields *TSDoes_ProtoBuf = new TimeSeries_Does_Section_Fields ;
+        Field_TimeSeries_Amount_Details *TS_ProtoBuf = new Field_TimeSeries_Amount_Details;
+        
+        TSCat_ProtoBuf =  Quest_ProtoBuf.add_timeseries();
+        Item_ProtoBuf->set_current_id(TS_ID);
+        ItemField_ProtoBuf->set_allocated_item_id(Item_ProtoBuf);
+        ItemIs_ProtoBuf->set_allocated_identity(ItemField_ProtoBuf);
+        ItemSec_ProtoBuf->set_allocated_is(ItemIs_ProtoBuf);
+        TSCat_ProtoBuf->set_allocated_general(ItemSec_ProtoBuf);
+        
+        TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Observed_Part);
+        if(TS_Type){ TS_ProtoBuf->set_timeseries_type(TS_Type);}
+        TS_ProtoBuf->set_starttime(StartTime);
+        TS_ProtoBuf->set_stoptime(StopTime);
+        TS_ProtoBuf->set_lowerlimit(LowerLimit);
+        TS_ProtoBuf->set_upperlimit(UpperLimit);
+        TS_ProtoBuf->set_reportingtime_interval(ReportingTime_Interval);
+        TS_ProtoBuf->set_record_value_when_crossing_time(Crossing_Times);
+        TS_ProtoBuf->set_record_time_when_crossing_value(Crossing_Amounts);
+        TS_ProtoBuf->set_file_name(Filename);
+
+        TSDoes_ProtoBuf->set_allocated_amount_details(TS_ProtoBuf);
+        TSSec_ProtoBuf->set_allocated_does(TSDoes_ProtoBuf);
+        TSCat_ProtoBuf->set_allocated_specific(TSSec_ProtoBuf);
+                                     
+        TS_ID++;
     }
 
 };
@@ -77,8 +151,8 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     ////////////////////////////////////////////////////////////////////////////////
     //PREDATOR-PREY MODEL
         
-    AddPartToProto(15, "Rabbits", "0.0.1");
-    AddPartToProto(4, "Foxes", "0.0.2");
+    AddNewPartToProto(15, "Rabbits", "0.0.1");
+    AddNewPartToProto(4, "Foxes", "0.0.2");
     
     std::fstream output(Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
     
@@ -102,58 +176,22 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
 
     std::cout << Quest_ProtoBuf.DebugString();
     std::cout << "DONE" << std::endl;
-    EIR.TimeSeries_input(
+    
+    
+   AddNewTimeSeriesToProto(
                           0,          // Part_ID
-                          
-                          "Rabbits",    // Part_Memo_ID
-                          
-                          "0.0.1",     //  Part_UserIndex
                           
                           0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
                           
                           0,          // Time_Start
                           
-                          50,          // EndTime
+                          50,         // EndTime
                           
                           0,          // LowerLimit_Value
                           
                           0,          // UpperLimit_Value
                           
                           1,          // ChangesExceeding_Measure
-                          
-                          0.5,          // ChangesExceeding Limit_1
-                          
-                          0,          // ChangesExceeding Limit_2
-                          
-                          0,          // ReportingTime_Interval
-                          
-                          "",         // Record_Amounts_When_Crossing_Times
-                          
-                          "",         // Record_Times_When_Crossing_values
-                          
-                          0,          // File_Type
-                          
-                          "");// File_Name
-    
-    
-    EIR.TimeSeries_input(
-                          1,          // Part_ID
-                          
-                          "Foxes",    // Part_Memo_ID
-                          
-                          "0.0.2",     //  Part_UserIndex
-                          
-                          0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
-                          
-                          0,          // Time_Start
-                          
-                          50,          // EndTime
-                          
-                          0,          // LowerLimit_Value
-                          
-                          0,          // UpperLimit_Value
-                          
-                          0,          // ChangesExceeding_Measure
                           
                           0,          // ChangesExceeding Limit_1
                           
@@ -168,6 +206,36 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                           0,          // File_Type
                           
                           "");// File_Name
+    
+    
+    AddNewTimeSeriesToProto(
+                            1,          // Part_ID
+                            
+                            0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
+                            
+                            0,          // Time_Start
+                            
+                            50,         // EndTime
+                            
+                            0,          // LowerLimit_Value
+                            
+                            0,          // UpperLimit_Value
+                            
+                            1,          // ChangesExceeding_Measure
+                            
+                            0,          // ChangesExceeding Limit_1
+                            
+                            0,          // ChangesExceeding Limit_2
+                            
+                            0,          // ReportingTime_Interval
+                            
+                            "",         // Record_Amounts_When_Crossing_Times
+                            
+                            "",         // Record_Times_When_Crossing_values
+                            
+                            0,          // File_Type
+                            
+                            "");// File_Name
     
     ////////////////////////////////////////////////////////////////////////////////
     

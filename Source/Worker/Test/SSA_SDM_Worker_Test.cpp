@@ -105,6 +105,7 @@ BOOST_AUTO_TEST_CASE(Exp_Pop_Growth) {
 }*/
 
 BOOST_AUTO_TEST_CASE(Predator_Prey) {
+    /*
     NumberOfParts = 2;
     Initial_Amounts.push_back(100);
     Initial_Amounts.push_back(15);
@@ -220,9 +221,10 @@ BOOST_AUTO_TEST_CASE(Predator_Prey) {
     
     ////////////////////////////////////////////////////////////////////////////////
     
-    InterData.Link(EIR);
+    InterData.Link(EIR, "ProtoTest");
     Worker_SSA.Initialize(InterData);
     Worker_SSA.Start();
+    */
 }
 
 BOOST_AUTO_TEST_SUITE_END()

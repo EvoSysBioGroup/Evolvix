@@ -21,8 +21,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface &T
     
     for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
         if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__Exists ( Current_TimeSeries )){
-            switch (TS_rpar.Get_EIR__TimeSeriesAmountsManager__TS_type(Current_TimeSeries)){
-                case 0:
+            if (!TS_rpar.Get_EIR__TimeSeriesAmountsManager__TS_type(Current_TimeSeries)){
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries),
                     Current_TimeSeries,
@@ -35,7 +34,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface &T
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
                     *this)));
                 break;
-                case 1:
+            } else {
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries),
                     Current_TimeSeries,
@@ -50,8 +49,6 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface &T
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
                *this)));
-                break;
-                
             }
         }
          

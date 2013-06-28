@@ -38,8 +38,8 @@ message ParseLocation {
 // Item_ID is renamed to Item_ID_Core
 message Item_ID_Core {
 
-    optional int64          Current_ID          = 1;    //  Always valid current ID in *this* file
-    optional int64          Final_ID            = 2;    //  Valid in Quest_Full file, else 0.
+    optional uint64         Current_ID          = 1;    //  Always valid current ID in *this* file
+    optional uint64         Final_ID            = 2;    //  Valid in Quest_Full file, else 0.
     optional string         Memo_ID             = 3;    //  Default "" if not yet known.  
 
 
@@ -229,8 +229,8 @@ message ErrorTolerance_Source {
 
 message ErrorTolerance {
     optional CopyMode_Enum                      CopyMode                        = 2 ; 
-    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ; 
-    optional double                             Error_Tolerance                 = 6 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ;
+    optional double                             Error_Tolerance                 = 6 ;
     optional double                             Error_Tolerance_2               = 8 ; 
 
 }

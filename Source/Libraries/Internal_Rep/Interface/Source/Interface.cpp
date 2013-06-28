@@ -91,7 +91,7 @@ const std::string EIR::Interface::Get_EIR__Part__User_Index(Item_ID ID_vpar) con
 const Evolvix::Item_ID EIR::Interface::Get_EIR__Part__ID_Maximal ( ) const{
     return ProtoQuest.part_size();
 }
-const bool EIR::Interface::Get_EIR__Part__Exists (Item_ID ID_vpar ) const{
+const bool EIR::Interface::Get_EIR__Part__Exists (Part_ID ID_vpar ) const{
  //   return ProtoQuest.part(ID_vpar).IsInitialized();
     return true;
 }
@@ -100,9 +100,6 @@ const std::string EIR::Interface::Get_EIR__Part__Memo_ID ( Part_ID ID_vpar ) con
 }
 const double EIR::Interface::Get_EIR__Part__Amount_Initial ( Part_ID ID_vpar ) const{
     return ProtoQuest.part(ID_vpar).specific().does().population().amount_initial_population();
-}
-const bool EIR::Interface::Get_EIR__Part__Exists(Part_ID ID_vpar ) const{
-    return true;
 }
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -139,62 +136,62 @@ const std::string EIR::Interface::Get_EIR__DAE_Equation__MuParserString( Item_ID
 /// Get a list of all Timeseries for this Task_ID
 ///
 const Evolvix::TimeSeries_ID EIR::Interface::Get_EIR__TimeSeriesAmountsManager__ID_Maximal ( ) const{
-//    return ProtoQuest.timeseries_size();
+   // return ProtoQuest.timeseries_size();
     return MA->TSM_input.size();
 }
-const Evolvix::Part_ID EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Part_ID( TimeSeries_ID TS_ID_vpar) const{
- //   return ProtoQuest.timeseries(TS_ID_vpar).specific().does().amount_details().part().item_id().current_id();
-    return MA->TSM_input[TS_ID_vpar].Part_ID;
+const Evolvix::Part_ID EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Part_ID( TimeSeries_ID ID_vpar) const{
+  //  return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().current_id();
+    return MA->TSM_input[ID_vpar].Part_ID;
 }
 const std::string EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID ID_vpar) const{
- //   return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().part(ID_vpar).item_id().memo_id();
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().memo_id();
     return MA->TSM_input[ID_vpar].Part_Memo_ID;
 }
 const bool EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ID_vpar ) const{
     return true;
 }
 const double EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Time_Start ( TimeSeries_ID ID_vpar ) const{
- //   return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().time_start(ID_vpar);
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().starttime();
     return MA->TSM_input[ID_vpar].Time_Start;
 }
 const double EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Time_Stop ( TimeSeries_ID ID_vpar ) const{
- //   return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().time_stop(ID_vpar);
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().stoptime();
     return MA->TSM_input[ID_vpar].Time_Stop;
 }
-const size_t EIR::Interface::Get_EIR__TimeSeriesAmountsManager__TS_type ( TimeSeries_ID ID_vpar) const{
-//    return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().timeseries_type(ID_vpar);
-    return MA->TSM_input[ID_vpar].TS_type;
+const bool EIR::Interface::Get_EIR__TimeSeriesAmountsManager__TS_type ( TimeSeries_ID ID_vpar) const{
+ //  return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().timeseries_type();
+    return false;
 }
 const double EIR::Interface::Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( TimeSeries_ID ID_vpar) const{
-//    return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().reportingtime_interval(ID_vpar);
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().reportingtime_interval();
     return MA->TSM_input[ID_vpar].ReportingTime_Interval;
 }
 const std::string EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( TimeSeries_ID ID_vpar ) const{
-//    return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().record_value_when_crossing_time(ID_vpar);
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().record_value_when_crossing_times();
     return MA->TSM_input[ID_vpar].Record_Amounts_When_Crossing_Times;
 }
 const std::string EIR::Interface::Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( TimeSeries_ID ID_vpar ) const{
-//    return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().record_time_when_crossing_amount(ID_vpar);
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().record_time_when_crossing_amounts();
     return MA->TSM_input[ID_vpar].Record_Times_When_Crossing_Amounts;
 }
 const double EIR::Interface::Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( TimeSeries_ID ID_vpar ) const{
- //    return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().lowerlimit(ID_vpar);
+  //  return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().lowerlimit();
     return MA->TSM_input[ID_vpar].LowerLimit_Value;
 }
 const double EIR::Interface::Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( TimeSeries_ID ID_vpar ) const{
- //   return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().upperlimit(ID_vpar);
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().upperlimit();
     return MA->TSM_input[ID_vpar].UpperLimit_Value;
 }
 const size_t EIR::Interface::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure ( TimeSeries_ID ID_vpar ) const{
- //   return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().accuracy(ID_vpar).changesexceeding_measure();
+ //   return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().accuracy().error_computationmethod_id();
     return MA->TSM_input[ID_vpar].ChangesExceeding_Measure;
 }
 const double EIR::Interface::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1 ( TimeSeries_ID ID_vpar ) const{
-  //  return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().accuracy(ID_vpar).changesexceeding_limit_1();
+//    return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().accuracy().error_tolerance();
     return MA->TSM_input[ID_vpar].ChangesExceeding_Limit_1;
 }
 const double EIR::Interface::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2 ( TimeSeries_ID ID_vpar ) const{
-  //  return ProtoQuest.timeseries(Current_Task).specific().does().amount_details().accuracy(ID_vpar).changesexceeding_limit_2();
+//    return ProtoQuest.timeseries(ID_vpar).specific().does().amount_details().accuracy().error_tolerance_2();
     return MA->TSM_input[ID_vpar].ChangesExceeding_Limit_2;
 }
 ////////////////////////////////////////////////////////////////////////////////
