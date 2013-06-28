@@ -1,10 +1,22 @@
 
+// TODO add proper file header for E files...
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
 
 
 
 
-
-
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
 
 //  The following line determines the namespace.  
 package Evolvix.Internal_Rep.Protobuf;
@@ -13,7 +25,7 @@ package Evolvix.Internal_Rep.Protobuf;
 
 
 
-
+//////////////////////////  Most elementary types that are not enumerations  ///////////// 
 
 
 message ParseLocation {  
@@ -23,54 +35,57 @@ message ParseLocation {
 }
  
  
- 
- 
 // Item_ID is renamed to Item_ID_Core
 message Item_ID_Core {
 
-    optional int64          Current_ID          = 1;    //  The currently valid ID needed to access the item in *this* protobuf file
-    optional int64          Final_ID            = 2;    //  Set to zero if not yet known or to something closer to Final if that helps. The ID needed to access this (or the related ancestral) item in the Quest_Full protobuf file, may not be valid in current file.
-    optional string         Memo_ID             = 3;    //  Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
+    optional int64          Current_ID          = 1;    //  Always valid current ID in *this* file
+    optional int64          Final_ID            = 2;    //  Valid in Quest_Full file, else 0.
+    optional string         Memo_ID             = 3;    //  Default "" if not yet known.  
+
+
+    // Current_ID use philosophy:
+    //
+    // This ID is always valid for access in the current protobuf file ("this file"). 
+    // Old-new transitions can occur as follows
+    //  -- Old ID is in Current_ID of OLD file. New ID is in Current_ID of NEW file.
+    //  -- Old ID is in Current_ID (valid), New ID is constructed into Final_ID; 
+    //     once complete Copy Final_ID to Current_ID and set Final_ID = 0;
+    //     delete all unnecessary Items. (All this is easier to do while constructing new File...)
+    
+    // Final_ID use philosophy:
+    //
+    // Set to zero if not yet known or to something closer to Final if that helps. 
+    // The ID is needed to access this (or the related ancestral) item in the Quest_Full protobuf file.
+    // It may not be valid in current file. 
 
 
     // Memo_ID use philosophy:
     //
+    // Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
     // The Memo_ID is an internal Item name as derived from UserNameShort or similar, the Item's Namespace and automated modifications thereof. 
     // This is preserved throughout Quest processing and ends up in the HDF5 results files for uniquely identifying reported data. 
     // Each Memo_ID is unique within a Quest. To facilitate this, the Item category, namespace, auto-expansions etc 
     // all modify the shortest available Item name according to preset rules.
- This facilitates one global namespace for input and output parameters of 
+    // This facilitates one global namespace for input and output parameters of
     // a single run result as reported in the SRR_Table in HDF5 files. The uniqueness of Memo_ID in a Quest allows 
     // construction of such a table for easy access of results in the end (plot any vs any parameter). 
-It also makes it easy to 
-    // report meaningful Item IDs at runtime if errors occur. 
-Linking Memo_ID back to where it comes from can be done by 
-    // using the details stored in Quest_Full. If requested such relevant info could be send along with a Workunit. 
+    // It also makes it easy to report meaningful Item IDs at runtime if errors occur. 
+    // Linking Memo_ID back to where it comes from can be done by using the details stored in Quest_Full. 
+    // If requested such relevant info could be send along with a Workunit. 
     // 
-Keep the Memo_ID as short as possible, but still use as much memorable symbols as possible, as these names will be 
+    // Keep the Memo_ID as short as possible, but still use as much memorable symbols as possible, as these names will be
     // everywhere but may also be read by humans. Use external info for explaining more. 
-Maintain a Quest wide index on Memo_IDs to find 
+    // Maintain a Quest wide index on Memo_IDs to find
     // related info quickly.
-
-
-
-
-
-
-    // rename to make messages read nicer??
-    // optional int64          Current           = 1;    //  The currently valid ID needed to access the item in *this* protobuf file
-    //     optional int64          Final             = 2;    //  The ID needed to access this (or the related ancestral) item in the Quest_Full protobuf file, may not be valid in current file.
-     //    optional string         Memo             = 3;    //  The globally unique memorable ID string in the Quest_Full protobuf file 
-
-
     
 }
 
 
-message ItemCategory {  
+//////////////////////////  Enumerations of basic quantities  ////////////////////////////
+
 
     enum ItemCategory_Enum {                    // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection
+    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
 		    Model           = 1	;	
     		Query           = 2	;	
     		Task            = 3	;
@@ -83,14 +98,11 @@ message ItemCategory {
  	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
     }
     
-    optional ItemCategory_Enum Value    = 1 [default = OneBeforeFirstValidEntry_eni];
-}
  
 
-message SectionType {  
 
     enum SectionType_Enum {                    // Hardcoded complete list of all built-in Categories
-    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection
+    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
 		    Is              = 1 ;
     		Has             = 2 ;
     		Does            = 3 ;		
@@ -106,15 +118,11 @@ message SectionType {
  	    OneAfterLastValidEntry_eni = 13  ;      // adjust ONLY this if values are added.    
     }
     
-    optional SectionType_Enum Value     = 1 [default = OneBeforeFirstValidEntry_eni];
-}
- 
 
 
-message FieldCategory {  
 
     enum FieldCategory_Enum {                   // Hardcoded complete list of all built-in Categories
-        OneBeforeFirstValidEntry_eni = 0  ;         // Loop start + invalid selection
+        OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
             Identity    = 1  ;
             Info        = 2  ;
     
@@ -141,60 +149,117 @@ message FieldCategory {
             Population                  = 20  ;		// Only in Part_Is_…
  	    OneAfterLastValidEntry_eni = 21  ;      // adjust ONLY this if values are added.    
     }
+
+
+    enum Error_ComputationMethod_Enum {  
+        // These are all methods for computing error tolerances that are offered in Evolvix
+        // 
+        // Possible Values: Do not overwrite old values! Only assign new ones!
+        // The first and last entry enable automated loops to easily find
+        // various types of e.g. missing etc values.
+        OneBeforeFirstValidEntry_eni    = 0 ;         // Loop start + invalid selection  (usually default)
+		    ErrorRelative               = 1 ;
+    		ErrorAbsolute               = 2 ;
+    		ErrorOfMagnitude            = 3 ;
+    		ErrorMixedRelativeAbsolute  = 4	;	// see methods in Sundials library
+	    OneAfterLastValidEntry_eni      = 5 ;   // adjust ONLY this if values are added. 
+
+    } // end Error_ComputationMethod_Enum
+
+
+    // TODO need to clean up the following (see design posters...)
+    enum CopyMode_Enum {                        // Hardcoded complete list of all built-in types of Object-oriented inheritance
+    	OneBeforeFirstValidEntry_eni = 0  ;     // Loop start + invalid selection  (usually default)
+		    Default           = 1	;	
+		        
+		    // TODO add other modes....
+		    
+		    
+ 	    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
+    }
     
-    optional FieldCategory_Enum Value     = 1 [default = OneBeforeFirstValidEntry_eni];
-}
  
 
 
 
+//////////////////////////  Basic data types that hold Parse Results  ////////////////////////////
 
-
-
-
-message Expression_Source {  
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
- 
-
-
-message Number_Source {
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
 
 message String_Source {
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
+
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+    
+    // optional double         Value_Preview       = 4; //  No preview needed; Current is preview; convert as needed.
 }
 
 message Identifier_Source {
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+    
+    // optional double         Value_Preview       = 4; //  No preview needed; Current is preview; convert as needed.
 }
+
+ 
+message Number_Source {
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+    
+    // optional double         Value_Preview       = 4; //  No preview needed; Current is preview; convert as needed.
+}
+
+
+
+
+
+
 
 
 
 
 
 message ErrorTolerance_Source {
-    optional string         Value_Parsed        = 1;    //  
-    optional string         Value               = 2;    //   
-    optional ParseLocation  Value_ParseStart    = 3;    //   
-    optional double         Value_Preview       = 4;    //   
-}
 
+    optional String_Source                      CopyMode_Source                 = 1 ; 
+    optional CopyMode_Enum                      CopyMode                        = 2 ; 
+    
+    optional String_Source                      Error_ComputationMethod_Source  = 3 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ; 
+    
+    optional String_Source                      Error_Tolerance_Source          = 5 ; 
+    optional double                             Error_Tolerance                 = 6 ; 
+    optional String_Source                      Error_Tolerance_2_Source        = 7 ; 
+    optional double                             Error_Tolerance_2               = 8 ; 
+
+}
 
 message ErrorTolerance {
+    optional CopyMode_Enum                      CopyMode                        = 2 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ; 
+    optional double                             Error_Tolerance                 = 6 ; 
+    optional double                             Error_Tolerance_2               = 8 ; 
+
+}
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////
+// Future TODO:
+
+ 
+message Expression_Source {
     optional string         Value_Parsed        = 1;    //  
     optional string         Value               = 2;    //   
     optional ParseLocation  Value_ParseStart    = 3;    //   
@@ -203,57 +268,4 @@ message ErrorTolerance {
 
 
 
-
-
-message RepeatedField_LikeAStruct { //  but still really just another message
-    optional uint64     an_ID            = 1;    //  An id for this repeated field.  This probably doesn't make sense, but maybe depending on the context.
-    optional string     a_String         = 2;    //  You know, data that you want to store in string form
-    optional double     a_data_Field     = 3;    //  And a double, just like what you would expect in C++
-
-    enum SomeEnumeratedOption {                  //  This represents a flag for something
-        OPTION1  = 0;                            //  And this is one of the possible values
-        OPTION7  = 1;                            //  And this is another one of the possible values
-        OPTION43 = 2;                            //  The third and final value, until another value is entered
-    }
-    
-    optional SomeEnumeratedOption enumOption = 4 [default = OPTION7];
-}
- 
-
-message Message1 {
-    optional string     message_id                                        = 1;  // This is the primary key of Message_1.  It should be unique, maybe.
-
-    // Some repeated field examples
-    repeated RepeatedField_LikeAStruct example1                            = 2;  // Struct like sub-messages are the basis for ProtoBuf complexity and nesting, whether they repeat or not
-    repeated RepeatedField_LikeAStruct example2                            = 3;  // This is like Example1, but it's only used on opposite day in reverse
-
-    //  More non-repeating or sub-message fields
-    optional string     a_string                                           = 4;  //  Just to show one more field
-    optional double     a_double                                           = 5;  //  And another.
-
-    message NestedMessage {
-        optional sfixed32    nested_fixed_width_signed_int    = 1;  // No idea what this field is for, but it's a forced 4 byte field
-        optional sint64      nested_signed_64_bit_int         = 2;  // sint fields are more efficient for negative values
-        optional bool        nested_bool_field                = 3;  // Who doesn't need the occassional boolean value?
-    }
-
-    optional NestedMessage an_example_of_using_a_nested_message            = 6;  // Here we're using the message we just defined inside this message
-    repeated NestedMessage an_example_using_a_repeated_nested_message      = 7;  // And again, only this time repeated for demonstrative purposes
-}
-
-message CompoundMessage {
-    optional int32      message1_int32_style_raw_checksum     = 1;
-    optional Message1   message1                              = 2;
-//  optional Imported   imported                              = 3;
-}
-
-//  More details can be found here:
-//  https://developers.google.com/protocol-buffers/docs/proto
-//  There is a lot of very helpful info here with a lot of relavent examples
-
-//  Jump to the types protocol buffers supports:
-//  https://developers.google.com/protocol-buffers/docs/proto#scalar
-
-//  Short style guide:
-//  https://developers.google.com/protocol-buffers/docs/style
 
