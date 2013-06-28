@@ -164,14 +164,15 @@ namespace Evolvix {
                 
             ////////////////////////////////////////////////////////////////////////////////
             /// SSA_SDM Required Inputs
-            const bool                  Get_EIR__SSA_SDM_Task__Exists ( Task_ID ) const;
-            const double                Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ) const;   
-            const Item_ID               Get_EIR__Action__ID_Maximal() const;
-            const bool                  Get_EIR__Action__Exists ( Item_ID ) const;
-            const std::string           Get_EIR__Action__PropensityFunction_MuParserString( Item_ID ) const; 
-            const std::vector<Item_ID>  Get_EIR__Action__AffectedBy_Part__ID( Action_ID) const;
-            const bool                  Get_EIR__Action__AffectedBy_Part__Exists( Action_ID) const;
-            const std::string           Get_EIR__Action__AffectedBy_Part__Memo_ID( Action_ID, Part_ID) const;
+            const bool                      Get_EIR__SSA_SDM_Task__Exists ( Task_ID ) const;
+            const double                    Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ) const;   
+            const Item_ID                   Get_EIR__Action__ID_Maximal() const;
+            const bool                      Get_EIR__Action__Exists ( Item_ID ) const;
+            const std::string               Get_EIR__Action__PropensityFunction_MuParserString( Item_ID ) const; 
+            const std::vector<Item_ID>      Get_EIR__Action__AffectedBy_Part__ID( Action_ID) const;
+            const bool                      Get_EIR__Action__AffectedBy_Part__Exists( Action_ID) const;
+            const std::string               Get_EIR__Action__AffectedBy_Part__Memo_ID( Action_ID, Part_ID) const;
+            const std::vector<std::string>  Get_EIR__Part_Memo_IDs() const;
             const Item_ID               Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID) const;
             const bool                  Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
             const Item_ID               Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;

@@ -44,31 +44,131 @@
 namespace EMA = Evolvix::Model_Analyzer;
 
 EMA::SSA_SDM::SSA_SDM() {
-    RNG = RandomNumberGenerator();
+    RNG = Random_Number_Generator();
 }
 
 EMA::SSA_SDM::~SSA_SDM() {}
 
 void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface& Interface_rpar) {
+    /// \todo Set the RNG from outside the SSA_SDM simulator
+    RNG = Random_Number_Generator();
+    RNG.Seed(0);
+    
+    
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
     
     Initialize_Parts(Interface_rpar);
-    
-    
-    
-    
-    
-    
-    
-    /// \todo Write Initialize().
-    Total_Propensity = 3;
+    Initialize_Actions(Interface_rpar);
+    Initialize_Propensity_Dependencies(Interface_rpar.Get_EIR__Part_Memo_IDs());
+
     Time_Current = 0;
-    Time_End = 10000;
+    Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
 }
 
 void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface& Interface_rpar) {
-    Parts_Container.resize(Interface_rpar.Get_EIR__Part__ID_Maximal());
+    for(Part_ID ID = 0; ID < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
+        Parts.push_back(Part(ID));
+        Parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(ID));
+        Parts.back().Update_Previous_Amount();
+    }
+    assert(Parts.size() > 0);
+}
+
+void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface& Interface_rpar) {
+    for(Action_ID ID = 0; ID < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
+        Actions.push_back(Action(ID));
+    }
+    assert(Actions.size() > 0);
+    
+    std::vector<Action>::iterator Action_it = Actions.begin();
+    for(; Action_it != Actions.end(); ++Action_it) {
+        Sorted_Actions.push_back(&(*Action_it));
+    }
+    Initialize_Affected_Parts(Interface_rpar);
+    Initialize_Propensities(Interface_rpar);
+}
+
+void EMA::SSA_SDM::Initialize_Affected_Parts(const Internal_Rep::Interface& Interface_rpar) {
+    for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
+        std::vector<Part_ID> Affected_Parts = Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(Action_it->Get_ID());
+        
+        for(std::vector<Part_ID>::const_iterator Part_ID_it = Affected_Parts.begin(); Part_ID_it != Affected_Parts.end(); ++Part_ID_it) {
+            Part* Affected_Part_ptr = &Parts[*Part_ID_it];
+            double Stoichiometry = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(Action_it->Get_ID(), *Part_ID_it);
+            Action_it->Add_Affected_Part(std::pair<Part*, double>(Affected_Part_ptr, Stoichiometry));
+        }
+    }
+}
+
+void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface& Interface_rpar) {
+    //the index of the Memo_ID strings corresponds to a Part_ID
+    const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
+    
+    for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
+        //create the Propensity Function and set its expression
+        std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
+        mu::Parser Propensity_Function;
+        Propensity_Function.SetExpr(Propensity_Expression);
+        Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
+        Action_it->Set_Propensity_Function(Propensity_Function);
+        Action_it->Update_Propensity();
+        assert(Action_it->Get_Propensity() > 0);
+        Total_Propensity += Action_it->Get_Propensity();
+    }
+}
+
+void EMA::SSA_SDM::Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpar, const std::vector<std::string>& Memo_IDs_rpar) {
+    mu::varmap_type Variables = Propensity_Function_rpar.GetUsedVar();
+    for(mu::varmap_type::const_iterator Var_it = Variables.begin(); Var_it != Variables.end(); ++Var_it) {
+        std::string Memo_ID = Var_it->first;
+        Part_ID ID = Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+        double* Part_Amount_ptr = Parts[ID].Get_Amount_ptr();
+        Propensity_Function_rpar.DefineVar(Memo_ID, Part_Amount_ptr);
+    }
+}
+
+Evolvix::Part_ID EMA::SSA_SDM::Translate_Memo_ID(const std::string& Memo_ID_rpar, const std::vector<std::string>& Memo_IDs_rpar) const {
+    std::vector<std::string>::const_iterator Memo_ID_it = std::find(Memo_IDs_rpar.begin(), Memo_IDs_rpar.end(), Memo_ID_rpar);
+    assert(Memo_ID_it != Memo_IDs_rpar.end());
+    return Memo_ID_it - Memo_IDs_rpar.begin();
+}
+
+void EMA::SSA_SDM::Initialize_Propensity_Dependencies(const std::vector<std::string>& Memo_IDs_rpar) {
+    for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
+        std::vector<Action*> Dependent_Propensities = Get_Dependent_Propensities(Action_it->Get_ID(), Memo_IDs_rpar);
+        Propensity_Dependencies[Action_it->Get_ID()] = Dependent_Propensities;
+        std::vector<Action*> asd = Propensity_Dependencies[Action_it->Get_ID()];
+    }
+}
+
+std::vector<EMA::Action*> EMA::SSA_SDM::Get_Dependent_Propensities(const Action_ID ID_vpar, const std::vector<std::string>& Memo_IDs_rpar) {
+    std::vector<Action*> Dependent_Propensities;
+    const std::vector<Part_ID> Parts_Affected = Actions[ID_vpar].Get_Affected_Parts();
+    
+    //for each action, look to see if its propensity function uses any of the parts affected
+    for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
+        mu::Parser Propensity_Function = Action_it->Get_Propensity_Function();
+        mu::varmap_type Variables = Propensity_Function.GetUsedVar();
+        if(Check_For_Shared_Part_ID(Parts_Affected, Variables, Memo_IDs_rpar)) {
+            Dependent_Propensities.push_back(&(*Action_it));
+        }
+    }
+    return Dependent_Propensities;
+}
+
+bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Part_ID>& Parts_rpar,
+                                            const mu::varmap_type& Variables_rpar,
+                                            const std::vector<std::string>& Memo_IDs_rpar) const {
+    for(mu::varmap_type::const_iterator Var_it = Variables_rpar.begin(); Var_it != Variables_rpar.end(); ++Var_it) {
+        std::string Memo_ID = Var_it->first;
+        Part_ID ID = Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+        std::vector<Part_ID>::const_iterator Part_ID_it = std::find(Parts_rpar.begin(), Parts_rpar.end(), ID);
+        if(Part_ID_it != Parts_rpar.end()) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
@@ -82,16 +182,16 @@ void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
         }
         Step_Forward_In_Time();
         Action_ID Next_Action = Get_Next_Action();
-        Actions_Container[Next_Action].Execute();
+        Actions[Next_Action].Execute();
         Update_Propensities(Next_Action);
+        TSM_rpar.Report_Requested_Amounts(Time_Current);
+        Actions[Next_Action].Update_Previous_Time_Step_Part_Amounts();
     }
 }
 
 void EMA::SSA_SDM::Recalculate_Total_Propensity() {
     Total_Propensity = 0;
-    for(std::vector<Action>::iterator Action_it = Actions_Container.begin();
-        Action_it != Actions_Container.end();
-        Action_it++) {
+    for(std::vector<Action>::const_iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
         Total_Propensity += Action_it->Get_Propensity();
     }
 }
@@ -108,27 +208,25 @@ Evolvix::Action_ID EMA::SSA_SDM::Get_Next_Action() {
     double Partial_Sum = 0;
     
     //When we exit the loop, Action_it tells us the next Action
-    std::vector<Action*>::iterator Action_it;
-    for(Action_it = Sorted_Actions_Container.begin();
-        Action_it != Sorted_Actions_Container.end();
-        Action_it++) {
+    std::vector<Action*>::iterator Action_it = Sorted_Actions.begin();
+    for(; Action_it != Sorted_Actions.end(); ++Action_it) {
         Partial_Sum += (*Action_it)->Get_Propensity();
-        if(Random_Num < Partial_Sum) break;
+        if(Partial_Sum > Random_Num) break;
     }
+    Action_ID Next_Action = (*Action_it)->Get_ID();
     Move_Action_Forward(Action_it);
-    return (*Action_it)->Get_ID();
+    return Next_Action;
 }
 
-void EMA::SSA_SDM::Move_Action_Forward(std::vector<Action*>::iterator Action_it_vpar) {
-    if(*Action_it_vpar != Sorted_Actions_Container.front()) {
+void EMA::SSA_SDM::Move_Action_Forward(const std::vector<Action*>::iterator Action_it_vpar) {
+    if(*Action_it_vpar != Sorted_Actions.front()) {
         std::swap(*Action_it_vpar, *(Action_it_vpar - 1));
     }
 }
 
-void EMA::SSA_SDM::Update_Propensities(Action_ID ID_vpar) {
-    for(std::vector<Action*>::iterator Action_it = Propensity_Dependencies_Container[ID_vpar].begin();
-        Action_it != Propensity_Dependencies_Container[ID_vpar].end();
-        Action_it++) {
+void EMA::SSA_SDM::Update_Propensities(const Action_ID ID_vpar) {
+    std::vector<Action*>::const_iterator Action_it = Propensity_Dependencies[ID_vpar].begin();
+    for(; Action_it != Propensity_Dependencies[ID_vpar].end(); ++Action_it) {
         Action* Action_ptr = *Action_it;
         double Old_Propensity = Action_ptr->Get_Propensity();
         Action_ptr->Update_Propensity();
@@ -137,7 +235,7 @@ void EMA::SSA_SDM::Update_Propensities(Action_ID ID_vpar) {
     }
 }
 
-void EMA::SSA_SDM::Set_RandomNumberGenerator(RandomNumberGenerator& RNG_rpar) {
+void EMA::SSA_SDM::Set_Random_Number_Generator(Random_Number_Generator& RNG_rpar) {
     RNG = RNG_rpar;
 }
 
@@ -146,20 +244,17 @@ double EMA::SSA_SDM::Get_Time_Current() const {
 }
 
 double EMA::SSA_SDM::Get_Part_Amount(const Part_ID ID_vpar) const {
-    return Parts_Container[ID_vpar].Get_Amount();
+    return Parts[ID_vpar].Get_Amount();
 }
 
 double EMA::SSA_SDM::Get_Part_Amount_PreviousTimeStep(const Part_ID ID_vpar) const {
-    /// \todo Write Get_Part_Amount_PreviousTimeStep().
-    return 0;
+    return Parts[ID_vpar].Get_Previous_Amount();
 }
 
 double EMA::SSA_SDM::Get_Interpolated_Amount(const Part_ID ID_vpar, const double Time_vpar) const {
-    /// \todo Write Get_Interpolated_Amount().
-    return 0;
+    return Parts[ID_vpar].Get_Previous_Amount();
 }
 
 double EMA::SSA_SDM::Get_Interpolated_Time(const Part_ID ID_vpar, const double Amount_vpar) const {
-    /// \todo Write Get_Interpolated_Time().
-    return 0;
+    return Time_Current;
 }

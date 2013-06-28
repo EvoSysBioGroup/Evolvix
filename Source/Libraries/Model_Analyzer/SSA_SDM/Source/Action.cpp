@@ -43,7 +43,14 @@
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-EMA::Action::Action() {}
+EMA::Action::Action() {
+    throw "Attempted to create an Action with the Action's default constructor.";
+}
+
+EMA::Action::Action(const Action_ID ID_vpar) {
+    ID = ID_vpar;
+    Propensity = NAN;
+}
 
 EMA::Action::~Action() {}
 
@@ -56,9 +63,8 @@ Evolvix::Action_ID EMA::Action::Get_ID() const {
 }
 
 void EMA::Action::Execute() {
-    for(std::vector<std::pair<Part*, double> >::iterator Pair_it = Parts_Affected_Container.begin();
-        Pair_it != Parts_Affected_Container.end();
-        Pair_it++) {
+    std::vector<std::pair<Part*, double> >::iterator Pair_it = Affected_Parts.begin();
+    for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
         Part* Part_ptr = Pair_it->first;
         double Net_Change = Pair_it->second;
         Part_ptr->Change_Amount(Net_Change);
@@ -70,5 +76,35 @@ void EMA::Action::Update_Propensity() {
         Propensity = Propensity_Function.Eval();
     } catch(mu::Parser::exception_type &e) {
         std::cout << e.GetMsg() << std::endl;
+        exit(EXIT_FAILURE);
     }
+}
+
+void EMA::Action::Update_Previous_Time_Step_Part_Amounts() {
+    std::vector<std::pair<Part*, double> >::iterator Pair_it = Affected_Parts.begin();
+    for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
+        Pair_it->first->Update_Previous_Amount();
+    }
+}
+
+void EMA::Action::Add_Affected_Part(const std::pair<Part*, double>&  Affected_Part_Info_rpar) {
+    //push_back copies Affected_Part_Info_rpar into the vector, so passing by reference is ok
+    Affected_Parts.push_back(Affected_Part_Info_rpar);
+}
+
+std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
+    std::vector<Evolvix::Part_ID> IDs_Of_Affected_Parts;
+    std::vector<std::pair<Part*, double> >::const_iterator Pair_it = Affected_Parts.begin();
+    for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
+        IDs_Of_Affected_Parts.push_back(Pair_it->first->Get_ID());
+    }
+    return IDs_Of_Affected_Parts;
+}
+
+void EMA::Action::Set_Propensity_Function(const mu::Parser& Propensity_Function_rpar) {
+    Propensity_Function = mu::Parser(Propensity_Function_rpar);
+}
+
+mu::Parser EMA::Action::Get_Propensity_Function() const {
+    return Propensity_Function;
 }

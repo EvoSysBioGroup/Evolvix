@@ -99,7 +99,7 @@ namespace Evolvix {
      * the Active_heap, then popped from the Inactive_one. By deleting the TSR at the top, the next Time_Min that has the smallest value is moved to the top.
      * The process is repeated until Time_Min of a particular TSR is no longer smaller than Time_Global_Current.
      * After that, the same process is followed for the Active_heap, but Time_Max is compared to Time_Global_Current this time.
-     * After sorting the Active TSRs, the code iterates through the Active_heap and reports all its parts.
+     * After sorting the Active TSRs, the code iterates through the Active_heap and reports all its Parts.
      * Each individual TSR is capable of discriminating the Amount that is presented depending on how was initialized.
      * If the TSR decides to record a Amount and a time, the TSR calls the Print_Result method and passes the a Amount with a time as parameters.
      * This values are written in a specific file that the user defined. When this is done, TSM is done for that iteration

@@ -43,14 +43,38 @@
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-EMA::Part::Part() {}
+EMA::Part::Part() {
+    throw "Attempted to create a Part with the Part's default constructor.";
+}
+
+EMA::Part::Part(const Part_ID ID_vpar) {
+    Amount = 0;
+    Previous_Amount = 0;
+    ID = ID_vpar;
+}
 
 EMA::Part::~Part() {}
 
-void EMA::Part::Change_Amount(double Difference_vpar) {
+void EMA::Part::Change_Amount(const double Difference_vpar) {
     Amount += Difference_vpar;
+}
+
+void EMA::Part::Update_Previous_Amount() {
+    Previous_Amount = Amount;
 }
 
 double EMA::Part::Get_Amount() const {
     return Amount;
+}
+
+double* EMA::Part::Get_Amount_ptr() {
+    return &Amount;
+}
+
+double EMA::Part::Get_Previous_Amount() const {
+    return Previous_Amount;
+}
+
+Evolvix::Part_ID EMA::Part::Get_ID() const {
+    return ID;
 }

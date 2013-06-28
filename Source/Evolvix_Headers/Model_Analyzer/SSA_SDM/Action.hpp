@@ -63,6 +63,12 @@ namespace Model_Analyzer {
         Action();
         
         ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Nondefault constructor.
+        ///  @param     Action_ID is used to set the action's ID.
+        ///
+        Action(const Action_ID);
+        
+        ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Destructor
         ///
         ~Action();
@@ -88,14 +94,40 @@ namespace Model_Analyzer {
         ///
         void Update_Propensity();
         
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Updates all of the Previous_Amounts for the Parts in Affected_Parts.
+        ///
+        void Update_Previous_Time_Step_Part_Amounts();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @param     std::pair<Part*, double> is added to Affected_Parts.
+        ///
+        void Add_Affected_Part(const std::pair<Part*, double>&);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Part_ID for each of the parts affected by the action.
+        ///
+        std::vector<Part_ID> Get_Affected_Parts() const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @param     mu::Parser object that serves as the propensity function
+        ///
+        void Set_Propensity_Function(const mu::Parser&);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    mu::Parser which is the propensity function
+        ///
+        mu::Parser Get_Propensity_Function() const;
+        
     private:
-        Action_ID ID; ///< Unique identifier of the Action
+        Action_ID ID; ///< Unique identifier of the action
         
-        std::vector<std::pair<Part*, double> > Parts_Affected_Container; ///< Indicates which Parts are produced/consumed by the Action
+        ///  @brief     Indicates which Parts are produced/consumed by the Action and the stoichiometry
+        std::vector<std::pair<Part*, double> > Affected_Parts;
         
-        double Propensity;
+        double Propensity; ///< The current propensity of the action.
         
-        mu::Parser Propensity_Function;
+        mu::Parser Propensity_Function; ///< Evaluating the function gives the current propensity of the action.
     };
 }}
 

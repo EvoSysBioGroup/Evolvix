@@ -1,5 +1,5 @@
 /// 
-///  @file  RandomNumberGenerator.hpp
+///  @file  Random_Number_Generator.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -39,8 +39,8 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef SSA_SDM_Tests_RandomNumberGenerator_hpp
-#define SSA_SDM_Tests_RandomNumberGenerator_hpp
+#ifndef SSA_SDM_Tests_Random_Number_Generator_hpp
+#define SSA_SDM_Tests_Random_Number_Generator_hpp
 
 #include "boost/random/mersenne_twister.hpp"
 #include "boost/random/variate_generator.hpp"
@@ -51,19 +51,19 @@ namespace Model_Analyzer {
     ///  @brief   Can be used to generate pseudorandom numbers.  Use in conjunction with a boost random variable distribution, such as boost::random::uniform_real_distribution.
     ///  @details Wraps a pseudorandom number generator; for example, boost::random::mt19937.
     ////////////////////////////////////////////////////////////////////////////////
-    class RandomNumberGenerator {
+    class Random_Number_Generator {
     public:
         typedef boost::random::mt19937::result_type result_type; ///< At the time of writing, it is a uint32_t.
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Default constructor
         ///
-        RandomNumberGenerator();
+        Random_Number_Generator();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Destructor      ￼
         ///
-        virtual ~RandomNumberGenerator();
+        virtual ~Random_Number_Generator();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   The number returned by this function should be given to a boost distribution, such as boost::random::uniform_real_distribution.
@@ -75,7 +75,7 @@ namespace Model_Analyzer {
         ///  @brief     Seed the generator.
         ///  @param     uint32_t seed
         ///
-        virtual void Seed(uint32_t);
+        virtual void Seed(const uint32_t);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Returns the smallest possible pseudorandom number, which is defined by the underlying generator.
@@ -88,7 +88,7 @@ namespace Model_Analyzer {
         result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION;
         
     private:
-        boost::random::mt19937 MT_Gen; ///< The generator wrapped by this RandomNumberGenerator class.
+        boost::random::mt19937 MT_Gen; ///< The generator wrapped by this Random_Number_Generator class.
     };
 }}
 
