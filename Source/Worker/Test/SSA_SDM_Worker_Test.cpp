@@ -220,7 +220,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey) {
     
     ////////////////////////////////////////////////////////////////////////////////
     
-    InterData.Link(EIR);
+    InterData.Link(EIR, "ProtoTest");
     Worker_SSA.Initialize(InterData);
     Worker_SSA.Start();
 }

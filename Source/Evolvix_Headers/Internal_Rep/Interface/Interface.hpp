@@ -149,7 +149,7 @@ namespace Evolvix {
             const bool          Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ) const;
             const double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( TimeSeries_ID ) const;  // throws an exception if access out of bounds. 
             const double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( TimeSeries_ID ) const; // throws an exception if access out of bounds.
-            const size_t        Get_EIR__TimeSeriesAmountsManager__TS_type ( TimeSeries_ID ) const;     // throws an exception if access out of bounds.
+            const bool        Get_EIR__TimeSeriesAmountsManager__TS_type ( TimeSeries_ID ) const;     // throws an exception if access out of bounds.
             const double        Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( TimeSeries_ID ) const;     // throws an exception if access out of bounds.
             const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( TimeSeries_ID ) const;
             const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( TimeSeries_ID ) const;
