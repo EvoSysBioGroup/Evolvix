@@ -1,12 +1,31 @@
 // Purpose of file: Define all datastructures special to the various Categories
 
 
+// TODO add proper file header for E files...
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
 //  The following line determines the namespace.  
 package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
 import "Evolvix_ProtoBuf_Basic.proto";
-//import "Evolvix_ProtoBuf_General.proto";
+import "Evolvix_ProtoBuf_General.proto";
 
 
 /////////////////////////// Category specific section composition ////////////////////// 
@@ -40,7 +59,7 @@ message Part_Sections {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional Part_Is_Section_Fields             Is                      = 1;    //  
-    optional Part_Does_Section_Fields           Does                    = 2;    //  
+    optional Part_Does_Section_Fields           Does                    = 3;    //  
 }
 message Part_Is_Section_Fields {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
@@ -65,7 +84,7 @@ message Action_Sections {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional Action_Is_Section_Fields           Is                      = 1;    //  
-    optional Action_Does_Section_Fields         Does                    = 2;    //  
+    optional Action_Does_Section_Fields         Does                    = 3;    //  
 }
 message Action_Is_Section_Fields {  
     // redesign these later
@@ -88,7 +107,7 @@ message Rate_Sections {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional Rate_Is_Section_Fields         Is                  = 1;    //  
-    optional Rate_Does_Section_Fields       Does                = 2;    //  
+    optional Rate_Does_Section_Fields       Does                = 3;    //  
 }
 message Rate_Is_Section_Fields {  
     // redesign these later
@@ -105,7 +124,7 @@ message  TimeSeries_Sections {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     optional  TimeSeries_Is_Section_Fields          Is              = 1;    //  
-    optional  TimeSeries_Does_Section_Fields        Does            = 2;    //  
+    optional  TimeSeries_Does_Section_Fields        Does            = 3;    //  
 }
 message  TimeSeries_Is_Section_Fields {  
     // redesign these later
@@ -121,8 +140,8 @@ message  TimeSeries_Does_Section_Fields {
 message Simulation_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
-    required Simulation_Is_Section_Fields               Is              = 1;    //
-    required Simulation_Does_Section_Fields             Does            = 3;    //
+    optional Simulation_Is_Section_Fields               Is              = 1;    //  
+    optional Simulation_Does_Section_Fields             Does            = 3;    //  
 }
 message Simulation_Is_Section_Fields {  
     // redesign these later
@@ -154,15 +173,17 @@ message Simulation_Does_Section_Fields {
 // describes what the population associated with this part DOES
 message Field_Part_Population {
 
-    optional Number_Source               Amount_Initial_Population_Source    = 1;
-    repeated double                      Amount_Initial_Population           = 2; // This has the initial Amount for the varible and for the dot
-    optional ErrorTolerance_Source       Amount_ErrorTolerance_Source        = 3;
-    optional ErrorTolerance              Amount_ErrorTolerance               = 4;
+    optional String_Source               PopulationType                      = 1 ; // Put parsed info on population type here if available. 
+    optional PopulationType_Enum         PopulationType                      = 2 [ default = OneBeforeFirstValidEntry_eni ];
 
-    optional ErrorTolerance_Source       LazyUpdate_ErrorTolerance_Source   = 5;
-    optional ErrorTolerance              LazyUpdate_ErrorTolerance          = 6; 
-    optional PopulationType_Enum         PopulationType     = 7 [ default = OneBeforeFirstValidEntry_eni ];
+    optional Number_Source               Amount_Initial_Population_Source    = 3;
+    optional double                      Amount_Initial_Population           = 4; // This has the initial Amount for the varible; use this to compute the initial derivative in DAE analyzers
+    optional ErrorTolerance_Source       Amount_ErrorTolerance_Source        = 5;
+    optional ErrorTolerance              Amount_ErrorTolerance               = 6;
 
+    optional ErrorTolerance_Source       LazyUpdate_ErrorTolerance_Source    = 7;
+    optional ErrorTolerance              LazyUpdate_ErrorTolerance           = 8; 
+    
 
     // Record the contribution of each action that matters to changes in this part. These are the elementary building blocks of ODEs
     // ODEs will be the sum of these contributions.
@@ -171,36 +192,47 @@ message Field_Part_Population {
         
         // reference to action ID and give equation for rate of change and for size of change (stoichimetry) + type of change (sign)
         
-    optional Item_ID     Action_Causing_Change = 1 ;                 // which action causes this change: give a reference                   (TODO: add MemoID?)
-    optional Item_ID     Rate_Equation_Type_Causing_Change = 2;      // which Type of Rate Equation causes this change: give a reference (e.g. differentiate Mass action from Michaelis menten ...)
+    optional Item_ID_Core     Action_Causing_Change             = 1 ;       // which action causes this change: give a reference       
+    optional Item_ID_Core     Rate_Equation_Type_Causing_Change = 2 ;       // which Type of Rate Equation causes this change: give a reference (e.g. differentiate Mass action from Michaelis menten ...)
         
-    optional double      Change_Sign = 3 ;                           // direction of change: -1 = consuming; +1 = producing; all others are invalid.    TODO could be bool or int or better enum;
-    optional double      Change_Size = 4 ;                           // size of change when it occurs; equivalent to stoichiometry, but is not bound to integers in case of DAEs and ODEs; sign is determined by Change_Sign;
-    optional string      Change_Action_Rate_Equation_Fragement_MuParser      = 5 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
-    optional string      Change_Action_Rate_Equation_Fragement_LatexSpeaking = 6 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
-    optional string      Change_Action_Rate_Equation_Fragement_LatexShort    = 7 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
+    optional double      Change_Sign                                            = 3 ; // direction of change: -1 = consuming; +1 = producing; all others are invalid.    TODO could be bool or int or better enum;
+    optional double      Change_Size                                            = 4 ; // size of change when it occurs; equivalent to stoichiometry, but is not bound to integers in case of DAEs and ODEs; sign is determined by Change_Sign;
+    optional string      Change_Action_Rate_Equation_Fragement_MuParser         = 5 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
+    optional string      Change_Action_Rate_Equation_Fragement_LatexSpeaking    = 6 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
+    optional string      Change_Action_Rate_Equation_Fragement_LatexShort       = 7 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
     
-    optional string      Change_Total_Equation_Fragement_MuParser            = 8 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
-    optional string      Change_Total_Equation_Fragement_LatexSpeaking       = 9 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
-    optional string      Change_Total_Equation_Fragement_LatexShort          = 10 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
+    optional string      Change_Total_Equation_Fragement_MuParser               = 8 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
+    optional string      Change_Total_Equation_Fragement_LatexSpeaking          = 9 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
+    optional string      Change_Total_Equation_Fragement_LatexShort             = 10 ;// This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
     
     } // end Part_Amount_Change_Rate_CausedBy_Action
     
     repeated Part_Amount_Change_Rate_CausedBy_Action      Amount_Change_Rate_CausedBy_Action_Compiled     = 8 ;    // produced by a Transformer that instantiates Rate equations
         
     // compile the individual action contributions in the containers above into usable equations
-    optional string                         Part_Amount_Change_Rate_Total_Compiled_MuParser_ODE          = 9 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Amount_Change_Rate_Total_Compiled_MuParser_DAE          = 10 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 11 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexShort_ODE        = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
-    optional string                         Part_Amount_Change_Rate_Total_Compiled_LatexShort_DAE        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_MuParser_ODE          = 9 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_MuParser_DAE          = 10 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_ODE     = 11 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexSpeaking_DAE     = 12 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_ODE        = 13 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_DAE        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
+
+
+    // TODO: Define a format for that in the most compact Evolvix style reflecting BioPEPA conciseness:
+    // e.g.: Part X is dec by Act1, inc by Act2, mod by Act3, stim by Act 4, inhib by Act5
+    //  or : X = +(Act1) -(Act2) M%+-(Act3) S++(Act4)  I--(Act5) 
+    //  or : X = +(Act1) -(Act2) +-(Act3) ++(Act4)  --(Act5) 
+    //  or : X = +Act1 -Act2 +-Act3 ++Act4 --Act5   <<<===== Best??
+    //  or : X=+Act1-Act2+-Act3++Act4--Act5         <<<===== Too Short??
+    optional string     Part_Amount_Change_MicroOverview        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
+
+
 
     message Part_Affects_Rate_Of_Action {
-    optional Item_ID     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
+    optional Item_ID_Core     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
     } 
     message Part_IsAffectedBy_Action {
-    optional Item_ID     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
+    optional Item_ID_Core     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
     } 
 
     // Actions depending on this part...  lists computed by a Transformer 
@@ -217,11 +249,11 @@ message Field_Part_Population {
         OneBeforeFirstValidEntry_eni    = 0  ;      // Loop start + invalid selection
             NoPopulation                = 1	;	
             Population_Unspecified      = 2	;	    // can be applied to anything without warning (i.e. 
-            Macro_AmountODE              = 3	;	
-            Meso_AmountFlex              = 4	;
-            Meso_AmountNormal            = 5	;	
-            Meso_AmountPoisson           = 6	;	
-            Meso_AmountExact             = 7	;	
+            Macro_AmountODE             = 3	;	
+            Meso_AmountFlex             = 4	;
+            Meso_AmountNormal           = 5	;	
+            Meso_AmountPoisson          = 6	;	
+            Meso_AmountExact            = 7	;	
             Micro_IndividualBased       = 8	;	
         OneAfterLastValidEntry_eni      = 9  ;      // adjust ONLY this if values are added.   
         
@@ -232,14 +264,14 @@ message Field_Part_Population {
         //                        // The first and last entry enable automated loops to easily find
         //                        // various types of e.g. missing values.
         //          OneBeforeFirstValidEntry_eni        = 0   	// Loop start + invalid selection
-        //              Evolvix Keyword             = EnumEntry // Meaning: Compute Amounts using
+        //              Evolvix Keyword                 = EnumEntry // Meaning: Compute Amounts using
         //              NoPop	NoPopulation            = 1 	// nothing as no population exists
         //              PopAny	Population_Unspecified  = 2	    // Any unspecified population
-        //              Macro	Macro_AmountODE          = 3	    // ODE solvers
-        //              Flex	Meso_AmountFlex          = 4		// Harris Flex ODE…SSA method
-        //              Normal	Meso_AmountNormal        = 5	    // Langevin Normal Approx.
-        //              Poisson	Meso_AmountPoisson       = 6	    // Midpoint leap Poisson Approx
-        //              Meso	Meso_AmountExact         = 7		// Exact SSA equivalent algorithm
+        //              Macro	Macro_AmountODE         = 3	    // ODE solvers
+        //              Flex	Meso_AmountFlex         = 4		// Harris Flex ODE…SSA method
+        //              Normal	Meso_AmountNormal       = 5	    // Langevin Normal Approx.
+        //              Poisson	Meso_AmountPoisson      = 6	    // Midpoint leap Poisson Approx
+        //              Meso	Meso_AmountExact        = 7		// Exact SSA equivalent algorithm
         //              Micro	Micro_IndividualBased   = 6	    // Exact individual based simulation
         //          OneAfterLastValidEntry_eni          = 9    // adjust ONLY this if values are added. 
         //              // Todo: Find better keywords??
@@ -247,6 +279,12 @@ message Field_Part_Population {
         //      // => pay the cost of choice in Flex only, if the user wants that.
         
     }
+
+    // Future ideas - Ignore this for now... ((LL TODO))
+        // TODO later:  Specify Copy mode for Population field...
+        // TODO later:  repeated Part_Count_Change_Rate_CausedBy_Action_Source   Count_Change_Rate_CausedBy_Action_Source = 21??;    // for recording directly in Evolvix Parts
+
+
 
 } // end Field_Part_Population
 
@@ -265,9 +303,8 @@ message Field_Part_Population {
 message Field_Action_PartTransformation_ExponentialWaitingTime {
 
     optional String_Source                      Rate_Equation_Name_Source   = 1;    //  
-    optional Item_ID                            Rate_Equation_Current_ID    = 2;    //  
-    optional Item_ID                            Rate_Equation_Final_ID      = 3;    //
-    optional MemoID                             Rate_Equation_MemoID        = 4;    //  
+    optional Item_ID_Core                       Rate_Equation_ID            = 2;    //
+
     
     message Action_Rate_Equation_Input {
     
@@ -297,17 +334,24 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     repeated Action_Part_Modifying              Part_RateDecreasing  = 13;   //  
     
     
+    // TODO: Define a format reporting the action in the most compact Evolvix style only using MemoIDs (comparable to the counterpart for Parts):
+    // e.g.: Action X is dec by Prt1, inc by Prt2, mod by Prt3, stim by Prt4, inhib by Prt5
+    //  or : X = +(Prt1) -(Prt2) M%+-(Prt3) S++(Prt4)  I--(Prt5) 
+    //  or : X = +(Prt1) -(Prt2) +-(Prt3) ++(Prt4)  --(Prt5) 
+    //  or : X = +Prt1 -Prt2 +-Prt3 ++Prt4 --Prt5   <<<===== Best??
+    //  or : Action X {Prt1 --[+-Prt3++Prt4--Prt5]--> Prt2 }     <<<===== Weirdmix: not really more readable, and longer...
+    optional string     Action_MicroOverview        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
+    
+    
     message Action_Part_Modifying {
     
         // Some of these details are filled in while parsing  events contained in Action.Does.Transform {}
 
-        optional String_Source                      Part_Name_Source   = 1;    //  
-        optional Item_ID                            Part_Current_ID    = 2;    //  
-        optional Item_ID                            Part_Final_ID      = 3;    //  
-        optional MemoID                             Part_MemoID        = 4;    //  
+        optional String_Source                      Part_Name_Source    = 1;    //  
+        optional Item_ID_Core                       Part_ID             = 2;    //  
         
         // Propensity relevant Amounts
-        // While the Amount of these parts does not change, their propensity related Amount is of big importance 
+        // While the Amount of these parts does not change, their Amount is of big importance to computing propensity. 
         // for mass action and for other types of actions. Listing more than one part here means that for the action cannot happen if too few parts are available.
         optional String_Source      Part_Amount_for_Propensity_Source = 5 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
         optional double             Part_Amount_for_Propensity_Static = 6 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
@@ -344,10 +388,9 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
         // Purpose: provide reference to part ID and for size and sign of change (stoichimetry) + 
         // type of change (sign) + timing of the event relative to time at which the action occurs.
         
-        optional String_Source                      Part_Name_Source   = 1;    //  
-        optional Item_ID                            Part_Current_ID    = 2;    //  
-        optional Item_ID                            Part_Final_ID      = 3;    //  
-        optional MemoID                             Part_MemoID        = 4;    //  
+        optional String_Source                      Part_Name_Source    = 1;    //  
+        optional Item_ID_Core                       Part_ID             = 2;    //  
+
         
         // Direction of Amount change from position of parsing (which side of action arrow): 
         // -1 = consuming; +1 = producing; all others are invalid.    
@@ -505,19 +548,17 @@ message Field_TimeSeries_Amount_Details {
         message Observed_Item {
         
             optional String_Source      Observed_Item_Name_Source       = 1;    //  
-            optional Item_ID            Observed_Item_Current_ID        = 2;    //  
-            optional Item_ID            Observed_Item_Final_ID          = 3;    //  
-            optional MemoID             Observed_Item_MemoID            = 4;    //  
+            optional Item_ID_Core       Observed_Item_ID                = 2;    //  
         
-            optional String_Source      Observed_Item_Category_Source   = 5;    //  If the Category was not (well) specified, use searches
-            optional ItemCategory       Observed_Item_Category          = 6;    //  to find and store the right one here...
-            
+            optional String_Source      Observed_Item_Category_Source   = 3;    //  If the Category was not (well) specified, use searches
+            optional ItemCategory_Enum  Observed_Item_Category          = 4;    //  to find and store the right one here...
+
         }        
                 
         repeated    Observed_Item       Observed_Part                   = 3 ;
-        repeated    Observed_Item       Observed_Group                  = 4 ;    // TODO: implement later
+        repeated    Observed_Item       Observed_Group                  = 4 ;   // TODO: implement later
         repeated    Observed_Item       Observed_Action                 = 5 ;
-        repeated    Observed_Item       Observed_UnknownCategoryItem    = 6 ; // Parser sorts into this if Category not clear; Transformer must find Category and move for observation to happen.
+        repeated    Observed_Item       Observed_UnknownCategoryItem    = 6 ;   // Parser sorts into this if Category not clear; Transformer must find Category and move for observation to happen.
 
 
 		
@@ -563,7 +604,7 @@ message Field_TimeSeries_Amount_Details {
 		repeated    Number_Source       UpperLimit_Source                   = 18 ;
 		optional    double              UpperLimit                          = 19;  // ready for direct use in code
 		        
-		optional    String_Source       Unit_LimitValue_Source              = 20 ; 
+		optional    String_Source       Unit_of_Limits_Source               = 20 ; 
 
 		// While recording is on, this condition allows to switch it off. These could be lower or upper limit conditions; If Criterion is true, then exclude.
 		repeated    String_Source       ContinuouslyMonitored_ExclusionCriteria_Source                    = 21 ;
@@ -656,9 +697,11 @@ message Field_Simulation_Details_DAE_IDAS_dense {
         optional    Number_Source       RelativeTolerance_Source                 = 3 ;
 		optional    double              RelativeTolerance                        = 5 [ default = 1.0e-4 ];
 		
-        optional    Number_Source       NumberofEquations_Source                 = 6 ;
-        optional    Item_ID             NumberofEquations                        = 7 ;
 		
+		// TODO: the following hack will not stay here. These equations will get their proper worthy place in Evolvix...
+		//       places where these equations could go: 
+		//              - Additional Equations as Fields in Parts, including ones compiled by fluxes and connectors...
+		//              - Additional Equations as Fields in the Model or as Items of Category Equation in the Model (or in Parts...)
         repeated    String_Source       DAE_Equation_MuParserString_Source       = 8 ;
         repeated    string              DAE_Equation_MuParserString              = 9 ;
 
