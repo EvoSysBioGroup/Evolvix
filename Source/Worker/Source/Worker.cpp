@@ -60,16 +60,20 @@ void E::Worker::Initialize(Internal_Rep::Interface &InterData_rpar) {
             case 0:
                 if(!Interface_Worker->Get_EIR__SSA_SDM_Task__Exists(External_Index_Task_ID)){/*throw exception*/}
                 Analyzer.push_back(new Model_Analyzer::SSA_SDM);
-                ;
+                break;
             case 1:
                 if(!Interface_Worker->Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
                 Analyzer.push_back(new Model_Analyzer::DAE_IDAS_Dense);
-                ;
+                break;
+            default:
+                std::cout << "invalid model analyzer id";
+                exit(EXIT_FAILURE);
             
         }
         TSM.push_back(Query::TimeSeries_Amounts_Manager());
 
         TSM.back().Initialize(InterData_rpar);
+        TSM.back().Model_ref = Analyzer.back();
         Analyzer.back()->Initialize(InterData_rpar);
 
         External_Index_Task_ID++;

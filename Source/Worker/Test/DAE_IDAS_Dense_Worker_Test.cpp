@@ -11,7 +11,7 @@
 #include <vector>
 #include <string>
 #include <fstream>
-
+/*
 struct DAE_Fixture {
     Evolvix::Internal_Rep::Interface InterData;
     Evolvix::Worker Worker_DAE;
@@ -25,7 +25,7 @@ struct DAE_Fixture {
     Evolvix::Internal_Rep::Protobuf::Simulation_Category SimCat_ProtoBuf;
     Evolvix::Internal_Rep::Protobuf::Simulation_Sections SimSec_ProtoBuf;
 
-    size_t NumberOfParts;                    // number of parts
+    size_t NumberOfParts;                    // number of Parts
     std::vector<double> Initial_Amounts;      // initial y components
     std::vector<double> Absolute_Tolerance;  // absolute Tolerance
     double Relative_Tolerance;               // scalar relative tolerance
@@ -184,7 +184,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     Worker_DAE.Start();
 }
 BOOST_AUTO_TEST_CASE(Roberts_Model) {
-    /*
+    
     ////////////////////////////////////////////////////////////////////////////////
     //ROBERTS MODEL
     Time_Stop = 1.e6;
@@ -309,8 +309,8 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      0,          // File_Type
      
      "");// File_Name
-     */
+     
 }
 
 
-BOOST_AUTO_TEST_SUITE_END()
+BOOST_AUTO_TEST_SUITE_END()*/

@@ -42,6 +42,8 @@
 #ifndef SSA_SDM_Tests_Part_hpp
 #define SSA_SDM_Tests_Part_hpp
 
+#include "Evolvix_Headers/Types.hpp"
+
 namespace Evolvix {
 namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////
@@ -55,6 +57,12 @@ namespace Model_Analyzer {
         Part();
         
         ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Nondefault constructor
+        ///  @param     Part_ID parameter is used to set the Part's ID
+        ///
+        Part(const Part_ID);
+        
+        ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Destructor
         ///
         ~Part();
@@ -63,15 +71,38 @@ namespace Model_Analyzer {
         ///  @brief     Changes the amount of the Part.
         ///  @param     How much to change the Part's amount by
         ///
-        void Change_Amount(double);
+        void Change_Amount(const double);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Assigns Amount to Previous_Amount.
+        ///
+        void Update_Previous_Amount();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    The amount of the Part.
         ///
         double Get_Amount() const;
         
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @details   Used to initialize the muParser propensity functions in the actions.
+        ///  @return    double* which points to the Part's amount
+        ///
+        double* Get_Amount_ptr();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Previous_Amount
+        ///
+        double Get_Previous_Amount() const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Part_ID of the part.
+        ///
+        Part_ID Get_ID() const;
+        
     private:
-        double Amount;
+        double Amount; ///< The current amount of the Part
+        double Previous_Amount; ///< Amount of the Part at the previous time step.
+        Part_ID ID; ///< The Part's unique ID
     };
 }}
 

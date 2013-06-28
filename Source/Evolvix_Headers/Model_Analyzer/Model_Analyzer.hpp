@@ -61,13 +61,13 @@ namespace Evolvix {
              */
             virtual void Start(Query::TimeSeries_Amounts_Manager&) = 0;
             
-            /** Returns the part Amount of the Part that is given as an input as Part_ID
+            /** Returns the Part Amount of the Part that is given as an input as Part_ID
              @param PartID_vpar of type size_t
              @return Part_Amount_Current of type double
              */
             virtual double Get_Part_Amount(const Part_ID) const = 0;
             
-            /** The parameter tells the function which part we would like the previous Amount of.
+            /** The parameter tells the function which Part we would like the previous Amount of.
              @param PartID_vpar of type size_t
              @return Part_Amount_PreviousTimeStep of type double
              */

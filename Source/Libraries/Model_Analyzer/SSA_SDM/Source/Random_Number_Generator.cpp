@@ -1,5 +1,5 @@
 /// 
-///  @file  RandomNumberGenerator.cpp
+///  @file  Random_Number_Generator.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -39,26 +39,26 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/RandomNumberGenerator.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-EMA::RandomNumberGenerator::RandomNumberGenerator() {}
+EMA::Random_Number_Generator::Random_Number_Generator() {}
 
-EMA::RandomNumberGenerator::~RandomNumberGenerator() {}
+EMA::Random_Number_Generator::~Random_Number_Generator() {}
 
-EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::operator()() {
+EMA::Random_Number_Generator::result_type EMA::Random_Number_Generator::operator()() {
     return MT_Gen();
 }
 
-void EMA::RandomNumberGenerator::Seed(uint32_t Seed_vpar) {
+void EMA::Random_Number_Generator::Seed(uint32_t Seed_vpar) {
     MT_Gen.seed(Seed_vpar);
 }
 
-EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::min() BOOST_PREVENT_MACRO_SUBSTITUTION {
+EMA::Random_Number_Generator::result_type EMA::Random_Number_Generator::min() BOOST_PREVENT_MACRO_SUBSTITUTION {
     return MT_Gen.min();
 }
 
-EMA::RandomNumberGenerator::result_type EMA::RandomNumberGenerator::max() BOOST_PREVENT_MACRO_SUBSTITUTION {
+EMA::Random_Number_Generator::result_type EMA::Random_Number_Generator::max() BOOST_PREVENT_MACRO_SUBSTITUTION {
     return MT_Gen.max();
 }

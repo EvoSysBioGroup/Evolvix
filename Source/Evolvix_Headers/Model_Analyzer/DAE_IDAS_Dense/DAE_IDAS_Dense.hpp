@@ -88,7 +88,7 @@ namespace Model_Analyzer {
             
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     arries out the recursive steps to compute the Amounts for every part
-        ///  @details   The Time generated in each step is given to TimeSeries_Amounts_Manager so further operations can be taken. Such operations vary from acquaring Amounts of particular parts to Interpolating Amounts or Time. This function stops when the solver reaches the Time_Stop specified by the user
+        ///  @details   The Time generated in each step is given to TimeSeries_Amounts_Manager so further operations can be taken. Such operations vary from acquaring Amounts of particular Parts to Interpolating Amounts or Time. This function stops when the solver reaches the Time_Stop specified by the user
         ///  @param TSM_rpar of type TimeSeries_Amounts_Manager&
         virtual void Start(Query::TimeSeries_Amounts_Manager& TSM_rpar);
         ////////////////////////////////////////////////////////////////////////////////

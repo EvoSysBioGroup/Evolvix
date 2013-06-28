@@ -58,7 +58,7 @@ BOOST_AUTO_TEST_CASE(DefaultConstructor) {
     boost::random::uniform_real_distribution<> U01;
     EMA::RandomNumberGenerator RNG_1;
     EMA::RandomNumberGenerator RNG_2;
-    for(size_t i = 0; i < 10; i++) {
+    for(size_t i = 0; i < 10; ++i) {
         BOOST_CHECK_EQUAL(U01(RNG_1), U01(RNG_2));
     }
 }
@@ -69,7 +69,7 @@ BOOST_AUTO_TEST_CASE(DifferentSeeds) {
     EMA::RandomNumberGenerator RNG_2;
     RNG_1.Seed(0);
     RNG_2.Seed(1);
-    for(size_t i = 0; i < 10; i++) {
+    for(size_t i = 0; i < 10; ++i) {
         BOOST_CHECK_NE(U01(RNG_1), U01(RNG_2));
     }
 }

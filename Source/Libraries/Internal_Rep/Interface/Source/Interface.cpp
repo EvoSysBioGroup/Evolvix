@@ -82,19 +82,24 @@ const double EIR::Interface::Get_EIR__Time__Simulation_Start () const{
 const double EIR::Interface::Get_EIR__Time__Simulation_Stop () const{
     return MA->Time_Stop;
 }
-const std::string EIR::Interface::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
+const std::string EIR::Interface::Get_EIR__Part__User_Index(Part_ID ID_vpar) const{
     return MA->TSM_input[ID_vpar].Part_UserIndex;
 }
 const Evolvix::Item_ID EIR::Interface::Get_EIR__Part__ID_Maximal ( ) const{
     return MA->NumberOfParts;
 }
-const bool EIR::Interface::Get_EIR__Part__Exists ( Item_ID ) const{
+const bool EIR::Interface::Get_EIR__Part__Exists ( Part_ID ) const{
     return true;
 }
-const std::string EIR::Interface::Get_EIR__Part__Memo_ID ( Item_ID ID_vpar ) const{
+const std::string EIR::Interface::Get_EIR__Part__Memo_ID ( Part_ID ID_vpar ) const{
     return MA->Part_Memo_IDs[ID_vpar];
 }
-const double EIR::Interface::Get_EIR__Part__Amount_Initial ( Item_ID ID_vpar ) const{
+
+const std::vector<std::string>  EIR::Interface::Get_EIR__Part_Memo_IDs() const {
+    return MA->Part_Memo_IDs;
+}
+
+const double EIR::Interface::Get_EIR__Part__Amount_Initial ( Part_ID ID_vpar ) const{
     return MA->Initial_Amounts[ID_vpar];
 }
 ////////////////////////////////////////////////////////////////////////////////
@@ -193,7 +198,7 @@ const Evolvix::Item_ID EIR::Interface::Get_EIR__Action__ID_Maximal ( ) const{
 const bool EIR::Interface::Get_EIR__Action__Exists ( Item_ID Action_ID_vpar ) const{
     return true;
 }
-const std::string EIR::Interface::Get_EIR__Action__PropensityFunction_MuParserString( Item_ID Action_ID_vpar ) const{
+const std::string EIR::Interface::Get_EIR__Action__PropensityFunction_MuParserString( Action_ID Action_ID_vpar ) const{
     return MA->PropensityFunctions[Action_ID_vpar];
 }
 const std::vector<Evolvix::Part_ID> EIR::Interface::Get_EIR__Action__AffectedBy_Part__ID(Action_ID Action_ID_vpar) const{

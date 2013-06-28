@@ -52,7 +52,7 @@ namespace Evolvix {
     /********************************************************************************
 
      * @brief TimeSeries NoLimits Reporter class.
-     * @details TimeSeries_NoLimits_Reporter is the base class in the TimeSeries Amounts Reporter Object or TSR. For every part of the system that is going to be observed a TSR is created. This class in particular contains the most general definition of a TSR, one that does not include parameters that observe anything related to Amounts. This reporter contain the following parameters:
+     * @details TimeSeries_NoLimits_Reporter is the base class in the TimeSeries Amounts Reporter Object or TSR. For every Part of the system that is going to be observed a TSR is created. This class in particular contains the most general definition of a TSR, one that does not include parameters that observe anything related to Amounts. This reporter contain the following parameters:
             size_t Part_ID.
             size_t TS_ID.
             double Time_Start.
