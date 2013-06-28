@@ -38,22 +38,23 @@ import "Evolvix_ProtoBuf_Special.proto";
 
 
 message Quest {  
-    repeated string                         SourceFile      = 1;    //  all files parsed as part of this Quest
-    optional InfoBlock_Source               Info            = 2;    //  
+
+    repeated string                         SourceFile         = 1;    //  all files parsed as part of this Quest
+    optional InfoBlock_Source               Info               = 2;    //
     
-    repeated Model_Category                 Model           = 3;    //  
-    repeated Query_Category                 Query           = 4;    //  
-    repeated Task_Category                  Task            = 5;    //  
+    repeated Model_Category                 Model              = 3;    //  
+    repeated Query_Category                 Query              = 4;    //  
+    repeated Task_Category                  Task               = 5;    //  
     
-    repeated Part_Category                  Part            = 6;    //  
-    repeated Action_Category                Action          = 7;    //  
-    repeated Rate_Category                  Rate            = 8;    //  
+    repeated Part_Category                  Part               = 6;    //  
+    repeated Action_Category                Action             = 7;    //  
+    repeated Rate_Category                  Rate               = 8;    //  
     
-    repeated TimeSeries_Category            TimeSeries      = 9;    // 
+    repeated TimeSeries_Category            TimeSeries         = 9;    // 
      
-    repeated Simulation_Category            Simulation      = 10;   //  
+    repeated Simulation_Category            Simulation         = 10;   //  
 }
- 
+
 message Model_Category {  
     optional Item_Sections                  General            = 1;    //  
     optional Model_Sections                 Specific           = 2;    //  

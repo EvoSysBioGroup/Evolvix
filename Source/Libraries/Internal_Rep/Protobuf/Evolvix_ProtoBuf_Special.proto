@@ -174,7 +174,7 @@ message Simulation_Does_Section_Fields {
 message Field_Part_Population {
 
     optional String_Source               PopulationType                      = 1 ; // Put parsed info on population type here if available. 
-    optional PopulationType_Enum         PopulationType_Category             = 2 [ default = PopulationTypeUnknown ];
+    optional PopulationType_Enum         PopulationType_Category             = 2 [ default = DNE ];
 
     optional Number_Source               Amount_Initial_Population_Source    = 3;
     optional double                      Amount_Initial_Population           = 4; // This has the initial Amount for the varible; use this to compute the initial derivative in DAE analyzers
@@ -246,17 +246,18 @@ message Field_Part_Population {
     optional String_Source       PopulationType_Source  = 24;
     
     enum PopulationType_Enum {                      // Hardcoded complete list of all types of populations
-        PopulationTypeUnknown           = 0  ;      // Loop start + invalid selection
-            NoPopulation                = 1	;	
-            Population_Unspecified      = 2	;	    // can be applied to anything without warning (i.e. 
-            Macro_AmountODE             = 3	;	
-            Meso_AmountFlex             = 4	;
-            Meso_AmountNormal           = 5	;	
-            Meso_AmountPoisson          = 6	;	
-            Meso_AmountExact            = 7	;	
-            Micro_IndividualBased       = 8	;	
-     //   OneAfterLastValidEntry_eni      = 9  ;      // adjust ONLY this if values are added.   
-        
+            DNE                         =   0 ;       // This is the default condition
+            Invalid                     =   1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Unknown                     =   2 ;       // Some ambiguity is present about the type
+            NoPopulation                =   3 ;
+            Population_Unspecified      =   4 ;	    // can be applied to anything without warning (i.e.
+            Macro_AmountODE             =   5 ;
+            Meso_AmountFlex             =   6 ;
+            Meso_AmountNormal           =   7 ;
+            Meso_AmountPoisson          =   8 ;
+            Meso_AmountExact            =   9 ;
+            Micro_IndividualBased       =  10 ;
+
         
         //      Default= 0 = Invalid Section => Force setting of default by syntactic elements.
         //      Possible Values: Do not overwrite old values! Only assign new ones!
