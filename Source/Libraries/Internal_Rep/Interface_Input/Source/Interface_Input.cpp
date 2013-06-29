@@ -53,3 +53,17 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID() {
     Internal_Rep_ptr->add_action();
     return Next_Action_ID++;
 }
+
+void EIR::Interface_Input::Add_Affected_Part(const Action_ID Action_ID_vpar, const Part_ID Part_ID_vpar) {
+    
+    EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Consumed_ptr
+        =  
+        Internal_Rep_ptr->
+        mutable_action(Action_ID_vpar)->
+        mutable_specific()->
+        mutable_does()->
+        mutable_parttransformation_exponentialwaitingtime_forward()->
+        add_part_consumed();
+    
+    Part_Consumed_ptr->mutable_part_id()->set_final_id(Part_ID_vpar);
+}

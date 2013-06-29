@@ -65,16 +65,21 @@ BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Internal_Rep_Input_Output)
 
 BOOST_AUTO_TEST_CASE(Add_New_Actions) {
     BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
-}
-
-BOOST_AUTO_TEST_CASE(Retrieve_New_Actions) {
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),1);
     
-//    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
-//    Largest_Action_ID = Interface_Out.Get_EIR__Action__ID_Maximal();
-//    BOOST_CHECK_EQUAL(Number_Of_Actions,2);
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),2);
+}
+
+BOOST_AUTO_TEST_CASE(Add_Affected_Parts) {
+    Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID();
+    Interface_In.Add_Affected_Part(ActionID, 0);
+    Interface_In.Add_Affected_Part(ActionID, 1);
+    
+    std::vector<Evolvix::Part_ID> Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(0);
+    BOOST_REQUIRE_EQUAL(Affected_Parts.size(), 2);
+    BOOST_CHECK_EQUAL(Affected_Parts[0], 0);
+    BOOST_CHECK_EQUAL(Affected_Parts[1], 1);
 }
 
 
