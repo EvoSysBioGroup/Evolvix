@@ -32,11 +32,11 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     
-///  @details   <#ToDo_detailed_description#><#ToDo_brief_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
 #ifndef Interface_Tests_Interface_Input_hpp
@@ -63,7 +63,7 @@ namespace Internal_Rep {
         ///  @details   <#ToDo_detailed_description#>
         ///  @param     Quest* which points to a protocol buffer representation of a Quest
         ///
-        Interface_Input(const Protobuf::Quest* const);
+        Interface_Input(Protobuf::Quest* const);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   If the Part does not already exist in the Internal_Rep, then the Part is created.
@@ -73,7 +73,7 @@ namespace Internal_Rep {
         Part_ID Get_Part_ID(const std::string&);
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Always creates a new action in the Internal_Rep
+        ///  @details   Always creates a new action in the Internal_Rep.
         ///  @param     std::string which is the Action's UserName.
         ///  @return    Action_ID of the Action corresponding to the UserName parameter.
         ///
@@ -84,7 +84,7 @@ namespace Internal_Rep {
         void Add_Simulation();
         
     private:
-        Protobuf::Quest Internal_Rep;
+        Protobuf::Quest* const Internal_Rep_ptr;
         
         Action_ID Next_Action_ID = 0;
     };

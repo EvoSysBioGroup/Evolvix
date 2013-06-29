@@ -50,27 +50,32 @@
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EIR = Evolvix::Internal_Rep;
 
-struct Create_Quest {
-    EPB::Quest myQuest;
+struct Internal_Rep_Input_Output {
+    EPB::Quest Internal_Rep;
     EIR::Interface_Input Interface_In;
     EIR::Interface_Output Interface_Out;
+    
+    Internal_Rep_Input_Output() : Interface_In(&Internal_Rep),
+                                  Interface_Out(&Internal_Rep) {}
+    
+    ~Internal_Rep_Input_Output() {}
 };
 
-BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Create_Quest)
+BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Internal_Rep_Input_Output)
 
 BOOST_AUTO_TEST_CASE(Add_New_Actions) {
     BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
     BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
 }
 
-//BOOST_AUTO_TEST_CASE(Retrieve_New_Actions) {
-//    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
-//    Evolvix::Action_ID Number_Of_Actions = Interface_Out.Get_EIR__Action__ID_Maximal();
-//    BOOST_CHECK_EQUAL(Number_Of_Actions,1);
-//    
-////    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
-////    Largest_Action_ID = Interface_Out.Get_EIR__Action__ID_Maximal();
-////    BOOST_CHECK_EQUAL(Number_Of_Actions,2);
-//}
+BOOST_AUTO_TEST_CASE(Retrieve_New_Actions) {
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),1);
+    
+//    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
+//    Largest_Action_ID = Interface_Out.Get_EIR__Action__ID_Maximal();
+//    BOOST_CHECK_EQUAL(Number_Of_Actions,2);
+}
+
 
 BOOST_AUTO_TEST_SUITE_END()

@@ -191,7 +191,7 @@ namespace Evolvix {
             //    
 
         private:
-            Protobuf::Quest Internal_Rep;
+            const Protobuf::Quest* const Internal_Rep_ptr;
         };
 }}
 
