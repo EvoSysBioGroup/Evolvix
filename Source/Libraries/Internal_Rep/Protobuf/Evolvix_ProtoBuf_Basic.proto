@@ -38,8 +38,8 @@ message ParseLocation {
 // Item_ID is renamed to Item_ID_Core
 message Item_ID_Core {
 
-    optional int64          Current_ID          = 1;    //  Always valid current ID in *this* file
-    optional int64          Final_ID            = 2;    //  Valid in Quest_Full file, else 0.
+    optional uint64         Current_ID          = 1;    //  Always valid current ID in *this* file
+    optional uint64         Final_ID            = 2;    //  Valid in Quest_Full file, else 0.
     optional string         Memo_ID             = 3;    //  Default "" if not yet known.  
 
 
@@ -83,80 +83,85 @@ message Item_ID_Core {
 
 //////////////////////////  Enumerations of basic quantities  ////////////////////////////
 
+    enum ItemCategory_Enum {             // Hardcoded complete list of all built-in Categories
+            Category_DNE     =  0 ;       // This is the default condition
+            Category_Invalid =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Category_Unknown =  2 ;       // Some ambiguity is present about the type
+		    Model            =  3 ;
+    		Query            =  4 ;
+    		Task             =  5 ;
+    		Action           =  6 ;
+    		Part             =  7 ;
+    		Rate             =  8 ;
+    		TimeSeries       =  9 ;
+    		Simulation       = 10 ;
+            Variable         = 11 ;
+    }
 
-    enum ItemCategory_Enum {                    // Hardcoded complete list of all built-in Categories
-    	ItemCategoryUnknown = 0  ;          // Loop start + invalid selection  (usually default)
-		    Model           = 1	;	
-    		Query           = 2	;	
-    		Task            = 3	;
-    		Action          = 4	;	
-    		Part            = 5	;	
-    		Rate            = 6	;	
-    		TimeSeries      = 7	;	
-    		Simulation      = 8	;	
-            Variable        = 9	;
- 	//    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
+
+    enum SectionType_Enum {              // Hardcoded complete list of all built-in Categories
+            Section_DNE      =  0 ;       // This is the default condition
+            Section_Invalid  =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Section_Unknown  =  2 ;       // Some ambiguity is present about the type
+		    Is               =  3 ;
+    		Has              =  4 ;
+    		Does             =  5 ;
+    		Initialization   =  6 ;
+    		Time             =  7 ;
+    		Termination      =  8 ;
+    		Data             =  9 ;
+    		Knows            = 10 ;
+    		Hides            = 11 ;
+    		Space            = 12 ;
+    		Simplified       = 13 ;
+    		Tests            = 14 ;
     }
     
-    enum SectionType_Enum {                    // Hardcoded complete list of all built-in Categories
-    	SectionTypeUnknown  = 0  ;     // Loop start + invalid selection  (usually default)
-		    Is              = 1 ;
-    		Has             = 2 ;
-    		Does            = 3 ;		
-    		Initialization  = 4 ;		
-    		Time            = 5 ;		
-    		Termination     = 6 ;		
-    		Data            = 7 ;		
-    		Knows           = 8 ;		
-    		Hides           = 9 ;		
-    		Space           = 10 ;		
-    		Simplified      = 11 ;		
-    		Tests           = 12 ;		
- 	 //   OneAfterLastValidEntry_eni = 13  ;      // adjust ONLY this if values are added.    
-    }
+    enum FieldCategory_Enum {            // Hardcoded complete list of all built-in Categories
+            Field_DNE        =  0 ;       // This is the default condition
+            Invalid          =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Unknown          =  2 ;       // Some ambiguity is present about the type
+            Identity         =  3 ;
+            Info             =  4 ;
     
-    enum FieldCategory_Enum {                   // Hardcoded complete list of all built-in Categories
-        FieldCategoryUnknown = 0  ;     // Loop start + invalid selection  (usually default)
-            Identity    = 1  ;
-            Info        = 2  ;
+            Bool             =  5 ;
+            Enum             =  6 ;
+            Int32            =  7 ;
+            Int64            =  8 ;
+            Float64          =  9 ;
+            String           = 10 ;
+            Identifier       = 11 ;
     
-            Bool        = 3  ;		
-            Enum        = 4  ;		
-            Int32       = 5  ;		
-            Int64       = 6  ;		
-            Float64     = 7  ;		
-            String      = 8  ;		
-            Identifier  = 9  ;		
-    
-            Algorithm       = 10  ;		
-            Function        = 11  ;		
-            Expression      = 12  ;		
-            Equation        = 13  ;		
-            Connector       = 14  ;	
+            Algorithm        = 12  ;
+            Function         = 13  ;
+            Expression       = 14  ;
+            Equation         = 15  ;
+            Connector        = 16  ;
         
-            FileReference               = 15  ;		
-            ItemCopyDefinedHere         = 16  ;		
-            ItemCopyDefinedElsewhere    = 17  ;		
-            ItemReference               = 18  ;		
+            FileReference               = 17  ;
+            ItemCopyDefinedHere         = 18  ;
+            ItemCopyDefinedElsewhere    = 19  ;
+            ItemReference               = 20  ;
     
-            PartTransformation          = 19  ;		// Basic building block of Actions…
-            Population                  = 20  ;		// Only in Part_Is_…
- 	 //   OneAfterLastValidEntry_eni    = 21  ;      // adjust ONLY this if values are added.    
+            PartTransformation          = 21  ;		// Basic building block of Actions…
+            Population                  = 22  ;		// Only in Part_Is_…
     }
 
 
-    enum Error_ComputationMethod_Enum {  
+    enum Error_ComputationMethod_Enum {
         // These are all methods for computing error tolerances that are offered in Evolvix
         // 
         // Possible Values: Do not overwrite old values! Only assign new ones!
         // The first and last entry enable automated loops to easily find
         // various types of e.g. missing etc values.
-        Error_ComputationMethodUnknown  = 0 ;         // Loop start + invalid selection  (usually default)
-		    ErrorRelative               = 1 ;
-    		ErrorAbsolute               = 2 ;
-    		ErrorOfMagnitude            = 3 ;
-    		ErrorMixedRelativeAbsolute  = 4	;	// see methods in Sundials library
-	 //   OneAfterLastValidEntry_eni      = 5 ;   // adjust ONLY this if values are added. 
+
+            Error_Method_DNE            =  0 ;      // This is the default condition
+            Error_Invalid               =  1 ;      // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Error_Unknown               =  2 ;      // Some ambiguity is present about the type
+		    ErrorRelative               =  3 ;
+    		ErrorAbsolute               =  4 ;
+    		ErrorOfMagnitude            =  5 ;
+    		ErrorMixedRelativeAbsolute  =  6 ;      // see methods in Sundials library
 
     } // end Error_ComputationMethod_Enum
 
@@ -167,9 +172,6 @@ message Item_ID_Core {
 		    Default           = 1	;	
 		        
 		    // TODO add other modes....
-		    
-		    
- 	//    OneAfterLastValidEntry_eni = 10  ;      // adjust ONLY this if values are added.    
     }
     
  
@@ -227,8 +229,8 @@ message ErrorTolerance_Source {
 
 message ErrorTolerance {
     optional CopyMode_Enum                      CopyMode                        = 2 ; 
-    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ; 
-    optional double                             Error_Tolerance                 = 6 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ;
+    optional double                             Error_Tolerance                 = 6 ;
     optional double                             Error_Tolerance_2               = 8 ; 
 
 }

@@ -1,0 +1,86 @@
+
+
+
+Transformers.
+The following transformers will be currently needed.
+Whether they are global functions or methods of an Interface class doesn't matter...
+
+
+// Merge the next two Transformers?? By doing a check for uniqueness while merging...
+// This check for uniqueness might be combined with the next merging step.
+1. Check Uniqueness of Identifiers in corresponding namespaces
+
+// assumed in code
+    Transformer_Check_Uniqueness
+    
+        Throw errors and report all non-unique identifiers
+        Do that for all Items of all Categories (easy since only Generic data is needed)
+        Right now we assume that all identifiers are unique.
+
+2. Merge identical Parts that are currently stored in different Items
+
+// all parts implicitly specified by actions by unique names
+// no need to merge if we can get Part_ID of already existing parts. 
+    Transformer_Merge_Items  
+        
+        Combine all the info from different items that point to the same 
+        Item as far as can be determined (i.e. no inconsistent names etc). 
+        (maybe ...Merge_Parts, ...Merge_Actions, ...)
+        
+    
+TODO        
+3. Identify Links in Actions and Parts and everywhere
+    Transformer_Identify_Links_in_Actions
+    Transformer_Identify_Links_in_TimeSeriesAmounts
+    // soon:    Transformer_Identify_Links_in_Parts
+    //Later:  Transformer_Check_Link_Integrity_Rates
+    //Later:  Transformer_Check_Link_Integrity_Simulations
+    
+        All above answer the question: Do all the references exist that are being pointed to?
+        Result Identify all corresponding Item_IDs from the Identifier strings given.
+        E.g. set           Action.Part_Consumed.Part_Name_Source.Part_ID  
+        form the string in Action.Part_Consumed.Part_Name_Source.Value_Current
+
+
+// not for Kurt now. 
+4. Use information in Actions to complete all dependencies in parts specific lists (e.g. actions affecting the parts). 
+    Transformer_Walk_over_all_Actions_to_fill_in_Dependencies_of_Parts
+        Walk over all Actions to make a list for each part that says how it is affected/affects
+        all relevant actions in the namespace. 
+        
+        
+// The next transformer will be needed at some point, but not for now...         
+//5. Use information in Parts to complete all dependencies in action specific lists (e.g. parts in actions). 
+//    Transformer_Walk_over_all_Parts_to_fill_in_Events_in_Actions
+//        Walk over all Parts to ensure the completeness of the list for each action that says how 
+//        each part involved  is affected/affects all relevant actions in the namespace. 
+        
+        
+
+
+ TODO   
+6. Convert strings to numbers etc
+
+    Transformer_Convert_Strings_To_Numbers
+    
+        Only do the simple ones for now...
+    
+    
+ TODO
+7. Compile SSA_SDM equations
+
+    Transformer_Actions_Instantiate_Rate_Equations
+    
+        all rate equations that Actions point to get instantiated (ie. substitute the parameters etc
+        to make them Action specific). 
+        
+        
+8. Compile ODEs + DAEs
+
+    Transformer_Part_Amount_Change_Equations
+    
+        compile the equations that describe how a part amount changes over time based on the
+        state of the system; First Put ODE together, then use the ODE string and MuParser
+        to compile the DAE   which reads:   "0 = Muparser(ODE eval at init value) + ODE"
+        
+        

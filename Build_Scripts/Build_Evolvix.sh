@@ -523,6 +523,14 @@ function Run_CMake() {
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_BUILD_ERROR_LOG"; }
 #COMMENT_DAE_IDAS
 
+#: <<'#COMMENT_INTERFACE_FOR_INPUT'
+    #Run CMake for Interface_For_Input
+  	printf "%b" "\nRunning CMake for Interface_For_Input...\n"
+  	cd "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Interface_For_Input" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
+  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Interface_For_Input/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+#COMMENT_INTERFACE_FOR_INPUT
+
+
 : <<'#COMMENT_PARSER'
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
@@ -541,33 +549,20 @@ function Run_CMake() {
 : <<'#COMMENT_WORKER'
      #Run CMake for Worker
      printf "%b" "\nRunning CMake for Worker...\n"
-
      mkdir "${EVOLVIX_BUILD_WORKERS_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Worker build directory ${EVOLVIX_BUILD_WORKERS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
      cd "${EVOLVIX_BUILD_WORKERS_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to cd into ${EVOLVIX_BUILD_WORKERS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
      cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_DIR}/Worker/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_WORKER
 
 
-: <<'#COMMENT_COORDINATOR'
+#: <<'#COMMENT_COORDINATOR'
      #Run CMake for Coordinator
     printf "%b" "\nRunning CMake for Coordinator...\n"
-
     mkdir -p "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator build directory ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
     cd "${EVOLVIX_BUILD_COORDINATOR_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to cd into ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_DIR}/Coordinator/Source" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
-
     cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/"
 #COMMENT_COORDINATOR
-
-#: <<'#COMMENT_INTERFACE_FOR_INPUT'
-    #Run CMake for Interface_For_Input
-  	printf "%b" "\nRunning CMake for Interface_For_Input...\n"
-  	cd "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Interface_For_Input" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
-  	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Interface_For_Input/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 
 	Print_Section_Divider
 }
@@ -686,12 +681,16 @@ function Generate_Evolvix_Cpp_Sources_From_ANTLR() {
         echo -e "Attempting to compile the C++ sources for the ANTLR lexer and parser for the Evolvix grammar.\n"
         echo -e "Using the following ANTLR options:    "${ANTLR_OPTIONS}" \n"
 
-        java -jar "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar" -o "${EVOLVIX_BUILD_LIB_DIR}/Parser"  ${ANTLR_OPTIONS} "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g"
+        local Evolvix_Source_ANTLR_Dir="${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR"
 
-        cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "${EVOLVIX_BUILD_LIB_DIR}/Parser"
+        local Generate_Evolvix_Language_Files="java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${Evolvix_Source_ANTLR_Dir}/Evolvix_Language_Definition_ANTLR.g"
+
+        ${Generate_Evolvix_Language_Files}
+
+        cp "${Evolvix_Source_ANTLR_Dir}/e.txt" "${EVOLVIX_BUILD_LIB_DIR}/Parser/"
 
         echo -e "\n\nIf you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:   \n"
-        echo -e "java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/Evolvix_Language_Definition_ANTLR.g; cp ${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt ${EVOLVIX_BUILD_LIB_DIR}/Parser/\n"
+        echo -e ${Generate_Evolvix_Language_Files}
 
     else
         printf "%b" "java was not found on this system, skipping building the parser headers"
