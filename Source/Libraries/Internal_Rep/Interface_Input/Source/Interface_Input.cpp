@@ -1,12 +1,12 @@
 /// 
-///  @file  Interface_For_Input_Tests---.cpp
+///  @file  Interface_Input.cpp
 ///  
-///  Licensing of this file is governed by the Evolvix Contributors License Agreement
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
 /// 
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
-///
+///  
 ///  Copyright (c) 6/29/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
@@ -39,24 +39,19 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#define BOOST_TEST_MODULE "Interface_For_Input_Tests"
+#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
 
-#include "boost/test/unit_test.hpp"
-
-#include "Evolvix_Protobuf_Full.pb.h"
-#include "Evolvix_Headers/Internal_Rep/Interface_For_Input/Interface_For_Input.hpp"
-//include output interface
-
+namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
-struct Create_Quest {
-    EPB::Quest myQuest;
-};
+EIR::Interface_Input::Interface_Input() {}
 
-BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Create_Quest)
-
-BOOST_AUTO_TEST_CASE(my_test) {
-    
+EIR::Interface_Input::Interface_Input(const EPB::Quest* const Internal_Rep_ptr_vpar) {
+    Internal_Rep = *Internal_Rep_ptr_vpar;
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID() {
+    //add action to protobuf internal_rep
+    
+    return Next_Action_ID++;
+}

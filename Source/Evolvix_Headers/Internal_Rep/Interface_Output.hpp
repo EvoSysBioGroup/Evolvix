@@ -1,5 +1,5 @@
 ///
-///  @file  InternalRep::Interface::Interface.hpp
+///  @file  InternalRep::Interface_Output::Interface_Output.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -38,7 +38,7 @@
 ///
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///  
-///  @brief   The interface between the Internal Representation and ModelAnalyzers.
+///  @brief   The Interface_Output between the Internal Representation and ModelAnalyzers.
 ///  
 ///  @details The complete set of functions that queries the Internal Representation to construct what ModelAnalyzers need to do.
 ///           No object orientation for now.
@@ -49,8 +49,8 @@
 ///  
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-#ifndef INTERFACE_H
-#define	INTERFACE_H
+#ifndef Interface_Tests_Interface_Output_hpp
+#define Interface_Tests_Interface_Output_hpp
 
 #include <string>
 #include <vector>
@@ -60,9 +60,6 @@
 #include "Evolvix_ProtoBuf_Full.pb.h"
 #include "Evolvix_ProtoBuf_General.pb.h"
 #include "Evolvix_ProtoBuf_Special.pb.h"
-
-#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
 #include "Evolvix_Headers/Types.hpp"
 
 namespace Evolvix {
@@ -74,7 +71,7 @@ namespace Evolvix {
 ///  @details   <#ToDo_detailed_description#>
 ///
 ///  @param     Task_ID uniquely defines the Task in the Workunit that
-///             defines the context for all other queries to the Interface.
+///             defines the context for all other queries to the Interface_Output.
 ///
 ///  @return    Item_ID that is basically a Amounter giving an upper
 ///             limit for how many XXX items exist in this collection;
@@ -85,15 +82,13 @@ namespace Evolvix {
 ///  @sa        Get_EIR__XXX__YYY
 ///
 //   Item_ID         Get_EIR__XXX__ID_Maximal ( Task_ID );
-        class Interface {
+        class Interface_Output {
         public:
-            Protobuf::Quest ProtoQuest;
-            Mock_Internal_Rep* MA;
-            Interface();
-            virtual ~Interface();
+            Interface_Output();
+            Interface_Output(const Protobuf::Quest* const);
+            virtual ~Interface_Output();
 
-                Task_ID Current_Task;
-                void Link(Mock_Internal_Rep &Mock_rpar, std::string FileName);
+            Task_ID Current_Task;
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             
@@ -196,11 +191,11 @@ namespace Evolvix {
             //    
 
         private:
-            
+            Protobuf::Quest Internal_Rep;
         };
 }}
 
 
-#endif	/* INTERFACE_H */
+#endif	/* Interface_Tests_Interface_Output_hpp */
 
 

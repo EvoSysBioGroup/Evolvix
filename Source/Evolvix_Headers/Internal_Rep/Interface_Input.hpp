@@ -1,5 +1,5 @@
 /// 
-///  @file  Interface_For_Input.cpp
+///  @file  Interfacer_Input.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -32,11 +32,67 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      none
-///  @bug       none
+///  @todo      <#ToDo_here#>
+///  @bug       <#ToDo_here#>
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     none
-///  @details   none
+///  @brief     
+///  @details   <#ToDo_detailed_description#><#ToDo_brief_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Internal_Rep/Interface_For_Input/Interface_For_Input.hpp"
+#ifndef Interface_Tests_Interface_Input_hpp
+#define Interface_Tests_Interface_Input_hpp
+
+#include "Evolvix_Protobuf_Full.pb.h"
+#include "Evolvix_Headers/Types.hpp"
+
+namespace Evolvix {
+namespace Internal_Rep {
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief   Interface between the Parser and Internal_Rep.
+    ///  @details The Parser can use it to add Parts, Actions, rates, etc. to the Internal_Rep.
+    ////////////////////////////////////////////////////////////////////////////////
+    class Interface_Input {
+    public:
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Default constructor.
+        ///
+        Interface_Input();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Nondefault constructor.
+        ///  @details   <#ToDo_detailed_description#>
+        ///  @param     Quest* which points to a protocol buffer representation of a Quest
+        ///
+        Interface_Input(const Protobuf::Quest* const);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @details   If the Part does not already exist in the Internal_Rep, then the Part is created.
+        ///  @param     std::string which is the Part's UserName.
+        ///  @return    Part_ID of the Part corresponding to the User Name parameter.
+        ///
+        Part_ID Get_Part_ID(const std::string&);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @details   Always creates a new action in the Internal_Rep
+        ///  @param     std::string which is the Action's UserName.
+        ///  @return    Action_ID of the Action corresponding to the UserName parameter.
+        ///
+        Action_ID Get_Action_ID();
+        
+        void Add_Rate();
+        void Add_TimeSeries();
+        void Add_Simulation();
+        
+    private:
+        Protobuf::Quest Internal_Rep;
+        
+        Action_ID Next_Action_ID = 0;
+    };
+
+    
+    
+}}
+
+
+
+#endif

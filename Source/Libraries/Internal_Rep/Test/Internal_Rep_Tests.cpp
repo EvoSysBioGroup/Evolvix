@@ -1,12 +1,12 @@
 /// 
-///  @file  Interface_For_Input.hpp
+///  @file  Interface_For_Input_Tests---.cpp
 ///  
-///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
 /// 
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
-///  
+///
 ///  Copyright (c) 6/29/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
@@ -32,42 +32,45 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     
-///  @details   <#ToDo_detailed_description#><#ToDo_brief_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Interface_For_Input_Tests_Interface_For_Input_hpp
-#define Interface_For_Input_Tests_Interface_For_Input_hpp
+#define BOOST_TEST_MODULE "Interface_For_Input_Tests"
+
+#include "boost/test/unit_test.hpp"
 
 #include "Evolvix_Protobuf_Full.pb.h"
-#include "Evolvix_Headers/Types.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
 
-namespace Evolvix {
-namespace Internal_Rep {
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief   <#ToDo_brief_description#>
-    ///  @details <#ToDo_detailed_description#>
-    ///  @sa      <#ToDo_see_also_name#>
-    ////////////////////////////////////////////////////////////////////////////////
-    class Interface_For_Input {
-    public:
-        Part_ID Add_Part(const std::string&);
-        Action_ID Add_Action();
-        void Add_Rate();
-        void Add_TimeSeries();
-        void Add_Simulation();
-        
-    private:
-        
-    };
+namespace EPB = Evolvix::Internal_Rep::Protobuf;
+namespace EIR = Evolvix::Internal_Rep;
 
-    
-    
-}}
+struct Create_Quest {
+    EPB::Quest myQuest;
+    EIR::Interface_Input Interface_In;
+    EIR::Interface_Output Interface_Out;
+};
 
+BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Create_Quest)
 
+BOOST_AUTO_TEST_CASE(Add_New_Actions) {
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
+}
 
-#endif
+//BOOST_AUTO_TEST_CASE(Retrieve_New_Actions) {
+//    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
+//    Evolvix::Action_ID Number_Of_Actions = Interface_Out.Get_EIR__Action__ID_Maximal();
+//    BOOST_CHECK_EQUAL(Number_Of_Actions,1);
+//    
+////    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
+////    Largest_Action_ID = Interface_Out.Get_EIR__Action__ID_Maximal();
+////    BOOST_CHECK_EQUAL(Number_Of_Actions,2);
+//}
+
+BOOST_AUTO_TEST_SUITE_END()
