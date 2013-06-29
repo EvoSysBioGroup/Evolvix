@@ -29,9 +29,9 @@
 package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
-import "Evolvix_ProtoBuf_Basic.proto";
-import "Evolvix_ProtoBuf_General.proto";
-import "Evolvix_ProtoBuf_Special.proto";
+import "Evolvix_Protobuf_Basic.proto";
+import "Evolvix_Protobuf_General.proto";
+import "Evolvix_Protobuf_Special.proto";
  
 
 //////////////////////////  Protobuf defs of Quest and all Categories  /////////////////// 

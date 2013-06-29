@@ -24,8 +24,8 @@
 package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
-import "Evolvix_ProtoBuf_Basic.proto";
-import "Evolvix_ProtoBuf_General.proto";
+import "Evolvix_Protobuf_Basic.proto";
+import "Evolvix_Protobuf_General.proto";
 
 
 /////////////////////////// Category specific section composition ////////////////////// 

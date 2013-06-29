@@ -17,6 +17,7 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Source" "${CMAKE_RUNTIME_OUTPUT
 target_link_libraries(SSA_SDM_Tests SSA_SDM_Library)
 
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source/" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Interface/bin")
+
 target_link_libraries(SSA_SDM_Tests Interface_Library)
 
 

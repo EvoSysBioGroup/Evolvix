@@ -47,7 +47,7 @@ struct DAE_Fixture {
         
         PartCat_ProtoBuf =  Quest_ProtoBuf.add_part();
         Item_ProtoBuf->set_memo_id(Memo_Name);
-        String_ProtoBuf->set_value(UserIndex_Name);
+        String_ProtoBuf->set_value_current(UserIndex_Name);
         ItemField_ProtoBuf->set_allocated_item_id(Item_ProtoBuf);
         ItemField_ProtoBuf->set_allocated_userindex(String_ProtoBuf);
         ItemIs_ProtoBuf->set_allocated_identity(ItemField_ProtoBuf);
