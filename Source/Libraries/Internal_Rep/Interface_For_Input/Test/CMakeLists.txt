@@ -20,6 +20,5 @@ include_directories("${PROTOBUF_INCLUDE_DIR}")
 find_package(Boost COMPONENTS Unit_Test REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
 
-target_link_libraries(Interface_For_Input_Tests ${Interface_For_Input_Library})
-target_link_libraries(Interface_For_Input_Tests ${BOOST_UNIT_TEST_LIBRARY})
-    
+target_link_libraries(Interface_For_Input_Tests Interface_For_Input_Lib)
+target_link_libraries(Interface_For_Input_Tests ${BOOST_UNIT_TEST_LIB})

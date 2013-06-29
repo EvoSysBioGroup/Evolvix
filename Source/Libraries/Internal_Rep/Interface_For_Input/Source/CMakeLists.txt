@@ -13,7 +13,7 @@ file(GLOB Evolvix_Proto_CC "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/
 source_group("Evolvix_Protobuf\\Headers" FILES ${Evolvix_Proto_Headers})
 source_group("Evolvix_Protobuf\\Source" FILES ${Evolvix_Proto_CC})
 
-add_library(Interface_For_Input_Library STATIC 
+add_library(Interface_For_Input_Lib STATIC 
 	${Interface_For_Input_CPP_Files} 
 	${Interface_For_Input_Headers}
 	${Evolvix_Proto_Headers}
@@ -25,4 +25,12 @@ include_directories("$ENV{EVOLVIX_ROOT_DIR}//Source/Dependencies/Free/ProtocolBu
 
 find_package(Protobuf REQUIRED)
 include_directories("${PROTOBUF_INCLUDE_DIR}")
-target_Link_libraries(Interface_For_Input_Library PROTOBUF_LIBRARY)
+
+find_package(Boost REQUIRED)
+include_directories("${BOOST_INCLUDE_DIR}")
+
+set(Protobuf_Lib_Dir $ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/Protobuf/lib)
+target_link_libraries(Interface_For_Input_Lib
+    "${Protobuf_Lib_Dir}/libprotobuf.a"
+    "${Protobuf_Lib_Dir}/libprotobuf-lite.a"
+    "${Protobuf_Lib_Dir}/libprotoc.a")

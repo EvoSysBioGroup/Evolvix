@@ -538,7 +538,7 @@ function Run_CMake() {
 #COMMENT_TSM
 
 
-#: <<'#COMMENT_WORKER'
+: <<'#COMMENT_WORKER'
      #Run CMake for Worker
      printf "%b" "\nRunning CMake for Worker...\n"
 
