@@ -7,6 +7,7 @@
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
+
 #include <vector>
 #include <string>
 #include <map>
@@ -31,8 +32,9 @@ struct SSA_Fixture {
 };
 
 BOOST_FIXTURE_TEST_SUITE(SSA_SDM_Test_Suite, SSA_Fixture)
-/*
+
 BOOST_AUTO_TEST_CASE(Exp_Pop_Growth) {
+    /*
     NumberOfParts = 1;
     Initial_Amounts.push_back(10);
     Time_Start = 0;
@@ -99,13 +101,14 @@ BOOST_AUTO_TEST_CASE(Exp_Pop_Growth) {
     
     ////////////////////////////////////////////////////////////////////////////////
     
-    InterData.Link(EIR);
+    InterData.Link(EIR, "Prototest");
     Worker_SSA.Initialize(InterData);
     Worker_SSA.Start();
-}*/
-
-BOOST_AUTO_TEST_CASE(Predator_Prey) {
+    */
+}
     /*
+BOOST_AUTO_TEST_CASE(Predator_Prey) {
+
     NumberOfParts = 2;
     Initial_Amounts.push_back(100);
     Initial_Amounts.push_back(15);
@@ -224,8 +227,8 @@ BOOST_AUTO_TEST_CASE(Predator_Prey) {
     InterData.Link(EIR, "ProtoTest");
     Worker_SSA.Initialize(InterData);
     Worker_SSA.Start();
-    */
-}
+     
+}*/
 
 BOOST_AUTO_TEST_SUITE_END()
 

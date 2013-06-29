@@ -35,4 +35,4 @@ include_directories("${BOOST_INCLUDE_DIR}")
 find_package(muParser REQUIRED)
 include_directories(${MUPARSER_INCLUDE_DIR})
 
-target_link_libraries(Worker_Tests ${BOOST_UNIT_TEST_LIBRARY})
+target_link_libraries(Worker_Tests ${BOOST_UNIT_TEST_LIB})

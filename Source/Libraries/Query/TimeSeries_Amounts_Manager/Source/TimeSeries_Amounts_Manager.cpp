@@ -33,7 +33,6 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface &T
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
                     *this)));
-                break;
             } else {
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries),
