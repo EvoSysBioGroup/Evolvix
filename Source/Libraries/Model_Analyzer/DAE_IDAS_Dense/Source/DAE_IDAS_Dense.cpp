@@ -47,7 +47,6 @@ namespace EMA = Evolvix::Model_Analyzer;
 EMA::DAE_IDAS_Dense::DAE_IDAS_Dense() {
     AlgebraicVariables = NULL;
     ida_mem = NULL;
-    Time_Start = 1.0e-10;
 }
 
 EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
@@ -62,8 +61,8 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) 
     AlgebraicVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
     
     RelativeTolerance = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance();
-    Time_Start += Input_rpar.Get_EIR__Time__Simulation_Start();
-    Time_Stop = Input_rpar.Get_EIR__Time__Simulation_Stop();
+    Time_Start = Input_rpar.Get_EIR__Time__Simulation_Start();
+    Time_Stop = Input_rpar.Get_EIR__Time__Simulation_Stop() + RelativeTolerance;
     Step_Size = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize();
 
     
@@ -86,6 +85,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) 
     
     muExpression.resize(muEquations.size());
     Function_Initialization();
+    
     /* Call idaCreate to create the solver memory and specify the
      * Backward Differentiation Formula and the use of a Newton iteration */
     ida_mem = IDACreate();
@@ -100,7 +100,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) 
    
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
-    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance);
+    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance*RelativeTolerance);
     
     /* Call CVDense to specify the CVDENSE dense linear solver */
     ida_status= IDADense(ida_mem, NumberOfParts);
@@ -121,6 +121,7 @@ double EMA::DAE_IDAS_Dense::Get_Part_Amount_PreviousTimeStep(const size_t Part_I
 void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
     TSM_rpar.Model_ref = this;
     Time_Start += Step_Size;
+    Time_Global_Current = 0;
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
         

@@ -686,10 +686,10 @@ message Field_Simulation_Details_DAE_IDAS_dense {
 
     // for example Initial Stepsize can look like this:
 		optional    Number_Source       InitialStepsize_Source                   = 1 ;
-		optional    double              InitialStepsize                          = 2 [ default = 1 ] ;
+		optional    double              InitialStepsize                          = 2 ;
 		
         optional    Number_Source       RelativeTolerance_Source                 = 3 ;
-		optional    double              RelativeTolerance                        = 5 [ default = 1.0e-4 ];
+		optional    double              RelativeTolerance                        = 5 [ default = 1.0e-10 ];
 		
 		
 		// TODO: the following hack will not stay here. These equations will get their proper worthy place in Evolvix...
