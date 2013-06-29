@@ -96,6 +96,7 @@ namespace Evolvix {
             /// Get all WorkUnit_Task that need to be done
             /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
             ///
+            void                Link(std::string);
             void                Set_EIR__Task__Task_ID( const Task_ID );
             Item_ID             Get_EIR__Task__ID_Maximal () const;
             bool                Get_EIR__Task__Exists ( const Task_ID ) const;

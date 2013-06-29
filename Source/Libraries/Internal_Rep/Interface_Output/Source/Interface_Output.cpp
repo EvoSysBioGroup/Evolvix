@@ -60,15 +60,15 @@ void EIR::Interface_Output::Set_EIR__Task__Task_ID(const Task_ID New_Task) {
 }
 
 Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Task__ID_Maximal () const {
-
+    return -1;
 }
 
 bool EIR::Interface_Output::Get_EIR__Task__Exists ( const Task_ID ) const {
-
+    return -1;
 }
 
 int EIR::Interface_Output::Get_EIR__Task__Model_Analyzer_ID () const {
-
+    return -1;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -89,7 +89,7 @@ const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Part__ID_Maximal ( ) cons
     return Internal_Rep_ptr->part_size();
 }
 const bool EIR::Interface_Output::Get_EIR__Part__Exists (Part_ID ID_vpar ) const{
- //   return Internal_Rep_ptr->part(ID_vpar).IsInitialized();
+    return Internal_Rep_ptr->part(ID_vpar).IsInitialized();
     return true;
 }
 const std::string EIR::Interface_Output::Get_EIR__Part__Memo_ID ( Part_ID ID_vpar ) const{
@@ -105,8 +105,7 @@ const double EIR::Interface_Output::Get_EIR__Part__Amount_Initial ( Part_ID ID_v
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense Required Inputs
 const bool EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Exists () const{
-//    return Internal_Rep_ptr->simulation(Current_Task).specific().IsInitialized();
-    return true;
+    return Internal_Rep_ptr->simulation(Current_Task).specific().IsInitialized();
 }
 const double EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const{
     return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().initialstepsize();
@@ -116,6 +115,7 @@ const double EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Param
 }
 const double EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (Part_ID ID_vpar) const{
 //    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().absolutetolerance(ID_vpar);
+    return -1;
 }
 const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__DAE_Equation__ID_Maximal () const{
     return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().dae_equation_muparserstring_size();
@@ -132,63 +132,76 @@ const std::string EIR::Interface_Output::Get_EIR__DAE_Equation__MuParserString( 
 ////////////////////////////////////////////////////////////////////////////////
 /// Get a list of all Timeseries for this Task_ID
 ///
+
 const Evolvix::TimeSeries_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ID_Maximal ( ) const{
    // return Internal_Rep_ptr->timeseries_size();
-
+    return -1;
 }
+
 const Evolvix::Part_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Part_ID( TimeSeries_ID ID_vpar) const{
-  //  return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().current_id();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().current_id();
 
 }
+
 const std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID ID_vpar) const{
- //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().memo_id();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().memo_id();
+    return "";
 
 }
+
 const bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ID_vpar ) const{
     return true;
 }
+
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Time_Start ( TimeSeries_ID ID_vpar ) const{
- //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().starttime();
-
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().starttime();
 }
+
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Time_Stop ( TimeSeries_ID ID_vpar ) const{
- //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().stoptime();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().stoptime();
 
 }
+
 const bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__TS_type ( TimeSeries_ID ID_vpar) const{
- //  return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().timeseries_type();
-    return false;
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().timeseries_type();
 }
+
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( TimeSeries_ID ID_vpar) const{
- //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().reportingtime_interval();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().reportingtime_interval();
 
 }
+
 const std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( TimeSeries_ID ID_vpar ) const{
- //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().record_value_when_crossing_times();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().record_value_when_crossing_times();
 
 }
+
 const std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( TimeSeries_ID ID_vpar ) const{
- //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().record_time_when_crossing_amounts();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().record_time_when_crossing_amounts();
 
 }
+
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( TimeSeries_ID ID_vpar ) const{
-  //  return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().lowerlimit();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().lowerlimit();
 
 }
+
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( TimeSeries_ID ID_vpar ) const{
- //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().upperlimit();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().upperlimit();
 
 }
+
 const size_t EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure ( TimeSeries_ID ID_vpar ) const{
  //   return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracy().error_computationmethod_id();
-
+    return 0;
 }
+
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1 ( TimeSeries_ID ID_vpar ) const{
-//    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracy().error_tolerance();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracymethod();
 
 }
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2 ( TimeSeries_ID ID_vpar ) const{
-//    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracy().error_tolerance_2();
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracy_2();
 
 }
 ////////////////////////////////////////////////////////////////////////////////
@@ -209,22 +222,23 @@ const bool EIR::Interface_Output::Get_EIR__Action__Exists ( Action_ID Action_ID_
     return true;
 }
 const std::string EIR::Interface_Output::Get_EIR__Action__PropensityFunction_MuParserString( Action_ID Action_ID_vpar ) const{
-
+    return "";
 }
 const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__ID(Action_ID Action_ID_vpar) const{
-
+    std::vector<Evolvix::Part_ID> temp;
+    return temp;
 }
 const bool EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__Exists( Action_ID Action_ID_vpar) const{
      return true;
 }
 const Evolvix::Part_ID EIR::Interface_Output::Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID Action_ID_vpar) const{
-
+    return -1;
 }
 const bool EIR::Interface_Output::Get_EIR__Action__Affects_Part__Exists(Action_ID Action_ID_vpar) const{
      return true;
 }
 const double EIR::Interface_Output::Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID Action_ID_vpar, Part_ID Part_ID_vpar) const{
-
+    return -1;
 }
 ////////////////////////////////////////////////////////////////////////////////
 
