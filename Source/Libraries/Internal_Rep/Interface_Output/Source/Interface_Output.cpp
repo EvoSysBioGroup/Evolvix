@@ -156,10 +156,6 @@ const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Time_Stop
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().stoptime();
     
 }
-const bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__TS_type ( TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().timeseries_type();
-    
-}
 const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( TimeSeries_ID ID_vpar) const{
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().reportingtime_interval();
     

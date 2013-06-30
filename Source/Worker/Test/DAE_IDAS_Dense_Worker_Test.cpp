@@ -32,34 +32,35 @@ struct DAE_Fixture {
     Part_Category* PartCat_ProtoBuf;
     TimeSeries_Category* TSCat_ProtoBuf;
     
-    void AddNewPartToProto(double Init_Value, std::string Memo_Name, std::string UserIndex_Name){        
-        Item_Sections *ItemSec_ProtoBuf = new Item_Sections ;
-        Item_Is_Section_Fields *ItemIs_ProtoBuf = new Item_Is_Section_Fields ;
-        Field_Identity_of_Item *ItemField_ProtoBuf = new Field_Identity_of_Item ;
+    void AddNewPartToProto(double Init_Value, std::string Memo_Name, std::string UserIndex_Name){
+
         Item_ID_Core *Item_ProtoBuf = new Item_ID_Core;
         String_Source *String_ProtoBuf = new String_Source;
-        
-        Part_Sections *PartSec_ProtoBuf = new Part_Sections ;
-        Part_Does_Section_Fields *PartDoes_ProtoBuf = new Part_Does_Section_Fields ;
         Field_Part_Population *Part_ProtoBuf = new Field_Part_Population;
         
+        
         PartCat_ProtoBuf =  Quest_ProtoBuf.add_part();
+        
         Item_ProtoBuf->set_memo_id(Memo_Name);
         Item_ProtoBuf->set_current_id(Quest_ProtoBuf.part_size()-1);
-        ItemField_ProtoBuf->set_allocated_item_id(Item_ProtoBuf);
+        
+        Quest_ProtoBuf.mutable_part(Quest_ProtoBuf.part_size()-1)->
+        mutable_general()->mutable_is()->mutable_identity()->
+        set_allocated_item_id(Item_ProtoBuf);
+        
         
         String_ProtoBuf->set_value_current(UserIndex_Name);
-        ItemField_ProtoBuf->set_allocated_userindex(String_ProtoBuf);
         
+        Quest_ProtoBuf.mutable_part(Quest_ProtoBuf.part_size()-1)->
+        mutable_general()->mutable_is()->mutable_identity()->
+        set_allocated_userindex(String_ProtoBuf);
         
-        ItemIs_ProtoBuf->set_allocated_identity(ItemField_ProtoBuf);
-        ItemSec_ProtoBuf->set_allocated_is(ItemIs_ProtoBuf);
-        PartCat_ProtoBuf->set_allocated_general(ItemSec_ProtoBuf);
-
         Part_ProtoBuf->set_amount_initial_population(Init_Value);
-        PartDoes_ProtoBuf->set_allocated_population(Part_ProtoBuf);
-        PartSec_ProtoBuf->set_allocated_does(PartDoes_ProtoBuf);
-        PartCat_ProtoBuf->set_allocated_specific(PartSec_ProtoBuf);
+        
+        Quest_ProtoBuf.mutable_part(Quest_ProtoBuf.part_size()-1)->
+        mutable_specific()->mutable_does()->
+        set_allocated_population(Part_ProtoBuf);
+    
 
     }
     
@@ -69,8 +70,6 @@ struct DAE_Fixture {
     
     void AddNewTimeSeriesToProto(
                                   Evolvix::Part_ID Observed_Part,   // Part_ID
-                                 
-                                  bool TS_Type,                     // TS_type False :No_AmountLimits True:Amount_Limits [ DEFAULT = 0 ];
                                   
                                   double StartTime,                 // Time_Start
                                   
@@ -97,24 +96,22 @@ struct DAE_Fixture {
                                   std::string Filename )              // File_Name  [ DEFAULT empty ]
     {
 
-        Item_Sections *ItemSec_ProtoBuf = new Item_Sections ;
-        Item_Is_Section_Fields *ItemIs_ProtoBuf = new Item_Is_Section_Fields ;
-        Field_Identity_of_Item *ItemField_ProtoBuf = new Field_Identity_of_Item ;
+
         Item_ID_Core *Item_ProtoBuf = new Item_ID_Core;
-        
-        TimeSeries_Sections *TSSec_ProtoBuf = new TimeSeries_Sections ;
-        TimeSeries_Does_Section_Fields *TSDoes_ProtoBuf = new TimeSeries_Does_Section_Fields ;
         Field_TimeSeries_Amount_Details *TS_ProtoBuf = new Field_TimeSeries_Amount_Details;
         
+        
         TSCat_ProtoBuf =  Quest_ProtoBuf.add_timeseries();
+        
+        
         Item_ProtoBuf->set_current_id(Quest_ProtoBuf.timeseries_size()-1);
-        ItemField_ProtoBuf->set_allocated_item_id(Item_ProtoBuf);
-        ItemIs_ProtoBuf->set_allocated_identity(ItemField_ProtoBuf);
-        ItemSec_ProtoBuf->set_allocated_is(ItemIs_ProtoBuf);
-        TSCat_ProtoBuf->set_allocated_general(ItemSec_ProtoBuf);
+       
+        Quest_ProtoBuf.mutable_timeseries(Quest_ProtoBuf.timeseries_size()-1)
+        ->mutable_general()->mutable_is()->mutable_identity()
+        ->set_allocated_item_id(Item_ProtoBuf);
+        
         
         TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Observed_Part);
-        TS_ProtoBuf->set_timeseries_type(TS_Type);
         TS_ProtoBuf->set_starttime(StartTime);
         TS_ProtoBuf->set_stoptime(StopTime);
         TS_ProtoBuf->set_lowerlimit(LowerLimit);
@@ -123,11 +120,10 @@ struct DAE_Fixture {
         TS_ProtoBuf->set_record_value_when_crossing_times(Crossing_Times);
         TS_ProtoBuf->set_record_time_when_crossing_amounts(Crossing_Amounts);
         TS_ProtoBuf->set_file_name(Filename);
-
-        TSDoes_ProtoBuf->set_allocated_amount_details(TS_ProtoBuf);
-        TSSec_ProtoBuf->set_allocated_does(TSDoes_ProtoBuf);
-        TSCat_ProtoBuf->set_allocated_specific(TSSec_ProtoBuf);
         
+        Quest_ProtoBuf.mutable_timeseries(Quest_ProtoBuf.timeseries_size()-1)
+        ->mutable_specific()->mutable_does()
+        ->set_allocated_amount_details(TS_ProtoBuf);
     }
     
     void AddSimulator_DAE(
@@ -138,27 +134,39 @@ struct DAE_Fixture {
                          std::vector<std::string> muEquations
                          )
     {
-        Simulation_Sections *SimSec_ProtoBuf =  new Simulation_Sections ;
+        
         Simulation_Is_Section_Fields *SimIs_ProtoBuf = new Simulation_Is_Section_Fields ;
         Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new Simulation_Does_Section_Fields;
         Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new Field_Simulation_Details_DAE_IDAS_dense;
+        Item_ID_Core *Item_ProtoBuf = new Item_ID_Core;
         
         SimCat_ProtoBuf =  Quest_ProtoBuf.add_simulation();
         
+        Item_ProtoBuf->set_current_id(Quest_ProtoBuf.simulation_size()-1);
+        Quest_ProtoBuf.mutable_simulation(Quest_ProtoBuf.simulation_size()-1)
+        ->mutable_general()->mutable_is()->mutable_identity()
+        ->set_allocated_item_id(Item_ProtoBuf);
+        
         SimDoes_ProtoBuf->set_time_start(Time_Start);
         SimDoes_ProtoBuf->set_time_stop(Time_Stop);
+        Quest_ProtoBuf.mutable_simulation(Quest_ProtoBuf.simulation_size()-1)
+        ->mutable_specific()
+        ->set_allocated_does(SimDoes_ProtoBuf);
+        
+        
+        SimIs_ProtoBuf->set_simulation_type(1);
+        Quest_ProtoBuf.mutable_simulation(Quest_ProtoBuf.simulation_size()-1)
+        ->mutable_specific()
+        ->set_allocated_is(SimIs_ProtoBuf);
         
         DAE_IDAS_ProtoBuf->set_initialstepsize(InitialStepsize);
         DAE_IDAS_ProtoBuf->set_relativetolerance(Relative_Tolerance);
+        for (int i = 0; i < muEquations.size(); i++){DAE_IDAS_ProtoBuf->add_dae_equation_muparserstring(muEquations[i].c_str());}
         
-        for (int i = 0; i < muEquations.size(); i++){
-            DAE_IDAS_ProtoBuf->add_dae_equation_muparserstring(muEquations[i].c_str());
-        }
-        
-        SimIs_ProtoBuf->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
-        SimSec_ProtoBuf->set_allocated_is(SimIs_ProtoBuf);
-        SimSec_ProtoBuf->set_allocated_does(SimDoes_ProtoBuf);
-        SimCat_ProtoBuf->set_allocated_specific(SimSec_ProtoBuf);
+        Quest_ProtoBuf.mutable_simulation(Quest_ProtoBuf.simulation_size()-1)
+        ->mutable_specific()
+        ->mutable_is()
+        ->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
         
     }
 
@@ -198,8 +206,6 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     AddNewTimeSeriesToProto(
                           0,          // Part_ID
                           
-                          0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
-                          
                           0,          // Time_Start
                           
                           50,         // EndTime
@@ -227,8 +233,6 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     
     AddNewTimeSeriesToProto(
                             1,          // Part_ID
-                            
-                            0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
                             
                             0,          // Time_Start
                             

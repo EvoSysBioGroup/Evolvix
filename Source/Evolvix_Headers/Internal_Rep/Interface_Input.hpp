@@ -45,7 +45,10 @@
 #include "Evolvix_Protobuf_Full.pb.h"
 #include "Evolvix_Headers/Types.hpp"
 
+#include <boost/lexical_cast.hpp>
+
 namespace Evolvix {
+
 namespace Internal_Rep {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Interface between the Parser and Internal_Rep.
@@ -86,18 +89,62 @@ namespace Internal_Rep {
         void Add_Affected_Part(const Action_ID, const Part_ID);
         
         void Add_Rate();
-        void Add_TimeSeries();
-        void Add_Simulation();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @details   Adds a TimeSeries to Internal_Rep
+        ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+        ///  @return    TimeSeries_ID      
+        ///
+        TimeSeries_ID Add_TimeSeries(
+             const std::string& Observed_Part,              // Part_ID
+             const std::string& StartTime,                  // Time_Start
+             const std::string& StopTime,                   // EndTime
+             const std::string& LowerLimit,                 // LowerLimit_Value
+             const std::string& UpperLimit,                 // UpperLimit_Value
+             const std::string& Error_ComputationMethod_ID, // ChangesExceeding_Measure [ DEFAULT = 0 ]
+             const std::string& ErrorTolerance,             // ChangesExceeding Limit_1 [ DEFAULT = 0 ]
+             const std::string& ErrorTolerance_2,           // ChangesExceeding Limit_2 [ DEFAULT = 0 ]
+             const std::string& ReportingTime_Interval,     // ReportingTime_Interval [ DEFAULT = 0 ]
+             const std::string& Crossing_Times,             // Record_Amounts_When_Crossing_Times [ DEFAULT empty ]
+             const std::string& Crossing_Amounts,           // Record_Times_When_Crossing_values [ DEFAULT empty ]
+             const std::string& Filename ) ;
+                
+        Simulation_ID Add_SimulationDAE(
+            const std::string& Relative_Tolerance,
+            const std::string& Time_Start,
+            const std::string& Time_Stop,
+            const std::string& InitialStepsize,
+            const std::vector<std::string>& muEquations);
+        
+        Part_ID Add_Part(
+            const std::string& Init_Value,
+            const std::string& Memo_Name,
+            const std::string& UserIndex_Name);
         
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
         
         Action_ID Next_Action_ID = 0;
+        
+        bool            to_bool(const std::string& str){ return boost::lexical_cast<bool>(str);}
+        double          to_double(const std::string& str){ return boost::lexical_cast<double>(str);}
+        long double     to_longdouble(const std::string& str){ return boost::lexical_cast<long double>(str);}
+        float           to_float(const std::string& str){ return boost::lexical_cast<float>(str);}
+        
+        int32           to_int32(const std::string& str){ return boost::lexical_cast<int32>(str);}
+        int64           to_int64(const std::string& str){ return boost::lexical_cast<int64>(str);}
+        uint32          to_uint32(const std::string& str){ return boost::lexical_cast<uint32>(str);}
+        uint64          to_uint64(const std::string& str){ return boost::lexical_cast<uint32>(str);}
+        
+        Part_ID         to_Part_ID(const std::string& str){ return boost::lexical_cast<Part_ID>(str);}
+        TimeSeries_ID   to_TimeSeries_ID(const std::string& str){ return boost::lexical_cast<TimeSeries_ID>(str);}
+        Action_ID       to_Action_ID(const std::string& str){ return boost::lexical_cast<Action_ID>(str);}
+        Simulation_ID   to_Simulation_ID(const std::string& str){ return boost::lexical_cast<Simulation_ID>(str);}
+        
     };
 
-    
-    
 }}
+
 
 
 

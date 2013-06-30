@@ -11,6 +11,7 @@ add_executable(Internal_Rep_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Internal_Rep_Test
 
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Input/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Input/bin")
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Output/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
+add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf") 
 
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")

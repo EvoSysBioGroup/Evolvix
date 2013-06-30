@@ -18,10 +18,12 @@ EQ::TimeSeries_Amounts_Manager::~TimeSeries_Amounts_Manager() {
 
 void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Output &TS_rpar) {
 
+
     
     for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
         if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__Exists ( Current_TimeSeries )){
-            if (!TS_rpar.Get_EIR__TimeSeriesAmountsManager__TS_type(Current_TimeSeries)){
+            if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) ==
+               TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries)){
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries),
                     Current_TimeSeries,
