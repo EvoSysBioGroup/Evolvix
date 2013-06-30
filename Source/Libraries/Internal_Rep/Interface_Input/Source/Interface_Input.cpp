@@ -47,25 +47,31 @@ namespace EPB = Evolvix::Internal_Rep::Protobuf;
 EIR::Interface_Input::Interface_Input() : Internal_Rep_ptr(NULL) {}
 
 EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
-Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
 
-Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID() {
-    Internal_Rep_ptr->add_action();
-    return Next_Action_ID++;
-}
-
-void EIR::Interface_Input::Add_Affected_Part(const Action_ID Action_ID_vpar, const Part_ID Part_ID_vpar) {
-    
-    EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Consumed_ptr
-        =  
+Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namespace_ID_vpar,
+                                                   const std::string& Part_Name_rpar,
+                                                   Evolvix::Item_ID User_Part_Index_vpar,
+                                                   const std::string& SubCat_Name_rpar,
+                                                   Evolvix::Item_ID SubCat_ID_vpar)
+{
+    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) {
+        Evolvix::Part_ID ID = Next_Part_ID++;
+        Part_Name_To_ID_Map[Part_Name_rpar] = ID;
+        
+        Internal_Rep_ptr->add_part();
+        
         Internal_Rep_ptr->
-        mutable_action(Action_ID_vpar)->
-        mutable_specific()->
-        mutable_does()->
-        mutable_parttransformation_exponentialwaitingtime_forward()->
-        add_part_consumed();
-    
-    Part_Consumed_ptr->mutable_part_id()->set_final_id(Part_ID_vpar);
+        mutable_part(ID)->
+        mutable_general()->
+        mutable_is()->
+        mutable_identity()->
+        mutable_item_id()->
+        set_final_id(ID);
+        
+        return ID;
+    }
+    return Part_Name_To_ID_Map[Part_Name_rpar];
 }
 
 Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(){
@@ -141,6 +147,71 @@ void EIR::Interface_Input::Add_Part_Details(
     mutable_specific()->mutable_does()->mutable_population()
     ->set_amount_initial_population(to_double(Init_Value));
     
+=======
+
+Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespace_ID_vpar,
+                                                       const std::string& Action_Name_rpar,
+                                                       Evolvix::Item_ID User_Index_vpar,
+                                                       const std::string& SubCat_Name_rpar,
+                                                       Evolvix::Item_ID SubCat_ID_vpar)
+{
+    Evolvix::Action_ID ID = Next_Action_ID++;
+    
+    Internal_Rep_ptr->add_action();
+    
+    Internal_Rep_ptr->
+    mutable_action(ID)->
+    mutable_general()->
+    mutable_is()->
+    mutable_identity()->
+    mutable_item_id()->
+    set_final_id(ID);
+    
+    return ID;
+}
+
+void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namespace_ID_vpar,
+                                                   const Evolvix::Action_ID Action_ID_vpar,
+                                                   const std::string& Part_Name_rpar,
+                                                   const double Sign_vpar,
+                                                   const double Amount_vpar,
+                                                   const double Amount_For_Propensity_vpar,
+                                                   const std::string& Interaction_rpar)
+{
+    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
+    
+    
+    EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
+        =  
+        Internal_Rep_ptr->
+        mutable_action(Action_ID_vpar)->
+        mutable_specific()->
+        mutable_does()->
+        mutable_parttransformation_exponentialwaitingtime_forward();
+    
+    if(Interaction_rpar == "Consumed") {
+        EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
+        Part_Affected_ptr = Transformation_ptr->add_part_consumed();
+        Part_Affected_ptr->mutable_part_id()->set_final_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
+        Part_Affected_ptr->set_change_sign(Sign_vpar);
+    }
+    else if(Interaction_rpar == "Produced") {
+        EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
+        Part_Affected_ptr = Transformation_ptr->add_part_produced();
+        Part_Affected_ptr->mutable_part_id()->set_final_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
+        Part_Affected_ptr->set_change_sign(Sign_vpar);
+    }
+    else if(Interaction_rpar == "Modifying") {
+        EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying* Part_Modifying_ptr;
+        Part_Modifying_ptr = Transformation_ptr->add_part_ratemodifying();
+        Part_Modifying_ptr->mutable_part_id()->set_final_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+    }
+    else {
+       throw "Added an invalid type of part transformation"; 
+    }
+>>>>>>> 3d7ace423fee330878eb13dfaf203c3e8af6f769
 }
 
 void EIR::Interface_Input::Add_TimeSeries_Details(

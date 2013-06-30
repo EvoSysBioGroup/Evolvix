@@ -46,6 +46,7 @@
 #include "Evolvix_Headers/Types.hpp"
 
 #include <boost/lexical_cast.hpp>
+#include <boost/unordered_map.hpp>
 
 namespace Evolvix {
 
@@ -72,14 +73,26 @@ namespace Internal_Rep {
         ///  @param     std::string which is the Part's UserName.
         ///  @return    Part_ID of the Part corresponding to the User Name parameter.
         ///
+<<<<<<< HEAD
         Part_ID Get_Part_ID();
+=======
+        Part_ID Get_Part_ID(const Evolvix::Item_ID,
+                            const std::string&,
+                            const Evolvix::Item_ID,
+                            const std::string&,
+                            const Evolvix::Item_ID);
+>>>>>>> 3d7ace423fee330878eb13dfaf203c3e8af6f769
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Always creates a new action in the Internal_Rep.
         ///  @param     std::string which is the Action's UserName.
         ///  @return    Action_ID of the Action corresponding to the UserName parameter.
         ///
-        Action_ID Get_Action_ID();
+        Action_ID Get_Action_ID(const Evolvix::Item_ID,
+                                const std::string&,
+                                const Evolvix::Item_ID,
+                                const std::string&,
+                                const Evolvix::Item_ID);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Always creates a new action in the Internal_Rep.
@@ -101,7 +114,13 @@ namespace Internal_Rep {
         ///  @param     Action_ID
         ///  @param     Part_ID
         ///
-        void Add_Affected_Part(const Action_ID, const Part_ID);
+        void Add_Part_Transformation(const Evolvix::Item_ID,
+                               const Evolvix::Action_ID,
+                               const std::string&,
+                               const double,
+                               const double,
+                               const double,
+                               const std::string&);
         
         void Add_Rate();
         
@@ -144,6 +163,8 @@ namespace Internal_Rep {
         
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
+        
+        boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
         
         Action_ID Next_Action_ID = 0;
         

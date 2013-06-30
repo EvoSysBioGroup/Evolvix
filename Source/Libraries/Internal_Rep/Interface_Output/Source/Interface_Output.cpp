@@ -90,7 +90,14 @@ const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Part__ID_Maximal ( ) cons
     return Internal_Rep_ptr->part_size();
 }
 const bool EIR::Interface_Output::Get_EIR__Part__Exists (Part_ID ID_vpar ) const{
-    return true;
+    return
+    Internal_Rep_ptr->
+    part(ID_vpar).
+    general().
+    is().
+    identity().
+    item_id().
+    final_id() == ID_vpar;
 }
 const std::string EIR::Interface_Output::Get_EIR__Part__Memo_ID ( Part_ID ID_vpar ) const{
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().item_id().memo_id();
@@ -206,7 +213,16 @@ const Evolvix::Action_ID EIR::Interface_Output::Get_EIR__Action__ID_Maximal ( ) 
     return Internal_Rep_ptr->action_size();
 }
 const bool EIR::Interface_Output::Get_EIR__Action__Exists ( Action_ID Action_ID_vpar ) const{
-    return true;
+    ::Evolvix::Internal_Rep::Protobuf::Action_Category myAction = Internal_Rep_ptr->action(Action_ID_vpar);
+    
+    
+    return
+    myAction.
+    general().
+    is().
+    identity().
+    item_id().
+    final_id() == Action_ID_vpar;
 }
 const std::string EIR::Interface_Output::Get_EIR__Action__PropensityFunction_MuParserString( Action_ID Action_ID_vpar ) const{
 
@@ -214,11 +230,20 @@ const std::string EIR::Interface_Output::Get_EIR__Action__PropensityFunction_MuP
 const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__ID(Action_ID Action_ID_vpar) const{
     std::vector<Part_ID> Affected_Parts;
     
+    //add the parts_consumed
     size_t Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed_size();
     for(size_t i = 0; i < Max_Index; i++) {
         Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed(i).part_id().final_id();
         Affected_Parts.push_back(ID);
     }
+    
+    //add the parts_produced
+    Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced_size();
+    for(size_t i = 0; i < Max_Index; i++) {
+        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced(i).part_id().final_id();
+        Affected_Parts.push_back(ID);
+    }
+
     return Affected_Parts;
 }
 const bool EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__Exists( Action_ID Action_ID_vpar) const{
@@ -231,7 +256,41 @@ const bool EIR::Interface_Output::Get_EIR__Action__Affects_Part__Exists(Action_I
      return true;
 }
 const double EIR::Interface_Output::Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID Action_ID_vpar, Part_ID Part_ID_vpar) const{
-
+    std::vector<double> All_Amount_Changes;
+    
+    Protobuf::Field_Action_PartTransformation_ExponentialWaitingTime Transformation_Ref =
+    Internal_Rep_ptr->
+    action(Action_ID_vpar).
+    specific().
+    does().
+    parttransformation_exponentialwaitingtime_forward();
+    
+    //look through the list of parts_consumed for Part_ID_vpar
+    size_t Max_Index = Transformation_Ref.part_consumed_size();
+    for(size_t i = 0; i < Max_Index; i++) {
+        if(Transformation_Ref.part_consumed(i).part_id().final_id() == Part_ID_vpar) {
+            double Change = Transformation_Ref.part_consumed(i).part_amount_change_size_static() *
+                            Transformation_Ref.part_consumed(i).change_sign();
+            All_Amount_Changes.push_back(Change);
+        }
+    }
+    
+    //look through the list of parts_produced for Part_ID_vpar
+    Max_Index = Transformation_Ref.part_produced_size();
+    for(size_t i = 0; i < Max_Index; i++) {
+        if(Transformation_Ref.part_produced(i).part_id().final_id() == Part_ID_vpar) {
+            double Change = Transformation_Ref.part_produced(i).part_amount_change_size_static() *
+                            Transformation_Ref.part_produced(i).change_sign();
+            All_Amount_Changes.push_back(Change);
+        }
+    }
+    
+    double NetChange = 0;
+    std::vector<double>::iterator Amount_it = All_Amount_Changes.begin();
+    for(; Amount_it != All_Amount_Changes.end(); ++Amount_it) {
+        NetChange += *Amount_it;
+    }
+    return NetChange;
 }
 ////////////////////////////////////////////////////////////////////////////////
 

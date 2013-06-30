@@ -55,6 +55,12 @@ struct Internal_Rep_Input_Output {
     EIR::Interface_Input Interface_In;
     EIR::Interface_Output Interface_Out;
     
+    Evolvix::Item_ID NamespaceID = 0;
+    Evolvix::Item_ID UserIndex = 0;
+    std::string SubCatName = "SubCatName";
+    Evolvix::Item_ID SubCatID = 0;
+    double AmountForPropensity = 0;
+    
     Internal_Rep_Input_Output() : Interface_In(&Internal_Rep),
                                   Interface_Out(&Internal_Rep) {}
     
@@ -63,21 +69,49 @@ struct Internal_Rep_Input_Output {
 
 BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Internal_Rep_Input_Output)
 
-BOOST_AUTO_TEST_CASE(Add_New_Actions) {
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),1);
+//does not test to see if I set the UserName correctly
+BOOST_AUTO_TEST_CASE(Add_And_Retrieve_Parts) {
+    //add new Parts
+    Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(),2);
     
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),2);
+    //get IDs of the Parts after they are already inserted into the Internal_Rep
+    BOOST_CHECK_EQUAL(Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID), 0);
+    BOOST_CHECK_EQUAL(Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID), 1);
+    
+    BOOST_CHECK(Interface_Out.Get_EIR__Part__Exists(0));
+    BOOST_CHECK(Interface_Out.Get_EIR__Part__Exists(1));
 }
 
-BOOST_AUTO_TEST_CASE(Add_Affected_Parts) {
+BOOST_AUTO_TEST_CASE(Add_New_Actions) {
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID), 0);
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(NamespaceID, "myAction1", UserIndex, SubCatName, SubCatID), 1);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),2);
+    BOOST_CHECK(Interface_Out.Get_EIR__Action__Exists(0));
+    BOOST_CHECK(Interface_Out.Get_EIR__Action__Exists(1));
+}
+
+BOOST_AUTO_TEST_CASE(Add_Consumed_Produced_Modifying_Parts) {
+    Evolvix::Part_ID ID_A = Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
+    Evolvix::Part_ID ID_B = Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
+    Evolvix::Part_ID ID_C = Interface_In.Get_Part_ID(NamespaceID, "C", UserIndex, SubCatName, SubCatID);
     
-    Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID();
-    Interface_In.Add_Affected_Part(ActionID, 0);
-    Interface_In.Add_Affected_Part(ActionID, 1);
+    double Change_A = -2;
+    double Sign_A = -1;
     
-    std::vector<Evolvix::Part_ID> Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(0);
+    double Change_B = 1;
+    double Sign_B = 1;
+    
+    double Change_C = 0;
+    double Sign_C = 0;
+    
+    Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID);
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_B, Change_B, AmountForPropensity, "Produced");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_C,Change_C, AmountForPropensity, "Modifying");
+    
+    std::vector<Evolvix::Part_ID> Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(ActionID);
     BOOST_REQUIRE_EQUAL(Affected_Parts.size(), 2);
     BOOST_CHECK_EQUAL(Affected_Parts[0], 0);
     BOOST_CHECK_EQUAL(Affected_Parts[1], 1);
