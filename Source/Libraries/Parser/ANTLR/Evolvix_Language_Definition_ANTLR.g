@@ -83,6 +83,9 @@ namespace EPB = EIR::Protobuf;
             this->myQuest = quest;
             Quest_Input  = new EIR::Interface_Input (myQuest);
             Quest_Output = new EIR::Interface_Output(myQuest);
+            
+            Quest_Input->Add_Affected_Part(1, 2);
+                
             return 0;
         }
     }

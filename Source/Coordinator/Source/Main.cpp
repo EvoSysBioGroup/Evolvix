@@ -146,7 +146,7 @@ int main(int argc, char* argv[]) {
 //   Create an protobuf message instance object and pass that to the parser with the file name
 ////
 
-    const EPB::Quest* Internal_Rep_ptr = Evolvix_File_Parsing_glob(Quest_File_Path.string().c_str());
+    const EPB::Quest* Internal_Rep_ptr = Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
 
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
@@ -162,14 +162,36 @@ int main(int argc, char* argv[]) {
 
 
 ////
-//   Tell interface to dump to disk
+//   Dump to disk
 ////
+    time_t Right_Now;
+    struct tm * timeinfo;
+    time (&Right_Now);
+    timeinfo = localtime (&Right_Now);
+    
+    char Time_Stamp[80];
+    strftime(Time_Stamp, 80, ".%Y_%m_%d_%T", timeinfo);
+    
+    std::string Formatted_Protobuf_Filename(Quest_File_Path.string());
+    Formatted_Protobuf_Filename.append(Time_Stamp);
+    Formatted_Protobuf_Filename.append(".epb");
+
+    std::fstream output(Formatted_Protobuf_Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+
+    if(!Internal_Rep_ptr->SerializeToOstream(&output)){
+        std::cerr << "Error in the coordinator: Failed to write protobuf file to disk" << std::endl;
+        return -1;
+    }
+
+    output.close();
+    
 
 
+////
+//   Print debug_string
+////
 
-////
-//   Tell interface to print debug_string
-////
+    std::cout << Internal_Rep_ptr->DebugString();
 
 
 
