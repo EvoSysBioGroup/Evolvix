@@ -41,6 +41,12 @@ tokens
 	KC_TIMESERIES		='TimeSeries' ;
 	KC_SIMULATION		='Simulation';
 	
+	// Keywords for Sections (KS_...)
+	KS_IS		='Is';
+	KS_HAS		='Has';
+	KS_DOES		='Does';
+	
+	
     // Keywords for Implicit Statements (KI_...)
 	KI_SIMULATE				='Simulate' ;
 	KI_INITIAL				='Initial' ;
@@ -148,9 +154,9 @@ c_Statement_Implicit
 	;
 c_Statement_Explicit 
 	:	
-			c_Action
-	|		c_Rate
-	|		c_TimeSeries
+			c_Action_Statement
+	|		c_Rate_Statement
+	|		c_TimeSeries_Statement
 	;
 
 
@@ -182,16 +188,17 @@ c_Quest_Statement
 		$c_Quest_Statement::UserName = ""; 
 		$c_Quest_Statement::UserIndex = "";
 		
-		// DEBUG:
+		// DEBUG: 
 		std::cout << "Quest initialization complete. \n";
 	}
 	:
 	
 		KC_QUEST ws+ 
 	
+		// LL: There are difficulties with separating UserIndex from numbers... so I will not do UserIndices right now. 
 		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
 	
-		(   b_UserName ws+  )  	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		(   b_UserName ws+  )  	// the following works: DEBUG   {  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
 		
 		 CURLY_BRACKET_OPEN   ws+
 		
@@ -201,7 +208,7 @@ c_Quest_Statement
 				$c_Quest_Statement::UserName = $b_UserName.text; 
 				
 				// DEBUG:
-				std::cout << "UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
+				std::cout << "Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
 			} 
 		
 
@@ -216,17 +223,182 @@ c_Quest_Statement
 	
 ///////////////////////////////// Quest Statement End //////////////////////////////////////////
 
-	
-c_Action
+///////////////////////////////// Action Statement Start //////////////////////////////////////////
+c_Action_Statement
 	:	KC_ACTION
 	;
-c_Rate
-	:	KC_RATE
+	
+	
+///////////////////////////////// Action Statement End //////////////////////////////////////////
+
+///////////////////////////////// Rate Statement Start //////////////////////////////////////////
+	
+c_Rate_Statement
+	scope {       	 
+      	std::string UserName; 
+      	std::string UserIndex; 
+      	long  		Currently_Parsed_Rate_ID ;
+    	}
+	@init
+	{		
+		$c_Rate_Statement::UserName = ""; 
+		$c_Rate_Statement::UserIndex = "";
+		$c_Rate_Statement::Currently_Parsed_Rate_ID = 0;
+		
+		// DEBUG:
+		std::cout << "Rate initialization complete. \n";
+	}
+	:
+	
+		KC_RATE ws+ 
+	
+		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
+	
+		(   b_UserName ws+  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		
+		 CURLY_BRACKET_OPEN   ws*
+ 			{   // 	$c_Rate_Statement::UserIndex = $b_UserIndex.text; 
+					$c_Rate_Statement::UserName = $b_UserName.text; 
+				// DEBUG:
+				std::cout << "Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+			} 
+		// Branch to the various sections in order for now:
+		( // start of sections
+		
+			( KS_IS ws* '{' ws* s_Rate_Is_Section ws* '}' ws*)?
+		|	( KS_HAS ws* '{' ws* s_Rate_Has_Section ws* '}' ws*)?
+		|	( KS_DOES ws* '{' ws* s_Rate_Does_Section ws* '}' ws*)?
+		
+		
+		) // end of sections
+		
+ 
+    	CURLY_BRACKET_CLOSE
+		
+	
+	;	
+	
+s_Rate_Is_Section  		:	's_Rate_Is_Section' ;	
+s_Rate_Has_Section  		:	's_Rate_Has_Section' ;	
+s_Rate_Does_Section   		:	i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime  | f_Fields_General ;
+
+f_Fields_General	:	 'f_Fields_General not yet implemented for Rate...' ;
+
+i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
+	:	'Compute' ws+ 'Rate' ws+ 'assuming' ws+ 'exponential' ws+ 'waiting' ws+ 'times' ws+ 'between' ws+  'occurrences' ws+ 
+		CURLY_BRACKET_OPEN ws* 
+
+		(		( d_Rate_Does_Compute_Exponential_Parameter_Input ws*)
+			|	( d_Rate_Does_Compute_Exponential_Parameter_Output ws*)
+			|	( d_Rate_Does_Compute_Exponential_Computation ws*)
+		)*
+		
+    	CURLY_BRACKET_CLOSE
+			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
+				std::cout << "Does section Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+			}  
+;	
+	
+	
+d_Rate_Does_Compute_Exponential_Parameter_Input
+	scope {       	 
+      	std::string Input_Parameter_Type; 
+      	std::string Input_Parameter_Name_Short; 
+      	std::string Input_Parameter_Name_Speaking ;
+    	}
+	@init
+	{		
+		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = ""; 
+		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = "";
+		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = "";
+		// DEBUG:  std::cout << "Input parameter initialization complete. \n";
+	}
+	:	'Input' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
+	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = $b_Parameter_Type.text; 
+					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
+					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
+				// DEBUG:
+				std::cout << "Input Parameter"  
+					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type 
+					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short 
+					<< "   Name_Speaking = "  		<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking 
+					<< std::endl; 
+			} 
 	;
 	
-c_TimeSeries
+d_Rate_Does_Compute_Exponential_Parameter_Output
+	scope {       	 
+      	std::string Output_Parameter_Type; 
+      	std::string Output_Parameter_Name_Short; 
+      	std::string Output_Parameter_Name_Speaking ;
+    	}
+	@init
+	{		
+		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = ""; 
+		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = "";
+		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = "";
+		// DEBUG:  std::cout << "Output parameter initialization complete. \n";
+	}
+	:	'Output' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
+	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = $b_Parameter_Type.text; 
+					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
+					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
+				// DEBUG:
+				std::cout << "Output Parameter"  
+					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type 
+					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short 
+					<< "   Name_Speaking = "  		<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking 
+					<< std::endl; 
+			} 
+	;
+	
+d_Rate_Does_Compute_Exponential_Computation
+	scope {       	 
+      	std::string Computation_SubEquation; 
+    	}
+	@init
+	{		
+		$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = "";
+		// DEBUG:  std::cout << "Computation initialization complete. \n";
+	}
+	:	'Computation' ws+ b_Equation
+	 		{    	$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = $b_Equation.text; 
+				// DEBUG:
+				std::cout << "Computation"   << "   Equation = "  << $d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation  << std::endl; 
+			} 
+	;
+	
+	
+b_Parameter_Type  			:	IDENTIFIER		;
+b_Parameter_Name_Short  	:	IDENTIFIER		;
+b_Parameter_Name_Speaking  	:	IDENTIFIER		;
+b_Equation  				:	STRING_QUOTED		;
+	
+
+
+	
+
+///////////////////////////////// Rate Statement End //////////////////////////////////////////
+
+///////////////////////////////// TimeSeries Statement Start //////////////////////////////////////////
+	
+c_TimeSeries_Statement
 	:	KC_TIMESERIES
 	;
+	
+	
+///////////////////////////////// TimeSeries Statement End //////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+///////////////////////////////// *** implicit *** Part_Initialize_Amount Statement Start //////////////////////////////////////////
+	
 i_Part_Initialize_Amount
 	scope {
       	std::string Part_Initialize_Amount_Part_IdentifierName ; 
@@ -256,7 +428,9 @@ i_Part_Initialize_Amount
  b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
  b_Part_Initialize_Amount_Amount  				:	b_Integer ;
 		
-		
+/////////////////////////////////  *** implicit *** Part_Initialize_Amount Statement End //////////////////////////////////////////
+
+/////////////////////////////////  *** implicit *** Simulate_Easy_Start Statement Start //////////////////////////////////////////
 		
 i_Simulate_Easy_Start
 	scope {
@@ -292,8 +466,11 @@ i_Simulate_Easy_Start
  b_Simulation_Time_Start  :	b_Integer ;
  b_Simulation_Time_Stop  :	b_Integer ;
  
-	
-///////////////////////////////// Info Block  //////////////////////////////////////////
+///////////////////////////////// *** implicit *** Simulate_Easy_Start Statement End //////////////////////////////////////////
+
+
+
+///////////////////////////////// Info Block Start //////////////////////////////////////////
 	
 d_InfoBlock 
 	scope {
@@ -393,6 +570,8 @@ b_Version
 	;	
 
 
+///////////////////////////////// InfoBlock Statements End //////////////////////////////////////////
+
 
 ///////////////////////////////// General Basic Parser Rules for Basic Building Blocks  //////////////////////////////////////////
 
@@ -490,7 +669,7 @@ IDENTIFIER
 
 
 COMMENT
-    :   '//' ~('\n'|'\r')* LINE_ENDING 				 {$channel=HIDDEN;} // '\r'? '\n' 				//
+    :   '//' ~('\n'|'\r')*  ( LINE_ENDING | EOF )				 {$channel=HIDDEN;} // '\r'? '\n' 				//
     |   '/*' ( options {greedy=false;} : . )* '*/'   {$channel=HIDDEN;} 	// 
     ;
 

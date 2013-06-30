@@ -8,6 +8,7 @@ Quest asdf  {
     
 }
 
+Rate sladkfjalsdkjf {}
 
 Simulate from 234 to 2340
 
@@ -22,6 +23,23 @@ Initial  Amount     of
     Rabbits    =    234     
     
     
+Rate MichaelisMenten { 
+    Does {  Compute Rate assuming exponential waiting times between occurrences {
+            Input   Consuming   S   Substrate
+            Input   Producing   P       Product
+            Input       Modifying   En       Enzyme
+            Input   Parameter   km         MichaelisMentenConstant
+            Input   Parameter   km         MichaelisMentenConstant
+            Input   Parameter   km         MichaelisMentenConstant
+            Input   Parameter   kcat  TurnoverRate
+            Output        Rartex        wefr   ewrfsdf
 
+            Computation  " r = E * kcat * S / (S + km) "
+    
+    }
+} }
 
-
+ 
+ 
+ /// dont give symbol names like Rate, r, E e, etc; Currently antlr will  reserve these as Tokens
+ /// and just stop with complaining... more work to do... 
