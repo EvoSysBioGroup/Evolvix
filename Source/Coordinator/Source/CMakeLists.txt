@@ -50,12 +50,11 @@ include_directories ("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Parser/")
 add_subdirectory ("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/" "${CMAKE_CURRENT_BINARY_DIR}/Parser" )
 
 
-add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Input/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Input/bin")
-add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Output/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
-add_subdirectory("${INTREP_SOURCE_DIR}/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf") 
-
-
-
+add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Input/Source"       "${CMAKE_CURRENT_BINARY_DIR}/Interface_Input/bin")
+add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Output/Source"      "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
+add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Transformer/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Transformer/bin")
+add_subdirectory("${INTREP_SOURCE_DIR}/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf")
+add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Tool/Lex_Cast" "${CMAKE_CURRENT_BINARY_DIR}/Tool/Lex_Cast/bin")
 
 
 
@@ -66,9 +65,7 @@ add_subdirectory("${INTREP_SOURCE_DIR}/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/L
 # define set of sources
 set ( Evolvix_Coordinator_Sources 
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Types.hpp"
-	"$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Coordinator.hpp"
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Coordinator/Source/Main.cpp"
-	"$ENV{EVOLVIX_ROOT_DIR}/Source/Coordinator/Source/Coordinator.cpp"
 )
 
 
@@ -84,7 +81,8 @@ target_link_libraries (
 		Evolvix_Parser_Library
 	        Interface_Input_Lib
     	        Interface_Output_Lib
-	       Evolvix_Protobuf_Lib
+	        Evolvix_Protobuf_Lib
+		Lex_Cast_Lib
 		"${PROTOBUF_LIB_DIR}/libprotobuf.a"
 		"${PROTOBUF_LIB_DIR}/libprotoc.a"
 		"${BOOST_LIB_DIR}/libboost_filesystem.a"

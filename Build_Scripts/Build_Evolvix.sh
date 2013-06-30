@@ -538,7 +538,7 @@ function Run_CMake() {
 #COMMENT_TSM
 
 
-: <<'#COMMENT_WORKER'
+#: <<'#COMMENT_WORKER'
      #Run CMake for Worker
      printf "%b" "\nRunning CMake for Worker...\n"
      mkdir "${EVOLVIX_BUILD_WORKERS_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Worker build directory ${EVOLVIX_BUILD_WORKERS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
@@ -547,7 +547,7 @@ function Run_CMake() {
 #COMMENT_WORKER
 
 
-: <<'#COMMENT_COORDINATOR'
+#: <<'#COMMENT_COORDINATOR'
      #Run CMake for Coordinator
     printf "%b" "\nRunning CMake for Coordinator...\n"
     mkdir -p "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator build directory ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
