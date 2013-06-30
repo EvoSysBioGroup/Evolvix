@@ -597,10 +597,10 @@ message Field_TimeSeries_Amount_Details {
 		
         // to provide shortcuts to the most frequent limit conditions: These are part of the big OR chain that turns recording on/off (i.e. all conditions must be false for recording to occur).
 		repeated    Number_Source       LowerLimit_Source                   = 16 ;
-		optional    double              LowerLimit                          = 17 [ DEFAULT = 0 ];  // ready for direct use in code
+		optional    double              LowerLimit                          = 17 [ default = 0 ];  // ready for direct use in code
 		        
 		repeated    Number_Source       UpperLimit_Source                   = 18 ;
-		optional    double              UpperLimit                          = 19 [ DEFAULT = 0 ];  // ready for direct use in code
+		optional    double              UpperLimit                          = 19 [ default = 0 ];  // ready for direct use in code
 		        
 		optional    String_Source       Unit_of_Limits_Source               = 20 ; 
 
@@ -621,7 +621,7 @@ message Field_TimeSeries_Amount_Details {
 		
         ///////////// Reporting Intervalls /////////////
         // Help constructing phase diagrams, Fourier analyses etc, where regular intervalls are needed.
-		optional    double  ReportingTime_Interval  = 27 [ DEFAULT = 0 ];
+		optional    double  ReportingTime_Interval  = 27 [ default = 0 ];
 		
 		// ReportingTime_For_PhaseDiagram   
 		// TODO: combine this with the book switch above.
