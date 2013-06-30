@@ -45,7 +45,8 @@
 #include <string>
 
 #include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
 #include "boost/filesystem.hpp"
 
 
@@ -91,7 +92,8 @@ int main(int argc, char* argv[]) {
     std::cout    << "Welcome to Evolvix!\n"
             << "Version 0.0.1 will end after processing your file " << std::endl ;
     
-    Evolvix::Internal_Rep::Interface myQuest;
+    Evolvix::Internal_Rep::Interface_Input  myQuest_Input;
+    Evolvix::Internal_Rep::Interface_Output myQuest_Output;
 
     // Determine which file to parse.
 	  if (argc > 2) {
@@ -99,8 +101,6 @@ int main(int argc, char* argv[]) {
 		return -1;
 	  }
     
-    
-
 
     // 3. Parse the file by calling the Evolvix_Parser library that uses ANTLR.
     
