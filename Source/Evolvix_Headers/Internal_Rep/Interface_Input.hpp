@@ -73,15 +73,12 @@ namespace Internal_Rep {
         ///  @param     std::string which is the Part's UserName.
         ///  @return    Part_ID of the Part corresponding to the User Name parameter.
         ///
-<<<<<<< HEAD
-        Part_ID Get_Part_ID();
-=======
         Part_ID Get_Part_ID(const Evolvix::Item_ID,
                             const std::string&,
-                            const Evolvix::Item_ID,
+                            const std::string&,
                             const std::string&,
                             const Evolvix::Item_ID);
->>>>>>> 3d7ace423fee330878eb13dfaf203c3e8af6f769
+
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Always creates a new action in the Internal_Rep.
@@ -90,7 +87,7 @@ namespace Internal_Rep {
         ///
         Action_ID Get_Action_ID(const Evolvix::Item_ID,
                                 const std::string&,
-                                const Evolvix::Item_ID,
+                                const std::string&,
                                 const std::string&,
                                 const Evolvix::Item_ID);
         
@@ -99,14 +96,14 @@ namespace Internal_Rep {
         ///  @param     std::string which is the Action's UserName.
         ///  @return    Action_ID of the Action corresponding to the UserName parameter.
         ///
-        Simulation_ID Get_Simulation_ID();
+        Simulation_ID Add_Simulation();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Always creates a new action in the Internal_Rep.
         ///  @param     std::string which is the Action's UserName.
         ///  @return    Action_ID of the Action corresponding to the UserName parameter.
         ///
-        TimeSeries_ID Get_TimeSeries_ID();
+        TimeSeries_ID Add_TimeSeries();
         
         
         ////////////////////////////////////////////////////////////////////////////////
@@ -129,8 +126,8 @@ namespace Internal_Rep {
         ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
         ///  @return    TimeSeries_ID      
         ///
-        void Add_TimeSeries_Details(
-             const Simulation_ID& TS_ID,                    // TimeSeries_ID
+        void Set_EIR__TimeSeries_Details(
+             const TimeSeries_ID& TS_ID,                    // TimeSeries_ID
              const std::string& Observed_Part,              // Part_ID
              const std::string& StartTime,                  // Time_Start
              const std::string& StopTime,                   // EndTime
@@ -144,22 +141,20 @@ namespace Internal_Rep {
              const std::string& Crossing_Amounts,           // Record_Times_When_Crossing_values [ DEFAULT empty ]
              const std::string& Filename ) ;
                 
-        void Add_DAE_IDAS_Details(
+        void Set_EIR__Simulation__DAE_IDAS_Details(
              const Simulation_ID&   Sim_ID,
              const std::string&     Relative_Tolerance,
              const std::string&     InitialStepsize,
              const std::vector<std::string>& muEquations);
         
-        void Add_Simulation_Time(
+        void Set_EIR__Simulation__Time(
              const Simulation_ID&   Sim_ID,
              const std::string&     Time_Start,
              const std::string&     Time_Stop);
         
-        void Add_Part_Details(
+        void Set_EIR__Part__Amount_Initial(
              const Part_ID PT_ID,
-             const std::string& Init_Value,
-             const std::string& UserName,
-             const std::string& UserIndex);
+             const std::string& Init_Value);
         
     private:
         Protobuf::Quest* const Internal_Rep_ptr;

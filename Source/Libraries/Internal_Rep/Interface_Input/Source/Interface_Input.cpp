@@ -51,48 +51,43 @@ EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
 
 Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const std::string& Part_Name_rpar,
-                                                   Evolvix::Item_ID User_Part_Index_vpar,
+                                                   const std::string& Part_UserIndex_vpar,
                                                    const std::string& SubCat_Name_rpar,
                                                    Evolvix::Item_ID SubCat_ID_vpar)
 {
+    
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) {
-        Evolvix::Part_ID ID = Next_Part_ID++;
-        Part_Name_To_ID_Map[Part_Name_rpar] = ID;
-        
         Internal_Rep_ptr->add_part();
+        Evolvix::Part_ID PT_ID = Internal_Rep_ptr->part_size()-1;
+        Part_Name_To_ID_Map[Part_Name_rpar] = PT_ID;
+        
+        EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
+        std::string MemoID = "Part_" + int_to_string(PT_ID);
+        
+        Item_ProtoBuf->set_current_id(PT_ID);
+        Item_ProtoBuf->set_memo_id(MemoID);
         
         Internal_Rep_ptr->
-        mutable_part(ID)->
+        mutable_part(PT_ID)->
         mutable_general()->
         mutable_is()->
         mutable_identity()->
-        mutable_item_id()->
-        set_final_id(ID);
+        set_allocated_item_id(Item_ProtoBuf);
         
-        return ID;
+        Internal_Rep_ptr->mutable_part(PT_ID)->
+        mutable_general()->mutable_is()->mutable_identity()->
+        mutable_username()->set_value_current(Part_Name_rpar);
+        
+        Internal_Rep_ptr->mutable_part(PT_ID)->
+        mutable_general()->mutable_is()->mutable_identity()->
+        mutable_userindex()->set_value_current(Part_UserIndex_vpar);
+        
+        return PT_ID;
     }
     return Part_Name_To_ID_Map[Part_Name_rpar];
 }
 
-Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(){
-    
-    EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
-    Internal_Rep_ptr->add_part();
-    
-    Part_ID PT_ID = Internal_Rep_ptr->part_size()-1;
-    std::string MemoID = "Part_" + int_to_string(PT_ID);
-    
-    Item_ProtoBuf->set_current_id(PT_ID);
-    Item_ProtoBuf->set_memo_id(MemoID);
-    
-    Internal_Rep_ptr->mutable_part(PT_ID)->
-    mutable_general()->mutable_is()->mutable_identity()->
-    set_allocated_item_id(Item_ProtoBuf);
-    
-    return PT_ID;
-}
-
-Evolvix::TimeSeries_ID EIR::Interface_Input::Get_TimeSeries_ID(){
+Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(){
     
     EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
     Internal_Rep_ptr->add_timeseries();
@@ -110,7 +105,7 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Get_TimeSeries_ID(){
     return TS_ID;
 }
 
-Evolvix::Simulation_ID EIR::Interface_Input::Get_Simulation_ID(){
+Evolvix::Simulation_ID EIR::Interface_Input::Add_Simulation(){
     
     EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
     Internal_Rep_ptr->add_simulation();
@@ -128,30 +123,11 @@ Evolvix::Simulation_ID EIR::Interface_Input::Get_Simulation_ID(){
     return Sim_ID;
 }
 
-void EIR::Interface_Input::Add_Part_Details(
-                const Part_ID PT_ID,
-                const std::string& Init_Value,
-                const std::string& UserName,
-                const std::string& UserIndex)
-{
-    
-    Internal_Rep_ptr->mutable_part(PT_ID)->
-    mutable_general()->mutable_is()->mutable_identity()->
-    mutable_userindex()->set_value_current(UserIndex);
 
-    Internal_Rep_ptr->mutable_part(PT_ID)->
-    mutable_general()->mutable_is()->mutable_identity()->
-    mutable_username()->set_value_current(UserName);
-    
-    Internal_Rep_ptr->mutable_part(PT_ID)->
-    mutable_specific()->mutable_does()->mutable_population()
-    ->set_amount_initial_population(to_double(Init_Value));
-    
-=======
 
 Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespace_ID_vpar,
                                                        const std::string& Action_Name_rpar,
-                                                       Evolvix::Item_ID User_Index_vpar,
+                                                       const std::string&User_Index_vpar,
                                                        const std::string& SubCat_Name_rpar,
                                                        Evolvix::Item_ID SubCat_ID_vpar)
 {
@@ -165,7 +141,7 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
     mutable_is()->
     mutable_identity()->
     mutable_item_id()->
-    set_final_id(ID);
+    set_current_id(ID);
     
     return ID;
 }
@@ -192,30 +168,29 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     if(Interaction_rpar == "Consumed") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_consumed();
-        Part_Affected_ptr->mutable_part_id()->set_final_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+        Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
         Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
         Part_Affected_ptr->set_change_sign(Sign_vpar);
     }
     else if(Interaction_rpar == "Produced") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_produced();
-        Part_Affected_ptr->mutable_part_id()->set_final_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+        Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
         Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
         Part_Affected_ptr->set_change_sign(Sign_vpar);
     }
     else if(Interaction_rpar == "Modifying") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying* Part_Modifying_ptr;
         Part_Modifying_ptr = Transformation_ptr->add_part_ratemodifying();
-        Part_Modifying_ptr->mutable_part_id()->set_final_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+        Part_Modifying_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
     }
     else {
        throw "Added an invalid type of part transformation"; 
     }
->>>>>>> 3d7ace423fee330878eb13dfaf203c3e8af6f769
 }
 
-void EIR::Interface_Input::Add_TimeSeries_Details(
-                 const Simulation_ID& TS_ID,                // TimeSeries_ID
+void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
+                 const TimeSeries_ID& TS_ID,                // TimeSeries_ID
                  const std::string& Observed_Part,          // Part_ID
                  const std::string& StartTime,              // Time_Start
                  const std::string& StopTime,               // EndTime
@@ -250,7 +225,7 @@ void EIR::Interface_Input::Add_TimeSeries_Details(
 
 }
 
-void EIR::Interface_Input::Add_Simulation_Time(
+void EIR::Interface_Input::Set_EIR__Simulation__Time(
                          const Simulation_ID& Sim_ID,
                          const std::string& Time_Start,
                          const std::string& Time_Stop){
@@ -264,7 +239,7 @@ void EIR::Interface_Input::Add_Simulation_Time(
     
 }
 
-void EIR::Interface_Input::Add_DAE_IDAS_Details(
+void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
                         const Simulation_ID& Sim_ID,
                         const std::string& Relative_Tolerance,
                         const std::string& InitialStepsize,
@@ -285,3 +260,12 @@ void EIR::Interface_Input::Add_DAE_IDAS_Details(
     
 }
 
+void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
+                                                         const Part_ID PT_ID,
+                                                         const std::string& Init_Value)
+{
+    
+    Internal_Rep_ptr->mutable_part(PT_ID)->
+    mutable_specific()->mutable_does()->mutable_population()
+    ->set_amount_initial_population(to_double(Init_Value));
+}

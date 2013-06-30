@@ -56,7 +56,7 @@ struct Internal_Rep_Input_Output {
     EIR::Interface_Output Interface_Out;
     
     Evolvix::Item_ID NamespaceID = 0;
-    Evolvix::Item_ID UserIndex = 0;
+    std::string UserIndex = "1";
     std::string SubCatName = "SubCatName";
     Evolvix::Item_ID SubCatID = 0;
     double AmountForPropensity = 0;
@@ -119,21 +119,21 @@ BOOST_AUTO_TEST_CASE(Add_Consumed_Produced_Modifying_Parts) {
 }
 
 BOOST_AUTO_TEST_CASE(Add_Part) {
-    Evolvix::Part_ID PT_ID = Interface_In.Get_Part_ID();
-    
-    Interface_In.Add_Part_Details(PT_ID, "15", "Rabbits", "01");
+
+    Evolvix::Part_ID PT_ID = Interface_In.Get_Part_ID(NamespaceID, "Rabbits", UserIndex, SubCatName, SubCatID);
+    Interface_In.Set_EIR__Part__Amount_Initial(PT_ID, "15");
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(), 1);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Memo_ID(PT_ID), "Part_0");
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Name(PT_ID),"Rabbits");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Index(PT_ID),"01");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Index(PT_ID),"1");
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Amount_Initial(PT_ID), 15);
 
 }
 
 BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
-    Evolvix::TimeSeries_ID TS_ID = Interface_In.Get_TimeSeries_ID();
+    Evolvix::TimeSeries_ID TS_ID = Interface_In.Add_TimeSeries();
     
-    Interface_In.Add_TimeSeries_Details(
+    Interface_In.Set_EIR__TimeSeries_Details(
                             TS_ID,
                             "0",        // Part_ID
                             "5",        // Time_Start

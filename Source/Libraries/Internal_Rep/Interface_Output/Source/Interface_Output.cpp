@@ -222,7 +222,7 @@ const bool EIR::Interface_Output::Get_EIR__Action__Exists ( Action_ID Action_ID_
     is().
     identity().
     item_id().
-    final_id() == Action_ID_vpar;
+    current_id() == Action_ID_vpar;
 }
 const std::string EIR::Interface_Output::Get_EIR__Action__PropensityFunction_MuParserString( Action_ID Action_ID_vpar ) const{
 
@@ -233,14 +233,14 @@ const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__Affe
     //add the parts_consumed
     size_t Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed(i).part_id().final_id();
+        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed(i).part_id().current_id();
         Affected_Parts.push_back(ID);
     }
     
     //add the parts_produced
     Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced(i).part_id().final_id();
+        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced(i).part_id().current_id();
         Affected_Parts.push_back(ID);
     }
 
