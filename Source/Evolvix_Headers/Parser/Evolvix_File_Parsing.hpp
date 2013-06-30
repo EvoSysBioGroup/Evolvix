@@ -9,10 +9,7 @@
 #ifndef	DEFINED_Evolvix_File_Initial_Parsing_h___lskdjflweiojflskdfjlsijeflai
 #define  DEFINED_Evolvix_File_Initial_Parsing_h___lskdjflweiojflskdfjlsijeflai
 
-#include <string>
 
-#include "Evolvix_Protobuf_Full.pb.h"
-namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
 // The whole model is parsed in one go by this function, which 
 // 1. constructs the ANTLR lexer and parser
@@ -24,7 +21,10 @@ namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
 // ANTLR_call_to_start_parsing
     
-EPB::Quest* Evolvix_File_Parsing_glob(const std::string);
+int Evolvix_File_Parsing_glob   (
+     char  Filename_Specified_ByUser_rpar[],  // What the User wanted
+     char  Filename_Default_Backup_rpar []    // e.g. "./e.txt" needs to be defined by the calling code
+);
     
     
 

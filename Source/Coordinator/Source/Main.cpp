@@ -40,6 +40,16 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 
+#include <iostream>
+#include <fstream>
+#include <string>
+
+#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "boost/filesystem.hpp"
+
+
 //////////////////////////////////////////////////////////////////////////////////////////
 // 
 // Prototype Workflow steps:
@@ -48,9 +58,9 @@
 //
 //  +   Executable initialization
 //  +   Determine which file to parse from command line or default, and verify it's existence.
-//  +   Create an protobuf message instance object and pass that to the parser with the file name
+//  +   Create a Quest (Interface) object and give it the file name
 
-// Parser
+// Interface
 //
 //  +   Test file existence/access
 //  +   Create quest message object
@@ -60,7 +70,7 @@
 
 // Coordinator
 //
-//  +   Tell interface to convert to full (either in one func or in several steps)
+//  +   Tell interface to convert to full
 
 // Interface
 //
@@ -72,144 +82,36 @@
 //
 //  +   Tell interface to print debug_string
 //  -   Get summaries from Interface (Item counts, etc.)
-//  +   exec() to the worker script or dump in condor
+//  +   exec() to the workers or dump in condor
 //  +   Celebrate with some wine!
 //
 
-
-#include <iostream>
-#include <fstream>
-#include <string>
-
-#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
-#include "Evolvix_Protobuf_Full.pb.h"
-#include "boost/filesystem.hpp"
-
-
-namespace BFS = boost::filesystem;
-namespace EPB = Evolvix::Internal_Rep::Protobuf;
-
-
-void Print_Usage(char*);
-
-void Print_Usage(char* Executable_Name){
-        std::cerr << "Usage:  " << Executable_Name << "    Name_Of_Your_Evolvix_File" << std::endl;
-        std::cerr << "Usage:  " << Executable_Name << "    Name_Of_Your_Evolvix_File" << std::endl;
-}
-
 int main(int argc, char* argv[]) {
 
-///  @todo      Set up better command line arg handling code
-///  @todo      Make a --condor arg to direct jobs to condor
-
-
-////
-//   Coordinator Initialization
-////
+    // Coordinator Initialization
     std::cout    << "Welcome to Evolvix!\n"
             << "Version 0.0.1 will end after processing your file " << std::endl ;
     
-////
-//   Determine which file to parse from command line (or use default), and verify it's existence.
-////
-    BFS::path Quest_File_Path;
-    bool default_file = false;
-    
-    if (argc > 2) {
-        std::cerr << "\nYou entered too many arguments on the command line.\n\n" << std::endl;
-        Print_Usage(argv[0]);
-        return -1;
-    }else if (argc == 2){
-        Quest_File_Path = argv[1];
-    }else{
-        Quest_File_Path = "./e.txt";
-        default_file = true;
-    }
-    
-    if (! BFS::exists(Quest_File_Path)) {
-        if (default_file){
-            std::cerr << "\nNo default file e.txt was found in the current working directory.\n\n" << std::endl;
-        }else{
-            std::cerr << "\nThe input argument: " << Quest_File_Path.string() << " was not found.";
-            std::cerr << "Please check that the name is correct and that the file exists." << std::endl;
-        }
-        
-        Print_Usage(argv[0]);
-        return -1;
+    Evolvix::Internal_Rep::Interface_Input  myQuest_Input;
+    Evolvix::Internal_Rep::Interface_Output myQuest_Output;
 
-    }
-
-///  @todo      Determine if the file is text or a pre-parsed proto file
-
-    
-////
-//   Create an protobuf message instance object and pass that to the parser with the file name
-////
-
-    const EPB::Quest* Internal_Rep_ptr = Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
-
-    if (Internal_Rep_ptr == NULL){
-        std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
-        return -1;
-    }
-
-
-    
-////
-//   Tell interface to convert to full (either in one func or in several steps)
-////
-
-
-
-////
-//   Dump to disk
-////
-    time_t Right_Now;
-    struct tm * timeinfo;
-    time (&Right_Now);
-    timeinfo = localtime (&Right_Now);
-    
-    char Time_Stamp[80];
-    strftime(Time_Stamp, 80, ".%Y_%m_%d_%T", timeinfo);
-    
-    std::string Formatted_Protobuf_Filename(Quest_File_Path.string());
-    Formatted_Protobuf_Filename.append(Time_Stamp);
-    Formatted_Protobuf_Filename.append(".epb");
-
-    std::fstream output(Formatted_Protobuf_Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
-
-    if(!Internal_Rep_ptr->SerializeToOstream(&output)){
-        std::cerr << "Error in the coordinator: Failed to write protobuf file to disk" << std::endl;
-        return -1;
-    }
-
-    output.close();
+    // Determine which file to parse.
+	  if (argc > 2) {
+		std::cerr << "\nUsage:  " << argv[0] << "    Name_Of_Your_Evolvix_File" << std::endl;
+		return -1;
+	  }
     
 
-
-////
-//   Print debug_string
-////
-
-    std::cout << Internal_Rep_ptr->DebugString();
-
-
-
-////
-//   Get summaries from Interface (Item counts, etc.)
-////
-
-
-
-////
-//   exec() to the worker script or dump in condor
-//      - Set up run dir
-//      - exec() based on condor or local execution
-//      - 
-////
-
-
+    // 3. Parse the file by calling the Evolvix_Parser library that uses ANTLR.
+    
+    std::string Parser_Result_Description = "";
+    
+    int returnCode = -1;
+    
+    // Parser_Result_Description
+    returnCode = Evolvix_File_Parsing_glob(argv[1] , "./e.txt");
+    
+    std::cout << "Parsing completed. Result: " <<  returnCode << std::endl;
 
   return 0;
 }
-
