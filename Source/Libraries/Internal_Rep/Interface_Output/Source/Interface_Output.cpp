@@ -59,6 +59,7 @@ void EIR::Interface_Output::Set_EIR__Task__Task_ID(const Task_ID New_Task) {
 }
 
 Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Task__ID_Maximal () const {
+    return 1;
 }
 
 bool EIR::Interface_Output::Get_EIR__Task__Exists ( const Task_ID ) const {
@@ -66,6 +67,7 @@ bool EIR::Interface_Output::Get_EIR__Task__Exists ( const Task_ID ) const {
 }
 
 int EIR::Interface_Output::Get_EIR__Task__Model_Analyzer_ID () const {
+    return 1;
 }
 
 ////////////////////////////////////////////////////////////////////////////////

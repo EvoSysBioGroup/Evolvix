@@ -15,7 +15,6 @@
 using namespace Evolvix::Internal_Rep::Protobuf;
 
 struct DAE_Fixture {
-    Evolvix::Internal_Rep::Interface_Output InterData;
     Evolvix::Worker Worker_DAE;
     Evolvix::Internal_Rep::Protobuf::Quest Quest_ProtoBuf;
 
@@ -168,8 +167,11 @@ struct DAE_Fixture {
 BOOST_FIXTURE_TEST_SUITE(DAE_IDAS_Dense_Test_Suite, DAE_Fixture)
 
 BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
-    std::string Filename = "ProtoTest";
-    std::fstream output(Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    //std::string Filename = "ProtoTest";
+    //std::fstream output(Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    
+    Evolvix::Internal_Rep::Interface_Output InterData(&Quest_ProtoBuf);
+    
     ////////////////////////////////////////////////////////////////////////////////
     //PREDATOR-PREY MODEL
     
@@ -255,25 +257,16 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     ////////////////////////////////////////////////////////////////////////////////
     
     
-    
+    /*
     if(!Quest_ProtoBuf.SerializeToOstream(&output)){
         std::cout << "not returning anything lel";
     }
+     */
     std::cout << Quest_ProtoBuf.DebugString();
     
-    output.close();
-    /*
-    EIR.Task_input(0,
-                    1,
-                    true,
-                    1);
-    
-    InterData.Link(EIR, Filename.c_str());
     Worker_DAE.Initialize(InterData);
-    
-    
     Worker_DAE.Start();
-     */
+
 }
 BOOST_AUTO_TEST_CASE(Roberts_Model) {
     /*
