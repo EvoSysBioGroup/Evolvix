@@ -55,6 +55,12 @@ struct Internal_Rep_Input_Output {
     EIR::Interface_Input Interface_In;
     EIR::Interface_Output Interface_Out;
     
+    Evolvix::Item_ID NamespaceID = 0;
+    Evolvix::Item_ID UserIndex = 0;
+    std::string SubCatName = "SubCatName";
+    Evolvix::Item_ID SubCatID = 0;
+    double AmountForPropensity = 0;
+    
     Internal_Rep_Input_Output() : Interface_In(&Internal_Rep),
                                   Interface_Out(&Internal_Rep) {}
     
@@ -63,78 +69,103 @@ struct Internal_Rep_Input_Output {
 
 BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Internal_Rep_Input_Output)
 
+//does not test to see if I set the UserName correctly
+BOOST_AUTO_TEST_CASE(Add_And_Retrieve_Parts) {
+    //add new Parts
+    Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(),2);
+    
+    //get IDs of the Parts after they are already inserted into the Internal_Rep
+    BOOST_CHECK_EQUAL(Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID), 0);
+    BOOST_CHECK_EQUAL(Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID), 1);
+    
+    BOOST_CHECK(Interface_Out.Get_EIR__Part__Exists(0));
+    BOOST_CHECK(Interface_Out.Get_EIR__Part__Exists(1));
+}
+
 BOOST_AUTO_TEST_CASE(Add_New_Actions) {
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),1);
-    
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID), 0);
+    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(NamespaceID, "myAction1", UserIndex, SubCatName, SubCatID), 1);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),2);
+    BOOST_CHECK(Interface_Out.Get_EIR__Action__Exists(0));
+    BOOST_CHECK(Interface_Out.Get_EIR__Action__Exists(1));
 }
 
-BOOST_AUTO_TEST_CASE(Add_Affected_Parts) {
+BOOST_AUTO_TEST_CASE(Add_Consumed_Produced_Modifying_Parts) {
+    Evolvix::Part_ID ID_A = Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
+    Evolvix::Part_ID ID_B = Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
+    Evolvix::Part_ID ID_C = Interface_In.Get_Part_ID(NamespaceID, "C", UserIndex, SubCatName, SubCatID);
     
-    Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID();
-    Interface_In.Add_Affected_Part(ActionID, 0);
-    Interface_In.Add_Affected_Part(ActionID, 1);
+    double Change_A = -2;
+    double Sign_A = -1;
     
-    std::vector<Evolvix::Part_ID> Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(0);
+    double Change_B = 1;
+    double Sign_B = 1;
+    
+    double Change_C = 0;
+    double Sign_C = 0;
+    
+    Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID);
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_B, Change_B, AmountForPropensity, "Produced");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_C,Change_C, AmountForPropensity, "Modifying");
+    
+    std::vector<Evolvix::Part_ID> Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(ActionID);
     BOOST_REQUIRE_EQUAL(Affected_Parts.size(), 2);
-    BOOST_CHECK_EQUAL(Affected_Parts[0], 0);
-    BOOST_CHECK_EQUAL(Affected_Parts[1], 1);
-     
-}
-
-BOOST_AUTO_TEST_CASE(Add_Part) {
-    Interface_In.Add_Part("15", "Rabbits", "0.0.1");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(),1);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Memo_ID(0), "Rabbits");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Index(0),"0.0.1");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Amount_Initial(0), 15);
-
-}
-
-BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
-    Interface_In.Add_TimeSeries(
-                            "0",        // Part_ID
-                            
-                            "5",        // Time_Start
-                            
-                            "50",       // EndTime
-                            
-                            "",         // LowerLimit_Value
-                            
-                            "",         // UpperLimit_Value
-                            
-                            "",         // Accuracy
-                            
-                            "",         // AcurracyTolerance
-                            
-                            "",         // AcurracyTolerance_2
-                            
-                            "10",       // ReportingTime_Interval
-                            
-                            "",         // Crossing_Times
-                            
-                            "",         // Crossing_values
-                            
-                            "");        // File_Name
+    BOOST_CHECK(std::find(Affected_Parts.begin(), Affected_Parts.end(), ID_A) != Affected_Parts.end());
+    BOOST_CHECK(std::find(Affected_Parts.begin(), Affected_Parts.end(), ID_B) != Affected_Parts.end());
+    BOOST_CHECK(std::find(Affected_Parts.begin(), Affected_Parts.end(), ID_C) == Affected_Parts.end());
     
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Part_ID(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(0), 5);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(0), 50);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(0), 10);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(0), "");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(ActionID, ID_A), Sign_A * Change_A);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(ActionID, ID_B), Sign_B * Change_B);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(ActionID, ID_C), Sign_C * Change_C);
 }
 
-BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),1);
-    
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),2);
-}
+
+//
+//BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
+//    Interface_In.Add_TimeSeries(
+//                            "0",        // Part_ID
+//                            
+//                            "5",        // Time_Start
+//                            
+//                            "50",       // EndTime
+//                            
+//                            "",         // LowerLimit_Value
+//                            
+//                            "",         // UpperLimit_Value
+//                            
+//                            "",         // Accuracy
+//                            
+//                            "",         // AcurracyTolerance
+//                            
+//                            "",         // AcurracyTolerance_2
+//                            
+//                            "10",       // ReportingTime_Interval
+//                            
+//                            "",         // Crossing_Times
+//                            
+//                            "",         // Crossing_values
+//                            
+//                            "");        // File_Name
+//    
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Part_ID(0), 0);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(0), 5);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(0), 50);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure(0), 0);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1(0), 0);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2(0), 0);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(0), 10);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(0), "");
+//}
+//
+//BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {
+//    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID), 0);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),1);
+//    
+//    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(NamespaceID, "myAction1", UserIndex, SubCatName, SubCatID), 1);
+//    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),2);
+//}
 
 BOOST_AUTO_TEST_SUITE_END()
