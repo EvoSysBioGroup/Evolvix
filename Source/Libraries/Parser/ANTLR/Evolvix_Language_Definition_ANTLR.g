@@ -10,18 +10,22 @@ options
 @parser::includes
 {
 
+#include <iostream>
+
 #include "Evolvix_Language_Definition_ANTLRLexer.hpp"
 
 #define IdentifierLength_DEFINED 10000
 #define ANTLR_text_size_minimum_DEFINED 0  // bytecount of actual string + null-byte  as given by  identifier.text->size
 
+#include "Evolvix_Protobuf_Full.pb.h"
+#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+
+namespace EIR = Evolvix::Internal_Rep;
+namespace EPB = EIR::Protobuf;
 
 }
 
-/*
-@lexer::namespace{ User }
-@parser::namespace{ User }
-*/
 
 @lexer::header {
 // E-lexer file automatically produced by ANTLRv3
@@ -32,8 +36,6 @@ options
 @parser::header {
 // E-parser file automatically produced by ANTLRv3
 // Copyright Laurence Loewe 2011,2012
-
-#include <iostream>
 
 }
 
@@ -60,6 +62,56 @@ options
 	   typedef antlr3::Traits< TLexer, TParser > TLexerTraits;
 	   typedef TLexerTraits TParserTraits;
 	 */
+}
+
+@context {
+    private:
+        EPB::Quest* myQuest;
+        EIR::Interface_Input*  Quest_Input;
+        EIR::Interface_Output* Quest_Output;
+        
+    public:
+        int Set_Quest(EPB::Quest* quest);
+}
+
+@members {
+
+    int Evolvix_Language_Definition_ANTLRParser::Set_Quest(EPB::Quest* quest){
+        if ( quest == NULL ){
+            return -1;
+        }else{
+            this->myQuest = quest;
+            Quest_Input  = new EIR::Interface_Input (myQuest);
+            Quest_Output = new EIR::Interface_Output(myQuest);
+            
+                Quest_Input->Add_TimeSeries(
+                            "0",        // Part_ID
+                            
+                            "5",        // Time_Start
+                            
+                            "50",       // EndTime
+                            
+                            "",         // LowerLimit_Value
+                            
+                            "",         // UpperLimit_Value
+                            
+                            "",         // Accuracy
+                            
+                            "",         // AcurracyTolerance
+                            
+                            "",         // AcurracyTolerance_2
+                            
+                            "10",       // ReportingTime_Interval
+                            
+                            "",         // Crossing_Times
+                            
+                            "",         // Crossing_values
+                            
+                            "");        // File_Name;
+                
+            return 0;
+        }
+    }
 }
 
 /* //EXAMPLES of how to return numeric values
