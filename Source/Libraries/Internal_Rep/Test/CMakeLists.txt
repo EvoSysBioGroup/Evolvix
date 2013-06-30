@@ -11,6 +11,7 @@ add_executable(Internal_Rep_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Internal_Rep_Test
 
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Input/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Input/bin")
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Output/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Transformer/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Transformer/bin")
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf") 
 
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
@@ -25,5 +26,6 @@ include_directories("${BOOST_INCLUDE_DIR}")
 target_link_libraries(Internal_Rep_Tests
     Interface_Input_Lib
     Interface_Output_Lib
+    Interface_Transformer_Lib
     Evolvix_Protobuf_Lib
     ${BOOST_UNIT_TEST_LIB})

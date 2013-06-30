@@ -1,0 +1,243 @@
+
+
+
+
+// LL Draft of Interface functions needed for putting parsing results into the InternalRepresentation.
+
+
+////////////////////////////////////////////////////////////////////////////////////
+
+
+// ###  Add_New_Items.... 
+// All the following functions, one for each category that do this
+//  - create a new Item of the corresponding Category WHENEVER A NEW ITEM PARSING STARTS.
+//  - No need to check, whether an Item with the corresponding Identifier already exists
+//  - Store UserIndex and UserName or ImplicitName in the Item (whatever is provided)
+//  - Return the Item_ID of the new Item
+//  - Return something signalling "invalid" or "error" (e.g. "-1") or throw error if
+//    a problem came up instantiating the new item etc (e.g. lack of memory...; but that may be a panic situation anyway...)
+
+function:   
+    Add_New_Action 
+    Add_New_Rate 
+    Add_New_TimeSeries 
+    Add_New_Simulation 
+    Add_New_Part  // needed for implicit part defs in actions
+    
+all return  New_Current_Item_ID
+
+
+Input parameters to provide at each call for all these functions:
+Namespace_ID
+    == defines implicitly the ModelID/QueryID/TaskID, or some other encapsulating item
+    == Parser will ask for this ID when starting to parse a namespace 
+    == Always set to 0 for now, which means the global namespace.
+UserName
+    == Provide this identifier if available, else "" empty string
+    == Do not fill anything into the UserName Protobuf structure, if empty.
+    == If it exists, it will be reused as MemoID.
+    == If it doesn't exist, a new automated MemoID will be created (A1, A2... for Actions, P1, P2 for Parts...)
+UserIndex 
+    == provide this identifier if available, else "" empty string.
+    == No need to do anything else for now (store in PB if available).
+SubCategoryName
+    == String describing the SubCategory of the Current Category this Item belongs to.
+    == Serves as a basis for a transformer to figure out the SubCategory_ID if the Parser can't identify that already.
+Subcategory_ID
+    == EnumID of the subcategory; Default = Missing;
+    == Parser needs to set this to something sensible, if it doesn't a Transformer needs to do this. 
+    
+    
+    
+    
+////////////////////////////////////////////////////////////////////////////////////
+
+// ### Add_Items...
+// for use in the parser: 
+// automatically finds simple exisitng items and returns ID
+// and creates a new item if none can be found under the given identifier...
+functions:
+    Add_Action 
+    Add_Rate 
+    Add_TimeSeries 
+    Add_Simulation 
+        //  Add_Part  not now; handled implicitly...
+    
+Same return + input parameters as the Add_New_Item series...
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////
+
+// ### Get_Current_Item_ID...
+// All the following functions, one for each category that do this
+//  - create a new Item of the corresponding Category WHENEVER A NEW ITEM PARSING STARTS.
+//  - Return the Item_ID of the Item described by the identifier if found
+//  - Return something signalling "invalid" or "error" (e.g. "-1") or throw error if
+//    a problem came up or there was not Item with this identifier.
+
+functions:
+    Get_Current_Part_ID   // very important
+    
+        // the following functions can probably be added later....
+        // also, maybe we should find a generic way to write these for all Categories....
+        Get_Current_Action_ID       
+        Get_Current_Rate_ID         
+        Get_Current_TimeSeries_ID 
+        Get_Current_Simulation_ID 
+
+all return  New_Current_Item_ID
+
+Input parameters to provide at each call for all these functions:
+Namespace_ID
+    == defines implicitly the ModelID/QueryID/TaskID, or some other encapsulating item
+    == Parser will ask for this ID when starting to parse a namespace 
+    == Always set to 0 for now, which means the global namespace.
+IdentifierName
+    == a string that will be compared to the following Protobuffer variables:
+        
+Pseudocode for get functions:
+    for all ItemIDs of the given category:
+        if IdentifierName == CurrentItemID.UserName Then return Item_ID
+        if IdentifierName == CurrentItemID.UserIndex Then return Item_ID
+        if IdentifierName == CurrentItemID.UserNameShort Then return Item_ID
+        if IdentifierName == CurrentItemID.UserNameSpeaking Then return Item_ID
+        if IdentifierName == CurrentItemID.LatexMathNameShort Then return Item_ID
+        if IdentifierName == CurrentItemID.LatexMathNameSpeaking Then return Item_ID
+        for all Synonyms: 
+            if IdentifierName == CurrentItemID.SynonymIndex.CurrSynonym Then return Item_ID
+    Goal: The code above works if all identifiers are unique...
+    
+
+
+
+
+
+////////////// must have interface functions.
+
+////////////////////////////////////////////////////////////////////////////////////
+
+Action_Does_Transform_Add_Rate_Reference
+        Namespace_ID
+        Action_ID
+        RateEquationIdentifier
+        
+////////////////////////////////////////////////////////////////////////////////////
+
+Action_Does_Transform_Add_Rate_Parameter
+        Namespace_ID
+        Action_ID
+        ParameterRoleType_demanded_by_Rate
+        ParameterValue_given_by_Action
+
+////////////////////////////////////////////////////////////////////////////////////
+
+Part_Initialize_Population_Amount
+        Namespace_ID
+	Part_IdentifierName
+        Initial_Amount
+
+////////////////////////////////////////////////////////////////////////////////////
+
+
+TimeSeries_Amounts_Does_Record_Details
+        The long list of parameters, either as a list or one by one?
+        
+        
+        
+////////////////////////////////////////////////////////////////////////////////////
+        
+Simulation_Times
+        Time_Start
+        Time_Stop
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////
+
+// ### Action_Does_Transform_Add_Event_Affecting_Part
+// Whenever something happens in an action, it is an event (consume/produce).
+// A substantial number of details in Protobuf will be updated, all in Action.
+// Do resist the temptation to update all the corresponding counter part fields in Part here.
+// The Part related data will need to be put into place by a transformer to be more future proof and more robust.
+
+function:
+    Add_Action_Event_Transforming_Part
+    // counterpart for Part --- Add_Part_Contribution_to_Action
+    
+return: void or error or int to report status. 
+
+Parameters:
+    Namespace_ID
+    Action_ID
+    Part_IdentifierName
+    Amount_Change_Sign
+    Amount_Change_Size
+    Amount_for_Propensity
+    Action_Part_InteractionType 
+
+        
+
+Details to update in Action:
+
+    Depending on which type of interaction this is, set for one of
+            Part_Consumed  
+            Part_Produced   
+            Part_RateModifying   
+            Part_RateIncreasing  
+            Part_RateDecreasing  
+
+    the following fields (assuming Part_Consumed ) 
+        Action.Part_Consumed.Part_Name_Source.Value_Parsed ( and set Value_Current to same string)
+        Action.Part_Consumed.Part_Name_Source.Value_Current  
+            // Do not set Action.Part_Consumed.Part_Name_Source.Part_ID unless you want to hack ; that is the job of a transformer
+        Action.Part_Consumed.Change_Sign  double 
+        Action.Part_Consumed.Part_Amount_Change_Size_Source.Value_Current  
+        Action.Part_Consumed.Part_Amount_Change_Size_Static    double  
+        Action.Part_Consumed.Part_Amount_for_Propensity_Source.Value_Current  
+        Action.Part_Consumed.Part_Amount_for_Propensity_Static    double
+
+
+
+
+
+
+
+
+
+
+
+
+// TODO  
+
+
+    
+///// not now. Todo somethin like this in  future....
+    
+////////////////////////////////////////////////////////////////////////////////////
+// ### Add_to_Part_the_Actions_where_this_part_plays_a_role  // used when parsing parts (not now)
+    
+
+  
+Details to update in Part:
+    Part.Population.Amount_Change_Rate_CausedBy_Action_Compiled.Action_Causing_Change.Current_ID
+    Part.Population.Amount_Change_Rate_CausedBy_Action_Compiled.Rate_Equation_Type_Causing_Change.Current_ID
+    Part.Population.Amount_Change_Rate_CausedBy_Action_Compiled.Change_Sign.Current_ID
+    Part.Population.Amount_Change_Rate_CausedBy_Action_Compiled.Change_Size.Current_ID
+    
+    // depending on which type of interactions this is, add the Action_ID to one of the corresponding lists:
+    Part.Population.Affected_Action_Consuming.ID.Current_ID
+    Part.Population.Affected_Action_Modifying.ID.Current_ID
+    Part.Population.Affected_Action_Inhibiting.ID.Current_ID
+    Part.Population.Affected_Action_Stimulating.ID.Current_ID
+    Part.Population.Action_Producing.ID.Current_ID
+
+    
+    
+
+    
+    
+    

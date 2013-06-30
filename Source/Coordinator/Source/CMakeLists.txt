@@ -50,9 +50,10 @@ include_directories ("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Parser/")
 add_subdirectory ("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Parser/" "${CMAKE_CURRENT_BINARY_DIR}/Parser" )
 
 
-add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Input/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Input/bin")
-add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Output/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
-add_subdirectory("${INTREP_SOURCE_DIR}/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf") 
+add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Input/Source"       "${CMAKE_CURRENT_BINARY_DIR}/Interface_Input/bin")
+add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Output/Source"      "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
+add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Transformer/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Transformer/bin")
+add_subdirectory("${INTREP_SOURCE_DIR}/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf")
 
 
 
@@ -66,9 +67,7 @@ add_subdirectory("${INTREP_SOURCE_DIR}/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/L
 # define set of sources
 set ( Evolvix_Coordinator_Sources 
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Types.hpp"
-	"$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Coordinator.hpp"
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Coordinator/Source/Main.cpp"
-	"$ENV{EVOLVIX_ROOT_DIR}/Source/Coordinator/Source/Coordinator.cpp"
 )
 
 

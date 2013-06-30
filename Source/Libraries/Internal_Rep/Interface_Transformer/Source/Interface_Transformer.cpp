@@ -1,0 +1,193 @@
+/// 
+///  @file  Interface_Input.cpp
+///  
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///  as described at http://evolvix.org/intro/legal
+/// 
+///  The license chosen for this file is the BSD-3-Clause 
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///  
+///  Copyright (c) 6/29/13  Authors and contributors as listed in the corresponding 
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification, 
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice, 
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice, 
+///     this list of conditions and the following disclaimer in the documentation 
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor 
+///     the names of other contributors to the project may be used to endorse or promote 
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+///  @todo      none
+///  @bug       none
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     none
+///  @details   none
+////////////////////////////////////////////////////////////////////////////////
+
+#include "Evolvix_Headers/Internal_Rep.hpp"
+
+namespace EIR = Evolvix::Internal_Rep;
+namespace EPB = Evolvix::Internal_Rep::Protobuf;
+
+EIR::Interface_Transformer::Interface_Transformer() : Internal_Rep_ptr(NULL) {}
+
+EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar) :
+Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+
+Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID() {
+    Internal_Rep_ptr->add_action();
+    return Next_Action_ID++;
+}
+
+void EIR::Interface_Input::Add_Affected_Part(const Action_ID Action_ID_vpar, const Part_ID Part_ID_vpar) {
+    
+    EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Consumed_ptr
+        =  
+        Internal_Rep_ptr->
+        mutable_action(Action_ID_vpar)->
+        mutable_specific()->
+        mutable_does()->
+        mutable_parttransformation_exponentialwaitingtime_forward()->
+        add_part_consumed();
+    
+    Part_Consumed_ptr->mutable_part_id()->set_final_id(Part_ID_vpar);
+}
+
+
+Evolvix::Part_ID EIR::Interface_Input::Add_Part(const std::string& Init_Value,
+                                                const std::string& Memo_Name,
+                                                const std::string& UserIndex_Name)
+{
+    
+    EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
+    EPB::String_Source *String_ProtoBuf = new EPB::String_Source;
+    EPB::Field_Part_Population *Part_ProtoBuf = new EPB::Field_Part_Population;
+    
+    Internal_Rep_ptr->add_part();
+    Part_ID PT_ID = Internal_Rep_ptr->part_size()-1;
+    Item_ProtoBuf->set_memo_id(Memo_Name);
+    Item_ProtoBuf->set_current_id(PT_ID);
+    
+    Internal_Rep_ptr->mutable_part(PT_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    set_allocated_item_id(Item_ProtoBuf);
+    
+    
+    String_ProtoBuf->set_value_current(UserIndex_Name);
+    
+    Internal_Rep_ptr->mutable_part(PT_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    set_allocated_userindex(String_ProtoBuf);
+    
+    Part_ProtoBuf->set_amount_initial_population(to_double(Init_Value));
+    Internal_Rep_ptr->mutable_part(PT_ID)->
+    mutable_specific()->mutable_does()->
+    set_allocated_population(Part_ProtoBuf);
+    
+    return PT_ID;
+}
+
+Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(
+                 const std::string& Observed_Part,          // Part_ID
+                 const std::string& StartTime,              // Time_Start
+                 const std::string& StopTime,               // EndTime
+                 const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0 ]
+                 const std::string& UpperLimit,             // UpperLimit_Value [ DEFAULT = 0 ]
+                 const std::string& AccuracyMethod_ID,      // Accuracy [DEFAULT=0] 0 = None, 1 = Relative, 2 = Abs, 3 = Log
+                 const std::string& AcurracyTolerance,      // AcurracyTolerance [ DEFAULT = 0 ]
+                 const std::string& AcurracyTolerance_2,    // AcurracyTolerance_2 [ DEFAULT = 0 ]
+                 const std::string& ReportingTime_Interval, // ReportingTime_Interval [ DEFAULT = 0 ]
+                 const std::string& Crossing_Times,         // Crossing_Times [ DEFAULT empty ]
+                 const std::string& Crossing_Amounts,       // Crossing_Amounts [ DEFAULT empty ]
+                 const std::string& Filename )              // File_Name  [ DEFAULT empty ]
+{
+    EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
+    EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
+    
+    Internal_Rep_ptr->add_timeseries();
+    TimeSeries_ID TS_ID = Internal_Rep_ptr->timeseries_size()-1;
+    Item_ProtoBuf->set_current_id(TS_ID);
+    
+    Internal_Rep_ptr->mutable_timeseries(TS_ID)
+    ->mutable_general()->mutable_is()->mutable_identity()
+    ->set_allocated_item_id(Item_ProtoBuf);
+    
+    TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part));
+    TS_ProtoBuf->set_starttime(to_double(StartTime));
+    TS_ProtoBuf->set_stoptime(to_double(StopTime));
+    if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
+    if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
+    if(!AccuracyMethod_ID.empty()){TS_ProtoBuf->set_accuracymethod(to_int32(AccuracyMethod_ID));}
+    if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_int32(AcurracyTolerance));}
+    if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_int32(AcurracyTolerance_2));}
+    if(!ReportingTime_Interval.empty()){TS_ProtoBuf->set_reportingtime_interval(to_double(ReportingTime_Interval));}
+    if(!Crossing_Times.empty()){TS_ProtoBuf->set_record_value_when_crossing_times(Crossing_Times);}
+    if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_record_time_when_crossing_amounts(Crossing_Amounts);}
+    if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_file_name(Filename);}
+    
+    Internal_Rep_ptr->mutable_timeseries(TS_ID)
+    ->mutable_specific()->mutable_does()
+    ->set_allocated_amount_details(TS_ProtoBuf);
+    
+    return TS_ID;
+}
+
+Evolvix::Simulation_ID EIR::Interface_Input::Add_SimulationDAE(
+                const std::string& Relative_Tolerance,
+                const std::string& Time_Start,
+                const std::string& Time_Stop,
+                const std::string& InitialStepsize,
+                const std::vector<std::string>& muEquations)
+{
+    
+    EPB::Simulation_Is_Section_Fields *SimIs_ProtoBuf = new EPB::Simulation_Is_Section_Fields ;
+    EPB::Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new  EPB::Simulation_Does_Section_Fields;
+    EPB::Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new  EPB::Field_Simulation_Details_DAE_IDAS_dense;
+    EPB::Item_ID_Core *Item_ProtoBuf = new  EPB::Item_ID_Core;
+    
+    Internal_Rep_ptr->add_simulation();
+    Simulation_ID Sim_ID = Internal_Rep_ptr->simulation_size()-1;
+    
+    Item_ProtoBuf->set_current_id(Sim_ID);
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_general()->mutable_is()->mutable_identity()
+    ->set_allocated_item_id(Item_ProtoBuf);
+    
+    SimDoes_ProtoBuf->set_time_start(to_double(Time_Start));
+    SimDoes_ProtoBuf->set_time_stop(to_double(Time_Stop));
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()
+    ->set_allocated_does(SimDoes_ProtoBuf);
+    
+    
+    SimIs_ProtoBuf->set_simulation_type(1);
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->set_allocated_is(SimIs_ProtoBuf);
+    
+    DAE_IDAS_ProtoBuf->set_initialstepsize(to_double(InitialStepsize));
+    DAE_IDAS_ProtoBuf->set_relativetolerance(to_double(Relative_Tolerance));
+    
+    for (int i = 0; i < muEquations.size(); i++){DAE_IDAS_ProtoBuf->add_dae_equation_muparserstring(muEquations[i].c_str());}
+    
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)
+    ->mutable_specific()->mutable_is()
+    ->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
+    
+    return Sim_ID;
+    
+}
+
+
+
