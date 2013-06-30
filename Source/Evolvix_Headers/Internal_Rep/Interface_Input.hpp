@@ -60,7 +60,6 @@ namespace Internal_Rep {
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Nondefault constructor.
-        ///  @details   <#ToDo_detailed_description#>
         ///  @param     Quest* which points to a protocol buffer representation of a Quest
         ///
         Interface_Input(Protobuf::Quest* const);
@@ -78,6 +77,13 @@ namespace Internal_Rep {
         ///  @return    Action_ID of the Action corresponding to the UserName parameter.
         ///
         Action_ID Get_Action_ID();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Links a part and an action.
+        ///  @param     Action_ID
+        ///  @param     Part_ID
+        ///
+        void Add_Affected_Part(const Action_ID, const Part_ID);
         
         void Add_Rate();
         void Add_TimeSeries();
