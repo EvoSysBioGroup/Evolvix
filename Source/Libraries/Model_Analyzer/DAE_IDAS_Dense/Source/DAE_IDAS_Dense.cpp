@@ -52,7 +52,7 @@ EMA::DAE_IDAS_Dense::DAE_IDAS_Dense() {
 EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 }
 
-void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface& Input_rpar) {
+void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& Input_rpar) {
 
     NumberOfParts = Input_rpar.Get_EIR__Part__ID_Maximal(); //It takes the dots into consideration so thats why it divides
     

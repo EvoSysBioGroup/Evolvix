@@ -5,8 +5,7 @@
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Worker.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
 
 #include <vector>
 #include <string>
@@ -15,9 +14,8 @@
 #include "boost/test/unit_test.hpp"
 
 struct SSA_Fixture {
-    Evolvix::Internal_Rep::Interface InterData;
+    Evolvix::Internal_Rep::Interface_Output InterData;
     Evolvix::Worker Worker_SSA;
-    Mock_Internal_Rep EIR;
     
     size_t NumberOfParts;                                       // Number of Parts
     std::vector<double> Initial_Amounts;                        // Initial y components

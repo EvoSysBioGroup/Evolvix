@@ -45,7 +45,7 @@
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -59,9 +59,9 @@ namespace Evolvix {
     public:
         Worker();
         virtual ~Worker();
-        void Initialize(Internal_Rep::Interface &InterData_rpar);
+        void Initialize(Internal_Rep::Interface_Output &InterData_rpar);
         void Start();
-        Internal_Rep::Interface* Interface_Worker;
+        Internal_Rep::Interface_Output* Interface_Worker;
         std::vector<Query::TimeSeries_Amounts_Manager> TSM;
         std::vector<Model_Analyzer::Model_Analyzer*> Analyzer;
     private:

@@ -50,7 +50,7 @@ E::Worker::Worker(){
 E::Worker::~Worker(){
 }
 
-void E::Worker::Initialize(Internal_Rep::Interface &InterData_rpar) {
+void E::Worker::Initialize(Internal_Rep::Interface_Output &InterData_rpar) {
     Interface_Worker = &InterData_rpar;
     Task_ID External_Index_Task_ID = 0;
     Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);

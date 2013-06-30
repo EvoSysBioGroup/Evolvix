@@ -14,11 +14,11 @@ file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files})
 
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Source" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
-target_link_libraries(SSA_SDM_Tests SSA_SDM_Library)
+target_link_libraries(SSA_SDM_Tests SSA_SDM_Lib)
 
 add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface/Source/" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Interface/bin")
 
-target_link_libraries(SSA_SDM_Tests Interface_Library)
+target_link_libraries(SSA_SDM_Tests Interface_Lib)
 
 
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")

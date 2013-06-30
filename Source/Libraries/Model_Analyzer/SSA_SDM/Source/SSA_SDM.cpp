@@ -49,7 +49,7 @@ EMA::SSA_SDM::SSA_SDM() {
 
 EMA::SSA_SDM::~SSA_SDM() {}
 
-void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface& Interface_rpar) {
+void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rpar) {
     /// \todo Set the RNG from outside the SSA_SDM simulator
     RNG = Random_Number_Generator();
     RNG.Seed(0);
@@ -66,7 +66,7 @@ void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface& Interface_rpar) {
     Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
 }
 
-void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface& Interface_rpar) {
+void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface_Output& Interface_rpar) {
     for(Part_ID ID = 0; ID < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
         Parts.push_back(Part(ID));
         Parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(ID));
@@ -75,7 +75,7 @@ void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface& Interface_rpa
     assert(Parts.size() > 0);
 }
 
-void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface& Interface_rpar) {
+void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface_Output& Interface_rpar) {
     for(Action_ID ID = 0; ID < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
         Actions.push_back(Action(ID));
     }
@@ -89,7 +89,7 @@ void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface& Interface_r
     Initialize_Propensities(Interface_rpar);
 }
 
-void EMA::SSA_SDM::Initialize_Affected_Parts(const Internal_Rep::Interface& Interface_rpar) {
+void EMA::SSA_SDM::Initialize_Affected_Parts(const Internal_Rep::Interface_Output& Interface_rpar) {
     for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
         std::vector<Part_ID> Affected_Parts = Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(Action_it->Get_ID());
         
@@ -101,7 +101,7 @@ void EMA::SSA_SDM::Initialize_Affected_Parts(const Internal_Rep::Interface& Inte
     }
 }
 
-void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface& Interface_rpar) {
+void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output& Interface_rpar) {
     //the index of the Memo_ID strings corresponds to a Part_ID
     const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
     

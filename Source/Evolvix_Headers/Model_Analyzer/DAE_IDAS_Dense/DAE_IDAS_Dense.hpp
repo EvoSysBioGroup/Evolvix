@@ -51,7 +51,7 @@
 #define Data_container(v,i)    NV_Ith_S(v,i-1)
 
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 
 #include <IDAS/idas.h>             /* prototypes for IDASfcts. and consts. */
@@ -84,7 +84,7 @@ namespace Model_Analyzer {
         virtual ~DAE_IDAS_Dense();
         
         /** Temporal Solution for Initializing the Solver */
-        virtual void Initialize(const Internal_Rep::Interface& Input_rpar);
+        virtual void Initialize(const Internal_Rep::Interface_Output& Input_rpar);
             
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     arries out the recursive steps to compute the Amounts for every part

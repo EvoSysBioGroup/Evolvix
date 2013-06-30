@@ -22,7 +22,7 @@ file(GLOB TSM_Headers "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Query/TimeS
 file(GLOB TSM_CPP_FIles "./*.cpp")
 
 #Construct the library
-add_library(TSM_Library STATIC ${TSM_Headers} 
+add_library(TSM_Lib STATIC ${TSM_Headers} 
 #	${Model_Analyzer_Header} 
 #	${Interface_Header}
 	${TSM_CPP_FIles})

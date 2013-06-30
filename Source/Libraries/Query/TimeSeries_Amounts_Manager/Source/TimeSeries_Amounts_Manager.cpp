@@ -16,7 +16,7 @@ EQ::TimeSeries_Amounts_Manager::TimeSeries_Amounts_Manager() {
 EQ::TimeSeries_Amounts_Manager::~TimeSeries_Amounts_Manager() {
 }
 
-void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface &TS_rpar) {
+void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Output &TS_rpar) {
 
     
     for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){

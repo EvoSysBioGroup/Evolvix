@@ -27,7 +27,7 @@ namespace Evolvix {
         class Model_Analyzer;
     }
     namespace Internal_Rep {
-            class Interface;
+            class Interface_Output_Output;
     }
     namespace Query {
 
@@ -128,7 +128,7 @@ namespace Evolvix {
          * @param TS_rpar of type TS_set
          * @sa TimeSeries_Amounts_Manager::TS_Input
          */
-        void Initialize(const Internal_Rep::Interface &TS_rpar);
+        void Initialize(const Internal_Rep::Interface_Output &TS_rpar);
         
         /** Report_Requested_Amounts.
          * Manages the TSRs and also reports the Time_Global_Current to those Active TSRs that need it.

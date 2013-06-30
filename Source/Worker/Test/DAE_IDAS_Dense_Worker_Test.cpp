@@ -5,8 +5,8 @@
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Worker.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Mock_Internal_Rep.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+
 #include "Evolvix_ProtoBuf_Special.pb.h"
 #include <vector>
 #include <string>
@@ -15,9 +15,8 @@
 using namespace Evolvix::Internal_Rep::Protobuf;
 
 struct DAE_Fixture {
-    Evolvix::Internal_Rep::Interface InterData;
+    Evolvix::Internal_Rep::Interface_Output InterData;
     Evolvix::Worker Worker_DAE;
-    Mock_Internal_Rep EIR;
     Evolvix::Internal_Rep::Protobuf::Quest Quest_ProtoBuf;
 
     size_t NumberOfParts;                    // number of parts
@@ -263,7 +262,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     std::cout << Quest_ProtoBuf.DebugString();
     
     output.close();
-    
+    /*
     EIR.Task_input(0,
                     1,
                     true,
@@ -274,6 +273,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     
     
     Worker_DAE.Start();
+     */
 }
 BOOST_AUTO_TEST_CASE(Roberts_Model) {
     /*

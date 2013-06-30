@@ -46,7 +46,7 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
 
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
@@ -78,7 +78,7 @@ namespace Model_Analyzer {
         ///  @details   Uses the interface to get information about the Evolvix model, and uses that information to initialize the simulator.
         ///  @param     Interface to the Evolvix internal representation.
         ///
-        virtual void Initialize(const Internal_Rep::Interface&);
+        virtual void Initialize(const Internal_Rep::Interface_Output&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Starts the simulation.
@@ -177,26 +177,26 @@ namespace Model_Analyzer {
         ///  @details   Sets Parts' Amount and ID member variables.
         ///  @param     Interface which provides access to the Internal_Rep.
         ///
-        void Initialize_Parts(const Internal_Rep::Interface&);
+        void Initialize_Parts(const Internal_Rep::Interface_Output&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the Actions.
         ///  @details   Sets the actions' ID, Propensity_Function, and Affected_Parts member variables.
         ///  @param      Interface which provides access to the Internal_Rep.
         ///
-        void Initialize_Actions(const Internal_Rep::Interface&);
+        void Initialize_Actions(const Internal_Rep::Interface_Output&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes all of the actions' Affected_Parts member variable.
         ///  @param     Interface which provides access to the Internal_Rep.
         ///
-        void Initialize_Affected_Parts(const Internal_Rep::Interface&);
+        void Initialize_Affected_Parts(const Internal_Rep::Interface_Output&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the propensities and the propensity functions.
         ///  @param     Interface which provides access to the Internal_Rep.
         ///
-        void Initialize_Propensities(const Internal_Rep::Interface&);
+        void Initialize_Propensities(const Internal_Rep::Interface_Output&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Matches the variables in a muParser expression to the corresponding Parts' amounts.

@@ -29,8 +29,8 @@ include_directories("${MUPARSER_INCLUDE_DIR}")
 find_package(IDAS REQUIRED)
 include_directories("${IDAS_INCLUDE_DIR}")
 
-add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Library")
+add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Lib")
 
 add_executable(DAE_IDAS_Dense_Test "./DAE_IDAS_Dense_Test.cpp")
 
-target_link_libraries(DAE_IDAS_Dense_Test DAE_IDAS_Dense_Library)
+target_link_libraries(DAE_IDAS_Dense_Test DAE_IDAS_Dense_Lib)

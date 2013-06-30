@@ -35,15 +35,15 @@ include_directories("${IDAS_INCLUDE_DIR}")
 file(GLOB DAE_IDAS_Dense_CPP_FILES "./*.cpp")
 
 #Construct the library
-add_library(DAE_IDAS_Dense_Library STATIC 
+add_library(DAE_IDAS_Dense_Lib STATIC 
 	${DAE_IDAS_Dense_Headers} 
 	${Model_Header} 
 	${DAE_IDAS_Dense_CPP_FILES})
 	
-target_link_libraries(DAE_IDAS_Dense_Library "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/lib/libsundials_idas.a")
-target_link_libraries(DAE_IDAS_Dense_Library "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/lib/libsundials_nvecserial.a")
-target_link_libraries(DAE_IDAS_Dense_Library ${MUPARSER_LIBRARY})
+target_link_libraries(DAE_IDAS_Dense_Lib "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/lib/libsundials_idas.a")
+target_link_libraries(DAE_IDAS_Dense_Lib "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS/lib/libsundials_nvecserial.a")
+target_link_libraries(DAE_IDAS_Dense_Lib ${MUPARSER_LIBRARY})
 
 find_package(muParser REQUIRED)
 include_directories("${MUPARSER_INCLUDE_DIR}")
-target_link_libraries(DAE_IDAS_Dense_Library ${MUPARSER_LIBRARY})
+target_link_libraries(DAE_IDAS_Dense_Lib ${MUPARSER_LIBRARY})

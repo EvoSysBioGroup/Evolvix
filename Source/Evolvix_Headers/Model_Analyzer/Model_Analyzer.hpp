@@ -14,7 +14,7 @@
 #define Model_Analyzer_h
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface/Interface.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
 #include "Evolvix_Headers/Types.hpp"
 
 
@@ -23,7 +23,7 @@ namespace Evolvix {
         class TimeSeries_Amounts_Manager;
     }
     namespace Internal_Rep {
-        class Interface;
+        class Interface_Output;
     }
     
     namespace Model_Analyzer {
@@ -48,7 +48,7 @@ namespace Evolvix {
              may not necessarily be called if any errors arise.
              @sa Model_Analyzer::Finalize()
              */
-            virtual void Initialize(const Internal_Rep::Interface&) = 0;
+            virtual void Initialize(const Internal_Rep::Interface_Output&) = 0;
             
             /** Start() is the major method of a results generator.  Besides doing the main work of a results generator, it should also support some other functionalities.  The caller should be able to
              pause the method by setting PauseFlag, which Start() routinely checks.  If Start() sees that PauseFlag has been set, then it immediately calls PrepareForPause().  After
