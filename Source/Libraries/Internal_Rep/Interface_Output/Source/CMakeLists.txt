@@ -14,10 +14,11 @@ add_library(Interface_Output_Lib STATIC
 	
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}//Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src")
 
 find_package(Protobuf REQUIRED)
 include_directories("${PROTOBUF_INCLUDE_DIR}")
 
 find_package(Boost REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
+
+

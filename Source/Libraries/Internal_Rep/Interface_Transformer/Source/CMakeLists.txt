@@ -15,9 +15,9 @@ add_library(Interface_Transformer_Lib STATIC
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 
-add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Tool/Lex_Cast" "${CMAKE_CURRENT_BINARY_DIR}/Tool/Lex_Cast/bin")
-
 find_package(Protobuf REQUIRED)
 include_directories("${PROTOBUF_INCLUDE_DIR}")
+
+
 
 

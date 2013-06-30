@@ -54,9 +54,7 @@ add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Input/Source"       "${CMAKE_CU
 add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Output/Source"      "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
 add_subdirectory("${INTREP_SOURCE_DIR}/Interface_Transformer/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Transformer/bin")
 add_subdirectory("${INTREP_SOURCE_DIR}/Protobuf" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf")
-
-
-
+add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Tool/Lex_Cast" "${CMAKE_CURRENT_BINARY_DIR}/Tool/Lex_Cast/bin")
 
 
 
@@ -83,7 +81,8 @@ target_link_libraries (
 		Evolvix_Parser_Library
 	        Interface_Input_Lib
     	        Interface_Output_Lib
-	       Evolvix_Protobuf_Lib
+	        Evolvix_Protobuf_Lib
+		Lex_Cast_Lib
 		"${PROTOBUF_LIB_DIR}/libprotobuf.a"
 		"${PROTOBUF_LIB_DIR}/libprotoc.a"
 		"${BOOST_LIB_DIR}/libboost_filesystem.a"
