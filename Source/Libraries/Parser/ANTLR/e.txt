@@ -1,0 +1,27 @@
+
+
+Quest asdf  {
+
+    Question     :   "W ill I get ANTLR to work ?      "
+    
+    //" There is more to this to say "Created by Laurence_Loewe on 20130423 version v0r0c2
+    
+}
+
+
+Simulate from 234 to 2340
+
+
+Simulate until 23409
+
+Simulate from 223232323232334 to 2334240  
+
+
+Initial Amount of Foxes = 234234
+Initial  Amount     of  
+    Rabbits    =    234     
+    
+    
+
+
+

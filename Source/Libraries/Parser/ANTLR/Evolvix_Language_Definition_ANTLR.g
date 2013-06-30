@@ -4,6 +4,10 @@ grammar Evolvix_Language_Definition_ANTLR ;
 options
 {
     language = Cpp;
+    
+    backtrack=true;  	// helps resolve ambiguities, especially during protoyping
+    memoize=true;		// makes backtrack more efficient at the cost of memory
+    
 }
 
 tokens
@@ -26,17 +30,22 @@ tokens
 //    GREATER_THAN 		= '>' ;
 //    LESS_THAN 		= '<' ;
     
-	K_QUEST				='Quest' ;
-	K_MODEL				='Model' ;
-	K_QUERY				='Query' ;
-	K_TASK				='Task' ;
-	K_PART				='Part' ;
-	K_ACTION			='Action' ;
-	K_RATE				='Rate' ;
-	K_TIMESERIES		='TimeSeries' ;
-	K_SIMULATION		='Simulation' ;
+    // Keywords for Categories (KC_...)
+	KC_QUEST				='Quest' ;
+	KC_MODEL				='Model' ;
+	KC_QUERY				='Query' ;
+	KC_TASK				='Task' ;
+	KC_PART				='Part' ;
+	KC_ACTION			='Action' ;
+	KC_RATE				='Rate' ;
+	KC_TIMESERIES		='TimeSeries' ;
+	KC_SIMULATION		='Simulation';
 	
-	K_REPLACE			='Replace' ;
+    // Keywords for Implicit Statements (KI_...)
+	KI_SIMULATE				='Simulate' ;
+	KI_INITIAL				='Initial' ;
+	
+//	K_REPLACE			='Replace' ;
 }
  
 @parser::includes
@@ -113,23 +122,36 @@ tokens
 // all parser rules are lowercase and all lexer rules (and tokens) are uppercase.
 //
 // LEXER rules prefixes:
-// K_ = Keyword usually defined as special token
+// KC_ = Keyword usually defined as special token
 // all other lexer rules are few and do not use a special prefix. ALL LEXER RULE NAMES ARE CAPITALIZED. 
 
 
 
+///////////////////////////////// High-level grammar Overview of top level statements //////////////////////////////////////////
 
 
 
 c_Quest_File_Content   // returns [] 
 	: 
-		ws* 	( 	  	c_Quest_Statement  ws*
-//				|    	c_Statement_Explicit 
-//				|  	i_Statement_Implicit
+		ws* 	( 	  	c_Quest_Statement  		ws*
+				|    	c_Statement_Explicit  	ws*
+				|  		c_Statement_Implicit  	ws*
 				)*
 		EOF 
 	;
 
+
+c_Statement_Implicit 
+	:		i_Part_Initialize_Amount 
+		| 	i_Simulate_Easy_Start
+		
+	;
+c_Statement_Explicit 
+	:	
+			c_Action
+	|		c_Rate
+	|		c_TimeSeries
+	;
 
 
 ///////////////////////////////// Quest Statement Begin //////////////////////////////////////////
@@ -165,17 +187,17 @@ c_Quest_Statement
 	}
 	:
 	
-		K_QUEST 
+		KC_QUEST ws+ 
 	
-		//( ws+ b_Float  )?  	{  std::cout << " b_UserIndex UserIndex b_Float= "  <<$b_Float.text  << std::endl; }
+		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
 	
-		( ws+ b_UserName  )? 	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		(   b_UserName ws+  )  	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
 		
-		 ws* CURLY_BRACKET_OPEN   ws*
+		 CURLY_BRACKET_OPEN   ws+
 		
 		
  			{     
-				//$c_Quest_Statement::UserIndex = $b_Float.text; 
+			// 	$c_Quest_Statement::UserIndex = $b_UserIndex.text; 
 				$c_Quest_Statement::UserName = $b_UserName.text; 
 				
 				// DEBUG:
@@ -183,9 +205,9 @@ c_Quest_Statement
 			} 
 		
 
-		d_InfoBlock {  std::cout << "InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
+		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
 		
-		ws*
+		ws+
     	CURLY_BRACKET_CLOSE
 		
 	
@@ -194,30 +216,149 @@ c_Quest_Statement
 	
 ///////////////////////////////// Quest Statement End //////////////////////////////////////////
 
-c_Statement_Explicit 
-	:	'Qusest'
+	
+c_Action
+	:	KC_ACTION
 	;
+c_Rate
+	:	KC_RATE
+	;
+	
+c_TimeSeries
+	:	KC_TIMESERIES
+	;
+i_Part_Initialize_Amount
+	scope {
+      	std::string Part_Initialize_Amount_Part_IdentifierName ; 
+      	std::string Part_Initialize_Amount_Amount; 
+    	}
+	@init
+	{		
+		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName = ""; 
+		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "";
+		
+		// DEBUG:  std::cout << "Part Amount initialization complete. \n";
+	}
+	:	( 	KI_INITIAL ws+ 'Amount' ws+ 
+			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
+			 '=' ws+ b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
+			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
+ 			{   //Export parsing results here   // DEBUG:
+				std::cout 	<< "Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
+							<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  << std::endl; 
+			} 
+		)
+		
+	;
+		
+	 
+	 
+ b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
+ b_Part_Initialize_Amount_Amount  				:	b_Integer ;
+		
+		
+		
+i_Simulate_Easy_Start
+	scope {
+      	std::string Simulation_Time_Start ; 
+      	std::string Simulation_Time_Stop; 
+    	}
+	@init
+	{		
+		$i_Simulate_Easy_Start::Simulation_Time_Start = ""; 
+		$i_Simulate_Easy_Start::Simulation_Time_Stop = "";
+		
+		// DEBUG:  std::cout << "Simulation initialization complete. \n";
+	}
+	:	( 	KI_SIMULATE ws+ 
+			'from' ws+ b_Simulation_Time_Start ws+ 	  	{   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   }
+			'to' ws+ b_Simulation_Time_Stop  			{   $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
+			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
+ 			{   //Export parsing results here   // DEBUG:
+				std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
+			} 
+		)
+		|
+		( 	KI_SIMULATE ws+ 
+			'until' ws+ b_Simulation_Time_Stop ws+ 	  	{   $i_Simulate_Easy_Start::Simulation_Time_Start = "0";  $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
+			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
+ 			{   //Export parsing results here   // DEBUG:
+				std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
+			} 
+		)
+	;
+		
 
-i_Statement_Implicit 
-	:	'Quesdt'
-	;
- 
+ b_Simulation_Time_Start  :	b_Integer ;
+ b_Simulation_Time_Stop  :	b_Integer ;
  
 	
 ///////////////////////////////// Info Block  //////////////////////////////////////////
 	
 d_InfoBlock 
-	:	b_InfoBlockType								// obligatry
-		//( 	ws+   b_UserIndex )? 
-		(ws+ b_UserName )? // optional	
+	scope {
+	
+		/// Variables defined in the Scope statement of a rule are visible to 
+		/// any rule called by this method or rule directly or indirectly.
+       	/// There is also a stack of these variables, one slot for each nested
+       	/// invocation of this method that is generated by this rule.  
+       	/// If you have a method nested within another method then you have
+       	/// these variables on the stack.  Referencing
+       	/// 	 $parser_rule_name.variable_name    
+       	/// always access the topmost variable, i.e. the one that was read last.  
+       	/// Currently we do not have a way to access earlier elements on the stack.
+       	/// If there is a sequence of elements and you need to access each one, then do this
+       	///    ( MyMatchedElement { $MyContextRuleOfMyMatchedElement::MyVariableAsDefinedInScopeOfMyContextRule =  $MyMatchedElement.text ; } )*
+       	/// which repatedly assigns the text of MyMatchedElement element to the variable available.
+       	/// While this is not very useful in itself, the same trick can send the info to more useful destinations.
+       	 
+      	std::string InfoBlockType; 
+      	std::string UserName; 
+      	std::string UserIndex; 
+      	std::string OneLineSummary; 
+      	std::string DetailsText; 
+      	std::string AuthorLine; 
+    	}
+	@init
+	{		
+		$d_InfoBlock::InfoBlockType = ""; 
+		$d_InfoBlock::UserName = ""; 
+		$d_InfoBlock::UserIndex = "";
+		$d_InfoBlock::OneLineSummary = "";
+		$d_InfoBlock::DetailsText = "";
+		$d_InfoBlock::AuthorLine = "";
+
+		// DEBUG:
+		std::cout << "InfoBlock initialization complete. \n";
+	}
+	:	b_InfoBlockType	ws+							// obligatry
+		//( 	b_UserIndex ws+ )  
+		(	b_UserName  ws+ )?  // optional	
 		//	| b_UserName b_UserIndex?				// obligatory sequence for now ; else ANTLR throws errors
 		   
-		ws* ':'	ws* b_OneLineSummary  						// obligatory
-/*		// b_AuthorLines?							// obligatory sequence for now ; else ANTLR throws errors
-		 (ws* b_DetailsText)? 							// optional
-		 (ws* b_AuthorLine )*	 							// optional
-		( ws* '{' (ws* d_InfoBlock )* ws* '}' )?					// optional
-*/	;
+		 ':'	ws+ b_OneLineSummary   						// obligatory
+		 
+		 
+		// b_AuthorLines?							// obligatory sequence for now ; else ANTLR throws errors
+	//	 ( b_DetailsText   )? 							// optional
+	//	 ( b_AuthorLine   )*	 							// optional
+		 
+ 			{     
+			// 	$d_InfoBlock::UserIndex = $b_UserIndex.text; 
+				$d_InfoBlock::InfoBlockType = $b_InfoBlockType.text; 
+				$d_InfoBlock::UserName = $b_UserName.text; 
+				$d_InfoBlock::OneLineSummary = $b_OneLineSummary.text; 
+		//		$d_InfoBlock::DetailsText = $b_DetailsText.text; 
+		//		$d_InfoBlock::AuthorLine = $b_AuthorLine.text; 
+				
+				// DEBUG:
+				std::cout  << "InfoBlockType = "  << $d_InfoBlock::InfoBlockType  << "   UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl << "OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl ;
+				// << "DetailsText = "  << $d_InfoBlock::DetailsText << std::endl << "AuthorLine = "  << $d_InfoBlock::AuthorLine  << std::endl; 
+			} 
+		 
+		// (  '{' (ws* d_InfoBlock )* ws* '}' ) 					// optional
+		 
+	;
 
 b_InfoBlockType
 	:	K_INFOTYPE_QUEST_DOCU | K_INFOTYPE
@@ -226,8 +367,8 @@ b_OneLineSummary
 	:	STRING_QUOTED
 	;	
 b_AuthorLine
-	:		( 'Created'  |  'Modified'  |  'Reviewed' )
-		  	( 'by' b_ResearcherID 'on' b_Date  	'version' b_Version   ) 
+	:		( 'Created'  |  'Modified'  |  'Reviewed' ) SPACE_TAB+
+		  	( 'by'SPACE_TAB+ b_ResearcherID SPACE_TAB+ 'on'  SPACE_TAB+  b_Date  SPACE_TAB+	'version' SPACE_TAB+ b_Version   ) 
 	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
 	;
 b_DetailsText
@@ -235,20 +376,20 @@ b_DetailsText
 	;
 b_ResearcherID
 	:	IDENTIFIER 
-	 	| 	STRING_QUOTED   
-	 	| 	b_ReplaceStatement
+// 	 	| 	STRING_QUOTED   
+// 	 	| 	b_ReplaceStatement
 	;
 b_Date
-	:	// ( 	('0'..'9')('0'..'9')('0'..'9')('0'..'9') '-' ('0'..'9') ('0'..'9') '-' ('0'..'9') ('0'..'9') )
-	 	 	STRING_QUOTED   
-	 	| 	b_ReplaceStatement
+	:	   	DIGITS DIGITS DIGITS DIGITS   DIGITS DIGITS   DIGITS DIGITS  
+// 	 	 	STRING_QUOTED   
+// 	 	| 	b_ReplaceStatement
 	;
 	
 b_Version
-	:	//( 	'v' ('0'..'9')+ 'r' ('0'..'9')+ 'c' ('0'..'9')+  )  // v#r#c# (= version # release # change #)
-	 		b_UserIndex
-	 	| 	STRING_QUOTED   
-	 	| 	b_ReplaceStatement
+	:	 ( 	'v' DIGITS+ 'r' DIGITS+ 'c' DIGITS+  )  // v#r#c# (= version # release # change #)
+// 	 		b_UserIndex
+// 	 	| 	STRING_QUOTED   
+// 	 	| 	b_ReplaceStatement
 	;	
 
 
@@ -257,23 +398,24 @@ b_Version
 
 
 b_UserIndex
-	:		 ( DIGITS | '.' )+ 
+	:		DIGITS*//  ( DIGITS | '.' )+ 
 			 
 	 	   //INTEGER ('0'..'9' | '.')*  )   // DIGIT*  // ( DOT | DIGIT)*
 	;
 b_UserName
-	:	IDENTIFIER | STRING_QUOTED
+	:	IDENTIFIER 
+	//| STRING_QUOTED
 	;
-b_ReplaceStatement
-	:	K_REPLACE 'by' ( IDENTIFIER |  STRING_QUOTED  )
-	;	
+
+	
+// b_ReplaceStatement 	:	K_REPLACE 'by' ( IDENTIFIER |  STRING_QUOTED  ) ;	
 
 
 
 
 
 ws	// Make all Whitespace and comments explicit...; Wherever WS is allowed, Comments are too...
-	:	(LINE_ENDING | SPACE_TAB | COMMENT )    
+	:	(LINE_ENDING | SPACE_TAB ) // | COMMENT )    
 	;
 	
 	
@@ -306,14 +448,14 @@ b_Exponent
 /// In the future, implement these with the tokens command or some clever token dictionary.
 ///  	
 ///  	tokens {
-///  		K_QUEST='Quest';
+///  		KC_QUEST='Quest';
 ///  	} // end of list of tokens
 ///  
 /// For now just implement very high priority (i.e. early in list) Lexer Rules to generat the keyword tokens. 
 ///  	
 ///  	
 
-// K_QUEST :	'Quest' ;
+// KC_QUEST :	'Quest' ;
 //
 
 
@@ -348,8 +490,8 @@ IDENTIFIER
 
 
 COMMENT
-    :   '//' ~('\n'|'\r')* LINE_ENDING 				// '\r'? '\n' 				// {$channel=HIDDEN;}
-    |   '/*' ( options {greedy=false;} : . )* '*/' 	// {$channel=HIDDEN;}
+    :   '//' ~('\n'|'\r')* LINE_ENDING 				 {$channel=HIDDEN;} // '\r'? '\n' 				//
+    |   '/*' ( options {greedy=false;} : . )* '*/'   {$channel=HIDDEN;} 	// 
     ;
 
 
@@ -383,9 +525,7 @@ SPACE_TAB
 //    :  '\'\'\''('"\'')* ( ESC_SEQ | ~('\\'|'\'\'\'') )* '\'\'\''('\'')*
 //    ;
 
-STRING_TRIPLE_QUOTE
-   :  '\'\'\''  ( ESC_SEQ | ~('\\') )* '\'\'\''// ('\'')*
-    ;
+// STRING_TRIPLE_QUOTE :  '\'\'\''  ( ESC_SEQ | ~('\\') )* '\'\'\''// ('\'')*  ;
 
 
 STRING_QUOTED 
