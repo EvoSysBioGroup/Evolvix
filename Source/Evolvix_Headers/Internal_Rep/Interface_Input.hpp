@@ -72,7 +72,7 @@ namespace Internal_Rep {
         ///  @param     std::string which is the Part's UserName.
         ///  @return    Part_ID of the Part corresponding to the User Name parameter.
         ///
-        Part_ID Get_Part_ID(const std::string&);
+        Part_ID Get_Part_ID();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Always creates a new action in the Internal_Rep.
@@ -80,6 +80,21 @@ namespace Internal_Rep {
         ///  @return    Action_ID of the Action corresponding to the UserName parameter.
         ///
         Action_ID Get_Action_ID();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @details   Always creates a new action in the Internal_Rep.
+        ///  @param     std::string which is the Action's UserName.
+        ///  @return    Action_ID of the Action corresponding to the UserName parameter.
+        ///
+        Simulation_ID Get_Simulation_ID();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @details   Always creates a new action in the Internal_Rep.
+        ///  @param     std::string which is the Action's UserName.
+        ///  @return    Action_ID of the Action corresponding to the UserName parameter.
+        ///
+        TimeSeries_ID Get_TimeSeries_ID();
+        
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Links a part and an action.
@@ -95,7 +110,8 @@ namespace Internal_Rep {
         ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
         ///  @return    TimeSeries_ID      
         ///
-        TimeSeries_ID Add_TimeSeries(
+        void Add_TimeSeries_Details(
+             const Simulation_ID& TS_ID,                    // TimeSeries_ID
              const std::string& Observed_Part,              // Part_ID
              const std::string& StartTime,                  // Time_Start
              const std::string& StopTime,                   // EndTime
@@ -109,37 +125,45 @@ namespace Internal_Rep {
              const std::string& Crossing_Amounts,           // Record_Times_When_Crossing_values [ DEFAULT empty ]
              const std::string& Filename ) ;
                 
-        Simulation_ID Add_SimulationDAE(
-            const std::string& Relative_Tolerance,
-            const std::string& Time_Start,
-            const std::string& Time_Stop,
-            const std::string& InitialStepsize,
-            const std::vector<std::string>& muEquations);
+        void Add_DAE_IDAS_Details(
+             const Simulation_ID&   Sim_ID,
+             const std::string&     Relative_Tolerance,
+             const std::string&     InitialStepsize,
+             const std::vector<std::string>& muEquations);
         
-        Part_ID Add_Part(
-            const std::string& Init_Value,
-            const std::string& Memo_Name,
-            const std::string& UserIndex_Name);
+        void Add_Simulation_Time(
+             const Simulation_ID&   Sim_ID,
+             const std::string&     Time_Start,
+             const std::string&     Time_Stop);
+        
+        void Add_Part_Details(
+             const Part_ID PT_ID,
+             const std::string& Init_Value,
+             const std::string& UserName,
+             const std::string& UserIndex);
         
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
         
         Action_ID Next_Action_ID = 0;
         
-        bool            to_bool(const std::string& str){ return boost::lexical_cast<bool>(str);}
-        double          to_double(const std::string& str){ return boost::lexical_cast<double>(str);}
-        long double     to_longdouble(const std::string& str){ return boost::lexical_cast<long double>(str);}
-        float           to_float(const std::string& str){ return boost::lexical_cast<float>(str);}
+        bool            to_bool         (const std::string& str){ return boost::lexical_cast<bool>(str);}
+        double          to_double       (const std::string& str){ return boost::lexical_cast<double>(str);}
+        long double     to_longdouble   (const std::string& str){ return boost::lexical_cast<long double>(str);}
+        float           to_float        (const std::string& str){ return boost::lexical_cast<float>(str);}
         
-        int32           to_int32(const std::string& str){ return boost::lexical_cast<int32>(str);}
-        int64           to_int64(const std::string& str){ return boost::lexical_cast<int64>(str);}
-        uint32          to_uint32(const std::string& str){ return boost::lexical_cast<uint32>(str);}
-        uint64          to_uint64(const std::string& str){ return boost::lexical_cast<uint32>(str);}
-        
-        Part_ID         to_Part_ID(const std::string& str){ return boost::lexical_cast<Part_ID>(str);}
+        int32           to_int32        (const std::string& str){ return boost::lexical_cast<int32>(str);}
+        int64           to_int64        (const std::string& str){ return boost::lexical_cast<int64>(str);}
+        uint32          to_uint32       (const std::string& str){ return boost::lexical_cast<uint32>(str);}
+        uint64          to_uint64       (const std::string& str){ return boost::lexical_cast<uint32>(str);}
+    
+        Part_ID         to_Part_ID      (const std::string& str){ return boost::lexical_cast<Part_ID>(str);}
         TimeSeries_ID   to_TimeSeries_ID(const std::string& str){ return boost::lexical_cast<TimeSeries_ID>(str);}
-        Action_ID       to_Action_ID(const std::string& str){ return boost::lexical_cast<Action_ID>(str);}
+        Action_ID       to_Action_ID    (const std::string& str){ return boost::lexical_cast<Action_ID>(str);}
         Simulation_ID   to_Simulation_ID(const std::string& str){ return boost::lexical_cast<Simulation_ID>(str);}
+        
+        std::string     double_to_string(const double val){ return boost::lexical_cast<std::string>(val);}
+        std::string     int_to_string   (const int64 val){ return boost::lexical_cast<std::string>(val);}
         
     };
 

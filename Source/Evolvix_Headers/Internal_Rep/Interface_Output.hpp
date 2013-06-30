@@ -111,6 +111,7 @@ namespace Evolvix {
             /// Get a list of all Parts for the Model_ID associated with this Task_ID
             ///
             const std::string    Get_EIR__Part__User_Index(Part_ID) const;
+            const std::string    Get_EIR__Part__User_Name(Part_ID) const;
             const Item_ID        Get_EIR__Part__ID_Maximal ( ) const;
             const bool           Get_EIR__Part__Exists( Part_ID ) const;
             const std::string    Get_EIR__Part__Memo_ID ( Part_ID ) const;  // throws an exception if access out of bounds.
@@ -149,9 +150,9 @@ namespace Evolvix {
             const std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( TimeSeries_ID ) const;
             const double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( TimeSeries_ID ) const;
             const double        Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( TimeSeries_ID ) const;
-            const size_t        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure ( TimeSeries_ID ) const;
-            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1 ( TimeSeries_ID ) const;
-            const double        Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2 ( TimeSeries_ID ) const;
+            const size_t        Get_EIR__TimeSeriesAmountsManager__Accuracy ( TimeSeries_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance ( TimeSeries_ID ) const;
+            const double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 ( TimeSeries_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////
 
 

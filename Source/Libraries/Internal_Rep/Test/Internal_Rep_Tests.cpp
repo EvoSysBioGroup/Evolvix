@@ -85,56 +85,46 @@ BOOST_AUTO_TEST_CASE(Add_Affected_Parts) {
 }
 
 BOOST_AUTO_TEST_CASE(Add_Part) {
-    Interface_In.Add_Part("15", "Rabbits", "0.0.1");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(),1);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Memo_ID(0), "Rabbits");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Index(0),"0.0.1");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Amount_Initial(0), 15);
+    Evolvix::Part_ID PT_ID = Interface_In.Get_Part_ID();
+    
+    Interface_In.Add_Part_Details(PT_ID, "15", "Rabbits", "01");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(), 1);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Memo_ID(PT_ID), "Part_0");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Name(PT_ID),"Rabbits");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Index(PT_ID),"01");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Amount_Initial(PT_ID), 15);
 
 }
 
 BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
-    Interface_In.Add_TimeSeries(
+    Evolvix::TimeSeries_ID TS_ID = Interface_In.Get_TimeSeries_ID();
+    
+    Interface_In.Add_TimeSeries_Details(
+                            TS_ID,
                             "0",        // Part_ID
-                            
                             "5",        // Time_Start
-                            
                             "50",       // EndTime
-                            
                             "",         // LowerLimit_Value
-                            
                             "",         // UpperLimit_Value
-                            
                             "",         // Accuracy
-                            
                             "",         // AcurracyTolerance
-                            
                             "",         // AcurracyTolerance_2
-                            
-                            "10",       // ReportingTime_Interval
-                            
+                            "",         // ReportingTime_Interval
                             "",         // Crossing_Times
-                            
                             "",         // Crossing_values
-                            
                             "");        // File_Name
     
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Part_ID(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(0), 5);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(0), 50);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2(0), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(0), 10);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(0), "");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Part_ID(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(TS_ID), 5);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(TS_ID), 50);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Accuracy(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(TS_ID), "");
 }
 
 BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 0);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),1);
-    
-    BOOST_CHECK_EQUAL(Interface_In.Get_Action_ID(), 1);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__ID_Maximal(),2);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

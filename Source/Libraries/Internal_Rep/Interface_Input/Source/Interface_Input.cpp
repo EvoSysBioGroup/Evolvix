@@ -68,41 +68,83 @@ void EIR::Interface_Input::Add_Affected_Part(const Action_ID Action_ID_vpar, con
     Part_Consumed_ptr->mutable_part_id()->set_final_id(Part_ID_vpar);
 }
 
-
-Evolvix::Part_ID EIR::Interface_Input::Add_Part(const std::string& Init_Value,
-                                                const std::string& Memo_Name,
-                                                const std::string& UserIndex_Name)
-{
+Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(){
     
     EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
-    EPB::String_Source *String_ProtoBuf = new EPB::String_Source;
-    EPB::Field_Part_Population *Part_ProtoBuf = new EPB::Field_Part_Population;
-    
     Internal_Rep_ptr->add_part();
+    
     Part_ID PT_ID = Internal_Rep_ptr->part_size()-1;
-    Item_ProtoBuf->set_memo_id(Memo_Name);
+    std::string MemoID = "Part_" + int_to_string(PT_ID);
+    
     Item_ProtoBuf->set_current_id(PT_ID);
+    Item_ProtoBuf->set_memo_id(MemoID);
     
     Internal_Rep_ptr->mutable_part(PT_ID)->
     mutable_general()->mutable_is()->mutable_identity()->
     set_allocated_item_id(Item_ProtoBuf);
     
-    
-    String_ProtoBuf->set_value_current(UserIndex_Name);
-    
-    Internal_Rep_ptr->mutable_part(PT_ID)->
-    mutable_general()->mutable_is()->mutable_identity()->
-    set_allocated_userindex(String_ProtoBuf);
-    
-    Part_ProtoBuf->set_amount_initial_population(to_double(Init_Value));
-    Internal_Rep_ptr->mutable_part(PT_ID)->
-    mutable_specific()->mutable_does()->
-    set_allocated_population(Part_ProtoBuf);
-    
     return PT_ID;
 }
 
-Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(
+Evolvix::TimeSeries_ID EIR::Interface_Input::Get_TimeSeries_ID(){
+    
+    EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
+    Internal_Rep_ptr->add_timeseries();
+    
+    TimeSeries_ID TS_ID = Internal_Rep_ptr->timeseries_size()-1;
+    std::string MemoID = "TimeSeries_" + int_to_string(TS_ID);
+    
+    Item_ProtoBuf->set_current_id(TS_ID);
+    Item_ProtoBuf->set_memo_id(MemoID);
+    
+    Internal_Rep_ptr->mutable_timeseries(TS_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    set_allocated_item_id(Item_ProtoBuf);
+    
+    return TS_ID;
+}
+
+Evolvix::Simulation_ID EIR::Interface_Input::Get_Simulation_ID(){
+    
+    EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
+    Internal_Rep_ptr->add_simulation();
+    
+    Simulation_ID Sim_ID = Internal_Rep_ptr->simulation_size()-1;
+    std::string MemoID = "Simulation_" + int_to_string(Sim_ID);
+    
+    Item_ProtoBuf->set_current_id(Sim_ID);
+    Item_ProtoBuf->set_memo_id(MemoID);
+    
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    set_allocated_item_id(Item_ProtoBuf);
+    
+    return Sim_ID;
+}
+
+void EIR::Interface_Input::Add_Part_Details(
+                const Part_ID PT_ID,
+                const std::string& Init_Value,
+                const std::string& UserName,
+                const std::string& UserIndex)
+{
+    
+    Internal_Rep_ptr->mutable_part(PT_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    mutable_userindex()->set_value_current(UserIndex);
+
+    Internal_Rep_ptr->mutable_part(PT_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    mutable_username()->set_value_current(UserName);
+    
+    Internal_Rep_ptr->mutable_part(PT_ID)->
+    mutable_specific()->mutable_does()->mutable_population()
+    ->set_amount_initial_population(to_double(Init_Value));
+    
+}
+
+void EIR::Interface_Input::Add_TimeSeries_Details(
+                 const Simulation_ID& TS_ID,                // TimeSeries_ID
                  const std::string& Observed_Part,          // Part_ID
                  const std::string& StartTime,              // Time_Start
                  const std::string& StopTime,               // EndTime
@@ -116,17 +158,8 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(
                  const std::string& Crossing_Amounts,       // Crossing_Amounts [ DEFAULT empty ]
                  const std::string& Filename )              // File_Name  [ DEFAULT empty ]
 {
-    EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
-    
-    Internal_Rep_ptr->add_timeseries();
-    TimeSeries_ID TS_ID = Internal_Rep_ptr->timeseries_size()-1;
-    Item_ProtoBuf->set_current_id(TS_ID);
-    
-    Internal_Rep_ptr->mutable_timeseries(TS_ID)
-    ->mutable_general()->mutable_is()->mutable_identity()
-    ->set_allocated_item_id(Item_ProtoBuf);
-    
+        
     TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part));
     TS_ProtoBuf->set_starttime(to_double(StartTime));
     TS_ProtoBuf->set_stoptime(to_double(StopTime));
@@ -143,51 +176,41 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(
     Internal_Rep_ptr->mutable_timeseries(TS_ID)
     ->mutable_specific()->mutable_does()
     ->set_allocated_amount_details(TS_ProtoBuf);
-    
-    return TS_ID;
+
 }
 
-Evolvix::Simulation_ID EIR::Interface_Input::Add_SimulationDAE(
-                const std::string& Relative_Tolerance,
-                const std::string& Time_Start,
-                const std::string& Time_Stop,
-                const std::string& InitialStepsize,
-                const std::vector<std::string>& muEquations)
-{
-    
-    EPB::Simulation_Is_Section_Fields *SimIs_ProtoBuf = new EPB::Simulation_Is_Section_Fields ;
+void EIR::Interface_Input::Add_Simulation_Time(
+                         const Simulation_ID& Sim_ID,
+                         const std::string& Time_Start,
+                         const std::string& Time_Stop){
     EPB::Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new  EPB::Simulation_Does_Section_Fields;
-    EPB::Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new  EPB::Field_Simulation_Details_DAE_IDAS_dense;
-    EPB::Item_ID_Core *Item_ProtoBuf = new  EPB::Item_ID_Core;
-    
-    Internal_Rep_ptr->add_simulation();
-    Simulation_ID Sim_ID = Internal_Rep_ptr->simulation_size()-1;
-    
-    Item_ProtoBuf->set_current_id(Sim_ID);
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_general()->mutable_is()->mutable_identity()
-    ->set_allocated_item_id(Item_ProtoBuf);
     
     SimDoes_ProtoBuf->set_time_start(to_double(Time_Start));
     SimDoes_ProtoBuf->set_time_stop(to_double(Time_Stop));
+    
     Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()
     ->set_allocated_does(SimDoes_ProtoBuf);
     
+}
+
+void EIR::Interface_Input::Add_DAE_IDAS_Details(
+                        const Simulation_ID& Sim_ID,
+                        const std::string& Relative_Tolerance,
+                        const std::string& InitialStepsize,
+                        const std::vector<std::string>& muEquations)
+{
     
-    SimIs_ProtoBuf->set_simulation_type(1);
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->set_allocated_is(SimIs_ProtoBuf);
+    EPB::Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new  EPB::Field_Simulation_Details_DAE_IDAS_dense;
+    
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->mutable_is()->set_simulation_type(1);
     
     DAE_IDAS_ProtoBuf->set_initialstepsize(to_double(InitialStepsize));
     DAE_IDAS_ProtoBuf->set_relativetolerance(to_double(Relative_Tolerance));
-    
     for (int i = 0; i < muEquations.size(); i++){DAE_IDAS_ProtoBuf->add_dae_equation_muparserstring(muEquations[i].c_str());}
     
     Internal_Rep_ptr->mutable_simulation(Sim_ID)
     ->mutable_specific()->mutable_is()
     ->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
     
-    return Sim_ID;
-    
 }
-
-
 

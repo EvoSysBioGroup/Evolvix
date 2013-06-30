@@ -83,6 +83,9 @@ const double EIR::Interface_Output::Get_EIR__Time__Simulation_Stop () const{
 const std::string EIR::Interface_Output::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().userindex().value_current();
 }
+const std::string EIR::Interface_Output::Get_EIR__Part__User_Name(Item_ID ID_vpar) const{
+    return Internal_Rep_ptr->part(ID_vpar).general().is().identity().username().value_current();
+}
 const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Part__ID_Maximal ( ) const{
     return Internal_Rep_ptr->part_size();
 }
@@ -176,15 +179,15 @@ const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__UpperLimi
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().upperlimit();
     
 }
-const size_t EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Measure ( TimeSeries_ID ID_vpar ) const{
+const size_t EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Accuracy ( TimeSeries_ID ID_vpar ) const{
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracymethod();
     
 }
-const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_1 ( TimeSeries_ID ID_vpar ) const{
+const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance ( TimeSeries_ID ID_vpar ) const{
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracy();
     
 }
-const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ChangesExceeding_Limit_2 ( TimeSeries_ID ID_vpar ) const{
+const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 ( TimeSeries_ID ID_vpar ) const{
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracy_2();
     
 }
