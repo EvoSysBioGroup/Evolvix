@@ -148,7 +148,7 @@ namespace Internal_Rep {
              const std::string&     InitialStepsize,
              const std::vector<std::string>& muEquations);
         
-        void Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID);
+        void Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID, const Evolvix::int64);
         
         void Set_EIR__Simulation__Time(
              const Simulation_ID&   Sim_ID,

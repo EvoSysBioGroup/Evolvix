@@ -196,5 +196,40 @@ BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
 BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {
 }
 
+BOOST_AUTO_TEST_CASE(Add_New_Simulation_SSA_SDM) {
+    Evolvix::Simulation_ID Sim_ID = Interface_In.Add_Simulation();
+    Evolvix::int64 Number_Of_Runs = 10;
+    Interface_In.Set_EIR__Simulation__SSA_SDM_Details(Sim_ID, Number_Of_Runs);
+    
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__SSA_SDM_Number_Of_Runs(Sim_ID), 10);
+}
+
+
+
 
 BOOST_AUTO_TEST_SUITE_END()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

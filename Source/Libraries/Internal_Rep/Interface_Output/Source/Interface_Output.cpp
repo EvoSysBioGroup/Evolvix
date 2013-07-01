@@ -206,6 +206,16 @@ const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__AcurracyT
 const bool EIR::Interface_Output::Get_EIR__SSA_SDM_Task__Exists ( Item_ID ID_vpar ) const{
     return true;
 }
+
+const Evolvix::int64 EIR::Interface_Output::Get_EIR__SSA_SDM_Number_Of_Runs(Evolvix::Simulation_ID Sim_ID_vpar) const {
+    return
+    Internal_Rep_ptr->
+    simulation(Sim_ID_vpar).
+    specific().
+    does().
+    number_of_runs();
+}
+
 const double EIR::Interface_Output::Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ID_vpar ) const{
     return 0;
 }

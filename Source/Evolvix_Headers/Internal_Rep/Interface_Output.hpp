@@ -160,6 +160,7 @@ namespace Evolvix {
             ////////////////////////////////////////////////////////////////////////////////
             /// SSA_SDM Required Inputs
             const bool                      Get_EIR__SSA_SDM_Task__Exists ( Task_ID ) const;
+            const Evolvix::int64            Get_EIR__SSA_SDM_Number_Of_Runs(Evolvix::Simulation_ID) const;
             const double                    Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ) const;   
             const Item_ID                   Get_EIR__Action__ID_Maximal() const;
             const bool                      Get_EIR__Action__Exists ( Item_ID ) const;

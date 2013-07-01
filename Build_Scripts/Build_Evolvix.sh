@@ -501,7 +501,7 @@ function Run_CMake() {
 	
 	#already made the right directories and made sure that they exist
 
-: <<'#COMMENT_SDM'
+#: <<'#COMMENT_SDM'
 	#Run CMake for SSA_SDM
 	printf "%b" "\nRunning CMake for SSA_SDM...\n"
 	cd "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
