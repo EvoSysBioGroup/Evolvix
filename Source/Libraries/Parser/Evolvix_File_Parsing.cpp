@@ -44,7 +44,7 @@ int Evolvix_File_Parsing_glob	(
     
     // std::cout << "<<=== Parse ..." << std::endl;
 
-    psr.c_Quest_File_Content();
+    psr.c_QuestFile();
     
     return 0;
 }
