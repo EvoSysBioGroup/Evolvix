@@ -54,6 +54,8 @@
 
 #include "muParser.h"
 
+#include <fstream>
+
 namespace Evolvix {
 namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////

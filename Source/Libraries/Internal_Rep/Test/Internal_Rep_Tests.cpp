@@ -146,13 +146,22 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_String) {
     double Sign_C = 0;
     
     Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID);
+    std::string Rate = "5";
+    Interface_In.Add_Rate(Rate,
+                          ActionID,
+                          NamespaceID,
+                          "myRate",
+                          UserIndex,
+                          SubCatName,
+                          SubCatID);
+    
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_B, Change_B, AmountForPropensity, "Consumed");
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_C,Change_C, AmountForPropensity, "Produced");
     
     EIR::Interface_Transformer Transformer(&Internal_Rep);
     Transformer.Construct_muParser_Expressions_SSA();
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__PropensityFunction_MuParserString(ActionID), "1*nCr(Part_0,2)*Part_1");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__PropensityFunction_MuParserString(ActionID), "5*nCr(Part_0,2)*Part_1");
 }
 
 
@@ -187,5 +196,40 @@ BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
 BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {
 }
 
+BOOST_AUTO_TEST_CASE(Add_New_Simulation_SSA_SDM) {
+    Evolvix::Simulation_ID Sim_ID = Interface_In.Add_Simulation();
+    Evolvix::int64 Number_Of_Runs = 10;
+    Interface_In.Set_EIR__Simulation__SSA_SDM_Details(Sim_ID, Number_Of_Runs);
+    
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__SSA_SDM_Number_Of_Runs(Sim_ID), 10);
+}
+
+
+
 
 BOOST_AUTO_TEST_SUITE_END()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

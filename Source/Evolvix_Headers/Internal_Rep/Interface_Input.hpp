@@ -111,20 +111,22 @@ namespace Internal_Rep {
         ///  @param     Part_ID
         ///
         void Add_Part_Transformation(const Evolvix::Item_ID,
-                               const Evolvix::Action_ID,
-                               const std::string&,
-                               const double,
-                               const double,
-                               const double,
-                               const std::string&);
+                                     const Evolvix::Action_ID,
+                                     const std::string&,
+                                     const double,
+                                     const double,
+                                     const double,
+                                     const std::string&);
         
-        void Add_Rate();
+        void Add_Rate(const std::string&,
+                      const Evolvix::Action_ID,
+                      const Evolvix::Item_ID,
+                      const std::string&,
+                      const std::string&,
+                      const std::string&,
+                      const Evolvix::Item_ID);
         
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Adds a TimeSeries to Internal_Rep
-        ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-        ///  @return    TimeSeries_ID      
-        ///
+
         void Set_EIR__TimeSeries_Details(
              const TimeSeries_ID& TS_ID,                    // TimeSeries_ID
              const std::string& Observed_Part,              // Part_ID
@@ -145,6 +147,8 @@ namespace Internal_Rep {
              const std::string&     Relative_Tolerance,
              const std::string&     InitialStepsize,
              const std::vector<std::string>& muEquations);
+        
+        void Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID, const Evolvix::int64);
         
         void Set_EIR__Simulation__Time(
              const Simulation_ID&   Sim_ID,

@@ -49,7 +49,8 @@ EIR::Interface_Output::Interface_Output() : Internal_Rep_ptr(NULL) {
 ////////////////////////////////////////////////////////////////////////////////
 /// Get all WorkUnit_Task that need to be done
 EIR::Interface_Output::Interface_Output(const Protobuf::Quest* const Internal_Rep_ptr_vpar) :
-Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
+}
 
 EIR::Interface_Output::~Interface_Output(){
 }
@@ -66,20 +67,34 @@ bool EIR::Interface_Output::Get_EIR__Task__Exists ( const Task_ID ) const {
     return true;
 }
 
-int EIR::Interface_Output::Get_EIR__Task__Model_Analyzer_ID () const {
-    return 1;
+const int EIR::Interface_Output::Get_EIR__Simulation__Type (const Simulation_ID ID_vpar) const {
+    
+    if( Internal_Rep_ptr->simulation(ID_vpar).specific().is().simulation_type() == "DAE_IDAS_Dense"){
+        return 1;
+    } else {
+        return 0;
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense and SSA_SDM Required Inputs
+
+void EIR::Interface_Output::Set_EIR__Simulation__Simulation_ID(const Simulation_ID New_Simulation) {
+    Current_Simulation = New_Simulation;
+}
+
+const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Simulation__ID_Maximal () const{
+    return Internal_Rep_ptr->simulation_size();
+}
 const double EIR::Interface_Output::Get_EIR__Time__Simulation_Start () const{
-    return Internal_Rep_ptr->simulation(Current_Task).specific().does().time_start();
+    return Internal_Rep_ptr->simulation(Current_Simulation).specific().does().time_start();
 }
 const double EIR::Interface_Output::Get_EIR__Time__Simulation_Stop () const{
-    return Internal_Rep_ptr->simulation(Current_Task).specific().does().time_stop();
+    return Internal_Rep_ptr->simulation(Current_Simulation).specific().does().time_stop();
 }
+
 const std::string EIR::Interface_Output::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().userindex().value_current();
 }
@@ -115,27 +130,27 @@ const double EIR::Interface_Output::Get_EIR__Part__Amount_Initial ( Part_ID ID_v
 
 ////////////////////////////////////////////////////////////////////////////////
 /// DAE_IDAS_Dense Required Inputs
-const bool EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Exists () const{
-//    return Internal_Rep_ptr->simulation(Current_Task).specific().IsInitialized();
+const bool EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__Exists () const{
     return true;
 }
-const double EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const{
-    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().initialstepsize();
+
+const double EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__InitialStepsize () const{
+    return Internal_Rep_ptr->simulation(Current_Simulation).specific().is().details_dae_idas_dense().initialstepsize();
 }
-const double EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const{
-    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().relativetolerance();
+const double EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__RelativeTolerance () const{
+    return Internal_Rep_ptr->simulation(Current_Simulation).specific().is().details_dae_idas_dense().relativetolerance();
 }
-const double EIR::Interface_Output::Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (Part_ID ID_vpar) const{
+const double EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__AbsoluteTolerance (Part_ID ID_vpar) const{
 //    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().absolutetolerance(ID_vpar);
 }
-const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__DAE_Equation__ID_Maximal () const{
-    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().dae_equation_muparserstring_size();
+const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal () const{
+    return Internal_Rep_ptr->simulation(Current_Simulation).specific().is().details_dae_idas_dense().dae_equation_muparserstring_size();
 }
-const bool EIR::Interface_Output::Get_EIR__DAE_Equation__Exists(Item_ID) const{
+const bool EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists(Item_ID) const{
     return true;
 }
-const std::string EIR::Interface_Output::Get_EIR__DAE_Equation__MuParserString( Item_ID ID_vpar ) const{
-    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().dae_equation_muparserstring(ID_vpar);
+const std::string EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString( Item_ID ID_vpar ) const{
+    return Internal_Rep_ptr->simulation(Current_Simulation).specific().is().details_dae_idas_dense().dae_equation_muparserstring(ID_vpar);
 }
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -206,6 +221,16 @@ const double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__AcurracyT
 const bool EIR::Interface_Output::Get_EIR__SSA_SDM_Task__Exists ( Item_ID ID_vpar ) const{
     return true;
 }
+
+const Evolvix::int64 EIR::Interface_Output::Get_EIR__SSA_SDM_Number_Of_Runs(Evolvix::Simulation_ID Sim_ID_vpar) const {
+    return
+    Internal_Rep_ptr->
+    simulation(Sim_ID_vpar).
+    specific().
+    does().
+    number_of_runs();
+}
+
 const double EIR::Interface_Output::Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ID_vpar ) const{
     return 0;
 }
@@ -273,7 +298,7 @@ const double EIR::Interface_Output::Get_EIR__Action__Affects_Part__NetChange_in_
     //look through the list of parts_consumed for Part_ID_vpar
     size_t Max_Index = Transformation_Ref.part_consumed_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        if(Transformation_Ref.part_consumed(i).part_id().final_id() == Part_ID_vpar) {
+        if(Transformation_Ref.part_consumed(i).part_id().current_id() == Part_ID_vpar) {
             double Change = Transformation_Ref.part_consumed(i).part_amount_change_size_static() *
                             Transformation_Ref.part_consumed(i).change_sign();
             All_Amount_Changes.push_back(Change);
@@ -283,7 +308,7 @@ const double EIR::Interface_Output::Get_EIR__Action__Affects_Part__NetChange_in_
     //look through the list of parts_produced for Part_ID_vpar
     Max_Index = Transformation_Ref.part_produced_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        if(Transformation_Ref.part_produced(i).part_id().final_id() == Part_ID_vpar) {
+        if(Transformation_Ref.part_produced(i).part_id().current_id() == Part_ID_vpar) {
             double Change = Transformation_Ref.part_produced(i).part_amount_change_size_static() *
                             Transformation_Ref.part_produced(i).change_sign();
             All_Amount_Changes.push_back(Change);

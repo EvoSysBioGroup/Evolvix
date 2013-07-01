@@ -75,8 +75,19 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA_For_Action(A
     parttransformation_exponentialwaitingtime_forward().
     part_consumed_size();
     
+    std::string Rate
+    =
+    Internal_Rep_ptr->
+         action(Action_ID_vpar).
+         specific().
+         does().
+         parttransformation_exponentialwaitingtime_forward().
+         rate_equation_input(0).
+         content_source().
+         value_current();
+    
     std::stringstream Expression;
-    Expression << "1";
+    Expression << Rate;
     for(size_t i = 0; i < Max_Index; i++) {
         const Part_ID ID
         =

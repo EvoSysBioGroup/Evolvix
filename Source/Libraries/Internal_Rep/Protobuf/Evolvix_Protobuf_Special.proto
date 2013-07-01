@@ -145,7 +145,7 @@ message Simulation_Sections {
 }
 message Simulation_Is_Section_Fields {  
     // redesign these later
-    optional uint32                                     Simulation_Type                 = 1;    //
+    optional string                                     Simulation_Type                 = 1;    //
     optional string                                     Simulation_Definition_Error     = 2;    //  
     
     // Fields to stay
@@ -161,6 +161,8 @@ message Simulation_Does_Section_Fields {
     
     optional Number_Source          Time_Stop_Source                = 5;    //  
     optional double                 Time_Stop                       = 6;    //  
+    
+    optional int64                  Number_Of_Runs            = 7;
 }
 
 

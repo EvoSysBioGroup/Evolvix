@@ -248,7 +248,7 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     
     EPB::Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new  EPB::Field_Simulation_Details_DAE_IDAS_dense;
     
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->mutable_is()->set_simulation_type(1);
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->mutable_is()->set_simulation_type("DAE_IDAS_Dense");
     
     DAE_IDAS_ProtoBuf->set_initialstepsize(to_double(InitialStepsize));
     DAE_IDAS_ProtoBuf->set_relativetolerance(to_double(Relative_Tolerance));
@@ -260,6 +260,23 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     
 }
 
+void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID Sim_ID_vpar, const int64 Number_Of_Runs_vpar) {
+    EPB::Field_Simulation_Details_SSA_SDM *SSA_SDM_Protobuf = new  EPB::Field_Simulation_Details_SSA_SDM;
+    Internal_Rep_ptr->mutable_simulation(Sim_ID_vpar)->mutable_specific()->mutable_is()->set_simulation_type("SSA_SDM");
+    
+    Internal_Rep_ptr->
+    mutable_simulation(Sim_ID_vpar)->
+    mutable_specific()->
+    mutable_is()->
+    set_allocated_details_ssa_sdm(SSA_SDM_Protobuf);
+    
+    Internal_Rep_ptr->
+    mutable_simulation(Sim_ID_vpar)->
+    mutable_specific()->
+    mutable_does()->
+    set_number_of_runs(Number_Of_Runs_vpar);
+}
+
 void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
                                                          const Part_ID PT_ID,
                                                          const std::string& Init_Value)
@@ -268,4 +285,25 @@ void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
     Internal_Rep_ptr->mutable_part(PT_ID)->
     mutable_specific()->mutable_does()->mutable_population()
     ->set_amount_initial_population(to_double(Init_Value));
+}
+
+void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
+                                    const Action_ID Action_ID_vpar,
+                                    const Item_ID NamespaceID_vpar,
+                                    const std::string& UserName_rpar,
+                                    const std::string& UserIndex_rpar,
+                                    const std::string& SubCatName_rpar,
+                                    const Item_ID SubCatID_vpar) {
+    Protobuf::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Rate_Equation_Input* Protobuf_Rate_ptr
+    =
+    Internal_Rep_ptr->
+    mutable_action(Action_ID_vpar)->
+    mutable_specific()->
+    mutable_does()->
+    mutable_parttransformation_exponentialwaitingtime_forward()->
+    add_rate_equation_input();
+    
+    Protobuf_Rate_ptr->
+    mutable_content_source()->
+    set_value_current(Rate_vpar);
 }

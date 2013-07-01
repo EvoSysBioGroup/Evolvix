@@ -87,8 +87,6 @@ namespace Evolvix {
             Interface_Output();
             Interface_Output(const Protobuf::Quest* const);
             virtual ~Interface_Output();
-
-            Task_ID Current_Task;
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             
@@ -99,15 +97,22 @@ namespace Evolvix {
             void                Set_EIR__Task__Task_ID( const Task_ID );
             Item_ID             Get_EIR__Task__ID_Maximal () const;
             bool                Get_EIR__Task__Exists ( const Task_ID ) const;
-            int                 Get_EIR__Task__Model_Analyzer_ID () const;  // throws an exception if access out of bounds.
             ////////////////////////////////////////////////////////////////////////////////
 
                 
                 
             ////////////////////////////////////////////////////////////////////////////////
             /// DAE_IDAS_Dense and SSA_SDM Required Inputs
+            void                 Set_EIR__Simulation__Simulation_ID(const Simulation_ID New_Simulation);
+            const Item_ID        Get_EIR__Simulation__ID_Maximal () const;
+            const int            Get_EIR__Simulation__Type(const Simulation_ID) const;
             const double         Get_EIR__Time__Simulation_Start () const;  // throws an exception if access out of bounds.
             const double         Get_EIR__Time__Simulation_Stop () const; // throws an exception if access out of bounds.
+            
+            
+            
+            
+            
             /// Get a list of all Parts for the Model_ID associated with this Task_ID
             ///
             const std::string    Get_EIR__Part__User_Index(Part_ID) const;
@@ -126,13 +131,14 @@ namespace Evolvix {
             /// DAE_IDAS_Dense Required Inputs
             // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
             // You need to check this, else an exception is thrown.
-            const bool          Get_EIR__DAE_IDAS_Dense_Task__Exists () const;  // i.e. the Task is indeed for this Analyzer
-            const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize () const;
-            const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance () const;
-            const double        Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__AbsoluteTolerance (Item_ID) const;
-            const Item_ID       Get_EIR__DAE_Equation__ID_Maximal () const;
-            const bool          Get_EIR__DAE_Equation__Exists (Item_ID) const;
-            const std::string   Get_EIR__DAE_Equation__MuParserString (Item_ID) const;  // throws an exception if access out of bounds.
+            const bool          Get_EIR__Simulation__DAE_IDAS_Dense__Exists () const;  // i.e. the Task is indeed for this Analyzer
+            const Item_ID       Get_EIR__Simulation__DAE_IDAS_Dense__ID_Maximal () const;  // i.e. the Task is indeed for this Analyzer
+            const double        Get_EIR__Simulation__DAE_IDAS_Dense__InitialStepsize () const;
+            const double        Get_EIR__Simulation__DAE_IDAS_Dense__RelativeTolerance () const;
+            const double        Get_EIR__Simulation__DAE_IDAS_Dense__AbsoluteTolerance (Item_ID) const;
+            const Item_ID       Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal () const;
+            const bool          Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists (Item_ID) const;
+            const std::string   Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString (Item_ID) const;  // throws an exception if access out of bounds.
             ////////////////////////////////////////////////////////////////////////////////     
             
                 
@@ -160,6 +166,7 @@ namespace Evolvix {
             ////////////////////////////////////////////////////////////////////////////////
             /// SSA_SDM Required Inputs
             const bool                      Get_EIR__SSA_SDM_Task__Exists ( Task_ID ) const;
+            const Evolvix::int64            Get_EIR__SSA_SDM_Number_Of_Runs(Evolvix::Simulation_ID) const;
             const double                    Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ) const;   
             const Item_ID                   Get_EIR__Action__ID_Maximal() const;
             const bool                      Get_EIR__Action__Exists ( Item_ID ) const;
@@ -168,10 +175,10 @@ namespace Evolvix {
             const bool                      Get_EIR__Action__AffectedBy_Part__Exists( Action_ID) const;
             const std::string               Get_EIR__Action__AffectedBy_Part__Memo_ID( Action_ID, Part_ID) const;
             const std::vector<std::string>  Get_EIR__Part_Memo_IDs() const;
-            const Item_ID               Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID) const;
-            const bool                  Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
-            const Item_ID               Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;
-            const double                Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID, Part_ID ) const;
+            const Item_ID                   Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID) const;
+            const bool                      Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
+            const Item_ID                   Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;
+            const double                    Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID, Part_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////  
             
             /////////// add those at some later date....
@@ -192,6 +199,8 @@ namespace Evolvix {
 
         private:
             const Protobuf::Quest* const Internal_Rep_ptr;
+            Task_ID Current_Task;
+            Simulation_ID Current_Simulation;
         };
 }}
 
