@@ -145,7 +145,7 @@ message Simulation_Sections {
 }
 message Simulation_Is_Section_Fields {  
     // redesign these later
-    optional uint32                                     Simulation_Type                 = 1;    //
+    optional string                                     Simulation_Type                 = 1;    //
     optional string                                     Simulation_Definition_Error     = 2;    //  
     
     // Fields to stay
