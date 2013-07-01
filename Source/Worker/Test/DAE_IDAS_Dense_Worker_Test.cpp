@@ -154,7 +154,7 @@ struct DAE_Fixture {
         ->set_allocated_does(SimDoes_ProtoBuf);
         
         
-        SimIs_ProtoBuf->set_simulation_type(1);
+        SimIs_ProtoBuf->set_simulation_type("DAE_IDAS_Dense");
         Quest_ProtoBuf.mutable_simulation(Quest_ProtoBuf.simulation_size()-1)
         ->mutable_specific()
         ->set_allocated_is(SimIs_ProtoBuf);
