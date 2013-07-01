@@ -60,10 +60,10 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& Input
     DifferentialVariables = N_VNew_Serial(NumberOfParts);
     AlgebraicVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
     
-    RelativeTolerance = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__RelativeTolerance();
+    RelativeTolerance = Input_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__RelativeTolerance();
     Time_Start = Input_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Input_rpar.Get_EIR__Time__Simulation_Stop() + RelativeTolerance;
-    Step_Size = Input_rpar.Get_EIR__DAE_IDAS_Dense_Task__Analyzer_Parameter__InitialStepsize();
+    Step_Size = Input_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__InitialStepsize();
 
     
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
@@ -73,13 +73,13 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& Input
     }
 
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
-        Data_container(DifferentialVariables, NumberOfParts) = 0;
+        Data_container(DifferentialVariables, i+1) = 0;
         muValues.push_back(0);
         muVariables.push_back(Input_rpar.Get_EIR__Part__Memo_ID(i) + "d");
     }
-    for(std::vector<int>::size_type i = 0; i != Input_rpar.Get_EIR__DAE_Equation__ID_Maximal(); i++){
-        if( Input_rpar.Get_EIR__DAE_Equation__Exists(i)){
-            muEquations.push_back(Input_rpar.Get_EIR__DAE_Equation__MuParserString(i));
+    for(std::vector<int>::size_type i = 0; i != Input_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal(); i++){
+        if( Input_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists(i)){
+            muEquations.push_back(Input_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(i));
         }
     }
     

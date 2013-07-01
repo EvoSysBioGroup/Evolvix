@@ -53,16 +53,16 @@ E::Worker::~Worker(){
 void E::Worker::Initialize(Internal_Rep::Interface_Output &InterData_rpar) {
     Interface_Worker = &InterData_rpar;
     Task_ID External_Index_Task_ID = 0;
+    Simulation_ID External_Index_Simulation_ID = 0;
     Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);
-    while(External_Index_Task_ID != Interface_Worker->Get_EIR__Task__ID_Maximal()){
-        if ( !Interface_Worker->Get_EIR__Task__Exists( External_Index_Task_ID )){ /*throw exception*/}
-        switch(Interface_Worker->Get_EIR__Task__Model_Analyzer_ID()){
+    Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
+    
+    while(External_Index_Simulation_ID != Interface_Worker->Get_EIR__Simulation__ID_Maximal()){
+        switch(Interface_Worker->Get_EIR__Simulation__Type(External_Index_Simulation_ID)){
             case 0:
-                if(!Interface_Worker->Get_EIR__SSA_SDM_Task__Exists(External_Index_Task_ID)){/*throw exception*/}
                 Analyzer.push_back(new Model_Analyzer::SSA_SDM);
                 break;
             case 1:
-                if(!Interface_Worker->Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
                 Analyzer.push_back(new Model_Analyzer::DAE_IDAS_Dense);
                 break;
         }
@@ -72,25 +72,18 @@ void E::Worker::Initialize(Internal_Rep::Interface_Output &InterData_rpar) {
         TSM.back().Model_ref = Analyzer.back();
         Analyzer.back()->Initialize(InterData_rpar);
 
-        External_Index_Task_ID++;
-        Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);
+        External_Index_Simulation_ID++;
+        Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
     }
 }
 
 void E::Worker::Start() {
-    Task_ID External_Index_Task_ID = 0;
-    while(External_Index_Task_ID != Interface_Worker->Get_EIR__Task__ID_Maximal()){
-        if ( !Interface_Worker->Get_EIR__Task__Exists( External_Index_Task_ID )){ /*throw exception*/}
-        switch(Interface_Worker->Get_EIR__Task__Model_Analyzer_ID()){
-            case 0:
-                if(!Interface_Worker->Get_EIR__SSA_SDM_Task__Exists(External_Index_Task_ID)){/*throw exception*/}
-                ;
-            case 1:
-                if(!Interface_Worker->Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
-        }
-        Analyzer[External_Index_Task_ID]->Start(TSM[External_Index_Task_ID]);
-        External_Index_Task_ID++;
-        Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);
+    Simulation_ID External_Index_Simulation_ID = 0;
+    Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
+    while(External_Index_Simulation_ID != Interface_Worker->Get_EIR__Simulation__ID_Maximal()){
+        Analyzer[External_Index_Simulation_ID]->Start(TSM[External_Index_Simulation_ID]);
+        External_Index_Simulation_ID++;
+        Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Simulation_ID);
     }
 }
         
