@@ -248,7 +248,7 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     
     EPB::Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new  EPB::Field_Simulation_Details_DAE_IDAS_dense;
     
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->mutable_is()->set_simulation_type(1);
+    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->mutable_is()->set_simulation_type("DAE_IDAS_Dense");
     
     DAE_IDAS_ProtoBuf->set_initialstepsize(to_double(InitialStepsize));
     DAE_IDAS_ProtoBuf->set_relativetolerance(to_double(Relative_Tolerance));
@@ -258,6 +258,15 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     ->mutable_specific()->mutable_is()
     ->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
     
+}
+
+void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID Sim_ID_vpar) {
+    EPB::Field_Simulation_Details_SSA_SDM *SSA_SDM_Protobuf = new  EPB::Field_Simulation_Details_SSA_SDM;
+    Internal_Rep_ptr->mutable_simulation(Sim_ID_vpar)->mutable_specific()->mutable_is()->set_simulation_type("SSA_SDM");
+    
+    Internal_Rep_ptr->mutable_simulation(Sim_ID_vpar)
+    ->mutable_specific()->mutable_is()
+    ->set_allocated_details_ssa_sdm(SSA_SDM_Protobuf);
 }
 
 void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
