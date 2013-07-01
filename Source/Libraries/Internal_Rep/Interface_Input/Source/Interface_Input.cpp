@@ -269,3 +269,24 @@ void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
     mutable_specific()->mutable_does()->mutable_population()
     ->set_amount_initial_population(to_double(Init_Value));
 }
+
+void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
+                                    const Action_ID Action_ID_vpar,
+                                    const Item_ID NamespaceID_vpar,
+                                    const std::string& UserName_rpar,
+                                    const std::string& UserIndex_rpar,
+                                    const std::string& SubCatName_rpar,
+                                    const Item_ID SubCatID_vpar) {
+    Protobuf::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Rate_Equation_Input* Protobuf_Rate_ptr
+    =
+    Internal_Rep_ptr->
+    mutable_action(Action_ID_vpar)->
+    mutable_specific()->
+    mutable_does()->
+    mutable_parttransformation_exponentialwaitingtime_forward()->
+    add_rate_equation_input();
+    
+    Protobuf_Rate_ptr->
+    mutable_content_source()->
+    set_value_current(Rate_vpar);
+}
