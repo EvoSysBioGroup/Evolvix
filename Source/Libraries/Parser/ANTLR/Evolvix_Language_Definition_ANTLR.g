@@ -299,7 +299,8 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = "";
 		$i_Action_Does_Transform_Parts::ActionIsReversible = false ;  // until shown to be reversible
 				$i_Action_Does_Transform_Parts::Action_SubCategory = "MarkovProcess-ExponentialWaitingTime";
-		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts  initialization complete. \n";
+		// DEBUG:   
+		std::cout << "i_Action_Does_Transform_Parts  initialization complete. \n";
 	}
 	:	
 
@@ -386,11 +387,12 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type = "Modifying";
-		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Modifying_Interaction    initialization complete. \n";
+		// DEBUG:   
+		std::cout << "i_Action_Does_Transform_Parts___Modifying_Interaction    initialization complete. \n";
 	}
 	:	
 		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
-		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')?
+//		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')// ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
@@ -398,7 +400,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
 		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
 //	 			}
-	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $STRING_QUOTED.text; 
+//	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $STRING_QUOTED.text; 
 				// DEBUG:
 				std::cout << "   Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name  
@@ -435,11 +437,12 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type = "Producing";
-		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
+		// DEBUG:   
+		std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
 	}
 	:	
 		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
-		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')?
+//		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}') // ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
@@ -447,7 +450,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
 		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
 //	 			}
-	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $STRING_QUOTED.text; 
+//	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $STRING_QUOTED.text; 
 				// DEBUG:
 				std::cout << "   Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name  
@@ -485,11 +488,12 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type = "Consuming";
-		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
+		// DEBUG:   
+		std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
 	}
 	:	
 		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
-		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')?
+//		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')  ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
@@ -497,7 +501,7 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
 		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
 //	 			}
-	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $STRING_QUOTED.text; 
+//	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $STRING_QUOTED.text; 
 				// DEBUG:
 				std::cout << "   Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name  
@@ -1064,8 +1068,9 @@ i_Simulate_Easy_Start
 		(
 			'from'  ws+ b_Simulation_Time_Start ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-			( 'to' | 'until')  ws+ b_Simulation_Time_Stop  {   $i_Simulate_Easy_Start::Simulation_Time_Start = "0";  $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
-				SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
+			( 'to' | 'until')  ws+ b_Simulation_Time_Stop  SPACE_TAB* (	b_Units? SPACE_TAB* )?	 LINE_ENDING 	
+				{   $i_Simulate_Easy_Start::Simulation_Time_Start = "0";  $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
+					// expect line ending for this statement
 	 			{   //Export parsing results here   // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		 
