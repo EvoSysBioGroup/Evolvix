@@ -36,9 +36,13 @@ Rate MichaelisMenten {
 
             Computation  " r = E * kcat * S / (S + km) "
     
-    }
-} }
+} } }
 
+ TimeSeries MyTS { Does {
+    Record Separately the Amount of Part X, Y, Z, 
+ 
+ }
+ 
  
  
  /// dont give symbol names like Rate, r, E e, etc; Currently antlr will  reserve these as Tokens
