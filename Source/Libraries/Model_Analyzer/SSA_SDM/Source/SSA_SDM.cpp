@@ -52,8 +52,12 @@ EMA::SSA_SDM::~SSA_SDM() {}
 void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rpar) {
     /// \todo Set the RNG from outside the SSA_SDM simulator
     RNG = Random_Number_Generator();
-    RNG.Seed(0);
+    std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
     
+    //read a 32 byte block
+    int Block;
+    Dev_Random.read((char*)&Block, sizeof(int));
+    RNG.Seed(Block);
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
