@@ -40,16 +40,6 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 
-#include <iostream>
-#include <fstream>
-#include <string>
-
-#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
-#include "boost/filesystem.hpp"
-
-
 //////////////////////////////////////////////////////////////////////////////////////////
 // 
 // Prototype Workflow steps:
@@ -58,9 +48,9 @@
 //
 //  +   Executable initialization
 //  +   Determine which file to parse from command line or default, and verify it's existence.
-//  +   Create a Quest (Interface) object and give it the file name
+//  +   Create an protobuf message instance object and pass that to the parser with the file name
 
-// Interface
+// Parser
 //
 //  +   Test file existence/access
 //  +   Create quest message object
@@ -70,7 +60,7 @@
 
 // Coordinator
 //
-//  +   Tell interface to convert to full
+//  +   Tell interface to convert to full (either in one func or in several steps)
 
 // Interface
 //
@@ -82,36 +72,172 @@
 //
 //  +   Tell interface to print debug_string
 //  -   Get summaries from Interface (Item counts, etc.)
-//  +   exec() to the workers or dump in condor
+//  +   exec() to the worker script or dump in condor
 //  +   Celebrate with some wine!
 //
 
+#include <sys/types.h>
+#include <unistd.h>
+
+#include <iostream>
+#include <fstream>
+#include <string>
+
+#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
+#include "Evolvix_Protobuf_Full.pb.h"
+#include "boost/filesystem.hpp"
+
+
+namespace BFS = boost::filesystem;
+namespace EPB = Evolvix::Internal_Rep::Protobuf;
+
+
+void Print_Usage(char*);
+
+void Print_Usage(char* Executable_Name){
+        std::cerr << "Usage:  " << Executable_Name << "    Name_Of_Your_Evolvix_File" << std::endl;
+        std::cerr << "Usage:  " << Executable_Name << "    Name_Of_Your_Evolvix_File" << std::endl;
+}
+
 int main(int argc, char* argv[]) {
 
-    // Coordinator Initialization
+    const std::string Test_Script_Path = "../../../../Evolvix_Application/scripts/_Run_Me_In_Terminal.sh";
+    const std::string ODE_IDAS_Executable_Path = "../../../Worker/bin/Debug";
+
+///  @todo      Set up better command line arg handling code
+///  @todo      Make a --condor arg to direct jobs to condor
+
+
+////
+//   Coordinator Initialization
+////
     std::cout    << "Welcome to Evolvix!\n"
             << "Version 0.0.1 will end after processing your file " << std::endl ;
     
-    Evolvix::Internal_Rep::Interface_Input  myQuest_Input;
-    Evolvix::Internal_Rep::Interface_Output myQuest_Output;
+////
+//   Determine which file to parse from command line (or use default), and verify it's existence.
+////
+    BFS::path Quest_File_Path;
+    bool default_file = false;
+    
+    if (argc > 2) {
+        std::cerr << "\nYou entered too many arguments on the command line.\n\n" << std::endl;
+        Print_Usage(argv[0]);
+        return -1;
+    }else if (argc == 2){
+        Quest_File_Path = argv[1];
+    }else{
+        Quest_File_Path = "./e.txt";
+        default_file = true;
+    }
+    
+    if (! BFS::exists(Quest_File_Path)) {
+        if (default_file){
+            std::cerr << "\nNo default file e.txt was found in the current working directory.\n\n" << std::endl;
+        }else{
+            std::cerr << "\nThe input argument: " << Quest_File_Path.string() << " was not found.";
+            std::cerr << "Please check that the name is correct and that the file exists." << std::endl;
+        }
+        
+        Print_Usage(argv[0]);
+        return -1;
 
-    // Determine which file to parse.
-	  if (argc > 2) {
-		std::cerr << "\nUsage:  " << argv[0] << "    Name_Of_Your_Evolvix_File" << std::endl;
-		return -1;
-	  }
+    }
+
+///  @todo      Determine if the file is text or a pre-parsed proto file
+
+    
+////
+//   Create an protobuf message instance object and pass that to the parser with the file name
+////
+
+    const EPB::Quest* Internal_Rep_ptr = Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+
+    if (Internal_Rep_ptr == NULL){
+        std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
+        return -1;
+    }
+
+
+    
+////
+//   Tell interface to convert to full (either in one func or in several steps)
+////
+
+
+
+////
+//   Dump to disk
+////
+    time_t Right_Now;
+    struct tm * timeinfo;
+    time (&Right_Now);
+    timeinfo = localtime (&Right_Now);
+    
+    char Time_Stamp[80];
+    strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
+    
+    std::string Formatted_Protobuf_Filename(Quest_File_Path.string());
+    Formatted_Protobuf_Filename.append(Time_Stamp);
+    Formatted_Protobuf_Filename.append(".epb");
+
+    std::fstream output(Formatted_Protobuf_Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+
+    if(!Internal_Rep_ptr->SerializeToOstream(&output)){
+        std::cerr << "Error in the coordinator: Failed to write protobuf file to disk" << std::endl;
+        return -1;
+    }
+
+    output.close();
     
 
-    // 3. Parse the file by calling the Evolvix_Parser library that uses ANTLR.
-    
-    std::string Parser_Result_Description = "";
-    
-    int returnCode = -1;
-    
-    // Parser_Result_Description
-    returnCode = Evolvix_File_Parsing_glob(argv[1] , "./e.txt");
-    
-    std::cout << "Parsing completed. Result: " <<  returnCode << std::endl;
 
+////
+//   Print debug_string
+////
+
+    std::cout << Internal_Rep_ptr->DebugString();
+
+
+
+////
+//   Get summaries from Interface (Item counts, etc.)
+////
+
+
+
+////
+//   fork() and exec() to the worker script or dump in condor
+//      - Set up run dir
+//      - exec() based on condor or local execution
+//      - 
+////
+
+    // Set up run dirs
+    // 
+    
+    std::system(Test_Script_Path.c_str());
+    
+    /*
+    //
+    int pid;
+
+//    for (std::size_t Current_Simulation = 0; Current_Simulation < Number_of_Simulations; Current_Simulation++)
+//    {
+        pid = vfork();
+
+        
+        if (pid == 0){
+        
+            //execl(￼, ￼);
+        
+        }else{
+        
+            printf("I'm the parent, my child is %i", pid);
+        }
+    
+//    }
+*/
   return 0;
 }
+

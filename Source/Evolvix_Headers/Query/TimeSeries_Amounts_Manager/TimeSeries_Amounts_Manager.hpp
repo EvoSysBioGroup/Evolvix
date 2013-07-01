@@ -14,8 +14,8 @@
 #include <fstream>
 #include <memory>
 
-#include <boost/shared_ptr.hpp>
-#include <boost/heap/fibonacci_heap.hpp>
+#include "boost/shared_ptr.hpp"
+#include "boost/heap/fibonacci_heap.hpp"
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amount_Reporter.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"

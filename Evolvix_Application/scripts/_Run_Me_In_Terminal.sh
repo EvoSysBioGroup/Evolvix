@@ -9,7 +9,8 @@ EXEC_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/../.."
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
 
 NEWNAME=Worker
-cp ${EXEC_DIR}/Build/Libraries/Worker/bin/Debug/Worker_Test ${EXEC_DIR}/Evolvix_Application/bin/$NEWNAME
+mkdir ${EXEC_DIR}/Evolvix_Application/bin
+cp ${EXEC_DIR}/Build/Worker/bin/Debug/Worker_Tests ${EXEC_DIR}/Evolvix_Application/bin/$NEWNAME
 chmod +x "${ROOT_DIR}/bin/Worker"
 echo -e "\n\n\n*****************\n"
 
