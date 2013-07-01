@@ -83,6 +83,7 @@
 #include <fstream>
 #include <string>
 
+#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
 #include "Evolvix_Protobuf_Full.pb.h"
 #include "boost/filesystem.hpp"
@@ -103,6 +104,7 @@ int main(int argc, char* argv[]) {
 
     const std::string Test_Script_Path = "../../../../Evolvix_Application/scripts/_Run_Me_In_Terminal.sh";
     const std::string ODE_IDAS_Executable_Path = "../../../Worker/bin/Debug";
+    
 
 ///  @todo      Set up better command line arg handling code
 ///  @todo      Make a --condor arg to direct jobs to condor
@@ -163,6 +165,42 @@ int main(int argc, char* argv[]) {
 ////
 //   Tell interface to convert to full (either in one func or in several steps)
 ////
+
+
+
+    Evolvix::Internal_Rep::Interface_Output Quest_Read(Internal_Rep_ptr);
+    Evolvix::Internal_Rep::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+
+    // This is probably more efficient than iterating through tasks and simulations to see if a particular
+    // type of simulation is present.  This will also be handled by a post processing step for generalization
+    // later, so it's not worth writing the code to iterate twice here.  (It should be in the interface anyway...)
+    Quest_Transform.Construct_muParser_Expressions_SSA();
+//    Quest_Transform.Construct_DAE_Equations();
+
+    for (Evolvix::Task_ID Current_Task_ID = 0; Current_Task_ID < Quest_Read.Get_EIR__Task__ID_Maximal(); Current_Task_ID++)
+    {
+        if ( !Quest_Read.Get_EIR__Task__Exists( Current_Task_ID )){ /*throw exception*/}
+
+        for (Evolvix::Simulation_ID Current_Simulation_ID = 0; Current_Simulation_ID < Quest_Read.Get_EIR__Simulation__ID_Maximal(); Current_Simulation_ID++)
+        {
+            switch(Quest_Read.Get_EIR__Task__Model_Analyzer_ID()){
+            
+                case 0:
+                    if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists()){/*throw exception*/}
+                        //  if condor, write submit code
+                        //  if local, use std::system(xargs)
+                    }
+    //                Evolvix::uint32  Number_of_SSA_SDM_Iterations = 0;
+                    ;
+                case 1:
+                    if(!Quest_Read.Get_EIR__DAE_IDAS_Dense_Task__Exists()){/*throw exception*/}
+
+            }
+        }
+    }
+
+
+
 
 
 
