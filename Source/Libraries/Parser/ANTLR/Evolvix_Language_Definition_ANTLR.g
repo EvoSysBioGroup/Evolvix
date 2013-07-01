@@ -1,6 +1,6 @@
+grammar Evolvix_Language_Definition_ANTLR ;
 
-
-Evolvix_Language_Definition_ANTLR
+options
 {
     language = Cpp;
     
@@ -461,29 +461,31 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		'Separately' ws+  'the' ws+    // TODO read in:  d_TimeSeries_Does_SumCategory
 		// TODO later: Insert additional options: "the? Phase Diagram of the " or "the? Sum of the"; 
 		// Default if missing:  "Separately the" i.e. using only essential data, if multiple Parts/Actions etc are listed...
-		'Amount' ws+  'of' ws+     // TODO later:  Could be Amount / Flux / etc
-		// TODO later: replace these specific choices by the SubCategory_Source... of Timeseries...
-		(		( 'Part' ws+ {  $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;
-						 }  d_TimeSeries_Does_Observe_Part ws* ( (',' ws*)? d_TimeSeries_Does_Observe_Part )* )  // a list of parts, possibly separated by a comma 
-		// 	|	( 'Action' d_TimeSeries_Does_Observe_Action+ ws*)
-		// 	|	( 'Group' d_TimeSeries_Does_Observe_Group+ ws*)
-		// 	|	( d_TimeSeries_Does_Observe_Unknown+ ws*)
-		// 	|	( 'all Parts' ws*)
-		) *    // If none are given here, the default is to record all Parts, using the parameters set below
-		
-		( 'From'  	ws+   d_TimeSeries_Does_Start_Time    			ws+	b_Units?   )?
-		( 'Until' 	ws+   d_TimeSeries_Does_Stop_Time  				ws+	b_Units?   )?
-// 			( 'From'  	ws+   d_TimeSeries_Does_Start_Condition    			ws+	b_Units?   )?
-// 			( 'Until' 	ws+   d_TimeSeries_Does_Stop_Condition  			ws+	b_Units?   )?
-		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws+	b_Units?   )?
-		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws+ b_Units?   )?
-//		( 'Ignore' ws+  'values' ws+  'if' ws+      	d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion		  )?
-		( 'Report' ws+  'changes' ws+  'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws+'[' ws+  d_TimeSeries_Does_AccuracyMethod ws+  ']' ws+    )?
-		( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws+ b_Units?   )?
+		'Amount' ws+ 
+		(
+		 	'of' ws+     // TODO later:  Could be Amount / Flux / etc
+			// TODO later: replace these specific choices by the SubCategory_Source... of Timeseries...
+			(		( 'Part' ws+ {  $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;
+							 }  d_TimeSeries_Does_Observe_Part ws* ( (',' ws*)? d_TimeSeries_Does_Observe_Part ws*)* )  // a list of parts, possibly separated by a comma 
+			// 	|	( 'Action' d_TimeSeries_Does_Observe_Action+ ws*)
+			// 	|	( 'Group' d_TimeSeries_Does_Observe_Group+ ws*)
+			// 	|	( d_TimeSeries_Does_Observe_Unknown+ ws*)
+			// 	|	( 'all Parts' ws*)
+			)+    // If none are given here, the default is to record all Parts, using the parameters set below
+		)?
+		( 'From'  	ws+   d_TimeSeries_Does_Start_Time    			ws*	b_Units?  	ws* )?
+		( 'Until' 	ws+   d_TimeSeries_Does_Stop_Time  				ws*	b_Units?  	ws* )?
+// 			( 'From'  	ws+   d_TimeSeries_Does_Start_Condition    			ws*	b_Units?  	ws* )?
+// 			( 'Until' 	ws+   d_TimeSeries_Does_Stop_Condition  			ws*	b_Units?  	ws* )?
+		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws*	b_Units? 	ws*  )?
+		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* b_Units?  	ws* )?
+//		( 'Ignore' ws+  'values' ws+  'if' ws+      	d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion		ws*	  )?
+		( 'Report' ws+  'changes' ws+  'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  ']'	ws*   )?
+		( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws* b_Units?  	ws* )?
 //		( 'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
-//						d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?   )?
+//						d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?  	ws* )?
 //		( 'Report' ws+  'values' ws+  'when' ws+  'crossing' ws+  'times' ws+  
-//						d_TimeSeries_Does_Record_Value_When_Crossing_Times ( (',' ws*)? d_TimeSeries_Does_Record_Value_When_Crossing_Times )*  	ws+ b_Units?   )?
+//						d_TimeSeries_Does_Record_Value_When_Crossing_Times ( (',' ws*)? d_TimeSeries_Does_Record_Value_When_Crossing_Times )*  	ws+ b_Units?  	ws* )?
 		( 'Write' ws+  'results' ws+  'to' ws+  'new' ws+  'text' ws+  'file' ws+  d_TimeSeries_Does_Results_File_Name  	ws* )?
 		
 		
@@ -516,81 +518,81 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	
 		
 d_TimeSeries_Does_Start_Time
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Start_Time = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Start_Time = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl; 
 			}  
 	;	
 d_TimeSeries_Does_Stop_Time
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Stop_Time = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Stop_Time = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Lower_Limit
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Lower_Limit = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Lower_Limit = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Upper_Limit
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Upper_Limit = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Upper_Limit = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_AccuracyMethod
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::AccuracyMethod = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Accuracy 
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy  = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Accuracy  = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Accuracy2 
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy2  = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Accuracy2  = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy2    << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_ReportingTime_Interval
-	:	 IDENTIFIER 
+	:	 STRING_QUOTED 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::ReportingTime_Interval = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::ReportingTime_Interval = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Results_File_Name
-	:	 IDENTIFIER 
+	:	    STRING_QUOTED
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Results_File_Name = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Results_File_Name = $STRING_QUOTED.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl; 
@@ -599,7 +601,7 @@ d_TimeSeries_Does_Results_File_Name
 
 
 
-b_Units  	:	'[' ws+  STRING_QUOTED ws+  ']' ;
+b_Units  	:	'[' ws*  STRING_QUOTED ws*  ']' ;
 
 
 

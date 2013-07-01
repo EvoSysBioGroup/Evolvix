@@ -36,14 +36,43 @@ Rate MichaelisMenten {
 
             Computation  " r = E * kcat * S / (S + km) "
     
-} } }
+ } } }
 
- TimeSeries MyTS { Does {
-    Record Separately the Amount of Part X, Y, Z, 
+  TimeSeries MyTS { Does {
+    Record Separately the Amount of Part X, Y, Z  
+    From       "sdfg"   ["1/h"] 
+    Until      "erg"  ["1/h"] 
+    Ignore values below     " dfg "    ["Foxes"] 
+    Ignore values above     " ergsdf "    ["Foxes"] 
+    
+    Report changes exceeding   " dfh4 "  [ "Relative Error" ] 
+    Report one value every    "sdfw46 " ["min"] 
+    Write results to new text file  "fghddfgrt "
+
+
+
+		// have to have "" quotes for every parameter for now until numbers and expressions get sorted out...
+    
  
- }
+ } }
  
  
  
+ 
+  TimeSeries MyTS { Does {
+    Record Separately the Amount of Part X, Y, Z  
+    From       " 5"   ["1/h"] 
+    
+    Until      " 15"  ["1/h"] 
+    Ignore values below       "100"     ["Foxes"] 
+    Ignore values above      " 1000"     ["Foxes"] 
+        
+    Report changes exceeding     "1 "  [ "Relative Error" ] 
+    Report one value every     "  15"  ["min"] 
+    Write results to new text file "Filename.txt"
+
+ } }
+
+
  /// dont give symbol names like Rate, r, E e, etc; Currently antlr will  reserve these as Tokens
  /// and just stop with complaining... more work to do... 
