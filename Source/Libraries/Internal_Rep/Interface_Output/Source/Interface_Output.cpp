@@ -97,7 +97,7 @@ const bool EIR::Interface_Output::Get_EIR__Part__Exists (Part_ID ID_vpar ) const
     is().
     identity().
     item_id().
-    final_id() == ID_vpar;
+    current_id() == ID_vpar;
 }
 const std::string EIR::Interface_Output::Get_EIR__Part__Memo_ID ( Part_ID ID_vpar ) const{
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().item_id().memo_id();
@@ -214,8 +214,7 @@ const Evolvix::Action_ID EIR::Interface_Output::Get_EIR__Action__ID_Maximal ( ) 
 }
 const bool EIR::Interface_Output::Get_EIR__Action__Exists ( Action_ID Action_ID_vpar ) const{
     ::Evolvix::Internal_Rep::Protobuf::Action_Category myAction = Internal_Rep_ptr->action(Action_ID_vpar);
-    
-    
+
     return
     myAction.
     general().
