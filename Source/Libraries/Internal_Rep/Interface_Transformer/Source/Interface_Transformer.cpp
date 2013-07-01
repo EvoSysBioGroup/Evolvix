@@ -47,6 +47,80 @@ namespace EPB = Evolvix::Internal_Rep::Protobuf;
 EIR::Interface_Transformer::Interface_Transformer() : Internal_Rep_ptr(NULL) {}
 
 EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar) :
-Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+
+void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA() {
+    size_t Max_Index = Internal_Rep_ptr->action_size();
+    for(size_t i = 0; i < Max_Index; i++) {
+        Construct_muParser_Expressions_SSA_For_Action(i);
+    }
+}
+
+void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA_For_Action(Action_ID Action_ID_vpar) {
+//    const Protobuf::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected Parts_Consumed
+//    =
+//    Internal_Rep_ptr->
+//    action(Action_ID_vpar).
+//    specific().
+//    does().
+//    parttransformation_exponentialwaitingtime_forward().
+//    part_consumed();
+    size_t Max_Index
+    =
+    Internal_Rep_ptr->
+    action(Action_ID_vpar).
+    specific().
+    does().
+    parttransformation_exponentialwaitingtime_forward().
+    part_consumed_size();
+    
+    std::stringstream Expression;
+    Expression << "1";
+    for(size_t i = 0; i < Max_Index; i++) {
+        const Part_ID ID
+        =
+        Internal_Rep_ptr->
+        action(Action_ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        part_consumed(i).
+        part_id().
+        current_id();
+        
+        const std::string Memo_ID
+        =
+        Internal_Rep_ptr->
+        part(ID).
+        general().
+        is().
+        identity().
+        item_id().
+        memo_id();
+        
+        const double Amount_Used
+        =
+        Internal_Rep_ptr->
+        action(Action_ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        part_consumed(i).
+        part_amount_change_size_static();
+        
+        if(Amount_Used > 1) {
+           Expression << "*nCr(" << Memo_ID << "," << Amount_Used << ")";
+        } else {
+            Expression << "*" << Memo_ID;
+        }
+        
+        Internal_Rep_ptr->
+        mutable_action(Action_ID_vpar)->
+        mutable_specific()->
+        mutable_does()->
+        mutable_parttransformation_exponentialwaitingtime_forward()->
+        set_action_specific_rate_equation_instantiated_muparser(Expression.str());
+    }
+}
 
 

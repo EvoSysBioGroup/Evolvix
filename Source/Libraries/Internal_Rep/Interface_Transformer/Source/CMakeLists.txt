@@ -18,6 +18,9 @@ include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobu
 find_package(Protobuf REQUIRED)
 include_directories("${PROTOBUF_INCLUDE_DIR}")
 
+find_package(Boost)
+include_directories(${BOOST_INCLUDE_DIR})
+
 
 
 

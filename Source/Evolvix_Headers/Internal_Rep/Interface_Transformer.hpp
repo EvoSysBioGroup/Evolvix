@@ -43,9 +43,9 @@
 #define Internal_Rep_Interface_Input_hpp
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
+#include <sstream>
 
 namespace Evolvix {
-
 namespace Internal_Rep {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Interface between the Parser and Internal_Rep.
@@ -64,13 +64,23 @@ namespace Internal_Rep {
         ///
         Interface_Transformer(Protobuf::Quest* const);
         
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Constructs the expressions for muParser in a format for stochastic simulation algorithms.
+        ///  @details   Processes the data in the internal representation and stores the constructed expressions in the internal representation.
+        ///
+        void Construct_muParser_Expressions_SSA();
         
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     For a the action specific by the parameter constructs the expression for muParser in a format for stochastic simulation algorithms.
+        ///  @param     Action_ID which specifies the action whose muParser expression will be constructed.
+        ///
+        void Construct_muParser_Expressions_SSA_For_Action(Action_ID);
+
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
         
                 
     };
-
 }}
 
 

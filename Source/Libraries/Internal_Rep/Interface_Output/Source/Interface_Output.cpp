@@ -224,7 +224,13 @@ const bool EIR::Interface_Output::Get_EIR__Action__Exists ( Action_ID Action_ID_
     current_id() == Action_ID_vpar;
 }
 const std::string EIR::Interface_Output::Get_EIR__Action__PropensityFunction_MuParserString( Action_ID Action_ID_vpar ) const{
-
+    return
+    Internal_Rep_ptr->
+    action(Action_ID_vpar).
+    specific().
+    does().
+    parttransformation_exponentialwaitingtime_forward().
+    action_specific_rate_equation_instantiated_muparser();
 }
 const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__ID(Action_ID Action_ID_vpar) const{
     std::vector<Part_ID> Affected_Parts;

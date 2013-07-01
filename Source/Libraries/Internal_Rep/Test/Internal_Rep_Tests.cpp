@@ -46,6 +46,7 @@
 #include "Evolvix_Protobuf_Full.pb.h"
 #include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Transformer.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EIR = Evolvix::Internal_Rep;
@@ -68,6 +69,18 @@ struct Internal_Rep_Input_Output {
 };
 
 BOOST_FIXTURE_TEST_SUITE(Test_Internal_Rep_Protobuf, Internal_Rep_Input_Output)
+
+BOOST_AUTO_TEST_CASE(Add_Part) {
+    
+    Evolvix::Part_ID PT_ID = Interface_In.Get_Part_ID(NamespaceID, "Rabbits", UserIndex, SubCatName, SubCatID);
+    Interface_In.Set_EIR__Part__Amount_Initial(PT_ID, "15");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(), 1);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Memo_ID(PT_ID), "Part_0");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Name(PT_ID),"Rabbits");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Index(PT_ID),"1");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Amount_Initial(PT_ID), 15);
+    
+}
 
 //does not test to see if I set the UserName correctly
 BOOST_AUTO_TEST_CASE(Add_And_Retrieve_Parts) {
@@ -95,7 +108,7 @@ BOOST_AUTO_TEST_CASE(Add_New_Actions) {
 BOOST_AUTO_TEST_CASE(Add_Consumed_Produced_Modifying_Parts) {
     Evolvix::Part_ID ID_A = Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
     Evolvix::Part_ID ID_B = Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
-    Evolvix::Part_ID ID_C = Interface_In.Get_Part_ID(NamespaceID, "C", UserIndex, SubCatName, SubCatID);
+                            Interface_In.Get_Part_ID(NamespaceID, "C", UserIndex, SubCatName, SubCatID);
     
     double Change_A = -2;
     double Sign_A = -1;
@@ -113,22 +126,35 @@ BOOST_AUTO_TEST_CASE(Add_Consumed_Produced_Modifying_Parts) {
     
     std::vector<Evolvix::Part_ID> Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(ActionID);
     BOOST_REQUIRE_EQUAL(Affected_Parts.size(), 2);
-    BOOST_CHECK_EQUAL(Affected_Parts[0], 0);
-    BOOST_CHECK_EQUAL(Affected_Parts[1], 1);
+    BOOST_CHECK_EQUAL(Affected_Parts[0], ID_A);
+    BOOST_CHECK_EQUAL(Affected_Parts[1], ID_B);
      
 }
 
-BOOST_AUTO_TEST_CASE(Add_Part) {
-
-    Evolvix::Part_ID PT_ID = Interface_In.Get_Part_ID(NamespaceID, "Rabbits", UserIndex, SubCatName, SubCatID);
-    Interface_In.Set_EIR__Part__Amount_Initial(PT_ID, "15");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__ID_Maximal(), 1);
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Memo_ID(PT_ID), "Part_0");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Name(PT_ID),"Rabbits");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__User_Index(PT_ID),"1");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Part__Amount_Initial(PT_ID), 15);
-
+BOOST_AUTO_TEST_CASE(Construct_muParser_String) {
+    Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "C", UserIndex, SubCatName, SubCatID);
+    
+    double Change_A = 2;
+    double Sign_A = -1;
+    
+    double Change_B = 1;
+    double Sign_B = 1;
+    
+    double Change_C = 0;
+    double Sign_C = 0;
+    
+    Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID);
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_B, Change_B, AmountForPropensity, "Consumed");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_C,Change_C, AmountForPropensity, "Produced");
+    
+    EIR::Interface_Transformer Transformer(&Internal_Rep);
+    Transformer.Construct_muParser_Expressions_SSA();
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__PropensityFunction_MuParserString(ActionID), "1*nCr(Part_0,2)*Part_1");
 }
+
 
 BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
     Evolvix::TimeSeries_ID TS_ID = Interface_In.Add_TimeSeries();
@@ -160,5 +186,6 @@ BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
 
 BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {
 }
+
 
 BOOST_AUTO_TEST_SUITE_END()
