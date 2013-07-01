@@ -81,7 +81,7 @@ void E::Worker::Start() {
     Simulation_ID External_Index_Simulation_ID = 0;
     Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
     while(External_Index_Simulation_ID != Interface_Worker->Get_EIR__Simulation__ID_Maximal()){
-        Analyzer[External_Index_Simulation_ID]->Start(TSM[0]);
+        Analyzer[External_Index_Simulation_ID]->Start(TSM[External_Index_Simulation_ID]);
         External_Index_Simulation_ID++;
         Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Simulation_ID);
     }

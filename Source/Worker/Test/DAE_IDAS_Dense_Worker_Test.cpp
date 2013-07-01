@@ -177,7 +177,6 @@ BOOST_FIXTURE_TEST_SUITE(DAE_IDAS_Dense_Test_Suite, DAE_Fixture)
 BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
     //std::string Filename = "ProtoTest";
     //std::fstream output(Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
-    
     Evolvix::Internal_Rep::Interface_Output InterData(&Quest_ProtoBuf);
     
     ////////////////////////////////////////////////////////////////////////////////
@@ -257,15 +256,10 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
                             0,          // File_Type
                             
                             "");// File_Name
+
     
     ////////////////////////////////////////////////////////////////////////////////
     
-    
-    /*
-    if(!Quest_ProtoBuf.SerializeToOstream(&output)){
-        std::cout << "not returning anything lel";
-    }
-     */
     std::cout << Quest_ProtoBuf.DebugString();
     
     Worker_DAE.Initialize(InterData);
@@ -273,49 +267,70 @@ BOOST_AUTO_TEST_CASE(Predator_Prey_Model) {
 
 }
 BOOST_AUTO_TEST_CASE(Roberts_Model) {
-    /*
+    Evolvix::Internal_Rep::Interface_Output InterData(&Quest_ProtoBuf);
     ////////////////////////////////////////////////////////////////////////////////
     //ROBERTS MODEL
-    Time_Stop = 1.e6;
-    InitialStepsize = .04;
-    NumberOfParts = 3;
-    Initial_Amounts.push_back(1.0);
-    Initial_Amounts.push_back(0.0);
-    Initial_Amounts.push_back(1.0);
-    Initial_Amounts.push_back(-0.04);
-    Initial_Amounts.push_back(0.04);
-    Initial_Amounts.push_back(0.0);
     
-    Part_Memo_IDs.push_back("Mol_A");
-    Part_Memo_IDs.push_back("Mol_B");
-    Part_Memo_IDs.push_back("Mol_C");
-    Part_Memo_IDs.push_back("yd1");
-    Part_Memo_IDs.push_back("yd2");
-    Part_Memo_IDs.push_back("yd3");
-    
-    muEquations.push_back("- yd1 - 0.04*Mol_A + 1.0e4*Mol_B*Mol_C");
-    muEquations.push_back("- yd2 + 0.04*Mol_A - 1.0e4*Mol_B*Mol_C - 3.0e7*Mol_B*Mol_B");
-    muEquations.push_back("- yd3 + 3.0e7*Mol_B*Mol_B");
+    muEquations.push_back("- Mol_Ad - 0.04*Mol_A + 1.0e4*Mol_B*Mol_C");
+    muEquations.push_back("- Mol_Bd + 0.04*Mol_A - 1.0e4*Mol_B*Mol_C - 3.0e7*Mol_B*Mol_B");
+    muEquations.push_back("- Mol_Cd + 3.0e7*Mol_B*Mol_B");
     muEquations.push_back("Mol_A + Mol_B + Mol_C - 1");
     
-     EIR.TimeSeries_input(
+    AddNewPartToProto(1.0, "Mol_A", "0.0.1");
+    AddNewPartToProto(0.0, "Mol_B", "0.0.2");
+    AddNewPartToProto(1.0, "Mol_C", "0.0.3");
+
+    
+    std::cout << "STARTING SIMULATION" << std::endl;
+    
+    AddSimulator_DAE(
+                     1.0e-4,     // Relative Tolerance
+                     0,          // Time Start
+                     1.e6,         // Time Stop
+                     0.04,          // InitialStepsize
+                     muEquations // Equations
+                     );
+    
+     AddNewTimeSeriesToProto(
+     0,          // Part_ID
+     
+     0,          // Time_Start
+     
+     1.e6,         // EndTime
+     
+     0,          // LowerLimit_Value
+     
+     0,          // UpperLimit_Value
+     
+     0,          // ChangesExceeding_Measure
+     
+     0,          // ChangesExceeding Limit_1
+     
+     0,          // ChangesExceeding Limit_2
+     
+     0,          // ReportingTime_Interval
+     
+     "",         // Record_Amounts_When_Crossing_Times
+     
+     "",         // Record_Times_When_Crossing_values
+     
+     0,          // File_Type
+     
+     "");// File_Name
+     
+     
+     AddNewTimeSeriesToProto(
      1,          // Part_ID
      
-     "Mol_A",    // Part_Memo_ID
+     0,          // Time_Start
      
-     "0.0.1",     //  Part_UserIndex
-     
-     0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
-     
-     1,          // Time_Start
-     
-     1.e6,          // EndTime
+     1.e6,         // EndTime
      
      0,          // LowerLimit_Value
      
      0,          // UpperLimit_Value
      
-     1,          // ChangesExceeding_Measure
+     0,          // ChangesExceeding_Measure
      
      0,          // ChangesExceeding Limit_1
      
@@ -330,54 +345,14 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      0,          // File_Type
      
      "");// File_Name
-     
-     
-     EIR.TimeSeries_input(
+    
+    
+     AddNewTimeSeriesToProto(
      2,          // Part_ID
      
-     "Mol_B",    // Part_Memo_ID
+     0,          // Time_Start
      
-     "0.0.2",     //  Part_UserIndex
-     
-     0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
-     
-     1,          // Time_Start
-     
-     1.e6,          // EndTime
-     
-     0,          // LowerLimit_Value
-     
-     0,          // UpperLimit_Value
-     
-     0,          // ChangesExceeding_Measure
-     
-     0,          // ChangesExceeding Limit_1
-     
-     0,          // ChangesExceeding Limit_2
-     
-     5,          // ReportingTime_Interval
-     
-     "",         // Record_Amounts_When_Crossing_Times
-     
-     "",         // Record_Times_When_Crossing_values
-     
-     0,          // File_Type
-     
-     "");// File_Name
-     
-     
-     EIR.TimeSeries_input(
-     3,          // Part_ID
-     
-     "Mol_C",    // Part_Memo_ID
-     
-     "0.0.3",     //  Part_UserIndex
-     
-     0,          // TS_type 0:No_AmountLimits 1:Amount_Limits
-     
-     1,          // Time_Start
-     
-     1.e6,          // EndTime
+     1.e6,         // EndTime
      
      0,          // LowerLimit_Value
      
@@ -391,14 +366,17 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
      
      0,          // ReportingTime_Interval
      
-     "500,5000,50000,100000",         // Record_Amounts_When_Crossing_Times
+     "",         // Record_Amounts_When_Crossing_Times
      
      "",         // Record_Times_When_Crossing_values
      
      0,          // File_Type
      
      "");// File_Name
-     */
+    
+    Worker_DAE.Initialize(InterData);
+    Worker_DAE.Start();
+    
 }
 
 

@@ -73,7 +73,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& Input
     }
 
     for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
-        Data_container(DifferentialVariables, NumberOfParts) = 0;
+        Data_container(DifferentialVariables, i+1) = 0;
         muValues.push_back(0);
         muVariables.push_back(Input_rpar.Get_EIR__Part__Memo_ID(i) + "d");
     }
