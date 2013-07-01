@@ -223,10 +223,377 @@ c_Quest_Statement
 ///////////////////////////////// Quest Statement End //////////////////////////////////////////
 
 ///////////////////////////////// Action Statement Start //////////////////////////////////////////
+
 c_Action_Statement
-	:	KC_ACTION
+	scope {       	 
+      	std::string UserName; 
+      	std::string UserIndex; 
+      	long  		Currently_Parsed_Action_ID ;
+    	}
+	@init
+	{		
+		$c_Action_Statement::UserName = ""; 
+		$c_Action_Statement::UserIndex = "";
+		$c_Action_Statement::Currently_Parsed_Action_ID = 0;
+		
+		// DEBUG: std::cout << "Action initialization complete. \n";
+	}
+	:
+	
+	 	KC_ACTION ws+ 
+	
+		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
+	
+		(   b_UserName ws+  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		
+		 CURLY_BRACKET_OPEN   ws*
+ 			{   // 	$c_Action_Statement::UserIndex = $b_UserIndex.text; 
+					$c_Action_Statement::UserName = $b_UserName.text; 
+				// DEBUG:
+				std::cout << "Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
+			} 
+		// Branch to the various sections in order for now:
+		( // start of sections
+		
+			( KS_IS ws* '{' ws* s_Action_Is_Section ws* '}' ws*)?
+		|	( KS_HAS ws* '{' ws* s_Action_Has_Section ws* '}' ws*)?
+		|	( KS_DOES ws* '{' ws* s_Action_Does_Section ws* '}' ws*)?
+		
+		
+		) // end of sections
+		
+ 
+    	CURLY_BRACKET_CLOSE
+		
+	
+	;	
+	
+s_Action_Is_Section  		:	's_Action_Is_Section' ;	
+s_Action_Has_Section  		:	's_Action_Has_Section' ;	
+s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  | f_Fields_General ;
+
+
+f_Action_Does_Transform_Parts   
+	:	'Transform' ws+  
+		CURLY_BRACKET_OPEN ws* 
+
+		i_Action_Does_Transform_Parts
+		
+    	CURLY_BRACKET_CLOSE
+			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
+				std::cout << "Does Transform Field of Action with   UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
+			}  
+;	
+	
+i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Events to be parsed separately...
+
+	scope {       	 
+      	std::string RateEquationIdentifier_Forward; 
+      	std::string RateEquationIdentifier_Reverse; 
+      	bool 		ActionIsReversible; 
+      	std::string Action_SubCategory ;
+    }
+	@init
+	{		
+		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = "MassAction"; 
+		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = "";
+		$i_Action_Does_Transform_Parts::ActionIsReversible = false ;  // until shown to be reversible
+				$i_Action_Does_Transform_Parts::Action_SubCategory = "MarkovProcess-ExponentialWaitingTime";
+		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts  initialization complete. \n";
+	}
+	:	
+
+		(     i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )? 
+		( '+'  ws* i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )*
+		
+		( '<' { $i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
+		'-'+  // ------------------------------------------------------ 
+		 	'['  ws* 
+				(
+					(    i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
+					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+//					(     i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
+//					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+					'-'+   ws*  // ------------------------------------------ 
+				)?
+				( 	(   'Forward' ws* )? KC_RATE  ws* 
+					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
+							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*  )*
+					)?
+					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws*  // cover implicit MassAction, has only 1 rate parameter
+					)?
+				
+				)?
+//				( 	'-'+  // ------------------------------------------ /// TODO fully activate reversible needs more work. Question: Do Fw & Rev Actions have the same parameter namespace??
+//					'Reverse' ws*  KC_RATE 
+//					( ':' 	i_Action_Does_Transform_Parts_Rate_Equation_Name_Reverse   // cover arbitrary kinetics
+//							( i_Action_Does_Transform_Parts_Rate_Equation_Input  )?
+//							(ws* ',' ws* i_Action_Does_Transform_Parts_Rate_Equation_Input )*
+//					)?
+//					( '=' 	i_Action_Does_Transform_Parts_Rate_MassAction_Constant_Forward   // cover implicit MassAction, has only 1 rate parameter
+//					)?
+//				)?
+		']' '-'+ '>' ws* // ------------------------------------------------------ 
+//		(     i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
+//		( '+' i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
+		(   i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
+		(   '+'  ws*  i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
+		
+
+
+	 		{    	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward.text; 
+				//	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = $i_Action_Does_Transform_Parts.text; 
+				//	$i_Action_Does_Transform_Parts::ActionIsReversible = 			 $i_Action_Does_Transform_Parts.ActionIsReversible; 
+				// DEBUG:
+				std::cout << "Action Rate Summary"  
+					<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward
+					<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse
+					<< "   IsReversible = "  			<< $i_Action_Does_Transform_Parts::ActionIsReversible 
+					<< std::endl; 
+				// Call Interface function:  Action_Does_Transform_Add_Rate_Reference (  Namespace_ID  Action_ID  RateEquationIdentifier  );
+
+			} 
+	;
+
+
+// i_Action_Does_Transform_Parts___Event_Consuming_Part
+// i_Action_Does_Transform_Parts___Event_Producing_Part
+
+
+
+// i_Action_Does_Transform_Parts___Modifying_Interaction
+ 	
+i_Action_Does_Transform_Parts___Modifying_Interaction
+	scope {       	 
+      	std::string Part_Name; 
+      	std::string Part_Change_Sign; 
+      	std::string Part_Amount_Change_Size; 		
+      	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
+      	std::string Part_Role; 
+      	std::string Part_Interaction_Type; 
+
+        // TODO Future expansions for dealing with delay:
+            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
+            // Event probability               // can be computed at time of action
+            // Event pseudo_observations       // can be computed at time of action
+            // Event pseudo_nononservations    // can be computed at time of action
+    }
+	@init
+	{		
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = "";
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign = "";
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = "0";
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = "";
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type = "Modifying";
+		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Modifying_Interaction    initialization complete. \n";
+	}
+	:	
+		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
+		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')?
+	 		
+	 		
+	 		{   $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
+//	 			if (b_Integer.tree != NULL) {  // TODO figure this out
+		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
+		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
+//	 			}
+	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $STRING_QUOTED.text; 
+				// DEBUG:
+				std::cout << "   Event: Part"
+						  << "   Name = "  << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name  
+						  << "   Sign = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  
+						  << "   Change = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  
+						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  
+						  << "   Role = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  
+						  << "   Interact = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type  
+						  << std::endl; 
+			} 
+	;
+
+ 	
+i_Action_Does_Transform_Parts___Event_Producing_Part
+	scope {       	 
+      	std::string Part_Name; 
+      	std::string Part_Change_Sign; 
+      	std::string Part_Amount_Change_Size; 		
+      	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
+      	std::string Part_Role; 
+      	std::string Part_Interaction_Type; 
+
+        // TODO Future expansions for dealing with delay:
+            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
+            // Event probability               // can be computed at time of action
+            // Event pseudo_observations       // can be computed at time of action
+            // Event pseudo_nononservations    // can be computed at time of action
+    }
+	@init
+	{		
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = "";
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign = "+";
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = "1";
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = "";
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type = "Producing";
+		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
+	}
+	:	
+		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
+		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')?
+	 		
+	 		
+	 		{   $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
+//	 			if (b_Integer.tree != NULL) {  // TODO figure this out
+		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
+		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
+//	 			}
+	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $STRING_QUOTED.text; 
+				// DEBUG:
+				std::cout << "   Event: Part"
+						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name  
+						  << "   Sign = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  
+						  << "   Change = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  
+						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  
+						  << "   Role = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role  
+						  << "   Interact = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type  
+						  << std::endl; 
+			} 
+	;
+
+
+ 	
+i_Action_Does_Transform_Parts___Event_Consuming_Part
+	scope {       	 
+      	std::string Part_Name; 
+      	std::string Part_Change_Sign; 
+      	std::string Part_Amount_Change_Size; 		
+      	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
+      	std::string Part_Role; 
+      	std::string Part_Interaction_Type; 
+
+        // TODO Future expansions for dealing with delay:
+            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
+            // Event probability               // can be computed at time of action
+            // Event pseudo_observations       // can be computed at time of action
+            // Event pseudo_nononservations    // can be computed at time of action
+    }
+	@init
+	{		
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = "";
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign = "-";
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = "1";
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = "";
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type = "Consuming";
+		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
+	}
+	:	
+		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
+		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')?
+	 		
+	 		
+	 		{   $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
+//	 			if (b_Integer.tree != NULL) {  // TODO figure this out
+		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
+		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
+//	 			}
+	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $STRING_QUOTED.text; 
+				// DEBUG:
+				std::cout << "   Event: Part"
+						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name  
+						  << "   Sign = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  
+						  << "   Change = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  
+						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  
+						  << "   Role = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role  
+						  << "   Interact = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type  
+						  << std::endl; 
+			} 
+	;
+
+
+
+
+ 	
+i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
+	scope {       	 
+      	std::string ParameterRoleType_demanded_by_Rate; 
+      	std::string ParameterValue_given_by_Action; 
+    }
+	@init
+	{		
+		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
+		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
+		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter    initialization complete. \n";
+	}
+	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  
+	 		{   // Do we need this C++ block??
+	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
+	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
+				// DEBUG:
+				std::cout << "   Rate Equation Input:"
+						  << "    Type = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate  
+						  << "    Value = " << $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action  
+						  << std::endl; 
+			} 
+	;
+
+d_ParameterRoleType_demanded_by_Rate :	IDENTIFIER ;
+d_ParameterValue_given_by_Action :	b_Number_Seth_or_Digits ; // STRING_QUOTED ;  /// b_Number_Unsigned
+
+ 	
+i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward
+	scope {       	 
+      	std::string Rate_Equation_Name_Forward; 
+    	}
+	@init
+	{		
+		$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
+		// DEBUG:  std::cout << "Computation initialization complete. \n";
+	}
+	:	STRING_QUOTED //  // IDENTIFIER
+	 		{   // Do we need this C++ block??
+	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $STRING_QUOTED.text; 
+				// DEBUG:
+				std::cout << "   Forward Equation Name = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward  << std::endl; 
+			} 
 	;
 	
+ 	
+i_Action_Does_Transform_Parts___Rate_Equation_Name_Reverse :	STRING_QUOTED   ;
+
+ 	
+i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
+	scope {       	 
+      	std::string Rate_MassAction_Constant_Forward; 
+    	}
+	@init
+	{		
+		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
+		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward initialization complete. \n";
+	}
+	:	b_Number_Seth_or_Digits // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // STRING_QUOTED
+	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Seth_or_Digits.text; 
+				// DEBUG:
+				std::cout << "   Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward  << std::endl; 
+			} 
+	;
+i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse
+	scope {       	 
+      	std::string Rate_MassAction_Constant_Reverse; 
+    	}
+	@init
+	{		
+		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = "1";
+		// DEBUG:  std::cout << "Rate_MassAction_Constant_Forward initialization complete. \n";
+	}
+	:	b_Number_Seth_or_Digits // b_Float_Unsigned// b_Number_Unsigned
+	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Seth_or_Digits.text; 
+				// DEBUG:
+				std::cout << "   Reverse MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse  << std::endl; 
+			} 
+	;
+
+
 	
 ///////////////////////////////// Action Statement End //////////////////////////////////////////
 
@@ -244,16 +611,15 @@ c_Rate_Statement
 		$c_Rate_Statement::UserIndex = "";
 		$c_Rate_Statement::Currently_Parsed_Rate_ID = 0;
 		
-		// DEBUG:
-		std::cout << "Rate initialization complete. \n";
+		// DEBUG: std::cout << "Rate initialization complete. \n";
 	}
 	:
 	
-		KC_RATE ws+ 
+		KC_RATE ws* 
 	
 		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
 	
-		(   b_UserName ws+  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		(   b_UserName ws*  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
 		
 		 CURLY_BRACKET_OPEN   ws*
  			{   // 	$c_Rate_Statement::UserIndex = $b_UserIndex.text; 
@@ -284,6 +650,9 @@ s_Rate_Does_Section   		:	i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 f_Fields_General	:	 'f_Fields_General not yet implemented for Rate...' ;
 
 i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
+	@init
+	{	// DEBUG:  std::cout << "Rate i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime complete. \n";
+	}
 	:	'Compute' ws+ 'Rate' ws+ 'assuming' ws+ 'exponential' ws+ 'waiting' ws+ 'times' ws+ 'between' ws+  'occurrences' ws+ 
 		CURLY_BRACKET_OPEN ws* 
 
@@ -310,7 +679,7 @@ d_Rate_Does_Compute_Exponential_Parameter_Input
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = ""; 
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = "";
-		// DEBUG:  std::cout << "Input parameter initialization complete. \n";
+		// DEBUG:   std::cout << "Input parameter initialization complete. \n";
 	}
 	:	'Input' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
 	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = $b_Parameter_Type.text; 
@@ -336,7 +705,8 @@ d_Rate_Does_Compute_Exponential_Parameter_Output
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = ""; 
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = "";
-		// DEBUG:  std::cout << "Output parameter initialization complete. \n";
+		// DEBUG:  
+		std::cout << "Output parameter initialization complete. \n";
 	}
 	:	'Output' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
 	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = $b_Parameter_Type.text; 
@@ -358,7 +728,8 @@ d_Rate_Does_Compute_Exponential_Computation
 	@init
 	{		
 		$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = "";
-		// DEBUG:  std::cout << "Computation initialization complete. \n";
+		// DEBUG:  
+		std::cout << "Computation initialization complete. \n";
 	}
 	:	'Computation' ws+ b_Equation
 	 		{    	$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = $b_Equation.text; 
@@ -518,36 +889,36 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	
 		
 d_TimeSeries_Does_Start_Time
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Start_Time = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::Start_Time = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl; 
 			}  
 	;	
 d_TimeSeries_Does_Stop_Time
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Stop_Time = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::Stop_Time = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Lower_Limit
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Lower_Limit = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::Lower_Limit = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Upper_Limit
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Upper_Limit = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::Upper_Limit = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl; 
@@ -563,27 +934,27 @@ d_TimeSeries_Does_AccuracyMethod
 			}  
 	;
 d_TimeSeries_Does_Accuracy 
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy  = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::Accuracy  = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Accuracy2 
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy2  = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::Accuracy2  = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy2    << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_ReportingTime_Interval
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::ReportingTime_Interval = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::ReportingTime_Interval = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl; 
@@ -659,7 +1030,7 @@ i_Part_Initialize_Amount
 	 
 	 
  b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
- b_Part_Initialize_Amount_Amount  				:	b_Integer ;
+ b_Part_Initialize_Amount_Amount  				:	b_Number_Seth_or_Digits ;
 		
 /////////////////////////////////  *** implicit *** Part_Initialize_Amount Statement End //////////////////////////////////////////
 
@@ -669,30 +1040,50 @@ i_Simulate_Easy_Start
 	scope {
       	std::string Simulation_Time_Start ; 
       	std::string Simulation_Time_Stop; 
+      	std::string Simulation_SubCagetory;
+      	std::string Simulation_Repeats;
     	}
 	@init
 	{		
-		$i_Simulate_Easy_Start::Simulation_Time_Start = ""; 
+		$i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
 		$i_Simulate_Easy_Start::Simulation_Time_Stop = "";
+		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";
+		$i_Simulate_Easy_Start::Simulation_Repeats = "1";
 		
 		// DEBUG:  std::cout << "Simulation initialization complete. \n";
 	}
-	:	( 	KI_SIMULATE ws+ 
-			'from' ws+ b_Simulation_Time_Start ws+ 	  	{   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   }
-			'to' ws+ b_Simulation_Time_Stop  			{   $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
-			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
- 			{   //Export parsing results here   // DEBUG:
-				std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
-			} 
-		)
-		|
-		( 	KI_SIMULATE ws+ 
-			'until' ws+ b_Simulation_Time_Stop ws+ 	  	{   $i_Simulate_Easy_Start::Simulation_Time_Start = "0";  $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
-			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
- 			{   //Export parsing results here   // DEBUG:
-				std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
-			} 
-		)
+	:	KI_SIMULATE ws+ 
+		(
+			( b_Integer ws+ 'times' ws+ { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer.text;  } )
+		)?
+		(
+			( 'deterministically' ws+ { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_dense"; } )
+			|
+			( 'stochastically' ws+ { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM"; } )
+		)?
+		(
+			'from'  ws+ b_Simulation_Time_Start ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
+		)?
+			( 'to' | 'until')  ws+ b_Simulation_Time_Stop  {   $i_Simulate_Easy_Start::Simulation_Time_Start = "0";  $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
+				SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
+	 			{   //Export parsing results here   // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
+				} 
+		 
+		
+	 	{   //Export parsing results here  
+	 	
+	 			$i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   
+	 			$i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text; 
+	 			
+	 		 // DEBUG:
+					std::cout 	<< "Simulation Simple:"
+								<< "   Repeats = "  << $i_Simulate_Easy_Start::Simulation_Repeats 
+								<< "   Analyzer = "  << $i_Simulate_Easy_Start::Simulation_SubCagetory 
+								<< "   Time Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start 
+								<< "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  
+								<< std::endl; 
+		} 
+		
 	;
 		
 
@@ -790,13 +1181,13 @@ b_ResearcherID
 // 	 	| 	b_ReplaceStatement
 	;
 b_Date
-	:	   	DIGITS DIGITS DIGITS DIGITS   DIGITS DIGITS   DIGITS DIGITS  
+	:	  DIGITS '-' DIGITS '-' DIGITS  // TODO to make it more specific...//  	'0'..'9' '0'..'9' '0'..'9' '0'..'9'  '-' '0'..'9' '0'..'9'   '-' '0'..'9' '0'..'9'
 // 	 	 	STRING_QUOTED   
 // 	 	| 	b_ReplaceStatement
 	;
 	
 b_Version
-	:	 ( 	'v' DIGITS+ 'r' DIGITS+ 'c' DIGITS+  )  // v#r#c# (= version # release # change #)
+	:	 ( 	'v' DIGITS 'r' DIGITS 'c' DIGITS  )  // v#r#c# (= version # release # change #)
 // 	 		b_UserIndex
 // 	 	| 	STRING_QUOTED   
 // 	 	| 	b_ReplaceStatement
@@ -810,7 +1201,7 @@ b_Version
 
 
 b_UserIndex
-	:		DIGITS*//  ( DIGITS | '.' )+ 
+	:		DIGITS//  ( DIGITS | '.' )+ 
 			 
 	 	   //INTEGER ('0'..'9' | '.')*  )   // DIGIT*  // ( DOT | DIGIT)*
 	;
@@ -832,28 +1223,31 @@ ws	// Make all Whitespace and comments explicit...; Wherever WS is allowed, Comm
 	
 	
 b_Integer
-	:	('+'|'-')?  DIGITS
+	:	  DIGITS
 	; 
 
 // b_Integer_Unsigned :	('0'..'9')+ ;
 
+b_Number_Seth_or_Digits 
+	:	( NUMBER_SETH | DIGITS ) ;
+
 b_Integer_Signed :	('+'|'-') DIGITS
     ;
 
-//b_Number 
-////	:	 ('+'|'-')?  b_Integer_UnsignedÊ'.'? b_Integer_Unsigned? b_Exponent?
-//	;
-b_Float
-	:	('+'|'-')? b_Float_positive
+b_Number_Unsigned 
+ 	:	 b_Float_Unsigned |  b_Integer // b_Integer_UnsignedÊ'.'? b_Integer_Unsigned? b_Exponent?
+;
+b_Float_Signed
+	:	('+'|'-')? b_Float_Unsigned
 	;
 	
-b_Float_positive
+b_Float_Unsigned
     :   DIGITS '.' DIGITS b_Exponent?
     |    '.' DIGITS b_Exponent?
     |   DIGITS b_Exponent
     ;
 b_Exponent
-	:	('e'|'E') b_Integer ;
+	:	('e'|'E') ('+'|'-')? DIGITS ;
 
 ////////////////////////////////////////////////////////////////////////////////////////
 /// Tokens for Keywords
@@ -896,9 +1290,16 @@ K_INFOTYPE
 IDENTIFIER  
 	:	 ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*   
     ;
- DIGITS		:  '0'..'9'+ 	;	
+ //DIGITS		:  DIGIT+ 	;	
+ DIGITS		:  DIGIT+ ; // ('0'..'9')+ 	;	
 
+NUMBER_SETH	:
+	DIGIT+('.'DIGIT+)?
+	;
 
+fragment DIGIT	:	
+	('0'..'9')
+;
 
 
 COMMENT

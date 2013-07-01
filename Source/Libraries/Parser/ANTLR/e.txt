@@ -8,13 +8,14 @@ Quest asdf  {
     
 }
 
-Rate sladkfjalsdkjf {}
+Rate sladkfjalsdkjf { }
 
 Simulate from 234 to 2340
 
 
-Simulate until 23409
+Simulate 4 times stochastically until 23409
 
+Simulate deterministically from 223232323232334 to 2334240  
 Simulate from 223232323232334 to 2334240  
 
 
@@ -40,13 +41,13 @@ Rate MichaelisMenten {
 
   TimeSeries MyTS { Does {
     Record Separately the Amount of Part X, Y, Z  
-    From       "sdfg"   ["1/h"] 
-    Until      "erg"  ["1/h"] 
-    Ignore values below     " dfg "    ["Foxes"] 
-    Ignore values above     " ergsdf "    ["Foxes"] 
+    From       56   ["1/h"] 
+    Until      35 ["1/h"] 
+    Ignore values below    56   ["Foxes"] 
+    Ignore values above    567    ["Foxes"] 
     
-    Report changes exceeding   " dfh4 "  [ "Relative Error" ] 
-    Report one value every    "sdfw46 " ["min"] 
+    Report changes exceeding  56  [ "Relative Error" ] 
+    Report one value every    45 ["min"] 
     Write results to new text file  "fghddfgrt "
 
 
@@ -56,19 +57,21 @@ Rate MichaelisMenten {
  
  } }
  
+ Action sldk {Does {Transform { 3.2 Adsf { Role : "Subst" , km = 34 } 
  
+      ---------[ Rate = 4.4 ]-> 2 sdfg  {Role : "Prod"}   }}}
  
  
   TimeSeries MyTS { Does {
     Record Separately the Amount of Part X, Y, Z  
-    From       " 5"   ["1/h"] 
+    From      6.3  ["1/h"] 
     
-    Until      " 15"  ["1/h"] 
-    Ignore values below       "100"     ["Foxes"] 
-    Ignore values above      " 1000"     ["Foxes"] 
+    Until     4.15   ["1/h"] 
+    Ignore values below      5005     ["Foxes"] 
+    Ignore values above     51005     ["Foxes"] 
         
-    Report changes exceeding     "1 "  [ "Relative Error" ] 
-    Report one value every     "  15"  ["min"] 
+    Report changes exceeding     55  [ "Relative Error" ] 
+    Report one value every    354 ["min"] 
     Write results to new text file "Filename.txt"
 
  } }
