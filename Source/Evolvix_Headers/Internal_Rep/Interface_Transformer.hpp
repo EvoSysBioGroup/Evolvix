@@ -62,7 +62,7 @@ namespace Internal_Rep {
         ///  @brief     Nondefault constructor.
         ///  @param     Quest* which points to a protocol buffer representation of a Quest
         ///
-        Interface_Transformer(const Protobuf::Quest* const);
+        Interface_Transformer(Protobuf::Quest* const);
 
         
         ////////////////////////////////////////////////////////////////////////////////

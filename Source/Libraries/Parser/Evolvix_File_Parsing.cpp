@@ -83,7 +83,7 @@ EPB::Quest* Evolvix_File_Parsing_glob(std::string Quest_File_Path)
         return NULL;
     }
     
-    eParser.parseEStory();
+    eParser.c_Quest_File_Content();
     
     return myNewQuest;
 }

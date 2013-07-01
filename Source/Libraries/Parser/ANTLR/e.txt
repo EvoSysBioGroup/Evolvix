@@ -1,29 +1,81 @@
-Story myDemo
-{
-	Is{}
-	Has
-	{
-		Model sRfun
-		{
-			Has
-			{
-				Action twenty
-				{
-					Is
-					{
-						speed:fast,meh
-						smells:good,flowers,43
-					}
-					Has{parts=93}
-					Does{nothing yet}
-				}
-				Part onesytwosey{}
-			}
-		}
-	}
 
-	Does{}
 
-	/* This is a comment */
+Quest asdf  {
+
+    Question     :   "W ill I get ANTLR to work ?      "
+    
+    //" There is more to this to say "Created by Laurence_Loewe on 20130423 version v0r0c2
+    
 }
 
+Rate sladkfjalsdkjf { }
+
+Simulate from 234 to 2340
+
+
+Simulate 4 times stochastically until 23409
+
+Simulate deterministically from 223232323232334 to 2334240  
+Simulate from 223232323232334 to 2334240  
+
+
+Initial Amount of Foxes = 234234
+Initial  Amount     of  
+    Rabbits    =    234     
+    
+    
+Rate MichaelisMenten { 
+    Does {  Compute Rate assuming exponential waiting times between occurrences {
+            Input   Consuming   S   Substrate
+            Input   Producing   P       Product
+            Input       Modifying   En       Enzyme
+            Input   Parameter   km         MichaelisMentenConstant
+            Input   Parameter   km         MichaelisMentenConstant
+            Input   Parameter   km         MichaelisMentenConstant
+            Input   Parameter   kcat  TurnoverRate
+            Output        Rartex        wefr   ewrfsdf
+
+            Computation  " r = E * kcat * S / (S + km) "
+    
+ } } }
+
+  TimeSeries MyTS { Does {
+    Record Separately the Amount of Part X, Y, Z  
+    From       56   ["1/h"] 
+    Until      35 ["1/h"] 
+    Ignore values below    56   ["Foxes"] 
+    Ignore values above    567    ["Foxes"] 
+    
+    Report changes exceeding  56  [ "Relative Error" ] 
+    Report one value every    45 ["min"] 
+    Write results to new text file  "fghddfgrt "
+
+
+
+		// have to have "" quotes for every parameter for now until numbers and expressions get sorted out...
+    
+ 
+ } }
+ 
+ Action sldk {Does {Transform { 3.2 Adsf { Role : "Subst" , km = 34 } 
+ 
+      ---------[ Rate = 4.4 ]-> 2 sdfg  {Role : "Prod"}   }}}
+ 
+ 
+  TimeSeries MyTS { Does {
+    Record Separately the Amount of Part X, Y, Z  
+    From      6.3  ["1/h"] 
+    
+    Until     4.15   ["1/h"] 
+    Ignore values below      5005     ["Foxes"] 
+    Ignore values above     51005     ["Foxes"] 
+        
+    Report changes exceeding     55  [ "Relative Error" ] 
+    Report one value every    354 ["min"] 
+    Write results to new text file "Filename.txt"
+
+ } }
+
+
+ /// dont give symbol names like Rate, r, E e, etc; Currently antlr will  reserve these as Tokens
+ /// and just stop with complaining... more work to do... 
