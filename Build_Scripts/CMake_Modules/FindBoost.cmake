@@ -12,7 +12,7 @@ endif()
 foreach(Component ${Boost_FIND_COMPONENTS})
 
     if(${Component} MATCHES "Unit_Test")
-        find_library(BOOST_UNIT_TEST_LIB NAMES boost_unit_test_framework PATHS "${BOOST_LIB_DIR}")
+        find_library(BOOST_UNIT_TEST_LIB NAMES libboost_unit_test_framework.a PATHS "${BOOST_LIB_DIR}")
         find_path(BOOST_UNIT_TEST_INCLUDE unit_test.hpp "${BOOST_INCLUDE_DIR}/boost/test")
         if( NOT (BOOST_UNIT_TEST_LIB AND BOOST_UNIT_TEST_INCLUDE))
             set(BOOST_FOUND FALSE)

@@ -84,31 +84,8 @@ namespace EPB = EIR::Protobuf;
             Quest_Input  = new EIR::Interface_Input (myQuest);
             Quest_Output = new EIR::Interface_Output(myQuest);
             
-                Quest_Input->Add_TimeSeries(
-                            "0",        // Part_ID
-                            
-                            "5",        // Time_Start
-                            
-                            "50",       // EndTime
-                            
-                            "",         // LowerLimit_Value
-                            
-                            "",         // UpperLimit_Value
-                            
-                            "",         // Accuracy
-                            
-                            "",         // AcurracyTolerance
-                            
-                            "",         // AcurracyTolerance_2
-                            
-                            "10",       // ReportingTime_Interval
-                            
-                            "",         // Crossing_Times
-                            
-                            "",         // Crossing_values
-                            
-                            "");        // File_Name;
-                
+            Quest_Input->Add_TimeSeries();
+
             return 0;
         }
     }

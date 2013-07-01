@@ -101,7 +101,8 @@ void Print_Usage(char* Executable_Name){
 
 int main(int argc, char* argv[]) {
 
-    const std::string SSA_SDM_Executable_Path = "";
+    const std::string Test_Script_Path = "../../../../Evolvix_Application/scripts/_Run_Me_In_Terminal.sh";
+    const std::string ODE_IDAS_Executable_Path = "../../../Worker/bin/Debug";
 
 ///  @todo      Set up better command line arg handling code
 ///  @todo      Make a --condor arg to direct jobs to condor
@@ -213,6 +214,9 @@ int main(int argc, char* argv[]) {
 ////
 
     // Set up run dirs
+    // 
+    
+    std::system(Test_Script_Path.c_str());
     
     /*
     //
