@@ -146,13 +146,22 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_String) {
     double Sign_C = 0;
     
     Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID(NamespaceID, "myAction0", UserIndex, SubCatName, SubCatID);
+    std::string Rate = "5";
+    Interface_In.Add_Rate(Rate,
+                          ActionID,
+                          NamespaceID,
+                          "myRate",
+                          UserIndex,
+                          SubCatName,
+                          SubCatID);
+    
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_B, Change_B, AmountForPropensity, "Consumed");
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_C,Change_C, AmountForPropensity, "Produced");
     
     EIR::Interface_Transformer Transformer(&Internal_Rep);
     Transformer.Construct_muParser_Expressions_SSA();
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__PropensityFunction_MuParserString(ActionID), "1*nCr(Part_0,2)*Part_1");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__PropensityFunction_MuParserString(ActionID), "5*nCr(Part_0,2)*Part_1");
 }
 
 

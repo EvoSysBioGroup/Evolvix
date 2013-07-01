@@ -273,7 +273,7 @@ const double EIR::Interface_Output::Get_EIR__Action__Affects_Part__NetChange_in_
     //look through the list of parts_consumed for Part_ID_vpar
     size_t Max_Index = Transformation_Ref.part_consumed_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        if(Transformation_Ref.part_consumed(i).part_id().final_id() == Part_ID_vpar) {
+        if(Transformation_Ref.part_consumed(i).part_id().current_id() == Part_ID_vpar) {
             double Change = Transformation_Ref.part_consumed(i).part_amount_change_size_static() *
                             Transformation_Ref.part_consumed(i).change_sign();
             All_Amount_Changes.push_back(Change);
@@ -283,7 +283,7 @@ const double EIR::Interface_Output::Get_EIR__Action__Affects_Part__NetChange_in_
     //look through the list of parts_produced for Part_ID_vpar
     Max_Index = Transformation_Ref.part_produced_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        if(Transformation_Ref.part_produced(i).part_id().final_id() == Part_ID_vpar) {
+        if(Transformation_Ref.part_produced(i).part_id().current_id() == Part_ID_vpar) {
             double Change = Transformation_Ref.part_produced(i).part_amount_change_size_static() *
                             Transformation_Ref.part_produced(i).change_sign();
             All_Amount_Changes.push_back(Change);
