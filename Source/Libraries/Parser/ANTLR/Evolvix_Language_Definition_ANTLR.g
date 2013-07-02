@@ -481,7 +481,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
     }
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = "0";
@@ -547,7 +547,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 				// DEBUG:
 				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name  
-						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
+						  << "   ID = "  << $i_Action_Does_Transform_Parts___Modifying_Interaction::Current_Part_ID 
 						  << "   Sign = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  
 						  << "   Change = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  
 						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  
@@ -576,7 +576,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
     }
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = "";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign = "+";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = "1";
@@ -642,7 +642,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 				// DEBUG:
 				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name  
-						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
+						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Producing_Part::Current_Part_ID 
 						  << "   Sign = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  
 						  << "   Change = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  
 						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  
@@ -1151,11 +1151,59 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		
 			{   //  
 			
+			
+			
+			
+			
+			
+			
+	
+				//	1. Get the Part_ID for the part in this timeseries  from the Interface      or create a new one if none already exists  (
+				//     TODO: Check if creating a new part should happen here?? It probably should not matter if parts are created here...
+	        	$c_TimeSeries_Statement::Last_Parsed_Part_ID
+	        		= static_cast <Evolvix::Part_ID> (
+		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
+		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
+		                    $d_TimeSeries_Does_Observe_Part.text , 	// currently used name of the Part
+		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
+	                        "" , 		// SubCategory_Name   
+	                        0 )  		// SubCategory_ID
+	                ) ;
+			
+						
+				Quest_Input->Set_EIR__TimeSeries_Details(
+                            $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID,   // TS_ID,
+                            $d_TimeSeries_Does_Observe_Part.text ,   // I may as well give the PartID if I have to check it anyhow...   $c_TimeSeries_Statement::Last_Parsed_Part_ID,        // Part_ID
+                            $c_TimeSeries_Statement::Start_Time ,        // Time_Start
+                            $c_TimeSeries_Statement::Stop_Time ,       // EndTime
+                            $c_TimeSeries_Statement::Lower_Limit ,         // LowerLimit_Value
+                            $c_TimeSeries_Statement::Upper_Limit ,         // UpperLimit_Value
+                            $c_TimeSeries_Statement::AccuracyMethod,         // Error_ComputationMethod_Name
+                            $c_TimeSeries_Statement::Accuracy,         // AcurracyTolerance
+                            $c_TimeSeries_Statement::Accuracy2 ,         // AcurracyTolerance_2
+                            $c_TimeSeries_Statement::ReportingTime_Interval ,         // ReportingTime_Interval
+                            "",         // Crossing_Times
+                            "",         // Crossing_values
+                            $c_TimeSeries_Statement::Results_File_Name );        // File_Name
+     
+			    // TODO:  What about adding the following Functions?  TODO: Either add here or add when setting up Timeseries in the first place...
+				// 	$c_TimeSeries_Statement::UserName = ""; 
+				// 	$c_TimeSeries_Statement::UserIndex = "";
+				// 	$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
+				// 	$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = "";         // There are many of these==> can only hold the last one...
+ 		
 				
 				
+
+				
+												
 				
 				// DEBUG: 
-				std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName << "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
+				std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
+				<< "   UserName = "  << $c_TimeSeries_Statement::UserName 
+				<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  
+				<< "   Last_Parsed_Part_ID = "  << $c_TimeSeries_Statement::Last_Parsed_Part_ID  
+				<< std::endl; 
 			}  
 ;	
 
