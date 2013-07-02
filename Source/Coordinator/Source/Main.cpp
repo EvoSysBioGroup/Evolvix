@@ -212,33 +212,29 @@ int main(int argc, char* argv[]) {
 
 
 
-/*
-
     for (Evolvix::Task_ID Current_Task_ID = 0; Current_Task_ID < Quest_Read.Get_EIR__Task__ID_Maximal(); Current_Task_ID++)
     {
         if ( !Quest_Read.Get_EIR__Task__Exists( Current_Task_ID ))//{throw exception}
         for (Evolvix::Simulation_ID Current_Simulation_ID = 0; Current_Simulation_ID < Quest_Read.Get_EIR__Simulation__ID_Maximal(); Current_Simulation_ID++)
         {
-            switch(Quest_Read.Get_EIR__Task__Model_Analyzer_ID()){
+            Quest_Read.Set_EIR__Task__Task_ID(Current_Task_ID); // This currently does nothing, maybe some day it will...
+            switch(Quest_Read.Get_EIR__Simulation__Type(Current_Simulation_ID)){
             
                 case 0:
-                    if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists())//{throw exception}
+                    if(!Quest_Read.Get_EIR__Simulation__DAE_IDAS_Dense__Exists())//{throw exception}
                         //  if condor, write submit code
                         //  if local, use std::system(xargs)
                         //  std::system(Test_Script_Path.c_str());
                     ;
                 case 1:
-                    if(!Quest_Read.Get_EIR__DAE_IDAS_Dense_Task__Exists())//{throw exception}
+                    if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists(Current_Task_ID))//{throw exception}
                         //  if condor, write submit code
-                        //  if local, use std::system(xargs)
-                        //  std::system(Test_Script_Path.c_str());
+                        std::system(Test_Script_Path.c_str());
                 ;
                     
             }
         }
     }
-
-*/
 
 
 
