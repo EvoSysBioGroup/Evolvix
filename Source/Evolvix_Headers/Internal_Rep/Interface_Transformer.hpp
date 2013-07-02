@@ -76,7 +76,14 @@ namespace Internal_Rep {
         ///  @param     Action_ID which specifies the action whose muParser expression will be constructed.
         ///
         void Construct_muParser_Expressions_SSA_For_Action(Action_ID);
-
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Constructs the muParser_Expressions for DAE_IDAS_Dense
+        ///
+        void Construct_muParser_Expressions_DAE();
+        
+        
+        void Construct_muParser_Expressions_DAE_For_Part(Part_ID);
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
         

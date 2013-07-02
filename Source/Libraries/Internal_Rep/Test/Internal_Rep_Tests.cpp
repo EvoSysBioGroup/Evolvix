@@ -167,6 +167,12 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_String) {
 
 BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
     Evolvix::TimeSeries_ID TS_ID = Interface_In.Add_TimeSeries();
+    TS_ID = Interface_In.Add_TimeSeries();
+    TS_ID = Interface_In.Add_TimeSeries();
+    TS_ID = Interface_In.Add_TimeSeries();
+    TS_ID = Interface_In.Add_TimeSeries();
+    TS_ID = Interface_In.Add_TimeSeries();
+    TS_ID = Interface_In.Add_TimeSeries();
     
     Interface_In.Set_EIR__TimeSeries_Details(
                             TS_ID,
@@ -191,6 +197,34 @@ BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(TS_ID), 0);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(TS_ID), 0);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(TS_ID), "");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(), 7);
+    
+    TS_ID = Interface_In.Add_TimeSeries();
+    
+    Interface_In.Set_EIR__TimeSeries_Details(
+                                             TS_ID,
+                                             "1",        // Part_ID
+                                             "5",        // Time_Start
+                                             "50",       // EndTime
+                                             "",         // LowerLimit_Value
+                                             "",         // UpperLimit_Value
+                                             "",         // Accuracy
+                                             "",         // AcurracyTolerance
+                                             "",         // AcurracyTolerance_2
+                                             "",         // ReportingTime_Interval
+                                             "",         // Crossing_Times
+                                             "",         // Crossing_values
+                                             "");        // File_Name
+    
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Part_ID(TS_ID), 1);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(TS_ID), 5);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(TS_ID), 50);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Accuracy(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(TS_ID), "");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(), 8);
 }
 
 BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {
