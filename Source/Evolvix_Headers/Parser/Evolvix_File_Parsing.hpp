@@ -13,7 +13,6 @@
 
 #include "Evolvix_Protobuf_Full.pb.h"
 #include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface_Transformer.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
@@ -37,17 +36,14 @@ namespace Parser {
     public:
         Parser();
         
+        Parser(Evolvix::Internal_Rep::Protobuf::Quest*);
+        
         ~Parser();
         
         void Create_Predator_Prey_Internal_Rep();
         
-        void Run_SDM();
-        
     private:
         EIR::Interface_Input Interface_In;
-        EIR::Interface_Output Interface_Out;
-        EIR::Interface_Transformer Transformer;
-        EPB::Quest Internal_Rep;
     };
 }
 }

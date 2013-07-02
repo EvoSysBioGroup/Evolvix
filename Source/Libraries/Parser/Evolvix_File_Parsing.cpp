@@ -53,7 +53,9 @@ namespace BFS = boost::filesystem;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EP = Evolvix::Parser;
 
-EP::Parser::Parser() : Interface_In(&Internal_Rep), Interface_Out(&Internal_Rep), Transformer(&Internal_Rep) {}
+EP::Parser::Parser() {}
+
+EP::Parser::Parser(EPB::Quest* IR_ptr) : Interface_In(IR_ptr) {}
 
 EP::Parser::~Parser() {}
 
@@ -137,17 +139,6 @@ void EP::Parser::Create_Predator_Prey_Internal_Rep() {
                                              "",
                                              "",
                                              "");
-    
-}
-
-void EP::Parser::Run_SDM() {
-    Evolvix::Model_Analyzer::SSA_SDM SDM_Sim;
-    Evolvix::Query::TimeSeries_Amounts_Manager TSM;
-    Interface_Out.Set_EIR__Simulation__Simulation_ID(0);
-    Transformer.Construct_muParser_Expressions_SSA();
-    TSM.Initialize(Interface_Out);
-    SDM_Sim.Initialize(Interface_Out);
-    SDM_Sim.Start(TSM);
 }
 
 

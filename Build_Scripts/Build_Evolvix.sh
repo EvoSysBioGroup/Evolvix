@@ -523,7 +523,7 @@ function Run_CMake() {
 #COMMENT_INTERNAL_REP
 
 
-#: <<'#COMMENT_PARSER'
+: <<'#COMMENT_PARSER'
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
  	cd "${EVOLVIX_BUILD_LIB_DIR}/Parser"
@@ -546,7 +546,7 @@ function Run_CMake() {
 #COMMENT_WORKER
 
 
-: <<'#COMMENT_COORDINATOR'
+#: <<'#COMMENT_COORDINATOR'
      #Run CMake for Coordinator
     printf "%b" "\nRunning CMake for Coordinator...\n"
     mkdir -p "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator build directory ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
