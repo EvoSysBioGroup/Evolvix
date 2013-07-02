@@ -83,6 +83,7 @@
 #include <fstream>
 #include <string>
 
+#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
 #include "Evolvix_Protobuf_Full.pb.h"
 #include "boost/filesystem.hpp"
@@ -103,6 +104,7 @@ int main(int argc, char* argv[]) {
 
     const std::string Test_Script_Path = "../../../../Evolvix_Application/scripts/_Run_Me_In_Terminal.sh";
     const std::string ODE_IDAS_Executable_Path = "../../../Worker/bin/Debug";
+    
 
 ///  @todo      Set up better command line arg handling code
 ///  @todo      Make a --condor arg to direct jobs to condor
@@ -151,7 +153,7 @@ int main(int argc, char* argv[]) {
 //   Create an protobuf message instance object and pass that to the parser with the file name
 ////
 
-    const EPB::Quest* Internal_Rep_ptr = Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+    EPB::Quest* Internal_Rep_ptr = Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
 
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
@@ -166,9 +168,25 @@ int main(int argc, char* argv[]) {
 
 
 
+    Evolvix::Internal_Rep::Interface_Output Quest_Read(Internal_Rep_ptr);
+//    Evolvix::Internal_Rep::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+    
+
+    // For now we're just running all the transformers without checking if it's necessary.
+    // This is probably more efficient than iterating through tasks and simulations to see if a particular
+    // type of simulation is present.  This will also be handled by a post processing step for generalization
+    // and easy analyzer expansion later, so it's not worth writing the code to iterate twice here.  (It
+    // should be in the interface anyway...)
+
+//    Quest_Transform.Construct_muParser_Expressions_SSA();
+//    Quest_Transform.Construct_DAE_Equations();
+
+
+
 ////
 //   Dump to disk
 ////
+
     time_t Right_Now;
     struct tm * timeinfo;
     time (&Right_Now);
@@ -192,6 +210,37 @@ int main(int argc, char* argv[]) {
     
 
 
+
+
+    for (Evolvix::Task_ID Current_Task_ID = 0; Current_Task_ID < Quest_Read.Get_EIR__Task__ID_Maximal(); Current_Task_ID++)
+    {
+        if ( !Quest_Read.Get_EIR__Task__Exists( Current_Task_ID ))//{throw exception}
+        for (Evolvix::Simulation_ID Current_Simulation_ID = 0; Current_Simulation_ID < Quest_Read.Get_EIR__Simulation__ID_Maximal(); Current_Simulation_ID++)
+        {
+            Quest_Read.Set_EIR__Task__Task_ID(Current_Task_ID); // This currently does nothing, maybe some day it will...
+            switch(Quest_Read.Get_EIR__Simulation__Type(Current_Simulation_ID)){
+            
+                case 0:
+                    if(!Quest_Read.Get_EIR__Simulation__DAE_IDAS_Dense__Exists())//{throw exception}
+                        //  if condor, write submit code
+                        //  if local, use std::system(xargs)
+                        //  std::system(Test_Script_Path.c_str());
+                    ;
+                case 1:
+                    if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists(Current_Task_ID))//{throw exception}
+                        //  if condor, write submit code
+                        std::system(Test_Script_Path.c_str());
+                ;
+                    
+            }
+        }
+    }
+
+
+
+
+
+
 ////
 //   Print debug_string
 ////
@@ -206,38 +255,7 @@ int main(int argc, char* argv[]) {
 
 
 
-////
-//   fork() and exec() to the worker script or dump in condor
-//      - Set up run dir
-//      - exec() based on condor or local execution
-//      - 
-////
-
-    // Set up run dirs
-    // 
     
-    std::system(Test_Script_Path.c_str());
-    
-    /*
-    //
-    int pid;
-
-//    for (std::size_t Current_Simulation = 0; Current_Simulation < Number_of_Simulations; Current_Simulation++)
-//    {
-        pid = vfork();
-
-        
-        if (pid == 0){
-        
-            //execl(￼, ￼);
-        
-        }else{
-        
-            printf("I'm the parent, my child is %i", pid);
-        }
-    
-//    }
-*/
   return 0;
 }
 

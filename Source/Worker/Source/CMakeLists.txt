@@ -10,7 +10,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 file(GLOB Worker_Headers "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/*.hpp")
 
 #Gather all the .cpp files for the Worker Library
-file(GLOB Worker_CPP_Files "./*.cpp")
+file(GLOB Worker_CPP_Files "./Worker.cpp")
 
 #Construct the library
 add_library(Worker_Lib STATIC 

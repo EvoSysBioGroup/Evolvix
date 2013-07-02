@@ -1,5 +1,5 @@
 /// 
-///  @file  Interface_Input.cpp
+///  @file  Interface_Transformer.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -49,6 +49,7 @@ EIR::Interface_Transformer::Interface_Transformer() : Internal_Rep_ptr(NULL) {}
 EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar) :
     Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
 
+//   This should probably be called something more like ::Construct_Action_Propensity_Expressions()
 void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA() {
     size_t Max_Index = Internal_Rep_ptr->action_size();
     for(size_t i = 0; i < Max_Index; i++) {

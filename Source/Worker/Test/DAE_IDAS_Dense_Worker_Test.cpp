@@ -1,4 +1,6 @@
 
+#define BOOST_TEST_MODULE "DAE_IDAS_Worker_Tests"
+
 #include "boost/test/unit_test.hpp"
 
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
