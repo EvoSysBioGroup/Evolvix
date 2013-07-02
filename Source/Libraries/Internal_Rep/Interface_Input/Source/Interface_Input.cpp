@@ -201,8 +201,8 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     Change_Action_ptr = Part_Action_ptr->add_amount_change_rate_causedby_action_compiled();
     
     Change_Action_ptr->mutable_action_causing_change()->set_current_id(Action_ID_vpar);
-    Change_Action_ptr->set_change_sign(Sign_vpar);
-    Change_Action_ptr->set_change_size(Amount_vpar);
+    Change_Action_ptr->set_change_sign(to_double(Sign_vpar));
+    Change_Action_ptr->set_change_size(to_double(Amount_vpar));
     Change_Action_ptr->add_change_consumed(Internal_Rep_ptr->
                                            part(Part_Name_To_ID_Map[Part_Name_rpar]).
                                            general().
