@@ -152,8 +152,9 @@ int main(int argc, char* argv[]) {
 ////
 //   Create an protobuf message instance object and pass that to the parser with the file name
 ////
+    Evolvix::Parser myParser;
 
-    EPB::Quest* Internal_Rep_ptr = Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+    EPB::Quest* Internal_Rep_ptr = myParser.Create_Predator_Prey_Internal_Rep();
 
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
