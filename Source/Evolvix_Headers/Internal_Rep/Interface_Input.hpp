@@ -159,10 +159,13 @@ namespace Internal_Rep {
              const Part_ID PT_ID,
              const std::string& Init_Value);
         
-        boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
+
+        std::vector<std::string> check_rabbits;
+        std::vector<std::string> check_foxes;
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
-        
+       
+        boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
 
         
         Action_ID Next_Action_ID = 0;

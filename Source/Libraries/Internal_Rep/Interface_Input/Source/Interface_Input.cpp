@@ -47,7 +47,8 @@ namespace EPB = Evolvix::Internal_Rep::Protobuf;
 EIR::Interface_Input::Interface_Input() : Internal_Rep_ptr(NULL) {}
 
 EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
-    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
+    }
 
 Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const std::string& Part_Name_rpar,
@@ -188,6 +189,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
        throw "Added an invalid type of part transformation"; 
     }
     
+    
     EPB::Field_Part_Population* Part_Action_ptr
     =
     Internal_Rep_ptr->
@@ -211,7 +213,24 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
                                            item_id().
                                            memo_id());
 
-
+    if(Part_Name_To_ID_Map[Part_Name_rpar] == 0) {
+        check_rabbits.push_back(Internal_Rep_ptr->
+                                part(Part_Name_To_ID_Map[Part_Name_rpar]).
+                                general().
+                                is().
+                                identity().
+                                item_id().
+                                memo_id());
+    } else {
+        check_foxes.push_back(Internal_Rep_ptr->
+                                part(Part_Name_To_ID_Map[Part_Name_rpar]).
+                                general().
+                                is().
+                                identity().
+                                item_id().
+                                memo_id());
+    }
+    
 }
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(

@@ -180,8 +180,9 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Par
         
         if(Change_Action_ptr.change_sign() >= 0){
          Expression <<  "+";
+        } else {
+         Expression <<  "-"; 
         }
-        Expression << Change_Action_ptr.change_sign() << "*";
         Expression << Change_Action_ptr.change_rate() << "(";
    
         for(size_t i = 0; i < Change_Action_ptr.change_consumed_size(); i++) {
