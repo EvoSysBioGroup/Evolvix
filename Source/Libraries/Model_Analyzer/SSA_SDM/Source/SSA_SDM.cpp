@@ -114,6 +114,8 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
     //the index of the Memo_ID strings corresponds to a Part_ID
     const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
     
+    Total_Propensity = 0;
+    
     for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
         //create the Propensity Function and set its expression
         std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
