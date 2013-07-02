@@ -9,9 +9,6 @@ Initial Amount of Rabbits = 150
 
         
 Simulate 5 times stochastically    
-//Simulate  deterministically
-   
-
 
  
 Action    Rabbits_Breeding        {Does { Transform { 
@@ -60,14 +57,5 @@ TimeSeries MyTS { Does {
     //  Report one value every    1         ["days"] 
 
 } }
-
-
-
-
-
-Simulate        deterministically  until 100  ["days"]  
-                with {
-                relative tolerance = 0.0004  
-                initial stepsize   = 0.04}
 
         
