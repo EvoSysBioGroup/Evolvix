@@ -6,6 +6,7 @@ require(ggplot2)
 cat("\nSetting directories and Timestamp..\n")
 #set directories and Timestamp
 Directory <- paste(commandArgs(TRUE)[1], "Results_Most_Recent", sep="/")
+#Directory <- paste("/Users/iratxo/Evolvix/Evolvix_Application", "Results_Most_Recent", sep="/")
 PDF_Directory <- paste(Directory, "/", "PDFs", sep="")
 TS_Directory  <- paste(Directory, "/", "Raw_Time_Series", sep="")
 cat("Gathering the Time Series files..\n")
@@ -42,7 +43,7 @@ TS.Full <- ggplot(TS.MData, aes(Time, Count)) +
   theme_bw() +
   scale_x_continuous("Time", limits= Time_lim) + 
   scale_y_continuous("Count", limits= Count_lim) +
-  theme(legend.position = "none") +
+  #theme(legend.position = "none") +
   labs(title = paste("Timeseries Overview", "    "))
 
 #open PDF file
@@ -51,10 +52,12 @@ print(TS.Full)
 cat("Plotting the Single graphs..\n")
 #Plot the Single Graphs with fixed and unfixed axis, in the Overview pdf for the former and in separate files for the latter
 for(i in 1:length(TS.OutputFileNames)) {
-  TS.SingleData <- subset(TS.MData, TS.MData$TS_ID==i)
+ j=i-1;
+  TS.SingleData <- subset(TS.MData, TS.MData$TS_ID==j)
   
   TS.SinglePlot <- ggplot(TS.SingleData, aes(Time, Count)) + 
-    geom_line() + 
+   geom_line(aes(color = Part)) + 
+   geom_point() +
     theme_bw() +
     scale_x_continuous("Time", limits= Time_lim) + 
     scale_y_continuous("Count", limits= Count_lim) +
@@ -64,7 +67,8 @@ for(i in 1:length(TS.OutputFileNames)) {
   print(TS.SinglePlot)
   
   TS.SinglePlot <- ggplot(TS.SingleData, aes(Time, Count)) + 
-    geom_line() + 
+    geom_line(aes(color = Part)) + 
+    geom_point() + 
     theme_bw() +
     scale_x_continuous("Time") + 
     scale_y_continuous("Count") +
