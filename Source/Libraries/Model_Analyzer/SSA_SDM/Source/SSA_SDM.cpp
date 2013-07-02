@@ -124,7 +124,7 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
         Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
         Action_it->Set_Propensity_Function(Propensity_Function);
         Action_it->Update_Propensity();
-        assert(Action_it->Get_Propensity() > 0);
+        assert(Action_it->Get_Propensity() >= 0);
         Total_Propensity += Action_it->Get_Propensity();
     }
 }

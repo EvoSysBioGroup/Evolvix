@@ -65,3 +65,7 @@ do
 mv "$file" "${file/.pdf/_${DATE_AND_TIME}.pdf}"
 done
 echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in ${ROOT_DIR}/Results_Most_Recent.\n\nThe new data is archived in ${ROOT_DIR}/Results_Archive/eData_Archive/eData_${DATE_AND_TIME}\n\n\n"
+
+open -a "Adobe Acrobat Pro.app" "${ROOT_DIR}/Results_Most_Recent/PDFs/TSC_Overview.pdf"
+
+

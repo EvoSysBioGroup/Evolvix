@@ -78,6 +78,8 @@ void EMA::Action::Update_Propensity() {
         std::cout << e.GetMsg() << std::endl;
         exit(EXIT_FAILURE);
     }
+
+    assert(Propensity >= 0);
 }
 
 void EMA::Action::Update_Previous_Time_Step_Part_Amounts() {
