@@ -483,7 +483,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 	{		
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = "";
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign = "";
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign = "0";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = "0";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = "";
@@ -531,9 +531,9 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
         				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name ,							//  we could also give the Part_ID since we have it here...
-    "0.0"  ,    // TODO string				// $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
-	"0.0" , 	  // TODO string				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
-	"1.0" , 		  // TODO string			$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  ,					//     "0.0"  ,    // TODO string				//  increase or decrease in amount by this action?
+						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  ,			//  	"0.0" , 	  // TODO string				change of Amount; TODO: resolve if this includes the sign or not?
+						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  	,		//  	"1.0" , 		  // TODO string		For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  ,
 						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
@@ -578,7 +578,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 	{		
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = "";
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign = "+";
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign = "1";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = "1";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = "";
@@ -626,9 +626,9 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
         				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
-    "1.0",    // TODO string				// $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
-	"1.0", 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
-	"1.0", 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+  						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  ,	// "1.0", 	  // TODO string								//  increase or decrease in amount by this action?
+						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  ,	// 	"1.0", 	  // TODO string					//  change of Amount; TODO: resolve if this includes the sign or not?
+						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role  ,
 						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
@@ -674,7 +674,7 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 	{		
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = "";
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign = "-";
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign = "-1";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = "1";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = "";
@@ -722,9 +722,9 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
         				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
-    "-1.0",    // TODO string				// $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
-	"-1.0", 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
-	"1.0", 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+ 						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  ,					//     "-1.0",    // TODO string				// increase or decrease in amount by this action?
+						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  ,			//  	"-1.0", 	  // TODO string			change of Amount; TODO: resolve if this includes the sign or not?
+						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  	,		// 	"1.0", 		  // TODO string	 For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role  ,
 						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
@@ -1266,9 +1266,9 @@ d_TimeSeries_Does_Upper_Limit
 			}  
 	;
 d_TimeSeries_Does_AccuracyMethod
-	:	 b_Number_Seth_or_Digits 
+	:	 IDENTIFIER // b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::AccuracyMethod = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
@@ -1446,19 +1446,19 @@ i_Simulate_Easy_Start
 		(
 			'from'  ws+ b_Simulation_Time_Start ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-			( 'to' | 'until')  ws+ b_Simulation_Time_Stop  SPACE_TAB* (	b_Units? SPACE_TAB* )?	
+		(	( 'to' | 'until')  ws+ b_Simulation_Time_Stop ws* (	  b_Units?  )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }  // Don't do this here: $i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
 					// expect line ending for this statement
 	 			{   //Export parsing results here   // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
-		( ws+ 'with'  ws+  )?
-		(
-			 'relative'  ws+ 'tolerance'   ws+ '='  ws+ b_Relative_Tolerance ws+ {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   } 
 		)?
-		(
-			  'initial'  ws+ 'stepsize'   ws+ '='   ws+ b_Initial_Stepsize ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Initial_Stepsize.text;   } 
+		( ws* 'with'  ws* '{'  ws*  
+			(
+			(    'relative'  ws+ 'tolerance'   ws+ '='  ws+ b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
+			|
+			(	 'initial'  ws+ 'stepsize'   ws+ '='   ws+ b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
+			)*   ws* '}' 
 		)?
-		 LINE_ENDING 	
 	 	{   //Export parsing results here  
 	 	
 	 		//	$i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   
