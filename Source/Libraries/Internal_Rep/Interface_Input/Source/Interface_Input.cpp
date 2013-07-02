@@ -187,6 +187,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     else {
        throw "Added an invalid type of part transformation"; 
     }
+    
 }
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
