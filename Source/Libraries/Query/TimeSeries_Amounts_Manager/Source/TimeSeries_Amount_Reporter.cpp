@@ -85,10 +85,10 @@ inline void EQ::TimeSeries_NoLimits_Reporter::Update_Interval() {
 }
 
 void EQ::TimeSeries_NoLimits_Reporter::Report_Amount(const double& Time_Global_Current_rpar) {
-    PartAmounter_Current = TSM_ref->Get_Part_Amount(Part_ID);
+    PartAmount_Current = TSM_ref->Get_Part_Amount(Part_ID);
     if(Within_Delta()){   
-    TS_Report_Observation(Time_Global_Current_rpar, PartAmounter_Current);
-    PartAmounter_LastTimeStep = PartAmounter_Current;
+    TS_Report_Observation(Time_Global_Current_rpar, PartAmount_Current);
+    PartAmount_LastTimeStep = PartAmount_Current;
     }    
 }
 
@@ -105,19 +105,19 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::Within_Delta(){
     switch(Delta_type){
 
         case 0: //RELATIVE
-            if(PartAmounter_LastTimeStep == 0 || Delta_Amount <= fabs(PartAmounter_LastTimeStep - PartAmounter_Current)/fabs(PartAmounter_LastTimeStep)){
+            if(PartAmount_LastTimeStep == 0 || Delta_Amount <= fabs(PartAmount_LastTimeStep - PartAmount_Current)/fabs(PartAmount_LastTimeStep)){
                return true;
             } else {
                 return false;}
             break;        
         case 1:// ABSOLUTE
-            if(Delta_Amount <= fabs (fabs (PartAmounter_LastTimeStep)- fabs (PartAmounter_Current))){
+            if(Delta_Amount <= fabs (fabs (PartAmount_LastTimeStep)- fabs (PartAmount_Current))){
                 return true;
             } else {
                return false;}
             break;
         case 2:// EOM
-              if(PartAmounter_Current/PartAmounter_LastTimeStep <= 0 || Delta_Amount <= log (PartAmounter_Current/PartAmounter_LastTimeStep)){
+              if(PartAmount_Current/PartAmount_LastTimeStep <= 0 || Delta_Amount <= log (PartAmount_Current/PartAmount_LastTimeStep)){
                   return true;
               } else {
                   return false;}

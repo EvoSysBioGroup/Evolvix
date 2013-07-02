@@ -144,13 +144,13 @@ const double EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__Absolut
 //    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().absolutetolerance(ID_vpar);
 }
 const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal () const{
-    return Internal_Rep_ptr->simulation(Current_Simulation).specific().is().details_dae_idas_dense().dae_equation_muparserstring_size();
+    return Internal_Rep_ptr->part_size();
 }
 const bool EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists(Item_ID) const{
     return true;
 }
-const std::string EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString( Item_ID ID_vpar ) const{
-    return Internal_Rep_ptr->simulation(Current_Simulation).specific().is().details_dae_idas_dense().dae_equation_muparserstring(ID_vpar);
+const std::string EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString( Part_ID ID_vpar ) const{
+    return Internal_Rep_ptr->part(ID_vpar).specific().does().population().part_amount_change_rate_total_compiled_muparser_dae();
 }
 ////////////////////////////////////////////////////////////////////////////////
 
