@@ -149,9 +149,9 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
 void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const Evolvix::Action_ID Action_ID_vpar,
                                                    const std::string& Part_Name_rpar,
-                                                   const double Sign_vpar,
-                                                   const double Amount_vpar,
-                                                   const double Amount_For_Propensity_vpar,
+                                                   const std::string& Sign_vpar,
+                                                   const std::string& Amount_vpar,
+                                                   const std::string& Amount_For_Propensity_vpar,
                                                    const std::string& Interaction_rpar)
 {
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
@@ -169,15 +169,15 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_consumed();
         Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
-        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
-        Part_Affected_ptr->set_change_sign(Sign_vpar);
+        Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+        Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
     }
     else if(Interaction_rpar == "Produced") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_produced();
         Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
-        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
-        Part_Affected_ptr->set_change_sign(Sign_vpar);
+        Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+        Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
     }
     else if(Interaction_rpar == "Modifying") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying* Part_Modifying_ptr;

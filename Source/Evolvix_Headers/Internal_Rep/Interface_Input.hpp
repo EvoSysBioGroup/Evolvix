@@ -110,21 +110,21 @@ namespace Internal_Rep {
         ///  @param     Action_ID
         ///  @param     Part_ID
         ///
-        void Add_Part_Transformation(const Evolvix::Item_ID,
-                                     const Evolvix::Action_ID,
-                                     const std::string&,
-                                     const double,
-                                     const double,
-                                     const double,
-                                     const std::string&);
+        void Add_Part_Transformation(const Evolvix::Item_ID NamespaceID,
+                                     const Evolvix::Action_ID ID,
+                                     const std::string& Part_Name,
+                                     const std::string& Sign,
+                                     const std::string& Amount,
+                                     const std::string& Amount_For_Propensity,
+                                     const std::string& Interaction);
         
-        void Add_Rate(const std::string&,
-                      const Evolvix::Action_ID,
-                      const Evolvix::Item_ID,
-                      const std::string&,
-                      const std::string&,
-                      const std::string&,
-                      const Evolvix::Item_ID);
+        void Add_Rate(const std::string& Rate,
+                      const Evolvix::Action_ID ID,
+                      const Evolvix::Item_ID NamespaceID,
+                      const std::string& UserName,
+                      const std::string& UserIndex,
+                      const std::string& SubCatName,
+                      const Evolvix::Item_ID SubCatID);
         
 
         void Set_EIR__TimeSeries_Details(

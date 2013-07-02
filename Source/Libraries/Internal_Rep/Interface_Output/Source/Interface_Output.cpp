@@ -118,8 +118,21 @@ const std::string EIR::Interface_Output::Get_EIR__Part__Memo_ID ( Part_ID ID_vpa
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().item_id().memo_id();
 }
 const std::vector<std::string> EIR::Interface_Output::Get_EIR__Part_Memo_IDs() const{
-    std::vector<std::string> a;
-    return a ;
+    std::vector<std::string> Memo_IDs;
+    size_t Max_Index = Internal_Rep_ptr->part_size();
+    for(size_t i = 0; i < Max_Index; i++) {
+        std::string Memo_ID =
+        Internal_Rep_ptr->
+        part(i).
+        general().
+        is().
+        identity().
+        item_id().
+        memo_id();
+        
+        Memo_IDs.push_back(Memo_ID);
+    }
+    return Memo_IDs;
 }
 const double EIR::Interface_Output::Get_EIR__Part__Amount_Initial ( Part_ID ID_vpar ) const{
     return Internal_Rep_ptr->part(ID_vpar).specific().does().population().amount_initial_population();
