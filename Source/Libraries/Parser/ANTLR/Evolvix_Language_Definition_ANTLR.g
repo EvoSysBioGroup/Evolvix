@@ -1125,7 +1125,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		 	'of' ws+     // TODO later:  Could be Amount / Flux / etc
 			// TODO later: replace these specific choices by the SubCategory_Source... of Timeseries...
 			(		( 'Part' ws+ {  $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;
-							 }  d_TimeSeries_Does_Observe_Part ws* ( (',' ws*)? d_TimeSeries_Does_Observe_Part ws*)* )  // a list of parts, possibly separated by a comma 
+							 }  d_TimeSeries_Does_Observe_Part ws*  ) /// TODO later, once the Interface can handle it( (',' ws*)? d_TimeSeries_Does_Observe_Part ws*)* )  // a list of parts, possibly separated by a comma 
 			// 	|	( 'Action' d_TimeSeries_Does_Observe_Action+ ws*)
 			// 	|	( 'Group' d_TimeSeries_Does_Observe_Group+ ws*)
 			// 	|	( d_TimeSeries_Does_Observe_Unknown+ ws*)
@@ -1139,7 +1139,8 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws*	b_Units? 	ws*  )?
 		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* b_Units?  	ws* )?
 //		( 'Ignore' ws+  'values' ws+  'if' ws+      	d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion		ws*	  )?
-		( 'Report' ws+  'changes' ws+  'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  ']'	ws*   )?
+		( 'Report' ws+  'changes' ws+  'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	
+					ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  ']'	ws*   )?   // Option: are: "Relative" "Absolute" "ErrorOfMagnitude"
 		( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws* b_Units?  	ws* )?
 //		( 'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
 //						d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?  	ws* )?
@@ -1345,13 +1346,15 @@ d_TimeSeries_Does_Observe_Part
 	
 i_Part_Initialize_Amount
 	scope {
-      	std::string Part_Initialize_Amount_Part_IdentifierName ; 
-      	std::string Part_Initialize_Amount_Amount; 
+      	std::string 		Part_Initialize_Amount_Part_IdentifierName ; 
+      	std::string 		Part_Initialize_Amount_Amount ; 
+      	Evolvix::Part_ID 	Part_Initialize_Amount_Part_ID; 
     	}
 	@init
 	{		
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName = ""; 
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "";
+		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = -1;  // -1 indicates a deliberately invalid value
 		
 		// DEBUG:  
 		std::cout << "\n*** Rule initialization complete for:   i_Part_Initialize_Amount \n";
@@ -1360,7 +1363,38 @@ i_Part_Initialize_Amount
 			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
 			 '=' ws+ b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
 			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
- 			{   //Export parsing results here   // DEBUG:
+ 			{   //Export parsing results here   
+ 			
+ 			
+
+	
+				//	1. Get the Part_ID for the part in this timeseries  from the Interface      or create a new one if none already exists  (
+				//     TODO: Check if creating a new part should happen here?? It probably should not matter if parts are created here...
+	        	$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = static_cast <Evolvix::Part_ID> 
+	        	(
+		        		Quest_Input->Get_Part_ID(	
+		        			
+		        			static_cast <long> ( $c_QuestFile::Current_Namespace_ID	),    				// provide namespace context
+		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName ,  	// currently used name of the Part
+		                    "" , 		// UserIndex (of the Part)	; should remain empty, as this information is not available here.
+	                        "" , 		// SubCategory_Name   		; should remain empty, as this information is not available here.
+	                        0 )  		// SubCategory_ID			; should remain empty, as this information is not available here.
+	                        
+	            ) ; 	// end cast Part_ID of Part to be initialized.
+			
+						 			
+ 				// 2. Set the initial Amount for this Part
+ 			
+		        Quest_Input->Set_EIR__Part__Amount_Initial (	
+		        			
+		        			$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID ,  	// currently used name of the Part
+		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount   		// Inititial Amount for simulation
+	                        
+	            ) ; 	 
+ 			
+ 			
+ 			
+ 			// DEBUG:
 				std::cout 	<< "    Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
 							<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  << std::endl; 
 			} 
@@ -1379,17 +1413,23 @@ i_Part_Initialize_Amount
 		
 i_Simulate_Easy_Start
 	scope {
+      	Evolvix::Simulation_ID 	Current_Simulation_ID; 
       	std::string Simulation_Time_Start ; 
       	std::string Simulation_Time_Stop; 
       	std::string Simulation_SubCagetory;
       	std::string Simulation_Repeats;
+       	std::string Relative_Tolerance;		// Default tolerance for the solver 
+      	std::string Initial_Stepsize;		 // Initial stepsize for the solver 	
     	}
 	@init
 	{		
+		$i_Simulate_Easy_Start::Current_Simulation_ID = -1 ;  // not yet initialized
 		$i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
-		$i_Simulate_Easy_Start::Simulation_Time_Stop = "";
+		$i_Simulate_Easy_Start::Simulation_Time_Stop = "1000";
 		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";
 		$i_Simulate_Easy_Start::Simulation_Repeats = "1";
+		$i_Simulate_Easy_Start::Relative_Tolerance = "1e-8";
+		$i_Simulate_Easy_Start::Initial_Stepsize = "0.001";
 		
 		// DEBUG:  
 		std::cout << "\n*** Rule initialization complete for:   i_Simulate_Easy_Start \n";
@@ -1406,32 +1446,82 @@ i_Simulate_Easy_Start
 		(
 			'from'  ws+ b_Simulation_Time_Start ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-			( 'to' | 'until')  ws+ b_Simulation_Time_Stop  SPACE_TAB* (	b_Units? SPACE_TAB* )?	 LINE_ENDING 	
-				{   $i_Simulate_Easy_Start::Simulation_Time_Start = "0";  $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }
+			( 'to' | 'until')  ws+ b_Simulation_Time_Stop  SPACE_TAB* (	b_Units? SPACE_TAB* )?	
+				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }  // Don't do this here: $i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
 					// expect line ending for this statement
 	 			{   //Export parsing results here   // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
-		 
-		
+		( ws+ 'with'  ws+  )?
+		(
+			 'relative'  ws+ 'tolerance'   ws+ '='  ws+ b_Relative_Tolerance ws+ {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   } 
+		)?
+		(
+			  'initial'  ws+ 'stepsize'   ws+ '='   ws+ b_Initial_Stepsize ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Initial_Stepsize.text;   } 
+		)?
+		 LINE_ENDING 	
 	 	{   //Export parsing results here  
 	 	
-	 			$i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   
-	 			$i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text; 
+	 		//	$i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   
+	 		//	$i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text; 
+	 			
+	 			
+	 			
+	 			
+	 			// 1. Get the ID for the current simulation (and generate the Simulation Item if necessary)
+	 			$i_Simulate_Easy_Start::Current_Simulation_ID	= Quest_Input->Add_Simulation();
+	 			
+
+				// 2. Add simulation time.
+        		Quest_Input->Set_EIR__Simulation__Time (	
+        			
+        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
+                    $i_Simulate_Easy_Start::Simulation_Time_Start ,  	 // Default = 0
+                    $i_Simulate_Easy_Start::Simulation_Time_Stop    	 // Forced global end of simulation (even if TimeSeries would record longer). 
+                ) ; 
+                
+                
+				// 3. Add Stochastic repeats if necessary
+				
+        		Quest_Input->Set_EIR__Simulation__SSA_SDM_Details  (	
+        			
+        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
+                    5 // TODO Put in the String....  $i_Simulate_Easy_Start::Simulation_Repeats    	 // Forced global end of simulation (even if TimeSeries would record longer). 
+                ) ; 
+                
+				// 4. Add DAE Details if necessary
+				std::vector<std::string>  muEquations_Outdated_Parameter ; 
+        		Quest_Input->Set_EIR__Simulation__DAE_IDAS_Details  (	// TODO rename to DAE_IDAS_dense
+        			
+        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // Provide context by pointing to Simulation Item
+                    $i_Simulate_Easy_Start::Relative_Tolerance    ,	 	 // Default tolerance for the solver 
+                    $i_Simulate_Easy_Start::Initial_Stepsize ,   	 	 // Initial stepsize for the solver 
+                    muEquations_Outdated_Parameter    	 	 // Initial stepsize for the solver 
+                ) ; 
+				
+
+ 	 			
+	 			
+	 			
+	 			
 	 			
 	 		 // DEBUG:
 					std::cout 	<< "    Simulation Simple:"
-								<< "   Repeats = "  << $i_Simulate_Easy_Start::Simulation_Repeats 
-								<< "   Analyzer = "  << $i_Simulate_Easy_Start::Simulation_SubCagetory 
-								<< "   Time Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start 
-								<< "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  
+								<< "   Repeats = "  	<< $i_Simulate_Easy_Start::Simulation_Repeats 
+								<< "   Analyzer = "  	<< $i_Simulate_Easy_Start::Simulation_SubCagetory 
+								<< "   Time Start = "  	<< $i_Simulate_Easy_Start::Simulation_Time_Start 
+								<< "   Stop = "  		<< $i_Simulate_Easy_Start::Simulation_Time_Stop  
+								<< "   DAE RelTol = "  	<< $i_Simulate_Easy_Start::Relative_Tolerance  
+								<< "   InitStep = "  	<< $i_Simulate_Easy_Start::Initial_Stepsize  
 								<< std::endl; 
 		} 
 		
 	;
 		
 
- b_Simulation_Time_Start  :	b_Integer ;
- b_Simulation_Time_Stop  :	b_Integer ;
+ b_Simulation_Time_Start  :	b_Number_Seth_or_Digits ;
+ b_Simulation_Time_Stop  :	b_Number_Seth_or_Digits ;
+ b_Relative_Tolerance  :	b_Number_Seth_or_Digits ;
+ b_Initial_Stepsize  :		b_Number_Seth_or_Digits ;
  
 ///////////////////////////////// *** implicit *** Simulate_Easy_Start Statement End //////////////////////////////////////////
 

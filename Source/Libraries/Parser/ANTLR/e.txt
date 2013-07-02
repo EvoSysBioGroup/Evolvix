@@ -3,13 +3,18 @@
 Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
 
 
-Initial Amount of Foxes         = 40
-Initial Amount of Rabbits       = 150
+Initial Amount of Foxes = 40
+Initial Amount of Rabbits = 150.3
 
 
 
-Simulate         deterministically  until 100  ["days"]
-Simulate 5 times stochastically     until 100  ["days"]
+Simulate        deterministically  until 100  ["days"]  
+                with relative tolerance = 0.0004
+                with initial stepsize   = 0.04
+
+        
+        
+Simulate 5 times stochastically    
 
 
  
