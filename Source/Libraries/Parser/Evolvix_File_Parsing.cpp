@@ -148,7 +148,7 @@ EPB::Quest* Evolvix::Parser::Create_Predator_Prey_Internal_Rep() {
 }
 
 
-EPB::Quest* Evolvix_File_Parsing_glob(std::string Quest_File_Path)
+EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(std::string Quest_File_Path)
 {
 
 ////
