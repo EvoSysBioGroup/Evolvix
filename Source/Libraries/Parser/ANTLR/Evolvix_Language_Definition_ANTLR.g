@@ -146,8 +146,6 @@ namespace EPB = EIR::Protobuf;
             Quest_Input  = new EIR::Interface_Input (myQuest);
             Quest_Output = new EIR::Interface_Output(myQuest);
             
-            Quest_Input->Add_TimeSeries();
-
             return 0;
         }
     }
@@ -204,18 +202,25 @@ c_QuestFile   // returns []
       	long 		Current_Query_ID		; 
       	long 		Current_Task_ID		; 
       	long 		Current_Item_ID		; 
+      	
+      	
     	}
 	@init
 	{		
 		$c_QuestFile::Quest_Filename_Current = ""; 
+		$c_QuestFile::Quest_Filename_ID = 0;
+		
 		$c_QuestFile::Current_Namespace_ID = 0;
 		$c_QuestFile::Current_Model_ID = 0;
 		$c_QuestFile::Current_Query_ID = 0;
 		$c_QuestFile::Current_Task_ID = 0;
 		$c_QuestFile::Current_Item_ID = 0;
 		
+		
+		
+		
 		// DEBUG: 
-		std::cout << "Quest File initialization complete. \n";
+		std::cout << "\n*** Rule initialization complete for:   c_QuestFile \n";
 		// TODO get namespace ID... etc whenever context is changed...
 	}
 	: 
@@ -269,16 +274,16 @@ c_Quest_Statement
 		$c_Quest_Statement::UserIndex = "";
 		
 		// DEBUG: 
-		std::cout << "Quest initialization complete. \n";
+		std::cout << "\n*** Rule initialization complete for:   c_Quest_Statement \n";
 	}
 	:
 	
 		KC_QUEST ws+ 
 	
 		// LL: There are difficulties with separating UserIndex from numbers... so I will not do UserIndices right now. 
-		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
+		// (   b_UserIndex ws+  )   	{  std::cout << "    UserIndex = "  <<$b_UserIndex.text  << std::endl; }
 	
-		(   b_UserName ws+  )  	// the following works: DEBUG   {  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		(   b_UserName ws+  )  	// the following works: DEBUG   {  std::cout << "    UserName = "  <<$b_UserName.text  << std::endl; }
 		
 		 CURLY_BRACKET_OPEN   ws+
 		
@@ -288,11 +293,11 @@ c_Quest_Statement
 				$c_Quest_Statement::UserName = $b_UserName.text; 
 				
 				// DEBUG:
-				std::cout << "Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
+				std::cout << "    Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
 			} 
 		
 
-		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
+		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "    InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
 		
 		ws+
     	CURLY_BRACKET_CLOSE
@@ -317,7 +322,8 @@ c_Action_Statement
 		$c_Action_Statement::UserIndex = "";
 		$c_Action_Statement::Currently_Parsed_Action_ID = 0;
 		
-		// DEBUG: std::cout << "Action initialization complete. \n";
+		// DEBUG: 
+		std::cout << "\n*** Rule initialization complete for:   c_Action_Statement \n";
 	}
 	:
 	
@@ -330,8 +336,22 @@ c_Action_Statement
 		 CURLY_BRACKET_OPEN   ws*
  			{   // 	$c_Action_Statement::UserIndex = $b_UserIndex.text; 
 					$c_Action_Statement::UserName = $b_UserName.text; 
+					
+					
+					
+			// TODO: Return the right type...
+			// TODO: SubCategories cannot yet be provided at this point...
+			// Get a new action from the Interface or an already existing action if it can be found
+        	$c_Action_Statement::Currently_Parsed_Action_ID = static_cast <Evolvix::Action_ID> (
+        		Quest_Input->Get_Action_ID(	static_cast <Evolvix::Item_ID> ( 	$c_QuestFile::Current_Namespace_ID	),    //		const Evolvix::Item_ID,
+                                									$c_Action_Statement::UserName , 	// const std::string&,
+                                									$c_Action_Statement::UserIndex , // const std::string&,
+                                "" , 		// const std::string&,    
+                                0 ) 		// const Evolvix::Item_ID)  
+                ) ;
 				// DEBUG:
-				std::cout << "Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
+				std::cout << "    Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
+
 			} 
 		// Branch to the various sections in order for now:
 		( // start of sections
@@ -362,7 +382,7 @@ f_Action_Does_Transform_Parts
 		
     	CURLY_BRACKET_CLOSE
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
-				std::cout << "Does Transform Field of Action with   UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
+				std::cout << "    Action Does Transform Field:   UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 			}  
 ;	
 	
@@ -381,7 +401,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		$i_Action_Does_Transform_Parts::ActionIsReversible = false ;  // until shown to be reversible
 				$i_Action_Does_Transform_Parts::Action_SubCategory = "MarkovProcess-ExponentialWaitingTime";
 		// DEBUG:   
-		std::cout << "i_Action_Does_Transform_Parts  initialization complete. \n";
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts \n";
 	}
 	:	
 
@@ -426,8 +446,9 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 	 		{    	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward.text; 
 				//	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = $i_Action_Does_Transform_Parts.text; 
 				//	$i_Action_Does_Transform_Parts::ActionIsReversible = 			 $i_Action_Does_Transform_Parts.ActionIsReversible; 
+				
 				// DEBUG:
-				std::cout << "Action Rate Summary"  
+				std::cout << "    Action Rate Summary"  
 					<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward
 					<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse
 					<< "   IsReversible = "  			<< $i_Action_Does_Transform_Parts::ActionIsReversible 
@@ -437,16 +458,14 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 			} 
 	;
 
-
+// The next three rules are very similar and might maybe be combined...
 // i_Action_Does_Transform_Parts___Event_Consuming_Part
 // i_Action_Does_Transform_Parts___Event_Producing_Part
-
-
-
 // i_Action_Does_Transform_Parts___Modifying_Interaction
  	
 i_Action_Does_Transform_Parts___Modifying_Interaction
 	scope {       	 
+      	Evolvix::Part_ID Current_Part_ID; 
       	std::string Part_Name; 
       	std::string Part_Change_Sign; 
       	std::string Part_Amount_Change_Size; 		
@@ -462,6 +481,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
     }
 	@init
 	{		
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = "0";
@@ -469,7 +489,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type = "Modifying";
 		// DEBUG:   
-		std::cout << "i_Action_Does_Transform_Parts___Modifying_Interaction    initialization complete. \n";
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Modifying_Interaction \n";
 	}
 	:	
 		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
@@ -482,9 +502,52 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
 //	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $STRING_QUOTED.text; 
+
+
+					
+					
+					
+					
+				// Transfer Rate information to Protobuf overview:
+				//	1. Get the Part_ID for the part in this event
+				//  2. Add all info to Protobuf, quoting all IDs. 
+					
+				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
+	        	$i_Action_Does_Transform_Parts___Modifying_Interaction::Current_Part_ID 
+	        		= static_cast <Evolvix::Part_ID> (
+		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
+		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
+		                    $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name , 	// currently used name of the Part
+		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
+	                        "" , 		// SubCategory_Name   
+	                        0 )  		// SubCategory_ID
+	                ) ;
+					
+				//  2. Add all info to Protobuf, quoting all IDs. 
+				// TODO The following function should be called something like
+				// 				Action_Does_Transform___Add_Part_Transforming_Event
+				// and it should take all the other info that describes an event.
+        		Quest_Input->	Add_Part_Transformation (	
+        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
+        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
+        				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name ,							//  we could also give the Part_ID since we have it here...
+    0.0  ,    // TODO string				// $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
+	0.0 , 	  // TODO string				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
+	1.0 , 		  // TODO string			$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  ,
+						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+				) ;	
+				
+				
+	 		
+
+
+
+
 				// DEBUG:
-				std::cout << "   Event: Part"
+				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name  
+						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
 						  << "   Sign = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  
 						  << "   Change = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  
 						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  
@@ -497,6 +560,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
  	
 i_Action_Does_Transform_Parts___Event_Producing_Part
 	scope {       	 
+      	Evolvix::Part_ID Current_Part_ID; 
       	std::string Part_Name; 
       	std::string Part_Change_Sign; 
       	std::string Part_Amount_Change_Size; 		
@@ -512,14 +576,15 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
     }
 	@init
 	{		
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = "";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign = "+";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = "1";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = "";
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type = "Producing";
+		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type = "Produced";
 		// DEBUG:   
-		std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Producing_Part \n";
 	}
 	:	
 		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
@@ -532,9 +597,52 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
 //	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $STRING_QUOTED.text; 
+
+
+					
+					
+					
+					
+				// Transfer Rate information to Protobuf overview:
+				//	1. Get the Part_ID for the part in this event
+				//  2. Add all info to Protobuf, quoting all IDs. 
+					
+				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
+	        	$i_Action_Does_Transform_Parts___Event_Producing_Part::Current_Part_ID 
+	        		= static_cast <Evolvix::Part_ID> (
+		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
+		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
+		                    $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name , 	// currently used name of the Part
+		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
+	                        "" , 		// SubCategory_Name   
+	                        0 )  		// SubCategory_ID
+	                ) ;
+					
+				//  2. Add all info to Protobuf, quoting all IDs. 
+				// TODO The following function should be called something like
+				// 				Action_Does_Transform___Add_Part_Transforming_Event
+				// and it should take all the other info that describes an event.
+        		Quest_Input->	Add_Part_Transformation (	
+        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
+        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
+        				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
+    1.0,    // TODO string				// $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
+	1.0, 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
+	1.0, 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role  ,
+						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+				) ;	
+				
+				
+	 		
+
+
+
+
 				// DEBUG:
-				std::cout << "   Event: Part"
+				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name  
+						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
 						  << "   Sign = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  
 						  << "   Change = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  
 						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  
@@ -548,6 +656,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
  	
 i_Action_Does_Transform_Parts___Event_Consuming_Part
 	scope {       	 
+      	Evolvix::Part_ID Current_Part_ID; 
       	std::string Part_Name; 
       	std::string Part_Change_Sign; 
       	std::string Part_Amount_Change_Size; 		
@@ -563,14 +672,15 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
     }
 	@init
 	{		
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = "";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign = "-";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = "1";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = "";
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type = "Consuming";
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type = "Consumed";
 		// DEBUG:   
-		std::cout << "i_Action_Does_Transform_Parts___Event_Consuming_Part    initialization complete. \n";
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Consuming_Part \n";
 	}
 	:	
 		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
@@ -583,9 +693,52 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
 //	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $STRING_QUOTED.text; 
+
+
+					
+					
+					
+					
+				// Transfer Rate information to Protobuf overview:
+				//	1. Get the Part_ID for the part in this event
+				//  2. Add all info to Protobuf, quoting all IDs. 
+					
+				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
+	        	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
+	        		= static_cast <Evolvix::Part_ID> (
+		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
+		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
+		                    $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name , 	// currently used name of the Part
+		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
+	                        "" , 		// SubCategory_Name   
+	                        0 )  		// SubCategory_ID
+	                ) ;
+					
+				//  2. Add all info to Protobuf, quoting all IDs. 
+				// TODO The following function should be called something like
+				// 				Action_Does_Transform___Add_Part_Transforming_Event
+				// and it should take all the other info that describes an event.
+        		Quest_Input->	Add_Part_Transformation (	
+        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
+        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
+        				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
+    -1.0,    // TODO string				// $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
+	-1.0, 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
+	1.0, 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role  ,
+						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+				) ;	
+				
+				
+	 		
+
+
+
+
 				// DEBUG:
-				std::cout << "   Event: Part"
+				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name  
+						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
 						  << "   Sign = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  
 						  << "   Change = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  
 						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  
@@ -608,14 +761,15 @@ i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
 	{		
 		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
 		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
-		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter    initialization complete. \n";
+		// DEBUG:   
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter \n";
 	}
 	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  
 	 		{   // Do we need this C++ block??
 	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
 	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
 				// DEBUG:
-				std::cout << "   Rate Equation Input:"
+				std::cout << "    Rate Equation Input:"
 						  << "    Type = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate  
 						  << "    Value = " << $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action  
 						  << std::endl; 
@@ -633,13 +787,14 @@ i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward
 	@init
 	{		
 		$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
-		// DEBUG:  std::cout << "Computation initialization complete. \n";
+		// DEBUG:  
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward \n";
 	}
 	:	STRING_QUOTED //  // IDENTIFIER
 	 		{   // Do we need this C++ block??
 	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $STRING_QUOTED.text; 
 				// DEBUG:
-				std::cout << "   Forward Equation Name = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward  << std::endl; 
+				std::cout << "    Forward Equation Name = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward  << std::endl; 
 			} 
 	;
 	
@@ -654,12 +809,39 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
 	@init
 	{		
 		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
-		// DEBUG:   std::cout << "i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward initialization complete. \n";
+		// DEBUG:   
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward \n";
 	}
 	:	b_Number_Seth_or_Digits // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // STRING_QUOTED
 	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Seth_or_Digits.text; 
+	 		
+	 		
+				
+				
+				
+				// Transfer Rate information to Protobuf
+				// TODO : Add Subcategory Info here?
+				
+				// TODO The following function should be called 
+				// 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
+        		Quest_Input->	Add_Rate(	
+        				$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward   ,    			//  payload rate
+        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
+        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential context
+        				$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set Mass action TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
+                        $c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
+                        "" , 		// SubCategory_Name   
+                        0 ) ;		// SubCategory_ID
+				
+				
+	 		
+	 		
+	 		
+	 		
+	 		
+	 		
 				// DEBUG:
-				std::cout << "   Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward  << std::endl; 
+				std::cout << "    Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward  << std::endl; 
 			} 
 	;
 i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse
@@ -669,12 +851,13 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse
 	@init
 	{		
 		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = "1";
-		// DEBUG:  std::cout << "Rate_MassAction_Constant_Forward initialization complete. \n";
+		// DEBUG:  
+		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse \n";
 	}
 	:	b_Number_Seth_or_Digits // b_Float_Unsigned// b_Number_Unsigned
 	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Seth_or_Digits.text; 
 				// DEBUG:
-				std::cout << "   Reverse MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse  << std::endl; 
+				std::cout << "    Reverse MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse  << std::endl; 
 			} 
 	;
 
@@ -696,7 +879,8 @@ c_Rate_Statement
 		$c_Rate_Statement::UserIndex = "";
 		$c_Rate_Statement::Currently_Parsed_Rate_ID = 0;
 		
-		// DEBUG: std::cout << "Rate initialization complete. \n";
+		// DEBUG: 
+		std::cout << "\n*** Rule initialization complete for:   c_Rate_Statement \n";
 	}
 	:
 	
@@ -710,7 +894,7 @@ c_Rate_Statement
  			{   // 	$c_Rate_Statement::UserIndex = $b_UserIndex.text; 
 					$c_Rate_Statement::UserName = $b_UserName.text; 
 				// DEBUG:
-				std::cout << "Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+				std::cout << "    Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 			} 
 		// Branch to the various sections in order for now:
 		( // start of sections
@@ -736,7 +920,8 @@ f_Fields_General	:	 'f_Fields_General not yet implemented for Rate...' ;
 
 i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 	@init
-	{	// DEBUG:  std::cout << "Rate i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime complete. \n";
+	{	// DEBUG:  
+		std::cout << "*** Rule initialization complete for:   i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime \n";
 	}
 	:	'Compute' ws+ 'Rate' ws+ 'assuming' ws+ 'exponential' ws+ 'waiting' ws+ 'times' ws+ 'between' ws+  'occurrences' ws+ 
 		CURLY_BRACKET_OPEN ws* 
@@ -748,7 +933,7 @@ i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 		
     	CURLY_BRACKET_CLOSE
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
-				std::cout << "Does section Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 			}  
 ;	
 	
@@ -764,14 +949,15 @@ d_Rate_Does_Compute_Exponential_Parameter_Input
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = ""; 
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = "";
-		// DEBUG:   std::cout << "Input parameter initialization complete. \n";
+		// DEBUG:   
+		std::cout << "*** Rule initialization complete for:   d_Rate_Does_Compute_Exponential_Parameter_Input \n";
 	}
 	:	'Input' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
 	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = $b_Parameter_Type.text; 
 					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
 					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
 				// DEBUG:
-				std::cout << "Input Parameter"  
+				std::cout << "    Input Parameter"  
 					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type 
 					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short 
 					<< "   Name_Speaking = "  		<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking 
@@ -791,14 +977,14 @@ d_Rate_Does_Compute_Exponential_Parameter_Output
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = "";
 		// DEBUG:  
-		std::cout << "Output parameter initialization complete. \n";
+		std::cout << "*** Rule initialization complete for:   d_Rate_Does_Compute_Exponential_Parameter_Output \n";
 	}
 	:	'Output' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
 	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = $b_Parameter_Type.text; 
 					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
 					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
 				// DEBUG:
-				std::cout << "Output Parameter"  
+				std::cout << "    Output Parameter"  
 					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type 
 					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short 
 					<< "   Name_Speaking = "  		<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking 
@@ -814,12 +1000,12 @@ d_Rate_Does_Compute_Exponential_Computation
 	{		
 		$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = "";
 		// DEBUG:  
-		std::cout << "Computation initialization complete. \n";
+		std::cout << "*** Rule initialization complete for:   d_Rate_Does_Compute_Exponential_Computation \n";
 	}
 	:	'Computation' ws+ b_Equation
 	 		{    	$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = $b_Equation.text; 
 				// DEBUG:
-				std::cout << "Computation"   << "   Equation = "  << $d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation  << std::endl; 
+				std::cout << "    Computation"   << "   Equation = "  << $d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation  << std::endl; 
 			} 
 	;
 	
@@ -843,7 +1029,8 @@ b_Equation  				:	STRING_QUOTED		;
       	std::string UserIndex; 
       	std::string Currently_Parsed_Observed_Item_Category_Source; 
       	std::string Currently_Parsed_Observed_Item_Name_Source; 
-      	long  		Currently_Parsed_TimeSeries_ID ;
+	    Evolvix::TimeSeries_ID  	Currently_Parsed_TimeSeries_ID ;
+      	Evolvix::Part_ID  			Last_Parsed_Part_ID ;
       	
       	std::string  		Start_Time ;
       	std::string  		Stop_Time ;
@@ -862,6 +1049,7 @@ b_Equation  				:	STRING_QUOTED		;
 		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
 		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = "";
 		$c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID = 0;
+		$c_TimeSeries_Statement::Last_Parsed_Part_ID = 0;
 		
 		$c_TimeSeries_Statement::Start_Time = "";
 		$c_TimeSeries_Statement::Stop_Time = "";
@@ -875,7 +1063,7 @@ b_Equation  				:	STRING_QUOTED		;
 			
 		
 		// DEBUG:
-		std::cout << "TimeSeries initialization complete. \n";
+		std::cout << "\n*** Rule initialization complete for:   c_TimeSeries_Statement \n";
 	}
 	:	
 		KC_TIMESERIES ws+ 
@@ -885,8 +1073,23 @@ b_Equation  				:	STRING_QUOTED		;
 		CURLY_BRACKET_OPEN   ws*
  			{   // 	$c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
 					$c_TimeSeries_Statement::UserName = $b_UserName.text; 
+					
+					
+ 			// Get a new timeseries from the Interface ... TODO redesign so we can access existing time series...
+        	$c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID = static_cast <Evolvix::TimeSeries_ID> (  
+        		 Quest_Input->Add_TimeSeries() 
+        		) ; 
+					// TODO: Timeseries should get all the same info as other Categories...
+        			//(	static_cast <Evolvix::Item_ID> ( 	$c_QuestFile::Current_Namespace_ID	),    //		const Evolvix::Item_ID,
+                    //            									$c_Action_Statement::UserName , 	// const std::string&,
+                    //            									$c_Action_Statement::UserIndex , // const std::string&,
+                    //            "" , 		// const std::string&,    
+                    //            0 ) 		// const Evolvix::Item_ID)  
+                	//  ) ;
+					
+					
 				// DEBUG:
-				std::cout 	<< "TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName 
+				std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName 
 							<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
 			} 
 		// Branch to the various sections in order for now:
@@ -946,8 +1149,13 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		
 		
 		
-			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
-				std::cout << "TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName << "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
+			{   //  
+			
+				
+				
+				
+				// DEBUG: 
+				std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName << "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
 			}  
 ;	
 
@@ -978,7 +1186,7 @@ d_TimeSeries_Does_Start_Time
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Start_Time = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl; 
 			}  
 	;	
@@ -987,7 +1195,7 @@ d_TimeSeries_Does_Stop_Time
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Stop_Time = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl; 
 			}  
 	;
@@ -996,7 +1204,7 @@ d_TimeSeries_Does_Lower_Limit
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Lower_Limit = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
 			}  
 	;
@@ -1005,7 +1213,7 @@ d_TimeSeries_Does_Upper_Limit
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Upper_Limit = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl; 
 			}  
 	;
@@ -1014,7 +1222,7 @@ d_TimeSeries_Does_AccuracyMethod
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::AccuracyMethod = $STRING_QUOTED.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
 			}  
 	;
@@ -1023,7 +1231,7 @@ d_TimeSeries_Does_Accuracy
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Accuracy  = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl; 
 			}  
 	;
@@ -1032,7 +1240,7 @@ d_TimeSeries_Does_Accuracy2
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Accuracy2  = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy2    << std::endl; 
 			}  
 	;
@@ -1041,7 +1249,7 @@ d_TimeSeries_Does_ReportingTime_Interval
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::ReportingTime_Interval = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl; 
 			}  
 	;
@@ -1050,7 +1258,7 @@ d_TimeSeries_Does_Results_File_Name
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Results_File_Name = $STRING_QUOTED.text ;
 				// DEBUG: 
-				std::cout 	<< "   TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl; 
 			}  
 	;
@@ -1069,7 +1277,7 @@ d_TimeSeries_Does_Observe_Part
 				// $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source  was already set in the calling rule
 				$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $IDENTIFIER.text ;
 				// DEBUG: 
-				std::cout << "   TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
+				std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
 				<< "   Observed_Item_Name = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source << "   Currently_Parsed_TimeSeries_ID = " 
 				 << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
 			}  
@@ -1098,14 +1306,15 @@ i_Part_Initialize_Amount
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName = ""; 
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "";
 		
-		// DEBUG:  std::cout << "Part Amount initialization complete. \n";
-	}
+		// DEBUG:  
+		std::cout << "\n*** Rule initialization complete for:   i_Part_Initialize_Amount \n";
+ 	}
 	:	( 	KI_INITIAL ws+ 'Amount' ws+ 
 			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
 			 '=' ws+ b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
 			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
  			{   //Export parsing results here   // DEBUG:
-				std::cout 	<< "Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
+				std::cout 	<< "    Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
 							<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  << std::endl; 
 			} 
 		)
@@ -1135,7 +1344,8 @@ i_Simulate_Easy_Start
 		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";
 		$i_Simulate_Easy_Start::Simulation_Repeats = "1";
 		
-		// DEBUG:  std::cout << "Simulation initialization complete. \n";
+		// DEBUG:  
+		std::cout << "\n*** Rule initialization complete for:   i_Simulate_Easy_Start \n";
 	}
 	:	KI_SIMULATE ws+ 
 		(
@@ -1162,7 +1372,7 @@ i_Simulate_Easy_Start
 	 			$i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text; 
 	 			
 	 		 // DEBUG:
-					std::cout 	<< "Simulation Simple:"
+					std::cout 	<< "    Simulation Simple:"
 								<< "   Repeats = "  << $i_Simulate_Easy_Start::Simulation_Repeats 
 								<< "   Analyzer = "  << $i_Simulate_Easy_Start::Simulation_SubCagetory 
 								<< "   Time Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start 
@@ -1216,7 +1426,7 @@ d_InfoBlock
 		$d_InfoBlock::AuthorLine = "";
 
 		// DEBUG:
-		std::cout << "InfoBlock initialization complete. \n";
+		std::cout << "\n*** Rule initialization complete for:   d_InfoBlock \n";
 	}
 	:	b_InfoBlockType	ws+							// obligatry
 		//( 	b_UserIndex ws+ )  
@@ -1239,7 +1449,7 @@ d_InfoBlock
 		//		$d_InfoBlock::AuthorLine = $b_AuthorLine.text; 
 				
 				// DEBUG:
-				std::cout  << "InfoBlockType = "  << $d_InfoBlock::InfoBlockType  << "   UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl << "OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl ;
+				std::cout  << "    InfoBlockType = "  << $d_InfoBlock::InfoBlockType  << "   UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl << "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl ;
 				// << "DetailsText = "  << $d_InfoBlock::DetailsText << std::endl << "AuthorLine = "  << $d_InfoBlock::AuthorLine  << std::endl; 
 			} 
 		 
