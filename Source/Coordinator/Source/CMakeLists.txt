@@ -83,6 +83,7 @@ target_link_libraries (
 		Evolvix_Parser_Library
 	    Interface_Input_Lib
         Interface_Output_Lib
+        Interface_Transformer_Lib
 	    Evolvix_Protobuf_Lib
 		Lex_Cast_Lib
 		"${PROTOBUF_LIB_DIR}/libprotobuf.a"

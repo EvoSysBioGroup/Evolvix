@@ -66,14 +66,16 @@ int main(int argc, char* argv[]) {
     BFS::path Quest_File_Path;
     
     if (argc > 2) {
+        std::cerr << "Too many arguments for the worker." << std::endl;
         return -1;
     }else if (argc == 2){
         Quest_File_Path = argv[1];
     }else{
-        return -1;
+        Quest_File_Path = "./e.epb";
     }
     
     if (! BFS::exists(Quest_File_Path)) {
+        std::cerr << "Input file not found: " << Quest_File_Path.string() << std::endl;
         return -1;
     }
     
@@ -86,6 +88,8 @@ int main(int argc, char* argv[]) {
       std::cerr << "Failed to parse quest file in worker" << std::endl;
       return -1;
     }
+
+    std::cout << Quest_to_Simulate.DebugString();
 
     Evolvix::Internal_Rep::Interface_Output Quest_Read(&Quest_to_Simulate);
     
