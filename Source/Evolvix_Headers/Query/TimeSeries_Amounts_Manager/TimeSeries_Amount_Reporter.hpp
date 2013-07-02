@@ -227,15 +227,15 @@ namespace Evolvix {
         
         /** 
          @details Stores the current Amount value.
-         @var TimeSeries_NoLimits_Reporter::PartAmounter_LastTimeStep
+         @var TimeSeries_NoLimits_Reporter::PartAmount_LastTimeStep
          */
-        double PartAmounter_Current;
+        double PartAmount_Current;
         
         /** 
          @details Stores the Amount value of the last time step.
-         @sa TimeSeries_NoLimits_Reporter::PartAmounter_Current
+         @sa TimeSeries_NoLimits_Reporter::PartAmount_Current
          */
-        double PartAmounter_LastTimeStep;
+        double PartAmount_LastTimeStep;
         
         /** 
          @details Stores the Minimum Time limit value (double) with its type (int). This pairs are contained in a priority queue that sorts values by its smallest at the top. Access to each values are obtained by calling TSC_Min_Time.second or value, and TSC_Min_Time.first for type.

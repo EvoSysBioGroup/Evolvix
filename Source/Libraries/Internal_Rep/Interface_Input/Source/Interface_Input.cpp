@@ -149,9 +149,9 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
 void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const Evolvix::Action_ID Action_ID_vpar,
                                                    const std::string& Part_Name_rpar,
-                                                   const double Sign_vpar,
-                                                   const double Amount_vpar,
-                                                   const double Amount_For_Propensity_vpar,
+                                                   const std::string& Sign_vpar,
+                                                   const std::string& Amount_vpar,
+                                                   const std::string& Amount_For_Propensity_vpar,
                                                    const std::string& Interaction_rpar)
 {
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
@@ -169,15 +169,15 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_consumed();
         Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
-        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
-        Part_Affected_ptr->set_change_sign(Sign_vpar);
+        Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+        Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
     }
     else if(Interaction_rpar == "Produced") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_produced();
         Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
-        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
-        Part_Affected_ptr->set_change_sign(Sign_vpar);
+        Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+        Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
     }
     else if(Interaction_rpar == "Modifying") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying* Part_Modifying_ptr;
@@ -187,16 +187,41 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     else {
        throw "Added an invalid type of part transformation"; 
     }
+    
+    EPB::Field_Part_Population* Part_Action_ptr
+    =
+    Internal_Rep_ptr->
+    mutable_part(Part_Name_To_ID_Map[Part_Name_rpar])->
+    mutable_specific()->
+    mutable_does()->
+    mutable_population();
+    
+    EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action* Change_Action_ptr;
+    
+    Change_Action_ptr = Part_Action_ptr->add_amount_change_rate_causedby_action_compiled();
+    
+    Change_Action_ptr->mutable_action_causing_change()->set_current_id(Action_ID_vpar);
+    Change_Action_ptr->set_change_sign(to_double(Sign_vpar));
+    Change_Action_ptr->set_change_size(to_double(Amount_vpar));
+    Change_Action_ptr->add_change_consumed(Internal_Rep_ptr->
+                                           part(Part_Name_To_ID_Map[Part_Name_rpar]).
+                                           general().
+                                           is().
+                                           identity().
+                                           item_id().
+                                           memo_id());
+
+
 }
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                  const TimeSeries_ID& TS_ID,                // TimeSeries_ID
-                 const std::string& Observed_Part_name,          // Part_ID
+                 const std::string& Observed_Part_Name,     // Part_Name
                  const std::string& StartTime,              // Time_Start
                  const std::string& StopTime,               // EndTime
                  const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0 ]
                  const std::string& UpperLimit,             // UpperLimit_Value [ DEFAULT = 0 ]
-                 const std::string& AccuracyMethod_ID,      // Accuracy [DEFAULT=0] 0 = None, 1 = Relative, 2 = Abs, 3 = Log
+                 const std::string& AccuracyMethod_ID,      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
                  const std::string& AcurracyTolerance,      // AcurracyTolerance [ DEFAULT = 0 ]
                  const std::string& AcurracyTolerance_2,    // AcurracyTolerance_2 [ DEFAULT = 0 ]
                  const std::string& ReportingTime_Interval, // ReportingTime_Interval [ DEFAULT = 0 ]
@@ -206,12 +231,21 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
         
-    TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_name]);
+    TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Name]);
     TS_ProtoBuf->set_starttime(to_double(StartTime));
     TS_ProtoBuf->set_stoptime(to_double(StopTime));
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
     if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
-    if(!AccuracyMethod_ID.empty()){TS_ProtoBuf->set_accuracymethod(to_int32(AccuracyMethod_ID));}
+    
+    if(!AccuracyMethod_ID.empty()){
+        if(AccuracyMethod_ID == "Relative"){
+                TS_ProtoBuf->set_accuracymethod(0);
+        } else if(AccuracyMethod_ID == "Absolute"){
+                TS_ProtoBuf->set_accuracymethod(1);
+        } else {
+                TS_ProtoBuf->set_accuracymethod(2);
+        };
+    }
     if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_double(AcurracyTolerance));}
     if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_double(AcurracyTolerance_2));}
     if(!ReportingTime_Interval.empty()){TS_ProtoBuf->set_reportingtime_interval(to_double(ReportingTime_Interval));}

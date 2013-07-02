@@ -192,20 +192,21 @@ message Field_Part_Population {
 
     message Part_Amount_Change_Rate_CausedBy_Action {
         
-        // reference to action ID and give equation for rate of change and for size of change (stoichimetry) + type of change (sign)
-        
-    optional Item_ID_Core     Action_Causing_Change             = 1 ;       // which action causes this change: give a reference       
-    optional Item_ID_Core     Rate_Equation_Type_Causing_Change = 2 ;       // which Type of Rate Equation causes this change: give a reference (e.g. differentiate Mass action from Michaelis menten ...)
-        
-    optional double      Change_Sign                                            = 3 ; // direction of change: -1 = consuming; +1 = producing; all others are invalid.    TODO could be bool or int or better enum;
-    optional double      Change_Size                                            = 4 ; // size of change when it occurs; equivalent to stoichiometry, but is not bound to integers in case of DAEs and ODEs; sign is determined by Change_Sign;
-    optional string      Change_Action_Rate_Equation_Fragement_MuParser         = 5 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
-    optional string      Change_Action_Rate_Equation_Fragement_LatexSpeaking    = 6 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
-    optional string      Change_Action_Rate_Equation_Fragement_LatexShort       = 7 ; // The instantiated equation of the rate at which the Action occurs to change Part Amounts by the Change_Size.
-    
-    optional string      Change_Total_Equation_Fragement_MuParser               = 8 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
-    optional string      Change_Total_Equation_Fragement_LatexSpeaking          = 9 ; // This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
-    optional string      Change_Total_Equation_Fragement_LatexShort             = 10 ;// This is the building block that includes all pieces of the equation: sign, size and Action propensity (=instantaneous rate).
+            // reference to action ID and give equation for rate of change and for size of change (stoichimetry) + type of change (sign)
+            
+        optional Item_ID_Core     Action_Causing_Change             = 1 ;       // which action causes this change: give a reference       
+        optional Item_ID_Core     Rate_Equation_Type_Causing_Change = 2 ;       // which Type of Rate Equation causes this change: give a reference (e.g. differentiate Mass action from Michaelis menten ...)
+            
+        optional double      Change_Sign                            = 3 ; // direction of change: -1 = consuming; +1 = producing;
+        optional string      Change_Rate                            = 4 ;
+        repeated string      Change_Consumed                        = 5 ;
+        optional double      Change_Size                                            = 6 ;
+        optional string      Change_Action_Rate_Equation_Fragement_MuParser         = 7 ;
+        optional string      Change_Action_Rate_Equation_Fragement_LatexSpeaking    = 8 ;
+        optional string      Change_Action_Rate_Equation_Fragement_LatexShort       = 9 ;
+        optional string      Change_Total_Equation_Fragement_MuParser               = 10 ;
+        optional string      Change_Total_Equation_Fragement_LatexSpeaking          = 11 ;
+        optional string      Change_Total_Equation_Fragement_LatexShort             = 12 ;
     
     } // end Part_Amount_Change_Rate_CausedBy_Action
     

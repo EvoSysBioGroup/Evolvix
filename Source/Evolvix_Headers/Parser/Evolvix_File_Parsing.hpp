@@ -12,21 +12,47 @@
 #include <string>
 
 #include "Evolvix_Protobuf_Full.pb.h"
+#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
+#include "Evolvix_Headers/Internal_Rep/Interface_Transformer.hpp"
+
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
-
-// The whole model is parsed in one go by this function, which 
-// 1. constructs the ANTLR lexer and parser
-// 2. calls the code that parses everything into internal memory
-// 3. destructs all parsing structures as they are no longer needed.
-// 4. If there are any errors, they are returned as a c-string
-//
+namespace EIR = Evolvix::Internal_Rep;
 
 
-// ANTLR_call_to_start_parsing
-    
-EPB::Quest* Evolvix_File_Parsing_glob(const std::string);
-    
-    
+namespace Evolvix {
+    class Parser {
+    public:
+        Parser();
+        
+        Parser(Evolvix::Internal_Rep::Protobuf::Quest*);
+
+        
+        ~Parser();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+///  @brief     Calls the actual code to parse a Quest
+///  @details   <#ToDo_detailed_description#>
+///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
+///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
+///  @sa        <#ToDo_see_also_name#>
+///
+        EPB::Quest* Evolvix_File_Parsing_glob(const std::string);
+
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     Populates a protobuf message with a mock model for testing
+///  @details   <#ToDo_detailed_description#>
+///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
+///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
+///  @sa        <#ToDo_see_also_name#>
+///
+        EPB::Quest* Create_Predator_Prey_Internal_Rep();
+        
+    private:
+        EIR::Interface_Input Interface_In;
+    };
+}
 
 
 #endif	//DEFINED_Evolvix_File_Initial_Parsing_h___lskdjflweiojflskdfjlsijeflai

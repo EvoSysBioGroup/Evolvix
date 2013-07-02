@@ -165,25 +165,67 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_String) {
 }
 
 
+BOOST_AUTO_TEST_CASE(Construct_muParser_DAE) {
+    Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "C", UserIndex, SubCatName, SubCatID);
+    
+    double Change_A = 2;
+    double Sign_A = -1;
+    
+    double Change_B = 1;
+    double Sign_B = 1;
+    
+    double Change_C = 1;
+    double Sign_C = -1;
+    
+    Evolvix::Action_ID ActionID = Interface_In.Get_Action_ID(NamespaceID, "RabbitsBreeding", UserIndex, SubCatName, SubCatID);
+    std::string Rate = "5";
+    Interface_In.Add_Rate(Rate,
+                          ActionID,
+                          NamespaceID,
+                          "myRate",
+                          UserIndex,
+                          SubCatName,
+                          SubCatID);
+    
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_B, Change_B, AmountForPropensity, "Consumed");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_C, Change_C, AmountForPropensity, "Consumed");
+    
+    EIR::Interface_Transformer Transformer(&Internal_Rep);
+    Transformer.Construct_muParser_Expressions_DAE();
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(0) << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(1) << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(2) << std::endl;
+    
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(0), "- Part_0d -1*5(Part_0)^2");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(1), "- Part_1d +1*5(Part_1)");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(2), "- Part_2d +0*5(Part_2)");
+}
+
 BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
+    Interface_In.Get_Part_ID(NamespaceID, "Rabbits", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "Foxes", UserIndex, SubCatName, SubCatID);
     Evolvix::TimeSeries_ID TS_ID = Interface_In.Add_TimeSeries();
     
+    TS_ID = Interface_In.Add_TimeSeries();
     Interface_In.Set_EIR__TimeSeries_Details(
-                            TS_ID,
-                            "0",        // Part_ID
-                            "5",        // Time_Start
-                            "50",       // EndTime
-                            "",         // LowerLimit_Value
-                            "",         // UpperLimit_Value
-                            "",         // Accuracy
-                            "",         // AcurracyTolerance
-                            "",         // AcurracyTolerance_2
-                            "",         // ReportingTime_Interval
-                            "",         // Crossing_Times
-                            "",         // Crossing_values
-                            "");        // File_Name
+                                             TS_ID,
+                                             "Foxes",  // Part_ID
+                                             "5",        // Time_Start
+                                             "50",       // EndTime
+                                             "",         // LowerLimit_Value
+                                             "",         // UpperLimit_Value
+                                             "",         // Accuracy
+                                             "",         // AcurracyTolerance
+                                             "",         // AcurracyTolerance_2
+                                             "",         // ReportingTime_Interval
+                                             "",         // Crossing_Times
+                                             "",         // Crossing_values
+                                             "");        // File_Name
     
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Part_ID(TS_ID), 0);
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Part_ID(TS_ID), 1);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(TS_ID), 5);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(TS_ID), 50);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Accuracy(TS_ID), 0);
@@ -191,6 +233,7 @@ BOOST_AUTO_TEST_CASE(Add_TimeSeries) {
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(TS_ID), 0);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(TS_ID), 0);
     BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(TS_ID), "");
+    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(), 2);
 }
 
 BOOST_AUTO_TEST_CASE(Add_New_SimulationDAE) {

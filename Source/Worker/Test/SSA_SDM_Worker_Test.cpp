@@ -26,7 +26,6 @@ struct SSA_Fixture {
     std::vector<std::map<size_t, double> > ActionsPartsTable;   // AffectedActions and Net Chang
     std::vector<std::string> Part_Memo_IDs;                     // Part Memo IDs
     std::vector<std::string> PropensityFunctions;               // Propensity Functions
-    
 };
 
 BOOST_FIXTURE_TEST_SUITE(SSA_SDM_Test_Suite, SSA_Fixture)
@@ -121,7 +120,7 @@ BOOST_AUTO_TEST_CASE(Predator_Prey) {
     Action_One[0] = -1;
     ActionsPartsTable.push_back(Action_One);
     
-    std::map<size_t, double> Action_Two;
+    std::map<size_t, double> l;
     Action_Two[0] = -1;
     Action_Two[1] = 1;
     ActionsPartsTable.push_back(Action_Two);

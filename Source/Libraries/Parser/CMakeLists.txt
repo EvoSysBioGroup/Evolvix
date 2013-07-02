@@ -9,8 +9,6 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 
 set(CMAKE_MODULE_PATH "$ENV{EVOLVIX_ROOT_DIR}/Build_Scripts/CMake_Modules")
 
-project(Parser)
-
 #Include project header dirs
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
 include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
@@ -27,7 +25,7 @@ include_directories ("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ANTLR/ANTL
 find_package(Protobuf REQUIRED)
 include_directories("${PROTOBUF_INCLUDE_DIR}")
 
-find_package(Boost COMPONENTS Unit_Test REQUIRED)
+find_package(Boost REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
 
 
