@@ -145,6 +145,9 @@ int main(int argc, char* argv[]) {
         return -1;
 
     }
+    
+        std::cout << "Processing quest file: " << Quest_File_Path.string() << std::endl ;
+    
 
 ///  @todo      Determine if the file is text or a pre-parsed proto file
 
@@ -155,10 +158,10 @@ int main(int argc, char* argv[]) {
     Evolvix::Parser myParser;
 
     // Parses the actual file input
-    //EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+    EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
     
     // Runs the demo model
-    EPB::Quest* Internal_Rep_ptr = myParser.Create_Predator_Prey_Internal_Rep();
+    //EPB::Quest* Internal_Rep_ptr = myParser.Create_Predator_Prey_Internal_Rep();
 
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;

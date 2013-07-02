@@ -1488,15 +1488,16 @@ i_Simulate_Easy_Start
                     5 // TODO Put in the String....  $i_Simulate_Easy_Start::Simulation_Repeats    	 // Forced global end of simulation (even if TimeSeries would record longer). 
                 ) ; 
                 
+                // ToDo:  Wrap this in logic so it doesn't clobber SSA_SDM every time.
 				// 4. Add DAE Details if necessary
-				std::vector<std::string>  muEquations_Outdated_Parameter ; 
-        		Quest_Input->Set_EIR__Simulation__DAE_IDAS_Details  (	// TODO rename to DAE_IDAS_dense
+				// std::vector<std::string>  muEquations_Outdated_Parameter ;
+        		// Quest_Input->Set_EIR__Simulation__DAE_IDAS_Details  (	// TODO rename to DAE_IDAS_dense
         			
-        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // Provide context by pointing to Simulation Item
-                    $i_Simulate_Easy_Start::Relative_Tolerance    ,	 	 // Default tolerance for the solver 
-                    $i_Simulate_Easy_Start::Initial_Stepsize ,   	 	 // Initial stepsize for the solver 
-                    muEquations_Outdated_Parameter    	 	 // Initial stepsize for the solver 
-                ) ; 
+        			// $i_Simulate_Easy_Start::Current_Simulation_ID  ,     // Provide context by pointing to Simulation Item
+                    // $i_Simulate_Easy_Start::Relative_Tolerance    ,	 	 // Default tolerance for the solver
+                    // $i_Simulate_Easy_Start::Initial_Stepsize ,   	 	 // Initial stepsize for the solver
+                    // muEquations_Outdated_Parameter    	 	 // Initial stepsize for the solver
+                // ) ; 
 				
 
  	 			
