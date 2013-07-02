@@ -191,7 +191,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                  const TimeSeries_ID& TS_ID,                // TimeSeries_ID
-                 const std::string& Observed_Part,          // Part_ID
+                 const std::string& Observed_Part_name,          // Part_ID
                  const std::string& StartTime,              // Time_Start
                  const std::string& StopTime,               // EndTime
                  const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0 ]
@@ -206,14 +206,14 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
         
-    TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part));
+    TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_name]);
     TS_ProtoBuf->set_starttime(to_double(StartTime));
     TS_ProtoBuf->set_stoptime(to_double(StopTime));
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
     if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
     if(!AccuracyMethod_ID.empty()){TS_ProtoBuf->set_accuracymethod(to_int32(AccuracyMethod_ID));}
-    if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_int32(AcurracyTolerance));}
-    if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_int32(AcurracyTolerance_2));}
+    if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_double(AcurracyTolerance));}
+    if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_double(AcurracyTolerance_2));}
     if(!ReportingTime_Interval.empty()){TS_ProtoBuf->set_reportingtime_interval(to_double(ReportingTime_Interval));}
     if(!Crossing_Times.empty()){TS_ProtoBuf->set_record_value_when_crossing_times(Crossing_Times);}
     if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_record_time_when_crossing_amounts(Crossing_Amounts);}

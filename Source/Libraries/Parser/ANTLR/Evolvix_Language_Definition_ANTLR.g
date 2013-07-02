@@ -1171,6 +1171,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	                ) ;
 			
 						
+
 				Quest_Input->Set_EIR__TimeSeries_Details(
                             $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID,   // TS_ID,
                             $d_TimeSeries_Does_Observe_Part.text ,   // I may as well give the PartID if I have to check it anyhow...   $c_TimeSeries_Statement::Last_Parsed_Part_ID,        // Part_ID
@@ -1195,9 +1196,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 				
 				
 
-				
-												
-				
+								
 				// DEBUG: 
 				std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
 				<< "   UserName = "  << $c_TimeSeries_Statement::UserName 
@@ -1266,9 +1265,9 @@ d_TimeSeries_Does_Upper_Limit
 			}  
 	;
 d_TimeSeries_Does_AccuracyMethod
-	:	 STRING_QUOTED 
+	:	 b_Number_Seth_or_Digits 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::AccuracyMethod = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::AccuracyMethod = $b_Number_Seth_or_Digits.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
