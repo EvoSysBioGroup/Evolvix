@@ -523,7 +523,7 @@ function Run_CMake() {
 #COMMENT_INTERNAL_REP
 
 
-: <<'#COMMENT_PARSER'
+#: <<'#COMMENT_PARSER'
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
  	cd "${EVOLVIX_BUILD_LIB_DIR}/Parser"
