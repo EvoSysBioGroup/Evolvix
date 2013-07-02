@@ -619,8 +619,8 @@ message Field_TimeSeries_Amount_Details {
 		
 		optional    ErrorTolerance_Source   Accuracy_Source = 23 ; //
 		optional    int32          AccuracyMethod           = 24 [ default = 0 ]; //
-		optional    int32          Accuracy                 = 25 [ default = 0 ]; //
-        optional    int32          Accuracy_2               = 26 [ default = 0 ]; //
+		optional    double          Accuracy                 = 25 [ default = 0 ]; //
+        optional    double          Accuracy_2               = 26 [ default = 0 ]; //
 		
         ///////////// Reporting Intervalls /////////////
         // Help constructing phase diagrams, Fourier analyses etc, where regular intervalls are needed.

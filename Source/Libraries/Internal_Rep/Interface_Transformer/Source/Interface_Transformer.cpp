@@ -138,41 +138,29 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA_For_Action(A
 
 
 void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
-    /*
-    for (size_t Current_Action; Current_Action < Internal_Rep_ptr->action_size(); )
-    EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
-    =
-    Internal_Rep_ptr->
-    action(Action_ID_vpar)->
-    specific()->
-    does()->
-    parttransformation_exponentialwaitingtime_forward();
-    
-    
-    EPB::Field_Part_Population* Part_Action_ptr
-    =
-    Internal_Rep_ptr->
-    mutable_part(Part_Name_To_ID_Map[Part_Name_rpar])->
-    mutable_specific()->
-    mutable_does()->
-    mutable_population();
-    
-    EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action* Change_Action_ptr;
-    
-    Change_Action_ptr = Part_Action_ptr->add_amount_change_rate_causedby_action_compiled();
-    
-    Change_Action_ptr->mutable_action_causing_change()->set_current_id(Action_ID_vpar);
-    Change_Action_ptr->set_change_sign(Sign_vpar);
-    Change_Action_ptr->set_change_size(Amount_vpar);
-    Change_Action_ptr->add_change_consumed(Part_Name_rpar);
-    Change_Action_ptr->set_change_rate(Internal_Rep_ptr->
-                                       action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().rate_equation_input(0).
-                                       content_source().value_current());
-    */
+
+    for (size_t Current_Part = 0; Current_Part < Internal_Rep_ptr->part_size(); Current_Part++){
+
+        EPB::Field_Part_Population* Part_Action_ptr
+        =
+        Internal_Rep_ptr->
+        mutable_part(Current_Part)->
+        mutable_specific()->
+        mutable_does()->
+        mutable_population();
+        
+        for (size_t i = 0; i < Part_Action_ptr->amount_change_rate_causedby_action_compiled_size(); i++){
+            
+            Action_ID Act_ID = Part_Action_ptr->amount_change_rate_causedby_action_compiled(i).action_causing_change().current_id();
+            std::string rate = Internal_Rep_ptr->action(Act_ID).specific().does().parttransformation_exponentialwaitingtime_forward().rate_equation_input(0).content_source().value_current();
+            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled(i)->set_change_rate(rate);
+        }
+        Construct_muParser_Expressions_DAE_For_Part(Current_Part);
+    }
 }
 
 void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Part_ID Part_ID_vpar) {
-    /*
+    
     std::stringstream Expression;
     Expression << "- " << Internal_Rep_ptr->part(Part_ID_vpar).general().is().identity().item_id().memo_id() << "d ";
     
@@ -190,22 +178,33 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Par
         EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action Change_Action_ptr
         = Part_ptr->amount_change_rate_causedby_action_compiled(Current_Action);
         
+        if(Change_Action_ptr.change_sign() >= 0){
+         Expression <<  "+";
+        }
         Expression << Change_Action_ptr.change_sign() << "*";
-        Expression << Change_Action_ptr.action_rate() << "(";
+        Expression << Change_Action_ptr.change_rate() << "(";
    
-        Change_Action_ptr.action_causing_change().current_id();
-        
+        for(size_t i = 0; i < Change_Action_ptr.change_consumed_size(); i++) {
+            Expression << Change_Action_ptr.change_consumed(i);
+            
+            if(i+1 != Change_Action_ptr.change_consumed_size()){
+                Expression << "*";
+            }
+        }
         Expression << ")";
         if( Change_Action_ptr.change_size() > 1) {
             Expression << "^" << Change_Action_ptr.change_size() << " ";
         }
-        
-        Internal_Rep_ptr->
-        mutable_action(Action_ID_vpar)->
-        mutable_specific()->
-        mutable_does()->
-        mutable_parttransformation_exponentialwaitingtime_forward()->
-        set_action_specific_rate_equation_instantiated_muparser(Expression.str());
     }
-     */
+    
+    Internal_Rep_ptr->
+    mutable_part(Part_ID_vpar)->
+    mutable_specific()->
+    mutable_does()->
+    mutable_population()->
+    set_part_amount_change_rate_total_compiled_muparser_dae(Expression.str());
 }
+
+
+
+
