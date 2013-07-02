@@ -515,7 +515,7 @@ function Run_CMake() {
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "$EVOLVIX_BUILD_ERROR_LOG"; }
 #COMMENT_DAE_IDAS
 
-#: <<'#COMMENT_INTERNAL_REP'
+: <<'#COMMENT_INTERNAL_REP'
     #Run CMake for Interface_For_Input
   	printf "%b" "\nRunning CMake for Internal_Rep...\n"
   	cd "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep" 2>> "${EVOLVIX_BUILD_ERROR_LOG}"
@@ -527,7 +527,7 @@ function Run_CMake() {
  	#Run CMake for Evolvix_Parser
  	printf "%b" "\nRunning CMake for Evolvix_Parser...\n"
  	cd "${EVOLVIX_BUILD_LIB_DIR}/Parser"
- 	cmake -G "${Generator_Name}" -D CMAKE_BUILD_TYPE="${Build_Type}" "${EVOLVIX_SOURCE_LIB_DIR}/Parser" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+ 	cmake -G "${Generator_Name}" -D CMAKE_BUILD_TYPE="${Build_Type}" "${EVOLVIX_SOURCE_LIB_DIR}/Parser/Tests" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_PARSER
 
 : <<'#COMMENT_TSM'
@@ -537,8 +537,7 @@ function Run_CMake() {
   	cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
 #COMMENT_TSM
 
-
-#: <<'#COMMENT_WORKER'
+: <<'#COMMENT_WORKER'
      #Run CMake for Worker
      printf "%b" "\nRunning CMake for Worker...\n"
      mkdir "${EVOLVIX_BUILD_WORKERS_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Worker build directory ${EVOLVIX_BUILD_WORKERS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
@@ -547,13 +546,17 @@ function Run_CMake() {
 #COMMENT_WORKER
 
 
-: <<'#COMMENT_COORDINATOR'
+#: <<'#COMMENT_COORDINATOR'
      #Run CMake for Coordinator
     printf "%b" "\nRunning CMake for Coordinator...\n"
     mkdir -p "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator build directory ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
     cd "${EVOLVIX_BUILD_COORDINATOR_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to cd into ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" "${EVOLVIX_SOURCE_DIR}/Coordinator/Source" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "CMake did not run properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; }
+
+    # Move over the files necessary to run tests
     cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/"
+    cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/Plot_Data.sh" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/"
+    cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/Run_Multiple_Simulations.sh" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/"
 #COMMENT_COORDINATOR
 
 	Print_Section_Divider

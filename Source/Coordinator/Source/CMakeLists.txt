@@ -66,6 +66,8 @@ add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Tool/Lex_Cast" "${CMAK
 set ( Evolvix_Coordinator_Sources 
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Types.hpp"
 	"$ENV{EVOLVIX_ROOT_DIR}/Source/Coordinator/Source/Main.cpp"
+	"$ENV{EVOLVIX_ROOT_DIR}/Source/Coordinator/Source/Run_Multiple_Simulations.sh"
+	"$ENV{EVOLVIX_ROOT_DIR}/Source/Coordinator/Source/Plot_Data.sh"
 )
 
 
@@ -79,9 +81,9 @@ add_executable( Coordinator ${Evolvix_Coordinator_Sources})
 target_link_libraries (
 		Coordinator
 		Evolvix_Parser_Library
-	        Interface_Input_Lib
-    	        Interface_Output_Lib
-	        Evolvix_Protobuf_Lib
+	    Interface_Input_Lib
+        Interface_Output_Lib
+	    Evolvix_Protobuf_Lib
 		Lex_Cast_Lib
 		"${PROTOBUF_LIB_DIR}/libprotobuf.a"
 		"${PROTOBUF_LIB_DIR}/libprotoc.a"

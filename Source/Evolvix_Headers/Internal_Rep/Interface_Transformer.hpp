@@ -39,8 +39,8 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Internal_Rep_Interface_Input_hpp
-#define Internal_Rep_Interface_Input_hpp
+#ifndef Internal_Rep_Interface_Transformer_hpp
+#define Internal_Rep_Interface_Transformer_hpp
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
 #include <sstream>
@@ -63,6 +63,7 @@ namespace Internal_Rep {
         ///  @param     Quest* which points to a protocol buffer representation of a Quest
         ///
         Interface_Transformer(Protobuf::Quest* const);
+
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Constructs the expressions for muParser in a format for stochastic simulation algorithms.

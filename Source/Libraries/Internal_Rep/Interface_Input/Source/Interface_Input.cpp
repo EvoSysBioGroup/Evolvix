@@ -149,9 +149,9 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
 void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const Evolvix::Action_ID Action_ID_vpar,
                                                    const std::string& Part_Name_rpar,
-                                                   const double Sign_vpar,
-                                                   const double Amount_vpar,
-                                                   const double Amount_For_Propensity_vpar,
+                                                   const std::string& Sign_vpar,
+                                                   const std::string& Amount_vpar,
+                                                   const std::string& Amount_For_Propensity_vpar,
                                                    const std::string& Interaction_rpar)
 {
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
@@ -169,15 +169,15 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_consumed();
         Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
-        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
-        Part_Affected_ptr->set_change_sign(Sign_vpar);
+        Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+        Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
     }
     else if(Interaction_rpar == "Produced") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
         Part_Affected_ptr = Transformation_ptr->add_part_produced();
         Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
-        Part_Affected_ptr->set_part_amount_change_size_static(Amount_vpar);
-        Part_Affected_ptr->set_change_sign(Sign_vpar);
+        Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+        Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
     }
     else if(Interaction_rpar == "Modifying") {
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying* Part_Modifying_ptr;
@@ -292,6 +292,23 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     ->mutable_specific()->mutable_is()
     ->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
     
+}
+
+void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID Sim_ID_vpar, const int64 Number_Of_Runs_vpar) {
+    EPB::Field_Simulation_Details_SSA_SDM *SSA_SDM_Protobuf = new  EPB::Field_Simulation_Details_SSA_SDM;
+    Internal_Rep_ptr->mutable_simulation(Sim_ID_vpar)->mutable_specific()->mutable_is()->set_simulation_type("SSA_SDM");
+    
+    Internal_Rep_ptr->
+    mutable_simulation(Sim_ID_vpar)->
+    mutable_specific()->
+    mutable_is()->
+    set_allocated_details_ssa_sdm(SSA_SDM_Protobuf);
+    
+    Internal_Rep_ptr->
+    mutable_simulation(Sim_ID_vpar)->
+    mutable_specific()->
+    mutable_does()->
+    set_number_of_runs(Number_Of_Runs_vpar);
 }
 
 void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(

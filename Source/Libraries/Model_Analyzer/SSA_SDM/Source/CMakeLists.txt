@@ -24,17 +24,20 @@ add_library(SSA_SDM_Lib STATIC
     ${SSA_SDM_Headers}  
     ${SSA_SDM_CPP_Files})
 
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 
-find_package(Protobuf REQUIRED)
-include_directories("${PROTOBUF_INCLUDE_DIR}")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
+include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf")
 
 find_package(Boost REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
 
+find_package(Protobuf)
+include_directories("${PROTOBUF_INCLUDE_DIR}")
+
 find_package(muParser REQUIRED)
 include_directories(${MUPARSER_INCLUDE_DIR})
 
-target_link_libraries(SSA_SDM_Lib ${MUPARSER_LIBRARY})
+target_link_libraries(SSA_SDM_Lib 
+                      ${MUPARSER_LIB}
+                      ${PROTOBUF_LIB})
 

@@ -52,8 +52,12 @@ EMA::SSA_SDM::~SSA_SDM() {}
 void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rpar) {
     /// \todo Set the RNG from outside the SSA_SDM simulator
     RNG = Random_Number_Generator();
-    RNG.Seed(0);
+    std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
     
+    //read a 32 byte block
+    int Block;
+    Dev_Random.read((char*)&Block, sizeof(int));
+    RNG.Seed(Block);
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
@@ -91,12 +95,17 @@ void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface_Output& Inte
 
 void EMA::SSA_SDM::Initialize_Affected_Parts(const Internal_Rep::Interface_Output& Interface_rpar) {
     for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
-        std::vector<Part_ID> Affected_Parts = Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(Action_it->Get_ID());
+        std::vector<Part_ID> Affected_Parts_Internal_Rep = Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(Action_it->Get_ID());
+        std::vector<Part_ID> Current_Parts_Added;
         
-        for(std::vector<Part_ID>::const_iterator Part_ID_it = Affected_Parts.begin(); Part_ID_it != Affected_Parts.end(); ++Part_ID_it) {
-            Part* Affected_Part_ptr = &Parts[*Part_ID_it];
-            double Stoichiometry = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(Action_it->Get_ID(), *Part_ID_it);
-            Action_it->Add_Affected_Part(std::pair<Part*, double>(Affected_Part_ptr, Stoichiometry));
+        for(std::vector<Part_ID>::const_iterator Part_ID_it = Affected_Parts_Internal_Rep.begin(); Part_ID_it != Affected_Parts_Internal_Rep.end(); ++Part_ID_it) {
+            //Check if the Part was already added to Affected_Parts
+            if(std::find(Current_Parts_Added.begin(), Current_Parts_Added.end(), *Part_ID_it) == Current_Parts_Added.end()) {
+                Current_Parts_Added.push_back(*Part_ID_it);
+                Part* Affected_Part_ptr = &Parts[*Part_ID_it];
+                double Net_Change = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(Action_it->Get_ID(), *Part_ID_it);
+                if(Net_Change != 0) Action_it->Add_Affected_Part(std::pair<Part*, double>(Affected_Part_ptr, Net_Change));
+            }
         }
     }
 }
@@ -172,6 +181,8 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Part_ID>& Parts_rp
 }
 
 void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
+    TSM_rpar.Model_ref = this;
+    
     /// \todo Find a better way to handle Total_Propensity's floating point errors.
     double Threshold = .0000001; //need to recalculate propensity if the propensity is near 0
     
