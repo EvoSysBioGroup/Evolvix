@@ -531,9 +531,9 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
         				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name ,							//  we could also give the Part_ID since we have it here...
-    0.0  ,    // TODO string				// $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
-	0.0 , 	  // TODO string				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
-	1.0 , 		  // TODO string			$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+    "0.0"  ,    // TODO string				// $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
+	"0.0" , 	  // TODO string				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
+	"1.0" , 		  // TODO string			$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  ,
 						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
@@ -626,9 +626,9 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
         				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
-    1.0,    // TODO string				// $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
-	1.0, 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
-	1.0, 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+    "1.0",    // TODO string				// $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
+	"1.0", 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
+	"1.0", 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role  ,
 						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
@@ -722,9 +722,9 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
         				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
-    -1.0,    // TODO string				// $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
-	-1.0, 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
-	1.0, 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+    "-1.0",    // TODO string				// $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  ,					//  increase or decrease in amount by this action?
+	"-1.0", 	  // TODO string				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  ,			//  change of Amount; TODO: resolve if this includes the sign or not?
+	"1.0", 		  // TODO string			$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  	,		//  For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role  ,
 						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
