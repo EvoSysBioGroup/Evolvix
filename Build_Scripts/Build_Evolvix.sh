@@ -555,8 +555,11 @@ function Run_CMake() {
 
     # Move over the files necessary to run tests
     cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/ANTLR/e.txt" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/"
-    cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/Plot_Data.sh" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/"
     cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/Run_Multiple_Simulations.sh" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/"
+    mkdir "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/scripts"
+    cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/scripts/TS_RScript.R" "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/scripts"
+    cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/scripts/Run_and_Plot.sh"  "${EVOLVIX_BUILD_COORDINATOR_DIR}/bin/Debug/scripts"
+
 #COMMENT_COORDINATOR
 
 	Print_Section_Divider

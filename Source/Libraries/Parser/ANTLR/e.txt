@@ -3,38 +3,40 @@
 Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
 
 
-Initial Amount of Foxes         = 40
-Initial Amount of Rabbits       = 150
+Initial Amount of Foxes = 40
+Initial Amount of Rabbits = 150.3
 
 
-
-Simulate         deterministically  until 100  ["days"]
-Simulate 5 times stochastically     until 100  ["days"]
+        
+Simulate    
+Simulate 5 times stochastically    
+Simulate  deterministically
+   
 
 
  
 Action    Rabbits_Breeding        {Does { Transform { 
  
-   1  Rabbits    ----[ Rate =  65  ]-> 2 Rabbits
+   1.0  Rabbits    ----[ Rate =  65  ]-> 2.0  Rabbits
 
 }}}
  
  
 Action    Foxes_Breeding        {Does { Transform { 
  
-   1 Foxes   + 1  Rabbits  ----[ Rate = 0.092  ]-> 2 Foxes
+   1.0  Foxes   + 1.0   Rabbits  ----[ Rate = 0.092  ]-> 2.0  Foxes
 
 }}}
  
 Action    Foxes_Dying        {Does {Transform { 
  
-   1  Foxes  ----[ Rate = 0.05  ]-> 0 Foxes
+   1.0   Foxes  ----[ Rate = 0.05  ]-> 0.0  Foxes
 
 }}}
  
 Action    Foxes_Playing_With_Food        {Does {Transform { 
  
-   1  Rabbit + 1 Foxes  ----[   Rate = 0.016  ]-> 0 Rabbit
+   1.0   Rabbit + 1 Foxes  ----[   Rate = 0.016  ]-> 0.0  Rabbit
 
 }}}
  
@@ -47,7 +49,7 @@ TimeSeries MyTS { Does {
         Ignore values below     10   ["Foxes"] 
         Ignore values above     200  ["Foxes"] 
         
-        Report changes exceeding  0.0001    [ 1 ] 
+        Report changes exceeding  0.0001    [ Relative ]       // Option: are: "Relative" "Absolute" "ErrorOfMagnitude"
    //   Report one value every    1         ["days"] 
 
 } }
@@ -59,7 +61,18 @@ TimeSeries MyTS { Does {
         Ignore values below     10   ["Foxes"] 
         Ignore values above     200  ["Foxes"] 
         
-        Report changes exceeding  0.0001    [ 1 ] 
+        Report changes exceeding  0.0001    [ Relative  ] 
     //  Report one value every    1         ["days"] 
 
 } }
+
+
+
+
+
+Simulate        deterministically  until 100  ["days"]  
+                with {
+                relative tolerance = 0.0004  
+                initial stepsize   = 0.04}
+
+        

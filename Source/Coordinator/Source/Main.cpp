@@ -154,7 +154,11 @@ int main(int argc, char* argv[]) {
 ////
     Evolvix::Parser myParser;
 
-    EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+    // Parses the actual file input
+    //EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+    
+    // Runs the demo model
+    EPB::Quest* Internal_Rep_ptr = myParser.Create_Predator_Prey_Internal_Rep();
 
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
@@ -170,7 +174,7 @@ int main(int argc, char* argv[]) {
 
 
     Evolvix::Internal_Rep::Interface_Output Quest_Read(Internal_Rep_ptr);
-//    Evolvix::Internal_Rep::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+    Evolvix::Internal_Rep::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
     
 
     // For now we're just running all the transformers without checking if it's necessary.
@@ -179,9 +183,10 @@ int main(int argc, char* argv[]) {
     // and easy analyzer expansion later, so it's not worth writing the code to iterate twice here.  (It
     // should be in the interface anyway...)
 
-//    Quest_Transform.Construct_muParser_Expressions_SSA();
+    Quest_Transform.Construct_muParser_Expressions_SSA();
 //    Quest_Transform.Construct_DAE_Equations();
 
+    std::cout << Internal_Rep_ptr->DebugString();
 
 
 ////
@@ -196,11 +201,10 @@ int main(int argc, char* argv[]) {
     char Time_Stamp[80];
     strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
     
-    std::string Formatted_Protobuf_Filename(Quest_File_Path.string());
-    Formatted_Protobuf_Filename.append(Time_Stamp);
-    Formatted_Protobuf_Filename.append(".epb");
+    std::stringstream Formatted_Protobuf_Filename;
+    Formatted_Protobuf_Filename << Quest_File_Path.string() << Time_Stamp << ".epb";
 
-    std::fstream output(Formatted_Protobuf_Filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
 
     if(!Internal_Rep_ptr->SerializeToOstream(&output)){
         std::cerr << "Error in the coordinator: Failed to write protobuf file to disk" << std::endl;
@@ -208,36 +212,42 @@ int main(int argc, char* argv[]) {
     }
 
     output.close();
-    
+
+    std::stringstream run_cmd;
+    run_cmd << "./scripts/Run_and_Plot.sh " << Formatted_Protobuf_Filename.str();
+
+    std::system(run_cmd.str().c_str());
 
 
-
+/*
+    Evolvix::uint64 Simulation_Count = 0;
 
     for (Evolvix::Task_ID Current_Task_ID = 0; Current_Task_ID < Quest_Read.Get_EIR__Task__ID_Maximal(); Current_Task_ID++)
     {
-        if ( !Quest_Read.Get_EIR__Task__Exists( Current_Task_ID ))//{throw exception}
+        if ( !Quest_Read.Get_EIR__Task__Exists( Current_Task_ID )){}//{throw exception}
         for (Evolvix::Simulation_ID Current_Simulation_ID = 0; Current_Simulation_ID < Quest_Read.Get_EIR__Simulation__ID_Maximal(); Current_Simulation_ID++)
         {
             Quest_Read.Set_EIR__Task__Task_ID(Current_Task_ID); // This currently does nothing, maybe some day it will...
             switch(Quest_Read.Get_EIR__Simulation__Type(Current_Simulation_ID)){
             
                 case 0:
-                    if(!Quest_Read.Get_EIR__Simulation__DAE_IDAS_Dense__Exists())//{throw exception}
+                    if(!Quest_Read.Get_EIR__Simulation__DAE_IDAS_Dense__Exists()){}//{throw exception}
                         //  if condor, write submit code
                         //  if local, use std::system(xargs)
                         //  std::system(Test_Script_Path.c_str());
-                    ;
+                        Simulation_Count++; // = Simulation_Count + num_sims_run
+                        break;
                 case 1:
-                    if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists(Current_Task_ID))//{throw exception}
+                    if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists(Current_Task_ID)){}//{throw exception}
                         //  if condor, write submit code
                         std::system(Test_Script_Path.c_str());
-                ;
-                    
+                        Simulation_Count++; // = Simulation_Count + num_sims_run
+                        break;
             }
         }
     }
 
-
+*/
 
 
 
@@ -246,7 +256,7 @@ int main(int argc, char* argv[]) {
 //   Print debug_string
 ////
 
-    std::cout << Internal_Rep_ptr->DebugString();
+//    std::cout << Internal_Rep_ptr->DebugString();
 
 
 

@@ -48,15 +48,12 @@
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
 
-namespace EP = Evolvix::Parser;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
 BOOST_AUTO_TEST_CASE(SSA_SDM_Predator_Prey) {
-    EPB::Quest* Internal_Rep_ptr = new EPB::Quest();
-
     //setup the model
-    EP::Parser MyParser(Internal_Rep_ptr);
-    MyParser.Create_Predator_Prey_Internal_Rep();
+    Evolvix::Parser MyParser;
+    EPB::Quest* Internal_Rep_ptr = MyParser.Create_Predator_Prey_Internal_Rep();
     
     EIR::Interface_Output Interface_Out(Internal_Rep_ptr);
     EIR::Interface_Transformer Transformer(Internal_Rep_ptr);
