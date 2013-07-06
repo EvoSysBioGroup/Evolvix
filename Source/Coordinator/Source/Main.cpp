@@ -187,7 +187,7 @@ int main(int argc, char* argv[]) {
     // should be in the interface anyway...)
 
     Quest_Transform.Construct_muParser_Expressions_SSA();
-//    Quest_Transform.Construct_DAE_Equations();
+    Quest_Transform.Construct_muParser_Expressions_DAE();
 
     std::cout << Internal_Rep_ptr->DebugString();
 

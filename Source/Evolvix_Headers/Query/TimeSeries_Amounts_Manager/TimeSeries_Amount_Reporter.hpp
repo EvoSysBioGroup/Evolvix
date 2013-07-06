@@ -277,10 +277,10 @@ namespace Evolvix {
         inline void TS_Report_Observation(double ReportTime_vpar, double ReportAmount_vpar);
         
         /** 
-         @details This function determines if the Amounts should be reported according to the Delta the user specified. Returns true if the Amount should be reported and false if not.
+         @details This function determines if the Amounts should be reported according to the Delta (Accuracy specified by the User) the user specified. Returns true if the Amount should be reported and false if not.
          @sa TimeSeries_NoLimits_Reporter::Report_Amount()
          */
-        inline bool Within_Delta(); 
+        inline bool CurrentTimeStepIsInteresting(); 
     };
 
     /** 

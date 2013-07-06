@@ -86,7 +86,7 @@ inline void EQ::TimeSeries_NoLimits_Reporter::Update_Interval() {
 
 void EQ::TimeSeries_NoLimits_Reporter::Report_Amount(const double& Time_Global_Current_rpar) {
     PartAmount_Current = TSM_ref->Get_Part_Amount(Part_ID);
-    if(Within_Delta()){   
+    if(CurrentTimeStepIsInteresting() == true){
     TS_Report_Observation(Time_Global_Current_rpar, PartAmount_Current);
     PartAmount_LastTimeStep = PartAmount_Current;
     }    
@@ -101,26 +101,35 @@ inline void EQ::TimeSeries_NoLimits_Reporter::TS_Report_Observation(double Repor
     TSM_ref->Print_Result(TS_ID, ReportTime, ReportAmount);
 }
 
-inline bool EQ::TimeSeries_NoLimits_Reporter::Within_Delta(){
+inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(){
     switch(Delta_type){
 
         case 0: //RELATIVE
+            if(PartAmount_Current == 0 && PartAmount_LastTimeStep == 0){
+                return false;
+            }
             if(PartAmount_LastTimeStep == 0 || Delta_Amount <= fabs(PartAmount_LastTimeStep - PartAmount_Current)/fabs(PartAmount_LastTimeStep)){
-               return true;
+                return true;
             } else {
-                return false;}
+                return false;
+            }
             break;        
         case 1:// ABSOLUTE
             if(Delta_Amount <= fabs (fabs (PartAmount_LastTimeStep)- fabs (PartAmount_Current))){
                 return true;
             } else {
-               return false;}
+               return false;
+            }
             break;
         case 2:// EOM
-              if(PartAmount_Current/PartAmount_LastTimeStep <= 0 || Delta_Amount <= log (PartAmount_Current/PartAmount_LastTimeStep)){
+            if(PartAmount_Current == 0 && PartAmount_LastTimeStep == 0){
+                return false;
+            }
+            if(PartAmount_LastTimeStep == 0 || PartAmount_Current/PartAmount_LastTimeStep <= 0 || Delta_Amount <= fabs(log10(PartAmount_Current/PartAmount_LastTimeStep))){
                   return true;
-              } else {
-                  return false;}
+            } else {
+                  return false;
+            }
             break;
         default:
             return false;
