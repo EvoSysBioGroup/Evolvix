@@ -1,0 +1,61 @@
+
+
+Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
+
+
+Initial Amount of Foxes = 50
+Initial Amount of Rabbits = 500 
+
+
+        
+Simulate stochastically    until 1000
+
+ 
+Action    Rabbits_Breeding        {Does { Transform { 
+ 
+   1.0  Rabbits    ----[ Rate =  0.5  ]-> 2.0  Rabbits
+
+}}} 
+ 
+ 
+Action    Foxes_Breeding        {Does { Transform { 
+ 
+   1.0  Foxes   + 1.0   Rabbits  ----[ Rate = 0.0002  ]-> 2.0  Foxes
+
+}}}
+ 
+Action    Foxes_Dying        {Does {Transform { 
+ 
+   1.0   Foxes  ----[ Rate = 0.1  ]-> 0.0  Foxes
+
+}}}
+ 
+Action    Foxes_Playing_With_Food        {Does {Transform { 
+ 
+   1.0   Rabbits + 1.0 Foxes  ----[   Rate = 0.0098  ]-> 1.0  Foxes
+
+}}}
+ 
+ 
+ 
+TimeSeries MyTS { Does {
+        Record Separately the Amount of Part        Foxes 
+        From                    0    ["days"] 
+        Until                   1000  ["days"] 
+        
+        Report changes exceeding  0.1   [ Relative ]       // Option: are: "Relative" "Absolute" "ErrorOfMagnitude"
+   //   Report one value every    1         ["days"] 
+
+} }
+ 
+TimeSeries MyTS { Does {
+        Record Separately the Amount of Part        Rabbits 
+        From                    0    ["days"] 
+        Until                   1000  ["days"] 
+        
+        Report changes exceeding  0.1    [ Relative ] 
+    //  Report one value every    1         ["days"] 
+
+} }
+
+        
