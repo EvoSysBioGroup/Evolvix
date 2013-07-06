@@ -362,7 +362,10 @@ c_Action_Statement
 		
 		
 		) // end of sections
-		
+		// | 	 // TODO: DEBUG: This code does not currently work!
+		// simplifying shortcut alternative: simple list of parts that are transformed by this action
+		// ( i_Action_Does_Transform_Parts  ws*)  
+
  
     	CURLY_BRACKET_CLOSE
 		
@@ -1094,10 +1097,16 @@ b_Equation  				:	STRING_QUOTED		;
 			} 
 		// Branch to the various sections in order for now:
 		( // start of sections
+		(
+				( KS_IS ws* '{' ws* s_TimeSeries_Is_Section ws* '}' ws*)?
+			|	( KS_HAS ws* '{' ws* s_TimeSeries_Has_Section ws* '}' ws*)?
+			|	( KS_DOES ws* '{' ws* s_TimeSeries_Does_Section ws* '}' ws*)?
+		)
+		// | 	 // TODO: DEBUG: This code does not currently work!
+		// |   ( i_TimeSeries_Does_Field_TimeSeries_Amount_Details ws*)?  
 		
-			( KS_IS ws* '{' ws* s_TimeSeries_Is_Section ws* '}' ws*)?
-		|	( KS_HAS ws* '{' ws* s_TimeSeries_Has_Section ws* '}' ws*)?
-		|	( KS_DOES ws* '{' ws* s_TimeSeries_Does_Section ws* '}' ws*)?
+		
+
 		
 		
 		) // end of sections
@@ -1360,9 +1369,9 @@ i_Part_Initialize_Amount
 		std::cout << "\n*** Rule initialization complete for:   i_Part_Initialize_Amount \n";
  	}
 	:	( 	KI_INITIAL ws+ 'Amount' ws+ 
-			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
-			 '=' ws+ b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
-			SPACE_TAB* LINE_ENDING 			// expect line ending for this statement
+			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
+			 '=' ws* b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
+			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
  			
  			
@@ -1447,9 +1456,8 @@ i_Simulate_Easy_Start
 			'from'  ws+ b_Simulation_Time_Start ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
 		(	( 'to' | 'until')  ws+ b_Simulation_Time_Stop ws* (	  b_Units?  )?	
-				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   }  // Don't do this here: $i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
-					// expect line ending for this statement
-	 			{   //Export parsing results here   // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
+				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
+	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		)?
 		( ws* 'with'  ws* '{'  ws*  
@@ -1481,25 +1489,26 @@ i_Simulate_Easy_Start
                 
                 
 				// 3. Add Stochastic repeats if necessary
+				if ( $i_Simulate_Easy_Start::Simulation_SubCagetory == "SSA_SDM") {
+	        		Quest_Input->Set_EIR__Simulation__SSA_SDM_Details  (	
+	        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
+	                  1 // TODO later, once interface is changed to string... $i_Simulate_Easy_Start::Simulation_Repeats    	 	 // how many stochastic repeats are scheduled
+	                ) ; 
+				}
 				
-        		Quest_Input->Set_EIR__Simulation__SSA_SDM_Details  (	
-        			
-        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
-                    5 // TODO Put in the String....  $i_Simulate_Easy_Start::Simulation_Repeats    	 // Forced global end of simulation (even if TimeSeries would record longer). 
-                ) ; 
+				
+				// 4. Add DAE Details if necessary				
+				if ( $i_Simulate_Easy_Start::Simulation_SubCagetory == "DAE_IDAS_Dense") {
+	        		 Quest_Input->Set_EIR__Simulation__DAE_IDAS_Details  (	// TODO rename to DAE_IDAS_dense
+	        			
+	        			 $i_Simulate_Easy_Start::Current_Simulation_ID  ,     // Provide context by pointing to Simulation Item
+	                     $i_Simulate_Easy_Start::Relative_Tolerance    ,	 	 // Default tolerance for the solver
+	                     $i_Simulate_Easy_Start::Initial_Stepsize     	 	 // Initial stepsize for the solver
+	                  ) ; 
+				}
+				
+				
                 
-                // ToDo:  Wrap this in logic so it doesn't clobber SSA_SDM every time.
-				// 4. Add DAE Details if necessary
-				// std::vector<std::string>  muEquations_Outdated_Parameter ;
-        		 Quest_Input->Set_EIR__Simulation__DAE_IDAS_Details  (	// TODO rename to DAE_IDAS_dense
-        			
-        			 $i_Simulate_Easy_Start::Current_Simulation_ID  ,     // Provide context by pointing to Simulation Item
-                     $i_Simulate_Easy_Start::Relative_Tolerance    ,	 	 // Default tolerance for the solver
-                     $i_Simulate_Easy_Start::Initial_Stepsize     	 	 // Initial stepsize for the solver
-                  ) ; 
-				
-
- 	 			
 	 			
 	 			
 	 			

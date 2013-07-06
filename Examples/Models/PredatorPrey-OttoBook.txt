@@ -2,60 +2,67 @@
 
 Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
 
+// For the Equations and parameter values of this model, see
+// Otto & Day "A Biologists Guide to Mathematical Modeling in Ecology and Evolution", p. 76 (eq3.18) and p141 (fig 4.17, parameters)
 
-Initial Amount of Foxes = 50
-Initial Amount of Rabbits = 500 
+
+Initial Amount of Foxes     = 40      // vary from 25 (extreme cycles) ... to 50 (expected flat line) to 100 (other extreme)
+Initial Amount of Rabbits   = 500 
 
 
         
-Simulate stochastically    until 1000
+    Simulate 1 times stochastically     until 1000
+ // Simulate deterministically          until 1000   // with {  relative tolerance = 0.00000001;  initial stepsize = 0.001; }
 
  
-Action    Rabbits_Breeding        {Does { Transform { 
+Action    Rabbits_Breeding          { Does { Transform { 
  
    1.0  Rabbits    ----[ Rate =  0.5  ]-> 2.0  Rabbits
 
 }}} 
  
  
-Action    Foxes_Breeding        {Does { Transform { 
+Action    Foxes_Breeding            { Does { Transform { 
  
    1.0  Foxes   + 1.0   Rabbits  ----[ Rate = 0.0002  ]-> 2.0  Foxes
 
 }}}
  
-Action    Foxes_Dying        {Does {Transform { 
+Action    Foxes_Dying               { Does { Transform { 
  
    1.0   Foxes  ----[ Rate = 0.1  ]-> 0.0  Foxes
 
 }}}
  
-Action    Foxes_Playing_With_Food        {Does {Transform { 
+Action    Foxes_Playing_With_Food   { Does { Transform { 
  
    1.0   Rabbits + 1.0 Foxes  ----[   Rate = 0.0098  ]-> 1.0  Foxes
 
 }}}
  
- 
- 
-TimeSeries MyTS { Does {
-        Record Separately the Amount of Part        Foxes 
-        From                    0    ["days"] 
-        Until                   1000  ["days"] 
-        
-        Report changes exceeding  0.1   [ Relative ]       // Option: are: "Relative" "Absolute" "ErrorOfMagnitude"
-   //   Report one value every    1         ["days"] 
 
-} }
+ 
+TimeSeries MyTS {  Does {
+        Record Separately the Amount of Part        Foxes 
+        From                    0    ["years"] 
+        Until                   1000  ["years"] 
+        Ignore values below     0
+        Ignore values above     3000
+         
+        Report changes exceeding  3   [ Absolute ]       // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        //  Report one value every    1  ["years"] 
+
+}}
  
 TimeSeries MyTS { Does {
         Record Separately the Amount of Part        Rabbits 
-        From                    0    ["days"] 
-        Until                   1000  ["days"] 
-        
-        Report changes exceeding  0.1    [ Relative ] 
-    //  Report one value every    1         ["days"] 
+        From                    0    ["years"] 
+        Until                   1000  ["years"] 
+        Ignore values below     0
+        Ignore values above     3000
+         
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        //  Report one value every    1  ["years"] 
 
-} }
+}}
 
-        
