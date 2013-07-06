@@ -279,9 +279,9 @@ const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__Affe
         Affected_Parts.push_back(ID);
     }
     
-    Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed_size();
+    Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed(i).part_id().current_id();
+        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced(i).part_id().current_id();
         Affected_Parts.push_back(ID);
     }
 
