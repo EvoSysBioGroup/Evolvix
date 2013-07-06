@@ -145,8 +145,7 @@ namespace Internal_Rep {
         void Set_EIR__Simulation__DAE_IDAS_Details(
              const Simulation_ID&   Sim_ID,
              const std::string&     Relative_Tolerance,
-             const std::string&     InitialStepsize,
-             const std::vector<std::string>& muEquations);
+             const std::string&     InitialStepsize);
         
         void Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID, const Evolvix::int64);
         
@@ -160,11 +159,8 @@ namespace Internal_Rep {
              const std::string& Init_Value);
         
 
-        std::vector<std::string> check_rabbits;
-        std::vector<std::string> check_foxes;
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
-       
         boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
 
         

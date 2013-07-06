@@ -198,37 +198,16 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     mutable_does()->
     mutable_population();
     
-    EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action* Change_Action_ptr;
-    
-    Change_Action_ptr = Part_Action_ptr->add_amount_change_rate_causedby_action_compiled();
-    
-    Change_Action_ptr->mutable_action_causing_change()->set_current_id(Action_ID_vpar);
-    Change_Action_ptr->set_change_sign(to_double(Sign_vpar));
-    Change_Action_ptr->set_change_size(to_double(Amount_vpar));
-    Change_Action_ptr->add_change_consumed(Internal_Rep_ptr->
-                                           part(Part_Name_To_ID_Map[Part_Name_rpar]).
-                                           general().
-                                           is().
-                                           identity().
-                                           item_id().
-                                           memo_id());
-
-    if(Part_Name_To_ID_Map[Part_Name_rpar] == 0) {
-        check_rabbits.push_back(Internal_Rep_ptr->
-                                part(Part_Name_To_ID_Map[Part_Name_rpar]).
-                                general().
-                                is().
-                                identity().
-                                item_id().
-                                memo_id());
-    } else {
-        check_foxes.push_back(Internal_Rep_ptr->
-                                part(Part_Name_To_ID_Map[Part_Name_rpar]).
-                                general().
-                                is().
-                                identity().
-                                item_id().
-                                memo_id());
+    bool repeated = false;
+    for (int i = 0; i < Part_Action_ptr->amount_change_rate_causedby_action_compiled_size(); i++){
+        if (Part_Action_ptr->amount_change_rate_causedby_action_compiled(i).action_causing_change().current_id() == Action_ID_vpar) {
+            repeated = true;
+        }
+    }
+    if(!repeated){
+        EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action* Change_Action_ptr;
+        Change_Action_ptr = Part_Action_ptr->add_amount_change_rate_causedby_action_compiled();
+        Change_Action_ptr->mutable_action_causing_change()->set_current_id(Action_ID_vpar);
     }
     
 }
@@ -295,8 +274,7 @@ void EIR::Interface_Input::Set_EIR__Simulation__Time(
 void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
                         const Simulation_ID& Sim_ID,
                         const std::string& Relative_Tolerance,
-                        const std::string& InitialStepsize,
-                        const std::vector<std::string>& muEquations)
+                        const std::string& InitialStepsize)
 {
     
     EPB::Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new  EPB::Field_Simulation_Details_DAE_IDAS_dense;
@@ -305,8 +283,6 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     
     DAE_IDAS_ProtoBuf->set_initialstepsize(to_double(InitialStepsize));
     DAE_IDAS_ProtoBuf->set_relativetolerance(to_double(Relative_Tolerance));
-    for (int i = 0; i < muEquations.size(); i++){DAE_IDAS_ProtoBuf->add_dae_equation_muparserstring(muEquations[i].c_str());}
-    
     Internal_Rep_ptr->mutable_simulation(Sim_ID)
     ->mutable_specific()->mutable_is()
     ->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
