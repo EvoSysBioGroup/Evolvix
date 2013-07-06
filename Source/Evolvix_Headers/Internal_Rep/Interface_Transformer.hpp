@@ -81,12 +81,11 @@ namespace Internal_Rep {
         ///  @brief     Constructs the muParser_Expressions for DAE_IDAS_Dense
         ///
         void Construct_muParser_Expressions_DAE();
+        void Construct_law_Expressions_DAE(Action_ID);
         
-        
-        void Construct_muParser_Expressions_DAE_For_Part(Part_ID);
+        void Construct_muParser_Expressions_DAE_For_Part(Part_ID&, Interface_Output&);
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
-        
                 
     };
 }}

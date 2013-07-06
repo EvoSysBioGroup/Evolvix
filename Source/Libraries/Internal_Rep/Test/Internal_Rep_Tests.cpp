@@ -140,81 +140,10 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_String) {
     
     Interface_In.Get_Part_ID(NamespaceID, "Rabbits", UserIndex, SubCatName, SubCatID);
     Interface_In.Get_Part_ID(NamespaceID, "Foxes", UserIndex, SubCatName, SubCatID);
-    
-    Change_A = "1";
-    Sign_A = "1";
-        
-    ActionID = Interface_In.Get_Action_ID(NamespaceID, "RabbitsBreeding", UserIndex, SubCatName, SubCatID);
-    std::string Rate = ".65";
-    Interface_In.Add_Rate(Rate,
-                          ActionID,
-                          NamespaceID,
-                          "myRate",
-                          UserIndex,
-                          SubCatName,
-                          SubCatID);
-    
-    
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
 
     
-    Change_A = "1";
-    Sign_A = "-1";
-    Change_B = "1";
-    Sign_B = "1";
-    
-    ActionID = Interface_In.Get_Action_ID(NamespaceID, "FoxesBreeding", UserIndex, SubCatName, SubCatID);
-    Rate = "0.092";
-    Interface_In.Add_Rate(Rate,
-                          ActionID,
-                          NamespaceID,
-                          "myRate",
-                          UserIndex,
-                          SubCatName,
-                          SubCatID);
-    
-    
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Consumed");
-    
-    Change_B = "1";
-    Sign_B = "-1";
-    
-    ActionID = Interface_In.Get_Action_ID(NamespaceID, "FoxesDying", UserIndex, SubCatName, SubCatID);
-    Rate = "0.492";
-    Interface_In.Add_Rate(Rate,
-                          ActionID,
-                          NamespaceID,
-                          "myRate",
-                          UserIndex,
-                          SubCatName,
-                          SubCatID);
-    
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Consumed");
-    
-    Change_A = "1";
-    Sign_A = "-1";
-    Change_B = "1";
-    Sign_B = "1";
-    
-    ActionID = Interface_In.Get_Action_ID(NamespaceID, "RabbitsGettingEaten", UserIndex, SubCatName, SubCatID);
-    Rate = "0.153";
-    Interface_In.Add_Rate(Rate,
-                          ActionID,
-                          NamespaceID,
-                          "myRate",
-                          UserIndex,
-                          SubCatName,
-                          SubCatID);
-    
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Consumed");
-    
-    EIR::Interface_Transformer Transformer(&Internal_Rep);
-    Transformer.Construct_muParser_Expressions_SSA();
    // BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Action__PropensityFunction_MuParserString(ActionID), "5*nCr(Part_0,2)*Part_1");
 }
-
 
 BOOST_AUTO_TEST_CASE(Construct_muParser_DAE) {
     Evolvix::Action_ID ActionID;
@@ -226,9 +155,6 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_DAE) {
     Interface_In.Get_Part_ID(NamespaceID, "Rabbits", UserIndex, SubCatName, SubCatID);
     Interface_In.Get_Part_ID(NamespaceID, "Foxes", UserIndex, SubCatName, SubCatID);
     
-    Change_A = "1";
-    Sign_A = "1";
-    
     ActionID = Interface_In.Get_Action_ID(NamespaceID, "RabbitsBreeding", UserIndex, SubCatName, SubCatID);
     std::string Rate = "0.65";
     Interface_In.Add_Rate(Rate,
@@ -238,15 +164,15 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_DAE) {
                           UserIndex,
                           SubCatName,
                           SubCatID);
-    
-    
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
-    
-    
     Change_A = "1";
     Sign_A = "-1";
-    Change_B = "1";
-    Sign_B = "1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    Change_A = "2";
+    Sign_A = "1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Produced");
+    
+    
+    
     
     ActionID = Interface_In.Get_Action_ID(NamespaceID, "FoxesBreeding", UserIndex, SubCatName, SubCatID);
     Rate = "0.06";
@@ -257,12 +183,19 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_DAE) {
                           UserIndex,
                           SubCatName,
                           SubCatID);
-    
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
-    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Consumed");
-    
     Change_B = "1";
     Sign_B = "-1";
+    Change_A = "1";
+    Sign_A = "-1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Consumed");
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    
+    Change_B = "2";
+    Sign_B = "1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Produced");
+    
+    
+    
     
     ActionID = Interface_In.Get_Action_ID(NamespaceID, "FoxesDying", UserIndex, SubCatName, SubCatID);
     Rate = "0.32";
@@ -273,13 +206,12 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_DAE) {
                           UserIndex,
                           SubCatName,
                           SubCatID);
-    
+    Change_B = "1";
+    Sign_B = "-1";
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Consumed");
     
-    Change_A = "1";
-    Sign_A = "-1";
-    Change_B = "1";
-    Sign_B = "1";
+    
+    
     
     ActionID = Interface_In.Get_Action_ID(NamespaceID, "RabbitsGettingEaten", UserIndex, SubCatName, SubCatID);
     Rate = "0.10";
@@ -290,25 +222,140 @@ BOOST_AUTO_TEST_CASE(Construct_muParser_DAE) {
                           UserIndex,
                           SubCatName,
                           SubCatID);
-    
+    Change_A = "1";
+    Sign_A = "-1";
+    Change_B = "1";
+    Sign_B = "-1";
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Rabbits", Sign_A, Change_A, AmountForPropensity, "Consumed");
     Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Consumed");
+    Change_B = "1";
+    Sign_B = "1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "Foxes", Sign_B, Change_B, AmountForPropensity, "Produced");
     
     
     EIR::Interface_Transformer Transformer(&Internal_Rep);
     Transformer.Construct_muParser_Expressions_DAE();
     std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(0) << std::endl;
     std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(1) << std::endl;
-
-    for (int i = 0; i < 2; i++){
-        for (int j = 0; j < Interface_In.check[i].size(); j++){
-            std::cout << Interface_In.check[i][j];
-        }
-        std::cout << std::endl;
-    }
     
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(0), "- Part_0d + 0.65(Part_0) - 0.10(Part_0*Part_1)");
-    BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(1), "- Part_1d + 0.06(Part_0*Part_1) - 0.32(Part_1");
+    //BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(0), "");
+    //BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(1), "");
+    
+}
+
+BOOST_AUTO_TEST_CASE(Construct_muParser_DAE_RabbitsandFoxes) {
+    Evolvix::Action_ID ActionID;
+    std::string Change_A;
+    std::string Sign_A;
+    
+    Interface_In.Get_Part_ID(NamespaceID, "A", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "B", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "C", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "D", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "E", UserIndex, SubCatName, SubCatID);
+    Interface_In.Get_Part_ID(NamespaceID, "F", UserIndex, SubCatName, SubCatID);
+    
+    ActionID = Interface_In.Get_Action_ID(NamespaceID, "Hetero1", UserIndex, SubCatName, SubCatID);
+    std::string Rate = "k1";
+    Interface_In.Add_Rate(Rate,
+                          ActionID,
+                          NamespaceID,
+                          "myRate",
+                          UserIndex,
+                          SubCatName,
+                          SubCatID);
+    Change_A = "+1";
+    Sign_A = "-1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    
+    Change_A = "+1";
+    Sign_A = "-1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    
+    Change_A = "+2";
+    Sign_A = "+1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_A, Change_A, AmountForPropensity, "Produced");
+    
+    
+    
+    ActionID = Interface_In.Get_Action_ID(NamespaceID, "Hetero2", UserIndex, SubCatName, SubCatID);
+    Rate = "k2";
+    Interface_In.Add_Rate(Rate,
+                          ActionID,
+                          NamespaceID,
+                          "myRate",
+                          UserIndex,
+                          SubCatName,
+                          SubCatID);
+
+    
+    Change_A = "+1";
+    Sign_A = "-1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "A", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    
+    Change_A = "+1";
+    Sign_A = "-1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    
+    Change_A = "+1";
+    Sign_A = "1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "D", Sign_A, Change_A, AmountForPropensity, "Produced");
+    
+    
+    
+    ActionID = Interface_In.Get_Action_ID(NamespaceID, "Unary", UserIndex, SubCatName, SubCatID);
+    Rate = "k3";
+    Interface_In.Add_Rate(Rate,
+                          ActionID,
+                          NamespaceID,
+                          "myRate",
+                          UserIndex,
+                          SubCatName,
+                          SubCatID);
+    Change_A = "+1";
+    Sign_A = "-1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "C", Sign_A, Change_A, AmountForPropensity, "Consumed");
+    
+    Change_A = "+1";
+    Sign_A = "1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "E", Sign_A, Change_A, AmountForPropensity, "Produced");
+    
+    Change_A = "+1";
+    Sign_A = "+1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "F", Sign_A, Change_A, AmountForPropensity, "Produced");
+    
+    
+    ActionID = Interface_In.Get_Action_ID(NamespaceID, "Homeo", UserIndex, SubCatName, SubCatID);
+    Rate = "k4";
+    Interface_In.Add_Rate(Rate,
+                          ActionID,
+                          NamespaceID,
+                          "myRate",
+                          UserIndex,
+                          SubCatName,
+                          SubCatID);
+    Change_A = "+2";
+    Sign_A = "-1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "F", Sign_A, Change_A, AmountForPropensity, "Consumed");
+
+
+    Change_A = "+1";
+    Sign_A = "+1";
+    Interface_In.Add_Part_Transformation(NamespaceID, ActionID, "B", Sign_A, Change_A, AmountForPropensity, "Produced");
+    
+    
+    EIR::Interface_Transformer Transformer(&Internal_Rep);
+    Transformer.Construct_muParser_Expressions_DAE();
+    std::cout << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(0) << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(1) << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(2) << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(3) << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(4) << std::endl;
+    std::cout << Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(5) << std::endl;
+    
+    //BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(0), "");
+    //BOOST_CHECK_EQUAL(Interface_Out.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(1), "");
 
 }
 

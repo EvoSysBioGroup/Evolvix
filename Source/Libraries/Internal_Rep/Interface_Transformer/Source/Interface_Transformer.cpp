@@ -52,6 +52,7 @@ EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep
 //   This should probably be called something more like ::Construct_Action_Propensity_Expressions()
 void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA() {
     size_t Max_Index = Internal_Rep_ptr->action_size();
+    
     for(size_t i = 0; i < Max_Index; i++) {
         Construct_muParser_Expressions_SSA_For_Action(i);
     }
@@ -136,11 +137,86 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA_For_Action(A
     }
 }
 
+void EIR::Interface_Transformer::Construct_law_Expressions_DAE(Action_ID Action_ID_vpar) {
+    
+    size_t Max_Index
+    =
+    Internal_Rep_ptr->
+    action(Action_ID_vpar).
+    specific().
+    does().
+    parttransformation_exponentialwaitingtime_forward().
+    part_consumed_size();
+    
+    std::string Rate
+    =
+    Internal_Rep_ptr->
+    action(Action_ID_vpar).
+    specific().
+    does().
+    parttransformation_exponentialwaitingtime_forward().
+    rate_equation_input(0).
+    content_source().
+    value_current();
+    
+    std::stringstream Expression;
+    Expression << Rate;
+    for(size_t i = 0; i < Max_Index; i++) {
+        const Part_ID ID
+        =
+        Internal_Rep_ptr->
+        action(Action_ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        part_consumed(i).
+        part_id().
+        current_id();
+        
+        const std::string Memo_ID
+        =
+        Internal_Rep_ptr->
+        part(ID).
+        general().
+        is().
+        identity().
+        item_id().
+        memo_id();
+        
+        const double Amount_Used
+        =
+        Internal_Rep_ptr->
+        action(Action_ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        part_consumed(i).
+        part_amount_change_size_static();
+        
+        if(Amount_Used > 1) {
+            Expression << "(" << Memo_ID << "^" << Amount_Used << ")";
+        } else {
+            Expression << "*" << Memo_ID;
+        }
+        
+        Internal_Rep_ptr->
+        mutable_action(Action_ID_vpar)->
+        mutable_specific()->
+        mutable_does()->
+        mutable_parttransformation_exponentialwaitingtime_forward()->
+        set_action_specific_rate_equation_instantiated_muparser(Expression.str());
+    }
+}
 
 void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
-
-    for (size_t Current_Part = 0; Current_Part < Internal_Rep_ptr->part_size(); Current_Part++){
-
+    Interface_Output Interface_Out (Internal_Rep_ptr);
+    for (size_t Actions=0; Actions < Interface_Out.Get_EIR__Action__ID_Maximal();Actions++){
+        Construct_law_Expressions_DAE(Actions);
+    }
+    for (size_t Current_Part = 0; Current_Part < Interface_Out.Get_EIR__Part__ID_Maximal(); Current_Part++) {
+        
+        
+        
         EPB::Field_Part_Population* Part_Action_ptr
         =
         Internal_Rep_ptr->
@@ -149,20 +225,34 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
         mutable_does()->
         mutable_population();
         
-        for (size_t i = 0; i < Part_Action_ptr->amount_change_rate_causedby_action_compiled_size(); i++){
+        std::vector<Evolvix::Action_ID> Actions;
+        Actions = Interface_Out.Get_EIR__Part__Actions_Causing_Change(Current_Part);
+        
+        for (size_t i = 0; i < Actions.size(); i++){
+            double NetChange = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(Actions[i],Current_Part);
+            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled(i)->set_net_change(NetChange);
             
-            Action_ID Act_ID = Part_Action_ptr->amount_change_rate_causedby_action_compiled(i).action_causing_change().current_id();
-            std::string rate = Internal_Rep_ptr->action(Act_ID).specific().does().parttransformation_exponentialwaitingtime_forward().rate_equation_input(0).content_source().value_current();
-            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled(i)->set_change_rate(rate);
+            std::stringstream Rate;
+            
+            Rate << Internal_Rep_ptr->
+            action(Actions[i]).
+            specific().
+            does().
+            parttransformation_exponentialwaitingtime_forward().
+            action_specific_rate_equation_instantiated_muparser();
+            
+            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled(i)->set_change_rate(Rate.str());
         }
-        Construct_muParser_Expressions_DAE_For_Part(Current_Part);
+        Construct_muParser_Expressions_DAE_For_Part(Current_Part, Interface_Out);
     }
+    
 }
 
-void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Part_ID Part_ID_vpar) {
+void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Part_ID& Part_ID_vpar, Interface_Output& Interface_Out) {
     
     std::stringstream Expression;
-    Expression << "- " << Internal_Rep_ptr->part(Part_ID_vpar).general().is().identity().item_id().memo_id() << "d ";
+    
+    Expression << "-" << Interface_Out.Get_EIR__Part__Memo_ID(Part_ID_vpar) << "d";
     
     EPB::Field_Part_Population* Part_ptr
     =
@@ -172,29 +262,21 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Par
     mutable_does()->
     mutable_population();
     
-    
     for(size_t Current_Action = 0; Current_Action < Part_ptr->amount_change_rate_causedby_action_compiled_size(); Current_Action++) {
 
         EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action Change_Action_ptr
         = Part_ptr->amount_change_rate_causedby_action_compiled(Current_Action);
         
-        if(Change_Action_ptr.change_sign() >= 0){
-         Expression <<  "+";
-        } else {
-         Expression <<  "-"; 
-        }
-        Expression << Change_Action_ptr.change_rate() << "(";
-   
-        for(size_t i = 0; i < Change_Action_ptr.change_consumed_size(); i++) {
-            Expression << Change_Action_ptr.change_consumed(i);
-            
-            if(i+1 != Change_Action_ptr.change_consumed_size()){
-                Expression << "*";
+        if(Change_Action_ptr.net_change() != 0){
+            if(Change_Action_ptr.net_change() > 0){
+                Expression << " +";
+            } else {
+                Expression << " -";
             }
-        }
-        Expression << ")";
-        if( Change_Action_ptr.change_size() > 1) {
-            Expression << "^" << Change_Action_ptr.change_size() << " ";
+            if(fabs(Change_Action_ptr.net_change()) != 1){
+            Expression << fabs(Change_Action_ptr.net_change()) << "*";
+            }
+            Expression << Change_Action_ptr.change_rate();
         }
     }
     

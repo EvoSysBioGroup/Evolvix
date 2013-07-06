@@ -119,8 +119,7 @@ namespace Evolvix {
             const bool           Get_EIR__Part__Exists( Part_ID ) const;
             const std::string    Get_EIR__Part__Memo_ID ( Part_ID ) const;  // throws an exception if access out of bounds.
             const double         Get_EIR__Part__Amount_Initial ( Part_ID ) const;  // throws an exception if access out of bounds.
-            ////////////////..........Iratxo, you will have a lot to say about what to name these variables in detail......
-            ////////////////..........Kurt, you will have a lot to say about what to name these variables in detail......
+            const std::vector<Evolvix::Action_ID> Get_EIR__Part__Actions_Causing_Change(Part_ID) const;
             ////////////////////////////////////////////////////////////////////////////////
 
                 
@@ -137,6 +136,7 @@ namespace Evolvix {
             const Item_ID       Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal () const;
             const bool          Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists (Item_ID) const;
             const std::string   Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString (Item_ID) const;  // throws an exception if access out of bounds.
+
             ////////////////////////////////////////////////////////////////////////////////     
             
                 
@@ -177,7 +177,10 @@ namespace Evolvix {
             const bool                      Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
             const Item_ID                   Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;
             const double                    Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID, Part_ID ) const;
-            ////////////////////////////////////////////////////////////////////////////////  
+            const std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Consumed( Action_ID) const;
+            const std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Produced( Action_ID) const;
+            
+            ////////////////////////////////////////////////////////////////////////////////
             
             /////////// add those at some later date....
             //    

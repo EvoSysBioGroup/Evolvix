@@ -95,6 +95,8 @@ const double EIR::Interface_Output::Get_EIR__Time__Simulation_Stop () const{
     return Internal_Rep_ptr->simulation(Current_Simulation).specific().does().time_stop();
 }
 
+
+
 const std::string EIR::Interface_Output::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().userindex().value_current();
 }
@@ -104,15 +106,9 @@ const std::string EIR::Interface_Output::Get_EIR__Part__User_Name(Item_ID ID_vpa
 const Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Part__ID_Maximal ( ) const{
     return Internal_Rep_ptr->part_size();
 }
-const bool EIR::Interface_Output::Get_EIR__Part__Exists (Part_ID ID_vpar ) const{
+const bool EIR::Interface_Output::Get_EIR__Part__Exists(Part_ID ID_vpar ) const{
     return
-    Internal_Rep_ptr->
-    part(ID_vpar).
-    general().
-    is().
-    identity().
-    item_id().
-    current_id() == ID_vpar;
+    Internal_Rep_ptr->part(ID_vpar).general().is().identity().item_id().current_id() == ID_vpar;
 }
 const std::string EIR::Interface_Output::Get_EIR__Part__Memo_ID ( Part_ID ID_vpar ) const{
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().item_id().memo_id();
@@ -121,14 +117,7 @@ const std::vector<std::string> EIR::Interface_Output::Get_EIR__Part_Memo_IDs() c
     std::vector<std::string> Memo_IDs;
     size_t Max_Index = Internal_Rep_ptr->part_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        std::string Memo_ID =
-        Internal_Rep_ptr->
-        part(i).
-        general().
-        is().
-        identity().
-        item_id().
-        memo_id();
+        std::string Memo_ID =Internal_Rep_ptr->part(i).general().is().identity().item_id().memo_id();
         
         Memo_IDs.push_back(Memo_ID);
     }
@@ -136,6 +125,16 @@ const std::vector<std::string> EIR::Interface_Output::Get_EIR__Part_Memo_IDs() c
 }
 const double EIR::Interface_Output::Get_EIR__Part__Amount_Initial ( Part_ID ID_vpar ) const{
     return Internal_Rep_ptr->part(ID_vpar).specific().does().population().amount_initial_population();
+}
+const std::vector<Evolvix::Action_ID> EIR::Interface_Output::Get_EIR__Part__Actions_Causing_Change( Part_ID ID_vpar ) const {
+    std::vector<Evolvix::Action_ID> Actions_Causing_Change;
+    size_t Max_Index = Internal_Rep_ptr->part(ID_vpar).specific().does().population().amount_change_rate_causedby_action_compiled_size();
+   
+    for (size_t i=0; i < Max_Index; i++){
+        Actions_Causing_Change.push_back( Internal_Rep_ptr->part(ID_vpar).specific().does().population().amount_change_rate_causedby_action_compiled(i).action_causing_change().current_id());
+    }
+    
+    return Actions_Causing_Change;
 }
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -272,7 +271,7 @@ const std::string EIR::Interface_Output::Get_EIR__Action__PropensityFunction_MuP
 }
 const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__ID(Action_ID Action_ID_vpar) const{
     std::vector<Part_ID> Affected_Parts;
-    
+
     //add the parts_consumed
     size_t Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed_size();
     for(size_t i = 0; i < Max_Index; i++) {
@@ -280,15 +279,41 @@ const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__Affe
         Affected_Parts.push_back(ID);
     }
     
-    //add the parts_produced
-    Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced_size();
+    Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed_size();
     for(size_t i = 0; i < Max_Index; i++) {
-        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_produced(i).part_id().current_id();
+        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed(i).part_id().current_id();
         Affected_Parts.push_back(ID);
     }
 
     return Affected_Parts;
 }
+
+const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__Parts_Consumed(Action_ID Action_ID_vpar) const{
+    std::vector<Part_ID> Consumed_Parts;
+    
+    //add the parts_consumed
+    size_t Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed_size();
+    for(size_t i = 0; i < Max_Index; i++) {
+        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed(i).part_id().current_id();
+        Consumed_Parts.push_back(ID);
+    }
+        
+    return Consumed_Parts;
+}
+
+const std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__Parts_Produced(Action_ID Action_ID_vpar) const{
+    std::vector<Part_ID> Produced_Parts;
+    
+    //add the parts_produced
+    size_t Max_Index = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed_size();
+    for(size_t i = 0; i < Max_Index; i++) {
+        Part_ID ID = Internal_Rep_ptr->action(Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().part_consumed(i).part_id().current_id();
+        Produced_Parts.push_back(ID);
+    }
+    
+    return Produced_Parts;
+}
+
 const bool EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__Exists( Action_ID Action_ID_vpar) const{
      return true;
 }

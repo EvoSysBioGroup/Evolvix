@@ -197,10 +197,9 @@ message Field_Part_Population {
         optional Item_ID_Core     Action_Causing_Change             = 1 ;       // which action causes this change: give a reference       
         optional Item_ID_Core     Rate_Equation_Type_Causing_Change = 2 ;       // which Type of Rate Equation causes this change: give a reference (e.g. differentiate Mass action from Michaelis menten ...)
             
-        optional double      Change_Sign                            = 3 ; // direction of change: -1 = consuming; +1 = producing;
+        optional double      Net_Change                             = 3 ;
         optional string      Change_Rate                            = 4 ;
-        repeated string      Change_Consumed                        = 5 ;
-        optional double      Change_Size                                            = 6 ;
+        
         optional string      Change_Action_Rate_Equation_Fragement_MuParser         = 7 ;
         optional string      Change_Action_Rate_Equation_Fragement_LatexSpeaking    = 8 ;
         optional string      Change_Action_Rate_Equation_Fragement_LatexShort       = 9 ;
