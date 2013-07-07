@@ -1,5 +1,18 @@
 grammar Evolvix_Language_Definition_ANTLR ;
 
+// TODO:
+	
+	// 1. Get Line positions etc out of ANTLR; It already works for Lexer Tokens; but we need this for (i) key words, and (ii) parser rules...
+	  	// http://stackoverflow.com/questions/8344264/how-to-get-line-number-in-antlr3-tree-parser-init-action		
+  		// CommonTree ahead = (CommonTree)input.LT(1);   int line = ahead.getToken().getLine();
+  		// int line  = getTreeNodeStream().getTreeAdaptor().getToken( $b_UserName_UIUN.start ).getLine() ;
+				
+				//		std::cout  << "    UserName LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
+				//   	Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+
+
+
+
 options
 {
     language = Cpp;
@@ -283,14 +296,42 @@ c_Quest_Statement
 		// LL: There are difficulties with separating UserIndex from numbers... so I will not do UserIndices right now. 
 		// (   b_UserIndex ws+  )   	{  std::cout << "    UserIndex = "  <<$b_UserIndex.text  << std::endl; }
 	
-		(   b_UserName ws+  )  	// the following works: DEBUG   {  std::cout << "    UserName = "  <<$b_UserName.text  << std::endl; }
+		//(   b_UserName ws+  )  	// the following works: DEBUG   {  std::cout << "    UserName = "  <<$b_UserName.text  << std::endl; }
+		
+		
+		
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
+			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
+			// TODO: In the Code below: Adjust the base class (here      c_Quest_Statement    ) to its rightful identity...
+			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_Quest_Statement::UserIndex = $b_UserIndex_UIUN.text; 
+					$c_Quest_Statement::UserName = $b_UserName_UIUN.text; 
+					//DEBUG
+					std::cout  << "    UserIndex = "  << $c_Quest_Statement::UserIndex  << "   UserName = "  << $c_Quest_Statement::UserName << std::endl   ;
+				}
+			 )
+			 |
+			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_Quest_Statement::UserIndex = $b_UserIndex_UNUI.text; 
+					$c_Quest_Statement::UserName = $b_UserName_UNUI.text; 
+					//DEBUG
+					std::cout  << "    UserName = "  << $c_Quest_Statement::UserName    << "   UserIndex = "  << $c_Quest_Statement::UserIndex << std::endl   ;
+				}
+			 )   |   ( )       // Nothing is a valid option too.
+		)  	 // End of reading in UserIndex and UserName 
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		
+		
 		
 		 CURLY_BRACKET_OPEN   ws+
 		
 		
  			{     
 			// 	$c_Quest_Statement::UserIndex = $b_UserIndex.text; 
-				$c_Quest_Statement::UserName = $b_UserName.text; 
+			//	$c_Quest_Statement::UserName = $b_UserName.text; 
 				
 				// DEBUG:
 				std::cout << "    Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
@@ -331,11 +372,36 @@ c_Action_Statement
 	
 		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
 	
-		(   b_UserName ws+  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		// (   b_UserName ws+  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
+			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
+			// TODO: In the Code below: Adjust the base class (here      c_Action_Statement    ) to its rightful identity...
+			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_Action_Statement::UserIndex = $b_UserIndex_UIUN.text; 
+					$c_Action_Statement::UserName = $b_UserName_UIUN.text; 
+					//DEBUG
+					std::cout  << "    UserIndex = "  << $c_Action_Statement::UserIndex  << "   UserName = "  << $c_Action_Statement::UserName << std::endl   ;
+				}
+			 )
+			 |
+			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_Action_Statement::UserIndex = $b_UserIndex_UNUI.text; 
+					$c_Action_Statement::UserName = $b_UserName_UNUI.text; 
+					//DEBUG
+					std::cout  << "    UserName = "  << $c_Action_Statement::UserName    << "   UserIndex = "  << $c_Action_Statement::UserIndex << std::endl   ;
+				}
+			 )   |   ( )       // Nothing is a valid option too.
+		)  	 // End of reading in UserIndex and UserName 
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		
 		
 		 CURLY_BRACKET_OPEN   ws*
  			{   // 	$c_Action_Statement::UserIndex = $b_UserIndex.text; 
-					$c_Action_Statement::UserName = $b_UserName.text; 
+				//	$c_Action_Statement::UserName = $b_UserName.text; 
 					
 					
 					
@@ -495,14 +561,14 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Modifying_Interaction \n";
 	}
 	:	
-		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
+		b_Number_Unsigned   ws+ IDENTIFIER ws*
 //		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')// ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
-//	 			if (b_Integer.tree != NULL) {  // TODO figure this out
-		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
-		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
+//	 			if (b_Integer_Unsigned.tree != NULL) {  // TODO figure this out
+		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 //	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $STRING_QUOTED.text; 
 
@@ -590,14 +656,14 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Producing_Part \n";
 	}
 	:	
-		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
+		b_Number_Unsigned   ws+ IDENTIFIER ws*
 //		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}') // ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
-//	 			if (b_Integer.tree != NULL) {  // TODO figure this out
-		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
-		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
+//	 			if (b_Integer_Unsigned.tree != NULL) {  // TODO figure this out
+		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 //	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $STRING_QUOTED.text; 
 
@@ -686,14 +752,14 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Consuming_Part \n";
 	}
 	:	
-		b_Number_Seth_or_Digits   ws+ IDENTIFIER ws*
+		b_Number_Unsigned   ws+ IDENTIFIER ws*
 //		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')  ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
-//	 			if (b_Integer.tree != NULL) {  // TODO figure this out
-		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Seth_or_Digits.text; 
-		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Seth_or_Digits.text; 
+//	 			if (b_Integer_Unsigned.tree != NULL) {  // TODO figure this out
+		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 //	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $STRING_QUOTED.text; 
 
@@ -780,7 +846,7 @@ i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
 	;
 
 d_ParameterRoleType_demanded_by_Rate :	IDENTIFIER ;
-d_ParameterValue_given_by_Action :	b_Number_Seth_or_Digits ; // STRING_QUOTED ;  /// b_Number_Unsigned
+d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // STRING_QUOTED ;  /// b_Number_Unsigned
 
  	
 i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward
@@ -815,8 +881,8 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
 		// DEBUG:   
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward \n";
 	}
-	:	b_Number_Seth_or_Digits // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // STRING_QUOTED
-	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Seth_or_Digits.text; 
+	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // STRING_QUOTED
+	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
 	 		
 	 		
 				
@@ -857,8 +923,8 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse
 		// DEBUG:  
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse \n";
 	}
-	:	b_Number_Seth_or_Digits // b_Float_Unsigned// b_Number_Unsigned
-	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Seth_or_Digits.text; 
+	:	b_Number_Unsigned // b_Float_Unsigned// b_Number_Unsigned
+	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Unsigned.text; 
 				// DEBUG:
 				std::cout << "    Reverse MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse  << std::endl; 
 			} 
@@ -889,13 +955,35 @@ c_Rate_Statement
 	
 		KC_RATE ws* 
 	
-		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
-	
-		(   b_UserName ws*  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		/// TODO: debug the following....
+		
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
+			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
+			// TODO: In the Code below: Adjust the base class (here      c_Rate_Statement    ) to its rightful identity...
+			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_Rate_Statement::UserIndex = $b_UserIndex_UIUN.text; 
+					$c_Rate_Statement::UserName = $b_UserName_UIUN.text; 
+					//DEBUG
+					std::cout  << "    UserIndex = "  << $c_Rate_Statement::UserIndex  << "   UserName = "  << $c_Rate_Statement::UserName << std::endl   ;
+				}
+			 )
+			 |
+			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_Rate_Statement::UserIndex = $b_UserIndex_UNUI.text; 
+					$c_Rate_Statement::UserName = $b_UserName_UNUI.text; 
+					//DEBUG
+					std::cout  << "    UserName = "  << $c_Rate_Statement::UserName    << "   UserIndex = "  << $c_Rate_Statement::UserIndex << std::endl   ;
+				}
+			 )   |   ( )       // Nothing is a valid option too.
+		)  	 // End of reading in UserIndex and UserName 
+		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
 		 CURLY_BRACKET_OPEN   ws*
  			{   // 	$c_Rate_Statement::UserIndex = $b_UserIndex.text; 
-					$c_Rate_Statement::UserName = $b_UserName.text; 
+				//	$c_Rate_Statement::UserName = $b_UserName.text; 
 				// DEBUG:
 				std::cout << "    Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 			} 
@@ -1070,12 +1158,33 @@ b_Equation  				:	STRING_QUOTED		;
 	}
 	:	
 		KC_TIMESERIES ws+ 
-		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
-		(   b_UserName ws+  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
+			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
+			// TODO: In the Code below: Adjust the base class (here      c_TimeSeries_Statement    ) to its rightful identity...
+			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UIUN.text; 
+					$c_TimeSeries_Statement::UserName = $b_UserName_UIUN.text; 
+					//DEBUG
+					std::cout  << "    UserIndex = "  << $c_TimeSeries_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl   ;
+				}
+			 )
+			 |
+			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
+				{
+					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UNUI.text; 
+					$c_TimeSeries_Statement::UserName = $b_UserName_UNUI.text; 
+					//DEBUG
+					std::cout  << "    UserName = "  << $c_TimeSeries_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << std::endl   ;
+				}
+			 )   |   ( )       // Nothing is a valid option too.
+		)  	 // End of reading in UserIndex and UserName 
+		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
 		CURLY_BRACKET_OPEN   ws*
  			{   // 	$c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
-					$c_TimeSeries_Statement::UserName = $b_UserName.text; 
+				//	$c_TimeSeries_Statement::UserName = $b_UserName.text; 
 					
 					
  			// Get a new timeseries from the Interface ... TODO redesign so we can access existing time series...
@@ -1239,43 +1348,43 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	
 		
 d_TimeSeries_Does_Start_Time
-	:	 b_Number_Seth_or_Digits 
+	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Start_Time = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::Start_Time = $b_Number_Unsigned.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl; 
 			}  
 	;	
 d_TimeSeries_Does_Stop_Time
-	:	 b_Number_Seth_or_Digits 
+	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Stop_Time = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::Stop_Time = $b_Number_Unsigned.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Lower_Limit
-	:	 b_Number_Seth_or_Digits 
+	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Lower_Limit = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::Lower_Limit = $b_Number_Unsigned.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Upper_Limit
-	:	 b_Number_Seth_or_Digits 
+	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Upper_Limit = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::Upper_Limit = $b_Number_Unsigned.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_AccuracyMethod
-	:	 IDENTIFIER // b_Number_Seth_or_Digits 
+	:	 IDENTIFIER // b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
 				// DEBUG: 
@@ -1284,27 +1393,27 @@ d_TimeSeries_Does_AccuracyMethod
 			}  
 	;
 d_TimeSeries_Does_Accuracy 
-	:	 b_Number_Seth_or_Digits 
+	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy  = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::Accuracy  = $b_Number_Unsigned.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_Accuracy2 
-	:	 b_Number_Seth_or_Digits 
+	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy2  = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::Accuracy2  = $b_Number_Unsigned.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy2    << std::endl; 
 			}  
 	;
 d_TimeSeries_Does_ReportingTime_Interval
-	:	 b_Number_Seth_or_Digits 
+	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::ReportingTime_Interval = $b_Number_Seth_or_Digits.text ;
+				$c_TimeSeries_Statement::ReportingTime_Interval = $b_Number_Unsigned.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl; 
@@ -1414,7 +1523,7 @@ i_Part_Initialize_Amount
 	 
 	 
  b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
- b_Part_Initialize_Amount_Amount  				:	b_Number_Seth_or_Digits ;
+ b_Part_Initialize_Amount_Amount  				:	b_Number_Unsigned ;
 		
 /////////////////////////////////  *** implicit *** Part_Initialize_Amount Statement End //////////////////////////////////////////
 
@@ -1445,7 +1554,7 @@ i_Simulate_Easy_Start
 	}
 	:	KI_SIMULATE ws+ 
 		(
-			( b_Integer ws+ 'times' ws+ { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer.text;  } )
+			( b_Integer_Unsigned ws+ 'times' ws+ { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  } )
 		)?
 		(
 			( 'deterministically' ws+ { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; } )
@@ -1527,10 +1636,10 @@ i_Simulate_Easy_Start
 	;
 		
 
- b_Simulation_Time_Start  :	b_Number_Seth_or_Digits ;
- b_Simulation_Time_Stop  :	b_Number_Seth_or_Digits ;
- b_Relative_Tolerance  :	b_Number_Seth_or_Digits ;
- b_Initial_Stepsize  :		b_Number_Seth_or_Digits ;
+ b_Simulation_Time_Start  :	b_Number_Unsigned ;
+ b_Simulation_Time_Stop  :	b_Number_Unsigned ;
+ b_Relative_Tolerance  :	b_Number_Unsigned ;
+ b_Initial_Stepsize  :		b_Number_Unsigned ;
  
 ///////////////////////////////// *** implicit *** Simulate_Easy_Start Statement End //////////////////////////////////////////
 
@@ -1574,12 +1683,32 @@ d_InfoBlock
 		// DEBUG:
 		std::cout << "\n*** Rule initialization complete for:   d_InfoBlock \n";
 	}
-	:	b_InfoBlockType	ws+							// obligatry
-		//( 	b_UserIndex ws+ )  
-		(	b_UserName  ws+ )?  // optional	
-		//	| b_UserName b_UserIndex?				// obligatory sequence for now ; else ANTLR throws errors
-		   
-		 ':'	ws+ b_OneLineSummary   						// obligatory
+	:	b_InfoBlockType	ws*							// obligatry
+	
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
+			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
+			// TODO: In the Code below: Adjust the base class (here      d_InfoBlock    ) to its rightful identity...
+			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
+				{
+					$d_InfoBlock::UserIndex = $b_UserIndex_UIUN.text; 
+					$d_InfoBlock::UserName = $b_UserName_UIUN.text; 
+					//DEBUG
+					std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
+				}
+			 )
+			 |
+			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
+				{
+					$d_InfoBlock::UserIndex = $b_UserIndex_UNUI.text; 
+					$d_InfoBlock::UserName = $b_UserName_UNUI.text; 
+					//DEBUG
+					std::cout  << "    UserName = "  << $d_InfoBlock::UserName    << "   UserIndex = "  << $d_InfoBlock::UserIndex << std::endl   ;
+				}
+			 )   |   ( )       // Nothing is a valid option too.
+		)  	 // End of reading in UserIndex and UserName 
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		 ':'	ws* b_OneLineSummary   						// obligatory
 		 
 		 
 		// b_AuthorLines?							// obligatory sequence for now ; else ANTLR throws errors
@@ -1587,9 +1716,8 @@ d_InfoBlock
 	//	 ( b_AuthorLine   )*	 							// optional
 		 
  			{     
-			// 	$d_InfoBlock::UserIndex = $b_UserIndex.text; 
 				$d_InfoBlock::InfoBlockType = $b_InfoBlockType.text; 
-				$d_InfoBlock::UserName = $b_UserName.text; 
+
 				$d_InfoBlock::OneLineSummary = $b_OneLineSummary.text; 
 		//		$d_InfoBlock::DetailsText = $b_DetailsText.text; 
 		//		$d_InfoBlock::AuthorLine = $b_AuthorLine.text; 
@@ -1622,14 +1750,15 @@ b_ResearcherID
 // 	 	| 	STRING_QUOTED   
 // 	 	| 	b_ReplaceStatement
 	;
+	
+	
 b_Date
-	:	  DIGITS '-' DIGITS '-' DIGITS  // TODO to make it more specific...//  	'0'..'9' '0'..'9' '0'..'9' '0'..'9'  '-' '0'..'9' '0'..'9'   '-' '0'..'9' '0'..'9'
-// 	 	 	STRING_QUOTED   
-// 	 	| 	b_ReplaceStatement
+	:	DATE 
 	;
+
 	
 b_Version
-	:	 ( 	'v' DIGITS 'r' DIGITS 'c' DIGITS  )  // v#r#c# (= version # release # change #)
+	:	 ( 	'v' DIGIT+ 'r' DIGIT+ 'c' DIGIT+  )  // v#r#c# (= version # release # change #)
 // 	 		b_UserIndex
 // 	 	| 	STRING_QUOTED   
 // 	 	| 	b_ReplaceStatement
@@ -1641,16 +1770,50 @@ b_Version
 
 ///////////////////////////////// General Basic Parser Rules for Basic Building Blocks  //////////////////////////////////////////
 
-
+/*
 b_UserIndex
 	:		DIGITS//  ( DIGITS | '.' )+ 
 			 
 	 	   //INTEGER ('0'..'9' | '.')*  )   // DIGIT*  // ( DOT | DIGIT)*
 	;
+	
+	*/
 b_UserName
 	:	IDENTIFIER 
+	   	{
+					std::cout  << "    UserName LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
+					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+		}
 	//| STRING_QUOTED
 	;
+
+b_UserName_UNUI  :	b_UserName ;
+b_UserName_UIUN  :	b_UserName ;
+
+b_UserIndex_UNUI  :	b_UserIndex ;
+b_UserIndex_UIUN  :	b_UserIndex ;
+
+	
+b_UserIndex
+	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+	|	USERINDEX_3LEVEL_OR_MORE
+	;
+	
+b_Number_Unsigned 
+	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL 
+	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+	|	UNSIGNED_FLOAT_WITH_EXPONENT
+	;
+	
+b_Integer_Unsigned
+	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+	;
+
+
+
+
+
 
 	
 // b_ReplaceStatement 	:	K_REPLACE 'by' ( IDENTIFIER |  STRING_QUOTED  ) ;	
@@ -1663,7 +1826,7 @@ ws	// Make all Whitespace and comments explicit...; Wherever WS is allowed, Comm
 	:	(LINE_ENDING | SPACE_TAB ) // | COMMENT )    
 	;
 	
-	
+	/*
 b_Integer
 	:	  DIGITS
 	; 
@@ -1690,6 +1853,8 @@ b_Float_Unsigned
     ;
 b_Exponent
 	:	('e'|'E') ('+'|'-')? DIGITS ;
+	
+	*/
 
 ////////////////////////////////////////////////////////////////////////////////////////
 /// Tokens for Keywords
@@ -1724,30 +1889,130 @@ K_INFOTYPE
 	;
 	
 
-
-
-
+ 
+ 
+ 
+ 
+ 
+ 
  
 
 IDENTIFIER  
-	:	 ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*   
+	:	 (LETTER | '_') ( LETTER | DIGIT |'_')*   
     ;
- //DIGITS		:  DIGIT+ 	;	
- DIGITS		:  DIGIT+ ; // ('0'..'9')+ 	;	
 
-NUMBER_SETH	:
-	DIGIT+('.'DIGIT+)?
+
+
+
+
+
+
+
+
+
+// DIGITS		:  DIGIT+ ; // ('0'..'9')+ 	;	
+
+// NUMBER_SETH	: 	DIGIT+('.'DIGIT+)?   ;
+
+
+
+UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+	:	DIGIT+
+	;
+	
+
+UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+	:	( DIGIT+ DOT DIGIT+ )   // 1.2 can be UserIndex or Float without exponent
+	|	(        DOT DIGIT+ )	// .05 is short for 0.05  // leading dot is allowed in UserIndex
 	;
 
-fragment DIGIT	:	
-	('0'..'9')
-;
+UNSIGNED_FLOAT_WITH_EXPONENT
+	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT
+	;
 
+
+USERINDEX_3LEVEL_OR_MORE
+	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL DOT ( DOT | DIGIT )*
+	;
+
+DATE
+	:	DIGIT DIGIT DIGIT DIGIT '-' DIGIT DIGIT '-' DIGIT DIGIT   // YYYY-MM-DD is easier to parse, internationally compatible and Y2.1K proof
+	;
+
+fragment DIGIT	 		: ('0'..'9')  ;
+fragment DOT	 		: '.'  ;
+fragment EXPONENT	 	: ('e'|'E') ('+'|'-')? DIGIT+ ;
+fragment LETTER	 		: ('a'..'z') | ('A'..'Z')  ;
+
+
+
+
+
+/*
+
+b_Date
+	:	  DIGITS '-' DIGITS '-' DIGITS  // TODO to make it more specific...//  	'0'..'9' '0'..'9' '0'..'9' '0'..'9'  '-' '0'..'9' '0'..'9'   '-' '0'..'9' '0'..'9'
+// 	 	 	STRING_QUOTED   
+// 	 	| 	b_ReplaceStatement
+
+
+	
+b_Integer
+	:	  DIGITS
+	; 
+
+// b_Integer_Unsigned :	('0'..'9')+ ;
+
+b_Number_Seth_or_Digits 
+	:	( NUMBER_SETH | DIGITS ) ;
+
+b_Integer_Signed :	('+'|'-') DIGITS
+    ;
+
+b_Number_Unsigned 
+ 	:	 b_Float_Unsigned |  b_Integer // b_Integer_UnsignedÊ'.'? b_Integer_Unsigned? b_Exponent?
+;
+b_Float_Signed
+	:	('+'|'-')? b_Float_Unsigned
+	;
+	
+b_Float_Unsigned
+    :   DIGITS '.' DIGITS b_Exponent?
+    |    '.' DIGITS b_Exponent?
+    |   DIGITS b_Exponent
+    ;
+b_Exponent
+	:	('e'|'E') ('+'|'-')? DIGITS ;
+
+
+
+*/
+
+// TODO: Mulit line nested comment....
 
 COMMENT
-    :   '//' ~('\n'|'\r')*  ( LINE_ENDING | EOF )				 {$channel=HIDDEN;} // '\r'? '\n' 				//
-    |   '/*' ( options {greedy=false;} : . )* '*/'   {$channel=HIDDEN;} 	// 
+:     (  '//' ~('\n'|'\r')*  ( LINE_ENDING | EOF )				 {$channel=HIDDEN;}  )
+		|
+		(  '/*' ( options {greedy=false;} : ( COMMENT .))* '*/'   {$channel=HIDDEN;} )
+		
+		;
+
+/*
+
+COMMENT
+	options { backtrack = true; }
+    :   
+       COMMENT_SINGLE_LINE
+    |  COMMENT_MULTI_LINE_NESTED
     ;
+COMMENT_SINGLE_LINE
+    :   '//' ~('\n'|'\r')*  ( LINE_ENDING | EOF )				 {$channel=HIDDEN;} // '\r'? '\n' 				//
+    ;
+    
+*/    
+//COMMENT_MULTI_LINE_NESTED
+ //   :    '/*' ( options {greedy=false;} : .)* '*/'   {$channel=HIDDEN;} 	//   ( COMMENT_MULTI_LINE_NESTED | .)
+//    ;
 
 
 LINE_ENDING  : ( '\r'? '\n' ) 
@@ -1766,8 +2031,27 @@ SPACE_TAB
 //     ;
 
 
-// digits :	('0'..'9') ;
-
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  
 
 // STRING_TRIPLE_QUOTE
@@ -1787,6 +2071,9 @@ STRING_QUOTED
     :  '"' ( ESC_SEQ | ~('\\'|'"') )* '"'
     ;
 //CHAR or  STRING_SINGLE_QUOTED  :  '\'' ( ESC_SEQ | ~('\''|'\\') ) '\''  ;
+
+
+
 
 
 

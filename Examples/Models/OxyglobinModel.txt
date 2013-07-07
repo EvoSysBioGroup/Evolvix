@@ -35,6 +35,9 @@ TimeSeries MyTSA { Does {
         Record Separately the Amount of Part        O2 
         From                    0 
         Until                   100   
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
 
 } }
  
@@ -43,6 +46,9 @@ TimeSeries MyTSB { Does {
         Record Separately the Amount of Part        Hb 
         From                    0     
         Until                   100  
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
 
 
 } }
@@ -52,6 +58,9 @@ TimeSeries MyTSC { Does {
         Record Separately the Amount of Part        Oxyglobin  
         From                    0     
         Until                   100
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
         
 
 } }

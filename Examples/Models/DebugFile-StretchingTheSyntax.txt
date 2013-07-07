@@ -1,0 +1,66 @@
+
+
+Quest Hb_Equilibrium 345.567.78.456 {  Question 34.45 Myquest: "When will equilibrium be reached between Oxygen and Hemoglobin?" }
+
+
+Action Bind 23 { Does { Transform {
+     1 O2 + 1.0 Hb ----[Rate = .001e2  ]----> 1.0 Oxyglobin 
+}}}
+
+
+Action 3.4 Release { Does { Transform {
+  1.0 Oxyglobin   ----[Rate = 2 ]----> 1.0 O2 + 1.0 Hb
+}}}
+
+
+Initial Amount of Oxyglobin   = 100
+Initial Amount of O2  = .2e3
+Initial Amount of Hb  = 1000
+
+        
+ Simulate  stochastically   
+  // Simulate  deterministically until 100 
+
+   
+// currently the results don't match!
+// - stochastic runs don't produce Ox, no idea where it goes?
+// - deterministic runs are OK 
+
+
+
+
+
+ 
+TimeSeries MyTSA { Does {
+        Record Separately the Amount of Part        O2 
+        From                    0 
+        Until                   100   
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+
+} }
+ 
+
+TimeSeries MyTSB { Does {
+        Record Separately the Amount of Part        Hb 
+        From                    0     
+        Until                   100  
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+
+
+} }
+
+
+TimeSeries MyTSC { Does {
+        Record Separately the Amount of Part        Oxyglobin  
+        From                    0     
+        Until                   100
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        
+
+} }
