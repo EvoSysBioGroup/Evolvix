@@ -8,8 +8,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
 project(TimeSeries_Counts_Manager)
 
 #Include all the headers
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
+include_directories("${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
+include_directories("${EVOLVIX_ROOT_DIR}/Source/")
 
 add_subdirectory("../Source/" "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Library")
 

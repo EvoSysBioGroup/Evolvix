@@ -1,5 +1,5 @@
 
-set(IDAS_BUILD_DIR   "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS")
+set(IDAS_BUILD_DIR   "${EVOLVIX_ROOT_DIR}/Build/Dependencies/IDAS")
 set(IDAS_LIB_DIR     "${IDAS_BUILD_DIR}/lib/")
 set(IDAS_INCLUDE_DIR "${IDAS_BUILD_DIR}/include/")
 

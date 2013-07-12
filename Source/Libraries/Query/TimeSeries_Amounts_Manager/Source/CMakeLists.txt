@@ -1,22 +1,20 @@
-cmake_minimum_required(VERSION 2.8)
-cmake_policy(SET CMP0015 NEW)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
 #Include all the headers
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+include_directories("${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
+include_directories("${EVOLVIX_ROOT_DIR}/Source/")
+include_directories("${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/ProtocolBuffers/protobuf-2.5.0/src/")
+include_directories("${EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 
 #Gather all the header files for the TSM library
-file(GLOB TSM_Headers "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Query/TimeSeries_Amounts_Manager/*.hpp")
+file(GLOB TSM_Headers "${EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Query/TimeSeries_Amounts_Manager/*.hpp")
 
-#set(Model_Analyzer_Header "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp")
+#set(Model_Analyzer_Header "${EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp")
 
-#set(Interface_Header "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Interface.hpp")
+#set(Interface_Header "${EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface/Interface.hpp")
 
 #Gather all the .cpp files for the TSM Library
 file(GLOB TSM_CPP_FIles "./*.cpp")

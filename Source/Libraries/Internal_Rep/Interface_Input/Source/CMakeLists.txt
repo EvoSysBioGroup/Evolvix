@@ -1,19 +1,17 @@
-cmake_minimum_required(VERSION 2.8.10)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-set(CMAKE_MODULE_PATH "$ENV{EVOLVIX_ROOT_DIR}/Build_Scripts/CMake_Modules")
 
-file(GLOB Interface_Input_Headers "$ENV{EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers/Internal_Rep/Interface_Input.hpp")
+file(GLOB Interface_Input_Headers "${EVOLVIX_SOURCE_DIR}/Evolvix_Headers/Internal_Rep/Interface_Input.hpp")
 file(GLOB Interface_Input_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
 add_library(Interface_Input_Lib STATIC 
 	${Interface_Input_Headers} 
 	${Interface_Input_CPP_Files})
 	
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+include_directories("${EVOLVIX_SOURCE_DIR}")
+include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf/")
 
 find_package(Protobuf REQUIRED)
 include_directories("${PROTOBUF_INCLUDE_DIR}")

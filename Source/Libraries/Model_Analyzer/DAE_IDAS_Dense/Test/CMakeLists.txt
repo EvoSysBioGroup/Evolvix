@@ -6,14 +6,14 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/DAE_IDAS_Den
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/DAE_IDAS_Dense_Test")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/DAE_IDAS_Dense_Test")
 
-set(CMAKE_MODULE_PATH "$ENV{EVOLVIX_ROOT_DIR}/Build_Scripts/CMake_Modules")
+set(CMAKE_MODULE_PATH "${EVOLVIX_ROOT_DIR}/Build_Scripts/CMake_Modules")
 
 project(DAE_IDAS_Dense)
 
 
 #Include project header dirs
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Source/")
-include_directories("$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+include_directories("${EVOLVIX_ROOT_DIR}/Source/")
+include_directories("${EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
 
 
 #Include all the dependency packages
@@ -29,7 +29,7 @@ include_directories("${MUPARSER_INCLUDE_DIR}")
 find_package(IDAS REQUIRED)
 include_directories("${IDAS_INCLUDE_DIR}")
 
-add_subdirectory("$ENV{EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "$ENV{EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Lib")
+add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Model_Analyzer/DAE_IDAS_Dense/Source" "${EVOLVIX_ROOT_DIR}/Build/Libraries/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Lib")
 
 add_executable(DAE_IDAS_Dense_Test "./DAE_IDAS_Dense_Test.cpp")
 

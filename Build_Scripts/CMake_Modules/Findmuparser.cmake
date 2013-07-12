@@ -1,4 +1,4 @@
-set(MUPARSER_BUILD_DIR   "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/muparser")
+set(MUPARSER_BUILD_DIR   "${EVOLVIX_ROOT_DIR}/Build/Dependencies/muparser")
 set(MUPARSER_INCLUDE_DIR "${MUPARSER_BUILD_DIR}/include/")
 set(MUPARSER_LIB_DIR     "${MUPARSER_BUILD_DIR}/lib/")
 

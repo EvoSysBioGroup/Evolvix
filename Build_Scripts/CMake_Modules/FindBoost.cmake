@@ -1,5 +1,5 @@
 
-set(BOOST_BUILD_DIR     "$ENV{EVOLVIX_ROOT_DIR}/Build/Dependencies/boost")
+set(BOOST_BUILD_DIR     "${EVOLVIX_ROOT_DIR}/Build/Dependencies/boost")
 set(BOOST_INCLUDE_DIR   "${BOOST_BUILD_DIR}/include")
 set(BOOST_LIB_DIR       "${BOOST_BUILD_DIR}/lib")
 
