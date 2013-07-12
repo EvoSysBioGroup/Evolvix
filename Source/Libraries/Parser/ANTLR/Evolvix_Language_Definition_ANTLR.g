@@ -58,6 +58,7 @@ tokens
 	KS_HAS		='Has';
 	KS_DOES		='Does';
 	
+	KF_TRANSFORM	= 'Transform' ;  // TODO check: Currently for Action.Does only; Can I allow this token for eg. Part.Does too? I think yes, but I'm not sure.
 	
     // Keywords for Implicit Statements (KI_...)
 	KI_SIMULATE				='Simulate' ;
@@ -369,11 +370,7 @@ c_Action_Statement
 	:
 	
 	 	KC_ACTION ws+ 
-	
-		// (   b_UserIndex ws+  )   	{  std::cout << "UserIndex = "  <<$b_UserIndex.text  << std::endl; }
-	
-		// (   b_UserName ws+  )  	// the following works: DEBUG	{  std::cout << "UserName = "  <<$b_UserName.text  << std::endl; }
-		
+			
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
 			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
@@ -397,45 +394,76 @@ c_Action_Statement
 			 )   |   ( )       // Nothing is a valid option too.
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
-		
-		
-		 CURLY_BRACKET_OPEN   ws*
- 			{   // 	$c_Action_Statement::UserIndex = $b_UserIndex.text; 
-				//	$c_Action_Statement::UserName = $b_UserName.text; 
-					
-					
-					
+
+			// Initialize new Action item 
+ 			{  	
 			// TODO: Return the right type...
 			// TODO: SubCategories cannot yet be provided at this point...
+			
 			// Get a new action from the Interface or an already existing action if it can be found
         	$c_Action_Statement::Currently_Parsed_Action_ID = static_cast <Evolvix::Action_ID> (
-        		Quest_Input->Get_Action_ID(	static_cast <Evolvix::Item_ID> ( 	$c_QuestFile::Current_Namespace_ID	),    //		const Evolvix::Item_ID,
-                                									$c_Action_Statement::UserName , 	// const std::string&,
-                                									$c_Action_Statement::UserIndex , // const std::string&,
-                                "" , 		// const std::string&,    
-                                0 ) 		// const Evolvix::Item_ID)  
+        		Quest_Input->Get_Action_ID(	static_cast <Evolvix::Item_ID> ( 	
+        						$c_QuestFile::Current_Namespace_ID	),  // const Evolvix::Item_ID,
+                                $c_Action_Statement::UserName , 		// const std::string&,
+                                $c_Action_Statement::UserIndex , 		// const std::string&,
+                                "" , 									// const std::string&,    TODO: What is this? Subcategory?
+                                0 ) 									// const Evolvix::Item_ID)  
                 ) ;
 				// DEBUG:
 				std::cout << "    Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 
 			} 
-		// Branch to the various sections in order for now:
-		( // start of sections
 		
-			( KS_IS ws* '{' ws* s_Action_Is_Section ws* '}' ws*)?
-		|	( KS_HAS ws* '{' ws* s_Action_Has_Section ws* '}' ws*)?
-		|	( KS_DOES ws* '{' ws* s_Action_Does_Section ws* '}' ws*)?
+		(
 		
-		
-		) // end of sections
-		// | 	 // TODO: DEBUG: This code does not currently work!
-		// simplifying shortcut alternative: simple list of parts that are transformed by this action
-		// ( i_Action_Does_Transform_Parts  ws*)  
-
- 
-    	CURLY_BRACKET_CLOSE
-		
+		//////////////////////////////
+		//
+		// decide if dot notation OR curly bracket notation OR implicit notation
+		(  	// Dot notation
+			// TODO: The following code will need a lot of left-factoring....
+			
+			// .Does.Transform {...}
+			 KS_DOES ws* DOT_OPERATOR ws* KF_TRANSFORM ws* CURLY_BRACKET_OPEN ws* i_Action_Does_Transform_Parts  ws* CURLY_BRACKET_CLOSE 
+		) 
+		|
+		(  // Curly bracket notation			
+			 CURLY_BRACKET_OPEN   ws*
+			 
+			 (
+				 
+				// Option 1: A keyword follows (and no implicit notation)
+				// Branch to the various sections in order for now:
+				( // start of sections
+					
+					( KS_IS ws* '{' ws* s_Action_Is_Section ws* '}' ws*)?
+					|	( KS_HAS ws* '{' ws* s_Action_Has_Section ws* '}' ws*)?
+					|	( KS_DOES ws* '{' ws* s_Action_Does_Section ws* '}' ws*)?
+					
+			
+				) // end of sections
+				 
+				 |  // OR
 	
+			 	// Option 2: implicit notation, and not a key word...
+				 (
+							  // Implicit notation
+							//   'asdf' ws*
+							 
+							i_Action_Does_Transform_Parts  ws*
+							
+							// | 	 // TODO: DEBUG: This code does not currently work!
+							// simplifying shortcut alternative: simple list of parts that are transformed by this action
+							// ( i_Action_Does_Transform_Parts  ws*)  
+										
+				 )
+		
+				
+			) 
+	 
+	    	CURLY_BRACKET_CLOSE		
+	    ) 
+		
+		)
 	;	
 	
 s_Action_Is_Section  		:	's_Action_Is_Section' ;	
@@ -444,7 +472,7 @@ s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  | f_Fields_General ;
 
 
 f_Action_Does_Transform_Parts   
-	:	'Transform' ws+  
+	:	KF_TRANSFORM ws+     
 		CURLY_BRACKET_OPEN ws* 
 
 		i_Action_Does_Transform_Parts
@@ -561,15 +589,20 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Modifying_Interaction \n";
 	}
 	:	
-		b_Number_Unsigned   ws+ IDENTIFIER ws*
+		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
 //		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')// ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
-//	 			if (b_Integer_Unsigned.tree != NULL) {  // TODO figure this out
+	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	
+		 		 	
+		 		 	
+		 		 	
+		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
-//	 			}
+ 	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $STRING_QUOTED.text; 
 
 
@@ -656,15 +689,17 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Producing_Part \n";
 	}
 	:	
-		b_Number_Unsigned   ws+ IDENTIFIER ws*
+		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
 //		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}') // ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
-//	 			if (b_Integer_Unsigned.tree != NULL) {  // TODO figure this out
+	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	
+		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
-//	 			}
+	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $STRING_QUOTED.text; 
 
 
@@ -744,7 +779,7 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = "";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign = "-1";
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = "1";
+		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = "1.0";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type = "Consumed";
@@ -752,15 +787,18 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Consuming_Part \n";
 	}
 	:	
-		b_Number_Unsigned   ws+ IDENTIFIER ws*
+		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
 //		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')  ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
-//	 			if (b_Integer_Unsigned.tree != NULL) {  // TODO figure this out
+	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 			 		 	
+		 		 	//TODO separate out if statement into independent check for whether propensity was set....
+
 		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
-//	 			}
+	 			}
 //	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $STRING_QUOTED.text; 
 
 
@@ -1945,7 +1983,7 @@ fragment EXPONENT	 	: ('e'|'E') ('+'|'-')? DIGIT+ ;
 fragment LETTER	 		: ('a'..'z') | ('A'..'Z')  ;
 
 
-
+DOT_OPERATOR	:	 DOT ;
 
 
 /*
