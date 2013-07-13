@@ -10,6 +10,11 @@ grammar Evolvix_Language_Definition_ANTLR ;
 				//		std::cout  << "    UserName LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
 				//   	Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 
+// How to get the full content of a parsing rule: works using the @after clause... (but theire can be weird interactions: crashs if this is called by a rule and the rule containing the rule...
+// b_ReplaceStatement 	
+ 	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @after $text...
+ 	 //	    @after{  	std::string a = $text   ; }  // same as the cout statement above...
+//  	:	( K_REPLACE ws* K_BY ws* 
 
 
 
@@ -64,7 +69,9 @@ tokens
 	KI_SIMULATE				='Simulate' ;
 	KI_INITIAL				='Initial' ;
 	
-//	K_REPLACE			='Replace' ;
+ 	K_REPLACE			='Replace' ;
+ 	K_BY			='by' ;
+ 	K_THE			='the' ;
 }
  
 @parser::includes
@@ -238,15 +245,21 @@ c_QuestFile   // returns []
 		// TODO get namespace ID... etc whenever context is changed...
 	}
 	: 
-		ws* 	( 	  	c_Quest_Statement  		ws*
-				|    	c_Statement_Explicit  	ws*
-				|  		c_Statement_Implicit  	ws*
+		ws* 
+		// b_ReplaceStatement ws* b_Identifier_or_String_or_ReplaceStatement ws*	
+		//  {  std::cout  << "   c_QuestFile b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier_or_String_or_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+
+		
+		( 	  	c_Quest_Statement  		ws*
+				|    	c_Statement_Explicit  	ws*  
+				|  		c_Statement_Implicit  	ws* 		// {  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+
 				)*
 		EOF 
 	;
 
 
-c_Statement_Implicit 
+c_Statement_Implicit 		@after{  	std::cout  << "    c_Statement_Implicit @after = " << $text<<  std::endl ; }
 	:		i_Part_Initialize_Amount 
 		| 	i_Simulate_Easy_Start
 		
@@ -590,7 +603,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')// ?
+//		('{' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')// ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
@@ -603,7 +616,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
  	 			}
-//	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $STRING_QUOTED.text; 
+//	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $b_String.text; 
 
 
 					
@@ -690,7 +703,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}') // ?
+//		('{' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}') // ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
@@ -700,7 +713,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 	 			}
-//	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $STRING_QUOTED.text; 
+//	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $b_String.text; 
 
 
 					
@@ -788,7 +801,7 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('{' ws* 'Role' ws* ':' ws* STRING_QUOTED (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')  ?
+//		('{' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')  ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
@@ -799,7 +812,7 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 
 		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 	 			}
-//	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $STRING_QUOTED.text; 
+//	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $b_String.text; 
 
 
 					
@@ -884,7 +897,7 @@ i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
 	;
 
 d_ParameterRoleType_demanded_by_Rate :	IDENTIFIER ;
-d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // STRING_QUOTED ;  /// b_Number_Unsigned
+d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // b_String ;  /// b_Number_Unsigned
 
  	
 i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward
@@ -897,16 +910,16 @@ i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward
 		// DEBUG:  
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward \n";
 	}
-	:	STRING_QUOTED //  // IDENTIFIER
+	:	b_String //  // IDENTIFIER
 	 		{   // Do we need this C++ block??
-	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $STRING_QUOTED.text; 
+	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
 				// DEBUG:
 				std::cout << "    Forward Equation Name = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward  << std::endl; 
 			} 
 	;
 	
  	
-i_Action_Does_Transform_Parts___Rate_Equation_Name_Reverse :	STRING_QUOTED   ;
+i_Action_Does_Transform_Parts___Rate_Equation_Name_Reverse :	b_String   ;
 
  	
 i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
@@ -919,7 +932,7 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
 		// DEBUG:   
 		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward \n";
 	}
-	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // STRING_QUOTED
+	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // b_String
 	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
 	 		
 	 		
@@ -1142,7 +1155,7 @@ d_Rate_Does_Compute_Exponential_Computation
 b_Parameter_Type  			:	IDENTIFIER		;
 b_Parameter_Name_Short  	:	IDENTIFIER		;
 b_Parameter_Name_Speaking  	:	IDENTIFIER		;
-b_Equation  				:	STRING_QUOTED		;
+b_Equation  				:	b_String		;
 	
 
 
@@ -1458,9 +1471,9 @@ d_TimeSeries_Does_ReportingTime_Interval
 			}  
 	;
 d_TimeSeries_Does_Results_File_Name
-	:	    STRING_QUOTED
+	:	    b_String
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Results_File_Name = $STRING_QUOTED.text ;
+				$c_TimeSeries_Statement::Results_File_Name = $b_String.text ;
 				// DEBUG: 
 				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 							<< " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl; 
@@ -1469,7 +1482,7 @@ d_TimeSeries_Does_Results_File_Name
 
 
 
-b_Units  	:	'[' ws*  STRING_QUOTED ws*  ']' ;
+b_Units  	:	'[' ws*  b_String ws*  ']' ;
 
 
 
@@ -1773,7 +1786,7 @@ b_InfoBlockType
 	:	K_INFOTYPE_QUEST_DOCU | K_INFOTYPE
 	;
 b_OneLineSummary
-	:	STRING_QUOTED
+	:	b_String
 	;	
 b_AuthorLine
 	:		( 'Created'  |  'Modified'  |  'Reviewed' ) SPACE_TAB+
@@ -1781,11 +1794,11 @@ b_AuthorLine
 	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
 	;
 b_DetailsText
-	:	STRING_QUOTED // Future: Triple Quotes ... '"""'('"')* ( ESC_SEQ | ~('\\'|'"""') )* '"""'('"')* // '""' STRING_QUOTED '""'
+	:	b_String // Future: Triple Quotes ... '"""'('"')* ( ESC_SEQ | ~('\\'|'"""') )* '"""'('"')* // '""' b_String '""'
 	;
 b_ResearcherID
 	:	IDENTIFIER 
-// 	 	| 	STRING_QUOTED   
+// 	 	| 	b_String   
 // 	 	| 	b_ReplaceStatement
 	;
 	
@@ -1798,7 +1811,7 @@ b_Date
 b_Version
 	:	 ( 	'v' DIGIT+ 'r' DIGIT+ 'c' DIGIT+  )  // v#r#c# (= version # release # change #)
 // 	 		b_UserIndex
-// 	 	| 	STRING_QUOTED   
+// 	 	| 	b_String   
 // 	 	| 	b_ReplaceStatement
 	;	
 
@@ -1817,12 +1830,10 @@ b_UserIndex
 	
 	*/
 b_UserName
-	:	IDENTIFIER 
-	   	{
-					std::cout  << "    UserName LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
-					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
-		}
-	//| STRING_QUOTED
+	:	
+		//( K_REPLACE ) =>  b_ReplaceStatement     |   
+		b_String
+	| 	b_Identifier 	
 	;
 
 b_UserName_UNUI  :	b_UserName ;
@@ -1849,14 +1860,52 @@ b_Integer_Unsigned
 	;
 
 
+b_String
+	:
+		STRING
+			{ 	std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
+			}	
+    ;    
+    
+b_Identifier
+	:	IDENTIFIER  
+	   	{
+					std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
+					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+		}
+	;
 
 
 
+//  Replace or  Adjust  / Process / Compute ...
+ b_ReplaceStatement 	
+ 	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @after $text...
+ 	 //	    @after{  	std::string a = $text   ; }  // same as the cout statement above...
+  	:	( K_REPLACE ws* K_BY ws* 
+ 	
+	( 
+ 			b_Identifier 
+				{ 	std::cout  << "    b_ReplaceStatement = "  << $b_Identifier.text   << std::endl   ;  } 			
+ 			|  b_String   
+		 		{ 	std::cout  << "    b_ReplaceStatement = "   << $b_String.text    << std::endl   ;  }
+		 )
+	)
+ ;	
 
+b_Identifier_or_String_or_ReplaceStatement 
+	   @after{  	std::cout  << "    b_Identifier_or_String_or_ReplaceStatement @after = " << $text<<  std::endl ; }  // Makes the code crash in the b_ReplaceStatement @after $text...
+	: 
 	
-// b_ReplaceStatement 	:	K_REPLACE 'by' ( IDENTIFIER |  STRING_QUOTED  ) ;	
-
-
+ 		( 
+ 			( K_REPLACE ws+ K_BY ws*  ) =>   b_ReplaceStatement   
+		 		//	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+		 		// 	{  std::string a = $b_ReplaceStatement.text    ;  }  //  this assignment also ... leads to CRASH with ugly seg fault in low level fragment.. 
+ 			|  ( ~K_REPLACE   ) => b_Identifier   
+		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier.text << std::endl   ;  }  // works
+ 			|  b_String   
+		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_String.text << std::endl   ;  }   // works 
+		 )
+	;
 
 	
 // Make all Whitespace and comments explicit...; Usually, where WS is allowed, Comments are too, but not always.... 
@@ -2006,7 +2055,7 @@ DOT_OPERATOR	:	 DOT ;
 
 b_Date
 	:	  DIGITS '-' DIGITS '-' DIGITS  // TODO to make it more specific...//  	'0'..'9' '0'..'9' '0'..'9' '0'..'9'  '-' '0'..'9' '0'..'9'   '-' '0'..'9' '0'..'9'
-// 	 	 	STRING_QUOTED   
+// 	 	 	b_String   
 // 	 	| 	b_ReplaceStatement
 
 
@@ -2143,16 +2192,46 @@ SPACE_TAB
 //    ;
 
 // STRING_TRIPLE_QUOTE :  '\'\'\''  ( ESC_SEQ | ~('\\') )* '\'\'\''// ('\'')*  ;
-
-
-STRING_QUOTED 
-    :  '"' ( ESC_SEQ | ~('\\'|'"') )* '"'
-    ;
+    
 //CHAR or  STRING_SINGLE_QUOTED  :  '\'' ( ESC_SEQ | ~('\''|'\\') ) '\''  ;
 
 
+/*
 
+STRING_DOUBLE_QUOTED 
+    :  '"' ( ESC_SEQ | ~( '\\' | '"' ) )* '"'   
+    ;
+    
+    
+STRING_TRIPLE_QUOTED 
+    options { k = 4;    } :
+    	'\'\'\'' ( ESC_SEQ | ~( '\\'  ) )*  '\'\'\'' 
+    ;    
+    
+  */  
 
+STRING		
+	// use a subset of Python strings as starting point:  
+	// http://marc.info/?l=antlr-interest&m=120485776953797
+	// http://www.antlr3.org/pipermail/antlr-interest/2008-January/025500.html
+	:	
+		(  
+		 // '\'\'\'' (options {greedy=false;}:.)* '\'\'\''   // works but does not allow arbitrary quotes.... 
+		 // '\'\'\'' '\''* (options {greedy=false;}: ~('\''))+ '\'\'\'' '\''* // does not work: excluding the next \' prevents recognition of end. 
+		 // '\'\'\'' '\''* (options {greedy=false;}: .)+ '\'\'\'' '\''*    // does not work: complains about multiple alternatives: Not clear if a sequence of quotes is one or more quotes....
+         // '"""' '"'* (options {greedy=false;}:.)* '"""'  '"'*  // does not work. complains about multiple alternatives: Not clear if a sequence of quotes is one or more quotes....
+       	 // |   '\'' (ESC|~('\\'|'\n'|'\''))* '\''
+       	 
+       	 // TODO: 
+       	 //  -  For now do not allow single quotes (reserve for chemical notations like 5 prime 2 diazo etc... = "5'2diazo.."
+       	 //  -  Evaluate Python's philosophy of r"..." raw strings without escaping and the "do not replace in '...' strings philosophy"
+       	 //  -  Is it really not possible to bring back the line of arbitrary many quotes to help optical demarkation of Details text.
+       	 
+         '"""'   (options {greedy=false;}:.)* '"""'   // works
+        |   '"' (ESC_SEQ|~('\\'|'\n'|'"'))* '"'
+        )
+	;
+	
 
 
 ESC_SEQ

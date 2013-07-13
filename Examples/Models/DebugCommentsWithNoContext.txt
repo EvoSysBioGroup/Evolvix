@@ -15,3 +15,12 @@ Action   /!!  Foxes_Playing_With_Food  !!/  { Does { Transform {   // full curly
 }}}
  
 !!/  !!/  
+
+
+
+// testing strings . 
+
+/// Replace by """Foxes_Breedi ng """   Replace by  "sdf"  //  Replace by 
+//"''' Foxes_Breedi ng ''''"
+// ""
+// sdfg
