@@ -46,7 +46,7 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Propensity_Functions.hpp"
 
-#include "muParser.h"
+#include "muParser/muParser.h"
 
 #include <vector>
 #include <utility>

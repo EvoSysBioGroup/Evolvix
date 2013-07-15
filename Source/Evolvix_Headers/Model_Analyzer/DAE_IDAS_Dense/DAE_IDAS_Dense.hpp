@@ -46,7 +46,7 @@
 #include <fstream>
 #include <algorithm> 
 #include <stdio.h>
-#include "muParser.h"
+#include "muParser/muParser.h"
 
 #define Data_container(v,i)    NV_Ith_S(v,i-1)
 

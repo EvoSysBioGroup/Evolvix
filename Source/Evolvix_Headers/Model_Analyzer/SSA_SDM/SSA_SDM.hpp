@@ -52,7 +52,7 @@
 #include "boost/random/uniform_real_distribution.hpp"
 #include "boost/unordered_map.hpp"
 
-#include "muParser.h"
+#include "muParser/muParser.h"
 
 #include <fstream>
 

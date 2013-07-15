@@ -24,19 +24,7 @@ add_library(Worker_Lib STATIC
 #Include project header dir
 include_directories("${EVOLVIX_SOURCE_DIR}")
 include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf/")
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/Protobuf/include")
+include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 
 MESSAGE("CMAKE_MODULE_PATH=${CMAKE_MODULE_PATH}")
 
-#Include all the dependency packages
-find_package(Protobuf REQUIRED)
-include_directories("${PROTOBUF_INCLUDE_DIR}")
-
-find_package(IDAS REQUIRED)
-include_directories("${IDAS_INCLUDE_DIR}")
-
-find_package(Boost COMPONENTS Unit_Test REQUIRED)
-include_directories("${BOOST_INCLUDE_DIR}")
-
-find_package(muParser REQUIRED)
-include_directories(${MUPARSER_INCLUDE_DIR})

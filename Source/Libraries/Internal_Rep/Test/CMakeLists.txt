@@ -10,10 +10,10 @@ add_executable(Internal_Rep_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Internal_Rep_Test
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Input/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Input/bin")
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Output/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Output/bin")
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Interface_Transformer/Source" "${CMAKE_CURRENT_BINARY_DIR}/Interface_Transformer/bin")
-add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf" "${EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf") 
+add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Protobuf" "${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") 
 
-include_directories("${EVOLVIX_ROOT_DIR}/Source/")
-include_directories("${EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/")
+include_directories("${EVOLVIX_SOURCE_DIR}/")
+include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf/")
 
 find_package(Protobuf REQUIRED)
 include_directories("${PROTOBUF_INCLUDE_DIR}")

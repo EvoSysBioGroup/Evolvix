@@ -54,9 +54,11 @@ find_package(Protobuf REQUIRED)
 find_package(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
 
 
+include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf")
+
 
 # Add the lex cast utility
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${CMAKE_CURRENT_BINARY_DIR}/Tool/Lex_Cast/bin")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast/bin")
 
 
 # The Internal Representation
@@ -67,12 +69,12 @@ add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Protobuf"                     "${
 
 
 # The Parser library
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/" "${CMAKE_CURRENT_BINARY_DIR}/Parser" )
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/" "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
 
 
 
-add_subdirectory("${EVOLVIX_SOURCE_DIR}/Worker/Test" "${EVOLVIX_BUILD_ROOT_DIR}/Worker")
-add_subdirectory("${EVOLVIX_SOURCE_DIR}/Coordinator/Source" "${EVOLVIX_BUILD_ROOT_DIR}/Coordinator")
+add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Test" "${EVOLVIX_BUILD_WORKER_DIR}")
+add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
 
 

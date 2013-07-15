@@ -14,13 +14,9 @@ add_library(Evolvix_Protobuf_Lib STATIC
 	${Evolvix_Protobut_CC_Files})
 
 include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf/")
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/Protobuf/include")
+include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 
-find_package(Protobuf REQUIRED)
-include_directories("${PROTOBUF_INCLUDE_DIR}")
-
-set(Protobuf_Lib_Dir ${EVOLVIX_BUILD_DEPS_DIR}/Protobuf/lib)
 target_link_libraries(Evolvix_Protobuf_Lib
-    "${Protobuf_Lib_Dir}/libprotobuf.a"
-    "${Protobuf_Lib_Dir}/libprotobuf-lite.a"
-    "${Protobuf_Lib_Dir}/libprotoc.a")
+    "${PROTOBUF_LIBS}"
+)
+    

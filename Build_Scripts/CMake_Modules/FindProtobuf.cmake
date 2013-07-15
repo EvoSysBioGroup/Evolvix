@@ -1,18 +1,11 @@
 
-set(PROTOBUF_BUILD_DIR   "${EVOLVIX_BUILD_DEPS_DIR}/Protobuf")
-set(PROTOBUF_LIB_DIR     "${PROTOBUF_BUILD_DIR}/lib/")
-set(PROTOBUF_INCLUDE_DIR "${PROTOBUF_BUILD_DIR}/include/")
+find_library(PROTOBUF_LIB NAMES protobuf protobuf-lite PATHS "${EVOLVIX_BUILD_DEPS_DIR}/lib" NO_DEFAULT_PATH)
+find_library(PROTOC_LIB   NAMES protoc                 PATHS "${EVOLVIX_BUILD_DEPS_DIR}/lib" NO_DEFAULT_PATH)
 
-find_library(PROTOBUF_LIB NAMES protobuf protobuf-lite PATHS "${PROTOBUF_LIB_DIR}" NO_DEFAULT_PATH)
+SET(PROTOBUF_LIBS "${PROTOBUF_LIB}" "${PROTOC_LIB}")
 
-if(PROTOBUF_INCLUDE_DIR AND PROTOBUF_LIB)
-    set(PROTOBUF_FOUND TRUE)
-else() 
-    set(PROTOBUF_FOUND FALSE)
-endif()
-
-if(Protobuf_FIND_REQUIRED AND NOT PROTOBUF_FOUND)
-    message(FATAL_ERROR "Could not find Protocol Buffers libraries.")
-endif()
+IF(NOT PROTOBUF_LIBS AND Protobuf_FIND_REQUIRED)
+	MESSAGE(FATAL_ERROR "Could not find Protocol Buffers libraries in ${EVOLVIX_BUILD_DEPS_DIR}/lib.")
+ENDIF(NOT PROTOBUF_LIBS AND Protobuf_FIND_REQUIRED)
 
 

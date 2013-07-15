@@ -1,5 +1,3 @@
-cmake_minimum_required(VERSION 2.8)
-cmake_policy(SET CMP0015 NEW)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
@@ -8,8 +6,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
 project(TimeSeries_Counts_Manager)
 
 #Include all the headers
-include_directories("${EVOLVIX_ROOT_DIR}/Source/Dependencies/Free/boost/boost_1_52_0/")
-include_directories("${EVOLVIX_ROOT_DIR}/Source/")
+include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+include_directories("${EVOLVIX_SOURCE_DIR}")
 
 add_subdirectory("../Source/" "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Library")
 

@@ -9,7 +9,7 @@ file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files})
 
 include_directories("${EVOLVIX_ROOT_DIR}/Source/")
-include_directories("${EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf")
+include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
 
 find_package(Boost COMPONENTS Unit_Test REQUIRED)
 include_directories("${BOOST_INCLUDE_DIR}")
@@ -23,12 +23,12 @@ include_directories("${MUPARSER_INCLUDE_DIR}")
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Source" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 
 add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface_Output/Source" 
-"${EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Interface_Output/bin")
+"${EVOLVIX_BUILD_INTREP_DIR}/Interface_Output/bin")
 
 add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Query/TimeSeries_Amounts_Manager/Source" 
 "${EVOLVIX_ROOT_DIR}/Build/Libraries/Query/TimeSeries_Amounts_Manager/bin")
 
-add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf/" "${EVOLVIX_ROOT_DIR}/Build/Libraries/Internal_Rep/Protobuf/bin/")
+add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf/" "${EVOLVIX_BUILD_INTREP_DIR}/Protobuf/bin/")
 
 target_link_libraries(SSA_SDM_Tests
                       SSA_SDM_Lib

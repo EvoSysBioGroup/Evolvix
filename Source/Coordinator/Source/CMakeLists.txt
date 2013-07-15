@@ -1,6 +1,6 @@
 
 ###
-### CMakeList.txt file for producing the Evolvix_Worker Executable
+### CMakeList.txt file for producing the Coordinator Executable
 ###
 ### This binary ultimately parses e files and executes the simulations in them.
 ###
@@ -14,18 +14,14 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 #####
 #Include project header dirs
 
+# ToDo : Move the headers into an include folder in Build, don't use the source folder.
 include_directories("${EVOLVIX_SOURCE_DIR}")
-include_directories("${EVOLVIX_SOURCE_INTREP_DIR}/Protobuf/")
 
 
 #####
 #Include all the dependency packages
-
-include_directories("${PROTOBUF_INCLUDE_DIR}")
-include_directories("${BOOST_INCLUDE_DIR}")
-
-
-include_directories ("${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/ANTLR_Cpp_Library/include/")
+include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 
 
 # include ANTLR output
@@ -47,8 +43,6 @@ set ( Evolvix_Coordinator_Sources
 #Construct executables
 add_executable( Coordinator ${Evolvix_Coordinator_Sources})
 
-
-
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (
 		Coordinator
@@ -58,8 +52,6 @@ target_link_libraries (
         Interface_Transformer_Lib
 	    Evolvix_Protobuf_Lib
 		Lex_Cast_Lib
-		"${PROTOBUF_LIB_DIR}/libprotobuf.a"
-		"${PROTOBUF_LIB_DIR}/libprotoc.a"
-		"${BOOST_LIB_DIR}/libboost_filesystem.a"
-		"${BOOST_LIB_DIR}/libboost_system.a"
+		"${PROTOBUF_LIBS}"
+		"${BOOST_LIBS}"
 )
