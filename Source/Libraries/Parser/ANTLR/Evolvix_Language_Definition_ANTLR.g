@@ -263,10 +263,16 @@ c_QuestFile   // returns []
 		// b_ReplaceStatement ws* b_Identifier_or_String_or_ReplaceStatement ws*	
 		//  {  std::cout  << "   c_QuestFile b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier_or_String_or_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
 
-		
-		( 	  	c_Quest_Statement  		ws*
-				|    	c_Statement_Explicit  	ws*  
-				|  		c_Statement_Implicit  	ws* 		// {  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+		// Leftfactor out all whitespace: meaning no rule has to parse whitespace at the begining AND
+		//                                each rule at the lowest level consumes all remaining whitespace at the end
+		( 	  	c_Quest_Statement  		// ws*  
+				|    	c_Statement_Explicit  	// ws*  
+				|  		c_Statement_Implicit  	// ws* 		
+				
+				//  How to print completely parsed statements
+				// 	{  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  
+				//  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+				//  The same result can be achived without a crash by an @after clause in c_Statement_Implicit accessing $text
 
 				)*
 		EOF 
@@ -279,6 +285,11 @@ c_Statement_Implicit 		@after{  	std::cout  << "    c_Statement_Implicit @after 
 		
 	;
 c_Statement_Explicit 
+				//  How to print completely parsed statements
+				// 	{  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  
+				//  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+				//  The same result can be achived without a crash by an @after clause in c_Statement_Implicit accessing $text
+
 	:	
 			c_Action_Statement
 	|		c_Rate_Statement
@@ -319,7 +330,8 @@ c_Quest_Statement
 	}
 	:
 	
-		'Evolvix' ws+ KC_QUEST ws+ 
+		'Evolvix' ws*   // TODO: add minimal requested Evolvix version info here??
+		KC_QUEST ws* 
 	
 		// LL: There are difficulties with separating UserIndex from numbers... so I will not do UserIndices right now. 
 		// (   b_UserIndex ws+  )   	{  std::cout << "    UserIndex = "  <<$b_UserIndex.text  << std::endl; }
@@ -354,7 +366,7 @@ c_Quest_Statement
 		
 		
 		
-		 CURLY_BRACKET_OPEN   ws+
+		 CURLY_BRACKET_OPEN   ws*
 		
 		
  			{     
@@ -368,9 +380,9 @@ c_Quest_Statement
 
 		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "    InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
 		
-		ws+
+		ws*
     	CURLY_BRACKET_CLOSE
-		
+		ws*
 	
 	;	
 	
@@ -396,7 +408,7 @@ c_Action_Statement
 	}
 	:
 	
-	 	KC_ACTION ws+ 
+	 	KC_ACTION ws* 
 			
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
@@ -450,7 +462,7 @@ c_Action_Statement
 			// TODO: The following code will need a lot of left-factoring....
 			
 			// .Does.Transform {...}
-			 KS_DOES ws* DOT_OPERATOR ws* KF_TRANSFORM ws* CURLY_BRACKET_OPEN ws* i_Action_Does_Transform_Parts  ws* CURLY_BRACKET_CLOSE 
+			 KS_DOES ws* DOT_OPERATOR ws* KF_TRANSFORM ws* CURLY_BRACKET_OPEN ws* i_Action_Does_Transform_Parts  ws* CURLY_BRACKET_CLOSE ws*
 		) 
 		|
 		(  // Curly bracket notation			
@@ -487,7 +499,7 @@ c_Action_Statement
 				
 			) 
 	 
-	    	CURLY_BRACKET_CLOSE		
+	    	CURLY_BRACKET_CLOSE		ws*
 	    ) 
 		
 		)
@@ -499,12 +511,12 @@ s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  | f_Fields_General ;
 
 
 f_Action_Does_Transform_Parts   
-	:	KF_TRANSFORM ws+     
+	:	KF_TRANSFORM ws*     
 		CURLY_BRACKET_OPEN ws* 
 
 		i_Action_Does_Transform_Parts
 		
-    	CURLY_BRACKET_CLOSE
+    	CURLY_BRACKET_CLOSE 
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
 				std::cout << "    Action Does Transform Field:   UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 			}  
@@ -1064,7 +1076,7 @@ c_Rate_Statement
 		
  
     	CURLY_BRACKET_CLOSE
-		
+		ws*
 	
 	;	
 	
@@ -1287,7 +1299,7 @@ b_Equation  				:	b_String		;
 		
  
     	CURLY_BRACKET_CLOSE
-			
+		ws*
 	
 	;
 	
@@ -1619,26 +1631,26 @@ i_Simulate_Easy_Start
 	}
 	:	KI_SIMULATE ws+ 
 		(
-			( b_Integer_Unsigned ws+ 'times' ws+ { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  } )
+			( b_Integer_Unsigned ws* 'times' ws* { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  } )
 		)?
 		(
-			( 'deterministically' ws+ { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; } )
+			( 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; } )
 			|
-			( 'stochastically' ws+ { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM"; } )
+			( 'stochastically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM"; } )
 		)?
 		(
-			'from'  ws+ b_Simulation_Time_Start ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
+			'from'  ws+ b_Simulation_Time_Start ws* {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-		(	( 'to' | 'until')  ws+ b_Simulation_Time_Stop ws* (	  b_Units?  )?	
+		(	( 'to' | 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units?  )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
 	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		)?
 		( ws* 'with'  ws* '{'  ws*  
 			(
-			(    'relative'  ws+ 'tolerance'   ws+ '='  ws+ b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
+			(    'relative'  ws* 'tolerance'   ws* '='  ws* b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
 			|
-			(	 'initial'  ws+ 'stepsize'   ws+ '='   ws+ b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
+			(	 'initial'  ws* 'stepsize'   ws* '='   ws* b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
 			)*   ws* '}' 
 		)?
 	 	{   //Export parsing results here  
