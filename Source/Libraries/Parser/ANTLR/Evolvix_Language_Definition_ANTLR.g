@@ -69,9 +69,23 @@ tokens
 	KI_SIMULATE				='Simulate' ;
 	KI_INITIAL				='Initial' ;
 	
- 	K_REPLACE			='Replace' ;
- 	K_BY			='by' ;
- 	K_THE			='the' ;
+	
+	// Other Keywords used throughout Evolvix
+ 	K_Replace		='Replace' ;
+ 	K_by			='by' ;
+ 	K_on			='on' ;
+ 	K_the			='the' ;
+ 	
+ 	K_Created		= 'Created' ; 
+ 	K_created		= 'created' ; 
+ 	K_Modified		= 'Modified' ; 
+ 	K_modified		= 'modified' ; 
+ 	K_Reviewed		= 'Reviewed' ; 
+ 	K_reviewed		= 'reviewed' ; 
+ 	K_Version		= 'Version' ; 
+ 	K_version		= 'version' ; 
+ 	
+ 		
 }
  
 @parser::includes
@@ -1715,6 +1729,7 @@ d_InfoBlock
        	/// which repatedly assigns the text of MyMatchedElement element to the variable available.
        	/// While this is not very useful in itself, the same trick can send the info to more useful destinations.
        	 
+      	std::string InfoBlockReference; 
       	std::string InfoBlockType; 
       	std::string UserName; 
       	std::string UserIndex; 
@@ -1724,15 +1739,23 @@ d_InfoBlock
     	}
 	@init
 	{		
+		$d_InfoBlock::InfoBlockReference = "InfoRef27???"; 
 		$d_InfoBlock::InfoBlockType = ""; 
 		$d_InfoBlock::UserName = ""; 
 		$d_InfoBlock::UserIndex = "";
 		$d_InfoBlock::OneLineSummary = "";
 		$d_InfoBlock::DetailsText = "";
-		$d_InfoBlock::AuthorLine = "";
+		$d_InfoBlock::AuthorLine = ""; // TODO: This is potentially many, so need to make an array; maybe store elsewhere...
 
 		// DEBUG:
 		std::cout << "\n*** Rule initialization complete for:   d_InfoBlock \n";
+	}
+	@after
+	{		
+		
+		// DEBUG:
+		std::cout << "\n*** Complete Content of:   d_InfoBlock begin --------- \n"<< $text ;
+		std::cout << "\n*** Complete Content of:   d_InfoBlock end   --------- "<< std::endl;
 	}
 	:	b_InfoBlockType	ws*							// obligatry
 	
@@ -1762,20 +1785,26 @@ d_InfoBlock
 		 ':'	ws* b_OneLineSummary   						// obligatory
 		 
 		 
-		// b_AuthorLines?							// obligatory sequence for now ; else ANTLR throws errors
-	//	 ( b_DetailsText   )? 							// optional
-	//	 ( b_AuthorLine   )*	 							// optional
+		//
+		
+		 //ws* b_AuthorLines?							// obligatory sequence for now ; else ANTLR throws errors
+		 ( ws* b_DetailsText   )? 							// optional
+	 	// ( ws* b_AuthorLine   )*	 							// optional
 		 
  			{     
 				$d_InfoBlock::InfoBlockType = $b_InfoBlockType.text; 
 
 				$d_InfoBlock::OneLineSummary = $b_OneLineSummary.text; 
-		//		$d_InfoBlock::DetailsText = $b_DetailsText.text; 
+				$d_InfoBlock::DetailsText = $b_DetailsText.text; 
 		//		$d_InfoBlock::AuthorLine = $b_AuthorLine.text; 
 				
 				// DEBUG:
-				std::cout  << "    InfoBlockType = "  << $d_InfoBlock::InfoBlockType  << "   UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl << "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl ;
-				// << "DetailsText = "  << $d_InfoBlock::DetailsText << std::endl << "AuthorLine = "  << $d_InfoBlock::AuthorLine  << std::endl; 
+				std::cout   << "    InfoBlockType = "  << $d_InfoBlock::InfoBlockType  
+								<< "   UserIndex = "  << $d_InfoBlock::UserIndex  
+								<< "   UserName = "  << $d_InfoBlock::UserName << std::endl 
+							<< "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl  
+							<< "    DetailsText = "  << $d_InfoBlock::DetailsText << std::endl ;  
+							// << "AuthorLine = "  << $d_InfoBlock::AuthorLine  << std::endl; 
 			} 
 		 
 		// (  '{' (ws* d_InfoBlock )* ws* '}' ) 					// optional
@@ -1789,9 +1818,83 @@ b_OneLineSummary
 	:	b_String
 	;	
 b_AuthorLine
-	:		( 'Created'  |  'Modified'  |  'Reviewed' ) SPACE_TAB+
-		  	( 'by'SPACE_TAB+ b_ResearcherID SPACE_TAB+ 'on'  SPACE_TAB+  b_Date  SPACE_TAB+	'version' SPACE_TAB+ b_Version   ) 
+	scope {
+	
+       	 
+      	std::string AuthorLineType; 
+      	std::string ResearcherID; 
+      	std::string Date; 
+      	std::string Version; 
+    	}
+	@init
+	{		
+		// TODO link this Author line back to the infoblock... somehow... $d_InfoBlock::InfoBlockReference = "InfoRef27???"; 
+		$b_AuthorLine::AuthorLineType = ""; 
+		$b_AuthorLine::ResearcherID = ""; 
+		$b_AuthorLine::Date = "";
+		$b_AuthorLine::Version = ""; 
+		
+		// DEBUG:
+		std::cout << "\n*** Rule initialization complete for:   b_AuthorLine \n";
+	}	@after
+	{		
+		// DEBUG:
+		std::cout << "\n*** Complete Content of:   b_AuthorLine begin --------- \n"<< $text ;
+		std::cout << "\n*** Complete Content of:   b_AuthorLine end   --------- "<< std::endl;
+	}
+
+	:		
+	
+		(	// start with 'Created...'
+
+	
+			( K_Created  { $b_AuthorLine::AuthorLineType = "cr" ;} 
+			| K_Modified { $b_AuthorLine::AuthorLineType = "mo" ;}  
+			| K_Reviewed { $b_AuthorLine::AuthorLineType = "re" ;} 
+			) ws*
+		  	( K_by ws* b_ResearcherID ws* K_on  ws*  b_Date  ws*	K_version ws* b_Version   ) 
 	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
+	   	   	//	| ( ( 'version' b_Version )?  'on' b_Date 'by' b_ResearcherID  	    )  
+
+		)
+		|
+		(	// start with 'Version...'
+			// 1. only version
+			// 2. Version... created...on by 
+			// 3. Version... created...by on 
+		
+		)
+				
+	   	   	
+	 /*  	   	
+	   	   	
+ Keywords used throughout Evolvix
+ 	K_Replace		='Replace' ;
+ 	K_by			='by' ;
+ 	K_on			='on' ;
+ 	K_the			='the' ;
+ 	
+ 	K_Created		= 'Created' ; 
+ 	K_created		= 'created' ; 
+ 	K_Modified		= 'Modified' ; 
+ 	K_modified		= 'modified' ; 
+ 	K_Reviewed		= 'Reviewed' ; 
+ 	K_reviewed		= 'reviewed' ; 
+ 	K_Version		= 'Version' ; 
+ 	K_version		= 'version' ; 
+ 	
+ 		:		( 'Created'  |  'Modified'  |  'Reviewed' ) ws+
+		  	( 'by' ws+ b_ResearcherID ws+ 'on'  ws+  b_Date  ws+	'version' ws+ b_Version   ) 
+	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
+
+
+
+	   	   	
+	   */	   	
+	   	   	
+	   	   	
+	   	   	
+	   	   	
 	;
 b_DetailsText
 	:	b_String // Future: Triple Quotes ... '"""'('"')* ( ESC_SEQ | ~('\\'|'"""') )* '"""'('"')* // '""' b_String '""'
@@ -1881,7 +1984,7 @@ b_Identifier
  b_ReplaceStatement 	
  	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @after $text...
  	 //	    @after{  	std::string a = $text   ; }  // same as the cout statement above...
-  	:	( K_REPLACE ws* K_BY ws* 
+  	:	( K_Replace ws* K_by ws* 
  	
 	( 
  			b_Identifier 
@@ -1897,10 +2000,10 @@ b_Identifier_or_String_or_ReplaceStatement
 	: 
 	
  		( 
- 			( K_REPLACE ws+ K_BY ws*  ) =>   b_ReplaceStatement   
+ 			( K_Replace ws* K_by ws*  ) =>   b_ReplaceStatement   
 		 		//	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
 		 		// 	{  std::string a = $b_ReplaceStatement.text    ;  }  //  this assignment also ... leads to CRASH with ugly seg fault in low level fragment.. 
- 			|  ( ~K_REPLACE   ) => b_Identifier   
+ 			|  ( ~K_Replace   ) => b_Identifier   
 		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier.text << std::endl   ;  }  // works
  			|  b_String   
 		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_String.text << std::endl   ;  }   // works 
