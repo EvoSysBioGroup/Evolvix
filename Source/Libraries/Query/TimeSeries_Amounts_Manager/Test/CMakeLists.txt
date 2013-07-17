@@ -10,3 +10,5 @@ add_subdirectory("../Source/" "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Library")
 add_executable(TSM_Test "./TSM_test.cpp")
 
 target_link_libraries(TSM_Test TSM_Library)
+
+ADD_TEST(TSM_Test               TSM_Test)

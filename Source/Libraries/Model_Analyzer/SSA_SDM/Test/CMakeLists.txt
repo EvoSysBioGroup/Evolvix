@@ -56,3 +56,6 @@ target_link_libraries(SSA_SDM_Tests
                       Interface_Output_Lib
                       Evolvix_Protobuf_Lib
 )
+
+ADD_TEST(SSA_SDM_Tests          SSA_SDM_Tests)
+

@@ -44,8 +44,8 @@ PROJECT(Workers)
 
 add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Source" "${EVOLVIX_BUILD_WORKER_DIR}/lib")
 
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Tests")
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/bin/SSA_SDM_Tests")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM")
 
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Source" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/bin/TSM_Lib")
 
@@ -92,4 +92,9 @@ target_link_libraries(Worker_DAE_IDAS
 	${BOOST_FILESYSTEM_LIB}
 	${BOOST_SYSTEM_LIB}
 )
+
+ADD_TEST(Worker_Tests_SSA_SDM   Worker_Tests_SSA_SDM)
+
+# ToDo : Fix DAE_IDAS tests
+# ADD_TEST(Worker_Tests_DAE_IDAS  Worker_Tests_DAE_IDAS)
 

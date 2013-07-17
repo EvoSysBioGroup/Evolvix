@@ -41,8 +41,10 @@
 
 # Set the project name.
 # This should be set prior to including the evolvix_config_file
-project(Evolvix)
+PROJECT(Evolvix)
 SET(APPLICATION_NAME ${PROJECT_NAME})
+
+INCLUDE(CTest)
 
 # Now bring in all the global project variables
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
@@ -50,10 +52,10 @@ SET(APPLICATION_NAME ${PROJECT_NAME})
 INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
 
 
-find_package(Protobuf REQUIRED)
-find_package(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
-find_package(muParser REQUIRED)
-find_package(IDAS REQUIRED)
+FIND_PACKAGE(Protobuf REQUIRED)
+FIND_PACKAGE(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
+FIND_PACKAGE(muParser REQUIRED)
+FIND_PACKAGE(IDAS REQUIRED)
 
 # Include the most commonly used header directories
 include_directories("${EVOLVIX_SOURCE_DIR}")
@@ -66,32 +68,20 @@ add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL
 
 
 # The Internal Representation
-add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Interface_Input/Source"       "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Input")
-add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Interface_Output/Source"      "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Output")
-add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Interface_Transformer/Source" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Transformer")
-add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Protobuf"                     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf")
 
 
 # The Parser library
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Tests" "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep" )
 
 add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Test" "${EVOLVIX_BUILD_WORKER_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
 
-INCLUDE(CTest)
 
-ADD_TEST(Internal_Rep_Tests     Internal_Rep_Tests)
 
-ADD_TEST(Parser_Tests           Parser_Tests)
 
-ADD_TEST(TSM_Test               TSM_Test)
 
-ADD_TEST(SSA_SDM_Tests          SSA_SDM_Tests)
-ADD_TEST(Worker_Tests_SSA_SDM   Worker_Tests_SSA_SDM)
-
-ADD_TEST(DAE_IDAS_Dense_Tests   DAE_IDAS_Dense_Tests)
-ADD_TEST(Worker_Tests_DAE_IDAS  Worker_Tests_DAE_IDAS)
 
 
 

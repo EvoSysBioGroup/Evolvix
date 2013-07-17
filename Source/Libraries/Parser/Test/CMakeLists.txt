@@ -60,3 +60,5 @@ target_link_libraries(Parser_Tests
         "${BOOST_LIBS}"
         "${MUPARSER_LIB}"
 )
+
+ADD_TEST(Parser_Tests           Parser_Tests)
