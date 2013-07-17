@@ -51,6 +51,7 @@
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
 #include "boost/unordered_map.hpp"
+#include "boost/bind.hpp"
 
 #include "muParser.h"
 
