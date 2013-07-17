@@ -103,7 +103,7 @@ void Print_Usage(char* Executable_Name){
 int main(int argc, char* argv[]) {
 
     const std::string Test_Script_Path = "../../../../Evolvix_Application/scripts/_Run_Me_In_Terminal.sh";
-    const std::string ODE_IDAS_Executable_Path = "../../../Worker/bin/Debug";
+    const std::string ODE_IDAS_Executable_Path = "../../../Worker/Debug";
     
 
 ///  @todo      Set up better command line arg handling code

@@ -6,9 +6,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/DAE_IDAS_Den
 project(DAE_IDAS_Dense_Tests)
 
 #Include project header dirs
-include_directories("${EVOLVIX_SOURCE_DIR}")
 include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf/")
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/bin/DAE_IDAS_Dense_Lib")
 

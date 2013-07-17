@@ -55,8 +55,10 @@ find_package(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
 find_package(muParser REQUIRED)
 find_package(IDAS REQUIRED)
 
-
-include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf")
+# Include the most commonly used header directories
+include_directories("${EVOLVIX_SOURCE_DIR}")
+include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf") # ToDo : This should be removed and hidden behind the internal representation
 
 
 # Add the lex cast utility
