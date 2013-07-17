@@ -1,6 +1,6 @@
 
 
-# Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
+Evolvix Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
 
 
 Initial Amount of Foxes = 40
@@ -8,7 +8,7 @@ Initial Amount of Rabbits = 150
 
 
         
-Simulate 5 times stochastically    
+Simulate 5 times stochastically 
 
  
 Action    Rabbits_Breeding        {Does { Transform { 
