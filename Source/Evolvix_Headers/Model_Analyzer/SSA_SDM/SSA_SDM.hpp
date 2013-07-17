@@ -51,6 +51,7 @@
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
 #include "boost/unordered_map.hpp"
+#include "boost/bind.hpp"
 
 #include "muParser/muParser.h"
 
@@ -143,11 +144,6 @@ namespace Model_Analyzer {
         std::vector<Part> Parts; ///< Stores all of the Parts in the model.
         
         boost::unordered_map<Action_ID, std::vector<Action*> > Propensity_Dependencies; ///< Use an Action ID to look up which propensities are dependent on the Action.
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Recalculates the Total_Propensity.
-        ///
-        void Recalculate_Total_Propensity();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     The time to the next Action is exponentially distributed, and the parameter is equal to the Total_Propensity.
