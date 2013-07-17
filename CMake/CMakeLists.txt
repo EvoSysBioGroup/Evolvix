@@ -52,6 +52,8 @@ INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
 
 find_package(Protobuf REQUIRED)
 find_package(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
+find_package(muParser REQUIRED)
+find_package(IDAS REQUIRED)
 
 
 include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf")
@@ -69,12 +71,25 @@ add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Protobuf"                     "${
 
 
 # The Parser library
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/" "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
-
-
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Tests" "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
 
 add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Test" "${EVOLVIX_BUILD_WORKER_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
+
+
+INCLUDE(CTest)
+
+ADD_TEST(Internal_Rep_Tests     Internal_Rep_Tests)
+
+ADD_TEST(Parser_Tests           Parser_Tests)
+
+ADD_TEST(TSM_Test               TSM_Test)
+
+ADD_TEST(SSA_SDM_Tests          SSA_SDM_Tests)
+ADD_TEST(Worker_Tests_SSA_SDM   Worker_Tests_SSA_SDM)
+
+ADD_TEST(DAE_IDAS_Dense_Tests   DAE_IDAS_Dense_Tests)
+ADD_TEST(Worker_Tests_DAE_IDAS  Worker_Tests_DAE_IDAS)
 
 
 
