@@ -50,6 +50,6 @@ mv "${ROOT_DIR}/Results/Archive/Most_Recent" "${ROOT_DIR}/Results/Archive/eData_
 
 echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in ${ROOT_DIR}/Results/Most_Recent.\n\nThe new data is archived in ${ROOT_DIR}/Results/Archive/eData_${DATE_AND_TIME}\n\n\n"
 
-open -a "Adobe Acrobat Pro.app" "${ROOT_DIR}/Results/Most_Recent/PDFs/TSC_Overview.pdf"
+open -a "Preview" "${ROOT_DIR}/Results/Most_Recent/PDFs/TSC_Overview.pdf"
 
 

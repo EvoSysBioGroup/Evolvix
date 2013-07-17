@@ -1,6 +1,6 @@
 
 
-Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
+# Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
 
 
 Initial Amount of Foxes = 40
