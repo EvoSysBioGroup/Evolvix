@@ -1,38 +1,61 @@
+#///
+#///  @file  CMakeLists.txt
+#///
+#///  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#///  as described at http://evolvix.org/intro/legal
+#///
+#///  The license chosen for this file is the BSD-3-Clause
+#///  ( http://opensource.org/licenses/BSD-3-Clause ):
+#///
+#///  Copyright (c) 7/11/13  Authors and contributors as listed in the corresponding
+#///                code repository of this file and associated organizations if applicable.
+#///                All rights reserved.
+#////////////////////////////////////////////////////////////////////////////////
+#///  Redistribution and use in source and binary forms, with or without modification,
+#///  are permitted provided that the following conditions are met:
+#///   - Redistributions of source code must retain the above copyright notice,
+#///     this list of conditions and the following disclaimer.
+#///   - Redistributions in binary form must reproduce the above copyright notice,
+#///     this list of conditions and the following disclaimer in the documentation
+#///     and/or other materials provided with the distribution.
+#///   - Neither the names of authors nor the names of their organizations nor
+#///     the names of other contributors to the project may be used to endorse or promote
+#///     products derived from this software without specific prior written permission.
+#///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#///  OF THE POSSIBILITY OF SUCH DAMAGE.
+#////////////////////////////////////////////////////////////////////////////////
+#///  @todo      <#ToDo_here#>
+#///  @bug       <#ToDo_here#>
+#////////////////////////////////////////////////////////////////////////////////
+#///  @brief     <#ToDo_brief_description#>
+#///  @details   <#ToDo_detailed_description#>
+#////////////////////////////////////////////////////////////////////////////////
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/")
-
+# Set the project name.
 project(SSA_SDM_Tests)
 
 file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files})
 
-include_directories("${EVOLVIX_ROOT_DIR}/Source/")
 include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
 
-find_package(Boost COMPONENTS Unit_Test REQUIRED)
-include_directories("${BOOST_INCLUDE_DIR}")
-
-find_package(Protobuf)
-include_directories("${PROTOBUF_INCLUDE_DIR}")
-
-find_package(muParser REQUIRED)
-include_directories("${MUPARSER_INCLUDE_DIR}")
-
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Source" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
-
-add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Interface_Output/Source" 
-"${EVOLVIX_BUILD_INTREP_DIR}/Interface_Output/bin")
-
-add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Query/TimeSeries_Amounts_Manager/Source" 
-"${EVOLVIX_ROOT_DIR}/Build/Libraries/Query/TimeSeries_Amounts_Manager/bin")
-
-add_subdirectory("${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf/" "${EVOLVIX_BUILD_INTREP_DIR}/Protobuf/bin/")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/SDM_Library")
 
 target_link_libraries(SSA_SDM_Tests
                       SSA_SDM_Lib
                       ${BOOST_UNIT_TEST_LIB}
                       TSM_Lib
                       Interface_Output_Lib
-                      Evolvix_Protobuf_Lib)
+                      Evolvix_Protobuf_Lib
+)
+
+ADD_TEST(SSA_SDM_Tests          SSA_SDM_Tests)
+

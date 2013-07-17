@@ -1,8 +1,5 @@
 
-
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
+PROJECT(Evolvix_IntRep_Protobuf_Lib)
 
 file(GLOB Evolvix_Protobuf_Headers "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf/*.h")
 file(GLOB Evolvix_Protobut_CC_Files "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf/*.cc")
@@ -14,7 +11,6 @@ add_library(Evolvix_Protobuf_Lib STATIC
 	${Evolvix_Protobut_CC_Files})
 
 include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf/")
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 
 target_link_libraries(Evolvix_Protobuf_Lib
     "${PROTOBUF_LIBS}"

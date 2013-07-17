@@ -5,24 +5,14 @@
 ### This binary ultimately parses e files and executes the simulations in them.
 ###
 
-# Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-
 
 #####
 #Include project header dirs
 
-# ToDo : Move the headers into an include folder in Build, don't use the source folder.
-include_directories("${EVOLVIX_SOURCE_DIR}")
-
 
 #####
 #Include all the dependency packages
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
-
 
 # include ANTLR output
 include_directories ("${EVOLVIX_BUILD_PARSER_DIR}") 
@@ -41,7 +31,7 @@ set ( Evolvix_Coordinator_Sources
 
 
 #Construct executables
-add_executable( Coordinator ${Evolvix_Coordinator_Sources})
+add_executable(Coordinator ${Evolvix_Coordinator_Sources})
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (

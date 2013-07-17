@@ -1,8 +1,4 @@
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-
 project(SSA_SDM)
 
 #Gather all the header files for the SSA_SDM library
@@ -20,11 +16,9 @@ add_library(SSA_SDM_Lib STATIC
     ${SSA_SDM_Headers}  
     ${SSA_SDM_CPP_Files})
 
-
-include_directories("${EVOLVIX_SOURCE_DIR}")
 include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
 
-include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
+#include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 
 target_link_libraries(SSA_SDM_Lib 
                       ${MUPARSER_LIB}

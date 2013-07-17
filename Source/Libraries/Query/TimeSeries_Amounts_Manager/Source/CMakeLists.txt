@@ -1,11 +1,5 @@
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
-
 #Include all the headers
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-include_directories("${EVOLVIX_SOURCE_DIR}")
 include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
 
 #Gather all the header files for the TSM library
