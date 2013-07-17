@@ -57,8 +57,7 @@ void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rp
     //read a 32 byte block
     int Block;
     Dev_Random.read((char*)&Block, sizeof(int));
-    //RNG.Seed(Block);
-    RNG.Seed(0);
+    RNG.Seed(Block);
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
