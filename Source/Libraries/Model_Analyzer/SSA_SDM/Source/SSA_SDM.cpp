@@ -192,8 +192,14 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Part_ID>& Parts_rp
 void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     TSM_rpar.Model_ref = this;
     
-    while(Time_Current < Time_End) {
+    while(true) {
         Step_Forward_In_Time();
+        if(Time_Current > Time_End) {
+            Time_Current = Time_End;
+            TSM_rpar.Report_Requested_Amounts(Time_Current);
+            break;
+        }
+        
         Action_ID Next_Action = Get_Next_Action();
         Actions[Next_Action].Execute();
         Update_Propensities(Next_Action);
@@ -203,15 +209,8 @@ void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
         if(Total_Propensity == 0) {
             Time_Current = Time_End;
             TSM_rpar.Report_Requested_Amounts(Time_Current);
+            break;
         }
-    }
-}
-
-void EMA::SSA_SDM::Recalculate_Total_Propensity() {
-    Total_Propensity = 0;
-    std::vector<Action>::const_iterator Action_it = Actions.begin();
-    for(; Action_it != Actions.end(); ++Action_it) {
-        Total_Propensity += Action_it->Get_Propensity();
     }
 }
 

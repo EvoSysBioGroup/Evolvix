@@ -146,11 +146,6 @@ namespace Model_Analyzer {
         boost::unordered_map<Action_ID, std::vector<Action*> > Propensity_Dependencies; ///< Use an Action ID to look up which propensities are dependent on the Action.
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Recalculates the Total_Propensity.
-        ///
-        void Recalculate_Total_Propensity();
-        
-        ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     The time to the next Action is exponentially distributed, and the parameter is equal to the Total_Propensity.
         ///  @return    Time to the next Action.
         ///
