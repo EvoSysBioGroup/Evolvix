@@ -1,0 +1,26 @@
+/!!  
+Action    Foxes_Dying               {    // no stoichiometry...
+ 
+  Foxes  ----[ Rate = 0.1  ]->  0.0  Foxes
+
+}  
+
+/!!  
+ 
+ 
+Action   /!!  Foxes_Playing_With_Food  !!/  { Does { Transform {   // full curly bracket form...
+ 
+    1 Rabbits +  1.0 Foxes  ----[   Rate = 0.0098  ]->   Foxes
+
+}}}
+ 
+!!/  !!/  
+
+
+
+// testing strings . 
+
+/// Replace by """Foxes_Breedi ng """   Replace by  "sdf"  //  Replace by 
+//"''' Foxes_Breedi ng ''''"
+// ""
+// sdfg
