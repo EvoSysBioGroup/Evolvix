@@ -42,13 +42,8 @@
 # Set the project name
 PROJECT(Evolvix_Parser_Library)
 
-#Include project header dirs
-include_directories("${EVOLVIX_SOURCE_DIR}")
-include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
-
 # include ANTLR output
 include_directories ("${EVOLVIX_BUILD_PARSER_DIR}")
-
 
 #Include all the dependency packages
 include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")

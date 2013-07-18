@@ -45,6 +45,7 @@ PROJECT(Evolvix)
 SET(APPLICATION_NAME ${PROJECT_NAME})
 
 INCLUDE(CTest)
+#INCLUDE(CMakeParseArguments)
 
 # Now bring in all the global project variables
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
@@ -60,22 +61,53 @@ FIND_PACKAGE(IDAS REQUIRED)
 # Include the most commonly used header directories
 include_directories("${EVOLVIX_SOURCE_DIR}")
 include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-include_directories("${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf") # ToDo : This should be removed and hidden behind the internal representation
+include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") # ToDo : This should be removed and hidden behind the internal representation
 
 
-# Add the lex cast utility
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast/bin")
+#######################
+##
+#  Add shared libraries
+##
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
+add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}/Source"     "${EVOLVIX_BUILD_PARSER_DIR}/lib")
+
+add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Interface_Input/Source"       "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Input")
+add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Interface_Output/Source"      "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Output")
+add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Interface_Transformer/Source" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Transformer")
+add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Protobuf"                     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf")
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Source" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/lib")
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/lib")
 
 
-# The Internal Representation
+#######################
+##
+#  Add Executables
+##
+
+add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Source" "${EVOLVIX_BUILD_WORKER_DIR}")
+
+add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}/Source" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
 
-# The Parser library
+#######################
+##
+#  Add test executables
+##
+
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep" )
 
-add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Test" "${EVOLVIX_BUILD_WORKER_DIR}")
-add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
+
+add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Test" "${EVOLVIX_BUILD_WORKER_DIR}/Test")
+
+
 
 
 

@@ -45,10 +45,6 @@ project(SSA_SDM_Tests)
 file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files})
 
-include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
-
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/SDM_Library")
-
 target_link_libraries(SSA_SDM_Tests
                       SSA_SDM_Lib
                       ${BOOST_UNIT_TEST_LIB}

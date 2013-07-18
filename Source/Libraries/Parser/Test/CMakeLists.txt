@@ -45,10 +45,6 @@ PROJECT(Parser_Tests)
 file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(Parser_Tests ${Parser_Test_CPP_Files})
 
-include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
-
-add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}/Source" "${EVOLVIX_BUILD_PARSER_DIR}/Parser_Lib")
-
 target_link_libraries(Parser_Tests
         TSM_Lib
         Interface_Transformer_Lib

@@ -1,14 +1,8 @@
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Test")
-
 project(TimeSeries_Counts_Manager)
-
-add_subdirectory("../Source/" "${CMAKE_CURRENT_BINARY_DIR}/bin/TSM_Library")
 
 add_executable(TSM_Test "./TSM_test.cpp")
 
-target_link_libraries(TSM_Test TSM_Library)
+target_link_libraries(TSM_Test TSM_Lib)
 
 ADD_TEST(TSM_Test               TSM_Test)
