@@ -9,10 +9,7 @@ ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 EXEC_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/../.."
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
 
-NEWNAME=Worker
-mkdir -p ${ROOT_DIR}/bin
-cp ${ROOT_DIR}/Worker_SSA_SDM ${ROOT_DIR}/bin/$NEWNAME
-chmod +x "${ROOT_DIR}/bin/Worker"
+WORKER_PATH=${ROOT_DIR}/../../Worker/Debug
 echo -e "\n\n\n*****************\n"
 
 rm -rf "${ROOT_DIR}/Results/Most_Recent/"
@@ -32,7 +29,7 @@ cd "${ROOT_DIR}/Results/Most_Recent/Raw_Time_Series"
 
 #run Evolvix on the input file
 echo -e "Running Evolvix...\n"
-${ROOT_DIR}/bin/Worker "../Quest/${FILE_NAME}"
+${WORKER_PATH}/Worker_SSA_SDM "../Quest/${FILE_NAME}"
 cd $ROOT_DIR
 
 #run the R script to generate the PDFs
