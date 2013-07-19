@@ -43,11 +43,71 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
+#include "Evolvix_Headers/Test/Mock_Interface_Output.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
+namespace EIR = Evolvix::Internal_Rep;
+
+using testing::Return;
+
+TEST(SSA_SDM, Exp_Pop_Growth) {
+    //various constants for the simulation
+    const double Initial_Pop_Size = 10;
+    const double Time_Start = 0;
+    const double Time_Stop = 100;
+    
+    std::vector<Evolvix::Part_ID> Parts_Affected;
+    Parts_Affected.push_back(0);
+    
+    std::vector<std::string> Memo_IDs;
+    Memo_IDs.push_back("Part0");
+    
+    std::string Propensity_Func = ".001*Part0";
+    
+    
+    
+    EIR::Mock_Interface_Output Interface_Out;
+    
+    //get time info
+    EXPECT_CALL(Interface_Out, Get_EIR__Time__Simulation_Start())
+        .Times(1)
+        .WillOnce(Return(Time_Start));
+    EXPECT_CALL(Interface_Out, Get_EIR__Time__Simulation_Stop())
+        .Times(1)
+        .WillOnce(Return(Time_Stop));
+    
+    //get part info
+    EXPECT_CALL(Interface_Out, Get_EIR__Part__ID_Maximal())
+        .Times(2) //called twice in the for loop in SSA_SDM
+        .WillRepeatedly(Return(1)); //only 1 part
+    EXPECT_CALL(Interface_Out, Get_EIR__Part__Amount_Initial(0)) //param is part id
+        .Times(1)
+        .WillOnce(Return(Initial_Pop_Size));
+    
+    //get action info
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__ID_Maximal())
+        .Times(2) //called twice in the for loop in SSA_SDM
+        .WillRepeatedly(Return(1)); //only one action
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__AffectedBy_Part__ID(0)) // param is Action_ID
+        .Times(1)
+        .WillOnce(Return(Parts_Affected));
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, 0))
+        .Times(1)
+        .WillOnce(Return(1)); //the population grows by one individual at a time
+    EXPECT_CALL(Interface_Out, Get_EIR__Part_Memo_IDs())
+        .Times(2) //once for action info, and once for propensity dependencies
+        .WillRepeatedly(Return(Memo_IDs));
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__PropensityFunction_MuParserString(0)) // param is Action_ID
+        .Times(1)
+        .WillOnce(Return(Propensity_Func));
+    
+    EMA::SSA_SDM Sim = EMA::SSA_SDM();
+    Sim.Initialize(Interface_Out);
+}
 
 TEST(SSA_SDM, Set_Random_Number_Generator) {
     EMA::SSA_SDM Sim = EMA::SSA_SDM();
     EMA::Random_Number_Generator RNG;
     Sim.Set_Random_Number_Generator(RNG);
 }
+

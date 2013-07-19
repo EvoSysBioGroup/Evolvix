@@ -135,7 +135,7 @@ namespace Model_Analyzer {
         
         double Time_Current; ///< Current time within the simulation.  Not wall clock time.
         
-        double Time_End; ///< Time to end the simulation.  Not wall clock time.
+        double Time_Stop; ///< Time to end the simulation.  Not wall clock time.
         
         std::vector<Action> Actions; ///< Stores all of the Actions in the model.
         

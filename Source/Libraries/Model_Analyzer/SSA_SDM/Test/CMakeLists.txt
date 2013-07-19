@@ -43,14 +43,14 @@
 project(SSA_SDM_Tests)
 
 file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
-add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files})
+
+add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files} ${SSA_SDM_Test_Headers})
 
 target_link_libraries(SSA_SDM_Tests
                       SSA_SDM_Lib
-                      TSM_Lib
-                      Interface_Output_Lib
                       ${GTEST_LIB}
-                      ${GTEST_MAIN_LIB})
+                      ${GTEST_MAIN_LIB}
+                      ${GMOCK_LIB})
 
 ADD_TEST(SSA_SDM SSA_SDM_Tests)
 

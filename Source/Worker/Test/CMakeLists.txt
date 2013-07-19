@@ -53,17 +53,22 @@ SET(Common_Worker_Components
 	"${PROTOBUF_LIBS}"
 )
 
-add_executable(Worker_Tests_SSA_SDM  "${CMAKE_CURRENT_SOURCE_DIR}/SSA_SDM_Worker_Test.cpp")
-target_link_libraries(Worker_Tests_SSA_SDM
-    ${Common_Worker_Components}
-	${BOOST_UNIT_TEST_LIB})
+add_executable(Worker_SSA_SDM_Tests  "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp")
 
+target_link_libraries(Worker_SSA_SDM_Tests
+    ${Common_Worker_Components}
+	${GTEST_LIB}
+    ${GTEST_MAIN_LIB}
+    ${GMOCK_LIB})
+    
 add_executable(Worker_Tests_DAE_IDAS "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_Worker_Test.cpp")
+
 target_link_libraries(Worker_Tests_DAE_IDAS
     ${Common_Worker_Components}
-	${BOOST_UNIT_TEST_LIB})
+	${GTEST_LIB}
+    ${GTEST_MAIN_LIB})
 
-ADD_TEST(Worker_Tests_SSA_SDM   Worker_Tests_SSA_SDM)
+ADD_TEST(Worker_SSA_SDM   Worker_SSA_SDM_Tests)
 
 # ToDo : Fix DAE_IDAS tests
 # ADD_TEST(Worker_Tests_DAE_IDAS  Worker_Tests_DAE_IDAS)
