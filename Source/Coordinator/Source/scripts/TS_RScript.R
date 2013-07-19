@@ -38,7 +38,7 @@ for (i in 1:NumFile) {
  if (i == 1) 
   {plot(Data, main="TimeSeries Overview", xlim=Time_lim, ylab="Parts", ylim=Count_lim, type="o", pch=16, col=i, lwd=2)}
  else 
-  {lines(Data, col=i)}
+  {lines(Data, type="o", pch=16, lwd=2, col=i)}
 }
 
 for (i in 1:NumFile) {

@@ -56,9 +56,15 @@
 #include "muParser/muParser.h"
 
 #include <fstream>
+namespace std {
+    /*! STL vector class */
+    template<class T> class vector { public: T element; };
+}
+
 
 namespace Evolvix {
 namespace Model_Analyzer {
+    
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Produces a stochastic time series of a system of Parts and Actions.
     ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
