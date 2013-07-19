@@ -17,7 +17,8 @@ add_library(SSA_SDM_Lib STATIC
     ${SSA_SDM_CPP_Files})
 
 
-target_link_libraries(SSA_SDM_Lib 
-                      ${MUPARSER_LIB}
-                      ${PROTOBUF_LIBS})
+target_link_libraries(SSA_SDM_Lib
+    Interface_Output_Lib
+    TSM_Lib
+    ${MUPARSER_LIB})
 

@@ -39,13 +39,12 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "boost/test/unit_test.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
-
+/*
 struct Generator_Fixture {
     boost::random::uniform_real_distribution<> U01;
     EMA::Random_Number_Generator RNG_1;
@@ -75,3 +74,4 @@ BOOST_AUTO_TEST_CASE(DifferentSeeds) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+*/

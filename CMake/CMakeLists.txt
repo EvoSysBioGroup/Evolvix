@@ -57,10 +57,12 @@ FIND_PACKAGE(Protobuf REQUIRED)
 FIND_PACKAGE(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
 FIND_PACKAGE(muParser REQUIRED)
 FIND_PACKAGE(IDAS REQUIRED)
+FIND_PACKAGE(gmock_and_gtest REQUIRED)
 
 # Include the most commonly used header directories
 include_directories("${EVOLVIX_SOURCE_DIR}")
 include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include/google")
 include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") # ToDo : This should be removed and hidden behind the internal representation
 
 

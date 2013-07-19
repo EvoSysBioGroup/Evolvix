@@ -1,0 +1,9 @@
+find_library(GMOCK_LIB NAMES gmock PATHS "${EVOLVIX_BUILD_DEPS_DIR}/lib" NO_DEFAULT_PATH)
+find_library(GTEST_LIB NAMES gtest PATHS "${EVOLVIX_BUILD_DEPS_DIR}/lib" NO_DEFAULT_PATH)
+find_library(GTEST_MAIN_LIB NAMES gtest_main PATHS "${EVOLVIX_BUILD_DEPS_DIR}/lib" NO_DEFAULT_PATH)
+
+IF(gmock_and_gtest_FIND_REQUIRED)
+    IF(NOT GMOCK_LIB OR NOT GTEST_LIB OR NOT GTEST_MAIN_LIB)
+	    MESSAGE(FATAL_ERROR "Could not find all of the google test libraries.")
+	ENDIF()
+ENDIF()

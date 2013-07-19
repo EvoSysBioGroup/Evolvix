@@ -47,11 +47,10 @@ add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files})
 
 target_link_libraries(SSA_SDM_Tests
                       SSA_SDM_Lib
-                      ${BOOST_UNIT_TEST_LIB}
                       TSM_Lib
                       Interface_Output_Lib
-                      Evolvix_Protobuf_Lib
-)
+                      ${GTEST_LIB}
+                      ${GTEST_MAIN_LIB})
 
-ADD_TEST(SSA_SDM_Tests          SSA_SDM_Tests)
+ADD_TEST(SSA_SDM SSA_SDM_Tests)
 

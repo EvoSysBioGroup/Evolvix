@@ -39,24 +39,15 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#define BOOST_TEST_MODULE "SSA_SDM_Tests"
-
-#include "boost/test/unit_test.hpp"
+#include "gtest/gtest.h"
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-struct Sim_Fixture {
+TEST(SSA_SDM, Set_Random_Number_Generator) {
     EMA::SSA_SDM Sim = EMA::SSA_SDM();
-};
-
-BOOST_FIXTURE_TEST_SUITE(SSA_SDM_Test_Suite, Sim_Fixture)
-
-BOOST_AUTO_TEST_CASE(Set_Random_Number_Generator) {
     EMA::Random_Number_Generator RNG;
     Sim.Set_Random_Number_Generator(RNG);
 }
-
-BOOST_AUTO_TEST_SUITE_END()

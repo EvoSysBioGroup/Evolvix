@@ -39,7 +39,7 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "boost/test/unit_test.hpp"
+#include "gtest/gtest.h"
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
@@ -47,11 +47,20 @@
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-BOOST_AUTO_TEST_CASE(nCr) {
-    BOOST_CHECK_EQUAL(EMA::nCr(0,1),0);
-    BOOST_CHECK_EQUAL(EMA::nCr(50,1),50);
-    BOOST_CHECK_EQUAL(EMA::nCr(1,1),1);
-    BOOST_CHECK_EQUAL(EMA::nCr(6,2),15);
-    BOOST_CHECK_EQUAL(EMA::nCr(3,3),1);
-    BOOST_CHECK_EQUAL(EMA::nCr(20,3),1140);
+TEST(nCr, NZero_Choose1) {
+    EXPECT_EQ(EMA::nCr(0,1),0);
+
+}
+
+TEST(nCr, N1_Choose1) {
+    EXPECT_EQ(1, EMA::nCr(1,1));
+}
+
+TEST(nCr, Various_Parameters) {
+    EXPECT_EQ(50,         EMA::nCr(50,1));
+    EXPECT_EQ(15,         EMA::nCr(6,2));
+    EXPECT_EQ(1,          EMA::nCr(3,3));
+    EXPECT_EQ(1140,       EMA::nCr(20,3));
+    EXPECT_EQ(1249975000, EMA::nCr(50000, 2));
+    EXPECT_EQ(2573031125, EMA::nCr(500, 4));
 }
