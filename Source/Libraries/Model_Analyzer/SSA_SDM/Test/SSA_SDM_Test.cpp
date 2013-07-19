@@ -42,15 +42,15 @@
 #include "gtest/gtest.h"
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 #include "Evolvix_Headers/Test/Mock_Interface_Output.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 namespace EIR = Evolvix::Internal_Rep;
 
 using testing::Return;
 
-TEST(SSA_SDM, Exp_Pop_Growth) {
+TEST(SSASDM, ExpPopGrowth) {
     //various constants for the simulation
     const double Initial_Pop_Size = 10;
     const double Time_Start = 0;
@@ -63,8 +63,6 @@ TEST(SSA_SDM, Exp_Pop_Growth) {
     Memo_IDs.push_back("Part0");
     
     std::string Propensity_Func = ".001*Part0";
-    
-    
     
     EIR::Mock_Interface_Output Interface_Out;
     
@@ -103,11 +101,6 @@ TEST(SSA_SDM, Exp_Pop_Growth) {
     
     EMA::SSA_SDM Sim = EMA::SSA_SDM();
     Sim.Initialize(Interface_Out);
+    Evolvix::Query::TimeSeries_Amounts_Manager TSM;
+    Sim.Start(TSM);
 }
-
-TEST(SSA_SDM, Set_Random_Number_Generator) {
-    EMA::SSA_SDM Sim = EMA::SSA_SDM();
-    EMA::Random_Number_Generator RNG;
-    Sim.Set_Random_Number_Generator(RNG);
-}
-

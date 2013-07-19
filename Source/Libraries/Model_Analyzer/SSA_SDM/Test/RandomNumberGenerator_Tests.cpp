@@ -45,7 +45,7 @@
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-TEST(Random_Number_Generator, DefaultConstructor) {
+TEST(RandomNumberGenerator, DefaultConstructor) {
     boost::random::uniform_real_distribution<> U01;
     EMA::Random_Number_Generator RNG_1;
     EMA::Random_Number_Generator RNG_2;
@@ -54,7 +54,7 @@ TEST(Random_Number_Generator, DefaultConstructor) {
     }
 }
 
-TEST(Random_Number_Generator, DifferentSeeds) {
+TEST(RandomNumberGenerator, DifferentSeeds) {
     boost::random::uniform_real_distribution<> U01;
     EMA::Random_Number_Generator RNG_1;
     EMA::Random_Number_Generator RNG_2;

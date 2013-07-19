@@ -47,16 +47,16 @@
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-TEST(nCr, NZero_Choose1) {
+TEST(nCr, NZeroChoose1) {
     EXPECT_EQ(EMA::nCr(0,1),0);
 
 }
 
-TEST(nCr, N1_Choose1) {
+TEST(nCr, N1Choose1) {
     EXPECT_EQ(1, EMA::nCr(1,1));
 }
 
-TEST(nCr, Various_Parameters) {
+TEST(nCr, VariousParameters) {
     EXPECT_EQ(50,         EMA::nCr(50,1));
     EXPECT_EQ(15,         EMA::nCr(6,2));
     EXPECT_EQ(1,          EMA::nCr(3,3));
