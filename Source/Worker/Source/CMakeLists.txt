@@ -70,11 +70,3 @@ target_link_libraries(Worker_SSA_SDM
 	${BOOST_FILESYSTEM_LIB}
 	${BOOST_SYSTEM_LIB}
 )
-
-add_executable(Worker_DAE_IDAS "${EVOLVIX_SOURCE_WORKER_DIR}/Source/Worker_main.cpp")
-target_link_libraries(Worker_DAE_IDAS
-    ${Common_Worker_Components}
-	${BOOST_FILESYSTEM_LIB}
-	${BOOST_SYSTEM_LIB}
-)
-
