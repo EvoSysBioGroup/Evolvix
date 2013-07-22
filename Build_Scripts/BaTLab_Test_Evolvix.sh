@@ -177,6 +177,100 @@ function Check_Boost_Libs() {
 }
 
 #################################################################################
+function Check_Gtest() {
+
+    local Gtest_Root_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/google"
+
+    #before we look for the gtest directory, make sure the directory where the Protobuf directory should be actually exists
+    [ -d "$Gtest_Root_Dir" ] || { Display_Fatal_Error_Message "Could not find directory $Gtest_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+    #find the right gtest directory
+    local Gtest_Version_Directory=$(find "$Gtest_Root_Dir" -type d -name "gtest-*" -maxdepth 1)
+
+    [ -z "${Gtest_Version_Directory}" ] && { Display_Fatal_Error_Message "Could not find the gtest directory in $Gtest_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+    Found_Gtest_Library=false
+
+    #: <<'#DISABLE_FIND_LIB_CHECK'
+    shopt -s dotglob
+    if [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libgtest.a" ] || [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libgtest_main.a" ]; then
+        Found_Gtest_Library=true
+    else
+        Found_Gtest_Library=false
+    fi
+    #DISABLE_FIND_LIB_CHECK
+
+    if $Clean_Dependencies_Build_Dir || ! $Found_Gtest_Library; then
+
+        mkdir -p "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a temp build directory in ${EVOLVIX_BUILD_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cd "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not locate ${EVOLVIX_BUILD_DEPS_DIR}/temp for gtest." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cmake "${Gtest_Version_Directory}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run cmake in ${EVOLVIX_BUILD_DEPS_DIR} for gtest." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${EVOLVIX_BUILD_DEPS_DIR}/temp for gtest." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cp libg* ../lib 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed copy library files in ${EVOLVIX_BUILD_DEPS_DIR}/temp to ${EVOLVIX_BUILD_DEPS_DIR}/lib/ for gtest." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cd ..
+
+        rm -rf "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not delete ${EVOLVIX_BUILD_DEPS_DIR}/temp for gtest." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cp -r "${Gtest_Version_Directory}/include/gtest" ./include/google/ 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed copy header files to ${EVOLVIX_BUILD_DEPS_DIR}/include/google/ for gtest." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        Print_Section_Divider
+    fi
+}
+
+
+#################################################################################
+function Check_Gmock() {
+
+    local Gmock_Root_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/google"
+
+    #before we look for the gmock directory, make sure the directory where the Protobuf directory should be actually exists
+    [ -d "$Gmock_Root_Dir" ] || { Display_Fatal_Error_Message "Could not find directory $Gmock_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+    #find the right gmock directory
+    local Gmock_Version_Directory=$(find "$Gmock_Root_Dir" -type d -name "gmock-*" -maxdepth 1)
+
+    [ -z "${Gmock_Version_Directory}" ] && { Display_Fatal_Error_Message "Could not find the gmock directory in $Gmock_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+    Found_Gmock_Library=false
+
+    #: <<'#DISABLE_FIND_LIB_CHECK'
+    shopt -s dotglob
+    if [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libgmock.a" ] || [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libgmock_main.a" ]; then
+        Found_Gmock_Library=true
+    else
+        Found_Gmock_Library=false
+    fi
+    #DISABLE_FIND_LIB_CHECK
+
+    if $Clean_Dependencies_Build_Dir || ! $Found_Gmock_Library; then
+
+        mkdir -p "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a temp build directory in ${EVOLVIX_BUILD_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cd "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not locate ${EVOLVIX_BUILD_DEPS_DIR}/temp for gmock." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cmake "${Gmock_Version_Directory}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run cmake in ${EVOLVIX_BUILD_DEPS_DIR} for gmock." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        make 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${EVOLVIX_BUILD_DEPS_DIR}/temp for gmock." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cp libg* ../lib 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed copy library files in ${EVOLVIX_BUILD_DEPS_DIR}/temp to ${EVOLVIX_BUILD_DEPS_DIR}/lib/ for gmock." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cd ..
+
+        rm -rf "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not delete ${EVOLVIX_BUILD_DEPS_DIR}/temp for gmock." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        cp -r "${Gmock_Version_Directory}/include/gmock" ./include/google/ 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed copy header files to ${EVOLVIX_BUILD_DEPS_DIR}/include/google/ for gmock." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
+
+        Print_Section_Divider
+    fi
+}
+
+
+#################################################################################
 function Check_muParser() {
 
     local muParser_Root_Src_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser"
@@ -338,6 +432,10 @@ function Check_And_Build_Dependencies() {
     Check_IDAS
 
     Check_Protobuf
+
+    Check_Gtest
+
+    Check_Gmock
 
     Print_Section_Divider
 

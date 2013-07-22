@@ -1,5 +1,5 @@
 
-project(SSA_SDM)
+project(SSA_SDM_Lib)
 
 #Gather all the header files for the SSA_SDM library
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
@@ -16,9 +16,6 @@ add_library(SSA_SDM_Lib STATIC
     ${SSA_SDM_Headers}  
     ${SSA_SDM_CPP_Files})
 
-include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
-
-#include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 
 target_link_libraries(SSA_SDM_Lib 
                       ${MUPARSER_LIB}

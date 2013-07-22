@@ -1,23 +1,4 @@
 
-    # Print some messages to get a feel for how these change between CMakeLists.txt include calls to this file
-    MESSAGE("CMake project and path information:")
-    
-    MESSAGE("PROJECT_NAME=${PROJECT_NAME}")
-
-    MESSAGE("PROJECT_SOURCE_DIR=${PROJECT_SOURCE_DIR}")
-    MESSAGE("PROJECT_BINARY_DIR=${PROJECT_BINARY_DIR}")
-
-    MESSAGE("CMAKE_SOURCE_DIR=${CMAKE_SOURCE_DIR}")
-    MESSAGE("CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}")
-
-    MESSAGE("CMAKE_CURRENT_LIST_FILE=${CMAKE_CURRENT_LIST_FILE}")
-    MESSAGE("CMAKE_CURRENT_LIST_DIR=${CMAKE_CURRENT_LIST_DIR}")
-
-    MESSAGE("CMAKE_CURRENT_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}")
-    MESSAGE("CMAKE_CURRENT_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}")
-
-    MESSAGE("######################################")
-
 #IF(NOT EVOLVIX_GLOBAL_CONFIG_INCLUDED)
 
     ######################################
@@ -103,7 +84,7 @@
     SET(EVOLVIX_BUILD_WORKER_DIR  "${EVOLVIX_BUILD_DIR}/Worker")
     
     # Coordinator
-    SET(EVOLVIX_SOURCE_COORDINATOR_DIR "${EVOLVIX_SOURCE_DIR}/Coordinator/Source")
+    SET(EVOLVIX_SOURCE_COORDINATOR_DIR "${EVOLVIX_SOURCE_DIR}/Coordinator")
     SET(EVOLVIX_BUILD_COORDINATOR_DIR  "${EVOLVIX_BUILD_DIR}/Coordinator")
     
     
