@@ -46,9 +46,8 @@ SET(Common_Worker_Components
 	Worker_Lib
 	SSA_SDM_Lib
 	DAE_IDAS_Dense_Lib
-	Evolvix_Protobuf_Lib
 	TSM_Lib
-	Interface_Output_Lib
+	Internal_Rep_Lib
 	"${MUPARSER_LIB}"
 	"${PROTOBUF_LIBS}"
 )

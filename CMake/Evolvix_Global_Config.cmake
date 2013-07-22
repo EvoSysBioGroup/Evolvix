@@ -71,7 +71,7 @@
     #########
 
     # Internal Representation
-    SET(EVOLVIX_HEADER_INTREP_DIR "${EVOLVIX_HEADER_DIR}/Internal_Rep/")
+    SET(EVOLVIX_HEADER_INTREP_DIR "${EVOLVIX_HEADER_DIR}/Internal_Rep")
     SET(EVOLVIX_SOURCE_INTREP_DIR "${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep")
     SET(EVOLVIX_BUILD_INTREP_DIR  "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
 
@@ -110,9 +110,6 @@
     # sundials IDAS
     SET(EVOLVIX_SOURCE_IDAS_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials/idas-1.1.0")
     
-    #SET(CMAKE_FIND_ROOT_PATH "${EVOLVIX_BUILD_BOOST_DIR}" "${EVOLVIX_BUILD_MUPARSER_DIR}" "${EVOLVIX_BUILD_PROTOBUF_DIR}" "${EVOLVIX_BUILD_IDAS_DIR}")
-    
-
     # Now that all of this is loaded, set the flag so we know not to process this file again
     SET(EVOLVIX_GLOBAL_CONFIG_INCLUDED 1 CACHE INTERNAL "")
 

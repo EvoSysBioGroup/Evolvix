@@ -18,7 +18,7 @@ add_library(SSA_SDM_Lib STATIC
 
 
 target_link_libraries(SSA_SDM_Lib
-    Interface_Output_Lib
+    Internal_Rep_Lib
     TSM_Lib
     ${MUPARSER_LIB})
 

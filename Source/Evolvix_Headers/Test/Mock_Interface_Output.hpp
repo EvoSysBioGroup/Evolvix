@@ -43,7 +43,7 @@
 #define Evolvix_Mock_Interface_Output_hpp
 
 #include "gmock/gmock.h"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace Evolvix {
 namespace Internal_Rep {

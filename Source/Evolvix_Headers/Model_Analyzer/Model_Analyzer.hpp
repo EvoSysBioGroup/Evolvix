@@ -14,7 +14,7 @@
 #define Model_Analyzer_h
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Types.hpp"
 
 

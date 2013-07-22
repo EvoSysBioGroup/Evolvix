@@ -5,12 +5,9 @@
  * Created on Jan 8, 2013, 12:22 PM
  */
 
-#define BOOST_TEST_MODULE DAE_IDAS_Dense_Test
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
-
-#include <boost/test/included/unit_test.hpp>
 
 #include <vector>
 #include <string>

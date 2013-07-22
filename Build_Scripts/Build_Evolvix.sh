@@ -741,7 +741,7 @@ function Clean_Build_Dirs() {
 
 function Generate_Protocol_Buffer_Message_Code() {
 
-    local pb_source="${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Protobuf"
+    local pb_source="${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Source/Protobuf"
     local pb_dest="${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf"
 
     mkdir -p "${pb_dest}"
