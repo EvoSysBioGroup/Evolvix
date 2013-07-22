@@ -40,7 +40,7 @@
     SET(EVOLVIX_ROOT_DIR        "${CMAKE_CURRENT_LIST_DIR}/.." CACHE INTERNAL "")
 
     # Tell CMake where to find the CMake files like the find modules
-    SET(CMAKE_MODULE_PATH       "${EVOLVIX_ROOT_DIR}/Build_Scripts/CMake_Modules")
+    SET(CMAKE_MODULE_PATH       "${EVOLVIX_ROOT_DIR}/CMake")
 
     # ToDo: Remove this line. Set an environment variable with the root project dir. This is for compatibility with previous versions of our cmake files and can be removed once those have been updated.
     SET(ENV{EVOLVIX_ROOT_DIR}   "${EVOLVIX_ROOT_DIR}")
