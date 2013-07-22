@@ -1,6 +1,6 @@
 
 
-Quest HareLynxDynamics  {  Question :   "Can we see simple predator prey cycles?" }
+Evolvix Quest HareLynxDynamics  {  Question :   "Can we see simple predator prey cycles?" }
 
 // This model is based on parameters estimated by Jacob Goldfinger from real Hare-Lynx time series.
 

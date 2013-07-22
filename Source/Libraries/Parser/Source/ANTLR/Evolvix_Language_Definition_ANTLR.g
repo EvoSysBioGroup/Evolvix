@@ -17,6 +17,16 @@ grammar Evolvix_Language_Definition_ANTLR ;
 //  	:	( K_REPLACE ws* K_BY ws* 
 
 
+// TODO: 2013-07-16 I deactivated all "Replace by ..." statements. ; There are some unclear issues with parsing these. 
+//       Back to the drawing board as to whether "Replace by ..." really is the right way of implementing it, before fighting the battle to do it.... 
+//       That will be a separate Jira ticket...
+
+// TODO: 2013-07-17 : Replace the UserName_UIUN and _UNUI etc by using labels as explained in
+		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
+		 					// works without problem, see http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
+
+
+// TODO: Produce an error message whenever users choose an identifier that is actually a keyword.... (else the parser will complain and it looks like as if out of nowhere...)
 
 options
 {
@@ -69,9 +79,27 @@ tokens
 	KI_SIMULATE				='Simulate' ;
 	KI_INITIAL				='Initial' ;
 	
- 	K_REPLACE			='Replace' ;
- 	K_BY			='by' ;
- 	K_THE			='the' ;
+	
+	// Other Keywords used throughout Evolvix
+ 	K_Replace		='Replace' ;
+ 	K_replace		='replace' ;
+ 	K_by			='by' ;
+ 	K_By			='By' ;
+ 	K_on			='on' ;
+ 	K_On			='On' ;
+
+ 	K_the			='the' ;
+ 	
+ 	K_Created		= 'Created' ; 
+ 	K_created		= 'created' ; 
+ 	K_Modified		= 'Modified' ; 
+ 	K_modified		= 'modified' ; 
+ 	K_Reviewed		= 'Reviewed' ; 
+ 	K_reviewed		= 'reviewed' ; 
+ 	K_Version		= 'Version' ; 
+ 	K_version		= 'version' ; 
+ 	
+ 		
 }
  
 @parser::includes
@@ -249,10 +277,16 @@ c_QuestFile   // returns []
 		// b_ReplaceStatement ws* b_Identifier_or_String_or_ReplaceStatement ws*	
 		//  {  std::cout  << "   c_QuestFile b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier_or_String_or_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
 
-		
-		( 	  	c_Quest_Statement  		ws*
-				|    	c_Statement_Explicit  	ws*  
-				|  		c_Statement_Implicit  	ws* 		// {  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+		// Leftfactor out all whitespace: meaning no rule has to parse whitespace at the begining AND
+		//                                each rule at the lowest level consumes all remaining whitespace at the end
+		( 	  	c_Quest_Statement  		// ws*  
+				|    	c_Statement_Explicit  	// ws*  
+				|  		c_Statement_Implicit  	// ws* 		
+				
+				//  How to print completely parsed statements
+				// 	{  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  
+				//  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+				//  The same result can be achived without a crash by an @after clause in c_Statement_Implicit accessing $text
 
 				)*
 		EOF 
@@ -265,6 +299,11 @@ c_Statement_Implicit 		@after{  	std::cout  << "    c_Statement_Implicit @after 
 		
 	;
 c_Statement_Explicit 
+				//  How to print completely parsed statements
+				// 	{  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  
+				//  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+				//  The same result can be achived without a crash by an @after clause in c_Statement_Implicit accessing $text
+
 	:	
 			c_Action_Statement
 	|		c_Rate_Statement
@@ -305,7 +344,8 @@ c_Quest_Statement
 	}
 	:
 	
-		'Evolvix' ws+ KC_QUEST ws+ 
+		'Evolvix' ws*   // TODO: add minimal requested Evolvix version info here??
+		KC_QUEST ws* 
 	
 		// LL: There are difficulties with separating UserIndex from numbers... so I will not do UserIndices right now. 
 		// (   b_UserIndex ws+  )   	{  std::cout << "    UserIndex = "  <<$b_UserIndex.text  << std::endl; }
@@ -340,7 +380,7 @@ c_Quest_Statement
 		
 		
 		
-		 CURLY_BRACKET_OPEN   ws+
+		 CURLY_BRACKET_OPEN   ws*
 		
 		
  			{     
@@ -354,9 +394,9 @@ c_Quest_Statement
 
 		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "    InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
 		
-		ws+
+		ws*
     	CURLY_BRACKET_CLOSE
-		
+		ws*
 	
 	;	
 	
@@ -382,7 +422,7 @@ c_Action_Statement
 	}
 	:
 	
-	 	KC_ACTION ws+ 
+	 	KC_ACTION ws* 
 			
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
@@ -436,7 +476,7 @@ c_Action_Statement
 			// TODO: The following code will need a lot of left-factoring....
 			
 			// .Does.Transform {...}
-			 KS_DOES ws* DOT_OPERATOR ws* KF_TRANSFORM ws* CURLY_BRACKET_OPEN ws* i_Action_Does_Transform_Parts  ws* CURLY_BRACKET_CLOSE 
+			 KS_DOES ws* DOT_OPERATOR ws* KF_TRANSFORM ws* CURLY_BRACKET_OPEN ws* i_Action_Does_Transform_Parts  ws* CURLY_BRACKET_CLOSE ws*
 		) 
 		|
 		(  // Curly bracket notation			
@@ -473,7 +513,7 @@ c_Action_Statement
 				
 			) 
 	 
-	    	CURLY_BRACKET_CLOSE		
+	    	CURLY_BRACKET_CLOSE		ws*
 	    ) 
 		
 		)
@@ -485,12 +525,12 @@ s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  | f_Fields_General ;
 
 
 f_Action_Does_Transform_Parts   
-	:	KF_TRANSFORM ws+     
+	:	KF_TRANSFORM ws*     
 		CURLY_BRACKET_OPEN ws* 
 
 		i_Action_Does_Transform_Parts
 		
-    	CURLY_BRACKET_CLOSE
+    	CURLY_BRACKET_CLOSE 
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
 				std::cout << "    Action Does Transform Field:   UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 			}  
@@ -1050,7 +1090,7 @@ c_Rate_Statement
 		
  
     	CURLY_BRACKET_CLOSE
-		
+		ws*
 	
 	;	
 	
@@ -1273,7 +1313,7 @@ b_Equation  				:	b_String		;
 		
  
     	CURLY_BRACKET_CLOSE
-			
+		ws*
 	
 	;
 	
@@ -1605,26 +1645,26 @@ i_Simulate_Easy_Start
 	}
 	:	KI_SIMULATE ws+ 
 		(
-			( b_Integer_Unsigned ws+ 'times' ws+ { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  } )
+			( b_Integer_Unsigned ws* 'times' ws* { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  } )
 		)?
 		(
-			( 'deterministically' ws+ { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; } )
+			( 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; } )
 			|
-			( 'stochastically' ws+ { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM"; } )
+			( 'stochastically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM"; } )
 		)?
 		(
-			'from'  ws+ b_Simulation_Time_Start ws+ {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
+			'from'  ws+ b_Simulation_Time_Start ws* {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-		(	( 'to' | 'until')  ws+ b_Simulation_Time_Stop ws* (	  b_Units?  )?	
+		(	( 'to' | 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units?  )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
 	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		)?
 		( ws* 'with'  ws* '{'  ws*  
 			(
-			(    'relative'  ws+ 'tolerance'   ws+ '='  ws+ b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
+			(    'relative'  ws* 'tolerance'   ws* '='  ws* b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
 			|
-			(	 'initial'  ws+ 'stepsize'   ws+ '='   ws+ b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
+			(	 'initial'  ws* 'stepsize'   ws* '='   ws* b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
 			)*   ws* '}' 
 		)?
 	 	{   //Export parsing results here  
@@ -1715,6 +1755,7 @@ d_InfoBlock
        	/// which repatedly assigns the text of MyMatchedElement element to the variable available.
        	/// While this is not very useful in itself, the same trick can send the info to more useful destinations.
        	 
+      	std::string InfoBlockReference; 
       	std::string InfoBlockType; 
       	std::string UserName; 
       	std::string UserIndex; 
@@ -1724,19 +1765,28 @@ d_InfoBlock
     	}
 	@init
 	{		
+		$d_InfoBlock::InfoBlockReference = "InfoRef27???"; // TODO implement this...
 		$d_InfoBlock::InfoBlockType = ""; 
 		$d_InfoBlock::UserName = ""; 
 		$d_InfoBlock::UserIndex = "";
 		$d_InfoBlock::OneLineSummary = "";
 		$d_InfoBlock::DetailsText = "";
-		$d_InfoBlock::AuthorLine = "";
+		$d_InfoBlock::AuthorLine = ""; // TODO: This is potentially many, so need to make an array; maybe store elsewhere...
 
 		// DEBUG:
 		std::cout << "\n*** Rule initialization complete for:   d_InfoBlock \n";
 	}
+	@after
+	{		
+		
+		// DEBUG:
+	 	// std::cout << "\n*** Complete Content of:   d_InfoBlock begin --------- \n"<< $text ;
+		std::cout << "\n*** Complete Content of:   d_InfoBlock end   --------- "<< std::endl;
+	}
 	:	b_InfoBlockType	ws*							// obligatry
+		 			{ $d_InfoBlock::InfoBlockType 	= $b_InfoBlockType.text;    }
 	
-		///////////////////////////////////////////////////////////////////////////////////////////////////
+/*		///////////////////////////////////////////////////////////////////////////////////////////////////
 		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
 			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
 			// TODO: In the Code below: Adjust the base class (here      d_InfoBlock    ) to its rightful identity...
@@ -1758,27 +1808,79 @@ d_InfoBlock
 				}
 			 )   |   ( )       // Nothing is a valid option too.
 		)  	 // End of reading in UserIndex and UserName 
+*/		///////////////////////////////////////////////////////////////////////////////////////////////////
+
 		///////////////////////////////////////////////////////////////////////////////////////////////////
-		 ':'	ws* b_OneLineSummary   						// obligatory
-		 
-		 
-		// b_AuthorLines?							// obligatory sequence for now ; else ANTLR throws errors
-	//	 ( b_DetailsText   )? 							// optional
-	//	 ( b_AuthorLine   )*	 							// optional
+		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
+			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
+			// TODO: In the Code below: Adjust the base class (here      d_InfoBlock    ) to its rightful identity...
+		//	( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// Lookup the version before 2013-07-18 in the repository to see the old version...
+		//  TODO: properly clean all this up... (also in other rules...)
+		
+			 ( Label_UserIndex=b_UserIndex  ws*  (Label_UserName=b_UserName  ws* )?			// if both are given, then an alternative sequence is allowed too.
+				{
+					$d_InfoBlock::UserIndex = $Label_UserIndex.text; 
+					$d_InfoBlock::UserName = $Label_UserName.text; 
+					//DEBUG
+					std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
+				}
+			 )
+			 |
+			 (  Label_UserName=b_UserName ws* ( Label_UserIndex=b_UserIndex ws* )? 			// if both are given, then an alternative sequence is allowed too.
+				{
+					$d_InfoBlock::UserIndex = $Label_UserIndex.text; 
+					$d_InfoBlock::UserName = $Label_UserName.text; 
+					//DEBUG
+					std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
+				}
+			 )   
+			 |   
+			 ( )       // Nothing is a valid option too.
+)  	 // End of reading in UserIndex and UserName 
+		///////////////////////////////////////////////////////////////////////////////////////////////////
+		 ':'	ws* b_OneLineSummary  ws* 						// obligatory
+		 			{ $d_InfoBlock::OneLineSummary 	= $b_OneLineSummary.text;   }
+		 ( 	 // anything beyond OneLineSummary?
+			 (
+					( 	b_AuthorLine 	ws* )+			// there was at least one authorline before the details. 	
+					(
+						(	( 	Label_DetailsText=b_DetailsText   ws* 	// Details follow on AuthorLine
+		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
+		 					// works without problem http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
+							) 			
+							(  	b_AuthorLine  	ws* )*	 		// optional
+						)
+						|
+						(	// Only AuthorLines, no details. 
+						)
+					)	// end of options after one AuthorLine		 
+			 )  // End of option: Authorline after OneLineSummary
+			 |
+			 (	// Details first
+					( 	Label_DetailsText=b_DetailsText   		// details text is given directly
+		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
+		 					// works without problem http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
+						ws* 
+					) 			
+					(  	b_AuthorLine  	ws* )*	 		// optional
+			 )	
+		 )?  // end of anything beyond OneLineSummary (all is optional)
 		 
  			{     
-				$d_InfoBlock::InfoBlockType = $b_InfoBlockType.text; 
-
-				$d_InfoBlock::OneLineSummary = $b_OneLineSummary.text; 
-		//		$d_InfoBlock::DetailsText = $b_DetailsText.text; 
-		//		$d_InfoBlock::AuthorLine = $b_AuthorLine.text; 
+				
+		 		$d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    
+		 		// works without a problem. http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
+				
 				
 				// DEBUG:
-				std::cout  << "    InfoBlockType = "  << $d_InfoBlock::InfoBlockType  << "   UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl << "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl ;
-				// << "DetailsText = "  << $d_InfoBlock::DetailsText << std::endl << "AuthorLine = "  << $d_InfoBlock::AuthorLine  << std::endl; 
+				std::cout   << "    InfoBlockType = "  	<< $d_InfoBlock::InfoBlockType  
+							<< "   UserIndex = "  		<< $d_InfoBlock::UserIndex  
+							<< "   UserName = "  		<< $d_InfoBlock::UserName 		<< std::endl 
+							<< "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl  
+							<< "    DetailsText = "  	<< $d_InfoBlock::DetailsText 	<< std::endl ;  
 			} 
 		 
-		// (  '{' (ws* d_InfoBlock )* ws* '}' ) 					// optional
+		 (  '{' ws* ( d_InfoBlock ws* )*  '}' ws* )? 					// optional
 		 
 	;
 
@@ -1789,31 +1891,274 @@ b_OneLineSummary
 	:	b_String
 	;	
 b_AuthorLine
-	:		( 'Created'  |  'Modified'  |  'Reviewed' ) SPACE_TAB+
-		  	( 'by'SPACE_TAB+ b_ResearcherID SPACE_TAB+ 'on'  SPACE_TAB+  b_Date  SPACE_TAB+	'version' SPACE_TAB+ b_Version   ) 
+	scope 
+	{
+      	std::string AuthorLineType; // Created, Modified, Reviewed, where Modified is the default.
+      	std::string ResearcherID; 
+      	std::string Date; 
+      	std::string Version; 
+    }
+	@init
+	{		
+		// TODO link this Author line back to the infoblock... somehow... $d_InfoBlock::InfoBlockReference = "InfoRef27???"; 
+		$b_AuthorLine::AuthorLineType = "";  
+		$b_AuthorLine::ResearcherID = ""; 
+		$b_AuthorLine::Date = "";
+		$b_AuthorLine::Version = ""; 
+		
+		// DEBUG:
+		std::cout << "\n*** Rule initialization complete for:   b_AuthorLine \n";
+	}	
+	@after
+	{		
+		// DEBUG:
+//		std::cout << "\n*** Complete Content of:   b_AuthorLine begin --------- \n"<< $text ;
+		std::cout 	<< "    Complete Content of:   b_AuthorLine"
+					<< "  Type:  " << $b_AuthorLine::AuthorLineType
+					<< "  Researcher:  " << $b_AuthorLine::ResearcherID
+					<< "  Date:  " << $b_AuthorLine::Date
+					<< "  Version:  " << $b_AuthorLine::Version
+					<< std::endl;
+	}
+
+	:		
+	
+	
+	
+	
+			( b_AuthorLineType ws*	
+					(
+						( b_ResearcherID 	ws*
+									( 		( b_Date   	 ws*		( b_Version ws* )?  		) 
+										|	( b_Version  ws* 		( b_Date ws* )?  			)
+									)?
+						) 
+						|
+						( b_Date 	ws*
+									( 		( b_ResearcherID  ws* 	( b_Version ws* )?  		) 
+										|	( b_Version   	  ws*   ( b_ResearcherID ws* )?  	)
+									)?
+						) 
+						|
+						( b_Version ws*	
+									( 		( b_Date   		  ws*	( b_ResearcherID ws* )?  	)
+										|	( b_ResearcherID  ws* 	( b_Date ws* )?  			)
+									)?
+						) 
+						|
+						() // nothing
+					)
+			)
+			|
+			( b_ResearcherID  ws*	
+					(
+						( b_AuthorLineType 	ws*
+									( 		( b_Date   	 ws*		( b_Version ws* )?  		) 
+										|	( b_Version  ws* 		( b_Date ws* )?  			)
+									)?
+						) 
+						|
+						( b_Date 	ws*
+									( 		( b_AuthorLineType  ws* 	( b_Version ws* )?  		) 
+										|	( b_Version   	    ws*   	( b_AuthorLineType ws* )?  	)
+									)?
+						) 
+						|
+						( b_Version ws*	
+									( 		( b_Date   		  	ws*		( b_AuthorLineType ws* )?  	)
+										|	( b_AuthorLineType  ws* 	( b_Date ws* )?  			)
+									)?
+						) 
+						|
+						() // nothing
+					)
+			)
+			|
+			( b_Date  ws*	
+					(
+						( b_ResearcherID 	ws*
+									( 		( b_AuthorLineType    	ws*		( b_Version ws* )?  		) 
+										|	( b_Version  			ws*     ( b_AuthorLineType ws* )?  			)
+									)?
+						) 
+						|
+						( b_AuthorLineType 	ws*
+									( 		( b_ResearcherID  ws* 	( b_Version ws* )?  		) 
+										|	( b_Version   	  ws*   ( b_ResearcherID ws* )?  	)
+									)?
+						) 
+						|
+						( b_Version ws*	
+									( 		( b_AuthorLineType    	ws*		( b_ResearcherID ws* )?  	)
+										|	( b_ResearcherID  		ws* 	( b_AuthorLineType ws* )?  			)
+									)?
+						) 
+						|
+						() // nothing
+					)
+			)
+			|
+			( b_Version  ws*	
+					(
+						( b_ResearcherID 	ws*
+									( 		( b_Date   	 		ws*		( b_AuthorLineType ws* )?  		) 
+										|	( b_AuthorLineType  ws* 		( b_Date ws* )?  			)
+									)?
+						) 
+						|
+						( b_Date 	ws*
+									( 		( b_ResearcherID  	ws*   ( b_AuthorLineType ws* )?  		) 
+										|	( b_AuthorLineType  ws*   ( b_ResearcherID ws* )?  	)
+									)?
+						) 
+						|
+						( b_AuthorLineType ws*	
+									( 		( b_Date   		  ws*	( b_ResearcherID ws* )?  	)
+										|	( b_ResearcherID  ws* 	( b_Date ws* )?  			)
+									)?
+						) 
+						|
+						() // nothing
+					)
+			)
+			 
+			
+		 
+    ;    
+
+
+	 /*  	   	
+		
+	(	// start with 'Created...'
+
+			b_AuthorLineType
+			b_ResearcherID?
+			b_Date?
+			b_Version?        
+		)
+		
+		
+		;
+		 /*
+			( K_Created  { $b_AuthorLine::AuthorLineType = "cr" ;} 
+			| K_Modified { $b_AuthorLine::AuthorLineType = "mo" ;}  
+			| K_Reviewed { $b_AuthorLine::AuthorLineType = "re" ;} 
+			) ws*
+		  	( K_by ws* b_ResearcherID ws* K_on  ws*  b_Date  ws*	K_version ws* b_Version   ) 
 	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
+	   	   	//	| ( ( 'version' b_Version )?  'on' b_Date 'by' b_ResearcherID  	    )  
+
+		)
+		|
+		(	// start with 'Version...'
+			// 1. only version
+			// 2. Version... created...on by 
+			// 3. Version... created...by on 
+		
+		)
 	;
+				
+	   	   	
+	   	   	
+ Keywords used throughout Evolvix
+ 	K_Replace		='Replace' ;
+ 	K_replace		='replace' ;
+ 	K_the			='the' ;
+ 	
+ 	K_Created		= 'Created' ; 
+ 	K_created		= 'created' ; 
+ 	K_Modified		= 'Modified' ; 
+ 	K_modified		= 'modified' ; 
+ 	K_Reviewed		= 'Reviewed' ; 
+ 	K_reviewed		= 'reviewed' ; 
+ 	
+ 		:		( 'Created'  |  'Modified'  |  'Reviewed' ) ws+
+		  	( 'by' ws+ b_ResearcherID ws+ 'on'  ws+  b_Date  ws+	'version' ws+ b_Version   ) 
+	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
+
+
+				std::cout   << "    InfoBlockType = "  << $d_InfoBlock::InfoBlockType  
+								<< "   UserIndex = "  << $d_InfoBlock::UserIndex  
+								<< "   UserName = "  << $d_InfoBlock::UserName << std::endl 
+							<< "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl  
+							<< "    DetailsText = "  << $d_InfoBlock::DetailsText << std::endl ;  
+
+	   	   	
+	   */	   	
+b_AuthorLineType
+	@init
+	{			
+		$b_AuthorLine::AuthorLineType = "Modified"; // TODO: turn this into an enum/int...
+	}
+	:		   	   	
+		(		( K_Created | K_created ) 		
+					{ $b_AuthorLine::AuthorLineType = "cr" ;
+					} 
+			| 	( K_Modified | K_modified ) 	
+					{ $b_AuthorLine::AuthorLineType = "mo" ;
+					}  
+			| 	( K_Reviewed | K_reviewed ) 	
+					{ $b_AuthorLine::AuthorLineType = "re" ;
+					}  
+		) 	ws*
+		{
+			//DEBUG: std::cout   << "    AuthorLineType = "  << $b_AuthorLine::AuthorLineType << std::endl ;   
+		}
+   	 ;
+	   	   	
 b_DetailsText
-	:	b_String // Future: Triple Quotes ... '"""'('"')* ( ESC_SEQ | ~('\\'|'"""') )* '"""'('"')* // '""' b_String '""'
+	:	b_String // Up to the user if this is double quoted or triple double quoted.
 	;
 b_ResearcherID
-	:	IDENTIFIER 
-// 	 	| 	b_String   
-// 	 	| 	b_ReplaceStatement
+	:	( 	K_By  | K_by	)  ws* 
+			// maybe crash causing??	(	IDENTIFIER  ws* { $b_AuthorLine::ResearcherID = $b_ResearcherID.text   ; }   // Alternative: $IDENTIFIER->getText(); 
+ 	 	(	b_UserName ws*
+ 	 	
+   	 	    // TODO: eventually introduce replace here....  b_Identifier_or_String_or_ReplaceStatement   ws* 
+ 	 	 	{ $b_AuthorLine::ResearcherID = $b_UserName.text  ;  }
+		)  
+		{
+			//DEBUG: std::cout   << "    ResearcherID = "  << $b_AuthorLine::ResearcherID << std::endl ;   
+		}
+
 	;
-	
-	
+			 
+
+
 b_Date
-	:	DATE 
+	:	( 	K_On  | K_on	)  ws* 
+		(	DATE   ws* { $b_AuthorLine::Date = $DATE.text  ;  } )   // Alternative: $IDENTIFIER->getText();  
+// 	 	| 	b_String    ws* 
+// 	 	| 	b_ReplaceStatement ws* 
+		 
+		{
+			//DEBUG: std::cout   << "    Date = "  << $b_AuthorLine::Date << std::endl ;   
+		}
 	;
 
-	
 b_Version
-	:	 ( 	'v' DIGIT+ 'r' DIGIT+ 'c' DIGIT+  )  // v#r#c# (= version # release # change #)
-// 	 		b_UserIndex
-// 	 	| 	b_String   
-// 	 	| 	b_ReplaceStatement
-	;	
+	:	( 	K_Version  | K_version	)  ws* 
+		(	
+ 	 	 	// TODO eventually introduce Replace here.... b_Identifier_or_String_or_ReplaceStatement
+ 	 	 	
+ 	 	 	( b_UserName   ws* 		 			{ $b_AuthorLine::Version = $b_UserName.text  ;  } )
+        |  (  b_UserIndex  ws* 					{ $b_AuthorLine::Version = $b_UserIndex.text  ;  } )
+        
+//		|	b_Version_v0r0c0   ws* // No longer needed as Identifier captures this case...
+// 	 	| 	b_ReplaceStatement ws* 
+		) 
+		{
+			//DEBUG: std::cout   << "    Version = "  << $b_AuthorLine::Version << std::endl ;   
+		}
+	;
+	
+// Problem: the v0r0c0 is recognized by the lexer as an identifier. 
+//          ==> No point in trying to teach the lexer; It would lead to an ugly grammar, similar to the Float/Int/UserIndex solution.
+//              And all we would gain would be a restriction at the version level. If versions can be strings, why not identifiers?
+//              If versions can be Replaced by "...", why not do the whole consistency cecking for version in some transformer...
+//			b_Version_v0r0c0	
+//				:	 '!'	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL // 'r' DIGIT+ 'c' DIGIT+  )  // v#r#c# (= version # release # change #)
+//				;	
 
 
 ///////////////////////////////// InfoBlock Statements End //////////////////////////////////////////
@@ -1830,11 +2175,48 @@ b_UserIndex
 	
 	*/
 b_UserName
+    scope {
+	      	std::string FinalString; 
+		    long 		LineNumber; 
+		    long 		PositionInLine; 
+    }
+	@init
+	{		
+		$b_UserName::FinalString 		= ""; 
+		$b_UserName::LineNumber 		= 0; 
+		$b_UserName::PositionInLine 	= 0; 
+		// DEBUG: std::cout << "\n*** Rule initialization complete for:   b_UserName \n";
+	}
+	@after
+	{	// DEBUG: std::cout 	<< "    Complete Content of:   b_UserName at Line "  << $b_UserName::LineNumber  << " Position "  << $b_UserName::PositionInLine << " ==  "<< $b_UserName::FinalString << std::endl;
+	}	
 	:	
-		//( K_REPLACE ) =>  b_ReplaceStatement     |   
-		b_String
-	| 	b_Identifier 	
+		// TODO Later: do allow UserName to be replaced. 
+		// this allows easy switching of attributes in certain Item definitions from one Item to another
+ 		
+ 		// b_Identifier_or_String_or_ReplaceStatement
+ 		
+ 		 // 	( K_Replace ws* K_by ws*  ) =>   b_ReplaceStatement   	| 
+
+	
+	
+	    STRING
+			{   $b_UserName::FinalString 		= $STRING->getText()  ; 
+				$b_UserName::LineNumber 		= $STRING->get_line() ; 
+				$b_UserName::PositionInLine 	= $STRING->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    STRING =   "  << $STRING->getText()  << std::endl   ; 
+			}	
+	|	IDENTIFIER
+			{   $b_UserName::FinalString 		= $IDENTIFIER->getText()  ; 
+				$b_UserName::LineNumber 		= $IDENTIFIER->get_line() ; 
+				$b_UserName::PositionInLine 	= $IDENTIFIER->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
+			}	
 	;
+	
+	
 
 b_UserName_UNUI  :	b_UserName ;
 b_UserName_UIUN  :	b_UserName ;
@@ -1844,16 +2226,87 @@ b_UserIndex_UIUN  :	b_UserIndex ;
 
 	
 b_UserIndex
+    scope {
+	      	std::string FinalString; 
+		    long 		LineNumber; 
+		    long 		PositionInLine; 
+    }
+	@init
+	{		
+		$b_UserIndex::FinalString 		= ""; 
+		$b_UserIndex::LineNumber 		= 0; 
+		$b_UserIndex::PositionInLine 	= 0; 
+		// DEBUG: std::cout << "\n*** Rule initialization complete for:   b_UserIndex \n";
+	}
+	@after
+	{	// DEBUG: std::cout 	<< "    Complete Content of:   b_UserIndex at Line "  << $b_UserIndex::LineNumber  << " Position "  << $b_UserIndex::PositionInLine << " ==  "<< $b_UserIndex::FinalString << std::endl;
+	}	
 	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+			{   $b_UserIndex::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
+				$b_UserIndex::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
+				$b_UserIndex::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+			}	
 	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+			{   $b_UserIndex::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
+				$b_UserIndex::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
+				$b_UserIndex::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			}	
 	|	USERINDEX_3LEVEL_OR_MORE
+			{   $b_UserIndex::FinalString 		= $USERINDEX_3LEVEL_OR_MORE->getText()  ; 
+				$b_UserIndex::LineNumber 		= $USERINDEX_3LEVEL_OR_MORE->get_line() ; 
+				$b_UserIndex::PositionInLine 	= $USERINDEX_3LEVEL_OR_MORE->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    USERINDEX_3LEVEL_OR_MORE =   "  << $USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
+			}	
 	;
 	
-b_Number_Unsigned 
-	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL 
+b_Number_Unsigned
+    scope {
+	      	std::string FinalString; 
+		    long 		LineNumber; 
+		    long 		PositionInLine; 
+    }
+	@init
+	{		
+		$b_Number_Unsigned::FinalString 		= ""; 
+		$b_Number_Unsigned::LineNumber 		= 0; 
+		$b_Number_Unsigned::PositionInLine 	= 0; 
+		// DEBUG:
+		std::cout << "\n*** Rule initialization complete for:   b_Number_Unsigned \n";
+	}
+	@after
+	{	// DEBUG:
+		std::cout 	<< "    Complete Content of:   b_Number_Unsigned at Line "  << $b_Number_Unsigned::LineNumber 
+					<< " Position "  << $b_Number_Unsigned::PositionInLine << " ==  "<< $b_Number_Unsigned::FinalString << std::endl;
+	}	
+	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
+				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
+				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+			}	
 	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
+				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
+				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			}	
 	|	UNSIGNED_FLOAT_WITH_EXPONENT
+			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  ; 
+				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
+				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
+			// DEBUG
+			// std::cout  << "    UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
+			}	
 	;
+	
+	
 	
 b_Integer_Unsigned
 	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
@@ -1863,14 +2316,16 @@ b_Integer_Unsigned
 b_String
 	:
 		STRING
-			{ 	std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
+			{ 	// DEBUG:
+			//std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
 			}	
     ;    
     
 b_Identifier
 	:	IDENTIFIER  
 	   	{
-					std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
+			// DEBUG:
+			//		std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
 					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 		}
 	;
@@ -1881,7 +2336,7 @@ b_Identifier
  b_ReplaceStatement 	
  	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @after $text...
  	 //	    @after{  	std::string a = $text   ; }  // same as the cout statement above...
-  	:	( K_REPLACE ws* K_BY ws* 
+  	:	( K_Replace ws* K_by ws* 
  	
 	( 
  			b_Identifier 
@@ -1893,14 +2348,16 @@ b_Identifier
  ;	
 
 b_Identifier_or_String_or_ReplaceStatement 
-	   @after{  	std::cout  << "    b_Identifier_or_String_or_ReplaceStatement @after = " << $text<<  std::endl ; }  // Makes the code crash in the b_ReplaceStatement @after $text...
+// TODO: resolve the following: how should be best document the parser activity?
+// Activating the following line makes the code crash if any other rule wants to print a statement including the results of this rule...   
+// @after{  	std::cout  << "    b_Identifier_or_String_or_ReplaceStatement @after = " << $text<<  std::endl ; }  // Makes the code crash in the b_ReplaceStatement @after $text...
 	: 
 	
  		( 
- 			( K_REPLACE ws+ K_BY ws*  ) =>   b_ReplaceStatement   
+ 			( K_Replace ws* K_by ws*  ) =>   b_ReplaceStatement   
 		 		//	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
 		 		// 	{  std::string a = $b_ReplaceStatement.text    ;  }  //  this assignment also ... leads to CRASH with ugly seg fault in low level fragment.. 
- 			|  ( ~K_REPLACE   ) => b_Identifier   
+ 			|  ( ~K_Replace   ) => b_Identifier   
 		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier.text << std::endl   ;  }  // works
  			|  b_String   
 		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_String.text << std::endl   ;  }   // works 
@@ -2027,15 +2484,18 @@ UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
 UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
 	:	( DIGIT+ DOT DIGIT+ )   // 1.2 can be UserIndex or Float without exponent
 	|	(        DOT DIGIT+ )	// .05 is short for 0.05  // leading dot is allowed in UserIndex
+	|	( DIGIT+ DOT        )	// 1.   is short for 1.0 and should not be a syntax error for float or UserIndex, even if unusual
 	;
 
 UNSIGNED_FLOAT_WITH_EXPONENT
-	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT
+	:	
+			( UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT  )  // .2e5 etc
+		| 	( UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL  				EXPONENT  )	 // 1e5  is a valid float too
 	;
 
 
 USERINDEX_3LEVEL_OR_MORE
-	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL DOT ( DOT | DIGIT )*
+	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL DOT ( DOT | DIGIT )*   // allow dot at the end.
 	;
 
 DATE
