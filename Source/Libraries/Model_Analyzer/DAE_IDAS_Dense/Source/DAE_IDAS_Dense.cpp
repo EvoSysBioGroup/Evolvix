@@ -133,9 +133,54 @@ void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
 
         TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
         
-        
         if (ida_status == IDA_TSTOP_RETURN) {
             break;
+        }
+        
+        if(ida_status < 0){
+            
+            if(ida_status == IDA_CONV_FAIL){
+                std::cout << "failed to get convergence of the Newton iterations";
+                exit(EXIT_FAILURE);
+                break;
+            }
+            
+            if(ida_status == IDA_LINESEARCH_FAIL){
+                std::cout << "The linesearch algorithm failed to ﬁnd a solution with a step larger than steptol in weighted RMS norm";
+                exit(EXIT_FAILURE);
+                break;
+            }
+            
+            if(ida_status == IDA_ILL_INPUT){
+                std::cout << "One of the input arguments was illegal";
+                exit(EXIT_FAILURE);
+                break;
+            }
+            
+            if(ida_status == IDA_LSETUP_FAIL){
+                std::cout << "The linear solver’s setup function failed in an unrecoverable manner";
+                exit(EXIT_FAILURE);
+                break;
+            }
+            
+            if(ida_status == IDA_LINIT_FAIL){
+                std::cout << "The linear solver’s initialization function failed";
+                exit(EXIT_FAILURE);
+                break;
+            }
+            
+            if(ida_status == IDA_LSOLVE_FAIL){
+                std::cout << "The linear solver’s solve function failed in an unrecoverable manner";
+                exit(EXIT_FAILURE);
+                break;
+            }
+            
+            if(ida_status == IDA_RES_FAIL){
+                std::cout << "The user’s residual function returned a nonrecoverable error ﬂag" << std::endl;
+                exit(EXIT_FAILURE);
+                break;
+            }
+            
         }
     }
 

@@ -56,10 +56,6 @@
 #include "muParser/muParser.h"
 
 #include <fstream>
-namespace std {
-    /*! STL vector class */
-    template<class T> class vector { public: T element; };
-}
 
 
 namespace Evolvix {

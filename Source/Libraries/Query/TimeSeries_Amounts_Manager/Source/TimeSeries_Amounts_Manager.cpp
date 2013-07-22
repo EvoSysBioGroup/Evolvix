@@ -55,7 +55,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
          
      TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__Part__Memo_ID (Current_TimeSeries), TS_rpar.Get_EIR__Part__User_Index(Current_TimeSeries)).c_str())));
      
-     *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__Memo_ID (Current_TimeSeries) << std::endl;
+     *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << std::endl;
  
      }
 
