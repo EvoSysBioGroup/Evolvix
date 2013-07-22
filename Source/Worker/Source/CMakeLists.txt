@@ -42,6 +42,11 @@
 # Set the project name
 PROJECT(Workers)
 
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Source" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/lib")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/lib")
+
+
 #Gather all the header files for the Worker library
 file(GLOB Worker_Headers "${EVOLVIX_SOURCE_DIR}/Evolvix_Headers/*.hpp")
 
@@ -62,6 +67,9 @@ SET(Common_Worker_Components
 	"${MUPARSER_LIB}"
 	"${PROTOBUF_LIBS}"
 )
+
+link_directories("${EVOLVIX_BUILD_DEPS_DIR}/cmake/idas/src/idas")
+link_directories("${EVOLVIX_BUILD_DEPS_DIR}/cmake/idas/src/nvec_ser")
 
 add_executable(Worker_SSA_SDM  "${EVOLVIX_SOURCE_WORKER_DIR}/Source/Worker_main.cpp")
 target_link_libraries(Worker_SSA_SDM

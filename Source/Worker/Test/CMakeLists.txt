@@ -48,6 +48,8 @@ SET(Common_Worker_Components
 	DAE_IDAS_Dense_Lib
 	TSM_Lib
 	Internal_Rep_Lib
+	gtest
+	gtest_main
 	"${MUPARSER_LIB}"
 	"${PROTOBUF_LIBS}"
 )
@@ -56,16 +58,14 @@ add_executable(Worker_SSA_SDM_Tests  "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM
 
 target_link_libraries(Worker_SSA_SDM_Tests
     ${Common_Worker_Components}
-	${GTEST_LIB}
-    ${GTEST_MAIN_LIB}
-    ${GMOCK_LIB})
+    gmock
+)
     
 add_executable(Worker_Tests_DAE_IDAS "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_Worker_Test.cpp")
 
 target_link_libraries(Worker_Tests_DAE_IDAS
     ${Common_Worker_Components}
-	${GTEST_LIB}
-    ${GTEST_MAIN_LIB})
+)
 
 ADD_TEST(Worker_SSA_SDM   Worker_SSA_SDM_Tests)
 

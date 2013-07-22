@@ -667,13 +667,13 @@ function Check_And_Build_Dependencies() {
 
     Check_muParser
 
-    Check_IDAS
+    #Check_IDAS
 
     Check_Protobuf
 
-    Check_Gtest
+    #Check_Gtest
 
-    Check_Gmock
+    #Check_Gmock
 
     Print_Section_Divider
 

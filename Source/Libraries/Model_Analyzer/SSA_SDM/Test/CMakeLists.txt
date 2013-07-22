@@ -48,9 +48,10 @@ add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files} ${SSA_SDM_Test_Headers})
 
 target_link_libraries(SSA_SDM_Tests
                       SSA_SDM_Lib
-                      ${GTEST_LIB}
-                      ${GTEST_MAIN_LIB}
-                      ${GMOCK_LIB})
+                      gtest
+                      gtest_main
+                      gmock
+)
 
 ADD_TEST(SSA_SDM SSA_SDM_Tests)
 
