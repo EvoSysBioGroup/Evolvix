@@ -60,7 +60,7 @@ ENDIF()
 FIND_PACKAGE(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
 FIND_PACKAGE(muParser REQUIRED)
 
-Install_gmock()
+Add_gmock()
 
 #FIND_PACKAGE(IDAS REQUIRED)
 #FIND_PACKAGE(gtest REQUIRED)

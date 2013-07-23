@@ -119,32 +119,3 @@ SET(EVOLVIX_BUILD_WORKER_DIR  "${EVOLVIX_BUILD_DIR}/Worker")
 SET(EVOLVIX_SOURCE_COORDINATOR_DIR "${EVOLVIX_SOURCE_DIR}/Coordinator")
 SET(EVOLVIX_BUILD_COORDINATOR_DIR  "${EVOLVIX_BUILD_DIR}/Coordinator")
 
-
-#########
-#########
-#
-# Dependencies paths
-#
-#########
-
-# ANTLR (ToDo : At some point the files here should get copied into Build/Dependencies/include
-SET(EVOLVIX_HEADER_ANTLR_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/ANTLR_Cpp_Library/include")
-
-# boost 
-SET(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_52_0")
-
-# muparser 
-SET(EVOLVIX_SOURCE_MUPARSER_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3")
-
-# Protocol Buffers
-SET(EVOLVIX_SOURCE_PROTOBUF_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ProtocolBuffers")
-
-# sundials IDAS
-SET(EVOLVIX_SOURCE_IDAS_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials/idas-1.1.0")
-
-# gtest
-SET(EVOLVIX_SOURCE_GTEST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gtest-1.6.0")
-
-# gmock
-SET(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.6.0")
-

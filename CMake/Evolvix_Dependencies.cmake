@@ -33,6 +33,38 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+include(ExternalProject)
+
+
+#########
+#########
+#
+# Dependencies paths
+#
+#########
+
+# ANTLR (ToDo : At some point the files here should get copied into Build/Dependencies/include
+SET(EVOLVIX_HEADER_ANTLR_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/ANTLR_Cpp_Library/include")
+
+# boost 
+SET(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_52_0")
+
+# muparser 
+SET(EVOLVIX_SOURCE_MUPARSER_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3")
+
+# Protocol Buffers
+SET(EVOLVIX_SOURCE_PROTOBUF_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ProtocolBuffers")
+
+# sundials IDAS
+SET(EVOLVIX_SOURCE_IDAS_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials/idas-1.1.0")
+
+# gtest
+SET(EVOLVIX_SOURCE_GTEST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gtest-1.6.0")
+
+# gmock
+SET(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.6.0")
+
+
 
 function(Build_boost)
 
@@ -40,10 +72,29 @@ endfunction()
 
 
 
-function(Install_gmock)
-    FILE(COPY "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock"       DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include/google")
-    FILE(COPY "${EVOLVIX_SOURCE_GMOCK_DIR}/gtest/include/gtest" DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include/google")
-    add_subdirectory("${EVOLVIX_SOURCE_GMOCK_DIR}" "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock")
+function(Add_gmock)
+
+    file(COPY "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock"       DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include/google")
+    file(COPY "${EVOLVIX_SOURCE_GMOCK_DIR}/gtest/include/gtest" DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include/google")
+
+    set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_DEPS_DIR}/cmake")
+    
+    set(LIBRARY_OUTPUT_DIRECTORY "${EVOLVIX_BUILD_DEPS_DIR}/lib")
+    
+    ExternalProject_Add(gmock
+        SOURCE_DIR "${EVOLVIX_SOURCE_GMOCK_DIR}"
+        BINARY_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock"
+#        CMAKE_ARGS  -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY:PATH="${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock"
+#                    -DCMAKE_INSTALL_PREFIX:PATH="${EVOLVIX_BUILD_DEPS_DIR}"
+
+        INSTALL_COMMAND ""
+    )
+    
+    set(GMOCK_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock/Debug/libgmock.a"            CACHE INTERNAL "")
+    set(GMOCK_MAIN_LIB "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock/Debug/libgmock.a"            CACHE INTERNAL "")
+    set(GTEST_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock/gtest/Debug/libgtest.a"      CACHE INTERNAL "")
+    set(GTEST_MAIN_LIB "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock/gtest/Debug/libgtest_main.a" CACHE INTERNAL "")
+
 endfunction()
 
 

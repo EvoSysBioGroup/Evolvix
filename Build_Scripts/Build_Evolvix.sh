@@ -53,9 +53,6 @@ EVOLVIX_DOCUMENTATION="${EVOLVIX_BUILD_ROOT_DIR}/Documentation"
 EVOLVIX_BUILD_WORKERS_DIR="${EVOLVIX_BUILD_DIR}/Worker"
 EVOLVIX_BUILD_COORDINATOR_DIR="${EVOLVIX_BUILD_DIR}/Coordinator"
 
-#used by the CMake files
-#export EVOLVIX_ROOT_DIR=${EVOLVIX_ROOT_DIR}
-
 
 
 #################################################################################

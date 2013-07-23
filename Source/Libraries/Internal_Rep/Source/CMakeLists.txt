@@ -5,7 +5,7 @@ add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source/Protobuf" "${EVOLVIX_BUILD
 
 file(GLOB Internal_Rep_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
-add_library(Internal_Rep_Lib STATIC 
+add_library(Internal_Rep_Lib OBJECT STATIC 
 	"${EVOLVIX_HEADER_DIR}/Internal_Rep.hpp" 
 	${Internal_Rep_CPP_Files}
 )

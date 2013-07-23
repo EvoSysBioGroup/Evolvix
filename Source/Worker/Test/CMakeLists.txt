@@ -43,22 +43,24 @@
 PROJECT(Worker_Tests)
 
 SET(Common_Worker_Components 
-	Worker_Lib
-	SSA_SDM_Lib
-	DAE_IDAS_Dense_Lib
-	TSM_Lib
-	Internal_Rep_Lib
-	gtest
-	gtest_main
-	"${MUPARSER_LIB}"
-	"${PROTOBUF_LIBS}"
+    Worker_Lib
+    SSA_SDM_Lib
+    DAE_IDAS_Dense_Lib
+    TSM_Lib
+    Internal_Rep_Lib
+    "${MUPARSER_LIB}"
+    "${PROTOBUF_LIBS}"
 )
 
 add_executable(Worker_SSA_SDM_Tests  "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp")
 
+add_dependencies(Worker_SSA_SDM_Tests gmock)
+
 target_link_libraries(Worker_SSA_SDM_Tests
     ${Common_Worker_Components}
-    gmock
+    "${GMOCK_LIB}"
+    "${GTEST_MAIN_LIB}"
+    "${GTEST_LIB}"
 )
     
 add_executable(Worker_Tests_DAE_IDAS "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_Worker_Test.cpp")
