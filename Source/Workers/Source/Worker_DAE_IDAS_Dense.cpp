@@ -43,6 +43,21 @@
 
 namespace E = Evolvix;
 
-Evolvix::Worker_DAE_IDAS_Dense::Worker_DAE_IDAS_Dense() {}
+E::Worker_DAE_IDAS_Dense::Worker_DAE_IDAS_Dense() {}
 
-Evolvix::Worker_DAE_IDAS_Dense::~Worker_DAE_IDAS_Dense() {}
+E::Worker_DAE_IDAS_Dense::~Worker_DAE_IDAS_Dense() {}
+
+void E::Worker::Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar) {
+    E::Worker_DAE_IDAS_Dense IDAS_Worker;
+    IDAS_Worker.Start(IntRep_rpar);
+}
+
+void E::Worker_DAE_IDAS_Dense::Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar) {
+    E::Model_Analyzer::DAE_IDAS_Dense DAE_Solver;
+    DAE_Solver.Initialize(IntRep_rpar);
+    
+    E::Query::TimeSeries_Amounts_Manager TSM;
+    TSM.Initialize(IntRep_rpar);
+    
+    DAE_Solver.Start(TSM);
+}

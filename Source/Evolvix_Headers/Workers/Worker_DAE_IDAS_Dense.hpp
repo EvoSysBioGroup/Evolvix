@@ -43,6 +43,8 @@
 #define	WORKER_DAE_IDAS_DENSE_H
 
 #include "Evolvix_Headers/Workers/Worker.hpp"
+#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -54,6 +56,9 @@ namespace Evolvix {
     public:
         Worker_DAE_IDAS_Dense();
         virtual ~Worker_DAE_IDAS_Dense();
+        
+        /// \todo Change this code once the Internal_Rep class exists
+        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
     };
 }
 #endif	/* WORKER_DAE_IDAS_DENSE_H */

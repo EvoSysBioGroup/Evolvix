@@ -43,8 +43,8 @@
 #define	WORKER_SSA_SDM_H
 
 #include "Evolvix_Headers/Workers/Worker.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -56,10 +56,9 @@ namespace Evolvix {
     public:
         Worker_SSA_SDM();
         virtual ~Worker_SSA_SDM();
+        
+        /// \todo Change this code once the Internal_Rep class exists
         void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
-
-    private:
-        Evolvix::Model_Analyzer::SSA_SDM SDM_Simulator;
     };
 }
 #endif	/* WORKER_SSA_SDM_H */
