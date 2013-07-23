@@ -43,6 +43,7 @@
 #define	WORKER_SSA_SDM_H
 
 #include "Evolvix_Headers/Workers/Worker.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
