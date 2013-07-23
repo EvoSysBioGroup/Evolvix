@@ -43,6 +43,7 @@
 #define	WORKER_SSA_SDM_H
 
 #include "Evolvix_Headers/Workers/Worker.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -54,6 +55,10 @@ namespace Evolvix {
     public:
         Worker_SSA_SDM();
         virtual ~Worker_SSA_SDM();
+        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+
+    private:
+        Evolvix::Model_Analyzer::SSA_SDM SDM_Simulator;
     };
 }
 #endif	/* WORKER_SSA_SDM_H */
