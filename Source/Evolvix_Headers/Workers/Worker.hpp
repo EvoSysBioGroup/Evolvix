@@ -1,5 +1,5 @@
 ///
-///  @file  Worker.cpp
+///  @file  Worker.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///
-///  Copyright (c) 06/15/2013  Authors and contributors as listed in the corresponding
+///  Copyright (c) 06/18/2013  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -39,65 +39,23 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
+#ifndef WORKER_H
+#define	WORKER_H
 
-#include "Evolvix_Headers/Worker.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
-namespace E = Evolvix;
-
-E::Worker::Worker(){
+int main(int argc, char* argv[]) {}
+ 
+////////////////////////////////////////////////////////////////////////////////
+///  @brief   <#ToDo_brief_description#>
+///  @details <#ToDo_detailed_description#>
+///  @sa      <#ToDo_see_also_name#>
+////////////////////////////////////////////////////////////////////////////////
+namespace Evolvix {
+    class Worker {
+    public:
+        Worker() {}
+        virtual ~Worker() {}
+    };
 }
-
-E::Worker::~Worker(){
-}
-
-void E::Worker::Initialize(Internal_Rep::Interface_Output &InterData_rpar) {
-    Interface_Worker = &InterData_rpar;
-    Task_ID External_Index_Task_ID = 0;
-    Simulation_ID External_Index_Simulation_ID = 0;
-    Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);
-    Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
-    
-    while(External_Index_Simulation_ID != Interface_Worker->Get_EIR__Simulation__ID_Maximal()){
-        switch(Interface_Worker->Get_EIR__Simulation__Type(External_Index_Simulation_ID)){
-            case 0:
-                Analyzer.push_back(new Model_Analyzer::SSA_SDM);
-                break;
-            case 1:
-                Analyzer.push_back(new Model_Analyzer::DAE_IDAS_Dense);
-                break;
-        }
-        TSM.push_back(Query::TimeSeries_Amounts_Manager());
-
-        TSM.back().Initialize(InterData_rpar);
-        TSM.back().Model_ref = Analyzer.back();
-        Analyzer.back()->Initialize(InterData_rpar);
-
-        External_Index_Simulation_ID++;
-        Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
-    }
-}
-
-void E::Worker::Start() {
-    Simulation_ID External_Index_Simulation_ID = 0;
-    Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
-    while(External_Index_Simulation_ID != Interface_Worker->Get_EIR__Simulation__ID_Maximal()){
-        Analyzer[External_Index_Simulation_ID]->Start(TSM[External_Index_Simulation_ID]);
-        External_Index_Simulation_ID++;
-        Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Simulation_ID);
-    }
-}
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+#endif	/* WORKER_H */

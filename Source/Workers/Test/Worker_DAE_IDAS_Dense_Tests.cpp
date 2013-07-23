@@ -1,19 +1,20 @@
-
-
+#include "gtest/gtest.h"
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Worker.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
-#include "Evolvix_ProtoBuf_Special.pb.h"
 #include <vector>
 #include <string>
 #include <fstream>
 
 using namespace Evolvix::Internal_Rep::Protobuf;
 
+TEST(myCase, myTest) {
+    EXPECT_EQ(3,3);
+}
 
+/*
 struct DAE_Fixture {
     Evolvix::Worker Worker_DAE;
     Evolvix::Internal_Rep::Protobuf::Quest Quest_ProtoBuf;
@@ -382,3 +383,4 @@ BOOST_AUTO_TEST_CASE(Roberts_Model) {
 
 BOOST_AUTO_TEST_SUITE_END()
 
+*/

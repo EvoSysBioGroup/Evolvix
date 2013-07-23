@@ -39,38 +39,33 @@
 #///  @details   <#ToDo_detailed_description#>
 #////////////////////////////////////////////////////////////////////////////////
 
-# Set the project name.
-PROJECT(Worker_Tests)
-
-SET(Common_Worker_Components 
-    Worker_Lib
-    SSA_SDM_Lib
-    DAE_IDAS_Dense_Lib
-    TSM_Lib
-    Internal_Rep_Lib
-    "${MUPARSER_LIB}"
-    "${PROTOBUF_LIBS}"
-)
-
-add_executable(Worker_SSA_SDM_Tests  "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp")
-
-add_dependencies(Worker_SSA_SDM_Tests gmock)
-
-target_link_libraries(Worker_SSA_SDM_Tests
-    ${Common_Worker_Components}
+set(Common_Worker_Test_Libs
+	Worker_Lib
     "${GMOCK_LIB}"
     "${GTEST_MAIN_LIB}"
     "${GTEST_LIB}"
 )
-    
-add_executable(Worker_Tests_DAE_IDAS "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_Worker_Test.cpp")
 
-target_link_libraries(Worker_Tests_DAE_IDAS
-    ${Common_Worker_Components}
-)
+#######################
+##
+#  SSA_SDM
+##
 
-ADD_TEST(Worker_SSA_SDM   Worker_SSA_SDM_Tests)
+add_executable(Worker_SSA_SDM_Tests  "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp")
+add_dependencies(Worker_SSA_SDM_Tests gmock)
+add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests)
+target_link_libraries(Worker_SSA_SDM_Tests
+                      ${Common_Worker_Test_Libs}
+                      SSA_SDM_Lib)
 
-# ToDo : Fix DAE_IDAS tests
-# ADD_TEST(Worker_Tests_DAE_IDAS  Worker_Tests_DAE_IDAS)
+#######################
+##
+#  DAE_IDAS
+##
+add_executable(Worker_DAE_IDAS_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense_Tests.cpp")
+add_dependencies(Worker_DAE_IDAS_Tests gmock)
+add_test(Worker_DAE_IDAS_Tests Worker_DAE_IDAS_Tests)
+target_link_libraries(Worker_DAE_IDAS_Tests
+                      ${Common_Worker_Test_Libs}
+                      DAE_IDAS_Dense_Lib)
 

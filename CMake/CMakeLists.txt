@@ -50,14 +50,8 @@ INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
 
 INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Dependencies.cmake")
 
-
-
 FIND_PACKAGE(Protobuf REQUIRED)
-IF(NOT ${PROTOBUF_LIB})
-    FIND_PACKAGE(Protobuf REQUIRED)
-ENDIF()
-
-FIND_PACKAGE(Boost COMPONENTS Unit_Test Filesystem System REQUIRED)
+FIND_PACKAGE(Boost COMPONENTS Filesystem System REQUIRED)
 FIND_PACKAGE(muParser REQUIRED)
 
 Add_gmock()
@@ -80,7 +74,6 @@ include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") # ToDo : This should
 
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
 add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}/Source"     "${EVOLVIX_BUILD_PARSER_DIR}/lib")
-
 add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
 
 
@@ -89,8 +82,7 @@ add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_
 #  Add Executables
 ##
 
-add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Source"      "${EVOLVIX_BUILD_WORKER_DIR}")
-
+add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source" "${EVOLVIX_BUILD_WORKERS_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}/Source" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
 
@@ -103,10 +95,15 @@ add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}/Source" "${EVOLVIX_BUILD_COO
 #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Test" )
 
 #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
-#add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test" "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
 
-#add_subdirectory("${EVOLVIX_SOURCE_WORKER_DIR}/Test" "${EVOLVIX_BUILD_WORKER_DIR}/Test")
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 
+    "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
+    "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
+
+add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
+    "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
 
 
 
