@@ -39,19 +39,17 @@
 #///  @details   <#ToDo_detailed_description#>
 #////////////////////////////////////////////////////////////////////////////////
 
-# Set the project name.
-project(SSA_SDM_Tests)
-
 file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
 add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files} ${SSA_SDM_Test_Headers})
 
+add_test(SSA_SDM_Tests SSA_SDM_Tests)
+
 target_link_libraries(SSA_SDM_Tests
                       SSA_SDM_Lib
                       gtest
-                      gtest_main
                       gmock
-)
+                      gmock_main)
 
-ADD_TEST(SSA_SDM SSA_SDM_Tests)
+
 

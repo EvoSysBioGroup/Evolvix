@@ -47,17 +47,33 @@ add_library(Worker_Lib STATIC
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker.hpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker.cpp")
 
-set(Common_Worker_Components Internal_Rep_Lib Worker_Lib)
+set(Common_Worker_Libs Internal_Rep_Lib Worker_Lib)
 
+#######################
+##
+#  TSM
+##
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Source"
     "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/lib")
 
-# #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source"
-#     "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib")
+#######################
+##
+#  DAE_IDAS
+##
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source"              
+    "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib")
+add_executable(Worker_DAE_IDAS_Dense 
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_DAE_IDAS_Dense.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense.cpp")
+target_link_libraries(Worker_DAE_IDAS_Dense ${Common_Worker_Libs})
 
+#######################
+##
+#  SSA_SDM
+##
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source"
     "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/lib")
 add_executable(Worker_SSA_SDM
     "${EVOLVIX_HEADER_DIR}/Workers/Worker_SSA_SDM.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM.cpp")
-target_link_libraries(Worker_SSA_SDM ${Common_Worker_Components})
+target_link_libraries(Worker_SSA_SDM ${Common_Worker_Libs})
