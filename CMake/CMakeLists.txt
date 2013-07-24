@@ -46,19 +46,19 @@ INCLUDE(CTest)
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
 # The full project root path will be handled in the following file.
 INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
+INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Utilities.cmake")
+INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_External_Dependencies.cmake")
 
-
-INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Dependencies.cmake")
+# Set up all the external projects
+Set_Up_External_Project_gmock()
 
 FIND_PACKAGE(Protobuf REQUIRED)
 FIND_PACKAGE(Boost COMPONENTS Filesystem System REQUIRED)
 FIND_PACKAGE(muParser REQUIRED)
+#FIND_PACKAGE(gtest    REQUIRED)
+#FIND_PACKAGE(gmock    REQUIRED)
+#FIND_PACKAGE(Sundials REQUIRED)
 
-Add_gmock()
-
-#FIND_PACKAGE(IDAS REQUIRED)
-#FIND_PACKAGE(gtest REQUIRED)
-#FIND_PACKAGE(gmock REQUIRED)
 
 # Include the most commonly used header directories
 include_directories("${EVOLVIX_SOURCE_DIR}")
@@ -82,7 +82,7 @@ add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_
 #  Add Executables
 ##
 
-add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source" "${EVOLVIX_BUILD_WORKERS_DIR}")
+add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"     "${EVOLVIX_BUILD_WORKERS_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}/Source" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
 

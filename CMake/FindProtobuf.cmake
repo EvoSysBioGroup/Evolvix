@@ -38,8 +38,14 @@ find_library(PROTOC_LIB   NAMES protoc                 PATHS "${EVOLVIX_BUILD_DE
 
 SET(PROTOBUF_LIBS "${PROTOBUF_LIB}" "${PROTOC_LIB}")
 
-IF(NOT PROTOBUF_LIBS AND Protobuf_FIND_REQUIRED)
-	MESSAGE(FATAL_ERROR "Could not find Protocol Buffers libraries in ${EVOLVIX_BUILD_DEPS_DIR}/lib.")
-ENDIF(NOT PROTOBUF_LIBS AND Protobuf_FIND_REQUIRED)
+if(Protobuf_FIND_REQUIRED)
+    if(NOT PROTOBUF_LIB)
+       MESSAGE(FATAL_ERROR "Could not find Protocol Buffers library in ${EVOLVIX_BUILD_DEPS_DIR}/lib.")
+    endif()
+
+    if(NOT PROTOC_LIB)
+       MESSAGE(FATAL_ERROR "Could not find Protocol Buffers compiler library in ${EVOLVIX_BUILD_DEPS_DIR}/lib.")
+    endif()
+endif()
 
 

@@ -33,7 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-Install_IDAS()
+Set_Up_External_Project_IDAS()
 
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
 file(GLOB DAE_IDAS_Dense_Headers "${EVOLVIX_HEADER_DIR}/Model_Analyzer/DAE_IDAS_Dense/*.hpp")
@@ -43,10 +43,13 @@ file(GLOB DAE_IDAS_Dense_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_library(DAE_IDAS_Dense_Lib STATIC
     ${Model_Analyzer_Header} 
 	${DAE_IDAS_Dense_Headers} 
-	${DAE_IDAS_Dense_CPP_FILES})
+	${DAE_IDAS_Dense_CPP_FILES}
+)
+	
+add_dependencies(DAE_IDAS_Dense_Lib sundials_IDAS)
 	
 target_link_libraries(DAE_IDAS_Dense_Lib
-	sundials_idas_static
-	sundials_nvecserial_static
+	"${SUNDIALS_IDAS_LIB}"
+	"${SUNDIALS_NVECSER_LIB}"
 	${MUPARSER_LIB}
 )

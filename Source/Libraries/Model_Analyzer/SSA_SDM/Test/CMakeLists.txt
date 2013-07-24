@@ -47,9 +47,9 @@ add_dependencies(SSA_SDM_Tests gmock)
 
 target_link_libraries(SSA_SDM_Tests
                         SSA_SDM_Lib
-                        "${GMOCK_LIB}"
-                        "${GTEST_MAIN_LIB}"
-                        "${GTEST_LIB}"
+                      "${GMOCK_LIB}"
+                      "${GTEST_MAIN_LIB}"
+                      "${GTEST_LIB}"
 )
 
 add_test(SSA_SDM_Tests SSA_SDM_Tests)

@@ -1,4 +1,6 @@
 
+set(BOOST_FOUND TRUE)
+
 foreach(Component ${Boost_FIND_COMPONENTS})
     if(${Component} MATCHES "Filesystem")
         find_library(BOOST_FILESYSTEM_LIB NAMES boost_filesystem PATHS "${EVOLVIX_BUILD_DEPS_DIR}/lib" NO_DEFAULT_PATH)
@@ -15,8 +17,8 @@ foreach(Component ${Boost_FIND_COMPONENTS})
     endif()
 endforeach(Component ${Boost_FIND_COMPONENTS})
 
-SET(BOOST_LIBS "${BOOST_UNIT_TEST_LIB}" "${BOOST_FILESYSTEM_LIB}" "${BOOST_SYSTEM_LIB}")
+SET(BOOST_LIBS "${BOOST_FILESYSTEM_LIB}" "${BOOST_SYSTEM_LIB}")
 
-if(Boost_FIND_REQUIRED AND NOT BOOST_LIBS)
+if(Boost_FIND_REQUIRED AND NOT BOOST_FOUND)
     message(FATAL_ERROR "Could not find the required boost libraries.")
-endif(Boost_FIND_REQUIRED AND NOT BOOST_LIBS)
+endif()
