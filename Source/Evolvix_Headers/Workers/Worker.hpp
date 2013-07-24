@@ -46,7 +46,7 @@
 #include "Evolvix_Protobuf_Full.pb.h"
 
 /// \todo Shouldn't include this header. Remove when Internal_Rep class exists.
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "boost/filesystem.hpp"
 #include <fstream>
 
@@ -89,16 +89,23 @@ int main(int argc, char* argv[]) {
     
     
     /// \todo Change this code once the Internal_Rep class exists
-    EIR::Protobuf::Quest Quest_Protobuf;
+    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
     std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
-    if(! Quest_Protobuf.ParseFromIstream(&Quest_Stream)) {
+    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
         std::cerr << "Failed to parse quest file in worker" << std::endl;
         return 1;
     }
-    //std::cout << Quest_Protobuf.DebugString();
+
     std::cout << "\n\n\npath param: " << Quest_Path << "\n";
     
-    EIR::Interface_Output IntRep(&Quest_Protobuf);
+    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+    EIR::Interface_Output IntRep(Internal_Rep_ptr);
+    
+    Quest_Transform.Construct_TimeSeries();
+    Quest_Transform.Construct_muParser_Expressions_SSA();
+    Quest_Transform.Construct_muParser_Expressions_DAE();
+    std::cout << Internal_Rep_ptr->DebugString();
+    
     IntRep.Set_EIR__Simulation__Simulation_ID(0);
     
     E::Worker Worker;

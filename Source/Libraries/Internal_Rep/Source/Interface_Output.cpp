@@ -173,15 +173,11 @@ std::string EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equa
 ////////////////////////////////////////////////////////////////////////////////
 /// Get a list of all Timeseries for this Task_ID
 ///
-<<<<<<< HEAD:Source/Libraries/Internal_Rep/Interface_Output/Source/Interface_Output.cpp
-const std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__User_Name(TimeSeries_ID ID_vpar) const{
+std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__User_Name(TimeSeries_ID ID_vpar) const{
     return  Internal_Rep_ptr->timeseries(ID_vpar).general().is().identity().username().value_current();
     
 }
-const Evolvix::TimeSeries_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const{
-=======
 Evolvix::TimeSeries_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const{
->>>>>>> 28ff252ec3c402080bafa1d0ea3bc7d89372037d:Source/Libraries/Internal_Rep/Source/Interface_Output.cpp
     return Internal_Rep_ptr->timeseries_size();
     
 }

@@ -51,6 +51,9 @@ EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep
 
 //   This should probably be called something more like ::Construct_Action_Propensity_Expressions()
 void EIR::Interface_Transformer::Construct_muParser_Expressions_SSA() {
+    Interface_Output Interface_Out (Internal_Rep_ptr);
+    if(Interface_Out.Get_EIR__Simulation__Type(0) != 0){ return;}
+    
     size_t Max_Index = Internal_Rep_ptr->action_size();
     
     for(size_t i = 0; i < Max_Index; i++) {
@@ -210,6 +213,7 @@ void EIR::Interface_Transformer::Construct_law_Expressions_DAE(Action_ID Action_
 
 void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
     Interface_Output Interface_Out (Internal_Rep_ptr);
+    if(Interface_Out.Get_EIR__Simulation__Type(0) != 1){ return;}
     for (size_t Actions=0; Actions < Interface_Out.Get_EIR__Action__ID_Maximal();Actions++){
         Construct_law_Expressions_DAE(Actions);
     }

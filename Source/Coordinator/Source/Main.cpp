@@ -175,21 +175,11 @@ int main(int argc, char* argv[]) {
 ////
 
 
-
-    Evolvix::Internal_Rep::Interface_Output Quest_Read(Internal_Rep_ptr);
-    Evolvix::Internal_Rep::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
-    
-
     // For now we're just running all the transformers without checking if it's necessary.
     // This is probably more efficient than iterating through tasks and simulations to see if a particular
     // type of simulation is present.  This will also be handled by a post processing step for generalization
     // and easy analyzer expansion later, so it's not worth writing the code to iterate twice here.  (It
     // should be in the interface anyway...)
-
-    Quest_Transform.Construct_muParser_Expressions_SSA();
-    Quest_Transform.Construct_muParser_Expressions_DAE();
-    Quest_Transform.Construct_TimeSeries();
-    std::cout << Internal_Rep_ptr->DebugString();
 
 
 ////
