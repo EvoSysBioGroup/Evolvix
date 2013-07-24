@@ -194,7 +194,7 @@ void EIR::Interface_Transformer::Construct_law_Expressions_DAE(Action_ID Action_
         part_amount_change_size_static();
         
         if(Amount_Used > 1) {
-            Expression << "(" << Memo_ID << "^" << Amount_Used << ")";
+            Expression << "*(" << Memo_ID << "^" << Amount_Used << ")";
         } else {
             Expression << "*" << Memo_ID;
         }
