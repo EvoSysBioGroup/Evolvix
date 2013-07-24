@@ -79,22 +79,25 @@ int main(int argc, char* argv[]) {
     argc == 2 ? Quest_Path = argv[1] : Quest_Path = "./e.epb";
     
     if(! BFS::exists(Quest_Path)) {
-        BFS::path Absolute_Quest_Path(BFS::current_path() / Quest_Path);
-        Absolute_Quest_Path = Absolute_Quest_Path.normalize();
-        
         /// \todo Should throw an exception, but no code catches right now.
-        std::cerr << "Quest file not found in " << Absolute_Quest_Path << std::endl;
+        std::cerr << "Quest file not found in " << Quest_Path << std::endl;
         return 1;
     }
     
+    BFS::path Absolute_Quest_Path;
+    Absolute_Quest_Path = BFS::current_path() / Quest_Path;
+    Absolute_Quest_Path = Absolute_Quest_Path.normalize();
+    
     /// \todo Change this code once the Internal_Rep class exists
     EIR::Protobuf::Quest Quest_Protobuf;
-    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
+    std::ifstream Quest_Stream(Absolute_Quest_Path.c_str(), std::ios::in | std::ios::binary);
     if(! Quest_Protobuf.ParseFromIstream(&Quest_Stream)) {
         std::cerr << "Failed to parse quest file in worker" << std::endl;
         return 1;
     }
-    std::cout << Quest_Protobuf.DebugString();
+    //std::cout << Quest_Protobuf.DebugString();
+    std::cout << "\n\n\npath param: " << Quest_Path << "\n";
+    std::cout << "\n\n\nabs path: " << Absolute_Quest_Path << "\n\n\n\n";
     
     EIR::Interface_Output IntRep(&Quest_Protobuf);
     E::Worker Worker;
