@@ -39,6 +39,6 @@ target_link_libraries (
 		Evolvix_Parser_Library
 	    Internal_Rep_Lib
 		Lex_Cast_Lib
-		"${PROTOBUF_LIBS}"
+		${PROTOBUF_LIBS}
 		"${BOOST_LIBS}"
 )

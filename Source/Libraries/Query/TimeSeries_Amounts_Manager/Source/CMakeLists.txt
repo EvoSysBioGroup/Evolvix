@@ -39,9 +39,6 @@
 #///  @details   <#ToDo_detailed_description#>
 #////////////////////////////////////////////////////////////////////////////////
 
-#Include all the headers
-include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf")
-
 #Gather all the header files for the TSM library
 file(GLOB TSM_Headers "${EVOLVIX_HEADER_DIR}/Query/TimeSeries_Amounts_Manager/*.hpp")
 
