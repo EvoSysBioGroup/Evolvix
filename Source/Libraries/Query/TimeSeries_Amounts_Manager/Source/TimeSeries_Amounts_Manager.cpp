@@ -53,7 +53,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
             }
         }
          
-     TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__Part__Memo_ID (Current_TimeSeries), TS_rpar.Get_EIR__Part__User_Index(Current_TimeSeries)).c_str())));
+     TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)), TS_rpar.Get_EIR__TimeSeriesAmountsManager__User_Name(Current_TimeSeries)).c_str())));
      
      *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << std::endl;
  
@@ -93,14 +93,14 @@ void EQ::TimeSeries_Amounts_Manager::Report_Requested_Amounts(const double& Time
     Time_LastTimeStep = Time_Global_Current_rpar;
 }
 
-std::string EQ::TimeSeries_Amounts_Manager::Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar) {
+std::string EQ::TimeSeries_Amounts_Manager::Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string TS_UserName_vpar) {
     
     std::string TS_Name = "TSC_";
     std::stringstream string_TS_ID;
     string_TS_ID << TS_ID_vpar;
     std::stringstream string_Part_ID;
     std::string mystr = "_TS-ID-" + string_TS_ID.str() + "_.txt";
-    std::string TS_Filename = TS_Name + Part_UserIndex_vpar + "_" + Part_UserName_vpar + mystr;
+    std::string TS_Filename = TS_Name + TS_UserName_vpar + "_" + Part_UserName_vpar + mystr;
     
     return TS_Filename;
 }

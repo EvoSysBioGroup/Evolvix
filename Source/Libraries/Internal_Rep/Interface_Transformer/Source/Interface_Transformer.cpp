@@ -289,5 +289,39 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Par
 }
 
 
+void EIR::Interface_Transformer::Construct_TimeSeries(){
+    Interface_Output Interface_Out (Internal_Rep_ptr);
+    Interface_Input Interface_In (Internal_Rep_ptr);
+    if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal() != 0){
+        return;
+    }
+    
+    for( size_t Current_TS = 0; Current_TS < Interface_Out.Get_EIR__Part__ID_Maximal(); Current_TS++){
+        Interface_In.Set_EIR__TimeSeries_Details(Interface_In.Add_TimeSeries(),                // TimeSeries_ID
+                                                 Interface_In.int_to_string(Current_TS),     // Part_Name
+                                                 Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Start()),// Time_Start
+                                                 Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Stop()),                   // EndTime
+                                                 "",             // LowerLimit_Value [ DEFAULT = 0 ]
+                                                 "",             // UpperLimit_Value [ DEFAULT = 0 ]
+                                                 "",      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
+                                                 "",      // AcurracyTolerance [ DEFAULT = 0 ]
+                                                 "",    // AcurracyTolerance_2 [ DEFAULT = 0 ]
+                                                 "", // ReportingTime_Interval [ DEFAULT = 0 ]
+                                                 "",         // Crossing_Times [ DEFAULT empty ]
+                                                 "",       // Crossing_Amounts [ DEFAULT empty ]
+                                                 "");              // File_Name  [ DEFAULT empty ]
+    }
+    
+    
+}
+
+
+
+
+
+
+
+
+
 
 

@@ -188,7 +188,7 @@ int main(int argc, char* argv[]) {
 
     Quest_Transform.Construct_muParser_Expressions_SSA();
     Quest_Transform.Construct_muParser_Expressions_DAE();
-
+    Quest_Transform.Construct_TimeSeries();
     std::cout << Internal_Rep_ptr->DebugString();
 
 

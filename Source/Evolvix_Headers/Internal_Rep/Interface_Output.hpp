@@ -143,6 +143,7 @@ namespace Evolvix {
             ////////////////////////////////////////////////////////////////////////////////
             /// Get a list of all Timeseries for this Task_ID
             ///
+            const std::string   Get_EIR__TimeSeriesAmountsManager__User_Name(TimeSeries_ID) const;
             const Item_ID       Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
             const Part_ID       Get_EIR__TimeSeriesAmountsManager__Part_ID(TimeSeries_ID) const;
             const std::string   Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID) const;
