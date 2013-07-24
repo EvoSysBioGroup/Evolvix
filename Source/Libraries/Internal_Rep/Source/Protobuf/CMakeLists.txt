@@ -1,6 +1,3 @@
-
-PROJECT(Evolvix_Protobuf_Lib)
-
 file(GLOB Evolvix_Protobuf_Headers "${EVOLVIX_BUILD_INTREP_DIR}/Protobuf/*.h")
 file(GLOB Evolvix_Protobut_CC_Files "${EVOLVIX_BUILD_INTREP_DIR}/Protobuf/*.cc")
 source_group("Evolvix_Protobuf\\Headers" FILES ${Evolvix_Proto_Headers})
