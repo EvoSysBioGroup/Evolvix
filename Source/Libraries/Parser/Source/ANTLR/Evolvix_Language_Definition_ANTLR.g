@@ -39,14 +39,22 @@ options
 
 tokens
 {
+
+// Prefixes:
+//   KC_... Keyword Category ...
+//   KS_... Keyword Section  ...
+//   KI_... Keyword Implicit
+//   S_ ... Symbol ...
+
+
 //    PLUS    			= '+' ;
 //	  MINUS   			= '-' ;
 //    MULT    			= '*' ;
 //    DIV 				= '/' ;
 //    DOT 				= '.'; 
 
-    CURLY_BRACKET_OPEN 	= '{' ;
-    CURLY_BRACKET_CLOSE = '}' ;
+    S_Curly_Bracket_Open 	= '{' ;
+    S_Curly_Bracket_Close = '}' ;
     
 //    SQUARE_BRACKET_OPEN = '[' ;
 //    SQUARE_BRACKET_CLOSE = ']' ;
@@ -56,28 +64,30 @@ tokens
     
 //    GREATER_THAN 		= '>' ;
 //    LESS_THAN 		= '<' ;
+
+    S_Equal 		= '=' ;
     
     // Keywords for Categories (KC_...)
-	KC_QUEST				='Quest' ;
-	KC_MODEL				='Model' ;
-	KC_QUERY				='Query' ;
-	KC_TASK					='Task' ;
-	KC_PART				='Part' ;
-	KC_ACTION			='Action' ;
-	KC_RATE				='Rate' ;
-	KC_TIMESERIES		='TimeSeries' ;
-	KC_SIMULATION		='Simulation';
+	KC_Quest			='Quest' ;
+	KC_Model			='Model' ;
+	KC_Query			='Query' ;
+	KC_Task				='Task' ;
+	KC_Part				='Part' ;
+	KC_Action			='Action' ;
+	KC_Rate				='Rate' ;
+	KC_TimeSeries		='TimeSeries' ;
+	KC_Simulation		='Simulation';
 	
 	// Keywords for Sections (KS_...)
-	KS_IS		='Is';
-	KS_HAS		='Has';
-	KS_DOES		='Does';
+	KS_Is		='Is';
+	KS_Has		='Has';
+	KS_Does		='Does';
 	
-	KF_TRANSFORM	= 'Transform' ;  // TODO check: Currently for Action.Does only; Can I allow this token for eg. Part.Does too? I think yes, but I'm not sure.
+	KF_Transform	= 'Transform' ;  // TODO check: Currently for Action.Does only; Can I allow this token for eg. Part.Does too? I think yes, but I'm not sure.
 	
     // Keywords for Implicit Statements (KI_...)
-	KI_SIMULATE				='Simulate' ;
-	KI_INITIAL				='Initial' ;
+	KI_Simulate				='Simulate' ;
+	KI_Initial				='Initial' ;
 	
 	
 	// Other Keywords used throughout Evolvix
@@ -87,6 +97,8 @@ tokens
  	K_By			='By' ;
  	K_on			='on' ;
  	K_On			='On' ;
+ 	K_off			='off' ;
+ 	K_Off			='Off' ;
 
  	K_the			='the' ;
  	
@@ -98,8 +110,33 @@ tokens
  	K_reviewed		= 'reviewed' ; 
  	K_Version		= 'Version' ; 
  	K_version		= 'version' ; 
- 	
- 		
+
+
+ 	K_Debug			= 'Debug' ; 
+ 	K_Parser		= 'Parser' ; 
+ 	K_Transformer	= 'Transformer' ; 
+ 	K_Analyzer		= 'Analyzer' ; 
+ 	K_Verbosity		= 'Verbosity' ; 
+ 	K_verbosity		= 'verbosity' ; 
+
+
+ 	K_max			= 'max' ; 
+ 	K_Max			= 'Max' ; 
+ 	K_Maximum		= 'Maximum' ; 
+ 	K_maximum		= 'maximum' ; 
+
+
+
+ 	K_Report		= 'Report' ; 
+ 	K_report		= 'report' ; 
+ 	K_To			= 'To' ; 
+ 	K_to			= 'to' ; 
+ 	K_Console		= 'Console' ; 
+ 	K_File			= 'File' ; 
+ 	K_Local			= 'Local' ; 
+ 	K_Remote		= 'Remote' ; 
+ 	K_ErrorLog		= 'ErrorLog' ; 
+ 
 }
  
 @parser::includes
@@ -124,6 +161,7 @@ tokens
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = EIR::Protobuf;
 
+#include <cstdlib>  // atol for debug verbosity
 
 }
 
@@ -183,6 +221,43 @@ namespace EPB = EIR::Protobuf;
         
     public:
         int Set_Quest(EPB::Quest* quest);
+        
+        // The following debug verbosities are above individual files
+        long	Debug_Verbosity_Max; 				// max for all executables like parser, transformers, analyzers.
+        long	Debug_Parser_Verbosity; 			// verbosity is a current global parser state that is above individual files.
+        
+        long	Debug_Parser_Verbosity_Max; 		// max for parser verbosity; resets current verbosity. 
+        long	Debug_Transformer_Verbosity_Max; 	// max for transformer verbosity; does not allow higher verbosities for any transformer. 
+        long	Debug_Analyzer_Verbosity_Max; 		// max for analyzer verbosity; resets current verbosity. 
+        
+        long	Debug_Transformer_X_Verbosity_Max;  // set specific debug states as needed in individual transformers...	
+        long	Debug_Analyzer_X_Verbosity_Max;  	// ... or analyzers; may not require these variabels here, if Debug states are set directly in the Internal_Rep
+        
+        
+        enum {
+        	DebugParser__Lexer_Errors_enum 					= 100 , 
+        	DebugParser__Parser_Errors_enum 				= 500 , 
+        	DebugParser__DebugStatement_Reporting_enum 		= 900 , 
+        	
+        	DebugParser__Category_Initialization_enum 		= 1000 , 
+        	DebugParser__Section_Initialization_enum  		= 2000 ,  
+        	DebugParser__Section_Summary_enum		  		= 2000 ,  
+        	
+        	DebugParser__Field_Initialization_enum  		= 3000 ,  // all f_ rules and i_ rules (implicit...)
+        	DebugParser__DetailData_Initialization_enum  	= 4000 ,  
+        	DebugParser__BasicData_Initialization_enum  	= 5000 ,  
+        	
+        	DebugParser__BasicData_Level_2_enum  	        = 6000 ,  
+        	DebugParser__BasicData_Level_3_enum  	        = 7000 ,  
+        	DebugParser__BasicData_Level_4_enum  	        = 8000 ,  
+
+
+        	DebugParser__Lexer_Initialization_enum  		= 9000 ,  
+        	
+        	DebugParser__Highes_enum  = 1000000   			// end
+
+        } ;
+        
 }
 
 @members {
@@ -194,6 +269,8 @@ namespace EPB = EIR::Protobuf;
             this->myQuest = quest;
             Quest_Input  = new EIR::Interface_Input (myQuest);
             Quest_Output = new EIR::Interface_Output(myQuest);
+            
+            Debug_Parser_Verbosity = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
             
             return 0;
         }
@@ -269,7 +346,9 @@ c_QuestFile   // returns []
 		
 		
 		// DEBUG: 
-		std::cout << "\n*** Rule initialization complete for:   c_QuestFile \n";
+		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_enum ) ) {
+			std::cout << "\n--- Found beginning of:    Category   QuestFile \n";
+		}
 		// TODO get namespace ID... etc whenever context is changed...
 	}
 	: 
@@ -282,6 +361,7 @@ c_QuestFile   // returns []
 		( 	  	c_Quest_Statement  		// ws*  
 				|    	c_Statement_Explicit  	// ws*  
 				|  		c_Statement_Implicit  	// ws* 		
+				|		c_DebugStatement
 				
 				//  How to print completely parsed statements
 				// 	{  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  
@@ -340,12 +420,14 @@ c_Quest_Statement
 		$c_Quest_Statement::UserIndex = "";
 		
 		// DEBUG: 
-		std::cout << "\n*** Rule initialization complete for:   c_Quest_Statement \n";
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			std::cout << "\n--- Found beginning of:    Category   Quest_Statement \n";
+		}
 	}
 	:
 	
 		'Evolvix' ws*   // TODO: add minimal requested Evolvix version info here??
-		KC_QUEST ws* 
+		KC_Quest ws* 
 	
 		// LL: There are difficulties with separating UserIndex from numbers... so I will not do UserIndices right now. 
 		// (   b_UserIndex ws+  )   	{  std::cout << "    UserIndex = "  <<$b_UserIndex.text  << std::endl; }
@@ -362,8 +444,11 @@ c_Quest_Statement
 				{
 					$c_Quest_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_Quest_Statement::UserName = $b_UserName_UIUN.text; 
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+								std::cout  << "    UserIndex = "  << $c_Quest_Statement::UserIndex  << "   UserName = "  << $c_Quest_Statement::UserName << std::endl   ;
+					}
 					//DEBUG
-					std::cout  << "    UserIndex = "  << $c_Quest_Statement::UserIndex  << "   UserName = "  << $c_Quest_Statement::UserName << std::endl   ;
 				}
 			 )
 			 |
@@ -371,8 +456,10 @@ c_Quest_Statement
 				{
 					$c_Quest_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_Quest_Statement::UserName = $b_UserName_UNUI.text; 
-					//DEBUG
-					std::cout  << "    UserName = "  << $c_Quest_Statement::UserName    << "   UserIndex = "  << $c_Quest_Statement::UserIndex << std::endl   ;
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+								std::cout  << "    UserName = "  << $c_Quest_Statement::UserName    << "   UserIndex = "  << $c_Quest_Statement::UserIndex << std::endl   ;
+					}
 				}
 			 )   |   ( )       // Nothing is a valid option too.
 		)  	 // End of reading in UserIndex and UserName 
@@ -380,22 +467,24 @@ c_Quest_Statement
 		
 		
 		
-		 CURLY_BRACKET_OPEN   ws*
+		 S_Curly_Bracket_Open   ws*
 		
 		
  			{     
 			// 	$c_Quest_Statement::UserIndex = $b_UserIndex.text; 
 			//	$c_Quest_Statement::UserName = $b_UserName.text; 
 				
-				// DEBUG:
-				std::cout << "    Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+							std::cout << "    Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
+					}
 			} 
 		
 
 		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "    InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
 		
 		ws*
-    	CURLY_BRACKET_CLOSE
+    	S_Curly_Bracket_Close
 		ws*
 	
 	;	
@@ -417,12 +506,14 @@ c_Action_Statement
 		$c_Action_Statement::UserIndex = "";
 		$c_Action_Statement::Currently_Parsed_Action_ID = 0;
 		
-		// DEBUG: 
-		std::cout << "\n*** Rule initialization complete for:   c_Action_Statement \n";
-	}
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+							std::cout << "\n--- Found beginning of:    Category   Action_Statement \n";
+					}
+ 	}
 	:
 	
-	 	KC_ACTION ws* 
+	 	KC_Action ws* 
 			
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
@@ -432,17 +523,21 @@ c_Action_Statement
 				{
 					$c_Action_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_Action_Statement::UserName = $b_UserName_UIUN.text; 
-					//DEBUG
-					std::cout  << "    UserIndex = "  << $c_Action_Statement::UserIndex  << "   UserName = "  << $c_Action_Statement::UserName << std::endl   ;
-				}
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+							std::cout  << "    UserIndex = "  << $c_Action_Statement::UserIndex  << "   UserName = "  << $c_Action_Statement::UserName << std::endl   ;
+					}
+ 				}
 			 )
 			 |
 			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
 				{
 					$c_Action_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_Action_Statement::UserName = $b_UserName_UNUI.text; 
-					//DEBUG
-					std::cout  << "    UserName = "  << $c_Action_Statement::UserName    << "   UserIndex = "  << $c_Action_Statement::UserIndex << std::endl   ;
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+							std::cout  << "    UserName = "  << $c_Action_Statement::UserName    << "   UserIndex = "  << $c_Action_Statement::UserIndex << std::endl   ;
+					}
 				}
 			 )   |   ( )       // Nothing is a valid option too.
 		)  	 // End of reading in UserIndex and UserName 
@@ -462,8 +557,11 @@ c_Action_Statement
                                 "" , 									// const std::string&,    TODO: What is this? Subcategory?
                                 0 ) 									// const Evolvix::Item_ID)  
                 ) ;
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+						std::cout << "    Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
+					}
 				// DEBUG:
-				std::cout << "    Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 
 			} 
 		
@@ -476,11 +574,11 @@ c_Action_Statement
 			// TODO: The following code will need a lot of left-factoring....
 			
 			// .Does.Transform {...}
-			 KS_DOES ws* DOT_OPERATOR ws* KF_TRANSFORM ws* CURLY_BRACKET_OPEN ws* i_Action_Does_Transform_Parts  ws* CURLY_BRACKET_CLOSE ws*
+			 KS_Does ws* DOT_OPERATOR ws* KF_Transform ws* S_Curly_Bracket_Open ws* i_Action_Does_Transform_Parts  ws* S_Curly_Bracket_Close ws*
 		) 
 		|
 		(  // Curly bracket notation			
-			 CURLY_BRACKET_OPEN   ws*
+			 S_Curly_Bracket_Open   ws*
 			 
 			 (
 				 
@@ -488,9 +586,9 @@ c_Action_Statement
 				// Branch to the various sections in order for now:
 				( // start of sections
 					
-					( KS_IS ws* '{' ws* s_Action_Is_Section ws* '}' ws*)?
-					|	( KS_HAS ws* '{' ws* s_Action_Has_Section ws* '}' ws*)?
-					|	( KS_DOES ws* '{' ws* s_Action_Does_Section ws* '}' ws*)?
+					( KS_Is ws* '{' ws* s_Action_Is_Section ws* '}' ws*)?
+					|	( KS_Has ws* '{' ws* s_Action_Has_Section ws* '}' ws*)?
+					|	( KS_Does ws* '{' ws* s_Action_Does_Section ws* '}' ws*)?
 					
 			
 				) // end of sections
@@ -513,7 +611,7 @@ c_Action_Statement
 				
 			) 
 	 
-	    	CURLY_BRACKET_CLOSE		ws*
+	    	S_Curly_Bracket_Close		ws*
 	    ) 
 		
 		)
@@ -525,12 +623,12 @@ s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  | f_Fields_General ;
 
 
 f_Action_Does_Transform_Parts   
-	:	KF_TRANSFORM ws*     
-		CURLY_BRACKET_OPEN ws* 
+	:	KF_Transform ws*     
+		S_Curly_Bracket_Open ws* 
 
 		i_Action_Does_Transform_Parts
 		
-    	CURLY_BRACKET_CLOSE 
+    	S_Curly_Bracket_Close 
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
 				std::cout << "    Action Does Transform Field:   UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 			}  
@@ -551,7 +649,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		$i_Action_Does_Transform_Parts::ActionIsReversible = false ;  // until shown to be reversible
 				$i_Action_Does_Transform_Parts::Action_SubCategory = "MarkovProcess-ExponentialWaitingTime";
 		// DEBUG:   
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts \n";
 	}
 	:	
 
@@ -568,7 +666,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 //					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
 					'-'+   ws*  // ------------------------------------------ 
 				)?
-				( 	(   'Forward' ws* )? KC_RATE  ws* 
+				( 	(   'Forward' ws* )? KC_Rate  ws* 
 					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
 							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*  )*
 					)?
@@ -639,7 +737,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type = "Modifying";
 		// DEBUG:   
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Modifying_Interaction \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Modifying_Interaction \n";
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
@@ -739,7 +837,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type = "Produced";
 		// DEBUG:   
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Producing_Part \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Event_Producing_Part \n";
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
@@ -837,7 +935,7 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type = "Consumed";
 		// DEBUG:   
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Event_Consuming_Part \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Event_Consuming_Part \n";
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
@@ -922,7 +1020,7 @@ i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
 		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
 		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
 		// DEBUG:   
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter \n";
 	}
 	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  
 	 		{   // Do we need this C++ block??
@@ -948,7 +1046,7 @@ i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward
 	{		
 		$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
 		// DEBUG:  
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward \n";
 	}
 	:	b_String //  // IDENTIFIER
 	 		{   // Do we need this C++ block??
@@ -970,7 +1068,7 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
 	{		
 		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 		// DEBUG:   
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward \n";
 	}
 	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // b_String
 	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
@@ -1012,7 +1110,7 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse
 	{		
 		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = "1";
 		// DEBUG:  
-		std::cout << "*** Rule initialization complete for:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse \n";
+		std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse \n";
 	}
 	:	b_Number_Unsigned // b_Float_Unsigned// b_Number_Unsigned
 	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Unsigned.text; 
@@ -1040,11 +1138,13 @@ c_Rate_Statement
 		$c_Rate_Statement::Currently_Parsed_Rate_ID = 0;
 		
 		// DEBUG: 
-		std::cout << "\n*** Rule initialization complete for:   c_Rate_Statement \n";
-	}
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			std::cout << "\n--- Found beginning of:    Category   Rate_Statement \n";
+		}
+ 	}
 	:
 	
-		KC_RATE ws* 
+		KC_Rate ws* 
 	
 		/// TODO: debug the following....
 		
@@ -1056,8 +1156,10 @@ c_Rate_Statement
 				{
 					$c_Rate_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_Rate_Statement::UserName = $b_UserName_UIUN.text; 
-					//DEBUG
-					std::cout  << "    UserIndex = "  << $c_Rate_Statement::UserIndex  << "   UserName = "  << $c_Rate_Statement::UserName << std::endl   ;
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+								std::cout  << "    UserIndex = "  << $c_Rate_Statement::UserIndex  << "   UserName = "  << $c_Rate_Statement::UserName << std::endl   ;
+					}
 				}
 			 )
 			 |
@@ -1065,31 +1167,35 @@ c_Rate_Statement
 				{
 					$c_Rate_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_Rate_Statement::UserName = $b_UserName_UNUI.text; 
-					//DEBUG
-					std::cout  << "    UserName = "  << $c_Rate_Statement::UserName    << "   UserIndex = "  << $c_Rate_Statement::UserIndex << std::endl   ;
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+								std::cout  << "    UserName = "  << $c_Rate_Statement::UserName    << "   UserIndex = "  << $c_Rate_Statement::UserIndex << std::endl   ;
+					}
 				}
 			 )   |   ( )       // Nothing is a valid option too.
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		 CURLY_BRACKET_OPEN   ws*
+		 S_Curly_Bracket_Open   ws*
  			{   // 	$c_Rate_Statement::UserIndex = $b_UserIndex.text; 
 				//	$c_Rate_Statement::UserName = $b_UserName.text; 
-				// DEBUG:
-				std::cout << "    Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
-			} 
+					// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+						 	std::cout << "    Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+					}
+ 			} 
 		// Branch to the various sections in order for now:
 		( // start of sections
 		
-			( KS_IS ws* '{' ws* s_Rate_Is_Section ws* '}' ws*)?
-		|	( KS_HAS ws* '{' ws* s_Rate_Has_Section ws* '}' ws*)?
-		|	( KS_DOES ws* '{' ws* s_Rate_Does_Section ws* '}' ws*)?
+			( KS_Is ws* '{' ws* s_Rate_Is_Section ws* '}' ws*)?
+		|	( KS_Has ws* '{' ws* s_Rate_Has_Section ws* '}' ws*)?
+		|	( KS_Does ws* '{' ws* s_Rate_Does_Section ws* '}' ws*)?
 		
 		
 		) // end of sections
 		
  
-    	CURLY_BRACKET_CLOSE
+    	S_Curly_Bracket_Close
 		ws*
 	
 	;	
@@ -1103,17 +1209,17 @@ f_Fields_General	:	 'f_Fields_General not yet implemented for Rate...' ;
 i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 	@init
 	{	// DEBUG:  
-		std::cout << "*** Rule initialization complete for:   i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime \n";
+		std::cout << "--- Found beginning of:   i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime \n";
 	}
 	:	'Compute' ws+ 'Rate' ws+ 'assuming' ws+ 'exponential' ws+ 'waiting' ws+ 'times' ws+ 'between' ws+  'occurrences' ws+ 
-		CURLY_BRACKET_OPEN ws* 
+		S_Curly_Bracket_Open ws* 
 
 		(		( d_Rate_Does_Compute_Exponential_Parameter_Input ws*)
 			|	( d_Rate_Does_Compute_Exponential_Parameter_Output ws*)
 			|	( d_Rate_Does_Compute_Exponential_Computation ws*)
 		)*
 		
-    	CURLY_BRACKET_CLOSE
+    	S_Curly_Bracket_Close
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
 				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 			}  
@@ -1132,7 +1238,7 @@ d_Rate_Does_Compute_Exponential_Parameter_Input
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = "";
 		// DEBUG:   
-		std::cout << "*** Rule initialization complete for:   d_Rate_Does_Compute_Exponential_Parameter_Input \n";
+		std::cout << "--- Found beginning of:   d_Rate_Does_Compute_Exponential_Parameter_Input \n";
 	}
 	:	'Input' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
 	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = $b_Parameter_Type.text; 
@@ -1159,7 +1265,7 @@ d_Rate_Does_Compute_Exponential_Parameter_Output
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = "";
 		// DEBUG:  
-		std::cout << "*** Rule initialization complete for:   d_Rate_Does_Compute_Exponential_Parameter_Output \n";
+		std::cout << "--- Found beginning of:   d_Rate_Does_Compute_Exponential_Parameter_Output \n";
 	}
 	:	'Output' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
 	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = $b_Parameter_Type.text; 
@@ -1182,7 +1288,7 @@ d_Rate_Does_Compute_Exponential_Computation
 	{		
 		$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = "";
 		// DEBUG:  
-		std::cout << "*** Rule initialization complete for:   d_Rate_Does_Compute_Exponential_Computation \n";
+		std::cout << "--- Found beginning of:   d_Rate_Does_Compute_Exponential_Computation \n";
 	}
 	:	'Computation' ws+ b_Equation
 	 		{    	$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = $b_Equation.text; 
@@ -1245,10 +1351,12 @@ b_Equation  				:	b_String		;
 			
 		
 		// DEBUG:
-		std::cout << "\n*** Rule initialization complete for:   c_TimeSeries_Statement \n";
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+				std::cout << "\n--- Found beginning of:    Category   TimeSeries_Statement \n";
+		}
 	}
 	:	
-		KC_TIMESERIES ws+ 
+		KC_TimeSeries ws+ 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
 			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
@@ -1257,23 +1365,27 @@ b_Equation  				:	b_String		;
 				{
 					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_TimeSeries_Statement::UserName = $b_UserName_UIUN.text; 
-					//DEBUG
-					std::cout  << "    UserIndex = "  << $c_TimeSeries_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl   ;
-				}
+					// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+								std::cout  << "    UserIndex = "  << $c_TimeSeries_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl   ;
+					}
+ 				}
 			 )
 			 |
 			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
 				{
 					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_TimeSeries_Statement::UserName = $b_UserName_UNUI.text; 
-					//DEBUG
-					std::cout  << "    UserName = "  << $c_TimeSeries_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << std::endl   ;
+					// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+							std::cout  << "    UserName = "  << $c_TimeSeries_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << std::endl   ;
+					}
 				}
 			 )   |   ( )       // Nothing is a valid option too.
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		CURLY_BRACKET_OPEN   ws*
+		S_Curly_Bracket_Open   ws*
  			{   // 	$c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
 				//	$c_TimeSeries_Statement::UserName = $b_UserName.text; 
 					
@@ -1298,9 +1410,9 @@ b_Equation  				:	b_String		;
 		// Branch to the various sections in order for now:
 		( // start of sections
 		(
-				( KS_IS ws* '{' ws* s_TimeSeries_Is_Section ws* '}' ws*)?
-			|	( KS_HAS ws* '{' ws* s_TimeSeries_Has_Section ws* '}' ws*)?
-			|	( KS_DOES ws* '{' ws* s_TimeSeries_Does_Section ws* '}' ws*)?
+				( KS_Is ws* '{' ws* s_TimeSeries_Is_Section ws* '}' ws*)?
+			|	( KS_Has ws* '{' ws* s_TimeSeries_Has_Section ws* '}' ws*)?
+			|	( KS_Does ws* '{' ws* s_TimeSeries_Does_Section ws* '}' ws*)?
 		)
 		// | 	 // TODO: DEBUG: This code does not currently work!
 		// |   ( i_TimeSeries_Does_Field_TimeSeries_Amount_Details ws*)?  
@@ -1312,7 +1424,7 @@ b_Equation  				:	b_String		;
 		) // end of sections
 		
  
-    	CURLY_BRACKET_CLOSE
+    	S_Curly_Bracket_Close
 		ws*
 	
 	;
@@ -1566,9 +1678,9 @@ i_Part_Initialize_Amount
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = -1;  // -1 indicates a deliberately invalid value
 		
 		// DEBUG:  
-		std::cout << "\n*** Rule initialization complete for:   i_Part_Initialize_Amount \n";
+		std::cout << "\n--- Found beginning of:   i_Part_Initialize_Amount \n";
  	}
-	:	( 	KI_INITIAL ws+ 'Amount' ws+ 
+	:	( 	KI_Initial ws+ 'Amount' ws+ 
 			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
 			 '=' ws* b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
 			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
@@ -1641,9 +1753,9 @@ i_Simulate_Easy_Start
 		$i_Simulate_Easy_Start::Initial_Stepsize = "0.001";
 		
 		// DEBUG:  
-		std::cout << "\n*** Rule initialization complete for:   i_Simulate_Easy_Start \n";
+		std::cout << "\n--- Found beginning of:   i_Simulate_Easy_Start \n";
 	}
-	:	KI_SIMULATE ws+ 
+	:	KI_Simulate ws+ 
 		(
 			( b_Integer_Unsigned ws* 'times' ws* { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  } )
 		)?
@@ -1773,15 +1885,16 @@ d_InfoBlock
 		$d_InfoBlock::DetailsText = "";
 		$d_InfoBlock::AuthorLine = ""; // TODO: This is potentially many, so need to make an array; maybe store elsewhere...
 
-		// DEBUG:
-		std::cout << "\n*** Rule initialization complete for:   d_InfoBlock \n";
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
+			std::cout << "\n--- Found beginning of:    Section   InfoBlock \n";
+		}	 
 	}
 	@after
 	{		
 		
 		// DEBUG:
 	 	// std::cout << "\n*** Complete Content of:   d_InfoBlock begin --------- \n"<< $text ;
-		std::cout << "\n*** Complete Content of:   d_InfoBlock end   --------- "<< std::endl;
+		// std::cout << "\n*** Complete Content of:   d_InfoBlock end   --------- "<< std::endl;
 	}
 	:	b_InfoBlockType	ws*							// obligatry
 		 			{ $d_InfoBlock::InfoBlockType 	= $b_InfoBlockType.text;    }
@@ -1821,8 +1934,10 @@ d_InfoBlock
 				{
 					$d_InfoBlock::UserIndex = $Label_UserIndex.text; 
 					$d_InfoBlock::UserName = $Label_UserName.text; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
+								std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
+					}	 
 					//DEBUG
-					std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
 				}
 			 )
 			 |
@@ -1831,7 +1946,9 @@ d_InfoBlock
 					$d_InfoBlock::UserIndex = $Label_UserIndex.text; 
 					$d_InfoBlock::UserName = $Label_UserName.text; 
 					//DEBUG
-					std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
+							std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
+					}
 				}
 			 )   
 			 |   
@@ -1873,11 +1990,13 @@ d_InfoBlock
 				
 				
 				// DEBUG:
-				std::cout   << "    InfoBlockType = "  	<< $d_InfoBlock::InfoBlockType  
-							<< "   UserIndex = "  		<< $d_InfoBlock::UserIndex  
-							<< "   UserName = "  		<< $d_InfoBlock::UserName 		<< std::endl 
-							<< "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl  
-							<< "    DetailsText = "  	<< $d_InfoBlock::DetailsText 	<< std::endl ;  
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Summary_enum ) ) {
+						std::cout   << "    InfoBlockType = "  	<< $d_InfoBlock::InfoBlockType  
+									<< "   UserIndex = "  		<< $d_InfoBlock::UserIndex  
+									<< "   UserName = "  		<< $d_InfoBlock::UserName 		<< std::endl 
+									<< "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl  
+									<< "    DetailsText = "  	<< $d_InfoBlock::DetailsText 	<< std::endl ;  
+					}
 			} 
 		 
 		 (  '{' ws* ( d_InfoBlock ws* )*  '}' ws* )? 					// optional
@@ -1907,18 +2026,22 @@ b_AuthorLine
 		$b_AuthorLine::Version = ""; 
 		
 		// DEBUG:
-		std::cout << "\n*** Rule initialization complete for:   b_AuthorLine \n";
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Initialization_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for     AuthorLine \n";
+					}
 	}	
 	@after
 	{		
 		// DEBUG:
-//		std::cout << "\n*** Complete Content of:   b_AuthorLine begin --------- \n"<< $text ;
-		std::cout 	<< "    Complete Content of:   b_AuthorLine"
-					<< "  Type:  " << $b_AuthorLine::AuthorLineType
-					<< "  Researcher:  " << $b_AuthorLine::ResearcherID
-					<< "  Date:  " << $b_AuthorLine::Date
-					<< "  Version:  " << $b_AuthorLine::Version
-					<< std::endl;
+//		std::cout << "\n*** Complete Content of:   Basic Data for     AuthorLine begin --------- \n"<< $text ;
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Initialization_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     AuthorLine"
+										<< "  Type:  " << $b_AuthorLine::AuthorLineType
+										<< "  Researcher:  " << $b_AuthorLine::ResearcherID
+										<< "  Date:  " << $b_AuthorLine::Date
+										<< "  Version:  " << $b_AuthorLine::Version
+										<< std::endl;
+					}
 	}
 
 	:		
@@ -2026,65 +2149,7 @@ b_AuthorLine
 		 
     ;    
 
-
-	 /*  	   	
-		
-	(	// start with 'Created...'
-
-			b_AuthorLineType
-			b_ResearcherID?
-			b_Date?
-			b_Version?        
-		)
-		
-		
-		;
-		 /*
-			( K_Created  { $b_AuthorLine::AuthorLineType = "cr" ;} 
-			| K_Modified { $b_AuthorLine::AuthorLineType = "mo" ;}  
-			| K_Reviewed { $b_AuthorLine::AuthorLineType = "re" ;} 
-			) ws*
-		  	( K_by ws* b_ResearcherID ws* K_on  ws*  b_Date  ws*	K_version ws* b_Version   ) 
-	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
-	   	   	//	| ( ( 'version' b_Version )?  'on' b_Date 'by' b_ResearcherID  	    )  
-
-		)
-		|
-		(	// start with 'Version...'
-			// 1. only version
-			// 2. Version... created...on by 
-			// 3. Version... created...by on 
-		
-		)
-	;
-				
-	   	   	
-	   	   	
- Keywords used throughout Evolvix
- 	K_Replace		='Replace' ;
- 	K_replace		='replace' ;
- 	K_the			='the' ;
- 	
- 	K_Created		= 'Created' ; 
- 	K_created		= 'created' ; 
- 	K_Modified		= 'Modified' ; 
- 	K_modified		= 'modified' ; 
- 	K_Reviewed		= 'Reviewed' ; 
- 	K_reviewed		= 'reviewed' ; 
- 	
- 		:		( 'Created'  |  'Modified'  |  'Reviewed' ) ws+
-		  	( 'by' ws+ b_ResearcherID ws+ 'on'  ws+  b_Date  ws+	'version' ws+ b_Version   ) 
-	   	   	//	| ( 'on' b_Date 'by' b_ResearcherID  	( 'version' b_Version )?    )  
-
-
-				std::cout   << "    InfoBlockType = "  << $d_InfoBlock::InfoBlockType  
-								<< "   UserIndex = "  << $d_InfoBlock::UserIndex  
-								<< "   UserName = "  << $d_InfoBlock::UserName << std::endl 
-							<< "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl  
-							<< "    DetailsText = "  << $d_InfoBlock::DetailsText << std::endl ;  
-
-	   	   	
-	   */	   	
+   	
 b_AuthorLineType
 	@init
 	{			
@@ -2102,7 +2167,10 @@ b_AuthorLineType
 					}  
 		) 	ws*
 		{
-			//DEBUG: std::cout   << "    AuthorLineType = "  << $b_AuthorLine::AuthorLineType << std::endl ;   
+		// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    AuthorLineType = "  << $b_AuthorLine::AuthorLineType << std::endl ;  
+					}
 		}
    	 ;
 	   	   	
@@ -2118,7 +2186,10 @@ b_ResearcherID
  	 	 	{ $b_AuthorLine::ResearcherID = $b_UserName.text  ;  }
 		)  
 		{
-			//DEBUG: std::cout   << "    ResearcherID = "  << $b_AuthorLine::ResearcherID << std::endl ;   
+			//DEBUG:   
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    ResearcherID = "  << $b_AuthorLine::ResearcherID << std::endl ;  
+					}
 		}
 
 	;
@@ -2132,7 +2203,10 @@ b_Date
 // 	 	| 	b_ReplaceStatement ws* 
 		 
 		{
-			//DEBUG: std::cout   << "    Date = "  << $b_AuthorLine::Date << std::endl ;   
+			//DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    Date = "  << $b_AuthorLine::Date << std::endl ;   
+					}
 		}
 	;
 
@@ -2148,7 +2222,11 @@ b_Version
 // 	 	| 	b_ReplaceStatement ws* 
 		) 
 		{
-			//DEBUG: std::cout   << "    Version = "  << $b_AuthorLine::Version << std::endl ;   
+			//DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    Version = "  << $b_AuthorLine::Version << std::endl ;     
+					}
+			 
 		}
 	;
 	
@@ -2185,10 +2263,22 @@ b_UserName
 		$b_UserName::FinalString 		= ""; 
 		$b_UserName::LineNumber 		= 0; 
 		$b_UserName::PositionInLine 	= 0; 
-		// DEBUG: std::cout << "\n*** Rule initialization complete for:   b_UserName \n";
+		// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_3_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for     UserName \n";
+					}
 	}
 	@after
-	{	// DEBUG: std::cout 	<< "    Complete Content of:   b_UserName at Line "  << $b_UserName::LineNumber  << " Position "  << $b_UserName::PositionInLine << " ==  "<< $b_UserName::FinalString << std::endl;
+	{	// DEBUG: 
+	
+		// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_3_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     UserName at Line "  
+							<< $b_UserName::LineNumber  << " Position "  
+							<< $b_UserName::PositionInLine << " ==  "
+							<< $b_UserName::FinalString << std::endl;
+					}
+	
 	}	
 	:	
 		// TODO Later: do allow UserName to be replaced. 
@@ -2205,14 +2295,18 @@ b_UserName
 				$b_UserName::LineNumber 		= $STRING->get_line() ; 
 				$b_UserName::PositionInLine 	= $STRING->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    STRING =   "  << $STRING->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout  << "    STRING =   "  << $STRING->getText()  << std::endl   ; 
+					}
 			}	
 	|	IDENTIFIER
 			{   $b_UserName::FinalString 		= $IDENTIFIER->getText()  ; 
 				$b_UserName::LineNumber 		= $IDENTIFIER->get_line() ; 
 				$b_UserName::PositionInLine 	= $IDENTIFIER->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+						 std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
+					}
 			}	
 	;
 	
@@ -2236,31 +2330,45 @@ b_UserIndex
 		$b_UserIndex::FinalString 		= ""; 
 		$b_UserIndex::LineNumber 		= 0; 
 		$b_UserIndex::PositionInLine 	= 0; 
-		// DEBUG: std::cout << "\n*** Rule initialization complete for:   b_UserIndex \n";
+		// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for     UserIndex \n";
+					}
+		
 	}
 	@after
-	{	// DEBUG: std::cout 	<< "    Complete Content of:   b_UserIndex at Line "  << $b_UserIndex::LineNumber  << " Position "  << $b_UserIndex::PositionInLine << " ==  "<< $b_UserIndex::FinalString << std::endl;
+	{	// DEBUG: 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     UserIndex at Line "  << $b_UserIndex::LineNumber  << " Position "  << $b_UserIndex::PositionInLine << " ==  "<< $b_UserIndex::FinalString << std::endl;
+					}
+	
 	}	
 	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
 			{   $b_UserIndex::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
 				$b_UserIndex::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
 				$b_UserIndex::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+						 std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+					}
 			}	
 	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
 			{   $b_UserIndex::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
 				$b_UserIndex::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
 				$b_UserIndex::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			 			std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+					}
 			}	
 	|	USERINDEX_3LEVEL_OR_MORE
 			{   $b_UserIndex::FinalString 		= $USERINDEX_3LEVEL_OR_MORE->getText()  ; 
 				$b_UserIndex::LineNumber 		= $USERINDEX_3LEVEL_OR_MORE->get_line() ; 
 				$b_UserIndex::PositionInLine 	= $USERINDEX_3LEVEL_OR_MORE->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    USERINDEX_3LEVEL_OR_MORE =   "  << $USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			 				std::cout  << "    USERINDEX_3LEVEL_OR_MORE =   "  << $USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
+					}
 			}	
 	;
 	
@@ -2276,33 +2384,43 @@ b_Number_Unsigned
 		$b_Number_Unsigned::LineNumber 		= 0; 
 		$b_Number_Unsigned::PositionInLine 	= 0; 
 		// DEBUG:
-		std::cout << "\n*** Rule initialization complete for:   b_Number_Unsigned \n";
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for     Number_Unsigned \n";
+					}
 	}
 	@after
 	{	// DEBUG:
-		std::cout 	<< "    Complete Content of:   b_Number_Unsigned at Line "  << $b_Number_Unsigned::LineNumber 
-					<< " Position "  << $b_Number_Unsigned::PositionInLine << " ==  "<< $b_Number_Unsigned::FinalString << std::endl;
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     Number_Unsigned at Line "  << $b_Number_Unsigned::LineNumber 
+										<< " Position "  << $b_Number_Unsigned::PositionInLine << " ==  "<< $b_Number_Unsigned::FinalString << std::endl;
+					}
 	}	
 	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
 			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
 				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
 				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  			std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+					}
 			}	
 	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
 			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
 				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
 				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  				std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+					}
 			}	
 	|	UNSIGNED_FLOAT_WITH_EXPONENT
 			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  ; 
 				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
 				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
 			// DEBUG
-			// std::cout  << "    UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  				std::cout  << "    UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
+					}
 			}	
 	;
 	
@@ -2317,7 +2435,9 @@ b_String
 	:
 		STRING
 			{ 	// DEBUG:
-			//std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			 				std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
+					}
 			}	
     ;    
     
@@ -2325,8 +2445,10 @@ b_Identifier
 	:	IDENTIFIER  
 	   	{
 			// DEBUG:
-			//		std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
-					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					 		std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
+							//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+					}
 		}
 	;
 
@@ -2340,9 +2462,17 @@ b_Identifier
  	
 	( 
  			b_Identifier 
-				{ 	std::cout  << "    b_ReplaceStatement = "  << $b_Identifier.text   << std::endl   ;  } 			
+				{   if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+ 					std::cout  << "    b_ReplaceStatement = "  << $b_Identifier.text   << std::endl   ; } 
+ 			    } 			
  			|  b_String   
-		 		{ 	std::cout  << "    b_ReplaceStatement = "   << $b_String.text    << std::endl   ;  }
+		 		{ 	
+		 		
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout  << "    b_ReplaceStatement = "   << $b_String.text    << std::endl   ;					
+					}
+		 		
+		 		}
 		 )
 	)
  ;	
@@ -2358,9 +2488,17 @@ b_Identifier_or_String_or_ReplaceStatement
 		 		//	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
 		 		// 	{  std::string a = $b_ReplaceStatement.text    ;  }  //  this assignment also ... leads to CRASH with ugly seg fault in low level fragment.. 
  			|  ( ~K_Replace   ) => b_Identifier   
-		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier.text << std::endl   ;  }  // works
+		 		 	{  
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+		 		 			std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier.text << std::endl   ;  
+					}
+		 		 	}  // works
  			|  b_String   
-		 		 	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_String.text << std::endl   ;  }   // works 
+		 		 	{  
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+		 		 			std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_String.text << std::endl   ;  
+					}
+		 		 	}   // works 
 		 )
 	;
 
@@ -2383,9 +2521,107 @@ ws		// whitespace with comments
 	:	(	//   COMMENT_SINGLE_LINE  |  	COMMENT_MULTI_LINE_NESTED   | 	// It does not work to deal with comments in the parser. ==> hide comments => no need to deal with it in parser...
 			LINE_ENDING 
 		| 	SPACE_TAB 
+	//	|   b_DebugStatement   // this makes antlr - java crash...
 		)  
 	;
 	
+	
+c_DebugStatement
+	:	     	K_Debug		 w*  
+				s_Debug_Unit_Address w*
+	;
+	
+s_Debug_Unit_Address:
+
+		( 	(K_On | K_on) // Turn Debugger on in principle by setting Debug_Verbosity_Max to the highest possible value allowed here (long = 1e9)
+			{
+				Debug_Verbosity_Max = 1000000000 ;
+				std::cout  << ""
+					  "+-----------------------------------------------------------------------------------------------------" << std::endl
+		           << "|   Debugging in general is switched     on     !" << std::endl
+		           << "|   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+
+			}
+		)
+		|
+		( 	(K_Off | K_off) 
+			{
+				Debug_Verbosity_Max = 0 ;
+				Debug_Parser_Verbosity = 0; 
+				std::cout  << ""
+					  "******************************************************************************************************" << std::endl
+		           << "*   Debugging in general is switched     off    ! " << std::endl
+		           << "*   ( Keep as silent as possible; Debug_Verbosity_Max = "  << Debug_Verbosity_Max << ", where 999 reports parsing errors.) "<< std::endl   
+		           << "******************************************************************************************************" << std::endl   ;
+
+			}
+		)
+		|
+		( 	(K_Verbosity | K_verbosity)  w*  (K_max | K_Max | K_Maximum | K_maximum ) w*  S_Equal  w*  b_Integer_Unsigned 	w*
+			{
+				Debug_Verbosity_Max = std::atol ( ($b_Integer_Unsigned.text).c_str() ) ;
+				if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { Debug_Parser_Verbosity = Debug_Verbosity_Max ; }
+				std::cout  << ""
+					  "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl
+		           << "+   Debugging in general is limited to maximal Verbosity     "  << Debug_Verbosity_Max << "     !" << std::endl
+		           << "+   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
+		           << "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl   ;
+
+			}
+		)
+		|
+		( 	(	K_Parser	 		w* 	
+				K_Verbosity			w*  	
+				S_Equal 			w* 
+				b_Integer_Unsigned 	w*
+			    ( K_Report w* | K_report w* )? 
+				message=b_String? w*
+				(	( K_To | K_to ) w*  
+					( ( K_Console 					{ std::cout  << "\nReporting to Target K_Console ... still needs to be implemented!"   << std::endl  ;} )
+					| ( K_File w* (filepath=b_String)? { std::cout  << "\nReporting to Target K_File "<< $filepath.text << "... still needs to be implemented!"   << std::endl  ; } )
+					| ( K_Local w* K_ErrorLog  		{ std::cout  << "\nReporting to Target K_Local K_ErrorLog ... still needs to be implemented!"   << std::endl  ; } )
+					| ( K_Remote w* K_ErrorLog  		{ std::cout  << "\nReporting to Target K_Remote K_ErrorLog ... still needs to be implemented!"  << std::endl   ; } )
+					) w*
+				)?
+
+ 			)
+			{
+				Debug_Parser_Verbosity = std::atol ( ($b_Integer_Unsigned.text).c_str() ) ;   
+				if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { Debug_Parser_Verbosity = Debug_Verbosity_Max ; }
+				
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DebugStatement_Reporting_enum ) ) {				
+					//DEBUG
+					std::cout  << ""
+						  "+-----------------------------------------------------------------------------------------------------" << std::endl
+			           << "|   Debugging Parser Problems      " << $message.text << std::endl
+			           << "|   by requesting stepwise progress reports up to Debug_Parser_Verbosity = "  << Debug_Parser_Verbosity ;
+			        if ( Debug_Verbosity_Max < 1000000000 ) {   std::cout  <<  "  (max = "  << Debug_Verbosity_Max << ") " ; }
+			        std::cout << std::endl   
+			           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+				}
+
+			}
+		)
+		|
+		( 	(K_Transformer)
+			{
+				std::cout  << "\Debugging for K_Transformer ... still needs to be implemented!"  << std::endl ;
+			}
+		)
+		|
+		( 	(K_Analyzer)
+			{
+				std::cout  << "\Debugging for K_Analyzer ... still needs to be implemented!"  << std::endl ;
+			}
+		)
+
+	;		
+		
+		
+ 
+	 
+
 	/*
 b_Integer
 	:	  DIGITS
