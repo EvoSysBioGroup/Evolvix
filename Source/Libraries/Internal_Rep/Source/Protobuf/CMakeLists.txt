@@ -13,6 +13,6 @@ add_library(Evolvix_Protobuf_Lib STATIC
 include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf/")
 
 target_link_libraries(Evolvix_Protobuf_Lib
-    "${PROTOBUF_LIBS}"
+    ${PROTOBUF_LIBS}
 )
     

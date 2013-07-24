@@ -51,5 +51,6 @@ add_dependencies(DAE_IDAS_Dense_Lib sundials_IDAS)
 target_link_libraries(DAE_IDAS_Dense_Lib
 	"${SUNDIALS_IDAS_LIB}"
 	"${SUNDIALS_NVECSER_LIB}"
-	${MUPARSER_LIB}
+	TSM_Lib
+	"${MUPARSER_LIB}"
 )

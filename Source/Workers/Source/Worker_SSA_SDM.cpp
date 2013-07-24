@@ -42,7 +42,23 @@
 #include "Evolvix_Headers/Workers/Worker_SSA_SDM.hpp"
 
 namespace E = Evolvix;
+namespace EIR = Evolvix::Internal_Rep;
 
-Evolvix::Worker_SSA_SDM::Worker_SSA_SDM() {}
+E::Worker_SSA_SDM::Worker_SSA_SDM() {}
 
-Evolvix::Worker_SSA_SDM::~Worker_SSA_SDM() {}
+E::Worker_SSA_SDM::~Worker_SSA_SDM() {}
+
+void E::Worker::Start(const EIR::Interface_Output& IntRep_rpar) {
+    E::Worker_SSA_SDM SDM_Worker;
+    SDM_Worker.Start(IntRep_rpar);
+}
+
+void E::Worker_SSA_SDM::Start(const EIR::Interface_Output& IntRep_rpar) {
+    E::Model_Analyzer::SSA_SDM SDM_Simulator;
+    SDM_Simulator.Initialize(IntRep_rpar);
+    
+    E::Query::TimeSeries_Amounts_Manager TSM;
+    TSM.Initialize(IntRep_rpar);
+    
+    SDM_Simulator.Start(TSM);
+}
