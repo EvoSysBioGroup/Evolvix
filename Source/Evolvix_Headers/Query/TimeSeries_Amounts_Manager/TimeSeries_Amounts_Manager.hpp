@@ -19,7 +19,7 @@
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amount_Reporter.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
 
 namespace Evolvix {

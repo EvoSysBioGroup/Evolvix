@@ -39,39 +39,28 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "boost/test/unit_test.hpp"
+#include "gtest/gtest.h"
 #include "boost/random/uniform_real_distribution.hpp"
-
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-struct Generator_Fixture {
-    boost::random::uniform_real_distribution<> U01;
-    EMA::Random_Number_Generator RNG_1;
-    EMA::Random_Number_Generator RNG_2;
-};
-
-BOOST_FIXTURE_TEST_SUITE(Random_Number_Generator_Test_Suite, Generator_Fixture)
-
-BOOST_AUTO_TEST_CASE(DefaultConstructor) {
+TEST(RandomNumberGenerator, DefaultConstructor) {
     boost::random::uniform_real_distribution<> U01;
     EMA::Random_Number_Generator RNG_1;
     EMA::Random_Number_Generator RNG_2;
     for(size_t i = 0; i < 10; ++i) {
-        BOOST_CHECK_EQUAL(U01(RNG_1), U01(RNG_2));
+        EXPECT_EQ(U01(RNG_1), U01(RNG_2));
     }
 }
 
-BOOST_AUTO_TEST_CASE(DifferentSeeds) {
+TEST(RandomNumberGenerator, DifferentSeeds) {
     boost::random::uniform_real_distribution<> U01;
     EMA::Random_Number_Generator RNG_1;
     EMA::Random_Number_Generator RNG_2;
     RNG_1.Seed(0);
     RNG_2.Seed(1);
     for(size_t i = 0; i < 10; ++i) {
-        BOOST_CHECK_NE(U01(RNG_1), U01(RNG_2));
+        EXPECT_NE(U01(RNG_1), U01(RNG_2));
     }
 }
-
-BOOST_AUTO_TEST_SUITE_END()

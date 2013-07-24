@@ -4,7 +4,6 @@
 cat("\nSetting directories and Timestamp..\n")
 #set directories and Timestamp
 Directory <- paste(commandArgs(TRUE)[1], "Most_Recent", sep="/")
-#Directory <- paste("/Users/iratxo/Evolvix/Build/Coordinator/bin/Debug","Results_Most_Recent", sep="/")
 
 PDF_Directory <- paste(Directory, "/", "PDFs", sep="")
 TS_Directory  <- paste(Directory, "/", "Raw_Time_Series", sep="")

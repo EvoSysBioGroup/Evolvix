@@ -43,7 +43,6 @@
 #define SSA_SDM_Tests_Random_Number_Generator_hpp
 
 #include "boost/random/mersenne_twister.hpp"
-#include "boost/random/variate_generator.hpp"
 
 namespace Evolvix {
 namespace Model_Analyzer {

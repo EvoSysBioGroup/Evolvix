@@ -44,9 +44,7 @@
 #include "boost/test/unit_test.hpp"
 
 #include "Evolvix_Protobuf_Full.pb.h"
-#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Transformer.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EIR = Evolvix::Internal_Rep;

@@ -9,7 +9,7 @@ ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 EXEC_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/../.."
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
 
-WORKER_PATH=${ROOT_DIR}/../../Worker/Debug
+WORKER_PATH=${ROOT_DIR}/../../Workers/Debug
 echo -e "\n\n\n*****************\n"
 
 rm -rf "${ROOT_DIR}/Results/Most_Recent/"

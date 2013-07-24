@@ -324,7 +324,7 @@ function Check_muParser() {
 #################################################################################
 function Check_Protobuf() {
 
-    local Protobuf_Root_Dir="${EVOLVIX_SOURCE_DEPS_DIR}//Free/ProtocolBuffers"
+    local Protobuf_Root_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/google"
 
     #before we look for the Protobuf directory, make sure the directory where the Protobuf directory should be actually exists
     [ -d "$Protobuf_Root_Dir" ] || { Display_Fatal_Error_Message "Could not find directory $Protobuf_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
@@ -429,13 +429,7 @@ function Check_And_Build_Dependencies() {
 
     Check_muParser
 
-    Check_IDAS
-
     Check_Protobuf
-
-    Check_Gtest
-
-    Check_Gmock
 
     Print_Section_Divider
 
@@ -471,7 +465,7 @@ function Clean_Build_Dirs() {
 
 function Generate_Protocol_Buffer_Message_Code() {
 
-    local pb_source="${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Protobuf"
+    local pb_source="${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Source/Protobuf"
     local pb_dest="${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf"
 
     mkdir -p "${pb_dest}"

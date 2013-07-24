@@ -1,5 +1,5 @@
 ///
-///  @file  Worker.hpp
+///  @file  Worker_DAE_IDAS_Dense.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,34 +39,26 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef WORKER_H
-#define	WORKER_H
+#ifndef WORKER_DAE_IDAS_DENSE_H
+#define	WORKER_DAE_IDAS_DENSE_H
 
-#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
+#include "Evolvix_Headers/Workers/Worker.hpp"
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
 ///  @details <#ToDo_detailed_description#>
 ///  @sa      <#ToDo_see_also_name#>
 ////////////////////////////////////////////////////////////////////////////////
-
 namespace Evolvix {
-
-    class Worker {
+    class Worker_DAE_IDAS_Dense : public Worker {
     public:
-        Worker();
-        virtual ~Worker();
-        void Initialize(Internal_Rep::Interface_Output &InterData_rpar);
-        void Start();
-        Internal_Rep::Interface_Output* Interface_Worker;
-        std::vector<Query::TimeSeries_Amounts_Manager> TSM;
-        std::vector<Model_Analyzer::Model_Analyzer*> Analyzer;
-    private:
-
+        Worker_DAE_IDAS_Dense();
+        virtual ~Worker_DAE_IDAS_Dense();
+        
+        /// \todo Change this code once the Internal_Rep class exists
+        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
     };
-     /* end Evolvix namespace */
 }
-#endif	/* WORKER_H */
+#endif	/* WORKER_DAE_IDAS_DENSE_H */

@@ -39,19 +39,20 @@
 #///  @details   <#ToDo_detailed_description#>
 #////////////////////////////////////////////////////////////////////////////////
 
-# Set the project name.
-project(SSA_SDM_Tests)
-
 file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
-add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files})
+
+add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files} ${SSA_SDM_Test_Headers})
+
+add_dependencies(SSA_SDM_Tests gmock)
 
 target_link_libraries(SSA_SDM_Tests
-                      SSA_SDM_Lib
-                      ${BOOST_UNIT_TEST_LIB}
-                      TSM_Lib
-                      Interface_Output_Lib
-                      Evolvix_Protobuf_Lib
+                        SSA_SDM_Lib
+                      "${GMOCK_LIB}"
+                      "${GTEST_MAIN_LIB}"
+                      "${GTEST_LIB}"
 )
 
-ADD_TEST(SSA_SDM_Tests          SSA_SDM_Tests)
+add_test(SSA_SDM_Tests SSA_SDM_Tests)
+
+
 

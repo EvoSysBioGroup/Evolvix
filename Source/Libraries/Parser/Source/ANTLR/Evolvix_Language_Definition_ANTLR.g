@@ -90,8 +90,7 @@ tokens
 #define ANTLR_text_size_minimum_DEFINED 0  // bytecount of actual string + null-byte  as given by  identifier.text->size
 
 #include "Evolvix_Protobuf_Full.pb.h"
-#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = EIR::Protobuf;

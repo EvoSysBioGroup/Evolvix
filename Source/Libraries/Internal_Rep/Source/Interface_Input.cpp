@@ -39,7 +39,7 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;

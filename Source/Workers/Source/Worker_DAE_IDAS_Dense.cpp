@@ -1,5 +1,5 @@
 ///
-///  @file  Worker.cpp
+///  @file  Worker_DAE_IDAS_Dense.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,65 +39,25 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-
-#include "Evolvix_Headers/Worker.hpp"
+#include "Evolvix_Headers/Workers/Worker_DAE_IDAS_Dense.hpp"
 
 namespace E = Evolvix;
 
-E::Worker::Worker(){
+E::Worker_DAE_IDAS_Dense::Worker_DAE_IDAS_Dense() {}
+
+E::Worker_DAE_IDAS_Dense::~Worker_DAE_IDAS_Dense() {}
+
+void E::Worker::Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar) {
+    E::Worker_DAE_IDAS_Dense IDAS_Worker;
+    IDAS_Worker.Start(IntRep_rpar);
 }
 
-E::Worker::~Worker(){
-}
-
-void E::Worker::Initialize(Internal_Rep::Interface_Output &InterData_rpar) {
-    Interface_Worker = &InterData_rpar;
-    Task_ID External_Index_Task_ID = 0;
-    Simulation_ID External_Index_Simulation_ID = 0;
-    Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Task_ID);
-    Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
+void E::Worker_DAE_IDAS_Dense::Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar) {
+    E::Model_Analyzer::DAE_IDAS_Dense DAE_Solver;
+    DAE_Solver.Initialize(IntRep_rpar);
     
-    while(External_Index_Simulation_ID != Interface_Worker->Get_EIR__Simulation__ID_Maximal()){
-        switch(Interface_Worker->Get_EIR__Simulation__Type(External_Index_Simulation_ID)){
-            case 0:
-                Analyzer.push_back(new Model_Analyzer::SSA_SDM);
-                break;
-            case 1:
-                Analyzer.push_back(new Model_Analyzer::DAE_IDAS_Dense);
-                break;
-        }
-        TSM.push_back(Query::TimeSeries_Amounts_Manager());
-
-        TSM.back().Initialize(InterData_rpar);
-        TSM.back().Model_ref = Analyzer.back();
-        Analyzer.back()->Initialize(InterData_rpar);
-
-        External_Index_Simulation_ID++;
-        Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
-    }
+    E::Query::TimeSeries_Amounts_Manager TSM;
+    TSM.Initialize(IntRep_rpar);
+    
+    DAE_Solver.Start(TSM);
 }
-
-void E::Worker::Start() {
-    Simulation_ID External_Index_Simulation_ID = 0;
-    Interface_Worker->Set_EIR__Simulation__Simulation_ID(External_Index_Simulation_ID);
-    while(External_Index_Simulation_ID != Interface_Worker->Get_EIR__Simulation__ID_Maximal()){
-        Analyzer[External_Index_Simulation_ID]->Start(TSM[External_Index_Simulation_ID]);
-        External_Index_Simulation_ID++;
-        Interface_Worker->Set_EIR__Task__Task_ID(External_Index_Simulation_ID);
-    }
-}
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        

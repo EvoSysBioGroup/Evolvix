@@ -60,14 +60,11 @@ void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rp
     RNG.Seed(Block);
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
-    Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
+    Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
     
     Initialize_Parts(Interface_rpar);
     Initialize_Actions(Interface_rpar);
     Initialize_Propensity_Dependencies(Interface_rpar.Get_EIR__Part_Memo_IDs());
-
-    Time_Current = 0;
-    Time_End = Interface_rpar.Get_EIR__Time__Simulation_Stop();
 }
 
 void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface_Output& Interface_rpar) {
@@ -114,7 +111,7 @@ void EMA::SSA_SDM::Initialize_Affected_Parts(const Internal_Rep::Interface_Outpu
 void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output& Interface_rpar) {
     //the index of the Memo_ID strings corresponds to a Part_ID
     const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
-    
+
     Total_Propensity = 0;
     
     std::vector<Action>::iterator Action_it = Actions.begin();
@@ -193,8 +190,8 @@ void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     
     while(true) {
         Step_Forward_In_Time();
-        if(Time_Current > Time_End) {
-            Time_Current = Time_End;
+        if(Time_Current > Time_Stop) {
+            Time_Current = Time_Stop;
             TSM_rpar.Report_Requested_Amounts(Time_Current);
             break;
         }
@@ -206,7 +203,7 @@ void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
         Actions[Next_Action].Update_Previous_Time_Step_Part_Amounts();
         
         if(Total_Propensity == 0) {
-            Time_Current = Time_End;
+            Time_Current = Time_Stop;
             TSM_rpar.Report_Requested_Amounts(Time_Current);
             break;
         }

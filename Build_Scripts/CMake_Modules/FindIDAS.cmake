@@ -1,6 +1,0 @@
-
-find_library(IDAS_LIB NAMES sundials_idas PATHS "${EVOLVIX_BUILD_DEPS_DIR}/lib" NO_DEFAULT_PATH)
-
-if(IDAS_FIND_REQUIRED AND NOT IDAS_LIB)
-    message(FATAL_ERROR "Could not find Sundial IDAS libraries in ${EVOLVIX_BUILD_DEPS_DIR}/lib")
-endif(IDAS_FIND_REQUIRED AND NOT IDAS_LIB)

@@ -46,7 +46,7 @@
 #include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 

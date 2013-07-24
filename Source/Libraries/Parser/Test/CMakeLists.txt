@@ -47,11 +47,8 @@ add_executable(Parser_Tests ${Parser_Test_CPP_Files})
 
 target_link_libraries(Parser_Tests
         TSM_Lib
-        Interface_Transformer_Lib
         Evolvix_Parser_Library
-        Interface_Output_Lib
-        Interface_Input_Lib
-        Evolvix_Protobuf_Lib
+        Internal_Rep_Lib
         SSA_SDM_Lib
         "${BOOST_LIBS}"
         "${MUPARSER_LIB}"

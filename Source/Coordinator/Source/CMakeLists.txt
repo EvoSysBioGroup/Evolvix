@@ -37,11 +37,8 @@ add_executable(Coordinator ${Evolvix_Coordinator_Sources})
 target_link_libraries (
 		Coordinator
 		Evolvix_Parser_Library
-	    Interface_Input_Lib
-        Interface_Output_Lib
-        Interface_Transformer_Lib
-	    Evolvix_Protobuf_Lib
+	    Internal_Rep_Lib
 		Lex_Cast_Lib
-		"${PROTOBUF_LIBS}"
-		"${BOOST_LIBS}"
+		${PROTOBUF_LIBS}
+		${BOOST_LIBS}
 )
