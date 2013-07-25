@@ -44,9 +44,10 @@
 
 #include <cassert>
 
+#pragma GCC diagnostic ignored "-Wunused"
+
 namespace Evolvix {
 namespace Model_Analyzer {
-    
     static double nCr(double n_vpar, double r_vpar) {
         assert(r_vpar > 0);
         assert(n_vpar >= 0);

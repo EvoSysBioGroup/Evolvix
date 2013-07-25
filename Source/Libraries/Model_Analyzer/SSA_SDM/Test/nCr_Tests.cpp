@@ -41,6 +41,7 @@
 
 #include "gtest/gtest.h"
 #include "Evolvix_Headers/Model_Analyzer/nCr.hpp"
+#include "Evolvix_Headers/Types.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 
@@ -60,4 +61,10 @@ TEST(nCr, VariousParameters) {
     EXPECT_EQ(1140,       EMA::nCr(20,3));
     EXPECT_EQ(1249975000, EMA::nCr(50000, 2));
     EXPECT_EQ(2573031125, EMA::nCr(500, 4));
+    
+    double Expected_Answer = 202432507874625006000.0;
+    EXPECT_EQ(Expected_Answer, EMA::nCr(30000, 5));
+    
+    Expected_Answer = 21694879210030382895825000.0;
+    EXPECT_EQ(Expected_Answer, EMA::nCr(50000, 6));
 }

@@ -42,7 +42,7 @@ add_test(DAE_IDAS_Dense_Tests DAE_IDAS_Dense_Tests)
 target_link_libraries(DAE_IDAS_Dense_Tests
                       DAE_IDAS_Dense_Lib
                       "${GMOCK_LIB}"
-                      "${GTEST_MAIN_LIB}"
+                      "${GMOCK_MAIN_LIB}"
                       "${GTEST_LIB}"
 )
 
