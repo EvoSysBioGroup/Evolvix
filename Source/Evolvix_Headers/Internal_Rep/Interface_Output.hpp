@@ -87,6 +87,8 @@ namespace Evolvix {
             Interface_Output();
             Interface_Output(const Protobuf::Quest* const);
             virtual ~Interface_Output();
+            
+            virtual void Set_Internal_Rep(const Protobuf::Quest* const);
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             
@@ -201,7 +203,7 @@ namespace Evolvix {
             //    
 
         private:
-            const Protobuf::Quest* const Internal_Rep_ptr;
+            const Protobuf::Quest* Internal_Rep_ptr;
             Task_ID Current_Task;
             Simulation_ID Current_Simulation;
         };

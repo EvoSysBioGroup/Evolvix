@@ -1,5 +1,5 @@
 /// 
-///  @file  Parser.cpp
+///  @file  Parser_IntRep_Integration_Tests.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -41,16 +41,84 @@
 
 #include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
+
+#include <sstream>
+#include <iostream>
+
 #include "gtest/gtest.h"
 
-namespace E = Evolvix;
+#include "boost/filesystem.hpp"
 
-TEST(myCase, myTest) {
-    EXPECT_EQ(3, 3);
+namespace E = ::Evolvix;
+
+//since Build_Dir is in an unnamed namespace, it is not accessible outside the
+//translation unit
+namespace {
+    std::string Exec_Build_Dir;
 }
 
-TEST(SampleParserTests, myTest) {
-    std::string Quest_File_Path = "";
-    E::Parser myParser;
-    myParser.Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+class Build_Dir_Env : public ::testing::Environment {
+public:
+    Build_Dir_Env(const std::string& Exec_Path_rpar) {
+        Exec_Build_Dir = Exec_Path_rpar;
+    }
+};
+
+int main(int argc, char **argv) {
+    ::testing::InitGoogleTest(&argc, argv);
+    
+    //argv[0] contains the path to the executable for this file
+    std::string Exec_Path =
+        boost::filesystem::path(argv[0]).parent_path().string();
+    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Exec_Path));
+    
+    return RUN_ALL_TESTS();
+}
+
+class SampleParserTests : public ::testing::Test {
+protected:
+    
+    //SetUp puts the Evolvix quest file into an internal representation
+    //the name of the current test dictates which quest file is chosen
+    virtual void SetUp() {
+        std::stringstream Quest_Path_Stream;
+        Quest_Path_Stream
+            << Exec_Build_Dir
+            << "/Quest_Files/"
+            << ::testing::UnitTest::GetInstance()->current_test_info()->name()
+            << ".txt";
+        
+        E::Parser myParser;
+        EPB::Quest* Internal_Rep_ptr =
+            myParser.Evolvix_File_Parsing_glob(Quest_Path_Stream.str().c_str());
+        
+        if (Internal_Rep_ptr == NULL){
+            std::cerr
+                << "Parser error while processing: "
+                << Quest_Path_Stream.str() << std::endl;
+            FAIL();
+        }
+        Interface_Out.Set_Internal_Rep(Internal_Rep_ptr);
+    }
+    
+    E::Internal_Rep::Interface_Output Interface_Out;
+};
+
+TEST_F(SampleParserTests, firstTest) {
+    EXPECT_EQ(2, Interface_Out.Get_EIR__Part__ID_Maximal());
+}
+
+TEST_F(SampleParserTests, secondTest) {
+    EXPECT_EQ(2, Interface_Out.Get_EIR__Part__ID_Maximal());
+    EXPECT_EQ(1, Interface_Out.Get_EIR__Action__ID_Maximal());
+    
+    std::vector<E::Part_ID> Affected_Parts;
+    Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(0);
+    
+    //params are (Action_ID, Part_ID)
+    double Net_Change_PartA = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[0]);
+    EXPECT_EQ(-1, Net_Change_PartA);
+    
+    double Net_Change_PartB = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[1]);
+    EXPECT_EQ(1, Net_Change_PartB);
 }

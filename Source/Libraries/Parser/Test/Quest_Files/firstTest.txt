@@ -1,0 +1,4 @@
+Evolvix Quest Foxes_and_Rabbits  {  Question :   "" }
+
+Initial Amount of Foxes = 40
+Initial Amount of Rabbits = 150

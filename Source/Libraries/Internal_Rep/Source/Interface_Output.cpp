@@ -55,6 +55,10 @@ Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
 EIR::Interface_Output::~Interface_Output(){
 }
 
+void EIR::Interface_Output::Set_Internal_Rep(const Protobuf::Quest* const Internal_Rep_ptr_vpar) {
+    Internal_Rep_ptr = Internal_Rep_ptr_vpar;
+}
+
 void EIR::Interface_Output::Set_EIR__Task__Task_ID(const Task_ID New_Task) {
     Current_Task = New_Task;
 }

@@ -49,8 +49,17 @@ target_link_libraries(Parser_Tests
         Evolvix_Parser_Lib
         Internal_Rep_Lib
         "${GMOCK_LIB}"
-        "${GMOCK_MAIN_LIB}"
         "${GTEST_LIB}"
 )
 
+#need to pass the path to the Evolvix quest files
 add_test(Parser_Tests Parser_Tests)
+
+add_custom_command(
+        TARGET Parser_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ARGS
+            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+            "${EVOLVIX_BUILD_PARSER_DIR}/Debug/Quest_Files"
+)
