@@ -44,6 +44,8 @@ project(Parser_Tests)
 
 file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(Parser_Tests ${Parser_Test_CPP_Files})
+add_dependencies(Parser_Tests gmock)
+add_test(Parser_Tests Parser_Tests)
 
 target_link_libraries(Parser_Tests
         Evolvix_Parser_Lib
@@ -51,9 +53,6 @@ target_link_libraries(Parser_Tests
         "${GMOCK_LIB}"
         "${GTEST_LIB}"
 )
-
-#need to pass the path to the Evolvix quest files
-add_test(Parser_Tests Parser_Tests)
 
 add_custom_command(
         TARGET Parser_Tests
