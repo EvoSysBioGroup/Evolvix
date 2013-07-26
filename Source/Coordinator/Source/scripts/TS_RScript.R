@@ -14,19 +14,20 @@ vec_Time <- rep(NA, 2*NumFile)
 vec_Count <- rep(NA, 2*NumFile)
 TS.OutputFiles= rep(NA, NumFile)
 
+
 #PDF Paramaters
 PDFWidth <- 3.375
 PDFHeight <- 3
 
 #Plot Parameters
-PlotMargin <- c(2.2,2.2,2,.5)
-PlotAxis <- c(axis.title.position =1.2, axis.label.position =.4, axis.line.position =0)
-PlotType <- "o"
+PlotMargin <- c(2.4,3.6,2,.5)
+PlotAxis <- c(axis.title.position =1.2, axis.y.position =.6, axis.line.position =0)
+PlotType <- "b"
 LabelSize <- .8
-TitleSize <- .8
-AxisSize <- .5
+TitleSize <- .9
+AxisSize <- .7
 Symbol <- 4
-SymbolSize <- .5
+SymbolSize <- .4
 
 #Printing the Plots with independent Axis
 for (i in 1:NumFile) {
@@ -34,11 +35,16 @@ for (i in 1:NumFile) {
   	vec_Time[(2*i-1):(2*i)] <- c(min(Data[,1]),max(Data[,1]))
   	vec_Count[(2*i-1):(2*i)] <- c(min(Data[,2]),max(Data[,2]))
   	Title <- paste("TimeSeries ", names(Data[2]), sep="")
-  	TS.OutputFiles[i] = paste(PDF_Directory, "/", Title, ".pdf", sep="")
+  	TS.OutputFiles[i] = paste(PDF_Directory, "/", Title, "_", i-1, ".pdf", sep="")
  	pdf(TS.OutputFiles[i], width = PDFWidth, height = PDFHeight)
   	par(mar=PlotMargin)
 	par(mgp=PlotAxis)
-	plot(Data, main=Title, col=i, type=PlotType, cex.lab=LabelSize, cex.main =TitleSize, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize)
+	plot(Data, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, las= 1)
+    title(main=Title, cex.main=TitleSize)
+    mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
+    mtext("Time", side=1, line=1.4, cex= LabelSize)
+    lines(Data, type="l", col=i)
+    
  	dev.off()
 }
 
@@ -54,9 +60,16 @@ for (i in 1:NumFile) {
 	par(mgp=PlotAxis)
 	
     if (i == 1)
-    {plot(Data, main="TimeSeries Overview", xlim=Time_lim, ylab="Parts", ylim=Count_lim, type=PlotType, cex.lab=LabelSize, cex.main =TitleSize, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i)}
+    {
+    plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+    title(main="TimeSeries Overview", cex.main=TitleSize)
+    mtext("Parts",line=2.4, side=2, cex= LabelSize)
+    mtext("Time", side=1, line=1.4, cex= LabelSize)
+    lines(Data, type="l", col=i)
+    }
     else
-    {lines(Data, type="o", pch=Symbol, cex = SymbolSize, col=i)}
+    {lines(Data, type="p", pch=Symbol, cex = SymbolSize, col=i, lwd=.2)
+     lines(Data, type="l", col=i)}
 }
 
 for (i in 1:NumFile) {
@@ -64,7 +77,11 @@ for (i in 1:NumFile) {
   	Title <- paste("TimeSeries ", names(Data[2]), sep="")
 	par(mar=PlotMargin)
 	par(mgp=PlotAxis)
-  	plot(Data, main=Title, xlim=Time_lim, ylim=Count_lim, type=PlotType, cex.lab=LabelSize, cex.main =TitleSize, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i)
+  	plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+    title(main=Title, cex.main=TitleSize)
+    mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
+    mtext("Time", side=1, line=1.4, cex= LabelSize)
+    lines(Data, type="l", col=i)
 }
 
 dev.off()

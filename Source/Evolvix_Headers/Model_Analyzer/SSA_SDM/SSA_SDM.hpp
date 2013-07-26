@@ -47,7 +47,7 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Propensity_Functions.hpp"
+#include "Evolvix_Headers/Model_Analyzer/nCr.hpp"
 
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
