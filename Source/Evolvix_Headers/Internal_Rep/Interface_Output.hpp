@@ -201,6 +201,13 @@ namespace Evolvix {
             //    - Get_Parameter_Last_Item_ID( Task_ID )
             //    - Get_Parameter_Element( Item_ID  Task_ID )
             //    
+            
+            
+            
+            // TODO: Provide proper debug access to the Protobuf structures (i.e. redesign the following)
+            const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
+                return Internal_Rep_ptr; 
+            }
 
         private:
             const Protobuf::Quest* Internal_Rep_ptr;

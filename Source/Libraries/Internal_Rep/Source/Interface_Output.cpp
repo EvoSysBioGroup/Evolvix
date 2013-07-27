@@ -132,7 +132,7 @@ std::vector<std::string> EIR::Interface_Output::Get_EIR__Part_Memo_IDs() const {
 double EIR::Interface_Output::Get_EIR__Part__Amount_Initial ( Part_ID ID_vpar ) const{
     return Internal_Rep_ptr->part(ID_vpar).specific().does().population().amount_initial_population();
 }
-    
+
 std::vector<Evolvix::Action_ID> EIR::Interface_Output::Get_EIR__Part__Actions_Causing_Change( Part_ID ID_vpar ) const {
     std::vector<Evolvix::Action_ID> Actions_Causing_Change;
     size_t Max_Index = Internal_Rep_ptr->part(ID_vpar).specific().does().population().amount_change_rate_causedby_action_compiled_size();
