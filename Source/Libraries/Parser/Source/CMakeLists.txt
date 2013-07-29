@@ -42,27 +42,28 @@
 # Set the project name
 PROJECT(Evolvix_Parser_Library)
 
-# include ANTLR output
-include_directories ("${EVOLVIX_BUILD_PARSER_DIR}")
-
 #Include all the dependency packages
 include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
+
+
+file(GLOB EVOLVIX_HEADER_PARSER_FILES       "${EVOLVIX_HEADER_PARSER_DIR}/*.hpp")
+file(GLOB EVOLVIX_SOURCE_PARSER_FILES       "${EVOLVIX_SOURCE_PARSER_DIR}/Source/*.cpp")
+
+file(GLOB EVOLVIX_HEADER_PARSER_ANTLR_FILES "${EVOLVIX_HEADER_PARSER_DIR}/ANTLR/*.hpp")
+file(GLOB EVOLVIX_SOURCE_PARSER_ANTLR_FILES "${EVOLVIX_SOURCE_PARSER_DIR}/Source/ANTLR/*.cpp")
 
 ## add headers below to make CMake add headers to projects.
 # define set of sources
 
 set ( Evolvix_Parser_Library_Sources
-
-    "${EVOLVIX_BUILD_PARSER_DIR}/Evolvix_Language_Definition_ANTLRParser.hpp"
-    "${EVOLVIX_BUILD_PARSER_DIR}/Evolvix_Language_Definition_ANTLRParser.cpp"
-    "${EVOLVIX_BUILD_PARSER_DIR}/Evolvix_Language_Definition_ANTLRLexer.hpp"
-    "${EVOLVIX_BUILD_PARSER_DIR}/Evolvix_Language_Definition_ANTLRLexer.cpp"
-
-    "${EVOLVIX_HEADER_DIR}/Parser/Evolvix_File_Parsing.hpp"
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Source/Evolvix_File_Parsing.cpp"
-
+    ${EVOLVIX_HEADER_PARSER_FILES}
+    ${EVOLVIX_SOURCE_PARSER_FILES}
+    
+    ${EVOLVIX_HEADER_PARSER_ANTLR_FILES}
+    ${EVOLVIX_SOURCE_PARSER_ANTLR_FILES}
+    
     "${EVOLVIX_SOURCE_PARSER_DIR}/Source/ANTLR/Evolvix_Language_Definition_ANTLR.g"
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Source/ANTLR/e.txt"
+    "${EVOLVIX_SOURCE_PARSER_DIR}/Source/e.txt"
 )
 
 
@@ -80,5 +81,31 @@ add_library(Evolvix_Parser_Library STATIC
     ${ANTLR_Cpp_Headers}
 )
 
+file(COPY "${EVOLVIX_SOURCE_PARSER_DIR}/Source/e.txt" DESTINATION "${EVOLVIX_BUILD_PARSER_DIR}")
+file(COPY "${EVOLVIX_SOURCE_PARSER_DIR}/Source/Example-FoxesRabbits.Evolvix.txt" DESTINATION "${EVOLVIX_BUILD_PARSER_DIR}")
 
+find_package(Java)
+
+if(${Java_JAVA_EXECUTABLE})
+    set(ANTLR_OPTIONS " -report -verbose ")
+    set(ANTLR_COMMAND "${Java_JAVA_EXECUTABLE} -jar ${ANTLR_JAR_FILE} -o ${EVOLVIX_SOURCE_PARSER_DIR}/Source  ${ANTLR_OPTIONS} ${EVOLVIX_SOURCE_PARSER_DIR}/Source/ANTLR/Evolvix_Language_Definition_ANTLR.g")
+    message("Attempting to compile the C++ sources for the ANTLR lexer and parser for the Evolvix grammar.")
+    message("Using the following ANTLR options:    ${ANTLR_OPTIONS}")
+    message("If you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:")
+    message("")
+    message("${ANTLR_COMMAND}")
+    message("")
+    
+    add_custom_command(
+        TARGET Evolvix_Parser_Library
+        PRE_BUILD
+        COMMAND ${ANTLR_COMMAND}
+        COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_PARSER_DIR}/Source/Evolvix_Language_Definition_ANTLRLexer.hpp" "${EVOLVIX_HEADER_PARSER_DIR}/ANTLR"
+        COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_PARSER_DIR}/Source/Evolvix_Language_Definition_ANTLRParser.hpp" "${EVOLVIX_HEADER_PARSER_DIR}/ANTLR"
+        COMMAND ${CMAKE_COMMAND} -E remove "${EVOLVIX_SOURCE_PARSER_DIR}/Source/Evolvix_Language_Definition_ANTLRParser.hpp" 
+        COMMAND ${CMAKE_COMMAND} -E remove "${EVOLVIX_SOURCE_PARSER_DIR}/Source/Evolvix_Language_Definition_ANTLRLexer.hpp"
+    )
+endif()
+
+add_dependencies(Evolvix_Parser_Library boost)
 

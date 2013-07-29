@@ -13,3 +13,7 @@ add_library(Internal_Rep_Lib OBJECT STATIC
 target_link_libraries(Internal_Rep_Lib
     Evolvix_Protobuf_Lib
 )
+
+
+add_dependencies(Internal_Rep_Lib boost)
+

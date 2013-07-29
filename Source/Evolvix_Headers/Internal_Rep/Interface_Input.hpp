@@ -42,6 +42,7 @@
 #ifndef Interface_Tests_Interface_Input_hpp
 #define Interface_Tests_Interface_Input_hpp
 
+#include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 #include <boost/lexical_cast.hpp>

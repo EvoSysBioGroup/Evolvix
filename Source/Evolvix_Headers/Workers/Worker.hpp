@@ -43,10 +43,7 @@
 #define	WORKER_H
 
 /// \todo Shouldn't include this header. Remove when Internal_Rep class exists.
-#include "Evolvix_Protobuf_Full.pb.h"
-
-/// \todo Shouldn't include this header. Remove when Internal_Rep class exists.
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "boost/filesystem.hpp"
 #include <fstream>
 

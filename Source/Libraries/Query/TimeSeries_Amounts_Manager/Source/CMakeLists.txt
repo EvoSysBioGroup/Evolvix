@@ -49,3 +49,6 @@ file(GLOB TSM_CPP_FIles "./*.cpp")
 add_library(TSM_Lib STATIC ${TSM_Headers} 
 	${TSM_CPP_FIles})
 	
+	
+add_dependencies(TSM_Lib boost)
+	

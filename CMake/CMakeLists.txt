@@ -33,31 +33,51 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-
-# Set the project name.
-# This should be set prior to including the evolvix_config_file
-PROJECT(Evolvix)
-SET(APPLICATION_NAME ${PROJECT_NAME})
-
-INCLUDE(CTest)
-#INCLUDE(CMakeParseArguments)
-
 # Now bring in all the global project variables
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
 # The full project root path will be handled in the following file.
-INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
-INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Utilities.cmake")
-INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_External_Dependencies.cmake")
+include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
 
-# Set up all the external projects
-Set_Up_External_Project_gmock()
+include(CMakeDependentOption)
+include(CMakeParseArguments)
+include(Evolvix_Utilities)
 
+# Set user configurable options from the command line or GUI
+option(PRODUCE_EVOLVIX_DOCUMENTATION      "WithDocs"     OFF)
+option(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION "OnlyDocs"     OFF)
+option(CLEAN_EVOLVIX_BUILD_DIR            "CleanEvolvix" ON)
+option(CLEAN_DEPENDENCIES_BUILD_DIR       "CleanDeps"    OFF)
+
+if(CLEAN_EVOLVIX_BUILD_DIR)
+    message("Cleaning just the Evolvix Build directory")
+    file(REMOVE "${EVOLVIX_BUILD_DIR}/CMakeCache.txt")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}")
+    file(REMOVE_RECURSE "${EVOLVIX_DOCUMENTATION_DIR}")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}/Evolvix.xcodeproj")
+endif()
+
+if(CLEAN_DEPENDENCIES_BUILD_DIR)
+    message("Cleaning just the Evolvix Dependencies Build directory")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DEPS_DIR}")
+endif()
+
+include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
+include(Evolvix_External_Dependencies)
+
+include(CMakeDependentOption)
+include(CMakeParseArguments)
+include(Evolvix_Utilities)
+
+# Set the project name.
+# This should be set prior to including the evolvix_config_file
+project(Evolvix)
+set(APPLICATION_NAME ${PROJECT_NAME})
+
+include(CTest)
+
+# Half in and half out, this is going away as external projects are handled correctly
 FIND_PACKAGE(Protobuf REQUIRED)
-FIND_PACKAGE(Boost COMPONENTS Filesystem System REQUIRED)
 FIND_PACKAGE(muParser REQUIRED)
-#FIND_PACKAGE(gtest    REQUIRED)
-#FIND_PACKAGE(gmock    REQUIRED)
-#FIND_PACKAGE(Sundials REQUIRED)
 
 
 # Include the most commonly used header directories
@@ -66,6 +86,12 @@ include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include/google")
 include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") # ToDo : This should be removed and hidden behind the internal representation
 
+# Set the dependency lib directory as a link location
+# (I don't think this is necessary, since we are using full paths to dependency libraries)
+#link_directories("${EVOLVIX_BUILD_DEPS_DIR}/lib")
+
+# Set up all the external projects
+Build_All_Evolvix_External_Dependencies()
 
 #######################
 ##
@@ -73,8 +99,8 @@ include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") # ToDo : This should
 ##
 
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
-add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}/Source"     "${EVOLVIX_BUILD_PARSER_DIR}/lib")
 add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
+add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}/Source"     "${EVOLVIX_BUILD_PARSER_DIR}/lib")
 
 
 #######################

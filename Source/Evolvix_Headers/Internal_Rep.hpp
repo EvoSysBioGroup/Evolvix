@@ -42,14 +42,10 @@
 #ifndef Internal_Rep_hpp
 #define Internal_Rep_hpp
 
-#include "Evolvix_Protobuf_Full.pb.h"
+#include "Internal_Rep/Evolvix_Protobuf_Full.pb.h"
 
-#include "Evolvix_Headers/Evolvix.hpp"
-
-#include "Evolvix_Headers/Internal_Rep/Interface_Input.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Output.hpp"
-#include "Evolvix_Headers/Internal_Rep/Interface_Transformer.hpp"
-
-#include "Evolvix_Headers/Tool/Lex_Cast.hpp"
+#include "Internal_Rep/Interface_Input.hpp"
+#include "Internal_Rep/Interface_Output.hpp"
+#include "Internal_Rep/Interface_Transformer.hpp"
 
 #endif

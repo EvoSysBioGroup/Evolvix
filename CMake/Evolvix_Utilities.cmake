@@ -33,4 +33,10 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+if(NOT TARGET Evolvix_Clean_All_CMake)
+    add_custom_target(Evolvix_Clean_All_CMake
+       COMMAND ${CMAKE_COMMAND} -P ${EVOLVIX_ROOT_DIR}/CMake/Evolvix_Clean_All.cmake
+    )
+endif()
+
 

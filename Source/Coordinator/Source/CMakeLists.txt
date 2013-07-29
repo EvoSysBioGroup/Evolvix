@@ -17,7 +17,6 @@ include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 # include ANTLR output
 include_directories ("${EVOLVIX_BUILD_PARSER_DIR}") 
 
-
 #################### This Compilation Unit: The Evolvix Worker ######################
 
 ## add headers below to make CMake add headers to projects.

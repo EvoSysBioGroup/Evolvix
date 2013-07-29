@@ -44,6 +44,15 @@
 
 #include <string>
 
+#include "Evolvix_Headers/Internal_Rep.hpp"
+
+#include "Evolvix_Headers/Parser/ANTLR/Evolvix_Language_Definition_ANTLRLexer.hpp"
+#include "Evolvix_Headers/Parser/ANTLR/Evolvix_Language_Definition_ANTLRParser.hpp"
+
+namespace EPB = Evolvix::Internal_Rep::Protobuf;
+namespace EIR = Evolvix::Internal_Rep;
+
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///  @brief   Top level namespace for the Evolvix project
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -72,6 +81,8 @@ namespace Evolvix {
             ///
             Parser ();
         
+            
+            
             ////////////////////////////////////////////////////////////////////////////////
             ///  @brief     Parser class constructor
             ///  @details   The Parser is where an Evolvix Quest file is processed from text into the Internal Representation
@@ -80,9 +91,33 @@ namespace Evolvix {
             ///  @sa        ￼
             ///
             Parser (char  Input_File_Name[]);
+
+            
+            
+            ////////////////////////////////////////////////////////////////////////////////
+            ///  @brief     Parser class constructor
+            ///  @details   The Parser is where an Evolvix Quest file is processed from text into the Internal Representation
+            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
+            ///  @exception ￼ ￼
+            ///  @sa        ￼
+            ///
+            Parser(Evolvix::Internal_Rep::Protobuf::Quest*);
         
         
         
+            ~Parser();
+            
+
+            ////////////////////////////////////////////////////////////////////////////////
+			///  @brief     Calls the actual code to parse a Quest
+			///  @details   <#ToDo_detailed_description#>
+			///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+			///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
+			///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
+			///  @sa        <#ToDo_see_also_name#>
+			///
+            EPB::Quest* Evolvix_File_Parsing_glob(const std::string);
+
             ////////////////////////////////////////////////////////////////////////////////
             ///  @brief     Initalize the Quest file to Parse
             ///  @details   ￼
@@ -119,11 +154,22 @@ namespace Evolvix {
             ///
             // quest_pb_message_or_interface_object Parse(Input_File_Name)
         
-            //
+            ////////////////////////////////////////////////////////////////////////////////
+            ///  @brief     Populates a protobuf message with a mock model for testing
+            ///  @details   <#ToDo_detailed_description#>
+            ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+            ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
+            ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
+            ///  @sa        <#ToDo_see_also_name#>
+            ///
+            EPB::Quest* Create_Predator_Prey_Internal_Rep();
+
+            
+        private:
+            EIR::Interface_Input Interface_In;
 
     };
 
 }
-
 
 #endif

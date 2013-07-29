@@ -84,8 +84,7 @@
 #include <string>
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
-#include "Evolvix_Protobuf_Full.pb.h"
+#include "Evolvix_Headers/Parser.hpp"
 #include "boost/filesystem.hpp"
 
 

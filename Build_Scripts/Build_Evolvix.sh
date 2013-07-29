@@ -270,74 +270,6 @@ function Get_User_Option_For_Type_Of_Build() {
 
 
 #################################################################################
-
-function Check_Boost_Libs() {
-
-    local Boost_Root_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost"
-
-	#before we look for the boost directory, make sure the directory where the boost directory should be actually exists
-	[ -d "${Boost_Root_Dir}" ] || { Display_Fatal_Error_Message "Could not find directory ${Boost_Root_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-	
-	#find the right boost directory
-	local Boost_Directory=$(find "${Boost_Root_Dir}" -type d -name "boost_*" -maxdepth 1)
-	
-	[ -z "$Boost_Directory" ] && { Display_Fatal_Error_Message "Could not find the boost directory in ${EVOLVIX_SOURCE_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-	if [ $Clean_Dependencies_Build_Dir == true ]; then
-
-        cd "$Boost_Directory"
-
-		if [ -f "./b2" ];
-		then
-			./b2 --clean 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ./b2 --clean." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-		fi
-		
-		rm -f  b2 bjam project-config* 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run: rm -f b2 bjam project-config*." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-		rm -rf bin.v2 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run: rm -rf bin.v2" | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-    fi
-
-    if [ ! -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_unit_test_framework.a" ] || [ ! -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_filesystem.a" ] || [ ! -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_system.a" ] ; then
-
-		printf "%b" "Building boost libs...\n\n"
-
-        cd "$Boost_Directory"
-				
-		./bootstrap.sh 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "bootstrap.sh failed to run.  Make sure bootstrap.sh is in $Boost_Directory." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        mkdir -p "${EVOLVIX_BUILD_DEPS_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to make the directory ${EVOLVIX_BUILD_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-
-        local Boost_Run_Command_Base="${Boost_Directory}/b2 install --prefix=${EVOLVIX_BUILD_DEPS_DIR} --build-dir=${EVOLVIX_BUILD_DEPS_DIR} link=static"
-		#the default build type is debug, so if Build_Type is not defined then we go with debug
-		if [ "$Build_Type" == "Release" ]; then
-			local Boost_Run_Command="${Boost_Run_Command_Base} variant=release"
-		else
-			local Boost_Run_Command="${Boost_Run_Command_Base} variant=debug"
-		fi
-
-
-        # Boost unit test
-		cd "${Boost_Directory}/libs/test/build" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/test/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        ${Boost_Run_Command} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to build the boost test lib." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        # Boost filesystem
-		cd "${Boost_Directory}/libs/filesystem/build" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/filesystem/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        ${Boost_Run_Command} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to build the boost filesystem lib." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        # Boost system
-		cd "${Boost_Directory}/libs/system/build" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to find the directory ${Boost_Directory}/libs/system/build." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        ${Boost_Run_Command} 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to build the boost filesystem lib." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-		rm -rf ${EVOLVIX_BUILD_DEPS_DIR}/boost 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to remove the directory ${EVOLVIX_BUILD_DEPS_DIR}/bin.v2 after boost install." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-		Print_Section_Divider
-	fi
-}
-
-#################################################################################
 function Check_muParser() {
 
     local muParser_Root_Src_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser"
@@ -355,8 +287,6 @@ function Check_muParser() {
 	if [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libmuparser.a" ] || [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libmuparserd.a" ];
 	then
 		Found_muParser_Library=true
-	else
-		Found_muParser_Library=false
 	fi
 	
 	if [ $Clean_Dependencies_Build_Dir == true ] || ! $Found_muParser_Library;
@@ -439,7 +369,7 @@ function Move_Coordinator_External_Files(){
     # Move over the files necessary to run tests
 
     mkdir -p "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator build directory in ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-    cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source/ANTLR/e.txt" "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/"
+    cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source/e.txt" "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/"
     cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/Run_Multiple_Simulations.sh" "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/"
 
     mkdir "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/scripts" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator script directory in ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
@@ -451,8 +381,6 @@ function Move_Coordinator_External_Files(){
 #################################################################################
 
 function Check_And_Build_Dependencies() {
-
-    Check_Boost_Libs
 
     Check_muParser
 
@@ -525,16 +453,17 @@ function Clean_Build_Dirs() {
 function Generate_Protocol_Buffer_Message_Code() {
 
     local pb_source="${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Source/Protobuf"
-    local pb_dest="${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Protobuf"
-
-    mkdir -p "${pb_dest}"
 
     for current_message in "${pb_source}"/*.proto; do
         printf "%b" "Processing protobuf file: ${current_message}\n"
         printf "%b" "Output Dir: ${pb_dest}\n"
-        "${EVOLVIX_BUILD_DEPS_DIR}"/bin/protoc -I="${pb_source}" --cpp_out="${pb_dest}" "${current_message}"
+        "${EVOLVIX_BUILD_DEPS_DIR}"/bin/protoc -I="${pb_source}" --cpp_out="${pb_source}" "${current_message}"
     done
- 
+
+    for current_header in "${pb_source}"/*.pb.h; do
+        cp "${current_header}" "${EVOLVIX_SOURCE_DIR}/Evolvix_Headers/Internal_Rep/"
+        rm "${current_header}"
+    done
 }
 
 
@@ -586,7 +515,7 @@ function Generate_Autogenerated_Code() {
 
     Generate_Protocol_Buffer_Message_Code
 
-    Generate_Evolvix_Cpp_Sources_From_ANTLR
+    #Generate_Evolvix_Cpp_Sources_From_ANTLR
 
 }
 
@@ -604,18 +533,23 @@ mkdir -p "${EVOLVIX_BUILD_ROOT_DIR}" || { Display_Fatal_Error_Message "Could not
 # Clear out the error log
 printf "%s" "" > "${EVOLVIX_BUILD_ERROR_LOG}"
 
-Get_User_Options
+#Get_User_Options
 
-Clean_Build_Dirs
+Clean_Evolvix_Build_Dir=false
+Clean_Dependencies_Build_Dir=false
+
+#Clean_Build_Dirs
 
 Make_Build_Folders
 
+Build_Type="Debug"
 Check_And_Build_Dependencies
 
 Generate_Autogenerated_Code
 
 cd "${EVOLVIX_ROOT_DIR}/Build"
 
+Generator_Name="Xcode"
 if [ ${Generator_Name} == "Unix Makefiles" ]; then
     cmake -G "$Generator_Name" -D CMAKE_BUILD_TYPE="$Build_Type" ../CMake/
 else
