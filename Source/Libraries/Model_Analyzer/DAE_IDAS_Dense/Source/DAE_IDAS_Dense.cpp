@@ -100,7 +100,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& Input
    
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
-    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance*RelativeTolerance);
+    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance);
     
     /* Call CVDense to specify the CVDENSE dense linear solver */
     ida_status= IDADense(ida_mem, NumberOfParts);
@@ -120,8 +120,7 @@ double EMA::DAE_IDAS_Dense::Get_Part_Amount_PreviousTimeStep(const size_t Part_I
 
 void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
     TSM_rpar.Model_ref = this;
-    Time_Start += Step_Size;
-    Time_Global_Current = 0;
+    Time_Global_Current = Time_Start + Step_Size;
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
         
