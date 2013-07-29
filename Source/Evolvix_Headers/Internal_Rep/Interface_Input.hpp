@@ -67,6 +67,12 @@ namespace Internal_Rep {
         ///
         Interface_Input(Protobuf::Quest* const);
         
+        
+        
+        void Set_Internal_Rep( Protobuf::Quest* const);
+        
+        
+        
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   If the Part does not already exist in the Internal_Rep, then the Part is created.
         ///  @param     std::string which is the Part's UserName.
@@ -78,6 +84,11 @@ namespace Internal_Rep {
                             const std::string&,
                             const Evolvix::Item_ID);
 
+        
+        // TODO: This does not yet work properly
+        Part_ID Get_Part_ID_From_String_in_Current_Namespace(  const std::string& Part_Name_rpar );
+
+        
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Always creates a new action in the Internal_Rep.
@@ -178,8 +189,15 @@ namespace Internal_Rep {
         
         bool            is_ID(const std::string& str);
 
+        
+        // TODO: Provide proper debug access to the Protobuf structures (i.e. redesign the following)
+        const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
+            return Internal_Rep_ptr; 
+        }
+
+    
     private:
-        Protobuf::Quest* const Internal_Rep_ptr;
+        Protobuf::Quest*  Internal_Rep_ptr;  // not const to allow setting this later, as e.g. needed for testing...
         boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
         
         Action_ID Next_Action_ID = 0;

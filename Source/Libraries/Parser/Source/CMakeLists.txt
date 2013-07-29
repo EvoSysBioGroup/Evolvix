@@ -40,7 +40,7 @@
 #////////////////////////////////////////////////////////////////////////////////
 
 # Set the project name
-PROJECT(Evolvix_Parser_Library)
+project(Evolvix_Parser_Lib)
 
 # include ANTLR output
 include_directories ("${EVOLVIX_BUILD_PARSER_DIR}")
@@ -50,9 +50,7 @@ include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 
 ## add headers below to make CMake add headers to projects.
 # define set of sources
-
-set ( Evolvix_Parser_Library_Sources
-
+set(Evolvix_Parser_Lib_Sources
     "${EVOLVIX_BUILD_PARSER_DIR}/Evolvix_Language_Definition_ANTLRParser.hpp"
     "${EVOLVIX_BUILD_PARSER_DIR}/Evolvix_Language_Definition_ANTLRParser.cpp"
     "${EVOLVIX_BUILD_PARSER_DIR}/Evolvix_Language_Definition_ANTLRLexer.hpp"
@@ -65,20 +63,19 @@ set ( Evolvix_Parser_Library_Sources
     "${EVOLVIX_SOURCE_PARSER_DIR}/Source/ANTLR/e.txt"
 )
 
-
-FILE(GLOB ANTLR_Cpp_Headers
-
+file(GLOB ANTLR_Cpp_Headers
     "${EVOLVIX_HEADER_ANTLR_DIR}/*.hpp"
     "${EVOLVIX_HEADER_ANTLR_DIR}/*.inl"
 )
 
-
-
 #Construct the library
-add_library(Evolvix_Parser_Library STATIC 
-    ${Evolvix_Parser_Library_Sources}
+add_library(Evolvix_Parser_Lib STATIC 
+    ${Evolvix_Parser_Lib_Sources}
     ${ANTLR_Cpp_Headers}
 )
 
+target_link_Libraries(Evolvix_Parser_Lib
+    ${BOOST_FILESYSTEM_LIB}
+    ${BOOST_SYSTEM_LIB})
 
 

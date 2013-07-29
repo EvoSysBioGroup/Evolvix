@@ -40,18 +40,25 @@
 #////////////////////////////////////////////////////////////////////////////////
 
 # Set the project name.
-PROJECT(Parser_Tests)
+project(Parser_Tests)
 
 file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(Parser_Tests ${Parser_Test_CPP_Files})
+add_dependencies(Parser_Tests gmock)
+add_test(Parser_Tests Parser_Tests)
 
 target_link_libraries(Parser_Tests
-        TSM_Lib
-        Evolvix_Parser_Library
+        Evolvix_Parser_Lib
         Internal_Rep_Lib
-        SSA_SDM_Lib
-        "${BOOST_LIBS}"
-        "${MUPARSER_LIB}"
+        "${GMOCK_LIB}"
+        "${GTEST_LIB}"
 )
 
-ADD_TEST(Parser_Tests           Parser_Tests)
+add_custom_command(
+        TARGET Parser_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ARGS
+            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+            "${EVOLVIX_BUILD_PARSER_DIR}/Debug/Quest_Files"
+)

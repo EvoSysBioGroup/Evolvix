@@ -175,13 +175,19 @@ EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(std::string Quest_File_Pa
     EPB::Quest* myNewQuest = new EPB::Quest;
     
     if (eParser.Set_Quest(myNewQuest)){
-        std::cerr << "FATAL ERROR: Setting the new quest object in the parser failed." << std::endl;
+        std::cerr << "FATAL ERROR: Setting the new Quest object in the Parser failed." << std::endl;
         return NULL;
     }
     
-    std::cout << "<<=== Parse Start" << std::endl;
+        
+    // The following text structure is made to play well with the optics of google test output like:
+    //
+    //    [----------] Global test environment set-up.
+     //    [ RUN      ] SampleParserTests.firstTest
+    //                 ========== Parse Start ==========
+    std::cout << "             ========== Parse Start =========="  << std::endl;  //"<<=== Parse Start"
     eParser.c_QuestFile();
-    std::cout << "<<=== Parse End" << std::endl;
+    std::cout << "             ========== Parse End   =========="  << std::endl;  //"<<=== Parse End"
     
     return myNewQuest;
 }
