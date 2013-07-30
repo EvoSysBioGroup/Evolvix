@@ -65,19 +65,10 @@ if(CLEAN_DEPENDENCIES_BUILD_DIR)
     Clean_Evolvix_Dependencies_Dir()
 endif()
 
-# Half in and half out, this is going away as external projects are handled correctly
-FIND_PACKAGE(muParser REQUIRED)
-
-
 # Include the most commonly used header directories
 include_directories("${EVOLVIX_SOURCE_DIR}")
 include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include/google")
-include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") # ToDo : This should be removed and hidden behind the internal representation
-
-# Set the dependency lib directory as a link location
-# (I don't think this is necessary, since we are using full paths to dependency libraries)
-#link_directories("${EVOLVIX_BUILD_DEPS_DIR}/lib")
 
 # Set up all the external projects
 Build_All_Evolvix_External_Dependencies()

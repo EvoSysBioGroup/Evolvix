@@ -225,54 +225,6 @@ function Get_User_Option_For_Type_Of_Build() {
 
 
 
-#################################################################################
-function Check_muParser() {
-
-    local muParser_Root_Src_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser"
-
-	#before we look for the muParser directory, make sure the directory where the muParser directory should be actually exists
-	[ -d "${muParser_Root_Src_Dir}" ] || { Display_Fatal_Error_Message "Could not find directory ${muParser_Root_Src_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-	
-	#find the right muParser directory
-	local muParser_Directory=$(find "$muParser_Root_Src_Dir" -type d -name "muparser_*" -maxdepth 1)
-	
-	[ -z "$muParser_Directory" ] && { Display_Fatal_Error_Message "Could not find the muParser directory in ${muParser_Root_Src_Dir}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-	
-	Found_muParser_Library=false
-	
-	if [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libmuparser.a" ] || [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libmuparserd.a" ];
-	then
-		Found_muParser_Library=true
-	fi
-	
-	if [ $Clean_Dependencies_Build_Dir == true ] || ! $Found_muParser_Library;
-	then
-
-		mkdir -p "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the muParser temp build directory in ${EVOLVIX_BUILD_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-		
-		cd "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not find the muParser temp build dir: ${EVOLVIX_BUILD_DEPS_DIR}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        muParser_Cmd_Line="$muParser_Directory/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --enable-shared=no --enable-samples=no"
-
-		#if build type is set to Release or Debug
-		if [ "$Build_Type" == "Release" ];
-		then
-			${muParser_Cmd_Line} --enable-debug=no 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${muParser_Directory}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-		else
-			${muParser_Cmd_Line} --enable-debug=yes 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run ${muParser_Directory}/configure." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-		fi
-
-		make install 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make in ${muParser_Directory}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-		
-		rm -rf "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to delete the muParser temp build directory ${EVOLVIX_BUILD_DEPS_DIR}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        mkdir -p "${EVOLVIX_BUILD_DEPS_DIR}/include/muParser"
-        mv "${EVOLVIX_BUILD_DEPS_DIR}/include/"muParser*.h "${EVOLVIX_BUILD_DEPS_DIR}/include/muParser"
-		
-		Print_Section_Divider
-	fi	
-}
-
 
 #################################################################################
 
@@ -283,24 +235,12 @@ function Move_Coordinator_External_Files(){
 
     mkdir -p "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator build directory in ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
     cp "${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source/e.txt" "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/"
-    cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/Run_Multiple_Simulations.sh" "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/"
+    cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/scripts/Run_Multiple_Simulations.sh" "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/"
 
     mkdir "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/scripts" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create the Coordinator script directory in ${EVOLVIX_BUILD_COORDINATOR_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
     cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/scripts/TS_RScript.R" "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/scripts"
     cp "${EVOLVIX_SOURCE_DIR}/Coordinator/Source/scripts/Run_and_Plot.sh"  "${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/scripts"
 }
-
-
-#################################################################################
-
-function Check_And_Build_Dependencies() {
-
-    Check_muParser
-
-    Print_Section_Divider
-
-}
-
 
 
 #################################################################################
@@ -336,17 +276,14 @@ mkdir -p "${EVOLVIX_BUILD_ROOT_DIR}" || { Display_Fatal_Error_Message "Could not
 # Clear out the error log
 printf "%s" "" > "${EVOLVIX_BUILD_ERROR_LOG}"
 
-#Get_User_Options
-
-Clean_Evolvix_Build_Dir=false
-Clean_Dependencies_Build_Dir=false
-
-Make_Build_Folders
+#Make_Build_Folders
 
 Build_Type="Debug"
-Check_And_Build_Dependencies
+#Check_And_Build_Dependencies
 
-cd "${EVOLVIX_ROOT_DIR}/Build"
+
+mkdir -p "${EVOLVIX_ROOT_DIR}/Build"
+cd       "${EVOLVIX_ROOT_DIR}/Build"
 
 Generator_Name="Xcode"
 if [ ${Generator_Name} == "Unix Makefiles" ]; then

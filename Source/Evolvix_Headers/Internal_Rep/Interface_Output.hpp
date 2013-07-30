@@ -57,7 +57,6 @@
 #include <fstream>
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Types.hpp"
 
 namespace Evolvix {
     namespace Internal_Rep {

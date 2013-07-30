@@ -7,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 7/11/13  Authors and contributors as listed in the corresponding
+#  Copyright (c) 7/22/13  Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -32,6 +32,18 @@
 #  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
+
+if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
+    include("${CMAKE_SOURCE_DIR}/../../../../../CMake/Evolvix_Global_Config.cmake")
+    include(Evolvix_External_Dependencies)
+    include(Evolvix_Utilities)
+    
+    include_directories("${EVOLVIX_SOURCE_DIR}")
+    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+endif()
+
+Set_Up_External_Project_gmock()
+Set_Up_External_Project_gtest()
 
 add_executable(DAE_IDAS_Dense_Tests "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_Tests.cpp")
 

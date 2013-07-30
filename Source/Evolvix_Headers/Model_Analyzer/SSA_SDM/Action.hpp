@@ -42,7 +42,6 @@
 #ifndef SSA_SDM_Tests_Action_hpp
 #define SSA_SDM_Tests_Action_hpp
 
-#include "Evolvix_Headers/Types.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Propensity_Functions.hpp"
 

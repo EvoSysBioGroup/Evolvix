@@ -54,6 +54,7 @@ set(EVOLVIX_BUILD_BOOST_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/boost")
 
 # muparser 
 set(EVOLVIX_SOURCE_MUPARSER_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3")
+set(EVOLVIX_BUILD_MUPARSER_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser")
 
 # Protocol Buffers
 set(EVOLVIX_SOURCE_PROTOBUF_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0")
@@ -79,7 +80,7 @@ function(Build_All_Evolvix_External_Dependencies)
     
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
-    Set_Up_External_Project_gtest()
+#    Set_Up_External_Project_gtest()
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_IDAS()
@@ -133,9 +134,6 @@ function(Set_Up_External_Project_gmock)
 
     if(NOT GMOCK_TARGET_EXISTS)
     
-        file(COPY "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include/google")
-        file(COPY "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include/google")
-    
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GMOCK_DIR}")
                 
         externalproject_add(gmock
@@ -150,10 +148,16 @@ function(Set_Up_External_Project_gmock)
             TARGET gmock
             POST_BUILD
     
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/include"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/lib"
+
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GMOCK_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gmock${CMAKE_STATIC_LIBRARY_SUFFIX}"      "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GMOCK_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gmock_main${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}"      "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_DIR}/include/google/gmock"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/google/gtest"
         )
         
         # Tell the rest of the project where to find the libs
@@ -163,6 +167,7 @@ function(Set_Up_External_Project_gmock)
         set(GTEST_MAIN_LIB "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" CACHE INTERNAL "")
             
         set(GMOCK_TARGET_EXISTS TRUE CACHE INTERNAL "")
+        set(GTEST_TARGET_EXISTS TRUE CACHE INTERNAL "")
         
     endif()
 
@@ -173,8 +178,6 @@ function(Set_Up_External_Project_gtest)
 
     if(NOT GTEST_TARGET_EXISTS)
 
-        FILE(COPY "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include/google")
-    
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GTEST_DIR}")
         
         ExternalProject_Add(gtest
@@ -189,8 +192,12 @@ function(Set_Up_External_Project_gtest)
             TARGET gtest
             POST_BUILD
     
-            COMMAND ${CMAKE_COMMAND} -E copy ARGS "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}"      "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
-            COMMAND ${CMAKE_COMMAND} -E copy ARGS "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/include"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/lib"
+
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}"      "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/google/gtest"
         )
     
         # Tell the rest of the project where to find the libs
@@ -240,12 +247,44 @@ function(Set_Up_External_Project_muparser)
 
     if(NOT MUPARSER_TARGET_EXISTS)    
     
+        set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_MUPARSER_DIR}")
+
         if( WIN32 AND NOT UNIX )
             message(FATAL_ERROR "External Dependency install code for boost is not ready for use.")
         else()
-        
+            set(muParser_CONFIGURE_COMMAND "${EVOLVIX_SOURCE_MUPARSER_DIR}/configure")
         endif()
         
+        set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--prefix=${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser" "--enable-shared=no" "--enable-samples=no")
+        
+        if(${CMAKE_CFG_INTDIR}=="Debug" OR ${CMAKE_CFG_INTDIR}=="RelWithDebInfo")
+            set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--enable-debug=yes")
+            set(MUPARSER_LIB ${CMAKE_STATIC_LIBRARY_PREFIX}muparserd${CMAKE_STATIC_LIBRARY_SUFFIX})
+        else()
+            set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--enable-debug=no")
+            set(MUPARSER_LIB ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
+        endif()
+        
+        ExternalProject_Add(muparser
+            SOURCE_DIR "${EVOLVIX_SOURCE_MUPARSER_DIR}"
+            BINARY_DIR "${EVOLVIX_BUILD_MUPARSER_DIR}"
+            CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND}
+        )
+        
+        # Copy the libs into the dependencies lib dir
+        ADD_CUSTOM_COMMAND(
+            TARGET muparser
+            POST_BUILD
+    
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/include"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/lib"
+
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser/include" "${EVOLVIX_BUILD_DEPS_DIR}/include/muParser"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser/lib/${MUPARSER_LIB}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_LIB}"
+        )
+        
+        set(MUPARSER_LIB "${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_LIB}" CACHE INTERNAL "")
+
         set(MUPARSER_TARGET_EXISTS TRUE CACHE INTERNAL "")
         
     endif()
@@ -272,12 +311,15 @@ function(Set_Up_External_Project_IDAS)
             TARGET sundials_IDAS
             POST_BUILD
     
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/include"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_DIR}/lib"
+
             COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_IDAS_DIR}/include/idas"      "${EVOLVIX_BUILD_DEPS_DIR}/include/idas"
             COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector"   "${EVOLVIX_BUILD_DEPS_DIR}/include/nvector"
             COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials"  "${EVOLVIX_BUILD_DEPS_DIR}/include/sundials"
 
-            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/src/idas/${CMAKE_CFG_INTDIR}/${CMAKE_FIND_LIBRARY_PREFIXES}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}"           "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
-            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/src/nvec_ser/${CMAKE_CFG_INTDIR}/${CMAKE_FIND_LIBRARY_PREFIXES}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/src/idas/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}"           "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/src/nvec_ser/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h" "${EVOLVIX_BUILD_DEPS_DIR}/include/sundials/"
         )
     

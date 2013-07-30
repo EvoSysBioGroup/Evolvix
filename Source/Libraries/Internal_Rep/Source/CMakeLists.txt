@@ -1,5 +1,5 @@
 #
-#  @file  CMakeLists.cmake
+#  @file  CMakeLists.txt
 #
 #  Licensing of this file is governed by the Evolvix Contributors License Agreement
 #  as described at http://evolvix.org/intro/legal
@@ -32,6 +32,17 @@
 #  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
+
+if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
+    include("${CMAKE_SOURCE_DIR}/../../../../CMake/Evolvix_Global_Config.cmake")
+    include(Evolvix_External_Dependencies)
+    include(Evolvix_Utilities)
+    
+    include_directories("${EVOLVIX_SOURCE_DIR}")
+    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+endif()
+
+Set_Up_External_Project_boost()
 
 # Set the project name
 PROJECT(Internal_Representation)

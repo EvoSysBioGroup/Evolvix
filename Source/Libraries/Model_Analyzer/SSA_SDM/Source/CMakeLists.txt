@@ -33,6 +33,17 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
+    include("${CMAKE_SOURCE_DIR}/../../../../../CMake/Evolvix_Global_Config.cmake")
+    include(Evolvix_External_Dependencies)
+    include(Evolvix_Utilities)
+    
+    include_directories("${EVOLVIX_SOURCE_DIR}")
+    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+endif()
+
+Set_Up_External_Project_muparser()
+
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
 set(Types_Header "${EVOLVIX_HEADER_DIR}/Types.hpp")
 file(GLOB SSA_SDM_Headers "${EVOLVIX_HEADER_DIR}/Model_Analyzer/SSA_SDM/*.hpp")
@@ -43,10 +54,15 @@ add_library(SSA_SDM_Lib STATIC
     ${Model_Analyzer_Header}
     ${Types_Header}
     ${SSA_SDM_Headers}  
-    ${SSA_SDM_CPP_Files})
+    ${SSA_SDM_CPP_Files}
+)
+
+add_dependencies(SSA_SDM_Lib muparser Internal_Rep_Lib TSM_Lib)
 
 target_link_libraries(SSA_SDM_Lib
     Internal_Rep_Lib
     TSM_Lib
-    ${MUPARSER_LIB})
+    ${MUPARSER_LIB}
+)
+
 
