@@ -56,10 +56,7 @@
 #include <vector>
 #include <fstream>
 
-#include "Evolvix_ProtoBuf_Basic.pb.h"
-#include "Evolvix_ProtoBuf_Full.pb.h"
-#include "Evolvix_ProtoBuf_General.pb.h"
-#include "Evolvix_ProtoBuf_Special.pb.h"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Types.hpp"
 
 namespace Evolvix {

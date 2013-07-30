@@ -157,49 +157,6 @@ function Check_muParser() {
 }
 
 
-#################################################################################
-function Check_Protobuf() {
-
-    local Protobuf_Root_Dir="${EVOLVIX_SOURCE_DEPS_DIR}/Free/google"
-
-    #before we look for the Protobuf directory, make sure the directory where the Protobuf directory should be actually exists
-    [ -d "$Protobuf_Root_Dir" ] || { Display_Fatal_Error_Message "Could not find directory $Protobuf_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-    #find the right muParser directory
-    local Protobuf_Version_Directory=$(find "$Protobuf_Root_Dir" -type d -name "protobuf-*" -maxdepth 1)
-
-    [ -z "$Protobuf_Version_Directory" ] && { Display_Fatal_Error_Message "Could not find the protobuf directory in $Protobuf_Root_Dir." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-    Found_Protobuf_Library=false
-
-    #: <<'#DISABLE_FIND_LIB_CHECK'
-    shopt -s dotglob
-    if [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libprotobuf.a" ] || [ -f "${EVOLVIX_BUILD_DEPS_DIR}/lib/libprotobuf-lite.a" ]; then
-        Found_Protobuf_Library=true
-    else
-        Found_Protobuf_Library=false
-    fi
-    #DISABLE_FIND_LIB_CHECK
-
-    if $Clean_Dependencies_Build_Dir || ! $Found_Protobuf_Library; then
-
-        mkdir -p "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to create a temp build directory in ${EVOLVIX_BUILD_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        cd "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not locate ${EVOLVIX_BUILD_DEPS_DIR}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        "${Protobuf_Version_Directory}/configure" --disable-shared "--prefix=${EVOLVIX_BUILD_DEPS_DIR}" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run configure in ${EVOLVIX_BUILD_DEPS_DIR}." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        printf "%b" "ToDo: Setup up debug and release version of protocol buffers"
-        
-        make install 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Failed to run make install in ${EVOLVIX_BUILD_DEPS_DIR}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        rm -rf "${EVOLVIX_BUILD_DEPS_DIR}/temp" 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Fatal_Error_Message "Could not delete ${EVOLVIX_BUILD_DEPS_DIR}/temp." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
-
-        Print_Section_Divider
-    fi
-}
-
-
 
 #################################################################################
 
@@ -224,8 +181,6 @@ function Check_And_Build_Dependencies() {
 
     Check_muParser
 
-    Check_Protobuf
-
     Print_Section_Divider
 
 }
@@ -235,95 +190,9 @@ function Check_And_Build_Dependencies() {
 
 function Clean_Build_Dirs() {
 
-    if $Clean_Evolvix_Build_Dir; then
-        #clean just the Evolvix build folders
-        rm -rf "${EVOLVIX_BUILD_DIR}" || Display_Non_Fatal_Error_Message "Could not delete the ${EVOLVIX_BUILD_DIR} folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
-        rm -rf "${EVOLVIX_DOCUMENTATION}" || Display_Non_Fatal_Error_Message "Could not delete the ${EVOLVIX_DOCUMENTATION} folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
-        rm -rf "${EVOLVIX_BUILD_ROOT_DIR}/CMakeFiles"
-        rm -rf "${EVOLVIX_BUILD_ROOT_DIR}/CMakeScripts"
-        rm -rf "${EVOLVIX_BUILD_ROOT_DIR}/Evolvix.xcodeproj"
-        rm -f  "${EVOLVIX_BUILD_ROOT_DIR}/CMakeCache.txt"
-        rm -f  "${EVOLVIX_BUILD_ROOT_DIR}/cmake_install.cmake"
-
-    fi
-
-    if $Clean_Dependencies_Build_Dir; then
-        #clean just the Dependencies build folder
-        rm -rf "$EVOLVIX_BUILD_DEPS_DIR" || Display_Non_Fatal_Error_Message "Could not delete the Dependencies Build folder.  This might prevent the script from working properly." | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"
-    fi
-
+    rm -rf "${EVOLVIX_BUILD_ROOT_DIR}"
 }
 
-
-
-#################################################################################
-
-function Generate_Protocol_Buffer_Message_Code() {
-
-    local pb_source="${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Source/Protobuf"
-
-    for current_message in "${pb_source}"/*.proto; do
-        printf "%b" "Processing protobuf file: ${current_message}\n"
-        printf "%b" "Output Dir: ${pb_dest}\n"
-        "${EVOLVIX_BUILD_DEPS_DIR}"/bin/protoc -I="${pb_source}" --cpp_out="${pb_source}" "${current_message}"
-    done
-
-    for current_header in "${pb_source}"/*.pb.h; do
-        cp "${current_header}" "${EVOLVIX_SOURCE_DIR}/Evolvix_Headers/Internal_Rep/"
-        rm "${current_header}"
-    done
-}
-
-
-
-#################################################################################
-
-function Generate_Evolvix_Cpp_Sources_From_ANTLR() {
-
-    if type -p java; then
-        java_exe=java
-    elif [[ -n "$JAVA_HOME" ]] && [[ -x "$JAVA_HOME/bin/java" ]];  then
-        java_exe="$JAVA_HOME/bin/java"
-    else
-        java_exe=""
-    fi
-
-    # Java needs a valid CWD, so just to be safe make sure we're in a valid directory
-    # An error occurs when the CWD is rm'ed without cd'ing out first, like when building in the dependencies
-    cd "${EVOLVIX_BUILD_ROOT_DIR}"
-
-    if [ ! $java_exe == "" ]; then
-        #Generate_Language_Headers_Using_ANTLRWorks
-        ANTLR_OPTIONS="  -report -verbose  "  # other potential options:  -debug
-
-        echo -e "Attempting to compile the C++ sources for the ANTLR lexer and parser for the Evolvix grammar.\n"
-        echo -e "Using the following ANTLR options:    "${ANTLR_OPTIONS}" \n"
-
-        local Evolvix_Source_ANTLR_Dir="${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source/ANTLR"
-
-        local Generate_Evolvix_Language_Files="java -jar ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR/antlr3-latest-version.jar -o ${EVOLVIX_BUILD_LIB_DIR}/Parser  ${ANTLR_OPTIONS} ${Evolvix_Source_ANTLR_Dir}/Evolvix_Language_Definition_ANTLR.g"
-
-        ${Generate_Evolvix_Language_Files}
-
-        cp "${Evolvix_Source_ANTLR_Dir}/e.txt" "${EVOLVIX_BUILD_LIB_DIR}/Parser/"
-
-        echo -e "\n\nIf you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:   \n"
-        echo -e ${Generate_Evolvix_Language_Files}
-
-    else
-        printf "%b" "java was not found on this system, skipping building the parser headers"
-    fi
-
-}
-
-
-#################################################################################
-
-function Generate_Autogenerated_Code() {
-
-    Generate_Protocol_Buffer_Message_Code
-
-}
 
 #################################################################################
 #################################################################################
@@ -349,8 +218,6 @@ Clean_Build_Dirs
 Make_Build_Folders
 
 Check_And_Build_Dependencies
-
-Generate_Autogenerated_Code
 
 cd "${EVOLVIX_ROOT_DIR}/Build"
 

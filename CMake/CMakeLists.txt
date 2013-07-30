@@ -33,14 +33,14 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-# Now bring in all the global project variables
-# This needs to be set relative to the initially called listsfile since the root path isn't set yet.
-# The full project root path will be handled in the following file.
-include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
+# Set the project name.
+# This should be set prior to including the evolvix_config_file
+project(Evolvix)
+set(APPLICATION_NAME ${PROJECT_NAME})
+
 
 include(CMakeDependentOption)
 include(CMakeParseArguments)
-include(Evolvix_Utilities)
 
 # Set user configurable options from the command line or GUI
 option(PRODUCE_EVOLVIX_DOCUMENTATION      "WithDocs"     OFF)
@@ -48,35 +48,24 @@ option(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION "OnlyDocs"     OFF)
 option(CLEAN_EVOLVIX_BUILD_DIR            "CleanEvolvix" ON)
 option(CLEAN_DEPENDENCIES_BUILD_DIR       "CleanDeps"    OFF)
 
-if(CLEAN_EVOLVIX_BUILD_DIR)
-    message("Cleaning just the Evolvix Build directory")
-    file(REMOVE "${EVOLVIX_BUILD_DIR}/CMakeCache.txt")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}")
-    file(REMOVE_RECURSE "${EVOLVIX_DOCUMENTATION_DIR}")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}/Evolvix.xcodeproj")
-endif()
-
-if(CLEAN_DEPENDENCIES_BUILD_DIR)
-    message("Cleaning just the Evolvix Dependencies Build directory")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DEPS_DIR}")
-endif()
-
+# Now bring in all the global project variables
+# This needs to be set relative to the initially called listsfile since the root path isn't set yet.
+# The full project root path will be handled in the following file.
 include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
 include(Evolvix_External_Dependencies)
-
-include(CMakeDependentOption)
-include(CMakeParseArguments)
 include(Evolvix_Utilities)
-
-# Set the project name.
-# This should be set prior to including the evolvix_config_file
-project(Evolvix)
-set(APPLICATION_NAME ${PROJECT_NAME})
 
 include(CTest)
 
+if(CLEAN_EVOLVIX_BUILD_DIR)
+    Clean_Evolvix_Build_Components()
+endif()
+
+if(CLEAN_DEPENDENCIES_BUILD_DIR)
+    Clean_Evolvix_Dependencies_Dir()
+endif()
+
 # Half in and half out, this is going away as external projects are handled correctly
-FIND_PACKAGE(Protobuf REQUIRED)
 FIND_PACKAGE(muParser REQUIRED)
 
 

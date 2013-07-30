@@ -42,7 +42,7 @@
 #ifndef Internal_Rep_hpp
 #define Internal_Rep_hpp
 
-#include "Internal_Rep/Evolvix_Protobuf_Full.pb.h"
+#include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Full.pb.h"
 
 #include "Internal_Rep/Interface_Input.hpp"
 #include "Internal_Rep/Interface_Output.hpp"

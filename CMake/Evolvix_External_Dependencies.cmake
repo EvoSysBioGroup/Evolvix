@@ -57,7 +57,7 @@ set(EVOLVIX_SOURCE_MUPARSER_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/mupars
 
 # Protocol Buffers
 set(EVOLVIX_SOURCE_PROTOBUF_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0")
-set(EVOLVIX_BUILD_PROTOBUF_DIR "${EVOLVIX_BUILD_DEPS_DIR}")
+set(EVOLVIX_BUILD_PROTOBUF_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf")
 
 # sundials
 set(EVOLVIX_SOURCE_SUNDIALS_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials")
@@ -120,14 +120,7 @@ function(Set_Up_External_Project_boost)
         set(BOOST_FILESYSTEM_LIB  "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_filesystem${CMAKE_STATIC_LIBRARY_SUFFIX}" CACHE INTERNAL "")
         set(BOOST_SYSTEM_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_system${CMAKE_STATIC_LIBRARY_SUFFIX}"     CACHE INTERNAL "")
         set(BOOST_LIBS            "${BOOST_FILESYSTEM_LIB}" "${BOOST_SYSTEM_LIB}" CACHE INTERNAL "")
-        
-#        add_custom_command(
-#            TARGET boost
-#            POST_BUILD
-#            
-#            COMMAND ${CMAKE_COMMAND} -E REMOVE_RECURSE "${EVOLVIX_BUILD_DEPS_DIR}/boost"
-#        )
-            
+                    
         set(BOOST_TARGET_EXISTS TRUE CACHE INTERNAL "")
         
     endif()
@@ -216,12 +209,25 @@ function(Set_Up_External_Project_protocol_buffers)
 
     if(NOT PROTOBUF_TARGET_EXISTS)    
     
-        if( WIN32 AND NOT UNIX )
-            message(FATAL_ERROR "External Dependency install code for boost is not ready for use.")
-        else()
+        set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_PROTOBUF_DIR}")
         
+        if( WIN32 AND NOT UNIX )
+            message(FATAL_ERROR "External Dependency install code for protocol buffers is not ready for use on Windows.")
+        else()
+            set(protobuf_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_PROTOBUF_DIR}/configure --disable-shared --prefix=${EVOLVIX_BUILD_DEPS_DIR})
         endif()
         
+        ExternalProject_Add(protobuf
+            SOURCE_DIR "${EVOLVIX_SOURCE_PROTOBUF_DIR}"
+            BINARY_DIR "${EVOLVIX_BUILD_PROTOBUF_DIR}"
+            CONFIGURE_COMMAND ${protobuf_CONFIGURE_COMMAND}
+        )
+        
+        set(PROTOBUF_LITE_LIB "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}protobuf-lite${CMAKE_STATIC_LIBRARY_SUFFIX}" CACHE INTERNAL "")
+        set(PROTOBUF_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}protobuf${CMAKE_STATIC_LIBRARY_SUFFIX}"      CACHE INTERNAL "")
+        set(PROTOC_LIB        "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}protoc${CMAKE_STATIC_LIBRARY_SUFFIX}"      CACHE INTERNAL "")        
+        set(PROTOC_BIN        "${EVOLVIX_BUILD_DEPS_DIR}/bin/protoc"      CACHE INTERNAL "")        
+
         set(PROTOBUF_TARGET_EXISTS TRUE CACHE INTERNAL "")
         
     endif()
@@ -252,10 +258,6 @@ function(Set_Up_External_Project_IDAS)
 
     if(NOT IDAS_TARGET_EXISTS)
         
-        FILE(COPY "${EVOLVIX_SOURCE_IDAS_DIR}/include/idas"     DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include")
-        FILE(COPY "${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector"  DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include")
-        FILE(COPY "${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials" DESTINATION "${EVOLVIX_BUILD_DEPS_DIR}/include")
-        
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_IDAS_DIR}")
             
         ExternalProject_Add(sundials_IDAS
@@ -270,9 +272,13 @@ function(Set_Up_External_Project_IDAS)
             TARGET sundials_IDAS
             POST_BUILD
     
-            COMMAND ${CMAKE_COMMAND} -E copy ARGS "${EVOLVIX_BUILD_IDAS_DIR}/src/idas/${CMAKE_CFG_INTDIR}/${CMAKE_FIND_LIBRARY_PREFIXES}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}"           "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
-            COMMAND ${CMAKE_COMMAND} -E copy ARGS "${EVOLVIX_BUILD_IDAS_DIR}/src/nvec_ser/${CMAKE_CFG_INTDIR}/${CMAKE_FIND_LIBRARY_PREFIXES}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
-            COMMAND ${CMAKE_COMMAND} -E copy ARGS "${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h" "${EVOLVIX_BUILD_DEPS_DIR}/include/sundials/"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_IDAS_DIR}/include/idas"      "${EVOLVIX_BUILD_DEPS_DIR}/include/idas"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector"   "${EVOLVIX_BUILD_DEPS_DIR}/include/nvector"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials"  "${EVOLVIX_BUILD_DEPS_DIR}/include/sundials"
+
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/src/idas/${CMAKE_CFG_INTDIR}/${CMAKE_FIND_LIBRARY_PREFIXES}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}"           "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/src/nvec_ser/${CMAKE_CFG_INTDIR}/${CMAKE_FIND_LIBRARY_PREFIXES}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h" "${EVOLVIX_BUILD_DEPS_DIR}/include/sundials/"
         )
     
         # Tell the rest of the project where to find the libs

@@ -46,9 +46,11 @@ file(GLOB TSM_Headers "${EVOLVIX_HEADER_DIR}/Query/TimeSeries_Amounts_Manager/*.
 file(GLOB TSM_CPP_FIles "./*.cpp")
 
 #Construct the library
-add_library(TSM_Lib STATIC ${TSM_Headers} 
-	${TSM_CPP_FIles})
+add_library(TSM_Lib STATIC
+    ${TSM_Headers} 
+	${TSM_CPP_FIles}
+)
 	
 	
-add_dependencies(TSM_Lib boost)
+add_dependencies(TSM_Lib boost Internal_Rep_Lib)
 	

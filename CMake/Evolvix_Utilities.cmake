@@ -33,10 +33,37 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-if(NOT TARGET Evolvix_Clean_All_CMake)
-    add_custom_target(Evolvix_Clean_All_CMake
-       COMMAND ${CMAKE_COMMAND} -P ${EVOLVIX_ROOT_DIR}/CMake/Evolvix_Clean_All.cmake
+
+if(NOT TARGET Evolvix_Clean_CMake)
+    add_custom_target(Evolvix_Clean_CMake
+        COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/cmake_install.cmake"
+        COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/CMakeCache.txt"
+        COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/CTestTestfile.cmake"
+        COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/DartConfiguration.tcl"
+        COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/Makefile"
+        COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}/CMakeFiles"
+        COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}/CMakeScripts"
     )
 endif()
 
+
+if(NOT TARGET Evolvix_Clean_All)
+    add_custom_target(Evolvix_Clean_All
+        COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}"
+    )
+endif()
+
+
+function(Clean_Evolvix_Build_Components)
+    message("Cleaning the Evolvix Build directory")
+    file(REMOVE "${EVOLVIX_BUILD_DIR}/CMakeCache.txt")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}")
+    file(REMOVE_RECURSE "${EVOLVIX_DOCUMENTATION_DIR}")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}/Evolvix.xcodeproj")
+endfunction()
+
+function(Clean_Evolvix_Dependencies_Dir)
+    message("Cleaning the Evolvix Dependencies directory")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DEPS_DIR}")
+endfunction()
 

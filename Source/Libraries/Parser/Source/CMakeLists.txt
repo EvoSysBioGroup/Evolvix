@@ -32,12 +32,6 @@
 #///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 #///  OF THE POSSIBILITY OF SUCH DAMAGE.
 #////////////////////////////////////////////////////////////////////////////////
-#///  @todo      <#ToDo_here#>
-#///  @bug       <#ToDo_here#>
-#////////////////////////////////////////////////////////////////////////////////
-#///  @brief     <#ToDo_brief_description#>
-#///  @details   <#ToDo_detailed_description#>
-#////////////////////////////////////////////////////////////////////////////////
 
 # Set the project name
 PROJECT(Evolvix_Parser_Library)
@@ -107,5 +101,5 @@ if(${Java_JAVA_EXECUTABLE})
     )
 endif()
 
-add_dependencies(Evolvix_Parser_Library boost)
+add_dependencies(Evolvix_Parser_Library boost Internal_Rep_Lib)
 
