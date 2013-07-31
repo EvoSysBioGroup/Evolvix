@@ -43,6 +43,8 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_gmock()
+Set_Up_External_Project_gtest()
+Set_Up_External_Project_boost()
 
 # Set the project name.
 project(Parser_Tests)
@@ -54,13 +56,15 @@ file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(Parser_Tests ${Parser_Test_CPP_Files})
 add_test(Parser_Tests Parser_Tests)
 
-add_dependencies(Parser_Tests gmock Evolvix_Parser_Lib Internal_Rep_Lib)
+add_dependencies(Parser_Tests gmock boost Evolvix_Parser_Lib Internal_Rep_Lib)
 
 target_link_libraries(Parser_Tests
         Evolvix_Parser_Lib
         Internal_Rep_Lib
         "${GMOCK_LIB}"
         "${GTEST_LIB}"
+        "${BOOST_FILESYSTEM_LIB}"
+        "${BOOST_SYSTEM_LIB}"
 )
 
 add_custom_command(
