@@ -23,13 +23,21 @@ mkdir -p "${ROOT_DIR}/Results/Most_Recent/Quest"
 FILE_NAME=$1
 echo -e "Using ${FILE_NAME} as the Evolvix input file.\n"
 mv ${FILE_NAME} "${ROOT_DIR}/Results/Most_Recent/Quest/"
+cp "${ROOT_DIR}/e.txt" "${ROOT_DIR}/Results/Most_Recent/Quest/"
+
 
 #change directory so the Evolvix time series data output goes into the right spot
 cd "${ROOT_DIR}/Results/Most_Recent/Raw_Time_Series"
 
 #run Evolvix on the input file
 echo -e "Running Evolvix...\n"
+
+# To run with the executable in the project structure
 ${WORKER_PATH}/Worker_SSA_SDM "../Quest/${FILE_NAME}"
+
+# To run in local dir
+#${ROOT_DIR}/Worker_SSA_SDM "../Quest/${FILE_NAME}"
+
 cd $ROOT_DIR
 
 #run the R script to generate the PDFs

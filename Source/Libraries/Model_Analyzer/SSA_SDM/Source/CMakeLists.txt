@@ -46,6 +46,7 @@ Set_Up_External_Project_muparser()
 
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
 set(Types_Header "${EVOLVIX_HEADER_DIR}/Types.hpp")
+set(nCr_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/nCr.hpp")
 file(GLOB SSA_SDM_Headers "${EVOLVIX_HEADER_DIR}/Model_Analyzer/SSA_SDM/*.hpp")
 file(GLOB SSA_SDM_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
@@ -53,6 +54,7 @@ file(GLOB SSA_SDM_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_library(SSA_SDM_Lib STATIC
     ${Model_Analyzer_Header}
     ${Types_Header}
+    ${nCr_Header}
     ${SSA_SDM_Headers}  
     ${SSA_SDM_CPP_Files}
 )

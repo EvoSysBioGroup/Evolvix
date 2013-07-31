@@ -100,7 +100,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& Input
    
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
-    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance*RelativeTolerance);
+    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance);
     
     /* Call CVDense to specify the CVDENSE dense linear solver */
     ida_status= IDADense(ida_mem, NumberOfParts);
@@ -120,8 +120,7 @@ double EMA::DAE_IDAS_Dense::Get_Part_Amount_PreviousTimeStep(const size_t Part_I
 
 void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
     TSM_rpar.Model_ref = this;
-    Time_Start += Step_Size;
-    Time_Global_Current = 0;
+    Time_Global_Current = Time_Start + Step_Size;
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
         
@@ -133,9 +132,77 @@ void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
 
         TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
         
-        
         if (ida_status == IDA_TSTOP_RETURN) {
             break;
+        }
+        
+        if(ida_status < 0){
+            switch (ida_status) {
+                case IDA_MEM_NULL:
+                    std::cout << "failed to get convergence of the Newton iterations" << std::endl;
+                    break;
+
+                case IDA_BAD_EWT:
+                    std::cout << "Some component of the error weight vector is zero (illegal), either for the input value of y0 or a corrected value."<< std::endl;
+                    break;
+                    
+                case IDA_FIRST_RES_FAIL:
+                    std::cout << "The user’s residual function returned a recoverable error ﬂag on the ﬁrst call, but IDACalcIC was unable to recover."<< std::endl;
+                    break;
+                    
+                case IDA_NO_RECOVERY:
+                    std::cout << "The user’s residual function, or the linear solver’s setup or solve function had a recoverable error, but IDACalcIC was unable to recover" << std::endl;
+                    break;
+                    
+                case IDA_CONV_FAIL:
+                    std::cout << "failed to get convergence of the Newton iterations"<< std::endl;
+                    break;
+
+                case IDA_CONSTR_FAIL:
+                    std::cout << "IDACalcIC was unable to ﬁnd a solution satisfying the inequality constraints"<< std::endl;
+                    break;
+
+                case IDA_LINESEARCH_FAIL:
+                    std::cout << "The linesearch algorithm failed to ﬁnd a solution with a step larger than steptol in weighted RMS norm"<< std::endl;
+                    break;
+    
+                case IDA_ILL_INPUT:
+                    std::cout << "One of the input arguments was illegal"<< std::endl;
+                    break;
+                    
+                case IDA_LSETUP_FAIL:
+                    std::cout << "The linear solver’s setup function failed in an unrecoverable manner"<< std::endl;
+                    break;
+                    
+                case IDA_LINIT_FAIL:
+                    std::cout << "The linear solver’s initialization function failed"<< std::endl;
+                    break;
+                    
+                case IDA_LSOLVE_FAIL:
+                    std::cout << "The linear solver’s solve function failed in an unrecoverable manner"<< std::endl;
+                    break;
+
+                case IDA_RES_FAIL:
+                    std::cout << "The user’s residual function returned a nonrecoverable error ﬂag" << std::endl;
+                    break;
+                    
+                case IDA_TOO_MUCH_WORK:
+                    std::cout << "The solver took mxstep internal steps but could not reach tout." << std::endl;
+                    break;
+                    
+                case IDA_TOO_MUCH_ACC:
+                    std::cout << "The solver could not satisfy the accuracy demanded by the user for some internal step" << std::endl;
+                    break;
+                    
+                case IDA_ERR_FAIL:
+                    std::cout << "Error test failures occurred too many times during one internal tim step or minimum step size was reached" << std::endl;
+                    break;
+                    
+                default:
+                    std::cout << "Unknown error, check IDAS Documentation Pag 174 for more info. Error Number: " << ida_status << std::endl;
+                    break;
+            }
+            exit(EXIT_FAILURE);
         }
     }
 
@@ -184,6 +251,7 @@ void EMA::DAE_IDAS_Dense::Function_Initialization()
             for (size_t j = 0; j < muValues.size(); j++){
                 muExpression[i].DefineVar(muVariables[j], &muValues[j]);
             }
+            muExpression[i].DefineFun("nCr", nCr);
             muExpression[i].SetExpr(muEquations[i]);
         }
     

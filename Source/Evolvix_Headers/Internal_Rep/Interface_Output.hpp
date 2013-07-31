@@ -83,6 +83,8 @@ namespace Evolvix {
             Interface_Output();
             Interface_Output(const Protobuf::Quest* const);
             virtual ~Interface_Output();
+            
+            virtual void Set_Internal_Rep(const Protobuf::Quest* const);
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             
@@ -139,6 +141,8 @@ namespace Evolvix {
             ////////////////////////////////////////////////////////////////////////////////
             /// Get a list of all Timeseries for this Task_ID
             ///
+            
+            virtual std::string   Get_EIR__TimeSeriesAmountsManager__User_Name(TimeSeries_ID) const;
             virtual Item_ID       Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
             virtual Part_ID       Get_EIR__TimeSeriesAmountsManager__Part_ID(TimeSeries_ID) const;
             virtual std::string   Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID) const;
@@ -193,9 +197,16 @@ namespace Evolvix {
             //    - Get_Parameter_Last_Item_ID( Task_ID )
             //    - Get_Parameter_Element( Item_ID  Task_ID )
             //    
+            
+            
+            
+            // TODO: Provide proper debug access to the Protobuf structures (i.e. redesign the following)
+            const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
+                return Internal_Rep_ptr; 
+            }
 
         private:
-            const Protobuf::Quest* const Internal_Rep_ptr;
+            const Protobuf::Quest* Internal_Rep_ptr;
             Task_ID Current_Task;
             Simulation_ID Current_Simulation;
         };

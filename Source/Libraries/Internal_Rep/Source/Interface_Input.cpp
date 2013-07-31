@@ -50,6 +50,11 @@ EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
     Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
     }
 
+void EIR::Interface_Input::Set_Internal_Rep(EPB::Quest*  const Internal_Rep_ptr_vpar  ) {
+    Internal_Rep_ptr = Internal_Rep_ptr_vpar;
+} 
+
+
 Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const std::string& Part_Name_rpar,
                                                    const std::string& Part_UserIndex_vpar,
@@ -88,6 +93,22 @@ Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namesp
     return Part_Name_To_ID_Map[Part_Name_rpar];
 }
 
+
+
+// TOOD: Redesign to make sure Namespaces are properly handled.
+//       const Evolvix::Item_ID Namespace_ID_vpar,
+// TODO:  BUG: The following function does not necessarily give a valid Part_ID back
+//        BUG: PROBLEM: In Parser tests after parsing is complete, the following code doesn't work any more...
+
+Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID_From_String_in_Current_Namespace(                                                   const std::string& Part_Name_rpar )
+{
+    
+    return Part_Name_To_ID_Map[Part_Name_rpar];
+    
+}
+
+
+
 Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(){
     
     EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
@@ -95,6 +116,28 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(){
     
     TimeSeries_ID TS_ID = Internal_Rep_ptr->timeseries_size()-1;
     std::string MemoID = "TimeSeries_" + int_to_string(TS_ID);
+    
+    Item_ProtoBuf->set_current_id(TS_ID);
+    Item_ProtoBuf->set_memo_id(MemoID);
+    
+    Internal_Rep_ptr->mutable_timeseries(TS_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    set_allocated_item_id(Item_ProtoBuf);
+    
+    return TS_ID;
+}
+
+Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(const std::string& TS_Name_rpar){
+    
+    EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
+    Internal_Rep_ptr->add_timeseries();
+    
+    TimeSeries_ID TS_ID = Internal_Rep_ptr->timeseries_size()-1;
+    std::string MemoID = "TimeSeries_" + int_to_string(TS_ID);
+    
+    Internal_Rep_ptr->mutable_timeseries(TS_ID)->
+    mutable_general()->mutable_is()->mutable_identity()->
+    mutable_username()->set_value_current(TS_Name_rpar);
     
     Item_ProtoBuf->set_current_id(TS_ID);
     Item_ProtoBuf->set_memo_id(MemoID);
@@ -214,7 +257,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                  const TimeSeries_ID& TS_ID,                // TimeSeries_ID
-                 const std::string& Observed_Part_Name,     // Part_Name
+                 const std::string& Observed_Part_Identifier,     // Part_Indentifier (Part_ID, Memo_ID, Part_Name)
                  const std::string& StartTime,              // Time_Start
                  const std::string& StopTime,               // EndTime
                  const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0 ]
@@ -228,8 +271,12 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                  const std::string& Filename )              // File_Name  [ DEFAULT empty ]
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
-        
-    TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Name]);
+    
+    if(is_ID(Observed_Part_Identifier)) {
+        TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
+    } else {
+        TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
+    }
     TS_ProtoBuf->set_starttime(to_double(StartTime));
     TS_ProtoBuf->set_stoptime(to_double(StopTime));
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
@@ -336,4 +383,11 @@ void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
     Protobuf_Rate_ptr->
     mutable_content_source()->
     set_value_current(Rate_vpar);
+}
+
+bool EIR::Interface_Input::is_ID(const std::string& str)
+{
+    std::string::const_iterator it = str.begin();
+    while (it != str.end() && std::isdigit(*it)) ++it;
+    return !str.empty() && it == str.end();
 }

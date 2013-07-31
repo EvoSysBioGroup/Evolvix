@@ -115,7 +115,7 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(){
             }
             break;        
         case 1:// ABSOLUTE
-            if(Delta_Amount <= fabs (fabs (PartAmount_LastTimeStep)- fabs (PartAmount_Current))){
+            if(Delta_Amount < fabs (fabs (PartAmount_LastTimeStep)- fabs (PartAmount_Current))){
                 return true;
             } else {
                return false;

@@ -44,36 +44,36 @@ include(ExternalProject)
 #########
 
 # ANTLR (ToDo : At some point the files here should get copied into Build/Dependencies/include
-set(EVOLVIX_SOURCE_ANTLR_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR")
-set(EVOLVIX_HEADER_ANTLR_DIR "${EVOLVIX_SOURCE_ANTLR_DIR}/ANTLR_Cpp_Library/include")
-set(ANTLR_JAR_FILE           "${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar")
+set(EVOLVIX_SOURCE_ANTLR_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR"                    CACHE INTERNAL "")
+set(EVOLVIX_HEADER_ANTLR_DIR "${EVOLVIX_SOURCE_ANTLR_DIR}/ANTLR_Cpp_Library/include"    CACHE INTERNAL "")
+set(ANTLR_JAR_FILE           "${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar"    CACHE INTERNAL "")
 
 # boost 
-set(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_52_0")
-set(EVOLVIX_BUILD_BOOST_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/boost")
+set(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_52_0"       CACHE INTERNAL "")
+set(EVOLVIX_BUILD_BOOST_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/boost"                    CACHE INTERNAL "")
 
 # muparser 
-set(EVOLVIX_SOURCE_MUPARSER_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3")
-set(EVOLVIX_BUILD_MUPARSER_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser")
+set(EVOLVIX_SOURCE_MUPARSER_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3"  CACHE INTERNAL "")
+set(EVOLVIX_BUILD_MUPARSER_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser"                  CACHE INTERNAL "")
 
 # Protocol Buffers
-set(EVOLVIX_SOURCE_PROTOBUF_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0")
-set(EVOLVIX_BUILD_PROTOBUF_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf")
+set(EVOLVIX_SOURCE_PROTOBUF_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0" CACHE INTERNAL "")
+set(EVOLVIX_BUILD_PROTOBUF_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf"               CACHE INTERNAL "")
 
 # sundials
-set(EVOLVIX_SOURCE_SUNDIALS_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials")
-set(EVOLVIX_BUILD_SUNDIALS_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/sundials")
+set(EVOLVIX_SOURCE_SUNDIALS_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials"              CACHE INTERNAL "")
+set(EVOLVIX_BUILD_SUNDIALS_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/sundials"               CACHE INTERNAL "")
     # IDAS
-set(EVOLVIX_SOURCE_IDAS_DIR "${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0")
-set(EVOLVIX_BUILD_IDAS_DIR "${EVOLVIX_BUILD_SUNDIALS_DIR}/idas")
+set(EVOLVIX_SOURCE_IDAS_DIR "${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0"                 CACHE INTERNAL "")
+set(EVOLVIX_BUILD_IDAS_DIR "${EVOLVIX_BUILD_SUNDIALS_DIR}/idas"                         CACHE INTERNAL "")
 
 # gmock
-set(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.6.0")
-set(EVOLVIX_BUILD_GMOCK_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock")
+set(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.6.0"       CACHE INTERNAL "")
+set(EVOLVIX_BUILD_GMOCK_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock"                     CACHE INTERNAL "")
 
 # gtest
-set(EVOLVIX_SOURCE_GTEST_DIR "${EVOLVIX_SOURCE_GMOCK_DIR}/gtest")
-set(EVOLVIX_BUILD_GTEST_DIR "${EVOLVIX_BUILD_GMOCK_DIR}/gtest")
+set(EVOLVIX_SOURCE_GTEST_DIR "${EVOLVIX_SOURCE_GMOCK_DIR}/gtest"                        CACHE INTERNAL "")
+set(EVOLVIX_BUILD_GTEST_DIR "${EVOLVIX_BUILD_GMOCK_DIR}/gtest"                          CACHE INTERNAL "")
 
 
 function(Build_All_Evolvix_External_Dependencies)

@@ -42,7 +42,7 @@
 #include "gtest/gtest.h"
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
-#include "Evolvix_Headers/Test/Mock_Interface_Output.hpp"
+#include "Evolvix_Headers/Internal_Rep/Mock_Interface_Output.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;

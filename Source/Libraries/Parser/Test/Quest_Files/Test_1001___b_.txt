@@ -1,0 +1,10 @@
+Evolvix Quest Foxes_and_Rabbits  {  Question :   "" }
+
+Initial Amount of A = 40
+Initial Amount of B = 150
+ 
+Action    Rabbits_Breeding        {Does { Transform { 
+ 
+   1 A    ----[ Rate =  0.06  ]-> 1 B
+
+}}}

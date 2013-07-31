@@ -1,5 +1,5 @@
 /// 
-///  @file  Propensity_Functions.hpp
+///  @file  nCr.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -39,10 +39,12 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Worker_Tests_Propensity_Functions_hpp
-#define Worker_Tests_Propensity_Functions_hpp
+#ifndef Worker_Tests_nCr_hpp
+#define Worker_Tests_nCr_hpp
 
 #include <cassert>
+
+#pragma GCC diagnostic ignored "-Wunused"
 
 namespace Evolvix {
 namespace Model_Analyzer {

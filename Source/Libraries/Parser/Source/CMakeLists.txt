@@ -45,10 +45,9 @@ endif()
 Set_Up_External_Project_boost()
 
 # Set the project name
-PROJECT(Evolvix_Parser_Library)
+project(Evolvix_Parser_Lib)
 
 # ToDo : Copy the ANTLR source headers into the deps include dir and remove this line
-#Include all the dependency packages
 include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 
 # ANTLR assumes the cpp and hpp files are in the same directory, so we need to include the header dir explicitly
@@ -166,7 +165,7 @@ source_group(Grammar_Files           FILES ${Evolvix_Language_Grammar_Files})
 source_group(Generated_Parser_Files  FILES ${Evolvix_Generated_Parser_Sources} ${Evolvix_Generated_Parser_Headers} ${Evolvix_Generated_Grammar_Token_Files} )
 
 #Construct the library
-add_library(Evolvix_Parser_Library STATIC 
+add_library(Evolvix_Parser_Lib STATIC 
     ${Evolvix_Parser_Header_Files}
     ${Evolvix_Parser_Source_Files}
     
@@ -181,6 +180,10 @@ add_library(Evolvix_Parser_Library STATIC
     ${EVOLVIX_EXAMPLE_QUEST_FILES}    
 )
 
+#target_link_Libraries(Evolvix_Parser_Lib
+#    ${BOOST_FILESYSTEM_LIB}
+#    ${BOOST_SYSTEM_LIB}
+#)
 
-add_dependencies(Evolvix_Parser_Library boost Internal_Rep_Lib)
+add_dependencies(Evolvix_Parser_Lib boost Internal_Rep_Lib)
 

@@ -47,6 +47,7 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix_Headers/Model_Analyzer/nCr.hpp"
 
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
@@ -57,8 +58,10 @@
 
 #include <fstream>
 
+
 namespace Evolvix {
 namespace Model_Analyzer {
+    
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Produces a stochastic time series of a system of Parts and Actions.
     ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)

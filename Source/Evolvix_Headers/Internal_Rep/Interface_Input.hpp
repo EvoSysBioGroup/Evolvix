@@ -68,6 +68,12 @@ namespace Internal_Rep {
         ///
         Interface_Input(Protobuf::Quest* const);
         
+        
+        
+        void Set_Internal_Rep( Protobuf::Quest* const);
+        
+        
+        
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   If the Part does not already exist in the Internal_Rep, then the Part is created.
         ///  @param     std::string which is the Part's UserName.
@@ -79,6 +85,11 @@ namespace Internal_Rep {
                             const std::string&,
                             const Evolvix::Item_ID);
 
+        
+        // TODO: This does not yet work properly
+        Part_ID Get_Part_ID_From_String_in_Current_Namespace(  const std::string& Part_Name_rpar );
+
+        
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Always creates a new action in the Internal_Rep.
@@ -104,7 +115,7 @@ namespace Internal_Rep {
         ///  @return    Action_ID of the Action corresponding to the UserName parameter.
         ///
         TimeSeries_ID Add_TimeSeries();
-        
+        TimeSeries_ID Add_TimeSeries(const std::string& TS_Name_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Links a part and an action.
@@ -159,14 +170,6 @@ namespace Internal_Rep {
              const Part_ID PT_ID,
              const std::string& Init_Value);
         
-
-    private:
-        Protobuf::Quest* const Internal_Rep_ptr;
-        boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
-
-        
-        Action_ID Next_Action_ID = 0;
-        
         bool            to_bool         (const std::string& str){ return boost::lexical_cast<bool>(str);}
         double          to_double       (const std::string& str){ return boost::lexical_cast<double>(str);}
         long double     to_longdouble   (const std::string& str){ return boost::lexical_cast<long double>(str);}
@@ -176,7 +179,7 @@ namespace Internal_Rep {
         int64           to_int64        (const std::string& str){ return boost::lexical_cast<int64>(str);}
         uint32          to_uint32       (const std::string& str){ return boost::lexical_cast<uint32>(str);}
         uint64          to_uint64       (const std::string& str){ return boost::lexical_cast<uint32>(str);}
-    
+        
         Part_ID         to_Part_ID      (const std::string& str){ return boost::lexical_cast<Part_ID>(str);}
         TimeSeries_ID   to_TimeSeries_ID(const std::string& str){ return boost::lexical_cast<TimeSeries_ID>(str);}
         Action_ID       to_Action_ID    (const std::string& str){ return boost::lexical_cast<Action_ID>(str);}
@@ -184,6 +187,22 @@ namespace Internal_Rep {
         
         std::string     double_to_string(const double val){ return boost::lexical_cast<std::string>(val);}
         std::string     int_to_string   (const int64 val){ return boost::lexical_cast<std::string>(val);}
+        
+        bool            is_ID(const std::string& str);
+
+        
+        // TODO: Provide proper debug access to the Protobuf structures (i.e. redesign the following)
+        const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
+            return Internal_Rep_ptr; 
+        }
+
+    
+    private:
+        Protobuf::Quest*  Internal_Rep_ptr;  // not const to allow setting this later, as e.g. needed for testing...
+        boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
+        
+        Action_ID Next_Action_ID = 0;
+    
         
     };
 

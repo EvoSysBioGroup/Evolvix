@@ -119,6 +119,7 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
         //create the Propensity Function and set its expression
         std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
         mu::Parser Propensity_Function;
+        Propensity_Function.DefineFun("nCr", nCr);
         Propensity_Function.SetExpr(Propensity_Expression);
         Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
         Action_it->Set_Propensity_Function(Propensity_Function);

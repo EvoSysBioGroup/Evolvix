@@ -46,6 +46,7 @@ Set_Up_External_Project_IDAS()
 Set_Up_External_Project_muparser()
 
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
+set(nCr_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/nCr.hpp")
 file(GLOB DAE_IDAS_Dense_Headers "${EVOLVIX_HEADER_DIR}/Model_Analyzer/DAE_IDAS_Dense/*.hpp")
 file(GLOB DAE_IDAS_Dense_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
@@ -53,6 +54,7 @@ file(GLOB DAE_IDAS_Dense_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_library(DAE_IDAS_Dense_Lib STATIC
     ${Model_Analyzer_Header} 
 	${DAE_IDAS_Dense_Headers} 
+    ${nCr_Header}
 	${DAE_IDAS_Dense_CPP_FILES}
 )
 	

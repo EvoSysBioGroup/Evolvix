@@ -42,24 +42,32 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_boost()
-Set_Up_External_Project_muparser()
+Set_Up_External_Project_gmock()
 
 # Set the project name.
-PROJECT(Parser_Tests)
+project(Parser_Tests)
+
+# ToDo : Copy the ANTLR source headers into the deps include dir and remove this line
+include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 
 file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(Parser_Tests ${Parser_Test_CPP_Files})
+add_test(Parser_Tests Parser_Tests)
 
-add_dependencies(Parser_Tests boost muparser TSM_Lib Evolvix_Parser_Library Internal_Rep_Lib SSA_SDM_Lib)
+add_dependencies(Parser_Tests gmock Evolvix_Parser_Lib Internal_Rep_Lib)
 
 target_link_libraries(Parser_Tests
-        TSM_Lib
-        Evolvix_Parser_Library
+        Evolvix_Parser_Lib
         Internal_Rep_Lib
-        SSA_SDM_Lib
-        "${BOOST_LIBS}"
-        "${MUPARSER_LIB}"
+        "${GMOCK_LIB}"
+        "${GTEST_LIB}"
 )
 
-ADD_TEST(Parser_Tests           Parser_Tests)
+add_custom_command(
+        TARGET Parser_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+            "${EVOLVIX_BUILD_PARSER_DIR}/Debug/Quest_Files"
+)

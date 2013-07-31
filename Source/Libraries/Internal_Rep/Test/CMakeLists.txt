@@ -57,5 +57,5 @@ target_link_libraries(Internal_Rep_Tests
     ${GTEST_LIB}
 )
 
-ADD_TEST(Internal_Rep_Tests     Internal_Rep_Tests)
+add_test(Internal_Rep_Tests     Internal_Rep_Tests)
 

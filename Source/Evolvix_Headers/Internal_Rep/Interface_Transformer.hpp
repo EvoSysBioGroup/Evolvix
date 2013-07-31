@@ -65,28 +65,30 @@ namespace Internal_Rep {
         Interface_Transformer(Protobuf::Quest* const);
 
         
+        void Expand_Representation();
+    private:
+        Protobuf::Quest* const Internal_Rep_ptr;
+        
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Constructs the expressions for muParser in a format for stochastic simulation algorithms.
         ///  @details   Processes the data in the internal representation and stores the constructed expressions in the internal representation.
         ///
-        void Construct_muParser_Expressions_SSA();
+        void Construct_muParser_Expressions();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     For a the action specific by the parameter constructs the expression for muParser in a format for stochastic simulation algorithms.
         ///  @param     Action_ID which specifies the action whose muParser expression will be constructed.
         ///
-        void Construct_muParser_Expressions_SSA_For_Action(Action_ID);
+        void Construct_muParser_Expression_rates_For_Action(Action_ID);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Constructs the muParser_Expressions for DAE_IDAS_Dense
         ///
         void Construct_muParser_Expressions_DAE();
-        void Construct_law_Expressions_DAE(Action_ID);
         
         void Construct_muParser_Expressions_DAE_For_Part(Part_ID&, Interface_Output&);
-    private:
-        Protobuf::Quest* const Internal_Rep_ptr;
-                
+        
+        void Construct_TimeSeries();
     };
 }}
 

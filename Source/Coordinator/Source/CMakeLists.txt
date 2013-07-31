@@ -65,12 +65,12 @@ set ( Evolvix_Coordinator_Sources
 #Construct executables
 add_executable(Coordinator ${Evolvix_Coordinator_Sources})
 
-add_dependencies(Coordinator boost Evolvix_Parser_Library Internal_Rep_Lib Lex_Cast_Lib Worker_SSA_SDM)
+add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib Worker_SSA_SDM)
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (
 		Coordinator
-		Evolvix_Parser_Library
+		Evolvix_Parser_Lib
 	    Internal_Rep_Lib
 		Lex_Cast_Lib
 		${BOOST_LIBS}
