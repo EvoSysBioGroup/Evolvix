@@ -80,9 +80,10 @@ int main(int argc, char* argv[]) {
         Absolute_Quest_Path = Absolute_Quest_Path.normalize();
         
         /// \todo Should throw an exception, but no code catches right now.
-        std::cerr << "Quest file not found in " << Absolute_Quest_Path << std::endl;
+        std::cerr << "Quest file not found in " << Quest_Path << std::endl;
         return 1;
     }
+    
     
     /// \todo Change this code once the Internal_Rep class exists
     EIR::Protobuf::Quest Quest_Protobuf;
@@ -91,9 +92,12 @@ int main(int argc, char* argv[]) {
         std::cerr << "Failed to parse quest file in worker" << std::endl;
         return 1;
     }
-    std::cout << Quest_Protobuf.DebugString();
+    //std::cout << Quest_Protobuf.DebugString();
+    std::cout << "\n\n\npath param: " << Quest_Path << "\n";
     
     EIR::Interface_Output IntRep(&Quest_Protobuf);
+    IntRep.Set_EIR__Simulation__Simulation_ID(0);
+    
     E::Worker Worker;
     Worker.Start(IntRep);
 }
