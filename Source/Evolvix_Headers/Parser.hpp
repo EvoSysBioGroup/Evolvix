@@ -46,8 +46,8 @@
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
-#include "Evolvix_Headers/Parser/ANTLR/Evolvix_Language_Definition_ANTLRLexer.hpp"
-#include "Evolvix_Headers/Parser/ANTLR/Evolvix_Language_Definition_ANTLRParser.hpp"
+#include "Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
+#include "Parser/Evolvix_Language_Definition_ANTLRParser.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EIR = Evolvix::Internal_Rep;
