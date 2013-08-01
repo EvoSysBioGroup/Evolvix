@@ -271,12 +271,12 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
     //evaluates to 2^-32 for a 32 bit random number generator
     const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max()) * CHAR_BIT);
     
-    //the relative round error is less than 2*epsilon theorem 2 from
+    //see "Errors in Summation" in
     //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
-    //since there is an add and subtract we use 4*epsilon
+    //there are three terms, so the error is 3*epsilon
     //note that std lib's epsilon is twice the epsilon the article refers to
     //see "Variant definitions" in the Wikipedia page on machine epsilon
-    AbsErrUpperBound += (Total_Propensity + add_vpar + sub_vpar) * 2 * std::numeric_limits<double>::epsilon();
+    AbsErrUpperBound += (Total_Propensity + add_vpar - sub_vpar) * 1.5 * std::numeric_limits<double>::epsilon();
     
     //might have smaller floating errors if the propensities are subtracted
     //and added to the Total_Propensity instead of adding the net change
@@ -292,9 +292,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
             Total_Propensity += Action_it->Get_Propensity();
         }
         
-        //see "Errors in Summation" in
-        //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
-        AbsErrUpperBound = Actions.size() * std::numeric_limits<double>::epsilon();
+        AbsErrUpperBound = Actions.size() * .5 * std::numeric_limits<double>::epsilon();
     }
 }
 
