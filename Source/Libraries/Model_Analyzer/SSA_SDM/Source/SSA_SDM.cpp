@@ -111,7 +111,6 @@ void EMA::SSA_SDM::Initialize_Affected_Parts(const Internal_Rep::Interface_Outpu
 void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output& Interface_rpar) {
     //the index of the Memo_ID strings corresponds to a Part_ID
     const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
-
     Total_Propensity = 0;
     
     std::vector<Action>::iterator Action_it = Actions.begin();
@@ -125,7 +124,7 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
         Action_it->Set_Propensity_Function(Propensity_Function);
         Action_it->Update_Propensity();
         assert(Action_it->Get_Propensity() >= 0);
-        Total_Propensity += Action_it->Get_Propensity();
+        Update_Total_Propensity(Action_it->Get_Propensity(), 0);
     }
 }
 
@@ -151,7 +150,6 @@ void EMA::SSA_SDM::Initialize_Propensity_Dependencies(const std::vector<std::str
     for(; Action_it != Actions.end(); ++Action_it) {
         std::vector<Action*> Dependent_Propensities = Get_Dependent_Propensities(Action_it->Get_ID(), Memo_IDs_rpar);
         Propensity_Dependencies[Action_it->Get_ID()] = Dependent_Propensities;
-        std::vector<Action*> asd = Propensity_Dependencies[Action_it->Get_ID()];
     }
 }
 
@@ -248,11 +246,8 @@ void EMA::SSA_SDM::Update_Propensities(const Action_ID ID_vpar) {
         double Old_Propensity = Action_ptr->Get_Propensity();
         Action_ptr->Update_Propensity();
         double New_Propensity = Action_ptr->Get_Propensity();
-        
-        //might have smaller floating errors if the propensities are subtracted
-        //and added to the Total_Propensity instead of adding the net change
-        Total_Propensity -= Old_Propensity;
-        Total_Propensity += New_Propensity;
+
+        Update_Total_Propensity(New_Propensity, Old_Propensity);
         
         //check if the an action's propensity dropped to zero
         if(New_Propensity == 0 && Old_Propensity > 0) {
@@ -264,6 +259,42 @@ void EMA::SSA_SDM::Update_Propensities(const Action_ID ID_vpar) {
     if(Propensity_Went_To_Zero) {
         std::vector<Action>::const_iterator it = std::find_if(Actions.begin(), Actions.end(), boost::bind(&Action::Get_Propensity, _1) > 0);
         if(it == Actions.end()) Total_Propensity = 0;
+    }
+}
+
+void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double& sub_vpar) {
+    //this function assumes that AbsErrUpperBound is accurate, but it may not
+    //matter, because it seems to drastically overestimates the actual error
+    //nevertheless, it would be good to double-check that with some analysis
+    static double AbsErrUpperBound = 0;
+    
+    //evaluates to 2^-32 for a 32 bit random number generator
+    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max()) * CHAR_BIT);
+    
+    //the relative round error is less than 2*epsilon theorem 2 from
+    //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
+    //since there is an add and subtract we use 4*epsilon
+    //note that std lib's epsilon is twice the epsilon the article refers to
+    //see "Variant definitions" in the Wikipedia page on machine epsilon
+    AbsErrUpperBound += (Total_Propensity + add_vpar + sub_vpar) * 2 * std::numeric_limits<double>::epsilon();
+    
+    //might have smaller floating errors if the propensities are subtracted
+    //and added to the Total_Propensity instead of adding the net change
+    //I don't know how to force the compiler to actually do it
+    Total_Propensity += add_vpar;
+    Total_Propensity -= sub_vpar;
+    
+    if(AbsErrUpperBound >= MaxRelErr * Total_Propensity) {
+        //recalculate total_propensity
+        Total_Propensity = 0;
+        std::vector<Action>::const_iterator Action_it = Actions.begin();
+        for(; Action_it != Actions.end(); ++Action_it) {
+            Total_Propensity += Action_it->Get_Propensity();
+        }
+        
+        //see "Errors in Summation" in
+        //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
+        AbsErrUpperBound = Actions.size() * std::numeric_limits<double>::epsilon();
     }
 }
 

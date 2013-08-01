@@ -57,6 +57,7 @@
 #include "muParser/muParser.h"
 
 #include <fstream>
+#include <limits>
 
 
 namespace Evolvix {
@@ -234,6 +235,15 @@ namespace Model_Analyzer {
         bool Check_For_Shared_Part_ID(const std::vector<Part_ID>&,
                                       const mu::varmap_type&,
                                       const std::vector<std::string>&) const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Updates the Total_Propensity by adding the first parameter and subtracting the second parameter.
+        ///  @details   Keeps a running total of the accumulated round-off
+        ///             error and recalculates the Total_Propensity when the error exceeds the random number generator's resolution.
+        ///  @param     double which is added to the Total_Propensity
+        ///  @param     double which is subtracted from the Total_Propensity
+        ///
+        void Update_Total_Propensity(const double& add_rpar, const double& sub_rpar);
     };
 }}
 
