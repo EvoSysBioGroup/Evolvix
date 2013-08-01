@@ -40,7 +40,7 @@
 #////////////////////////////////////////////////////////////////////////////////
 
 add_executable(Internal_Rep_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Internal_Rep_Tests.cpp")
-
+add_dependencies(Internal_Rep_Tests gmock)
 target_link_libraries(Internal_Rep_Tests
     Internal_Rep_Lib
     "${GMOCK_LIB}"
