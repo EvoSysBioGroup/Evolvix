@@ -292,7 +292,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
             Total_Propensity += Action_it->Get_Propensity();
         }
         
-        AbsErrUpperBound = Actions.size() * .5 * std::numeric_limits<double>::epsilon();
+        AbsErrUpperBound = Actions.size() * std::numeric_limits<double>::epsilon();
     }
 }
 
