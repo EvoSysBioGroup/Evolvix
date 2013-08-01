@@ -48,7 +48,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
-                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries),
                *this)));
             }
         }

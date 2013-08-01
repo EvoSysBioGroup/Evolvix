@@ -44,12 +44,13 @@
 
 #include <vector>
 #include <fstream>
+#include <string>
 #include <algorithm> 
 #include <stdio.h>
 #include "muParser/muParser.h"
 #include "Evolvix_Headers/Model_Analyzer/nCr.hpp"
 
-#define Data_container(v,i)    NV_Ith_S(v,i-1)
+#define Data_container(v,i)    NV_Ith_S(v,i)
 
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
@@ -85,7 +86,7 @@ namespace Model_Analyzer {
         virtual ~DAE_IDAS_Dense();
         
         /** Temporal Solution for Initializing the Solver */
-        virtual void Initialize(const Internal_Rep::Interface_Output& Input_rpar);
+        virtual void Initialize(const Internal_Rep::Interface_Output& IDAS_rpar);
             
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     arries out the recursive steps to compute the Amounts for every part
@@ -170,11 +171,11 @@ namespace Model_Analyzer {
         double Interpolate(double KnownLimit_a, double NextPoint_a, double LastPoint_a,
                 double NextPoint_b, double LastPoint_b) const;
         
-        N_Vector DifferentialVariables; ///< Contains pointers to all of the current Amounts of the differential variables. N_Vector is a container designed by Sundials and its used by the package to store data
+        N_Vector DerivativeVariables; ///< Contains pointers to all of the current Amounts of the differential variables. N_Vector is a container designed by Sundials and its used by the package to store data
         
-        N_Vector AlgebraicVariables; ///< Contains pointers to all of the current Amounts of the algebraic variables. N_Vector is a container designed by Sundials and its used by the package to store data
+        N_Vector StateVariables; ///< Contains pointers to all of the current Amounts of the algebraic variables. N_Vector is a container designed by Sundials and its used by the package to store data
 
-        N_Vector AlgebraicVariables_PreviousTimeStep; ///<Contains pointers to all of the algebraic Amounts of the previous step of the Parts. N_Vector is a container designed by Sundials and its used by the package to store data
+        N_Vector StateVariables_PreviousTimeStep; ///<Contains pointers to all of the algebraic Amounts of the previous step of the Parts. N_Vector is a container designed by Sundials and its used by the package to store data
         
         realtype RelativeTolerance; ///<Stores the user-specified Relative tolerance for the analysis.
         
@@ -202,11 +203,15 @@ namespace Model_Analyzer {
         ///  @param Residual Set of Residual Equations
         ///  @param *user_data Pointer to memory block, in this case its pointing to itself
         ///  @details Its used as an input to initiate IDAS (IDAInit). It returns an integer with value 0.
-        static int Function_Converted(realtype t, N_Vector Algebraic, N_Vector Differential, N_Vector Residual, void *user_data);
+        static int DAE_System(realtype t, N_Vector States, N_Vector Derivatives, N_Vector Residual, void *user_data);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief The variables and Equations stored in the IDAS data structures are linked with muParser
-        void Function_Initialization();
+        void Initialize_Equations();
+
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief The variables and Equations stored in the IDAS data structures are linked with muParser
+        void Initialize_Roots();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief Contains the muParser expressions
@@ -227,6 +232,14 @@ namespace Model_Analyzer {
         ///  @brief contains the mu Equations
         ///  @details Set of values that muparser assigns to the variables in the muEquations
         std::vector<std::string> muEquations;
+        
+        std::vector<std::string> muRoots;
+        std::vector<double> muRootValues;
+        double Root_Time;
+        
+        void Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpar);
+        
+        static int Root_Equations(realtype t, N_Vector States, N_Vector Derivatives, realtype *Roots, void *user_data);
     };
 }}
 

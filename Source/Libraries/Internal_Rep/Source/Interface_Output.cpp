@@ -50,6 +50,8 @@ EIR::Interface_Output::Interface_Output() : Internal_Rep_ptr(NULL) {
 /// Get all WorkUnit_Task that need to be done
 EIR::Interface_Output::Interface_Output(const Protobuf::Quest* const Internal_Rep_ptr_vpar) :
 Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
+    Current_Simulation = 0;
+    Current_Task = 0;
 }
 
 EIR::Interface_Output::~Interface_Output(){

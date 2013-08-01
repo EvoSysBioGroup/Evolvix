@@ -100,11 +100,9 @@ int main(int argc, char* argv[]) {
     
     EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
     EIR::Interface_Output IntRep(Internal_Rep_ptr);
-    
     Quest_Transform.Expand_Representation();
     std::cout << Internal_Rep_ptr->DebugString();
     
-    IntRep.Set_EIR__Simulation__Simulation_ID(0);
     
     E::Worker Worker;
     Worker.Start(IntRep);
