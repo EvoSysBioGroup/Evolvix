@@ -59,6 +59,8 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& IDAS_
     StateVariables = N_VNew_Serial(NumberOfParts);
     DerivativeVariables = N_VNew_Serial(NumberOfParts);
     StateVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
+    N_Vector Constraints = N_VNew_Serial(NumberOfParts);
+    N_VConst(1.0, Constraints);
     
     RelativeTolerance = IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__RelativeTolerance();
     Time_Start = IDAS_rpar.Get_EIR__Time__Simulation_Start();
@@ -129,6 +131,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& IDAS_
      * the initial dependent variable vector y. */
     ida_status= IDAInit(ida_mem, DAE_System, Time_Start, StateVariables, DerivativeVariables);
    
+    ida_status= IDASetConstraints(ida_mem, Constraints);
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
     ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance);
@@ -174,8 +177,7 @@ void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
         TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
         if (ida_status == IDA_ROOT_RETURN) {
             IDAGetRootInfo(ida_mem, rootsfound);
-            IDAGetCurrentTime(ida_mem, &Root_Time);
-            std::cout << rootsfound[0] << " " << rootsfound[1] << " " << rootsfound[2] << " " << rootsfound[3] << " // " <<  Root_Time << std::endl;
+            std::cout << rootsfound[0] << " " << rootsfound[1] << " " << rootsfound[2] << " " << rootsfound[3] << " // " << " " << Time_Global_Current << std::endl;
         }
         
         if (ida_status == IDA_TSTOP_RETURN) {
@@ -273,7 +275,7 @@ void EMA::DAE_IDAS_Dense::Set_Time_Stop(double){
 }
 
 double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Part_ID Part_ID_vpar, const double Amount_Input_vpar) const {    
-    return Root_Time;
+    return Time_Global_Current;
 }
  
 double EMA::DAE_IDAS_Dense::Get_Interpolated_Amount(const Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
