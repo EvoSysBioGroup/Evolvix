@@ -87,6 +87,8 @@ namespace Evolvix {
             Interface_Output();
             Interface_Output(const Protobuf::Quest* const);
             virtual ~Interface_Output();
+            
+            virtual void Set_Internal_Rep(const Protobuf::Quest* const);
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             
@@ -199,9 +201,16 @@ namespace Evolvix {
             //    - Get_Parameter_Last_Item_ID( Task_ID )
             //    - Get_Parameter_Element( Item_ID  Task_ID )
             //    
+            
+            
+            
+            // TODO: Provide proper debug access to the Protobuf structures (i.e. redesign the following)
+            const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
+                return Internal_Rep_ptr; 
+            }
 
         private:
-            const Protobuf::Quest* const Internal_Rep_ptr;
+            const Protobuf::Quest* Internal_Rep_ptr;
             Task_ID Current_Task;
             Simulation_ID Current_Simulation;
         };

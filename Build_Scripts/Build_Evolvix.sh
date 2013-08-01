@@ -126,7 +126,7 @@ function Generate_Documentation() {
    EVOLVIX_DEVELOPER=$(pwd)
 
 #Generate Protobuf documentation
-    cd "${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Protobuf/"
+    cd "${EVOLVIX_ROOT_DIR}/Source/Libraries/Internal_Rep/Source/Protobuf/"
     doxygen 2>> "${EVOLVIX_BUILD_ERROR_LOG}" || { Display_Non_Fatal_Error_Message "Could not generate doxygen protobuf documentation" | tee -a "${EVOLVIX_BUILD_ERROR_LOG}"; exit 1; }
 
    ln -s "Evolvix_Documentation/index.html" "${EVOLVIX_DEVELOPER}/Evolvix.html"

@@ -131,7 +131,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& IDAS_
    
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
-    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance*RelativeTolerance);
+    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance);
     
     /* Call IDARootInit to initialize the roots*/
     if(!muRoots.empty()){

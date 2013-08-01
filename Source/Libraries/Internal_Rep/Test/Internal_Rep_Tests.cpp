@@ -38,17 +38,12 @@
 ///  @brief     none
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
-
-#define BOOST_TEST_MODULE "Interface_For_Input_Tests"
-
-#include "boost/test/unit_test.hpp"
-
 #include "Evolvix_Protobuf_Full.pb.h"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EIR = Evolvix::Internal_Rep;
-
+/*
 struct Internal_Rep_Input_Output {
     EPB::Quest Internal_Rep;
     EIR::Interface_Input Interface_In;
@@ -404,28 +399,4 @@ BOOST_AUTO_TEST_CASE(Add_New_Simulation_SSA_SDM) {
 
 
 BOOST_AUTO_TEST_SUITE_END()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+*/

@@ -50,6 +50,11 @@ EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
     Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
     }
 
+void EIR::Interface_Input::Set_Internal_Rep(EPB::Quest*  const Internal_Rep_ptr_vpar  ) {
+    Internal_Rep_ptr = Internal_Rep_ptr_vpar;
+} 
+
+
 Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const std::string& Part_Name_rpar,
                                                    const std::string& Part_UserIndex_vpar,
@@ -87,6 +92,22 @@ Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namesp
     }
     return Part_Name_To_ID_Map[Part_Name_rpar];
 }
+
+
+
+// TOOD: Redesign to make sure Namespaces are properly handled.
+//       const Evolvix::Item_ID Namespace_ID_vpar,
+// TODO:  BUG: The following function does not necessarily give a valid Part_ID back
+//        BUG: PROBLEM: In Parser tests after parsing is complete, the following code doesn't work any more...
+
+Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID_From_String_in_Current_Namespace(                                                   const std::string& Part_Name_rpar )
+{
+    
+    return Part_Name_To_ID_Map[Part_Name_rpar];
+    
+}
+
+
 
 Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(){
     
