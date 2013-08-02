@@ -2,7 +2,9 @@
 
 mkdir -p ../Build
 cd ../Build
+rm -f ./CMakeCache.txt
 cmake -G "Xcode" ../CMake/
+#cmake -G "Xcode" -DOnlyDocs=ON ../CMake/
 
 
 

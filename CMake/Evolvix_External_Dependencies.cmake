@@ -156,8 +156,8 @@ function(Set_Up_External_Project_gmock)
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}"      "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
 
-            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_DIR}/include/google/gmock"
-            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/google/gtest"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_DIR}/include/gmock"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/gtest"
         )
         
         # Tell the rest of the project where to find the libs
@@ -197,7 +197,7 @@ function(Set_Up_External_Project_gtest)
 
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}"      "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" "${EVOLVIX_BUILD_DEPS_DIR}/lib/"
-            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/google/gtest"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/gtest"
         )
     
         # Tell the rest of the project where to find the libs

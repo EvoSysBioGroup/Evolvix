@@ -33,7 +33,7 @@
 //  OF THE POSSIBILITY OF SUCH DAMAGE.
 //////////////////////////////////////////////////////////////////////////////
 
-#include "google/gtest/gtest.h"
+#include "gtest/gtest.h"
 
 TEST(myCase, myTest) {
     EXPECT_EQ(3,3);
