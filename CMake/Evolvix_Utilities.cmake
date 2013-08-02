@@ -34,6 +34,7 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 
+
 #/////////////////////////////////////////////////////////////////////////////
 ##
 #   Build Targets - Non-code related build targets
@@ -80,13 +81,13 @@ function(Clean_Evolvix_Build_Components)
     file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/Makefile")
 
     file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}")
-    file(REMOVE_RECURSE "${EVOLVIX_DOCUMENTATION_DIR}")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
     file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/Testing")
     file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/Evolvix.xcodeproj")
     file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeFiles")
     file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeScripts")
 
-    file(REMOVE "${EVOLVIX_BUILD_DIR}/CMakeCache.txt")
+    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeCache.txt")
     
     # We just blew out the cache, so we need to set our global variables again
     include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
@@ -114,33 +115,27 @@ endfunction()
 #   Build the Doxygen generated developer documentation
 ##
 #/////////////////////////////////////////////////////////////////////////////
-    # ToDo : This could also be done as a custom target so that it can be generated via a build generator
+    # ToDo : This should also be implemented as a custom target so that it can be generated via a build generator
 function(Build_Evolvix_Developer_Docs)
-    message("Working on it...")
 
-    message("EVOLVIX_DEVELOPER_DOCS_DIR = ${EVOLVIX_DEVELOPER_DOCS_DIR}")
+    # Make sure the build version of the Documentation folder exists
+    file(MAKE_DIRECTORY "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
+    file(MAKE_DIRECTORY "${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}")
+    
     # Generate standard Doxygen output
+    configure_file("${EVOLVIX_DOXYFILE_MAIN_IN}" "${EVOLVIX_DOXYFILE_MAIN_OUT}")
     execute_process(
-        COMMAND "${DOXYGEN_EXECUTABLE}"
-        WORKING_DIRECTORY "${EVOLVIX_DEVELOPER_DOCS_DIR}"
-    )
-    execute_process(
-        COMMAND echo "Current WD:"
-        COMMAND pwd
-        WORKING_DIRECTORY "${EVOLVIX_DEVELOPER_DOCS_DIR}"
+        COMMAND "${DOXYGEN_EXECUTABLE}" "${EVOLVIX_DOXYFILE_MAIN_OUT}"
+        WORKING_DIRECTORY "${EVOLVIX_SOURCE_DIR}"
     )
 
-    message("EVOLVIX_SOURCE_QUEST_PROTO_DIR = ${EVOLVIX_SOURCE_QUEST_PROTO_DIR}")
     # Generate documentation for the Evolvix protocol buffer messages
+    configure_file("${EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN}" "${EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT}")
     execute_process(
-        COMMAND "${DOXYGEN_EXECUTABLE}"
+        COMMAND "${DOXYGEN_EXECUTABLE}" "${EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT}"
         WORKING_DIRECTORY "${EVOLVIX_SOURCE_QUEST_PROTO_DIR}"
     )
-    execute_process(
-        COMMAND echo "Current WD:"
-        COMMAND pwd
-        WORKING_DIRECTORY "${EVOLVIX_SOURCE_QUEST_PROTO_DIR}"
-    )
+
 endfunction()
 #/////////////////////////////////////////////////////////////////////////////
 
@@ -156,7 +151,7 @@ function(Process_Command_Line_Args)
 
     # Set user configurable options from the command line or GUI
     option(WithDocs     "Produce generated Devloper Documents"                                              OFF)
-    option(OnlyDocs     "Only produce developer documentation, then exit"                                   OFF)
+    option(DocsOnly     "Only produce developer documentation, then exit"                                   OFF)
     option(CleanEvolvix "Clean the Evolvix build directory before meta-building the project"                ON)
     option(CleanDeps    "Clean the external dependencies build folder before meta-building the project"     OFF)
     option(NoTests      "Turn off the unit and integration tests targets"                                   OFF)
@@ -173,7 +168,7 @@ function(Process_Command_Line_Args)
     
     # Translate the shorter command line args into more readable variable names and save to cache
     set(PRODUCE_EVOLVIX_DOCUMENTATION      ${WithDocs}     CACHE INTERNAL "")
-    set(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION ${OnlyDocs}     CACHE INTERNAL "")
+    set(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION ${DocsOnly}     CACHE INTERNAL "")
     set(EVOLVIX_DONT_GENERATE_TEST_TARGETS ${NoTests}      CACHE INTERNAL "")
 
     # Set flags for finding external dependencies not included with the Evolvix package

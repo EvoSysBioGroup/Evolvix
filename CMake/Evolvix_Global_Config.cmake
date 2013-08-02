@@ -89,8 +89,10 @@ set(EVOLVIX_BUILD_TOOL_DIR  "${EVOLVIX_BUILD_LIB_DIR}/Tool"             CACHE IN
 set(EVOLVIX_BUILD_DEPS_DIR  "${EVOLVIX_BUILD_ROOT_DIR}/Dependencies"    CACHE INTERNAL "")
 
 # Documentation Path
-set(EVOLVIX_DOCUMENTATION_DIR  "${EVOLVIX_BUILD_ROOT_DIR}/Documentation"      CACHE INTERNAL "")
-set(EVOLVIX_DEVELOPER_DOCS_DIR "${EVOLVIX_ROOT_DIR}/Documentation/Developer"  CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DOCUMENTATION_DIR  "${EVOLVIX_BUILD_ROOT_DIR}/Documentation" CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR "${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Developer"  CACHE INTERNAL "")
+
+
 
 #########
 #########
@@ -113,7 +115,7 @@ set(EVOLVIX_BUILD_PARSER_DIR   "${EVOLVIX_BUILD_LIB_DIR}/Parser"                
 
     
 # Worker
-set(EVOLVIX_SOURCE_WORKERS_DIR "${EVOLVIX_SOURCE_DIR}/Workers/"         CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_WORKERS_DIR "${EVOLVIX_SOURCE_DIR}/Workers"         CACHE INTERNAL "")
 set(EVOLVIX_BUILD_WORKERS_DIR  "${EVOLVIX_BUILD_DIR}/Workers"           CACHE INTERNAL "")
 
 # Coordinator
@@ -127,8 +129,33 @@ set(EVOLVIX_SOURCE_QUEST_PROTO_DIR "${EVOLVIX_SOURCE_INTREP_DIR}/Source/Quest_Me
 set(EVOLVIX_BUILD_QUEST_DIR        "${EVOLVIX_BUILD_INTREP_DIR}/Quest"                          CACHE INTERNAL "")
 
 
+
+
+#########
+#########
+#
+# Universal configuration
+#
+#########
+
 # The universal include dirs
 include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+
+
+
+
+#########
+#########
+#
+# Specific files and misc. global variables
+#
+#########
+
+set(EVOLVIX_DOXYFILE_MAIN_IN  "${EVOLVIX_SOURCE_DIR}/doxyfile.in")
+set(EVOLVIX_DOXYFILE_MAIN_OUT "${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/evolvix_doxyfile")
+
+set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN  "${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/doxyfile.in")
+set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT "${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest_message_doxyfile")
 
 
 # Example Quest files can go here
