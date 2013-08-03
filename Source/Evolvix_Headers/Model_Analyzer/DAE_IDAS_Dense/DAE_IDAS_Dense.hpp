@@ -235,7 +235,6 @@ namespace Model_Analyzer {
         
         std::vector<std::string> muRoots;
         std::vector<double> muRootValues;
-        double Root_Time;
         
         void Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpar);
         
