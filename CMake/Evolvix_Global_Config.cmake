@@ -56,9 +56,9 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
 
 set(APPLICATION_VERSION_MAJOR   "0")     # Signifies incompatabilities between version
 set(APPLICATION_VERSION_MINOR   "0")     # Signficant changes, enough for production release, but compatability is guaranteed
-set(APPLICATION_VERSION_PATCH   "2")     # Bug fixes and minor modifications to existing features
+set(APPLICATION_VERSION_PATCH   "3")     # Bug fixes and minor modifications to existing features
 set(APPLICATION_VERSION_RELEASE "0")     # 0=ALPHA, 1=BETA, 2=RC1, 3=RC2, 4=final production release
-set(APPLICATION_VERSION_MERGE   "2")     # Every time an issue branch is merged into a dev- branch this should be incremented
+set(APPLICATION_VERSION_MERGE   "0")     # Every time an issue branch is merged into a dev- branch this should be incremented
 
 # Build the base version string
 set(APPLICATION_VERSION "${APPLICATION_VERSION_MAJOR}.${EVOLVIX_VERSION_MINOR}.${APPLICATION_VERSION_PATCH}.${APPLICATION_VERSION_RELEASE}.${APPLICATION_VERSION_MERGE}")
