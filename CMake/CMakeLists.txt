@@ -87,8 +87,8 @@ if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
     #  Add executables of the Evolvix project to the build system
     ##
     
-    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"     "${EVOLVIX_BUILD_WORKERS_DIR}")
-    add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}/Source" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
+    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	"${EVOLVIX_BUILD_WORKERS_DIR}")
+    add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}"   	"${EVOLVIX_BUILD_COORDINATOR_DIR}")
     
 
     #######################

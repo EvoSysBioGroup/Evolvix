@@ -114,11 +114,6 @@ foreach(file ${Evolvix_Language_Grammar_Files})
     
     if(Java_JAVA_EXECUTABLE)
 
-#        message("If you just want to regenerate the parser code without running the whole build script, copy and past the following lines in a terminal window:")
-#        message("")
-#        message("${ANTLR_COMMAND} ${file}")
-#        message("")
-        
         add_custom_command(
             OUTPUT ${temp_Lexer_cpp_file}
             OUTPUT ${temp_Lexer_header_dest}
@@ -149,13 +144,13 @@ foreach(file ${EVOLVIX_EXAMPLE_QUEST_FILES})
     # Now register it as output and move the file to the working directory
     add_custom_command(
         OUTPUT ${temp_Evolvix_Example_File}
-        COMMAND ${CMAKE_COMMAND} -E copy ${file} ${EVOLVIX_BUILD_PARSER_DIR}
+        COMMAND ${CMAKE_COMMAND} -E copy ${file} ${temp_Evolvix_Example_File}
         DEPENDS ${file}
     )
 
     # Store the working file location for including in the library source files
     set(Evolvix_Parser_Example_Quest_Files ${Evolvix_Parser_Example_Quest_Files} ${temp_Evolvix_Example_File})
-    
+    break()
 endforeach()
 
 source_group(ANTLR_Headers           FILES ${ANTLR_Cpp_Headers})

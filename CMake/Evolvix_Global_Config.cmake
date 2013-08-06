@@ -65,32 +65,33 @@ set(APPLICATION_VERSION "${APPLICATION_VERSION_MAJOR}.${EVOLVIX_VERSION_MINOR}.$
 
 # Set the root Evolvix project directory
 # It is the parent dir of the current file's parent dir.  I guess that means its the grandparent dir...
-set(EVOLVIX_ROOT_DIR        "${CMAKE_CURRENT_LIST_DIR}/.."              CACHE INTERNAL "")
+set(EVOLVIX_ROOT_DIR        ${CMAKE_CURRENT_LIST_DIR}/..                CACHE INTERNAL "")
 
 # Tell CMake where to find the CMake files like the find modules
-set(CMAKE_MODULE_PATH       "${EVOLVIX_ROOT_DIR}/CMake"                 CACHE INTERNAL "")
+set(CMAKE_MODULE_PATH       ${EVOLVIX_ROOT_DIR}/CMake                   CACHE INTERNAL "")
 
 # ToDo: Remove this line. Set an environment variable with the root project dir. This is for compatibility with previous versions of our cmake files and can be removed once those have been updated.
-set(ENV{EVOLVIX_ROOT_DIR}   "${EVOLVIX_ROOT_DIR}"                       CACHE INTERNAL "")
+set(ENV{EVOLVIX_ROOT_DIR}   ${EVOLVIX_ROOT_DIR}                         CACHE INTERNAL "")
 
 # Set project header dir paths
-set(EVOLVIX_HEADER_DIR      "${EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers" CACHE INTERNAL "")
+set(EVOLVIX_HEADER_DIR      ${EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers  CACHE INTERNAL "")
 
 # Set project wide source Paths
-set(EVOLVIX_SOURCE_DIR      "${EVOLVIX_ROOT_DIR}/Source"                CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_LIB_DIR  "${EVOLVIX_SOURCE_DIR}/Libraries"           CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_DEPS_DIR "${EVOLVIX_SOURCE_DIR}/Dependencies"        CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_EXAMPLES_DIR ${EVOLVIX_ROOT_DIR}/Examples            CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_DIR          ${EVOLVIX_ROOT_DIR}/Source              CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_LIB_DIR      ${EVOLVIX_SOURCE_DIR}/Libraries         CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_DEPS_DIR     ${EVOLVIX_SOURCE_DIR}/Dependencies      CACHE INTERNAL "")
 
 # Set project wide build Paths
-set(EVOLVIX_BUILD_ROOT_DIR  "${EVOLVIX_ROOT_DIR}/Build"                 CACHE INTERNAL "")
-set(EVOLVIX_BUILD_DIR       "${EVOLVIX_BUILD_ROOT_DIR}/Evolvix"         CACHE INTERNAL "")
-set(EVOLVIX_BUILD_LIB_DIR   "${EVOLVIX_BUILD_DIR}/Libraries"            CACHE INTERNAL "")
-set(EVOLVIX_BUILD_TOOL_DIR  "${EVOLVIX_BUILD_LIB_DIR}/Tool"             CACHE INTERNAL "")
-set(EVOLVIX_BUILD_DEPS_DIR  "${EVOLVIX_BUILD_ROOT_DIR}/Dependencies"    CACHE INTERNAL "")
+set(EVOLVIX_BUILD_ROOT_DIR  ${EVOLVIX_ROOT_DIR}/Build                   CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DIR       ${EVOLVIX_BUILD_ROOT_DIR}/Evolvix           CACHE INTERNAL "")
+set(EVOLVIX_BUILD_LIB_DIR   ${EVOLVIX_BUILD_DIR}/Libraries              CACHE INTERNAL "")
+set(EVOLVIX_BUILD_TOOL_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Tool               CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DEPS_DIR  ${EVOLVIX_BUILD_ROOT_DIR}/Dependencies      CACHE INTERNAL "")
 
 # Documentation Path
-set(EVOLVIX_BUILD_DOCUMENTATION_DIR  "${EVOLVIX_BUILD_ROOT_DIR}/Documentation" CACHE INTERNAL "")
-set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR "${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Developer"  CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DOCUMENTATION_DIR  ${EVOLVIX_BUILD_ROOT_DIR}/Documentation        CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR ${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Developer   CACHE INTERNAL "")
 
 
 
@@ -102,31 +103,32 @@ set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR "${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Develop
 #########
 
 # Internal Representation
-set(EVOLVIX_HEADER_INTREP_DIR "${EVOLVIX_HEADER_DIR}/Internal_Rep"      CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_INTREP_DIR "${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep"  CACHE INTERNAL "")
-set(EVOLVIX_BUILD_INTREP_DIR  "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep"   CACHE INTERNAL "")
+set(EVOLVIX_HEADER_INTREP_DIR ${EVOLVIX_HEADER_DIR}/Internal_Rep        CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_INTREP_DIR ${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep    CACHE INTERNAL "")
+set(EVOLVIX_BUILD_INTREP_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep     CACHE INTERNAL "")
 
 # Parser Library
-set(EVOLVIX_HEADER_PARSER_DIR  "${EVOLVIX_HEADER_DIR}/Parser"                                   CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_PARSER_DIR  "${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source"                        CACHE INTERNAL "")
-set(EVOLVIX_TEST_PARSER_DIR    "${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"                          CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_GRAMMAR_DIR "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Grammar_Files"             CACHE INTERNAL "")
-set(EVOLVIX_BUILD_PARSER_DIR   "${EVOLVIX_BUILD_LIB_DIR}/Parser"                                CACHE INTERNAL "")
+set(EVOLVIX_HEADER_PARSER_DIR  ${EVOLVIX_HEADER_DIR}/Parser                                   CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_PARSER_DIR  ${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source                        CACHE INTERNAL "")
+set(EVOLVIX_TEST_PARSER_DIR    ${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test                          CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_GRAMMAR_DIR ${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Grammar_Files             CACHE INTERNAL "")
+set(EVOLVIX_BUILD_PARSER_DIR   ${EVOLVIX_BUILD_LIB_DIR}/Parser                                CACHE INTERNAL "")
 
     
 # Worker
-set(EVOLVIX_SOURCE_WORKERS_DIR "${EVOLVIX_SOURCE_DIR}/Workers"         CACHE INTERNAL "")
-set(EVOLVIX_BUILD_WORKERS_DIR  "${EVOLVIX_BUILD_DIR}/Workers"           CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_WORKERS_DIR ${EVOLVIX_SOURCE_DIR}/Workers            CACHE INTERNAL "")
+set(EVOLVIX_BUILD_WORKERS_DIR  ${EVOLVIX_BUILD_DIR}/Workers             CACHE INTERNAL "")
 
 # Coordinator
-set(EVOLVIX_SOURCE_COORDINATOR_DIR "${EVOLVIX_SOURCE_DIR}/Coordinator"  CACHE INTERNAL "")
-set(EVOLVIX_BUILD_COORDINATOR_DIR  "${EVOLVIX_BUILD_DIR}/Coordinator"   CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_COORDINATOR_DIR ${EVOLVIX_SOURCE_DIR}/Coordinator/Source	CACHE INTERNAL "")
+set(EVOLVIX_TEST_COORDINATOR_DIR   ${EVOLVIX_SOURCE_DIR}/Coordinator/Test 	CACHE INTERNAL "")
+set(EVOLVIX_BUILD_COORDINATOR_DIR  ${EVOLVIX_BUILD_DIR}/Coordinator    		CACHE INTERNAL "")
 
 # Internal Representation
-set(EVOLVIX_HEADER_QUEST_LIB_DIR   "${EVOLVIX_HEADER_INTREP_DIR}/Quest_Messages"                CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_QUEST_LIB_DIR   "${EVOLVIX_SOURCE_INTREP_DIR}/Source/Quest_Generated_Source" CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_QUEST_PROTO_DIR "${EVOLVIX_SOURCE_INTREP_DIR}/Source/Quest_Message_Files"    CACHE INTERNAL "")
-set(EVOLVIX_BUILD_QUEST_DIR        "${EVOLVIX_BUILD_INTREP_DIR}/Quest"                          CACHE INTERNAL "")
+set(EVOLVIX_HEADER_QUEST_LIB_DIR   ${EVOLVIX_HEADER_INTREP_DIR}/Quest_Messages                CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_QUEST_LIB_DIR   ${EVOLVIX_SOURCE_INTREP_DIR}/Source/Quest_Generated_Source CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_QUEST_PROTO_DIR ${EVOLVIX_SOURCE_INTREP_DIR}/Source/Quest_Message_Files    CACHE INTERNAL "")
+set(EVOLVIX_BUILD_QUEST_DIR        ${EVOLVIX_BUILD_INTREP_DIR}/Quest                          CACHE INTERNAL "")
 
 
 
@@ -139,7 +141,7 @@ set(EVOLVIX_BUILD_QUEST_DIR        "${EVOLVIX_BUILD_INTREP_DIR}/Quest"          
 #########
 
 # The universal include dirs
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 
 
 
@@ -151,17 +153,17 @@ include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 #
 #########
 
-set(EVOLVIX_DOXYFILE_MAIN_IN  "${EVOLVIX_SOURCE_DIR}/doxyfile.in")
-set(EVOLVIX_DOXYFILE_MAIN_OUT "${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/evolvix_doxyfile")
+set(EVOLVIX_DOXYFILE_MAIN_IN  ${EVOLVIX_SOURCE_DIR}/doxyfile.in)
+set(EVOLVIX_DOXYFILE_MAIN_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/evolvix_doxyfile)
 
-set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN  "${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/doxyfile.in")
-set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT "${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest_message_doxyfile")
+set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN  ${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/doxyfile.in)
+set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest_message_doxyfile)
 
 
 # Example Quest files can go here
 set(EVOLVIX_EXAMPLE_QUEST_FILES
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Quest_Examples/e.txt"
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Quest_Examples/FoxesRabbits.Evolvix.txt"
+    ${EVOLVIX_ROOT_DIR}/Examples/Models/e.txt
+    ${EVOLVIX_ROOT_DIR}/Examples/Models/FoxesRabbits.Evolvix.txt
     CACHE INTERNAL ""
 )
 
