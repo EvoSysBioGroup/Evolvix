@@ -49,7 +49,7 @@ set(EVOLVIX_HEADER_ANTLR_DIR "${EVOLVIX_SOURCE_ANTLR_DIR}/ANTLR_Cpp_Library/incl
 set(ANTLR_JAR_FILE           "${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar"    CACHE INTERNAL "")
 
 # boost 
-set(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_52_0"       CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_54_0"       CACHE INTERNAL "")
 set(EVOLVIX_BUILD_BOOST_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/boost"                    CACHE INTERNAL "")
 
 # muparser 
@@ -92,15 +92,25 @@ endfunction()
 function(Set_Up_External_Project_boost)
 
     if(NOT BOOST_TARGET_EXISTS)    
-    
-        if(WIN32 AND NOT UNIX)    
+        if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")  
             set(boost_BOOTSTRAP_COMMAND "${EVOLVIX_SOURCE_BOOST_DIR}\bootstrap.bat")
             set(boost_B2 "b2")
-
-        else()
+        
+        elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
             set(boost_BOOTSTRAP_COMMAND "./bootstrap.sh" )
-            set(boost_B2 "./b2" )
-
+            
+            #TODO add logic for switching between debug and release
+            #this line of code is not tested, so it may not work
+            set(boost_B2 ./b2 variant=debug toolset=gcc cxxflags=-std=c++11)
+        
+        elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+            set(boost_BOOTSTRAP_COMMAND "./bootstrap.sh" )
+            
+            #TODO add logic for switching between debug and release
+            set(boost_B2 ./b2 variant=debug toolset=clang cxxflags=-std=c++11\ -stdlib=libc++ linkflags=-stdlib=libc++)
+        
+        else()
+            message(FATAL "Edit this line for your compiler, so that boost's b2 executable uses the proper C++11 library")
         endif()
 
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_BOOST_DIR}")
