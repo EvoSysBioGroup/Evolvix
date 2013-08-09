@@ -42,9 +42,19 @@
 #ifndef WORKER_H
 #define	WORKER_H
 
-#include "Evolvix_Headers/Internal_Rep.hpp"
-#include "boost/filesystem.hpp"
+#include <Evolvix_Headers/Internal_Rep.hpp>
+
 #include <fstream>
+
+#include <boost/filesystem.hpp>
+#include <boost/log/core.hpp>
+//#include <boost/log/trivial.hpp>
+//#include <boost/log/expressions.hpp>
+//#include <boost/log/sinks/text_file_backend.hpp>
+#include <boost/log/utility/setup/file.hpp>
+//#include <boost/log/utility/setup/common_attributes.hpp>
+//#include <boost/log/sources/severity_logger.hpp>
+//#include <boost/log/sources/record_ostream.hpp>
 
 namespace Evolvix {
     class Worker {
@@ -54,6 +64,10 @@ namespace Evolvix {
         
         /// \todo Change when Internal_Rep class exists.
         void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+        
+        void Initialize_Logging() {
+            boost::log::add_file_log("myLog.log");
+        }
     };
 }
 
@@ -103,6 +117,7 @@ int main(int argc, char* argv[]) {
     IntRep.Set_EIR__Simulation__Simulation_ID(0);
     
     E::Worker Worker;
+    Worker.Initialize_Logging();
     Worker.Start(IntRep);
 }
 
