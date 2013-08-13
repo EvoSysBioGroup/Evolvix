@@ -69,7 +69,7 @@
 #define _Evolvix_Types_hpp
 
 #include "boost/cstdint.hpp"
-#include <tr1/cstdint>
+#include <cstdint>
 #include <climits>
 ///< @todo Either remove this after upgrading boost or make this portable as described above
 
@@ -173,8 +173,8 @@ namespace Evolvix
     // Pointer types
     //
 
-    typedef std::tr1::intptr_t         intptr;  ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
-    typedef std::tr1::uintptr_t        uintptr; ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
+    typedef std::intptr_t         intptr;  ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
+    typedef std::uintptr_t        uintptr; ///< @todo Update this when the next boost version comes out (this should be implemented in the next version)
 
     //
     // More pointer types that we should use, but that will not be redefined.  (I'm pretty sure these are Windows safe, but I'm not 100% sure if these are in the global namespace or in std on Windows)

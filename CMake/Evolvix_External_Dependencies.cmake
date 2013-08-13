@@ -237,7 +237,13 @@ function(Set_Up_External_Project_protocol_buffers)
         if( WIN32 AND NOT UNIX )
             message(FATAL_ERROR "External Dependency install code for protocol buffers is not ready for use on Windows.")
         else()
-            set(protobuf_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_PROTOBUF_DIR}/configure --disable-shared --prefix=${EVOLVIX_BUILD_DEPS_DIR})
+            set(protobuf_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_PROTOBUF_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
+        endif()
+        
+        if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+            set(protobuf_CONFIGURE_COMMAND ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
+        else()
+            message(FATAL_ERROR "Unsupported compiler.")
         endif()
         
         ExternalProject_Add(protobuf
@@ -269,6 +275,12 @@ function(Set_Up_External_Project_muparser)
             message(FATAL_ERROR "External Dependency install code for boost is not ready for use.")
         else()
             set(muParser_CONFIGURE_COMMAND "${EVOLVIX_SOURCE_MUPARSER_DIR}/configure")
+        endif()
+        
+        if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+            set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
+        else()
+            message(FATAL_ERROR "Unsupported compiler.")
         endif()
         
         set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--prefix=${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser" "--enable-shared=no" "--enable-samples=no")

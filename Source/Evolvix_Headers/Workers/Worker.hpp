@@ -48,25 +48,32 @@
 
 #include <boost/filesystem.hpp>
 #include <boost/log/core.hpp>
-//#include <boost/log/trivial.hpp>
-//#include <boost/log/expressions.hpp>
-//#include <boost/log/sinks/text_file_backend.hpp>
+#include <boost/log/trivial.hpp>
+#include <boost/log/expressions.hpp>
+#include <boost/log/sinks/text_file_backend.hpp>
 #include <boost/log/utility/setup/file.hpp>
-//#include <boost/log/utility/setup/common_attributes.hpp>
-//#include <boost/log/sources/severity_logger.hpp>
-//#include <boost/log/sources/record_ostream.hpp>
+#include <boost/log/utility/setup/common_attributes.hpp>
+#include <boost/log/sources/severity_logger.hpp>
+#include <boost/log/sources/record_ostream.hpp>
 
 namespace Evolvix {
     class Worker {
     public:
-        Worker() {}
+        Worker() {
+            Initialize_Logging();
+        }
         virtual ~Worker() {}
         
         /// \todo Change when Internal_Rep class exists.
         void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
-        
+    
+    public: 
         void Initialize_Logging() {
             boost::log::add_file_log("myLog.log");
+            boost::log::core::get()->set_filter
+            (
+             boost::log::trivial::severity >= boost::log::trivial::info
+            );
         }
     };
 }
@@ -87,38 +94,40 @@ int main(int argc, char* argv[]) {
     
     std::string Quest_Path;
     argc == 2 ? Quest_Path = argv[1] : Quest_Path = "./e.epb";
-    
-    if(! BFS::exists(Quest_Path)) {
-        BFS::path Absolute_Quest_Path(BFS::current_path() / Quest_Path);
-        Absolute_Quest_Path = Absolute_Quest_Path.normalize();
-        
-        /// \todo Should throw an exception, but no code catches right now.
-        std::cerr << "Quest file not found in " << Quest_Path << std::endl;
-        return 1;
-    }
-    
-    
-    /// \todo Change this code once the Internal_Rep class exists
-    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
-    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
-    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-        std::cerr << "Failed to parse quest file in worker" << std::endl;
-        return 1;
-    }
-
-    std::cout << "\n\n\npath param: " << Quest_Path << "\n";
-    
-    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
-    EIR::Interface_Output IntRep(Internal_Rep_ptr);
-    
-    Quest_Transform.Expand_Representation();
-    std::cout << Internal_Rep_ptr->DebugString();
-    
-    IntRep.Set_EIR__Simulation__Simulation_ID(0);
-    
+//    
+//    if(! BFS::exists(Quest_Path)) {
+//        BFS::path Absolute_Quest_Path(BFS::current_path() / Quest_Path);
+//        Absolute_Quest_Path = Absolute_Quest_Path.normalize();
+//        
+//        /// \todo Should throw an exception, but no code catches right now.
+//        std::cerr << "Quest file not found in " << Quest_Path << std::endl;
+//        return 1;
+//    }
+//    
+//    
+//    /// \todo Change this code once the Internal_Rep class exists
+//    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
+//    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
+//    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
+//        std::cerr << "Failed to parse quest file in worker" << std::endl;
+//        return 1;
+//    }
+//
+//    std::cout << "\n\n\npath param: " << Quest_Path << "\n";
+//    
+//    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+//    EIR::Interface_Output IntRep(Internal_Rep_ptr);
+//    
+//    Quest_Transform.Expand_Representation();
+//    std::cout << Internal_Rep_ptr->DebugString();
+//    
+//    IntRep.Set_EIR__Simulation__Simulation_ID(0);
+//
     E::Worker Worker;
-    Worker.Initialize_Logging();
-    Worker.Start(IntRep);
+    
+    BOOST_LOG_TRIVIAL(warning) << "MY FIRST EVOLVIX LOG MESSAGE!!!";
+    
+  //  Worker.Start(IntRep);
 }
 
 #endif	/* WORKER_H */
