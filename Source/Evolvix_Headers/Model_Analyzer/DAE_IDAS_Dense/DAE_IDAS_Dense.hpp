@@ -239,6 +239,9 @@ namespace Model_Analyzer {
         void Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpar);
         
         static int Root_Equations(realtype t, N_Vector States, N_Vector Derivatives, realtype *Roots, void *user_data);
+    
+        void Set_DerivativeValues(size_t i);
+        
     };
 }}
 

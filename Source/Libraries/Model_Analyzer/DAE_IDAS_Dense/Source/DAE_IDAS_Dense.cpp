@@ -73,15 +73,17 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& IDAS_
         muVariables.push_back(IDAS_rpar.Get_EIR__Part__Memo_ID(i));
     }
 
-    for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
-        Data_container(DerivativeVariables, i) = 0;
-        muValues.push_back(0);
-        muVariables.push_back(IDAS_rpar.Get_EIR__Part__Memo_ID(i) + "d");
-    }
     for(std::vector<int>::size_type i = 0; i != IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal(); i++){
         if( IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists(i)){
             muEquations.push_back(IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(i));
         }
+    }
+
+    for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
+        muValues.push_back(0);
+        muVariables.push_back(IDAS_rpar.Get_EIR__Part__Memo_ID(i) + "d");
+        Set_DerivativeValues(i);
+        Data_container(DerivativeVariables, i) = muValues.back();
     }
     
     Initialize_Equations();
@@ -285,6 +287,26 @@ double EMA::DAE_IDAS_Dense::Get_Interpolated_Amount(const Part_ID Part_ID_vpar, 
 }
 
 
+void EMA::DAE_IDAS_Dense::Set_DerivativeValues(size_t i){
+    mu::Parser muDerivExp;
+    std::string Derivative = muVariables.back();
+    Derivative = muEquations[i].substr(Derivative.size()+1, std::string::npos);
+    Derivative.insert(0,"0");
+    muDerivExp.DefineFun("nCr", nCr);
+    muDerivExp.SetExpr(Derivative);
+    Link_Variables_To_Amounts(muDerivExp);
+    
+    try {
+        muValues.back() = muDerivExp.Eval();
+    }
+    
+    catch (mu::Parser::exception_type &e)
+    {
+        std::cout << e.GetMsg() << std::endl;
+    }
+        
+}
+
 void EMA::DAE_IDAS_Dense::Initialize_Equations()
 {
     muExpression.resize(muEquations.size());
@@ -324,15 +346,22 @@ void EMA::DAE_IDAS_Dense::Initialize_Roots()
 }
 
 void EMA::DAE_IDAS_Dense::Link_Variables_To_Amounts(mu::Parser& Expression) {
-    mu::varmap_type UsedVariables = Expression.GetUsedVar();
-    mu::varmap_type::const_iterator Var_it = UsedVariables.begin();
+    try {
+        mu::varmap_type UsedVariables = Expression.GetUsedVar();
+        mu::varmap_type::const_iterator Var_it = UsedVariables.begin();
     
-    for(; Var_it != UsedVariables.end(); ++Var_it) {
-        std::string Memo_ID = Var_it->first;
-        std::vector<std::string>::iterator Memo_ID_it = std::find(muVariables.begin(), muVariables.end(), Memo_ID);
-        Part_ID ID = Memo_ID_it - muVariables.begin();
-        Expression.DefineVar(Memo_ID, &muValues[ID]);
+        for(; Var_it != UsedVariables.end(); ++Var_it) {
+            std::string Memo_ID = Var_it->first;
+            std::vector<std::string>::iterator Memo_ID_it = std::find(muVariables.begin(), muVariables.end(), Memo_ID);
+            Part_ID ID = Memo_ID_it - muVariables.begin();
+            Expression.DefineVar(Memo_ID, &muValues[ID]);
+        }
+                
+    } catch (mu::Parser::exception_type &e)
+    {
+        std::cout << e.GetMsg() << std::endl;
     }
+    
 }
 
 int EMA::DAE_IDAS_Dense::DAE_System(realtype t, N_Vector States, N_Vector Derivatives, N_Vector Residual, void *user_data)

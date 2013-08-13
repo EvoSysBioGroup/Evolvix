@@ -284,11 +284,13 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
     
     if(!AccuracyMethod_ID.empty()){
         if(AccuracyMethod_ID == "Relative"){
-                TS_ProtoBuf->set_accuracymethod(0);
+            TS_ProtoBuf->set_accuracymethod(0);
         } else if(AccuracyMethod_ID == "Absolute"){
-                TS_ProtoBuf->set_accuracymethod(1);
-        } else {
-                TS_ProtoBuf->set_accuracymethod(2);
+            TS_ProtoBuf->set_accuracymethod(1);
+        } else if(AccuracyMethod_ID == "Magnitudinal"){
+            TS_ProtoBuf->set_accuracymethod(2);
+        } else if(AccuracyMethod_ID == "WRMS"){
+            TS_ProtoBuf->set_accuracymethod(3);
         };
     }
     if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_double(AcurracyTolerance));}

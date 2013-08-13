@@ -23,6 +23,8 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
     TSM_ref = &TSM_rpar;
     Delta_type = ChangesExceeding_Measure_vpar;
     Delta_Amount = ChangesExceeding_Limit_1_vpar;
+    Delta_Amount_2 = ChangesExceeding_Limit_2_vpar;
+    RecordFlux = RecordFlux_rpar;
     
     if (ReportingTime_Interval_vpar == 0) {
         IntervalTime = false;
@@ -86,9 +88,9 @@ inline void EQ::TimeSeries_NoLimits_Reporter::Update_Interval() {
 
 void EQ::TimeSeries_NoLimits_Reporter::Report_Amount(const double& Time_Global_Current_rpar) {
     PartAmount_Current = TSM_ref->Get_Part_Amount(Part_ID);
-    if(CurrentTimeStepIsInteresting() == true){
-    TS_Report_Observation(Time_Global_Current_rpar, PartAmount_Current);
-    PartAmount_LastTimeStep = PartAmount_Current;
+    if(CurrentTimeStepIsInteresting()){
+        TS_Report_Observation(Time_Global_Current_rpar, PartAmount_Current);
+        PartAmount_LastTimeStep = PartAmount_Current;
     }    
 }
 
@@ -121,7 +123,7 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(){
                return false;
             }
             break;
-        case 2:// EOM
+        case 2:// MAGNITUDINAL
             if(PartAmount_Current == 0 && PartAmount_LastTimeStep == 0){
                 return false;
             }
@@ -131,6 +133,14 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(){
                   return false;
             }
             break;
+        case 3:// WRMS
+            if(Delta_Amount < fabs (fabs (PartAmount_LastTimeStep)- fabs (PartAmount_Current))){
+                return true;
+            } else {
+                return false;
+            }
+            break;
+            
         default:
             return false;
     }   

@@ -218,6 +218,12 @@ namespace Evolvix {
          @var Delta_Amount
          */
         double Delta_Amount;
+
+        /**
+         @details Stores the Delta_Amount_2 value
+         @var Delta_Amount_2
+         */
+        double Delta_Amount_2;
         
         /** 
          @details Stores the size of the Time Interval
@@ -280,7 +286,10 @@ namespace Evolvix {
          @details This function determines if the Amounts should be reported according to the Delta (Accuracy specified by the User) the user specified. Returns true if the Amount should be reported and false if not.
          @sa TimeSeries_NoLimits_Reporter::Report_Amount()
          */
-        inline bool CurrentTimeStepIsInteresting(); 
+        inline bool CurrentTimeStepIsInteresting();
+        
+        bool RecordFlux;
+        
     };
 
     /** 
@@ -374,6 +383,7 @@ namespace Evolvix {
          * @param Test_Value_vpar of type double
          */
         inline bool Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar);
+        
        
     };
 }}
