@@ -1,0 +1,350 @@
+///////
+/////// TODO add proper documentation...
+
+
+/// 
+///  @file  Evolvix_Protobuf_Annotations.proto 
+///  
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///  as described at http://evolvix.org/intro/legal
+/// 
+///  The license chosen for this file is the BSD-3-Clause 
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///  
+///  Copyright (c) 2013  Authors and contributors as listed in the corresponding 
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification, 
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice, 
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice, 
+///     this list of conditions and the following disclaimer in the documentation 
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor 
+///     the names of other contributors to the project may be used to endorse or promote 
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+///  @todo      none
+///  @bug       none
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     Everything needed for Evolvix AnnotationMessages
+///  @details   none
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation (EIR)
+//  Version of this datastructure:  Protobuff_EIR_Version_1
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces   /////////////////////////////////////////////////  
+//
+//  The following line determines the namespace.  
+//  The design version numbers are kept in the namespaces to shield the rest of
+//  Evolvix as much as possible from major changes in the EIR.  
+//  This allows having two EIRs open at the same time, where some functionality is still 
+//  working through the old one and some has already been tested in the new one. 
+//
+//  Usage: 
+//  Do not use the full long namespaces in the code, other than to define a namespace alias
+//  at the beginning of each file that uses this namespace:
+//     namespace EIR = Evolvix::Internal_Representation_Version_1::Protobuff_EIR_Version_1 ;
+//
+package Evolvix.Internal_Representation_Version_1.Protobuff_EIR_Version_1 ;
+
+
+//////////////////////////  Import of other Protobuf defs used in this file ////////////// 
+//
+//  No imports needed as all messages defined here are independent.
+//  
+
+
+
+//////////////////////////  Protocol Buffer Message Definitions  ///////////////////////// 
+
+
+
+    // AnnotationCenter
+    // handles Annotation Messages in Evolvix
+    // (Debug, Errors, Workflow, etc)
+    // 
+    // All Errors, Debug and other annotating Messages 
+    // are stored in their specific vectors (each message one element)
+    // inside of an AnnotationContext, which is stored as an element in 
+    // AnnotationCenter, the Quest wide collection of all AnnotationContexts.
+    //
+    // Storing all AnnotationMessages in a list of AnnotationContexts makes it is easy to 
+    //      - see all AnnotationMessages of a certain type in one list
+    //      - have a collection to sort and filter (time, importance, etc);
+    //        separate classifications allow easy distinction e.g. between parsing info and errors.
+    //      - the embedded Symbol references can point to any actual location deep in the quest, 
+    //        so they can provide all context that will ever be needed, in case
+    //        errors ever need to be checked out in the model context in which they arose.
+    // Quest-wide settings allow to regulate how much and what gets recorded here.
+    // 
+    // Whenever there is *any* entry indicating *any* Problem in *any* Quest, 
+    // a clear log needs to be written to screen *and* file. 
+    // 
+    //        Warnings can be suppressed by command.    Errors cannot be suppressed!
+    // 
+    // Conclusion: At a minimal cost (int64 pointing to entry in an AnnotationContext vector)
+    //             a wealth of debugging, error, source parsing, transformation info
+    //             can be recorded for inspecting the integrity of a quest.
+    //             Having all this info outside of the core Quest messages makes files smaller
+    //             and makes it easy to drop all non-essential Messages from a file
+    // 
+    message AnnotationCenter {
+    
+        // The positions in this vector define the AnnotationContext_IDs
+        // that are referenced throughout a Quest.
+        //
+        repeated  AnnotationContext     Context                     = 1 ;  
+    }
+    
+
+    // AnnotationContext 
+    // minimizes the impact on other data structures 
+    // by collecting all related messages for this context.
+    // 
+    // Mechanism: Each Protobuf structure in a Quest only needs 
+    // one int64 which points to a specific AnnotationContext in the AnnotationCenter.
+    // Each AnnotationContext is a collection of all AnnotationMessages generated for this context.
+    //
+    // Optional functionality:
+    // If messages in the context are connected to particular Symbols, then the Symbol_IDs
+    // are stored in the messages (not in the context, since a context may relate to many symbols). 
+    // Symbol_IDs can be used to build indexes in the AnnotationCenter for easy reference. 
+    // Warning: Such functionality requires extra care for Transformers that 
+    //          invalidate Symbol_IDs by rewriting Symbols or Items etc...
+    //
+    message AnnotationContext {
+
+
+        // A brief description of the context can be provided by the Executable
+        // setting up the Context.
+        //
+        optional  string                Context_Description_Brief   = 1 ;
+    
+    
+        // SourceFileLocation and original source code string as 
+        // generated by Parser. Can only be one message.
+        // Purpose: enable highlighting of parse locations when errors are detected later.
+        //
+        optional  AnnotationMessage     Original_Source_Parsed      = 2 ;  
+        
+        
+        // The Workflow_State of the current context in the associated Quest file.
+        // Transformers 
+        //  - either work with an old and new Quest file, where Annotations in the new one
+        //    would get updated to the new Workflow_State. 
+        //  - or work with just one Quest file, where Workflow_States are adjusted, as the 
+        //    Transformer works through the Quest file.
+        // For each Context, there can only be one Workflow_State (which may include many substeps).
+        // Encode the workflow state info into a string stored in the Message.
+        //
+        // Only one Message that contains *only* original sourcode as parsed 
+        // that matches the SourceFileLocation and original source code string as 
+        // generated by Parser; here the Message_ID has to remain at the default value = 0. 
+        // Sole purpose: enable highlighting of parse locations later as needed.
+        // >>>>>This is the best Evolvix way to store original source code!<<<<<
+        // It allows applying automatic filters, so that e.g. only certain source code
+        // in interesting regions gets stored, to avoid file bloat. Also, it keeps overall
+        // file sizes down to not have all source code in the main Quest data structures by default.
+        //
+        optional  AnnotationMessage     Workflow_State              = 3 ;  
+        
+        
+        // Document the Transformation of the Context from before -> to after as generated 
+        // by a Transformer (just what was done, no extra debugging messages).
+        // This can help with documenting as well as debugging models and transformers.
+        //
+        repeated  AnnotationMessage     Transformation_Step_Info    = 4 ; 
+        
+        
+        // Record all messages requested for debugging this unit,
+        // (either the C++ sources, or the Evolvix Model currently investigated.
+        // Debug_Info can be recorded by Transformers, Workers, Parser and Coordinator.
+        //
+        repeated  AnnotationMessage     Debug_Info                  = 5 ;  
+        
+        
+        // Record all Problems encountered while processing this unit.
+        // Problems can be recorded by Transformers, Workers, Parser and Coordinator;
+        // Any shade of a problem counts as a problem here, from light warning to fatal error.
+        // Error reporting *cannot* be switched off; it can only be limited to a max amount
+        // of errors of varying severity.
+        //
+        repeated  AnnotationMessage     Problem                     = 6 ;  
+        
+        
+        // Context sensitive Help that can be provided by Transformers and other Executables,
+        // but only as requested.
+        //
+        repeated  AnnotationMessage     HelpTip                     = 7 ;  
+        
+        
+    }
+    
+    
+    
+    
+    
+    
+    // AnnotationMessage 
+    // stores the actual messages, along with Symbol(s) that reference
+    // helpful locations in the Quest and other info that either helps filtering Messages
+    // or documenting their context.
+    //  
+    message AnnotationMessage {
+    
+    
+        optional  int64                                 Importance              = 1 ; 
+            // replaces: ProblemSeverity as graded on  Problem_Severity_Scale_Enum;
+            //           The same scale is still used (only cast into an int) to 
+            //           classify Problems from light warning to fatal error.
+            //           Support automatic searching for most severe errors.
+            // other annotation types can be sorted according to Importance too,
+            // but do not have to be. 
+
+
+        optional  Verbosity_Scale_Global_Enum           Verbosity               = 2 ; 
+            // Classify such that is will only get shown, if verbosity level exceeds this number.
+
+        
+        optional  int64                                 Reporter_ID             = 3 ; 
+            // Identify the type of binary that generated the message (irrespective of version)
+            // ( Parser, TransformerA, TransformerB, ... WorkerX, WorkerY, Coordinator).
+            // Requires a globally unique list of Executables, which might be good to have anyway.
+            // Make a quest-wide vector that keeps all Reporter/Executable Info in a message containing  
+            //      - Evolvix_Executable_Type_Enum compiled in code
+            //      - Evolvix_Executable_Name      compiled into code, 
+            //      - Evolvix_Executable_Version   compiled version number
+            //      - Compile date etc...
+            // and whatever else might be useful to report on the binary... (e.g. checksums etc??)
+        
+            
+        optional  int64                                 Executed_Function_ID    = 4 ; 
+            // Each Reporter has a unique list of IDs for functions that report Messages.
+            // Whenever a Message is generated, this ID is passed on to make the source easy to trace.
+            // If no such ID is available, this is set to NotReported or similar. 
+        
+        
+        repeated  string                                Stack_Entry             = 5 ; 
+            // Is there a stack that could help understand the problem? 
+            // Report as many of the last function calls as requested 
+            // at this verbosity level, else leave empty.
+        
+        
+        optional  double                                Timestamp               = 6 ; 
+            // use the Boost time functions to get precise measurements of timing events, if requested. 
+            // By default, times are not reported; in a global computing context these might be helpful.
+        
+
+        // The following repeated elements go in pairs, such that both have the same index: 
+        repeated  int64                                 Message_ID      = 7 ; // 
+        repeated  string                                Message         = 8 ; // Main message goes here.
+            // Purpose for allowing multiple messages: 
+            // To support cases, where a message is best reported in several bits.
+            // 
+            // The Message_ID is an int64 from a list that is specific to any combination of
+            //      - Message_Type_Enum  (Parse, Transform, Debug, Problem)
+            //      - Executed_Function_ID and 
+            //      - Reporter_ID
+            // Thus developers only need to be unique within their Function_ID for each Message Type. 
+            //
+            // The Message content depends on the Message types as specified above.
+
+
+
+        repeated  SourceFileLocation                QuestSourceLocation         = 9 ; 
+            // Highlight all Parse positions in the source files that might be related to the messages.
+            // These could be the start positions only or also a range from start to end.
+            // QuestSourceLocation contains only exactly one element for Messages of Type Source_Code_Parsed.
+
+        repeated  int64                             RelatedSymbol_ID            = 10;
+            // Each message can be associated with none, one or more Symbols (as stored in the central SymbolRegistry):
+            //   - no symbol:    Low level elements like strings that only need source code locations
+            //                   and do not have/need an independent symbol representing them.
+            //   - one symbol:   If a clearly identified symbol exists, store it here, including FinalID if available.
+            //                   This makes it easy to facilitate access of the context of that message.
+            //   - many symbols: Some transformations or errors relate to multiple symbols. 
+            //                   Have the option to store them to facilitate access.
+            // Warning: If a transformer rewrites the SymbolRegistry, then all RelatedSymbol_IDs need to be adjusted.
+
+    }
+    
+
+// Uniquely identify any location in the sources of a Quest.
+//
+message SourceFileLocation {  
+    optional int64      File_ID             = 1;    //   ID in Quest wide central registry of all parsed files
+    
+    optional int64      StartLineNumber     = 2;    //   Usually only report the Start
+    optional int64      StartPosition       = 3;    //   Position in Line
+    
+    optional int64      StopLineNumber      = 4;    //   If helpful/possible report a whole range,
+    optional int64      StopPosition        = 5;    //   else just leave at default = 0.
+}
+
+
+
+    
+    
+    
+    
+/*    
+// The AnnotationMessages above allow to reduce the basic Evolvix data structures substantially. Here is an example for strings:
+
+OLD:
+message String_Source {
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+}
+
+NEW:
+message String_Source {
+
+    optional int64          AnnotationContext_ID    = 1 ;    
+        // Only one such context per basic element for reporting multiple AnnotationMessages like 
+        // SourceFileLocation, TransformationEventInfo, Problems, etc...
+        
+    optional string         Value                   = 2 ;    
+        // Only store values valid for the Workflow state that quest file is in. 
+        // The transformation history is stored in AnnotationMessages.
+        // When transforming messages from last to next, a Transformer will have 2 Quests open:
+        //   - Quest_Last_to_read_from: stores current Value for the *last* Workflow status of the quest
+        //   - Quest_Next_to_write_to:  stores current Value for the *next* Workflow status of the quest
+}
+
+
+*/
+
+
+
+

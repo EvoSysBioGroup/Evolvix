@@ -1,0 +1,133 @@
+///////
+/////// TODO add proper documentation...
+
+
+/// 
+///  @file  Evolvix_Protobuf_Enum_Action_Does_Transform___Part_Role_Types.proto 
+///  
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///  as described at http://evolvix.org/intro/legal
+/// 
+///  The license chosen for this file is the BSD-3-Clause 
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///  
+///  Copyright (c) 2013  Authors and contributors as listed in the corresponding 
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification, 
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice, 
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice, 
+///     this list of conditions and the following disclaimer in the documentation 
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor 
+///     the names of other contributors to the project may be used to endorse or promote 
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+///  @todo      none
+///  @bug       none
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     Enum of all types of Roles that Parts can generally play in Actions that Transform population counts
+///  @details   none
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation (EIR)
+//  Version of this datastructure:  Protobuff_EIR_Version_1
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces   /////////////////////////////////////////////////  
+//
+//  The following line determines the namespace.  
+//  The design version numbers are kept in the namespaces to shield the rest of
+//  Evolvix as much as possible from major changes in the EIR.  
+//  This allows having two EIRs open at the same time, where some functionality is still 
+//  working through the old one and some has already been tested in the new one. 
+//
+//  Usage: 
+//  Do not use the full long namespaces in the code, other than to define a namespace alias
+//  at the beginning of each file that uses this namespace:
+//     namespace EIR = Evolvix::Internal_Representation_Version_1::Protobuff_EIR_Version_1 ;
+//
+package Evolvix.Internal_Representation_Version_1.Protobuff_EIR_Version_1 ;
+
+
+//////////////////////////  Import of other Protobuf defs used in this file ////////////// 
+//
+//  No imports needed as all messages defined here are independent.
+//  
+
+
+
+//////////////////////////  Protocol Buffer Message Definitions  ///////////////////////// 
+
+
+
+
+
+// Complete list of all possible most general Types of Roles that Parts (or Groups) could possibly play in Actions that do transform Part populations.
+//
+enum Action_Does_Transform___Part_Role_Types_Enum {             
+           
+        NotDefined              =  0 ;      // This is the default condition: nothing defined yet.
+        Invalid                 =  1 ;      // Definition attempted, but entry could not be found (typo or version incompatibility)
+        Unknown                 =  2 ;      // Defined to be unknown at this point
+        Ambiguous               =  3 ;      // Ambiguity exists and prevents choosing an entry
+        NotNeeded               =  4 ;      // The absence of a Field specification is by design
+        
+        xxxx_Separator_End_Status_Elements_xxxx   =  5 ;   // Defined separator for constructing partial enum loops.
+                
+        
+        // List of all Roles that Parts (or Groups) could possibly play in Actions that do transform Part populations.
+            
+        Consumed                =  10 ;     // Part is Consumed by the Action, contributes to the propensity of the Action occurring (and hence necessarily stimulating).
+        ConsumedPassive         =  11 ;     // Part is Consumed by the Action, but does NOT contribute to the propensity of the Action occurring (hence 'passive').
+        Modifying               =  12 ;     // Part is Modifying the propensity of the Action occurring, but it is not clear whether this is an increase or decrease.
+        Inhibiting              =  13 ;     // Part is Inhibiting  (decreasing) the propensity of the Action occurring (asserted by user; can be checked by looking at equations).
+        Stimulating             =  14 ;     // Part is Stimulating (increasing) the propensity of the Action occurring (asserted by user; can be checked by looking at equations).
+        Produced                =  15 ;     // Part is Produced (no direct impact on the propensity of the Action occurring, at least before it occurs).
+        ProducedActive          =  16 ;     // Part is Produced AND its (preexisting) Amount enters into the calculation of the propensity of the Action occurring *before* it occurs.
+        
+
+
+        
+        // Do not introduce a First/Last enum for iterating over enums!
+        // This breaks Protocol Buffer file backwards compatibility for all existing files.
+        // Instead use the Protocol Buffer inspection methods that provide methods for 
+        // iterating over enums. Since these methods can expose the enum item names,
+        // take care to choose names that are free from prefix postfix clutter.
+        // For more details see
+        // https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.descriptor#EnumDescriptor
+}
+
+
+
+
+
+
+

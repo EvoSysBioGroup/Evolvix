@@ -33,10 +33,10 @@ cd "${ROOT_DIR}/Results/Most_Recent/Raw_Time_Series"
 echo -e "Running Evolvix...\n"
 
 # To run via build script install
-# ${WORKER_PATH}/Worker_SSA_SDM "../Quest/${FILE_NAME}"
+${WORKER_PATH}/Worker_SSA_SDM "../Quest/${FILE_NAME}"
 
 # To run in local dir
-${ROOT_DIR}/Worker_SSA_SDM "../Quest/${FILE_NAME}"
+#${ROOT_DIR}/Worker_SSA_SDM "../Quest/${FILE_NAME}"
 
 cd $ROOT_DIR
 

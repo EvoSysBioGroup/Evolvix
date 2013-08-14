@@ -1,0 +1,159 @@
+///////
+/////// TODO add proper documentation...
+
+
+/// 
+///  @file  Evolvix_Protobuf_Enum_Symbol_Classification.proto 
+///  
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///  as described at http://evolvix.org/intro/legal
+/// 
+///  The license chosen for this file is the BSD-3-Clause 
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///  
+///  Copyright (c) 2013  Authors and contributors as listed in the corresponding 
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification, 
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice, 
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice, 
+///     this list of conditions and the following disclaimer in the documentation 
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor 
+///     the names of other contributors to the project may be used to endorse or promote 
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+///  @todo      none
+///  @bug       none
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     Enum of all broad classifications that are important for Symbols
+///  @details   none
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation (EIR)
+//  Version of this datastructure:  Protobuff_EIR_Version_1
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces   /////////////////////////////////////////////////  
+//
+//  The following line determines the namespace.  
+//  The design version numbers are kept in the namespaces to shield the rest of
+//  Evolvix as much as possible from major changes in the EIR.  
+//  This allows having two EIRs open at the same time, where some functionality is still 
+//  working through the old one and some has already been tested in the new one. 
+//
+//  Usage: 
+//  Do not use the full long namespaces in the code, other than to define a namespace alias
+//  at the beginning of each file that uses this namespace:
+//     namespace EIR = Evolvix::Internal_Representation_Version_1::Protobuff_EIR_Version_1 ;
+//
+package Evolvix.Internal_Representation_Version_1.Protobuff_EIR_Version_1 ;
+
+
+//////////////////////////  Import of other Protobuf defs used in this file ////////////// 
+//
+//  No imports needed as all messages defined here are independent.
+//  
+
+
+
+//////////////////////////  Protocol Buffer Message Definitions  ///////////////////////// 
+
+
+
+
+
+// List of all broad classifications that are important for Symbols. These help Symbols select the appropriate behavior.
+//
+enum Symbol_Classification_Enum {  
+           
+           
+        NotDefined              =  0 ;      // This is the default condition: nothing defined yet.
+        Invalid                 =  1 ;      // Definition attempted, but entry could not be found (typo or version incompatibility)
+        Unknown                 =  2 ;      // Defined to be unknown at this point
+        Ambiguous               =  3 ;      // Ambiguity exists and prevents choosing an entry
+        NotNeeded               =  4 ;      // The absence of a Field specification is by design
+        
+    xxxx_Separator_End_Status_Elements_xxxx   =  5 ;   // Defined separator for constructing partial enum loops.
+        
+                
+        Namespace_Root_Global               = 10 ; // This is the global Evolvix parsing root
+        Namespace_Root_Unlinked             = 11 ; // If Namespaces aliases are used, but not yet defined, they create unlinked namespaces that must be linked later by a transformer.
+        
+        File_Preprocessor_Reference         = 12  ; // The preprocessor should import the file here as is, without any adjustments.
+        File_NamespaceImport_Reference      = 13  ; // The preprocessor should import the top namespace of the file into the current namespace. 
+        
+        
+    xxxx_Separator_Item_Elements_xxxx   = 20 ;   // Defined separator for constructing partial enum loops.
+        
+        Item_Copy_DefinedHere               = 21  ; // Items are never stored in Items, but always referenced; remember here that this was an original.
+        Item_Copy_DefinedElsewhere          = 22  ; // Remember that this was a copy from an original defined elsewhere.
+        Item_Reference                      = 23  ; // Make that Item appear in this Namespace (but keep lower level definitions encapsulated) without being copied.
+        
+        
+        Item_NamespaceImport_Reference      = 24  ; // Import as Reference into this Namespace everything defined in that Item
+        Item_NamespaceImport_Copy           = 25  ; // Import as Copy into this Namespace everything defined in that Item
+        
+    xxxx_Separator_Field_Elements_xxxx  = 30 ;   // Defined separator for constructing partial enum loops.
+        
+        // Field_Copy_DefinedHere                   // not needed, as all Fields are always stored inside Items 
+        Field_Copy_DefinedElsewhere         = 31  ; // Copy from an original defined elsewhere.
+        Field_Reference                     = 32  ; // Make that remote Field appear in this Namespace without copying it.
+        
+        Field_NamespaceImport_Reference     = 33  ; // Import as Reference into this Namespace everything defined in that Field
+        Field_NamespaceImport_Copy          = 34  ; // Import as Copy into this Namespace everything defined in that Field
+        
+    
+    
+    
+            
+        
+        
+        // Item_Without_Namespace             // Not needed, same info: quick check if Child_Symbol_ID has >0 repeats.
+        // Field_Without_Namespace            // Not needed, same info: quick check if Child_Symbol_ID has >0 repeats.
+        
+
+
+
+        // Do not introduce a First/Last enum for iterating over enums!
+        // This breaks Protocol Buffer file backwards compatibility for all existing files.
+        // Instead use the Protocol Buffer inspection methods that provide methods for 
+        // iterating over enums. Since these methods can expose the enum item names,
+        // take care to choose names that are free from prefix postfix clutter.
+        // For more details see
+        // https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.descriptor#EnumDescriptor
+}
+
+
+
+
+
+
+

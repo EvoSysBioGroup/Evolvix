@@ -1,0 +1,380 @@
+///////
+/////// TODO add proper documentation...
+
+
+/// 
+///  @file  Evolvix_Protobuf_Enum_FieldCategories.proto
+///  
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///  as described at http://evolvix.org/intro/legal
+/// 
+///  The license chosen for this file is the BSD-3-Clause 
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///  
+///  Copyright (c) 2013  Authors and contributors as listed in the corresponding 
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification, 
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice, 
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice, 
+///     this list of conditions and the following disclaimer in the documentation 
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor 
+///     the names of other contributors to the project may be used to endorse or promote 
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+///  @todo      none
+///  @bug       none
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     Enum of all Evolvix Fields that can be in Sections of Categories.  
+///  @details   Includes Category specific and general Fields
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation (EIR)
+//  Version of this datastructure:  Protobuff_EIR_Version_1
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces   /////////////////////////////////////////////////  
+//
+//  The following line determines the namespace.  
+//  The design version numbers are kept in the namespaces to shield the rest of
+//  Evolvix as much as possible from major changes in the EIR.  
+//  This allows having two EIRs open at the same time, where some functionality is still 
+//  working through the old one and some has already been tested in the new one. 
+//
+//  Usage: 
+//  Do not use the full long namespaces in the code, other than to define a namespace alias
+//  at the beginning of each file that uses this namespace:
+//     namespace EIR = Evolvix::Internal_Representation_Version_1::Protobuff_EIR_Version_1 ;
+//
+package Evolvix.Internal_Representation_Version_1.Protobuff_EIR_Version_1 ;
+
+
+//////////////////////////  Import of other Protobuf defs used in this file ////////////// 
+//
+//  No imports needed as all messages defined here are independent.
+//  
+
+
+
+//////////////////////////  Protocol Buffer Message Definitions  ///////////////////////// 
+
+
+/// Warning: Do not rely on the number identifiers below. 
+///          Even for label that are stable, the numbers may be not.
+
+
+// Hardcoded complete list of all existing built-in Fields that can possibly be in any Section of any Category.
+// These fields still combine data structures for "_Source" (= parsing and processing related data) 
+// and for "_Core" (= needed at computation time). Stripping out data that is not needed by workers happens at a lower level.
+//
+enum FieldCategory_Enum {             
+           
+        NotDefined              =  0 ;      // This is the default condition: nothing defined yet.
+        Invalid                 =  1 ;      // Definition attempted, but entry could not be found (typo or version incompatibility)
+        Unknown                 =  2 ;      // Defined to be unknown at this point
+        Ambiguous               =  3 ;      // Ambiguity exists and prevents choosing an entry
+        NotNeeded               =  4 ;      // The absence of a Field specification is by design
+        
+    xxxx_Separator_End_Status_Elements_xxxx   =  5 ;   // Defined separator for constructing partial enum loops.
+        
+        
+        
+    // General Fields that can be defined for all Categories, most of which can be in any Section
+            
+        Identity                =  10 ;     // Special field that is only defined in "Symbol" and contains all identity related info from the "Is" Section.
+        Info                    =  11 ;     // Info blocks can be a normal field, only that no data for simulations is stored.
+        
+        // Specific feedback on simulation errors that could be 
+        //  - Quest wide           (Store in Quest)
+        //  - Item specific        (Store in Is Section)
+        //  - Section specific     (Store in Section)
+        Errors_Definition       =  12 ;     // All errors (=fatal) found before Analysis (Analysis does not make sense)
+        Warnings_Definition     =  13 ;     // All warnings        found before Analysis (Analysis may be misleading)
+        Errors_Analysis         =  14 ;     // All errors (=fatal) found during Analysis (Could not compute or result is wrong)
+        Warnings_Analysis       =  15 ;     // All warnings        found during Analysis (Challenges while computing or accuracy of results not clear)
+        Errors_PostProcessing   =  16 ;     // All errors (=fatal) found while checking results (Results do not make any sense)
+        Warnings_PostProcessing =  17 ;     // All warnings        found while checking results (Highlight potential problems with results)
+
+        
+
+
+    // General SimpleDataCategory Fields ---------------------------------
+
+    xxxx_Separator_SimpleData_Fields_xxxx   =  20 ;      // Defined separator for constructing partial enum loops.
+
+
+        // Most of the following fields are quite some time away from implementation...
+
+        Bool                    =  21 ;     // All user defined bool Fields 
+        Enum                    =  22 ;     // All user defined enums Fields  
+        Int32                   =  23 ;     // All user defined signed Int32 Fields (Protobuf = sint32), more efficient than VarInt for negative numbers
+        Int64                   =  24 ;     // All user defined signed Int64 Fields (Protobuf = int64 VarInt), most efficient for small positive numbers
+        Float64                 =  25 ;     // All user defined double Fields (Protobuf = double)
+        Bytes                   =  26 ;     // Arbitrary sequence of bytes (Protobuf = bytes, mapped to string in C++).
+        String                  =  27 ;     // Any string (Protobuf = string, must always contain UTF-8 encoded or 7-bit ASCII text)
+        Identifier              =  28 ;     // String guaranteed to meet Evolvix Identifier criteria 
+        
+
+
+    // General Algorithm and Equation Fields -----------------------------
+
+    xxxx_Separator_Code_Fields_xxxx   = 30  ;    // Defined separator for constructing partial enum loops.
+        
+        // All following fields are quite some time away from implementation...
+
+        Algorithm               = 31  ;     // Sequentially executed code that can have side effects. 
+        Function                = 32  ;     // Same as Algorithm, but with an enforced guarantee that there are no side effects.
+        Expression              = 33  ;     // Mathematical MuParser expression for quick computation before or during simulation.
+        Equation                = 34  ;     // Symbolic Math equation in a format that can be transformed algebraically for more efficient computation.
+        Connector               = 35  ;     // Building block needed for compiling Differential Algebraic Equations in Part-based models.
+
+
+    // General Fields for inclusion of other Items -----------------------
+    
+    xxxx_Separator_Reference_Fields_xxxx  = 40  ; // Defined separator for constructing partial enum loops.
+
+        // Most of the following fields are quite some time away from implementation...
+
+        File_Preprocessor_Reference         = 41  ; // The preprocessor should import the file here as is, without any adjustments.
+        File_NamespaceImport_Reference      = 42  ; // The preprocessor should import the top namespace of the file into the current namespace. 
+        
+        Item_Copy_DefinedHere               = 43  ; // Items are never stored in Items, but always referenced; remember here that this was an original.
+        Item_Copy_DefinedElsewhere          = 44  ; // Copy from an original defined elsewhere.
+        Item_Reference                      = 45  ; // Make that Item appear in this Namespace (but keep lower level definitions encapsulated) without being copied.
+        Item_NamespaceImport_Reference      = 46  ; // Import as Reference into this Namespace everything defined in that Item
+        Item_NamespaceImport_Copy           = 47  ; // Import as Copy into this Namespace everything defined in that Item
+        
+        // Field_Copy_DefinedHere                   // not needed, as all Fields are always stored inside Items 
+        Field_Copy_DefinedElsewhere         = 48  ; // Copy from an original defined elsewhere.
+        Field_Reference                     = 49  ; // Make that remote Field appear in this Namespace without copying it.
+        Field_NamespaceImport_Reference     = 50  ; // Import as Reference into this Namespace everything defined in that Field
+        Field_NamespaceImport_Copy          = 51  ; // Import as Copy into this Namespace everything defined in that Field
+
+
+
+    // Special Field Categories ------------------------------------------
+
+
+    // Special Fields for inclusion into specific Categories ------------- 
+
+    xxxx_Separator_Special_Fields_xxxx              = 100 ; // Defined separator for constructing partial enum loops.
+
+
+
+    // Special Fields for inclusion into Parts --------------------------- 
+
+    xxxx_Separator_Special_Part_Fields_xxxx         = 110 ; // Defined separator for constructing partial enum loops.
+
+
+            Part_Has_Population   // all counts, accuracies etc, but not actions
+
+
+            Part_Does_Actions  // all action engagement
+            Equations ... result from all this...==> Why not integrate it all under Part_Population
+            
+            Part_Initializes_Population___Accuracy
+            Part_Knows_Equation___Change_over_Time => Autocompiled... (unless user wants to specify...)
+        
+        
+
+        Part_Has_Population_Amount                      = 111 ;    
+                // This Item of Category Part _Has_ a Population; Amount is total number of Parts of this Item. 
+                // Evolvix code assumes that this Field "Population_Amount" is always in the Has Section.
+                
+        Part_Has_Population_Amount_With_SubTypes        = 112 ;    
+                // Adds up each Populaton_Amount for all (arbitrarily nested) SubTypes of this Item; 
+                // Evolvix code assumes that this Field "Population_Amount_With_SubTypes" is always in the Has Section.
+                // The adding up can be switched on and off using a flag in this field, individually for each Part.
+                
+        Part_Population_Amount_Reference                = 113 ; 
+                // Automatically updated reference to Part_Has_Population_Amount OR Part_Has_Population_Amount_With_SubTypes.
+                // Automatically switches on the adding of SubTypes, if requested.
+                
+        Part_Participates_in_Action_PoissonProcess                    = 114 ; // _Action_  Specify Action, 'Stoichiometry' (2x) and type of interaction (
+
+Part_Amount_Change_Rate_CausedBy_Action
+
+Part_Amount_Change_Rate_CausedBy_Action
+
+Field_Part_Population
+
+        
+        ActionParticipation    
+// repeated Evolvix::IntRep::Proto_General??::Field_ActionParticipation?? ActionParticipation = 51 /
+        
+
+Part_Population
+Initial count, allowable solvers and error tolerances for
+
+
+Action_Participation_Source
+Has ActionName, Stoichiometry and Interaction type, like in
+Bio-PEPA. If Part is array, all elements have same particip..
+
+
+Part_Population_Source
+Initial count, allowable solvers and error
+
+
+Action_Participation
+Has ActionName, Stoichiometry and Interaction type, like in
+Bio-PEPA. If Part is array, all elements have same particip
+
+Part_Amount_Change_Size_Static
+Part_Amount_for_Propensity_Static
+
+
+// repeated Evolvix::IntRep::Proto_General::Field_PartTransformation PartTransformation = 50 // Basic block of any change in part counts.
+
+
+        Event_AmountChange              = 21  ;		// Stoichiometry equivalent if that ever needs to be dynamic...
+
+        
+        Part_Population_Amount_Transformation_by_Action              = 21  ;		// Basic building block of Actions…
+        
+        
+message Part_Does_Section_Fields {  
+    optional Field_Part_Population              Population              = 1;    //
+    
+    // Future:  If ever we need any action participation independent form population Amount changes...
+    //          Consider bundeling them with whatever the property is that is being affected (e.g. molecular states, mutation Amounts,... vs part Amounts)    
+    // TODO     repeated Field_Part_Action_Participation    Action_Participation    = 2;    
+
+
+
+
+        
+
+    // Special Fields for inclusion into Actions --------------------------- 
+
+    xxxx_Separator_Special_Action_Fields_xxxx       = 120 ; // Defined separator for constructing partial enum loops.
+        
+        
+        Action_Does_Transform_PartTransformation_ExponentialWaitingTime
+        Field_Action_PartTransformation_ExponentialWaitingTime
+        
+      Action_Event_Part_Affected  
+        
+                // Some of these details are filled in while parsing all events contained in Action.Does.Transform {}
+                
+                // Purpose: provide reference to part ID and for size and sign of change (stoichimetry) + 
+                // type of change (sign) + timing of the event relative to time at which the action occurs.
+
+
+ message Action_Is_Section_Fields {  
+    // redesign these later
+    optional bool                               Action_Is_Reversible    = 1;    //  need to rewrite later
+}
+
+   message Action_Part_Modifying {
+    
+        // Some of these details are filled in while parsing  events contained in Action.Does.Transform {}
+        
+        
+     Action_Rate_Equation_Input {
+    
+        optional String_Source                  Type_Source         = 1;    //  Type    of the Rate input parameter known to the Action
+        optional String_Source                  Content_Source      = 2;    //  Content of the Rate input parameter known to the Action
+                                                                            //  If empty in Action def, search namespace for definition of input.
+    }   
+    // the following details are only valid for actions in Continuous Time Markov Chains
+    // which means they are characterized by exponential waiting times between instances 
+    // at which this action occurs. Other types of actions require different fields to store data.
+    // The information is stored twice in case Forward and Backward reactions are specified in Evolvix.    
+    optional Field_Action_PartTransformation_ExponentialWaitingTime           PartTransformation_ExponentialWaitingTime_Forward       = 1;    //  
+    optional Field_Action_PartTransformation_ExponentialWaitingTime           PartTransformation_ExponentialWaitingTime_Backward      = 2;    //  
+        
+        
+        
+        
+        
+        
+        
+        
+    // Special Fields for inclusion into Rates --------------------------- 
+
+    xxxx_Separator_Special_Rate_Fields_xxxx         = 130 ; // Defined separator for constructing partial enum loops.
+
+        Rate_Does___Equation_PoissonProcess                    = 132 ; // Only for Actions with Exponential WaitingTimes between occurrences. User-defined or automatically compiled MassAction. Known by transformers...
+        // other Rate Equations will follow...
+
+        optional Field_Rate_Equation_ExponentialWaitingTime   Equation_ExponentialWaitingTime   = 1;  //
+
+
+
+
+
+
+
+
+
+
+
+    // Special Fields for inclusion into TimeSeries ---------------------- 
+
+    xxxx_Separator_Special_TimeSeries_Fields_xxxx   = 140 ; // Defined separator for constructing partial enum loops.
+
+        
+        
+        
+        //  needs slicing up: start stop times go under times,
+        // other stuff maybe generic too or belong in different fields...
+        TimeSeries_Amount_Configuration                 = 141 ; // All details needed to configure the TimeSeries Manager for filtering Amount and Flux observations.
+
+
+
+
+
+
+
+
+
+
+
+    // Special Fields for inclusion into Simulations ---------------------- 
+
+    xxxx_Separator_Special_Simulation_Fields_xxxx           = 150  ;  // Defined separator for constructing partial enum loops.
+        
+
+        Simulation_Does___Repeat_Single_Run_Count     // Give a warning when requested for deterministic Analyzers. 
+
+        Simulation_Terminates___Time_Final       // Final hard stop for simulation is specified in the _Terminates_ Section
+        
+        Simulation_Initializes___Time_Start       // Starting time for simulation if not zero is specified in the _Initializes_ Section
+
+
+        Simulation_Initializes___SubCategory_SSA_SDM        // Configuration for the SSA_SDM Analyzer
+        
+        Simulation_Initializes___SubCategory_DAE_IDAS_dense     // Configuration for the DAE_IDAS_dense Analyzer
+
+
+
+
