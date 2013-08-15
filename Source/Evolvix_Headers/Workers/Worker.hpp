@@ -51,10 +51,15 @@
 #include <boost/log/trivial.hpp>
 #include <boost/log/expressions.hpp>
 #include <boost/log/sinks/text_file_backend.hpp>
+#include <boost/log/sinks/text_ostream_backend.hpp>
 #include <boost/log/utility/setup/file.hpp>
 #include <boost/log/utility/setup/common_attributes.hpp>
 #include <boost/log/sources/severity_logger.hpp>
 #include <boost/log/sources/record_ostream.hpp>
+#include <boost/log/utility/empty_deleter.hpp>
+
+namespace Sinks = boost::log::sinks;
+namespace Logging = boost::log;
 
 namespace Evolvix {
     class Worker {
@@ -67,12 +72,28 @@ namespace Evolvix {
         /// \todo Change when Internal_Rep class exists.
         void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
     
-    public: 
         void Initialize_Logging() {
-            boost::log::add_file_log("myLog.log");
-            boost::log::core::get()->set_filter
+            Initialize_StdOut_Sink();
+            Initialize_ProblemsFile_Sink();
+        }
+    private:
+        void Initialize_StdOut_Sink() {
+            boost::shared_ptr<Sinks::text_ostream_backend> Backend =
+            boost::make_shared<Sinks::text_ostream_backend>();
+            
+            boost::shared_ptr<std::ostream> ostream_ptr(&std::clog, Logging::empty_deleter());
+            Backend->add_stream(ostream_ptr);
+            Backend->auto_flush(true);
+            
+            typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_t;
+            Logging::core::get()->add_sink(boost::make_shared<Sink_t>(Backend));
+        }
+        
+        void Initialize_ProblemsFile_Sink() {
+            Logging::add_file_log("myLog.log");
+            Logging::core::get()->set_filter
             (
-             boost::log::trivial::severity >= boost::log::trivial::info
+             Logging::trivial::severity >= Logging::trivial::info
             );
         }
     };
