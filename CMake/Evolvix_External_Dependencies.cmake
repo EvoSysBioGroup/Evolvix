@@ -151,9 +151,12 @@ function(Set_Up_External_Project_gmock)
     if(NOT GMOCK_TARGET_EXISTS)
     
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GMOCK_DIR}")
-                
+        
+        set(gmock_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_GMOCK_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
+        set(gmock_CONFIGURE_COMMAND ${gmock_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++" "CPPFLAGS=-DGTEST_USE_OWN_TR1_TUPLE")
         externalproject_add(gmock
             SOURCE_DIR "${EVOLVIX_SOURCE_GMOCK_DIR}"
+            CONFIGURE_COMMAND ${gmock_CONFIGURE_COMMAND}
             BINARY_DIR "${EVOLVIX_BUILD_GMOCK_DIR}"
             INSTALL_COMMAND ""
             LOG_BUILD 1    
@@ -196,8 +199,12 @@ function(Set_Up_External_Project_gtest)
 
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GTEST_DIR}")
         
+        set(gtest_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_GTEST_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
+        set(gtest_CONFIGURE_COMMAND ${gtest_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++" "CPPFLAGS=-DGTEST_USE_OWN_TR1_TUPLE")
+        
         ExternalProject_Add(gtest
             SOURCE_DIR "${EVOLVIX_SOURCE_GTEST_DIR}"
+            CONFIGURE_COMMAND ${gtest_CONFIGURE_COMMAND}
             BINARY_DIR "${EVOLVIX_BUILD_GTEST_DIR}"
             LOG_BUILD 1    
             INSTALL_COMMAND ""
