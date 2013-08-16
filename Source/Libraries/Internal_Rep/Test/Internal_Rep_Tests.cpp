@@ -38,7 +38,6 @@
 ///  @brief     none
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
-#include "Evolvix_Protobuf_Full.pb.h"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;

@@ -15,7 +15,6 @@
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Types.hpp"
 
 
 namespace Evolvix {

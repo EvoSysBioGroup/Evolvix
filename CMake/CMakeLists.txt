@@ -33,80 +33,96 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-
-# Set the project name.
-# This should be set prior to including the evolvix_config_file
-PROJECT(Evolvix)
-SET(APPLICATION_NAME ${PROJECT_NAME})
-
-INCLUDE(CTest)
-#INCLUDE(CMakeParseArguments)
-
-# Now bring in all the global project variables
+# Bring in all the global project variables
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
 # The full project root path will be handled in the following file.
-INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
-INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_Utilities.cmake")
-INCLUDE("${CMAKE_SOURCE_DIR}/Evolvix_External_Dependencies.cmake")
+include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
+include(Evolvix_Utilities)
 
-# Set up all the external projects
-Set_Up_External_Project_gmock()
-
-FIND_PACKAGE(Protobuf REQUIRED)
-FIND_PACKAGE(Boost COMPONENTS Filesystem System REQUIRED)
-FIND_PACKAGE(muParser REQUIRED)
-#FIND_PACKAGE(gtest    REQUIRED)
-#FIND_PACKAGE(gmock    REQUIRED)
-#FIND_PACKAGE(Sundials REQUIRED)
+include(CMakeDependentOption)
+include(CMakeParseArguments)
 
 
-# Include the most commonly used header directories
-include_directories("${EVOLVIX_SOURCE_DIR}")
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include/google")
-include_directories("${EVOLVIX_BUILD_INTREP_DIR}/Protobuf") # ToDo : This should be removed and hidden behind the internal representation
+# Check for consistency and sanity with command line parameters and prep for next steps.
+Process_Command_Line_Args()
+
+# Not all external dependencies are included in the Evolvix repository.
+# Find the necessary external dependencies
+Find_System_Installed_External_Dependencies()
+
+# Process any of the build-independent functions requested on the command line
+# This includes cleaning and producing documentation
+Process_Build_Independent_Command_Line_Args()
+
+# There are valid conditions where we want to exit before actually producing generator files.  Test for that before continuing.
+if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
+    
+    # Set the project name.
+    project(Evolvix)
+    set(APPLICATION_NAME ${PROJECT_NAME})
+    
+    include(CTest)
+    include(Evolvix_External_Dependencies)
+    
+    # Include the most commonly used header directories
+    # ToDo : This should be removed. Evolvix headers should be moved to build
+    include_directories("${EVOLVIX_SOURCE_DIR}")
+    
+    
+    # Set up all the external projects included in the Evolvix repository
+    Build_All_Evolvix_External_Dependencies()
+    
+    #######################
+    ##
+    #  Add Evolvix shared libraries to the build system
+    ##
+    
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
+    add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
+    add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}"            "${EVOLVIX_BUILD_PARSER_DIR}/lib")
+    
+    
+    #######################
+    ##
+    #  Add executables of the Evolvix project to the build system
+    ##
+    
+    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	"${EVOLVIX_BUILD_WORKERS_DIR}")
+    add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}"   	"${EVOLVIX_BUILD_COORDINATOR_DIR}")
+    
+
+    #######################
+    ##
+    #  Add additional targets
+    ##
+    
+    Add_Evolvix_Clean_CMake_Target()
+    Add_Evolvix_Clean_All_Target()
 
 
-#######################
-##
-#  Add shared libraries
-##
-
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
-add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}/Source"     "${EVOLVIX_BUILD_PARSER_DIR}/lib")
-add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
-
-
-#######################
-##
-#  Add Executables
-##
-
-add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"     "${EVOLVIX_BUILD_WORKERS_DIR}")
-add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}/Source" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
-
-
-#######################
-##
-#  Add test executables
-##
-
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Test" )
-
-#add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
-
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 
-    "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
-
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
-    "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
-
-add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
-    "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
-
-
-
+    #######################
+    ##
+    #  Add test executables unless directed not to by the user
+    ##
+    
+    if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
+    
+        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
+        #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Test" )
+        
+        #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
+        
+        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 
+            "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
+        
+        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
+            "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
+        
+        add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
+    
+    endif()
+endif()
 
 
 

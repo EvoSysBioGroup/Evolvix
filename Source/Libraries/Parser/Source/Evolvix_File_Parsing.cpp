@@ -39,12 +39,8 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-//
-#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
-
 #include    <iostream>
-#include    "Evolvix_Language_Definition_ANTLRLexer.hpp"
-#include    "Evolvix_Language_Definition_ANTLRParser.hpp"
+#include    "Evolvix_Headers/Parser.hpp"
 #include    "boost/filesystem.hpp"
 
 

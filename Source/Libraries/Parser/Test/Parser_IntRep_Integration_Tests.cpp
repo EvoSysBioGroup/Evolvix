@@ -39,7 +39,7 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
+#include "Evolvix_Headers/Parser.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 #include <sstream>

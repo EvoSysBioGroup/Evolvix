@@ -163,6 +163,7 @@ double EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__RelativeToler
 }
 double EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__AbsoluteTolerance (Part_ID ID_vpar) const{
 //    return Internal_Rep_ptr->simulation(Current_Task).specific().is().details_dae_idas_dense().absolutetolerance(ID_vpar);
+    return 0.0;
 }
 Evolvix::Item_ID EIR::Interface_Output::Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal () const{
     return Internal_Rep_ptr->part_size();
@@ -331,11 +332,13 @@ bool EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__Exists( Action_ID 
      return true;
 }
 Evolvix::Part_ID EIR::Interface_Output::Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID Action_ID_vpar) const{
-    
+    return 0.0;
 }
+
 bool EIR::Interface_Output::Get_EIR__Action__Affects_Part__Exists(Action_ID Action_ID_vpar) const{
      return true;
 }
+
 double EIR::Interface_Output::Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID Action_ID_vpar, Part_ID Part_ID_vpar) const{
     std::vector<double> All_Amount_Changes;
     

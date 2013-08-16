@@ -149,12 +149,11 @@ tokens
 //////
 
 
-#include "Evolvix_Language_Definition_ANTLRLexer.hpp"
+#include "Evolvix_Headers/Parser.hpp"
 
 #define IdentifierLength_DEFINED 10000
 #define ANTLR_text_size_minimum_DEFINED 0  // bytecount of actual string + null-byte  as given by  identifier.text->size
 
-#include "Evolvix_Protobuf_Full.pb.h"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EIR = Evolvix::Internal_Rep;

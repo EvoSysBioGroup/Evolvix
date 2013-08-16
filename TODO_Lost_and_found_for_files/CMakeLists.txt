@@ -1,27 +1,47 @@
-###
-### CMakeList.txt file for producing the Evolvix_InternalFormat Library
-###
-### This library ultimately parses e files, stores them in the internal protocol buffers format
-### and facilitates access from the C++ code as well as reading and writing from/to disk.
-###
+#
+#  @file  CMakeLists.txt
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 7/22/13  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#/////////////////////////////////////////////////////////////////////////////
 
-### Change log for this file.
-# Loewe 2012-07-29 CMakeList.txt file for producing Evolvix_Library
-# Loewe 2012-08-05 adjusted name of Evolvix_Parsed_Model.h
-# Loewe 2012-09-27 Completely Rewritten
-# Loewe 2012-11-15 Rewritten again to include more Evolvix datastructures
-# Kurt 2012-11-20 Removed all of the unnecessary commands, which were commented out but not removed
+if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
+    include("${CMAKE_SOURCE_DIR}/../../../../CMake/Evolvix_Global_Config.cmake")
+    include(Evolvix_External_Dependencies)
+    include(Evolvix_Utilities)
+    
+    include_directories("${EVOLVIX_SOURCE_DIR}")
+    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
+endif()
 
-cmake_minimum_required(VERSION 2.8)
-
-# Fix how CMake passes relative directories to the linker. see "cmake --help-policy CMP0015" for details.
-cmake_policy(SET CMP0015 NEW) 
-
-# Root needs to be at Top Level Evolvix folder to have all Builds be in the Build folder.
-set(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../..")
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
 
 #######
 #include all of the headers
