@@ -68,7 +68,7 @@ set(EVOLVIX_SOURCE_IDAS_DIR "${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0"         
 set(EVOLVIX_BUILD_IDAS_DIR "${EVOLVIX_BUILD_SUNDIALS_DIR}/idas"                         CACHE INTERNAL "")
 
 # gmock
-set(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.6.0"       CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0"       CACHE INTERNAL "")
 set(EVOLVIX_BUILD_GMOCK_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock"                     CACHE INTERNAL "")
 
 # gtest
@@ -147,19 +147,16 @@ endfunction()
 
 
 function(Set_Up_External_Project_gmock)
-
     if(NOT GMOCK_TARGET_EXISTS)
     
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GMOCK_DIR}")
-        
-        set(gmock_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_GMOCK_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
-        set(gmock_CONFIGURE_COMMAND ${gmock_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++" "CPPFLAGS=-DGTEST_USE_OWN_TR1_TUPLE")
+
         externalproject_add(gmock
             SOURCE_DIR "${EVOLVIX_SOURCE_GMOCK_DIR}"
-            CONFIGURE_COMMAND ${gmock_CONFIGURE_COMMAND}
             BINARY_DIR "${EVOLVIX_BUILD_GMOCK_DIR}"
-            INSTALL_COMMAND ""
+            CMAKE_ARGS "-DCMAKE_CXX_FLAGS=-std=c++11 -stdlib=libc++"
             LOG_BUILD 1    
+            INSTALL_COMMAND ""
         )
         
         # Copy the libs into the dependencies lib dir
