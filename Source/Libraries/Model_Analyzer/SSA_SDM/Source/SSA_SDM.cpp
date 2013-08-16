@@ -284,7 +284,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
     Total_Propensity += add_vpar;
     Total_Propensity -= sub_vpar;
     
-    if(AbsErrUpperBound >= MaxRelErr * Total_Propensity) {
+    if(AbsErrUpperBound > MaxRelErr * Total_Propensity) {
         //recalculate total_propensity
         Total_Propensity = 0;
         std::vector<Action>::const_iterator Action_it = Actions.begin();
