@@ -59,7 +59,6 @@
 #include <fstream>
 #include <limits>
 
-
 namespace Evolvix {
 namespace Model_Analyzer {
     

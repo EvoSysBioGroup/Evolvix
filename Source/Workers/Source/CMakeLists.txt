@@ -56,6 +56,11 @@ target_link_libraries(Worker_Lib
                       Internal_Rep_Lib
                       ${BOOST_FILESYSTEM_LIB}
                       ${BOOST_SYSTEM_LIB}
+                      ${BOOST_LOG_LIB}
+                      ${BOOST_THREAD_LIB}
+                      ${BOOST_LOG_SETUP_LIB}
+                      ${BOOST_CHRONO_LIB}
+                      ${BOOST_DATE_TIME_LIB}
 )
                       
 add_dependencies(Worker_Lib boost Internal_Rep_Lib)

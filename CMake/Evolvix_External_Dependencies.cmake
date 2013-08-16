@@ -49,7 +49,7 @@ set(EVOLVIX_HEADER_ANTLR_DIR "${EVOLVIX_SOURCE_ANTLR_DIR}/ANTLR_Cpp_Library/incl
 set(ANTLR_JAR_FILE           "${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar"    CACHE INTERNAL "")
 
 # boost 
-set(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_52_0"       CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_BOOST_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost_1_54_0"       CACHE INTERNAL "")
 set(EVOLVIX_BUILD_BOOST_DIR  "${EVOLVIX_BUILD_DEPS_DIR}/cmake/boost"                    CACHE INTERNAL "")
 
 # muparser 
@@ -68,7 +68,7 @@ set(EVOLVIX_SOURCE_IDAS_DIR "${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0"         
 set(EVOLVIX_BUILD_IDAS_DIR "${EVOLVIX_BUILD_SUNDIALS_DIR}/idas"                         CACHE INTERNAL "")
 
 # gmock
-set(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.6.0"       CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_GMOCK_DIR "${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0"       CACHE INTERNAL "")
 set(EVOLVIX_BUILD_GMOCK_DIR "${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock"                     CACHE INTERNAL "")
 
 # gtest
@@ -92,15 +92,25 @@ endfunction()
 function(Set_Up_External_Project_boost)
 
     if(NOT BOOST_TARGET_EXISTS)    
-    
-        if(WIN32 AND NOT UNIX)    
+        if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")  
             set(boost_BOOTSTRAP_COMMAND "${EVOLVIX_SOURCE_BOOST_DIR}\bootstrap.bat")
             set(boost_B2 "b2")
-
-        else()
+        
+        elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
             set(boost_BOOTSTRAP_COMMAND "./bootstrap.sh" )
-            set(boost_B2 "./b2" )
-
+            
+            #TODO add logic for switching between debug and release
+            #this line of code is not tested, so it may not work
+            set(boost_B2 ./b2 variant=debug toolset=gcc cxxflags=-std=c++11)
+        
+        elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+            set(boost_BOOTSTRAP_COMMAND "./bootstrap.sh" )
+            
+            #TODO add logic for switching between debug and release
+            set(boost_B2 ./b2 variant=debug toolset=clang cxxflags=-std=c++11\ -stdlib=libc++ linkflags=-stdlib=libc++)
+        
+        else()
+            message(FATAL "Edit this line for your compiler, so that boost's b2 executable uses the proper C++11 library")
         endif()
 
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_BOOST_DIR}")
@@ -117,10 +127,16 @@ function(Set_Up_External_Project_boost)
             LOG_BUILD 1
             LOG_INSTALL 1
         )
-        
+    
         set(BOOST_FILESYSTEM_LIB  "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_filesystem${CMAKE_STATIC_LIBRARY_SUFFIX}" CACHE INTERNAL "")
         set(BOOST_SYSTEM_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_system${CMAKE_STATIC_LIBRARY_SUFFIX}"     CACHE INTERNAL "")
-        set(BOOST_LIBS            "${BOOST_FILESYSTEM_LIB}" "${BOOST_SYSTEM_LIB}" CACHE INTERNAL "")
+        set(BOOST_LOG_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_log${CMAKE_STATIC_LIBRARY_SUFFIX}"     CACHE INTERNAL "")
+        set(BOOST_LOG_SETUP_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_log_setup${CMAKE_STATIC_LIBRARY_SUFFIX}"     CACHE INTERNAL "")
+        set(BOOST_THREAD_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_thread${CMAKE_STATIC_LIBRARY_SUFFIX}"     CACHE INTERNAL "")
+        set(BOOST_CHRONO_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_chrono${CMAKE_STATIC_LIBRARY_SUFFIX}"     CACHE INTERNAL "")
+        set(BOOST_DATE_TIME_LIB      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_date_time${CMAKE_STATIC_LIBRARY_SUFFIX}"     CACHE INTERNAL "")
+        
+        set(BOOST_LIBS            "${BOOST_FILESYSTEM_LIB}" "${BOOST_SYSTEM_LIB}" "${BOOST_LOG_LIB}" CACHE INTERNAL "")
                     
         set(BOOST_TARGET_EXISTS TRUE CACHE INTERNAL "")
         
@@ -131,16 +147,16 @@ endfunction()
 
 
 function(Set_Up_External_Project_gmock)
-
     if(NOT GMOCK_TARGET_EXISTS)
     
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GMOCK_DIR}")
-                
+
         externalproject_add(gmock
             SOURCE_DIR "${EVOLVIX_SOURCE_GMOCK_DIR}"
             BINARY_DIR "${EVOLVIX_BUILD_GMOCK_DIR}"
-            INSTALL_COMMAND ""
+            CMAKE_ARGS "-DCMAKE_CXX_FLAGS=-std=c++11 -stdlib=libc++"
             LOG_BUILD 1    
+            INSTALL_COMMAND ""
         )
         
         # Copy the libs into the dependencies lib dir
@@ -180,8 +196,12 @@ function(Set_Up_External_Project_gtest)
 
         set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GTEST_DIR}")
         
+        set(gtest_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_GTEST_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
+        set(gtest_CONFIGURE_COMMAND ${gtest_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++" "CPPFLAGS=-DGTEST_USE_OWN_TR1_TUPLE")
+        
         ExternalProject_Add(gtest
             SOURCE_DIR "${EVOLVIX_SOURCE_GTEST_DIR}"
+            CONFIGURE_COMMAND ${gtest_CONFIGURE_COMMAND}
             BINARY_DIR "${EVOLVIX_BUILD_GTEST_DIR}"
             LOG_BUILD 1    
             INSTALL_COMMAND ""
@@ -221,7 +241,13 @@ function(Set_Up_External_Project_protocol_buffers)
         if( WIN32 AND NOT UNIX )
             message(FATAL_ERROR "External Dependency install code for protocol buffers is not ready for use on Windows.")
         else()
-            set(protobuf_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_PROTOBUF_DIR}/configure --disable-shared --prefix=${EVOLVIX_BUILD_DEPS_DIR})
+            set(protobuf_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_PROTOBUF_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
+        endif()
+        
+        if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+            set(protobuf_CONFIGURE_COMMAND ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
+        else()
+            message(FATAL_ERROR "Unsupported compiler.")
         endif()
         
         ExternalProject_Add(protobuf
@@ -253,6 +279,12 @@ function(Set_Up_External_Project_muparser)
             message(FATAL_ERROR "External Dependency install code for boost is not ready for use.")
         else()
             set(muParser_CONFIGURE_COMMAND "${EVOLVIX_SOURCE_MUPARSER_DIR}/configure")
+        endif()
+        
+        if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+            set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
+        else()
+            message(FATAL_ERROR "Unsupported compiler.")
         endif()
         
         set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--prefix=${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser" "--enable-shared=no" "--enable-samples=no")

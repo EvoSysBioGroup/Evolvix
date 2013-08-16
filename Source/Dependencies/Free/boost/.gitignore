@@ -1,6 +1,5 @@
 boost_*/Build/*
 boost_*/bin.v2/*
-boost_*/tools/build/*
 boost_*/project-config.jam*
 boost_*/bjam
 boost_*/bootstrap.log
