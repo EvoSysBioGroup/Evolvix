@@ -120,6 +120,9 @@ if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
         
         add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
             "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
+            
+        add_subdirectory("${EVOLVIX_SOURCE_LOGGING_DIR}/Test"
+            "${EVOLVIX_BUILD_LOGGING_DIR}/Test")
     
     endif()
 endif()

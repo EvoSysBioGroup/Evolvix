@@ -43,60 +43,19 @@
 #define	WORKER_H
 
 #include <Evolvix_Headers/Internal_Rep.hpp>
-
+#include <Evolvix_Headers/Logging.hpp>
 #include <fstream>
-
 #include <boost/filesystem.hpp>
-#include <boost/log/core.hpp>
-#include <boost/log/trivial.hpp>
-#include <boost/log/expressions.hpp>
-#include <boost/log/sinks/text_file_backend.hpp>
-#include <boost/log/sinks/text_ostream_backend.hpp>
-#include <boost/log/utility/setup/file.hpp>
-#include <boost/log/utility/setup/common_attributes.hpp>
-#include <boost/log/sources/severity_logger.hpp>
-#include <boost/log/sources/record_ostream.hpp>
-#include <boost/log/utility/empty_deleter.hpp>
-
-namespace Sinks = boost::log::sinks;
-namespace Logging = boost::log;
 
 namespace Evolvix {
-    class Worker {
-    public:
-        Worker() {
-            Initialize_Logging();
-        }
-        virtual ~Worker() {}
-        
-        /// \todo Change when Internal_Rep class exists.
-        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+class Worker {
+public:
+    Worker() {}
+    virtual ~Worker() {}
     
-        void Initialize_Logging() {
-            Initialize_StdOut_Sink();
-            Initialize_ProblemsFile_Sink();
-        }
-    private:
-        void Initialize_StdOut_Sink() {
-            boost::shared_ptr<Sinks::text_ostream_backend> Backend =
-            boost::make_shared<Sinks::text_ostream_backend>();
-            
-            boost::shared_ptr<std::ostream> ostream_ptr(&std::clog, Logging::empty_deleter());
-            Backend->add_stream(ostream_ptr);
-            Backend->auto_flush(true);
-            
-            typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_t;
-            Logging::core::get()->add_sink(boost::make_shared<Sink_t>(Backend));
-        }
-        
-        void Initialize_ProblemsFile_Sink() {
-            Logging::add_file_log("myLog.log");
-            Logging::core::get()->set_filter
-            (
-             Logging::trivial::severity >= Logging::trivial::info
-            );
-        }
-    };
+    /// \todo Change when Internal_Rep class exists.
+    void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+};
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -115,40 +74,37 @@ int main(int argc, char* argv[]) {
     
     std::string Quest_Path;
     argc == 2 ? Quest_Path = argv[1] : Quest_Path = "./e.epb";
-//    
-//    if(! BFS::exists(Quest_Path)) {
-//        BFS::path Absolute_Quest_Path(BFS::current_path() / Quest_Path);
-//        Absolute_Quest_Path = Absolute_Quest_Path.normalize();
-//        
-//        /// \todo Should throw an exception, but no code catches right now.
-//        std::cerr << "Quest file not found in " << Quest_Path << std::endl;
-//        return 1;
-//    }
-//    
-//    
-//    /// \todo Change this code once the Internal_Rep class exists
-//    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
-//    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
-//    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-//        std::cerr << "Failed to parse quest file in worker" << std::endl;
-//        return 1;
-//    }
-//
-//    std::cout << "\n\n\npath param: " << Quest_Path << "\n";
-//    
-//    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
-//    EIR::Interface_Output IntRep(Internal_Rep_ptr);
-//    
-//    Quest_Transform.Expand_Representation();
-//    std::cout << Internal_Rep_ptr->DebugString();
-//    
-//    IntRep.Set_EIR__Simulation__Simulation_ID(0);
-//
+    
+    if(! BFS::exists(Quest_Path)) {
+        BFS::path Absolute_Quest_Path(BFS::current_path() / Quest_Path);
+        Absolute_Quest_Path = Absolute_Quest_Path.normalize();
+        
+        /// \todo Should throw an exception and log this
+        std::cerr << "Quest file not found in " << Quest_Path << std::endl;
+        return 1;
+    }
+    
+    /// \todo Change this code once the Internal_Rep class exists
+    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
+    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
+    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
+        std::cerr << "Failed to parse quest file in worker" << std::endl;
+        return 1;
+    }
+
+    std::cout << "\n\n\npath param: " << Quest_Path << "\n";
+    
+    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+    EIR::Interface_Output IntRep(Internal_Rep_ptr);
+    
+    Quest_Transform.Expand_Representation();
+    std::cout << Internal_Rep_ptr->DebugString();
+    
+    IntRep.Set_EIR__Simulation__Simulation_ID(0);
+
     E::Worker Worker;
     
-    BOOST_LOG_TRIVIAL(warning) << "MY FIRST EVOLVIX LOG MESSAGE!!!";
-    
-  //  Worker.Start(IntRep);
+    Worker.Start(IntRep);
 }
 
 #endif	/* WORKER_H */
