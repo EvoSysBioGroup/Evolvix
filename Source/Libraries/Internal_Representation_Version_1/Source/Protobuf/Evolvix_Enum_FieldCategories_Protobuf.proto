@@ -189,6 +189,26 @@ enum FieldCategory_Enum {
 
 
 
+
+
+
+
+
+        // TODO:
+        // have generic way of storing Fields that are specific to some Categories etc, without having
+        // to create many silly categories. 
+        
+        // ALSO:
+        // Needed: a way to have Constructs of fields that bundle separate fields together in a nice way
+        // to enable code reuse (different structs) defined in different places, without needing to redo everything (use references)
+        
+
+
+
+
+
+
+
     // Special Fields for inclusion into Parts --------------------------- 
 
     xxxx_Separator_Special_Part_Fields_xxxx         = 110 ; // Defined separator for constructing partial enum loops.

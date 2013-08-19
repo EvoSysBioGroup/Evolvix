@@ -1,0 +1,322 @@
+
+
+
+// Purpose of file: Define *each* Category and include all general and special data structures
+
+
+// TODO add proper file header for E files...
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
+
+
+//  The following line determines the namespace.  
+package Evolvix.Internal_Rep.Protobuf;
+
+// Imported files
+import "Evolvix_Protobuf_Basic.proto";
+...TODO...
+
+
+ 
+
+//////////////////////  Protobuf def of full Evolvix_Protobuf_Internal_Representation   /////////////////// 
+//////////////////////////  (64MB limit default; 512MB max; for more: break down)  //////////////////////// 
+
+
+
+
+
+
+
+// The Internal Representation of Evolvix can store everything that possibly needs to
+// be stored or moved between computers while computing Evolvix Quests and that is not
+// contained in separate special data structures (like e.g. some input or output files). 
+// All Models, Queries, Data, Tasks, Namespaces, Symbols, AnnotationMessages etc are
+// stored in here, including "Build" information like WorkTodo, DebugComments, etc.
+//
+// The names of objects of type Evolvix_Internal_Representation depend on the Executable:
+// Parsers, Transformers, Workers, etc can have different conventions, as some need to 
+// store more than one EIR in memory at the same time. 
+//
+// All Protobuf messages have their own "Interface" class in C++, which is
+// the only way to interact with the data in these messages. 
+// Each Interface class is initialized at construction time with a (mutable) pointer to 
+// its Protobuf message. This pointer is not changed throughout the life of an Interface object,
+// only details of the structure to which it points are changed. 
+//
+// This minimizes the chances of pointing to the wrong internal datastructure.
+// Once the storage format is moved to a header based tar-like collection of messages,
+// only the wrapping needs to be exchanged and not all low level details pointer in the code. 
+//
+// All "_Registry_" types point to a class that manages a container of the elements registered.
+// Usually additional specific helpful methods can be found in the corresponding Interface class.
+// 
+//  paired with     Evolvix_Internal_Representation_Interface
+//
+message             Evolvix_Internal_Representation_Protobuf {  
+
+    
+
+
+    // All settings and details of a Quest that are not captured by 
+    // other more specific data structures. Includes Quest InfoBlock documentation 
+    // and Quest wide settings for parsing, computing etc.
+                    //
+                    // has
+                    //  - THE InfoBlock for this Quests main documentation
+                    //  - Settings for what is acceptable in parsing/transforming... or not
+                    //  - can have Compute and Storage location links...
+                    //  - or full blown Compute and Storage classes with separate Interfaces
+                    //  - ...
+                    //
+                    //  - 
+                    //
+                    // TODO  ==> define Quest_Setting_Registry in separate file, 
+                    //           also define Compute and Storage Resource classes.
+                    // 
+    // 
+    // paired with: Quest_Setting_Registry_Interface    EIR.Quest_Setting_Registry 
+    //
+    optional        Quest_Setting_Registry_Protobuf         Quest_Setting_Registry  = 1 ;
+
+
+
+
+
+    
+    // All source files parsed as part of this Quest are registered here. There are two types:
+    //      - Source Code files = text files in Evolvix syntax
+    //      - Input data files  = any format that an Analyzer can understand and longterm support.
+    // Details:
+                    //
+                    // has many 
+                    //  - Source_File_Protobuf elements that store everything about a source file...
+                    //      - Path, Name
+                    //      - Whether it has errors, warnings, etc
+                    //      - Type: Quest_Source, Library_Source, Input_Data_Source, ...
+                    //  - Settings for what is acceptable in parsing or not
+                    //  - Compute and Storage location links...
+                    //  - ...
+                    //
+                    // TODO  ==> define in separate file
+                    //     
+    //
+    // Interface:   Source_File_Registry_Interface      EIR.Source_File_Registry
+    //
+    optional        Source_File_Registry_Protobuf           Source_File_Registry    = 2 ;
+    
+
+
+
+
+
+
+    
+    // All Annotations and their Contexts produced as part of this Quest are registered here. 
+    // There are multiple types (see definitions inside of the Annotations definition file).
+    // Details are in Protobuf definition files.
+                    //
+                    // TODO: final check  ==> defined in separate file
+                    //       Make separate Interface classes for different Annotation Types:
+                    //          - Source_Code_Location ... to Debug_Comment ...  etc
+                    //          - Problems (Error, Warning) ....  Help_Tips
+                    //     
+    //
+    // Interface:   Annotation_Registry_Interface      EIR.Annotation_Registry
+    //
+    optional        Annotation_Registry_Protobuf           Annotation_Registry      = 3 ;
+    
+
+
+
+
+
+    
+    // Workunit_Registry
+    // manages all workunits that describe what computational work needs to be done. 
+    //      - each Workunit can have multiple tasks, 
+    //      - each Workunit has the ID of an Annotation_Context stored inside (where the actual work is stored)
+    //      - each Workunit has additional distributed computing relevant info on 
+    //        complexity, RND seed, SignatureIDs etc
+    //      - Multiple Workunits are needed in RAM, when slicing up bigger work into separate units. 
+    // When sending a Workunit to a Worker, then two files are sent:
+    //      - WorkerID_CoreID_Core                  // everything in the EIR needed for the Worker to run
+    //      - WorkerID_CoreID_WorkunitID_Workunit   // only the few bits that change from one single-run to the next.
+    //                                              // where each elementary change task is in one Annotation_Message
+    //                                              // stored inside of the Annotation_Context 
+    //                                              // referred to in the Workunit.    
+    // Details of a Workunit are in Protobuf definition files.
+                    //
+                    // TODO:  ==> define in separate file; and define Enum for Workunit_Type_IDs
+                    //     
+    //
+    // Interface:   Workunit_Registry_Interface      EIR.Workunit_Registry
+    //
+    optional        Workunit_Registry_Protobuf           Workunit_Registry          = 4 ;
+    
+
+
+
+
+
+
+    
+    // Symbols
+    // 
+    // All Symbols defined as part of this Quest are registered here and woven into a 
+    // tree like symbol table that can track the scope for each symbol (using references to 
+    // other Symbols). 
+                    //
+                    // TODO: final check  ==> defined in separate file  Symbol_Protobuf
+                    //     
+    //
+    // Interface:   Symbol_Registry_Interface      EIR.Symbol_Registry
+    //
+    optional        Symbol_Registry_Protobuf           Symbol_Registry              = 5 ;
+    
+
+
+
+
+
+
+
+
+    
+    // Content Data Structures
+    //
+    // Only ItemCategories are stored at this level; FieldCategories are always stored in 
+    // specific Items. For each Item of a given Category, we store two core messages in 
+    // its corresponding Registry, one general and one specific. 
+    // For example, Parts would have these messages:
+    //
+    //      - Item_Content_General_Protobuf     
+    //              Interface:      Item_Content_General_Interface     
+    //              Object:         Item_General
+    //      - Part_Content_Specific_Protobuf    
+    //              Interface:      Part_Interface     
+    //              Object:         Part
+    //
+    // All Fields stored in Items have the following messages and interfaces 
+    // (only accessible through Items):
+    // 
+    //      - Field_Content_General_Protobuf        
+    //              Interface:      Field_Content_General_Interface     
+    //              Object:         Field_General
+    //      - Float64_Content_Specific_Protobuf    
+    //              Interface:      Float64_Interface     
+    //              Object:         Float64
+    //
+    // To use the elegance of object orientation, we can define:
+    //      - MySpecific_ItemOrField_InterfaceClass inherits the 
+    //                      general methods from General_Item or General_Field.
+    //      ==> then all general  methods return content from a General_Item
+    //      ==> then all specific methods return content from the appropriate specific Item.
+    //
+    // Define a separate Registry with a General and Specific Content structure for each Category.
+    // 
+    
+    
+    
+    
+    // Construct
+    // A construct is the closest equivalent to a "class" or a "namespace" in standard languages.
+    // It can have any number of fields or items and is not structured into sections. 
+    // A construct is used to manage the Universal and Global namespaces 
+    // (Symbol_ID 0 or 1, respectively).
+                    //
+                    // TODO: ==> define separately for _Protobuf and _Interface: 
+                    // Construct_Registry, Construct_Item,   and all fields needed. 
+                    // Maybe Constructs have only general data.     
+    //
+    // Interface:   Construct_Registry_Interface      EIR.Construct_Registry
+    //
+    optional        Construct_Registry_Protobuf           Construct_Registry        = 10 ;
+    
+
+    
+    
+    
+    // Model
+    // The model that is being computed. 
+                    //
+                    // TODO: ==> define separately for _Protobuf and _Interface: 
+                    // Model_Registry, Model_Item,   and all fields needed. 
+                    //     
+    //
+    // Interface:   Model_Registry_Interface      EIR.Model_Registry
+    //
+    optional        Model_Registry_Protobuf           Model_Registry                = 11 ;
+    
+
+    
+    
+    // Query
+    // The Query that is being computed. 
+                    //
+                    // TODO: ==> define separately for _Protobuf and _Interface: 
+                    // Query_Registry, Query_Item,   and all fields needed. 
+                    //     
+    //
+    // Interface:   Query_Registry_Interface      EIR.Query_Registry
+    //
+    optional        Query_Registry_Protobuf           Query_Registry                = 12 ;
+    
+
+
+
+
+
+
+    // Like wise define all other Item Categories:
+    // Each has the Protobuf and Interface classes for:
+    //
+    optional Task_Registry                  Task               = 5;    //  
+    optional Part_Registry                  Part               = 6;    //  
+    optional Action_Registry                Action             = 7;    //  
+    optional Rate_Registry                  Rate               = 8;    //  
+    optional TimeSeries_Registry            TimeSeries         = 9;    // 
+    optional Simulation_Registry            Simulation         = 10;   //  
+    
+    
+    
+    
+    
+    // Field Categories are a bit different:
+    // - Can only be part of an item; not independent. 
+    // - Each Field has the Protobuf and Interface classes for:
+    //      MyField_Registry          stored in Item
+    //      MyField                   stored in MyField_Registry.
+    // initially important:
+    //      Float64
+    //      ItemDefinedHere
+    //      ItemCopiedHere
+    //      ItemReference
+    //      FieldReference
+    //      Identifier
+    //      String
+    
+    
+    
+    
+    
+    
+}
+
+

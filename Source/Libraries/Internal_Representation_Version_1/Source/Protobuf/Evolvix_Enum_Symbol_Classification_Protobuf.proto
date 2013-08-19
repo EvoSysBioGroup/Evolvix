@@ -104,6 +104,10 @@ enum Symbol_Classification_Enum {
     xxxx_Separator_End_Status_Elements_xxxx   =  5 ;   // Defined separator for constructing partial enum loops.
         
                 
+        //  TODO: Replace??? the following namespaces by Constructs:  Universal (Symbol Index 0) and Global (Symbol Index 1). 
+        //
+        //        Everything else is Items or Fields in these constructs.         
+        //
         Namespace_Root_Global               = 10 ; // This is the global Evolvix parsing root
         Namespace_Root_Unlinked             = 11 ; // If Namespaces aliases are used, but not yet defined, they create unlinked namespaces that must be linked later by a transformer.
         
