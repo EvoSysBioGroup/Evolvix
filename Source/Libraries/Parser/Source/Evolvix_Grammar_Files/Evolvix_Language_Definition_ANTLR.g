@@ -2958,20 +2958,29 @@ b_Exponent
 
     
 
+COMMENT_MULTI_LINE_NESTED  
+   	:    COMMENT_MULTI_LINE_NESTED_START 
+   		 ( 		options {greedy=false;} : 
+   		 	( COMMENT_MULTI_LINE_NESTED 
+   		 	| .)
+   		 )* 
+   		 COMMENT_MULTI_LINE_NESTED_END     		 	
+   		 // Not possible to match EOF: Since these comments can be nested, multiple EOF would be needed to make the Lexer close this properly. 
+   		 // However, these do not exist, so ...  the only alternatives seem to be
+   		 //    - multi-level nested comments and a run-time error if EOF comes too early or
+   		 //    - we drop the extra level of comment nesting and we can deal with EOF as properly terminating a comment. 
+
+   		 {$channel=HIDDEN;}  // Hide these comments from parser works much better than not...    
+	;
+
+
+// Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
 COMMENT_SINGLE_LINE  
     :   COMMENT_SINGLE_LINE_START  ~('\n'|'\r')*  ( LINE_ENDING | EOF )	
     	{$channel=HIDDEN;} // Hide these comments from parser works much better than not...   
     ;
 
-COMMENT_MULTI_LINE_NESTED  
-   	:    COMMENT_MULTI_LINE_NESTED_START 
-   		 ( 		options {greedy=false;} : 
-   		 	( COMMENT_MULTI_LINE_NESTED 
-   		 	|	.)
-   		 )* 
-   		 COMMENT_MULTI_LINE_NESTED_END  
-   		 {$channel=HIDDEN;}  // Hide these comments from parser works much better than not...    
-	;
+
 
 fragment
 COMMENT_SINGLE_LINE_START   		:	'//'   ;   // make this easy to use = frequent comment, so little to learn.

@@ -75,42 +75,49 @@ template< class ImplTraits >
 void Parser<ImplTraits>::displayRecognitionError( ANTLR_UINT8** tokenNames, ExceptionBaseType* ex )
 {
 	typename ImplTraits::StringStreamType errtext;
-    errtext << "\n*** Oops! Evolvix had problems understanding your code near the following position: \n";
+    errtext << "\n*** Oops! The Evolvix Parser had problems understanding your code near the following position: \n";
 
 
     // Composing the User friendly part of the Error message
     
 	// See if there is a 'filename' we can use
 	//
-	if( ex->get_streamName().empty() )
+    errtext << "    Filename    :   " ;
+    if( ex->get_streamName().empty() )
 	{
 		if(ex->get_token()->get_type() == CommonTokenType::TOKEN_EOF)
 		{
-			errtext << "End of input. ";
+			errtext << "End of input. \n";
 		}
 		else
 		{
-			errtext << "Unknown source. ";
+			errtext << "Unknown source. \n";
 		}
 	}
 	else
-	{
-		errtext << "    Filename    : "<< ex->get_streamName() <<"  " ;
+	{   // there is a file name to report.
+		errtext << ex->get_streamName() <<"\n" ;
 	}
 
 	// Next comes the line number and position in line
 	//
-	errtext     << " Linenumber:   "
+	errtext     << "    Linenumber  :   "
                 << this->get_rec()->get_state()->get_exception()->get_line() << "   " 
-                << " Position in line:  "
-                << this->get_rec()->get_state()->get_exception()->get_charPositionInLine() << "   \n" ;
+                << "         Position in line :   "
+                << (this->get_rec()->get_state()->get_exception()->get_charPositionInLine() +1 ) << "   \n" ;
     
     
-    
+ 
+	errtext << "    Error reason is probably   ";
+ 	ex->displayRecognitionError( tokenNames, errtext );
+
+
+   
     
     // Get Errors for experts...
     
-	errtext << "    For Experts : Error Type:   " << this->get_rec()->get_state()->get_exception()->getType()
+	errtext << "        For Experts : \n" ;
+	errtext << "        Error Type:   " << this->get_rec()->get_state()->get_exception()->getType()
 							<< "   Meaning:   "
 							<< this->get_rec()->get_state()->get_exception()->get_message() 
                             << "\n" ;
@@ -133,16 +140,23 @@ void Parser<ImplTraits>::displayRecognitionError( ANTLR_UINT8** tokenNames, Exce
 		{
 			// Guard against null text in a token
 			//
-			errtext << "    Problem may be near:   " << ( ttext.empty() 
-											? "    No text available. " : ttext ) << "\n";
+			errtext << "        Problem may be near:\n        " << ( ttext.empty() 
+											? "        No text available. " : ttext ) << "\n";
 		}
 	}
 
+
+	// errtext << "        Error reason is probably ";
 	errtext << "\n";
 
 
- 	ex->displayRecognitionError( tokenNames, errtext );
+    //	ex->displayRecognitionError( tokenNames, errtext );
+    
+    // print to screen:
 	ImplTraits::displayRecognitionError( errtext.str() );
+
+
+
 }
 
 
