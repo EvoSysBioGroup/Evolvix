@@ -43,6 +43,7 @@
 #define Evolvix_Logging_hpp
 
 #include <memory>
+#include <fstream>
 
 #include <boost/log/core.hpp>
 #include <boost/log/trivial.hpp>
@@ -54,23 +55,25 @@
 #include <boost/log/sources/severity_logger.hpp>
 #include <boost/log/sources/record_ostream.hpp>
 #include <boost/log/utility/empty_deleter.hpp>
+#include <boost/log/attributes.hpp>
+#include <boost/date_time/posix_time/posix_time.hpp>
+#include <boost/log/attributes/scoped_attribute.hpp> 
+
+#include <Evolvix_Headers/Types.hpp>
+
+#define ELOG(Sev, Msg) (Evolvix::Logger::Log((Sev), (Msg)))
 
 ///  @brief     Use these macros for reporting the severity level of messages.
-#define ERROR   Evolvix::Logger::Severity::Error
-#define WARNING Evolvix::Logger::Severity::Warning
-#define INFO    Evolvix::Logger::Severity::Info
-#define DEBUG   Evolvix::Logger::Severity::Debug
+#define ERROR   Evolvix::Severity::Error
+#define WARNING Evolvix::Severity::Warning
+#define INFO    Evolvix::Severity::Info
+#define DEBUG   Evolvix::Severity::Debug
 
-namespace Sinks = boost::log::sinks;
+namespace Sinks   = boost::log::sinks;
 namespace Logging = boost::log;
+namespace Expr    = boost::log::expressions;
 
 namespace Evolvix {
-    
-////////////////////////////////////////////////////////////////////////////////
-///  @brief   ￼Use the static methods of this class for logging in Evolvix.  ￼
-////////////////////////////////////////////////////////////////////////////////
-class Logger {
-public:
     ///  @brief     Defines the possibly severity levels for all logging message.
     enum Severity {
         Debug,
@@ -78,67 +81,98 @@ public:
         Warning,
         Error
     };
-
-    Logger() {
-        Initialize_stdout_Sink();
-        Initialize_LogFile_Sink();
+    
+    std::ostream& operator<<(std::ostream& Stream_rpar, const Severity& Sev_rpar) {
+        static const char* Sev_Strings[] =
+        {
+            "Debug",
+            "Info",
+            "Warning",
+            "Error"
+        };
+        
+        assert(static_cast<std::size_t>(Sev_rpar) <
+               sizeof(Sev_Strings) / sizeof(*Sev_Strings));
+        
+        Stream_rpar << Sev_Strings[Sev_rpar];
+        return Stream_rpar;
     }
     
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     ￼
-    ///  @details   ￼
-    ///  @param     ￼ ￼
-    ///  @param   ￼ ￼       ￼
-    ///
-    static void Log(const Severity& Severity_rpar,
-                    const std::string& Message_rpar) {
-        if(!Instance_ptr) {
-            Instance_ptr = std::unique_ptr<Logger>(new Logger);
+    BOOST_LOG_ATTRIBUTE_KEYWORD(line_id, "LineID", unsigned int)
+    BOOST_LOG_ATTRIBUTE_KEYWORD(sev, "Severity", Severity)
+    
+////////////////////////////////////////////////////////////////////////////////
+///  @brief   ￼Use the static methods of this class for logging in Evolvix.  ￼
+////////////////////////////////////////////////////////////////////////////////
+    class Logger {
+    public:
+        Logging::sources::severity_logger<Severity> Sev_Logger;
+
+        Logger() {
+            Logging::add_common_attributes();
+            Initialize_stdout_Sink();
+            Initialize_LogFile_Sink();
             Set_To_Normal_Logging();
         }
-        BOOST_LOG_SEV(Sev_Logger, Severity_rpar) << Message_rpar;
-    }
-    
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Sets the severity of the logging filter.
-    ///  @param     Severity that messages must match or exceed.
-    ///
-    static void Set_To_Debug_Logging() {
-        boost::log::core::get()->reset_filter();
-    }
-    
-    static void Set_To_Normal_Logging() {
-        boost::log::core::get()->set_filter
-        (
-         boost::log::expressions::attr<Severity>("Severity") >= INFO
-        );
-    }
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     ￼
+        ///  @details   ￼
+        ///  @param     ￼ ￼
+        ///  @param   ￼ ￼       ￼
+        ///
+        static void Log(const Severity& Severity_rpar,
+                        const std::string& Message_rpar) {
+            BOOST_LOG_SEV(Instance_ptr->Sev_Logger, Severity_rpar) << Message_rpar;
+        }
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Sets the severity of the logging filter.
+        ///  @param     Severity that messages must match or exceed.
+        ///
+        static void Set_To_Debug_Logging() {
+            boost::log::core::get()->reset_filter();
+        }
+        
+        static void Set_To_Normal_Logging() {
+            boost::log::core::get()->set_filter
+            (
+                boost::log::expressions::attr<Severity>("Severity") >= INFO
+            );
+        }
 
-private:
-    static std::unique_ptr<Logger> Instance_ptr;
-    static boost::log::sources::severity_logger<Severity> Sev_Logger;
-    
-    void Initialize_stdout_Sink() {
-        boost::shared_ptr<Sinks::text_ostream_backend> Backend =
-        boost::make_shared<Sinks::text_ostream_backend>();
+    private:
+        static std::unique_ptr<Logger> Instance_ptr;
         
-        boost::shared_ptr<std::ostream> ostream_ptr(&std::clog, Logging::empty_deleter());
-        Backend->add_stream(ostream_ptr);
-        Backend->auto_flush(true);
+        void Initialize_stdout_Sink() {
+            boost::shared_ptr<Sinks::text_ostream_backend> Backend =
+                boost::make_shared<Sinks::text_ostream_backend>();
+            
+            boost::shared_ptr<std::ostream> ostream_ptr(&std::clog, Logging::empty_deleter());
+            Backend->add_stream(ostream_ptr);
+            Backend->auto_flush(true);
+            
+            typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_t;
+            Logging::core::get()->add_sink(boost::make_shared<Sink_t>(Backend));
+        }
         
-        typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_t;
-        Logging::core::get()->add_sink(boost::make_shared<Sink_t>(Backend));
-    }
-    
-    void Initialize_LogFile_Sink() {
-        Logging::add_file_log("myLog.log");
-        Logging::core::get()->set_filter
-        (
-         Logging::trivial::severity >= Logging::trivial::info
-        );
-    }
-};
-    std::unique_ptr<Logger> Logger::Instance_ptr = nullptr;
-    boost::log::sources::severity_logger<Logger::Severity> Logger::Sev_Logger;
+        void Initialize_LogFile_Sink() {
+            Logging::formatter Fmt = Expr::stream
+                << Expr::attr<uint32>("LineID") << " "
+                << "|" << std::setw(8) << Expr::attr<Severity>("Severity") << "|\t"
+                << Expr::attr<boost::posix_time::ptime>("TimeStamp") << "  |\t"
+                << Expr::smessage;
+            
+            typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_t;
+            boost::shared_ptr<Sink_t> Sink_ptr = boost::make_shared<Sink_t>();
+            
+            Sink_ptr->locked_backend()->add_stream(
+                                               boost::make_shared< std::ofstream >("full.log"));
+            
+            Sink_ptr->set_formatter(Fmt);
+            Logging::core::get()->add_sink(Sink_ptr);
+        }
+    };
+        std::unique_ptr<Logger> Logger::Instance_ptr(new Logger);
 }
 #endif

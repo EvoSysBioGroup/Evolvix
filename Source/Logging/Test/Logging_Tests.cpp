@@ -45,15 +45,16 @@
 namespace E = Evolvix;
 
 TEST(Logging, Testing_the_Testing) {
-    E::Logger::Log(DEBUG, "my debug  message");
-    E::Logger::Log(INFO, "my info  message");
-    E::Logger::Log(WARNING, "my warning message");
+    BOOST_LOG_FUNCTION();
+    ELOG(DEBUG, "my debug  message");
+    ELOG(INFO, "my info  message");
+    ELOG(WARNING, "my warning message");
     
     E::Logger::Set_To_Debug_Logging();
     
-    E::Logger::Log(DEBUG, "my debug  message");
-    E::Logger::Log(INFO, "my info  message");
-    E::Logger::Log(WARNING, "my warning message");
+    ELOG(DEBUG, "my debug  message");
+    ELOG(INFO, "my info  message");
+    ELOG(WARNING, "my warning message");
     
     EXPECT_EQ(3,3);
 }
