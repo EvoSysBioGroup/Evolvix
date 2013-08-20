@@ -32,11 +32,10 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     Tests logging in Evolvix.
 ////////////////////////////////////////////////////////////////////////////////
 
 #include <gtest/gtest.h>
@@ -46,15 +45,13 @@ namespace E = Evolvix;
 
 TEST(Logging, Testing_the_Testing) {
     BOOST_LOG_FUNCTION();
-    ELOG(DEBUG, "my debug  message");
-    ELOG(INFO, "my info  message");
-    ELOG(WARNING, "my warning message");
+    ELOG(DEBUG, "1st debug  message");
+    ELOG(INFO, "1st info  message");
+    ELOG(WARNING, "1st warning message");
     
     E::Logger::Set_To_Debug_Logging();
     
-    ELOG(DEBUG, "my debug  message");
-    ELOG(INFO, "my info  message");
-    ELOG(WARNING, "my warning message");
-    
-    EXPECT_EQ(3,3);
+    ELOG(DEBUG, "2nd debug  message");
+    ELOG(INFO, "2nd info  message");
+    ELOG(WARNING, "2nd warning message");
 }

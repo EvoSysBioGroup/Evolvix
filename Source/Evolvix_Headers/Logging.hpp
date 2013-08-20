@@ -46,7 +46,6 @@
 #include <fstream>
 
 #include <boost/log/core.hpp>
-#include <boost/log/trivial.hpp>
 #include <boost/log/expressions.hpp>
 #include <boost/log/sinks/text_file_backend.hpp>
 #include <boost/log/sinks/text_ostream_backend.hpp>
@@ -57,10 +56,11 @@
 #include <boost/log/utility/empty_deleter.hpp>
 #include <boost/log/attributes.hpp>
 #include <boost/date_time/posix_time/posix_time.hpp>
-#include <boost/log/attributes/scoped_attribute.hpp> 
 
 #include <Evolvix_Headers/Types.hpp>
 
+///  @brief     Use this macros for logging. The first parameter is severity,
+///             and the second parameter is the message.
 #define ELOG(Sev, Msg) (Evolvix::Logger::Log((Sev), (Msg)))
 
 ///  @brief     Use these macros for reporting the severity level of messages.
@@ -82,6 +82,7 @@ namespace Evolvix {
         Error
     };
     
+    ///  @brief     Used by the Logger to create the records.   
     std::ostream& operator<<(std::ostream& Stream_rpar, const Severity& Sev_rpar) {
         static const char* Sev_Strings[] =
         {
@@ -97,9 +98,6 @@ namespace Evolvix {
         Stream_rpar << Sev_Strings[Sev_rpar];
         return Stream_rpar;
     }
-    
-    BOOST_LOG_ATTRIBUTE_KEYWORD(line_id, "LineID", unsigned int)
-    BOOST_LOG_ATTRIBUTE_KEYWORD(sev, "Severity", Severity)
     
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   ￼Use the static methods of this class for logging in Evolvix.  ￼
@@ -127,13 +125,18 @@ namespace Evolvix {
         }
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Sets the severity of the logging filter.
-        ///  @param     Severity that messages must match or exceed.
+        ///  @brief     Sets the logging filter to debug.
+        ///  @details   All logging messages are recorded.
         ///
         static void Set_To_Debug_Logging() {
             boost::log::core::get()->reset_filter();
         }
         
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Sets the logging filter to its normal behavior.
+        ///  @details   Warning and error messages are displayed in the terminal.
+        ///             Info, warning, and error messages are printed to the log file.
+        ///
         static void Set_To_Normal_Logging() {
             boost::log::core::get()->set_filter
             (
@@ -167,7 +170,7 @@ namespace Evolvix {
             boost::shared_ptr<Sink_t> Sink_ptr = boost::make_shared<Sink_t>();
             
             Sink_ptr->locked_backend()->add_stream(
-                                               boost::make_shared< std::ofstream >("full.log"));
+                                               boost::make_shared< std::ofstream >("Evolvix_Log.log"));
             
             Sink_ptr->set_formatter(Fmt);
             Logging::core::get()->add_sink(Sink_ptr);
