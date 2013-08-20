@@ -49,18 +49,19 @@
 
 #include "boost/filesystem.hpp"
 
-namespace E = ::Evolvix;
+namespace E   = ::Evolvix;
+namespace EPB = ::Evolvix::Internal_Rep::Protobuf;
 
 //since Build_Dir is in an unnamed namespace, it is not accessible outside the
 //translation unit
 namespace {
-    std::string Exec_Build_Dir;
+    std::string Build_Dir;
 }
 
 class Build_Dir_Env : public ::testing::Environment {
 public:
-    Build_Dir_Env(const std::string& Exec_Path_rpar) {
-        Exec_Build_Dir = Exec_Path_rpar;
+    Build_Dir_Env(const std::string& Dir_rpar) {
+        Build_Dir = Dir_rpar;
     }
 };
 
@@ -68,9 +69,9 @@ int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     
     //argv[0] contains the path to the executable for this file
-    std::string Exec_Path =
-        boost::filesystem::path(argv[0]).parent_path().string();
-    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Exec_Path));
+    std::string Dir =
+    boost::filesystem::path(argv[0]).parent_path().string();
+    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Dir));
     
     return RUN_ALL_TESTS();
 }
@@ -83,7 +84,7 @@ protected:
     virtual void SetUp() {
         std::stringstream Quest_Path_Stream;
         Quest_Path_Stream
-            << Exec_Build_Dir
+            << Build_Dir
             << "/Quest_Files/"
             << ::testing::UnitTest::GetInstance()->current_test_info()->name()
             << ".txt";

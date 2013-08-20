@@ -43,7 +43,7 @@
 #define SSA_SDM_Tests_Action_hpp
 
 #include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
-#include <Evolvix_Headers/Logger.hpp>
+#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 
 #include <muParser/muParser.h>
 

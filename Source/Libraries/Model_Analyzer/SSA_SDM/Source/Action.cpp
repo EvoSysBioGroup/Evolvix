@@ -41,7 +41,8 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 
-namespace EMA = Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Model_Analyzer;
+namespace E   = ::Evolvix;
 
 EMA::Action::Action() {
     throw "Attempted to create an Action with the Action's default constructor.";
@@ -77,12 +78,11 @@ void EMA::Action::Update_Propensity() {
     } catch(mu::Parser::exception_type &Exception) {
         std::stringstream Msg;
         Msg
-        << "Failed to evaluate the propensity function " << std::endl
-        << Propensity_Function.GetExpr() << std::endl
-        << Exception.GetMsg();
+        << "Failed to evaluate the propensity function." << std::endl
+        << Exception.GetMsg()
+        << "Function: " << Propensity_Function.GetExpr();
         
-        ELOG(ERROR, Msg.str());
-        exit(EXIT_FAILURE);
+        throw E::Worker_Exception(Msg.str());
     }
 
     if(Propensity < 0 || !isfinite(Propensity)) {
@@ -92,10 +92,7 @@ void EMA::Action::Update_Propensity() {
         << "Function: " << Propensity_Function.GetExpr() << std::endl
         << "Returned: " << Propensity;
         
-        /// \todo print SDM state
-        
-        ELOG(ERROR, Msg.str());
-        exit(EXIT_FAILURE);
+        throw E::Worker_Exception(Msg.str());
     }
 }
 

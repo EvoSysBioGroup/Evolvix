@@ -64,13 +64,8 @@ add_dependencies(SSA_SDM_Lib muparser Internal_Rep_Lib TSM_Lib)
 target_link_libraries(SSA_SDM_Lib
     Internal_Rep_Lib
     TSM_Lib
+    Logger_Lib
     ${MUPARSER_LIB}
-    ${BOOST_FILESYSTEM_LIB}
-    ${BOOST_SYSTEM_LIB}
-    ${BOOST_LOG_LIB}
-    ${BOOST_THREAD_LIB}
-    ${BOOST_CHRONO_LIB}
-    ${BOOST_DATE_TIME_LIB}
 )
 
 

@@ -41,7 +41,7 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
-namespace EMA = Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::SSA_SDM::SSA_SDM() {
     RNG = Random_Number_Generator();
@@ -70,18 +70,16 @@ void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rp
 void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface_Output& Interface_rpar) {
     for(Part_ID ID = 0; ID < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
         Parts.push_back(Part(ID));
+        
+        //check that the part amount exists in the internal representation
         Parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(ID));
         Parts.back().Update_Previous_Amount();
     }
     
     if(Parts.size() == 0) {
-        std::stringstream Msg;
-        Msg
-        << "There are no parts in the Evolvix internal representation.";
-        /// \todo print internal rep state
-        ELOG(ERROR, Msg.str());
-        exit(EXIT_FAILURE);
+        throw Worker_Exception("Zero parts in the Evolvix internal representation");
     }
+    //assert(Parts.size() > 0)
 }
 
 void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface_Output& Interface_rpar) {
@@ -90,13 +88,9 @@ void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface_Output& Inte
     }
     
     if(Actions.size() == 0) {
-        std::stringstream Msg;
-        Msg
-        << "There are no actions in the Evolvix internal representation.";
-        /// \todo print internal rep state
-        ELOG(ERROR, Msg.str());
-        exit(EXIT_FAILURE);
+        throw Worker_Exception("Zero actions in the Evolvix internal representation.");
     }
+    //assert(Actions.size() > 0)
     
     std::vector<Action>::iterator Action_it = Actions.begin();
     for(; Action_it != Actions.end(); ++Action_it) {

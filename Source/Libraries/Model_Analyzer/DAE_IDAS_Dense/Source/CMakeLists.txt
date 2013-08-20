@@ -65,5 +65,6 @@ target_link_libraries(DAE_IDAS_Dense_Lib
 	"${SUNDIALS_NVECSER_LIB}"
 	TSM_Lib
 	${MUPARSER_LIB}
+    Logger_Lib
 )
 

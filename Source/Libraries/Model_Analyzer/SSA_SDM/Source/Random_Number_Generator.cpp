@@ -41,7 +41,7 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 
-namespace EMA = Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::Random_Number_Generator::Random_Number_Generator() {}
 
