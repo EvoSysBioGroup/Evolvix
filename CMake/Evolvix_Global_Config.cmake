@@ -143,10 +143,8 @@ set(EVOLVIX_BUILD_LOGGING_DIR  ${EVOLVIX_BUILD_DIR}/Logging             CACHE IN
 #
 #########
 
-# The universal include dirs
+# The universal dependency include dirs
 include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
-
-
 
 
 #########
@@ -169,7 +167,6 @@ set(EVOLVIX_EXAMPLE_QUEST_FILES
     ${EVOLVIX_ROOT_DIR}/Examples/Models/FoxesRabbits.Evolvix.txt
     CACHE INTERNAL ""
 )
-
 
 
 

@@ -140,9 +140,10 @@ target_link_libraries (
 		Evolvix_Parser_Lib
 	    Internal_Rep_Lib
 		Lex_Cast_Lib
-		${BOOST_LIBS}
+		${BOOST_FILESYSTEM_LIB}
+		${BOOST_SYSTEM_LIB}
+		${BOOST_LOG_LIB}
 )
-
 
 
 
