@@ -44,14 +44,22 @@
 namespace E = Evolvix;
 
 TEST(Logging, Testing_the_Testing) {
-    BOOST_LOG_FUNCTION();
     ELOG(DEBUG, "1st debug  message");
     ELOG(INFO, "1st info  message");
     ELOG(WARNING, "1st warning message");
-    
-    E::Logger::Set_To_Debug_Logging();
+    ELOG(ERROR, "1st error message");
+
+    E::Logger::Log_With_Debug_Settings();
     
     ELOG(DEBUG, "2nd debug  message");
     ELOG(INFO, "2nd info  message");
     ELOG(WARNING, "2nd warning message");
+    ELOG(ERROR, "2nd error message");
+    
+    E::Logger::Log_With_Default_Settings();
+    
+    ELOG(DEBUG, "3rd debug  message");
+    ELOG(INFO, "3rd info  message");
+    ELOG(WARNING, "3rd warning message");
+    ELOG(ERROR, "3rd error message");
 }

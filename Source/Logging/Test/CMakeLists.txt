@@ -61,6 +61,5 @@ target_link_libraries(Logging_Tests
                         ${BOOST_SYSTEM_LIB}
                         ${BOOST_LOG_LIB}
                         ${BOOST_THREAD_LIB}
-                        ${BOOST_LOG_SETUP_LIB}
                         ${BOOST_CHRONO_LIB}
                         ${BOOST_DATE_TIME_LIB})
