@@ -74,12 +74,29 @@ void EMA::Action::Execute() {
 void EMA::Action::Update_Propensity() {
     try {
         Propensity = Propensity_Function.Eval();
-    } catch(mu::Parser::exception_type &e) {
-        std::cout << e.GetMsg() << std::endl;
+    } catch(mu::Parser::exception_type &Exception) {
+        std::stringstream Msg;
+        Msg
+        << "Failed to evaluate the propensity function " << std::endl
+        << Propensity_Function.GetExpr() << std::endl
+        << Exception.GetMsg();
+        
+        ELOG(ERROR, Msg.str());
         exit(EXIT_FAILURE);
     }
 
-    assert(Propensity >= 0);
+    if(Propensity < 0 || !isfinite(Propensity)) {
+        std::stringstream Msg;
+        Msg
+        << "The Propensity function returned an invalid value." << std::endl
+        << "Function: " << Propensity_Function.GetExpr() << std::endl
+        << "Returned: " << Propensity;
+        
+        /// \todo print SDM state
+        
+        ELOG(ERROR, Msg.str());
+        exit(EXIT_FAILURE);
+    }
 }
 
 void EMA::Action::Update_Previous_Time_Step_Part_Amounts() {

@@ -60,7 +60,7 @@ TEST(SSA_SDM, ExpPopGrowth) {
     Parts_Affected.push_back(0);
     
     std::vector<std::string> Memo_IDs;
-    Memo_IDs.push_back("Part0");
+    Memo_IDs.push_back("Part5");
     
     std::string Propensity_Func = ".001*Part0";
     

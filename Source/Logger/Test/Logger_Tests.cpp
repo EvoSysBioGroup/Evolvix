@@ -39,7 +39,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include <gtest/gtest.h>
-#include <Evolvix_Headers/Logging.hpp>
+#include <Evolvix_Headers/Logger.hpp>
 
 namespace E = Evolvix;
 

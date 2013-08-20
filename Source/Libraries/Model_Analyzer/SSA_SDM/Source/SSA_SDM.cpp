@@ -73,14 +73,30 @@ void EMA::SSA_SDM::Initialize_Parts(const Internal_Rep::Interface_Output& Interf
         Parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(ID));
         Parts.back().Update_Previous_Amount();
     }
-    assert(Parts.size() > 0);
+    
+    if(Parts.size() == 0) {
+        std::stringstream Msg;
+        Msg
+        << "There are no parts in the Evolvix internal representation.";
+        /// \todo print internal rep state
+        ELOG(ERROR, Msg.str());
+        exit(EXIT_FAILURE);
+    }
 }
 
 void EMA::SSA_SDM::Initialize_Actions(const Internal_Rep::Interface_Output& Interface_rpar) {
     for(Action_ID ID = 0; ID < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
         Actions.push_back(Action(ID));
     }
-    assert(Actions.size() > 0);
+    
+    if(Actions.size() == 0) {
+        std::stringstream Msg;
+        Msg
+        << "There are no actions in the Evolvix internal representation.";
+        /// \todo print internal rep state
+        ELOG(ERROR, Msg.str());
+        exit(EXIT_FAILURE);
+    }
     
     std::vector<Action>::iterator Action_it = Actions.begin();
     for(; Action_it != Actions.end(); ++Action_it) {
@@ -123,7 +139,6 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
         Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
         Action_it->Set_Propensity_Function(Propensity_Function);
         Action_it->Update_Propensity();
-        assert(Action_it->Get_Propensity() >= 0);
         Update_Total_Propensity(Action_it->Get_Propensity(), 0);
     }
 }
@@ -141,7 +156,17 @@ void EMA::SSA_SDM::Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpa
 
 Evolvix::Part_ID EMA::SSA_SDM::Translate_Memo_ID(const std::string& Memo_ID_rpar, const std::vector<std::string>& Memo_IDs_rpar) const {
     std::vector<std::string>::const_iterator Memo_ID_it = std::find(Memo_IDs_rpar.begin(), Memo_IDs_rpar.end(), Memo_ID_rpar);
-    assert(Memo_ID_it != Memo_IDs_rpar.end());
+    
+    if(Memo_ID_it == Memo_IDs_rpar.end()) {
+        std::stringstream Msg;
+        Msg
+        << "Could not find the Memo_ID " << Memo_ID_rpar
+        << " in the Evolvix internal representation.";
+        
+        /// \todo print internal rep state
+        
+        ELOG(ERROR, Msg.str());
+    }
     return Memo_ID_it - Memo_IDs_rpar.begin();
 }
 

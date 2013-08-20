@@ -82,23 +82,10 @@ namespace Evolvix {
         Error
     };
     
-    ///  @brief     Used by the Logger to create the records.   
-    std::ostream& operator<<(std::ostream& Stream_rpar, const Severity& Sev_rpar) {
-        static const char* Sev_Strings[] =
-        {
-            "Debug",
-            "Info",
-            "Warning",
-            "Error"
-        };
-        
-        assert(static_cast<std::size_t>(Sev_rpar) <
-               sizeof(Sev_Strings) / sizeof(*Sev_Strings));
-        
-        Stream_rpar << Sev_Strings[Sev_rpar];
-        return Stream_rpar;
-    }
-    
+    ///  @brief     Used by the Logger to create the records.
+    std::ostream& operator<<(std::ostream& Stream_rpar,
+                             const Severity& Sev_rpar);
+
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   ￼Use the static methods of this class for logging in Evolvix.  ￼
 ////////////////////////////////////////////////////////////////////////////////
@@ -112,36 +99,27 @@ namespace Evolvix {
         typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_File_t;
         boost::shared_ptr<Sink_File_t> Sink_File_ptr;
 
-        Logger() {
-            Logging::add_common_attributes();
-            Initialize_stdout_Sink();
-            Initialize_File_Sink();
-            Set_To_Default_Logging();
-        }
+        Logger();
         
-        void Set_To_Default_Logging() {
-            Logging::core::get()->set_filter
-            (
-             Logging::expressions::attr<Severity>("Severity") >= Info
-            );
-            
-            Sink_stdout_ptr->set_filter
-            (
-                Expr::attr<Severity>("Severity") >= Warning
-            );
-        }
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     <#ToDo_brief_description#>
+        ///  @details   <#ToDo_detailed_description#>
+        ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+        ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
+        ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
+        ///  @sa        <#ToDo_see_also_name#>
+        ///
+        void Set_To_Default_Logging();
         
-        void Set_To_Debug_Logging() {
-            Logging::core::get()->set_filter
-            (
-                Logging::expressions::attr<Severity>("Severity") >= Debug
-            );
-            
-            Sink_stdout_ptr->set_filter
-            (
-                Expr::attr<Severity>("Severity") >= Debug
-            );
-        }
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     <#ToDo_brief_description#>
+        ///  @details   <#ToDo_detailed_description#>
+        ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+        ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
+        ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
+        ///  @sa        <#ToDo_see_also_name#>
+        ///
+        void Set_To_Debug_Logging();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     ￼
@@ -150,73 +128,27 @@ namespace Evolvix {
         ///  @param   ￼ ￼       ￼
         ///
         static void Log(const Severity& Severity_rpar,
-                        const std::string& Message_rpar) {
-            BOOST_LOG_SEV(Instance_ptr->Sev_Logger, Severity_rpar) << Message_rpar;
-        }
+                        const std::string& Message_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Sets the logging filter to debug.
         ///  @details   All logging messages are recorded.
         ///
-        static void Log_With_Debug_Settings() {
-            Instance_ptr->Set_To_Debug_Logging();
-        }
+        static void Log_With_Debug_Settings();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Sets the logging filter to its normal behavior.
         ///  @details   Warning and error messages are displayed in the terminal.
         ///             Info, warning, and error messages are printed to the log file.
         ///
-        static void Log_With_Default_Settings() {
-            Instance_ptr->Set_To_Default_Logging();
-        }
+        static void Log_With_Default_Settings();
 
     private:
         static std::unique_ptr<Logger> Instance_ptr;
         
-        void Initialize_stdout_Sink() {
-            Logging::formatter Fmt = Expr::stream
-                << std::setw(8) << Expr::attr<Severity>("Severity") << "|\t"
-                << Expr::smessage;
-            
-            boost::shared_ptr<Sinks::text_ostream_backend> Backend_ptr =
-                boost::make_shared<Sinks::text_ostream_backend>();
-            
-            boost::shared_ptr<std::ostream> ostream_ptr
-            (
-                &std::clog,
-                Logging::empty_deleter()
-            );
-            
-            Backend_ptr->add_stream(ostream_ptr);
-            Backend_ptr->auto_flush(true);
+        void Initialize_stdout_Sink();
         
-            Sink_stdout_ptr = boost::make_shared<Sink_stdout_t>(Backend_ptr);
-            Sink_stdout_ptr->set_formatter(Fmt);
-            Logging::core::get()->add_sink(Sink_stdout_ptr);
-        }
-        
-        void Initialize_File_Sink() {
-            auto Fmt = Expr::stream
-                << std::setw(6) << Expr::attr<uint32>("LineID") << " "
-                << "|" << std::setw(8) << Expr::attr<Severity>("Severity") << "|\t"
-                << Expr::attr<boost::posix_time::ptime>("TimeStamp") << "  |\t"
-                << Expr::smessage;
-
-            Sink_File_ptr = boost::make_shared<Sink_File_t>();
-            
-            typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_t;
-            boost::shared_ptr<Sink_t> Sink_ptr = boost::make_shared<Sink_t>();
-
-            Sink_File_ptr->locked_backend()->add_stream
-            (
-                boost::make_shared< std::ofstream >("Evolvix_Log.log")
-            );
-            
-            Sink_File_ptr->set_formatter(Fmt);
-            Logging::core::get()->add_sink(Sink_File_ptr);
-        }
+        void Initialize_File_Sink();
     };
-        std::unique_ptr<Logger> Logger::Instance_ptr(new Logger);
 }
 #endif

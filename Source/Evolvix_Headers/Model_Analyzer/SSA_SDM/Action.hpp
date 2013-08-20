@@ -42,9 +42,10 @@
 #ifndef SSA_SDM_Tests_Action_hpp
 #define SSA_SDM_Tests_Action_hpp
 
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
+#include <Evolvix_Headers/Logger.hpp>
 
-#include "muParser/muParser.h"
+#include <muParser/muParser.h>
 
 #include <vector>
 #include <utility>

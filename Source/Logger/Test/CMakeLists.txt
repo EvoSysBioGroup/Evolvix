@@ -43,23 +43,16 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_gmock()
-Set_Up_External_Project_gtest()
 
-add_executable(Logging_Tests
-                "${CMAKE_CURRENT_SOURCE_DIR}/Logging_Tests.cpp"
-                "${EVOLVIX_HEADER_DIR}/Logging.hpp")
+add_executable(Logger_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Logger_Tests.cpp")
 
-add_dependencies(Logging_Tests gmock)
+add_dependencies(Logger_Tests gmock)
 
-add_test(Logging_Tests Logging_Tests)
+add_test(Logger_Tests Logger_Tests)
 
-target_link_libraries(Logging_Tests
+target_link_libraries(Logger_Tests
+                        Logger_Lib
                         ${GMOCK_LIB}
-                        ${GTEST_MAIN_LIB}
+                        ${GMOCK_MAIN_LIB}
                         ${GTEST_LIB}
-                        ${BOOST_FILESYSTEM_LIB}
-                        ${BOOST_SYSTEM_LIB}
-                        ${BOOST_LOG_LIB}
-                        ${BOOST_THREAD_LIB}
-                        ${BOOST_CHRONO_LIB}
-                        ${BOOST_DATE_TIME_LIB})
+)
