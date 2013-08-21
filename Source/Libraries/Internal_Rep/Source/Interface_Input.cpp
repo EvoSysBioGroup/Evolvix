@@ -262,6 +262,7 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                  const std::string& StopTime,               // EndTime
                  const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0 ]
                  const std::string& UpperLimit,             // UpperLimit_Value [ DEFAULT = 0 ]
+                 const std::string& RecordFlux,
                  const std::string& AccuracyMethod_ID,      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
                  const std::string& AcurracyTolerance,      // AcurracyTolerance [ DEFAULT = 0 ]
                  const std::string& AcurracyTolerance_2,    // AcurracyTolerance_2 [ DEFAULT = 0 ]
@@ -282,6 +283,8 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
     if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
     
+    if(!RecordFlux.empty()){TS_ProtoBuf->set_timeseries_is_flux_through_actions(to_bool(RecordFlux));}
+    
     if(!AccuracyMethod_ID.empty()){
         if(AccuracyMethod_ID == "Relative"){
             TS_ProtoBuf->set_accuracymethod(0);
@@ -293,6 +296,7 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
             TS_ProtoBuf->set_accuracymethod(3);
         };
     }
+    
     if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_double(AcurracyTolerance));}
     if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_double(AcurracyTolerance_2));}
     if(!ReportingTime_Interval.empty()){TS_ProtoBuf->set_reportingtime_interval(to_double(ReportingTime_Interval));}

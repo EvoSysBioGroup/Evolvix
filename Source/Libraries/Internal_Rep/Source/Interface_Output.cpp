@@ -238,6 +238,10 @@ double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__AcurracyToleran
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().accuracy_2();
     
 }
+
+bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Flux( TimeSeries_ID ID_vpar ) const {
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().timeseries_is_flux_through_actions();
+}
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////

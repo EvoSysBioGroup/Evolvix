@@ -32,6 +32,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Accuracy(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
                     *this)));
@@ -43,6 +44,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Accuracy(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(Current_TimeSeries),
@@ -63,7 +65,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
 }
 
 void EQ::TimeSeries_Amounts_Manager::Report_Requested_Amounts(const double& Time_Global_Current_rpar) {
-    
+
     while (!TSR_Time_Inactive_heap.empty() &&
            Time_Global_Current_rpar > TSR_Time_Inactive_heap.top()->Get_TSC_Min_Time()) {
         
@@ -89,7 +91,7 @@ void EQ::TimeSeries_Amounts_Manager::Report_Requested_Amounts(const double& Time
     for (TSR_Active_heap::iterator it = TSR_Time_Active_heap.begin(); it != TSR_Time_Active_heap.end(); it++) {
         TSR_ptr(*it)->Report_Amount(Time_Global_Current_rpar);
     }
-    
+        
     Time_LastTimeStep = Time_Global_Current_rpar;
 }
 

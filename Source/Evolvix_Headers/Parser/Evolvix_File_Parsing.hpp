@@ -36,18 +36,7 @@ namespace Evolvix {
 ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
 ///  @sa        <#ToDo_see_also_name#>
 ///
-        EPB::Quest* Evolvix_File_Parsing_glob(const std::string);
-
-////////////////////////////////////////////////////////////////////////////////
-///  @brief     Populates a protobuf message with a mock model for testing
-///  @details   <#ToDo_detailed_description#>
-///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
-///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
-///  @sa        <#ToDo_see_also_name#>
-///
-        EPB::Quest* Create_Predator_Prey_Internal_Rep();
-        
+        EPB::Quest* Evolvix_File_Parsing_glob(const std::string);      
     private:
         EIR::Interface_Input Interface_In;
     };

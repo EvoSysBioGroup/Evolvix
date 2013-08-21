@@ -15,7 +15,7 @@ Action  1   Hares_Breeding    {
 }
 Action  2   Lynx_Breeding      { 
  
-    5 Hares   +   Lynx  -----[ Rate = 0.000045    ]-----> 2  Lynx
+    Hares   +   Lynx  -----[ Rate = 0.000045    ]-----> 2  Lynx
 
 } 
 Action  3   Lynx_Dying         { 
@@ -24,13 +24,11 @@ Action  3   Lynx_Dying         {
 
 }  
 
-/!!
 Action  4   Foxes_Playing_With_Food { 
  
     Hares   +   Lynx    -----[ Rate = 0.000225    ]-----> Lynx
 
 }
-!!/
      
      
      

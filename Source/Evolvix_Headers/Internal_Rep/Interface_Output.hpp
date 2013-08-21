@@ -161,6 +161,7 @@ namespace Evolvix {
             virtual size_t        Get_EIR__TimeSeriesAmountsManager__Accuracy ( TimeSeries_ID ) const;
             virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance ( TimeSeries_ID ) const;
             virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 ( TimeSeries_ID ) const;
+            virtual bool          Get_EIR__TimeSeriesAmountsManager__Flux( TimeSeries_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////
 
 

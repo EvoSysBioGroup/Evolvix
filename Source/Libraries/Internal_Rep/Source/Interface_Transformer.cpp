@@ -228,6 +228,7 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
                                                  Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Stop()),                   // EndTime
                                                  "",             // LowerLimit_Value [ DEFAULT = 0 ]
                                                  "",             // UpperLimit_Value [ DEFAULT = 0 ]
+                                                 "1",             // RecordFlux [ DEFAULT = 0 ]
                                                  "0",      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
                                                  ".10",      // AcurracyTolerance [ DEFAULT = 0 ]
                                                  "",    // AcurracyTolerance_2 [ DEFAULT = 0 ]
@@ -239,14 +240,3 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
     
     
 }
-
-
-
-
-
-
-
-
-
-
-

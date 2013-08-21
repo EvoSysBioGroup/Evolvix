@@ -145,6 +145,7 @@ namespace Internal_Rep {
              const std::string& StopTime,                   // EndTime
              const std::string& LowerLimit,                 // LowerLimit_Value
              const std::string& UpperLimit,                 // UpperLimit_Value
+             const std::string& RecordFlux,
              const std::string& Error_ComputationMethod_ID, // ChangesExceeding_Measure [ DEFAULT = 0 ]
              const std::string& ErrorTolerance,             // ChangesExceeding Limit_1 [ DEFAULT = 0 ]
              const std::string& ErrorTolerance_2,           // ChangesExceeding Limit_2 [ DEFAULT = 0 ]
