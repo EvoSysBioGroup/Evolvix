@@ -102,7 +102,6 @@ double EIR::Interface_Output::Get_EIR__Time__Simulation_Stop () const{
 }
 
 
-
 std::string EIR::Interface_Output::Get_EIR__Part__User_Index(Item_ID ID_vpar) const{
     return Internal_Rep_ptr->part(ID_vpar).general().is().identity().userindex().value_current();
 }
@@ -326,6 +325,10 @@ std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__Parts_Prod
     }
     
     return Produced_Parts;
+}
+
+std::string EIR::Interface_Output::Get_EIR__Action_Name(Evolvix::Action_ID ID_vpar) const {
+    return Internal_Rep_ptr->action(ID_vpar).general().is().identity().username().value_parsed();
 }
 
 bool EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__Exists( Action_ID Action_ID_vpar) const{

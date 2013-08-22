@@ -47,9 +47,59 @@
 
 namespace EMA = Evolvix::Model_Analyzer;
 namespace EIR = Evolvix::Internal_Rep;
+namespace E = ::Evolvix;
 
 using testing::Return;
 
+//since Build_Dir is in an unnamed namespace, it is not accessible outside the
+//translation unit
+namespace {
+    std::string Build_Dir;
+}
+
+class Build_Dir_Env : public ::testing::Environment {
+public:
+    Build_Dir_Env(const std::string& Dir_rpar) {
+        Build_Dir = Dir_rpar;
+    }
+};
+
+int main(int argc, char **argv) {
+    ::testing::InitGoogleTest(&argc, argv);
+    
+    //argv[0] contains the path to the executable for this file
+    std::string Dir =
+    boost::filesystem::path(argv[0]).parent_path().string();
+    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Dir));
+    
+    return RUN_ALL_TESTS();
+}
+
+class Bad_Quest_Tests : public ::testing::Test {
+protected:
+    
+    //SetUp puts the Evolvix Quest file path into Quest_Path_Stream
+    //the name of the current test dictates which Quest file is chosen
+    virtual void SetUp() {
+        std::stringstream Quest_Path_Stream;
+        Quest_Path_Stream
+        << Build_Dir
+        << "/SSA_SDM_Quest_Files/"
+        << ::testing::UnitTest::GetInstance()->current_test_info()->name()
+        << ".epb";
+        
+        Quest_Path = Quest_Path_Stream.str().c_str();     
+    }
+    
+    const char* Quest_Path;
+    EMA::SSA_SDM SDM_Sim;
+};
+
+TEST_F(Bad_Quest_Tests, Negative_Rate) {
+    
+}
+
+/*
 TEST(SSA_SDM, ExpPopGrowth) {
     //various constants for the simulation
     const double Initial_Pop_Size = 10;
@@ -78,26 +128,26 @@ TEST(SSA_SDM, ExpPopGrowth) {
     EXPECT_CALL(Interface_Out, Get_EIR__Part__ID_Maximal())
         .Times(1) //called twice in the for loop in SSA_SDM
         .WillRepeatedly(Return(1)); //only 1 part
-//    EXPECT_CALL(Interface_Out, Get_EIR__Part__Amount_Initial(0)) //param is part id
-//        .Times(1)
-//        .WillOnce(Return(Initial_Pop_Size));
-//    
-//    //get action info
-//    EXPECT_CALL(Interface_Out, Get_EIR__Action__ID_Maximal())
-//        .Times(2) //called twice in the for loop in SSA_SDM
-//        .WillRepeatedly(Return(1)); //only one action
-//    EXPECT_CALL(Interface_Out, Get_EIR__Action__AffectedBy_Part__ID(0)) // param is Action_ID
-//        .Times(1)
-//        .WillOnce(Return(Parts_Affected));
-//    EXPECT_CALL(Interface_Out, Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, 0))
-//        .Times(1)
-//        .WillOnce(Return(1)); //the population grows by one individual at a time
-//    EXPECT_CALL(Interface_Out, Get_EIR__Part_Memo_IDs())
-//        .Times(2) //once for action info, and once for propensity dependencies
-//        .WillRepeatedly(Return(Memo_IDs));
-//    EXPECT_CALL(Interface_Out, Get_EIR__Action__PropensityFunction_MuParserString(0)) // param is Action_ID
-//        .Times(1)
-//        .WillOnce(Return(Propensity_Func));
+    EXPECT_CALL(Interface_Out, Get_EIR__Part__Amount_Initial(0)) //param is part id
+        .Times(1)
+        .WillOnce(Return(Initial_Pop_Size));
+    
+    //get action info
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__ID_Maximal())
+        .Times(2) //called twice in the for loop in SSA_SDM
+        .WillRepeatedly(Return(1)); //only one action
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__AffectedBy_Part__ID(0)) // param is Action_ID
+        .Times(1)
+        .WillOnce(Return(Parts_Affected));
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, 0))
+        .Times(1)
+        .WillOnce(Return(1)); //the population grows by one individual at a time
+    EXPECT_CALL(Interface_Out, Get_EIR__Part_Memo_IDs())
+        .Times(2) //once for action info, and once for propensity dependencies
+        .WillRepeatedly(Return(Memo_IDs));
+    EXPECT_CALL(Interface_Out, Get_EIR__Action__PropensityFunction_MuParserString(0)) // param is Action_ID
+        .Times(1)
+        .WillOnce(Return(Propensity_Func));
     
     EMA::SSA_SDM Sim = EMA::SSA_SDM();
     
@@ -110,4 +160,4 @@ TEST(SSA_SDM, ExpPopGrowth) {
     
     Evolvix::Query::TimeSeries_Amounts_Manager TSM;
     Sim.Start(TSM);
-}
+}*/

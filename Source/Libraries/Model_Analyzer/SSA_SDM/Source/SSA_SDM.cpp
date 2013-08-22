@@ -128,11 +128,24 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
         //create the Propensity Function and set its expression
         std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
         mu::Parser Propensity_Function;
-        Propensity_Function.DefineFun("nCr", nCr);
-        Propensity_Function.SetExpr(Propensity_Expression);
-        Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
-        Action_it->Set_Propensity_Function(Propensity_Function);
-        Action_it->Update_Propensity();
+        
+        try {
+            Propensity_Function.DefineFun("nCr", nCr);
+            Propensity_Function.SetExpr(Propensity_Expression);
+            Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
+            Action_it->Set_Propensity_Function(Propensity_Function);
+            Action_it->Update_Propensity();
+        } catch(const mu::Parser::exception_type& Ex_rpar) {
+            std::stringstream Msg;
+            Msg
+            << "Could not evaluate the propensity function of Action "
+            << Action_it->Get_ID() << std::endl
+            << "Function: " << Propensity_Function.GetExpr() << std::endl
+            << Ex_rpar.GetMsg() << std::endl;
+            
+            throw Evolvix::Worker_Exception(Msg.str());
+        }
+            
         Update_Total_Propensity(Action_it->Get_Propensity(), 0);
     }
 }

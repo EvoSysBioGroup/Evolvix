@@ -179,6 +179,7 @@ namespace Evolvix {
             virtual double                    Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID, Part_ID ) const;
             virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Consumed( Action_ID) const;
             virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Produced( Action_ID) const;
+            std::string                     Get_EIR__Action_Name(Action_ID) const;
             
             ////////////////////////////////////////////////////////////////////////////////
             

@@ -134,7 +134,8 @@ set(EVOLVIX_BUILD_QUEST_DIR        ${EVOLVIX_BUILD_INTREP_DIR}/Quest            
 set(EVOLVIX_SOURCE_LOGGER_DIR ${EVOLVIX_SOURCE_DIR}/Logger           CACHE INTERNAL "")
 set(EVOLVIX_BUILD_LOGGER_DIR  ${EVOLVIX_BUILD_DIR}/Logger            CACHE INTERNAL "")
 
-
+#Model analyzers
+set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM            CACHE INTERNAL "")
 
 #########
 #########

@@ -65,24 +65,6 @@ target_link_libraries(Worker_SSA_SDM_Tests ${Common_Worker_Test_Libs})
 add_dependencies(Worker_SSA_SDM_Tests gmock Worker_SSA_SDM)
 add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests)
 
-add_custom_command(
-        TARGET Worker_SSA_SDM_Tests
-        POST_BUILD
-
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/SSA_SDM_Quest_Files"
-            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/SSA_SDM_Quest_Files"
-)
-
-add_custom_command(
-        TARGET Worker_SSA_SDM_Tests
-        POST_BUILD
-
-        COMMAND ${CMAKE_COMMAND} -E copy
-            "${EVOLVIX_BUILD_WORKERS_DIR}/${CMAKE_CFG_INTDIR}/Worker_SSA_SDM"
-            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Worker_SSA_SDM"
-)
-
 #######################
 ##
 #  DAE_IDAS

@@ -61,5 +61,14 @@ target_link_libraries(SSA_SDM_Tests
 
 add_test(SSA_SDM_Tests SSA_SDM_Tests)
 
+add_custom_command(
+        TARGET SSA_SDM_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+            "${EVOLVIX_BUILD_SSA_SDM_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
+)
+
 
 
