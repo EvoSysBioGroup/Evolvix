@@ -127,54 +127,9 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
     for(; Action_it != Actions.end(); ++Action_it) {
         //create the Propensity Function and set its expression
         std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
-        mu::Parser Propensity_Function;
-        
-        try {
-            Propensity_Function.DefineFun("nCr", nCr);
-            Propensity_Function.SetExpr(Propensity_Expression);
-            Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
-            Action_it->Set_Propensity_Function(Propensity_Function);
-            Action_it->Update_Propensity();
-        } catch(const mu::Parser::exception_type& Ex_rpar) {
-            std::stringstream Msg;
-            Msg
-            << "Could not evaluate the propensity function of Action "
-            << Action_it->Get_ID() << std::endl
-            << "Function: " << Propensity_Function.GetExpr() << std::endl
-            << Ex_rpar.GetMsg() << std::endl;
-            
-            throw Evolvix::Worker_Exception(Msg.str());
-        }
-            
+        Action_it->Set_Propensity_Function(Propensity_Expression, Parts, Memo_IDs);
         Update_Total_Propensity(Action_it->Get_Propensity(), 0);
     }
-}
-
-void EMA::SSA_SDM::Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpar, const std::vector<std::string>& Memo_IDs_rpar) {
-    mu::varmap_type Variables = Propensity_Function_rpar.GetUsedVar();
-    mu::varmap_type::const_iterator Var_it = Variables.begin();
-    for(; Var_it != Variables.end(); ++Var_it) {
-        std::string Memo_ID = Var_it->first;
-        Part_ID ID = Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
-        double* Part_Amount_ptr = Parts[ID].Get_Amount_ptr();
-        Propensity_Function_rpar.DefineVar(Memo_ID, Part_Amount_ptr);
-    }
-}
-
-Evolvix::Part_ID EMA::SSA_SDM::Translate_Memo_ID(const std::string& Memo_ID_rpar, const std::vector<std::string>& Memo_IDs_rpar) const {
-    std::vector<std::string>::const_iterator Memo_ID_it = std::find(Memo_IDs_rpar.begin(), Memo_IDs_rpar.end(), Memo_ID_rpar);
-    
-    if(Memo_ID_it == Memo_IDs_rpar.end()) {
-        std::stringstream Msg;
-        Msg
-        << "Could not find the Memo_ID " << Memo_ID_rpar
-        << " in the Evolvix internal representation.";
-        
-        /// \todo print internal rep state
-        
-        ELOG(ERROR, Msg.str());
-    }
-    return Memo_ID_it - Memo_IDs_rpar.begin();
 }
 
 void EMA::SSA_SDM::Initialize_Propensity_Dependencies(const std::vector<std::string>& Memo_IDs_rpar) {
@@ -207,7 +162,7 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Part_ID>& Parts_rp
     mu::varmap_type::const_iterator Var_it = Variables_rpar.begin();
     for(; Var_it != Variables_rpar.end(); ++Var_it) {
         std::string Memo_ID = Var_it->first;
-        Part_ID ID = Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+        Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
         std::vector<Part_ID>::const_iterator Part_ID_it = std::find(Parts_rpar.begin(), Parts_rpar.end(), ID);
         if(Part_ID_it != Parts_rpar.end()) {
             return true;
@@ -218,6 +173,13 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Part_ID>& Parts_rp
 
 void EMA::SSA_SDM::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     TSM_rpar.Model_ref = this;
+    
+    if(Total_Propensity == 0) {
+        Time_Current = Time_Stop;
+        TSM_rpar.Report_Requested_Amounts(Time_Current);
+        ELOG(WARNING, "No Actions occured. All initial propensities were zero.");
+        return;
+    }
     
     while(true) {
         Step_Forward_In_Time();

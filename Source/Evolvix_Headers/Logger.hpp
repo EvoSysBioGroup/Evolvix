@@ -96,7 +96,7 @@ namespace Evolvix {
         typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_stdout_t;
         boost::shared_ptr<Sink_stdout_t> Sink_stdout_ptr;
         
-        typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_File_t;
+        typedef Sinks::synchronous_sink<Sinks::text_file_backend> Sink_File_t;
         boost::shared_ptr<Sink_File_t> Sink_File_ptr;
 
         Logger();

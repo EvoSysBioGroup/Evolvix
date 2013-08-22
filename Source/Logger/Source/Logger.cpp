@@ -72,13 +72,16 @@ E::Logger::Logger() {
 void E::Logger::Set_To_Default_Logging() {
     Logging::core::get()->set_filter
     (
-     Logging::expressions::attr<Severity>("Severity") >= Info
-     );
+        Logging::expressions::attr<Severity>("Severity") >= Info
+    );
     
     Sink_stdout_ptr->set_filter
     (
-     Expr::attr<Severity>("Severity") >= Warning
-     );
+        Expr::attr<Severity>("Severity") >= Warning
+    );
+    
+    //when auto_flush is on, performance is degraded
+    Sink_File_ptr->locked_backend()->auto_flush(false);
 }
 
 void E::Logger::Set_To_Debug_Logging() {
@@ -91,6 +94,8 @@ void E::Logger::Set_To_Debug_Logging() {
     (
         Expr::attr<Severity>("Severity") >= Debug
     );
+    
+    Sink_File_ptr->locked_backend()->auto_flush(true);
 }
 
 void E::Logger::Log(const Severity& Severity_rpar,
@@ -118,7 +123,7 @@ void E::Logger::Initialize_stdout_Sink() {
     (
      &std::clog,
      Logging::empty_deleter()
-     );
+    );
     
     Backend_ptr->add_stream(ostream_ptr);
     Backend_ptr->auto_flush(true);
@@ -135,16 +140,13 @@ void E::Logger::Initialize_File_Sink() {
     << Expr::attr<boost::posix_time::ptime>("TimeStamp") << "  |\t"
     << Expr::smessage;
     
-    Sink_File_ptr = boost::make_shared<Sink_File_t>();
-    
-    typedef Sinks::synchronous_sink<Sinks::text_ostream_backend> Sink_t;
-    boost::shared_ptr<Sink_t> Sink_ptr = boost::make_shared<Sink_t>();
-    
-    Sink_File_ptr->locked_backend()->add_stream
-    (
-     boost::make_shared< std::ofstream >("Evolvix_Log.log")
-     );
-    
+    boost::shared_ptr<Sinks::text_file_backend> Backend_ptr =
+        boost::make_shared<Sinks::text_file_backend>
+        (
+            Logging::keywords::file_name = "Evolvix_Log.txt"
+        );
+                                                        
+    Sink_File_ptr = boost::make_shared<Sink_File_t>(Backend_ptr);
     Sink_File_ptr->set_formatter(Fmt);
     Logging::core::get()->add_sink(Sink_File_ptr);
 }

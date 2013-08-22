@@ -44,6 +44,7 @@
 #include <Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp>
 #include <Evolvix_Headers/Internal_Rep/Mock_Interface_Output.hpp>
 #include <Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp>
+#include <Evolvix_Headers/Internal_Rep.hpp>
 
 namespace EMA = Evolvix::Model_Analyzer;
 namespace EIR = Evolvix::Internal_Rep;
@@ -84,20 +85,35 @@ protected:
         std::stringstream Quest_Path_Stream;
         Quest_Path_Stream
         << Build_Dir
-        << "/SSA_SDM_Quest_Files/"
+        << "/Quest_Files/"
         << ::testing::UnitTest::GetInstance()->current_test_info()->name()
         << ".epb";
         
-        Quest_Path = Quest_Path_Stream.str().c_str();     
+        EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
+        std::ifstream Quest_Stream(Quest_Path_Stream.str().c_str(), std::ios::in | std::ios::binary);
+        if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
+            std::stringstream Msg;
+            Msg << "Could not parse the Quest file " << Quest_Path_Stream.str();
+            ELOG(ERROR, Msg.str());
+            FAIL();
+        }
+        EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+        IntRep.Set_Internal_Rep(Internal_Rep_ptr);
+        Quest_Transform.Expand_Representation();
+        IntRep.Set_EIR__Simulation__Simulation_ID(0);
+        TSM.Initialize(IntRep);
     }
     
-    const char* Quest_Path;
+    EIR::Interface_Output IntRep;
+    E::Query::TimeSeries_Amounts_Manager TSM;
     EMA::SSA_SDM SDM_Sim;
 };
 
 TEST_F(Bad_Quest_Tests, Negative_Rate) {
-    
+    EXPECT_THROW(SDM_Sim.Initialize(IntRep), E::Worker_Exception);
 }
+
+
 
 /*
 TEST(SSA_SDM, ExpPopGrowth) {

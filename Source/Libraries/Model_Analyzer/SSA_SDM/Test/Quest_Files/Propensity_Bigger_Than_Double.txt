@@ -1,0 +1,489 @@
+
+
+Evolvix Quest VSV_Big_Model  {  Question :   "Can we get Collin's more detailed VSV model to work in Evolvix? (We'll get to the science after this works…)" }
+
+Simulate stochastically    until 10000
+
+
+Initial Amount of VSVN1_Genomes = 10
+Initial Amount of Polymerases   = 500
+Initial Amount of Ribosomes     = 5000
+Initial Amount of Le_Transcripts   = 1
+Initial Amount of N_Transcripts   = 1
+Initial Amount of P_Transcripts   = 1
+Initial Amount of M_Transcripts   = 1
+Initial Amount of G_Transcripts   = 1
+Initial Amount of L_Transcripts   = 1
+Initial Amount of N_Proteins   = 1
+Initial Amount of P_Proteins   = 1
+Initial Amount of M_Proteins   = 1
+Initial Amount of G_Proteins   = 1
+Initial Amount of L_Proteins   = 1
+Initial Amount of VSVN1_AntiGenomes   = 1
+Initial Amount of VSVN1_Genomes_Condensed   = 1
+
+
+//////////////////////////////////////////////////////////////
+////
+//  Degradation Reactions
+////
+
+Action      Le_Transcripts_Degrade Does.Transform {
+
+    1 Le_Transcripts  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      N_Transcripts_Degrade  Does.Transform {
+
+    1 N_Transcripts  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      P_Transcripts_Degrade  Does.Transform {
+
+    1 P_Transcripts  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      M_Transcripts_Degrade  Does.Transform {
+
+    1 M_Transcripts  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      G_Transcripts_Degrade  Does.Transform {
+
+    1 G_Transcripts  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      L_Transcripts_Degrade  Does.Transform {
+
+    1 L_Transcripts  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      N_Proteins_Degrade  Does.Transform {
+
+    1 N_Proteins  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      P_Proteins_Degrade  Does.Transform {
+
+    1 P_Proteins  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      M_Proteins_Degrade  Does.Transform {
+
+    1 M_Proteins  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      G_Proteins_Degrade  Does.Transform {
+
+    1 G_Proteins  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      L_Proteins_Degrade  Does.Transform {
+
+    1 L_Proteins  ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      VSVN1_Genomes_Degrade Does.Transform {
+
+    1 VSVN1_Genomes ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      VSVN1_AntiGenomes_Degrades Does.Transform {
+
+    1 VSVN1_AntiGenomes ---[ Rate = 0.001 ]-> 
+
+}
+
+Action      VSVN1_Genomes_Condensed_Degrade Does.Transform {
+
+    1 VSVN1_Genomes_Condensed ---[ Rate = 0.001 ]-> 
+
+}
+
+
+//////////////////////////////////////////////////////////////
+////
+//  Transcription Reactions
+////
+
+Action      VSVN1_Genome_Begins_Transcription Does.Transform {
+
+    1 VSVN1_Genomes + 1 Polymerases ---[ Rate = 0.1 ]-> 1 VSVN1_Genomes + 1 VSVN1_Genome_Pol_Complex1
+
+}
+
+
+////////////
+// Le Transcription
+
+Action      VSVN1_Genome_First_Half_Le_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex1 ---[ Rate = 0.667 ]-> 1 VSVN1_Genome_Pol_Complex2
+
+}
+
+Action      VSVN1_Genome_Second_Half_Le_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex2 ---[ Rate = 0.667 ]-> 1 VSVN1_Genome_Pol_Complex3 + 1 Le_Transcripts
+
+}
+
+
+////////////
+// N Transcription
+
+Action      VSVN1_Genome_First_Half_N_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex3 ---[ Rate = 0.0222 ]-> 1 VSVN1_Genome_Pol_Complex4
+
+}
+
+Action      Polymerase_Falls_Off_During_N_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex3 ---[ Rate = 0.00741 ]-> 1 Polymerases
+
+}
+
+Action      VSVN1_Genome_Second_Half_N_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex4 ---[ Rate = 0.0222 ]-> 1 VSVN1_Genome_Pol_Complex5 + 1 N_Transcripts
+
+}
+
+
+////////////
+// P Transcription
+
+Action      VSVN1_Genome_First_Half_P_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex5 ---[ Rate = 0.0364 ]-> 1 VSVN1_Genome_Pol_Complex6
+
+}
+
+Action      Polymerase_Falls_Off_During_P_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex5 ---[ Rate = 0.0123 ]-> 1 Polymerases
+
+}
+
+Action      VSVN1_Genome_Second_Half_P_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex6 ---[ Rate = 0.0364 ]-> 1 VSVN1_Genome_Pol_Complex7 + 1 P_Transcripts
+
+}
+
+
+////////////
+// M Transcription
+
+Action      VSVN1_Genome_First_Half_M_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex7 ---[ Rate = 0.0351 ]-> 1 VSVN1_Genome_Pol_Complex8
+
+}
+
+Action      Polymerase_Falls_Off_During_M_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex7 ---[ Rate = 0.0117 ]-> 1 Polymerases
+
+}
+
+Action      VSVN1_Genome_Second_Half_M_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex8 ---[ Rate = 0.0351 ]-> 1 VSVN1_Genome_Pol_Complex9 + 1 M_Transcripts
+
+}
+
+
+////////////
+// G Transcription
+
+Action      VSVN1_Genome_First_Half_G_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex9 ---[ Rate = 0.0177 ]-> 1 VSVN1_Genome_Pol_Complex10
+
+}
+
+Action      Polymerase_Falls_Off_During_G_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex9 ---[ Rate = 0.00628 ]-> 1 Polymerases
+
+}
+
+Action      VSVN1_Genome_Second_Half_G_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex10 ---[ Rate = 0.0177 ]-> 1 VSVN1_Genome_Pol_Complex11 + 1 G_Transcripts
+
+}
+
+
+////////////
+// L Transcription
+
+Action      VSVN1_Genome_First_Half_L_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex11 ---[ Rate = 0.00469 ]-> 1 VSVN1_Genome_Pol_Complex12
+
+}
+
+Action      Polymerase_Falls_Off_During_L_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex11 ---[ Rate = 0.00163 ]-> 1 Polymerases
+
+}
+
+Action      VSVN1_Genome_Second_Half_L_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex12 ---[ Rate = 0.00469 ]-> 1 VSVN1_Genome_Pol_Complex13 + 1 L_Transcripts
+
+}
+
+
+////////////
+// Finish Transcription
+
+Action      VSVN1_Genome_First_Half_Finish_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex13 ---[ Rate = 0.4 ]-> 1 VSVN1_Genome_Pol_Complex14
+
+}
+
+Action      VSVN1_Genome_Second_Half_Finish_Transcription Does.Transform {
+
+    1 VSVN1_Genome_Pol_Complex14 ---[ Rate = 0.4 ]-> 1 Polymerases
+
+}
+
+
+//////////////////////////////////////////////////////////////
+////
+//  Translation Reactions
+////
+
+
+////////////
+// N Translation
+
+
+Action      Transcript_N_Translation_Begins Does.Transform {
+
+    1 N_Transcripts + 1 Ribosomes ---[ Rate = 0.1 ]-> 1 N_Transcripts + 1 Ribosomes_Translating_N1
+
+}
+
+Action      Transcript_N_Translation_Continues Does.Transform {
+
+    1 Ribosomes_Translating_N1 ---[ Rate = 0.00198 ]-> Ribosomes_Translating_N2
+
+}
+
+Action      Transcript_N_Translation_Finishes Does.Transform {
+
+    1 Ribosomes_Translating_N2 ---[ Rate = 0.00198 ]-> 1 Ribosomes  +   1 N_Proteins
+
+}
+
+
+////////////
+// P Translation
+
+
+Action      Transcript_P_Translation_Begins Does.Transform {
+
+    1 P_Transcripts + 1 Ribosomes ---[ Rate = 0.1 ]-> 1 P_Transcripts + 1 Ribosomes_Translating_P1
+
+}
+
+Action      Transcript_P_Translation_Continues Does.Transform {
+
+    1 Ribosomes_Translating_P1 ---[ Rate = 0.00207 ]-> Ribosomes_Translating_P2
+
+}
+
+Action      Transcript_P_Translation_Finishes Does.Transform {
+
+    1 Ribosomes_Translating_P2 ---[ Rate = 0.00207 ]-> 1 Ribosomes  +   1 P_Proteins
+
+}
+
+
+////////////
+// M Translation
+
+
+Action      Transcript_M_Translation_Begins Does.Transform {
+
+    1 M_Transcripts + 1 Ribosomes ---[ Rate = 0.1 ]-> 1 M_Transcripts + 1 Ribosomes_Translating_M1
+
+}
+
+Action      Transcript_M_Translation_Continues Does.Transform {
+
+    1 Ribosomes_Translating_M1 ---[ Rate = 0.00206 ]-> Ribosomes_Translating_M2
+
+}
+
+Action      Transcript_M_Translation_Finishes Does.Transform {
+
+    1 Ribosomes_Translating_M2 ---[ Rate = 0.00206 ]-> 1 Ribosomes  +   1 M_Proteins
+
+}
+
+
+////////////
+// G Translation
+
+
+Action      Transcript_G_Translation_Begins Does.Transform {
+
+    1 G_Transcripts + 1 Ribosomes ---[ Rate = 0.1 ]-> 1 G_Transcripts + 1 Ribosomes_Translating_G1
+
+}
+
+Action      Transcript_G_Translation_Continues Does.Transform {
+
+    1 Ribosomes_Translating_G1 ---[ Rate = 0.000704 ]-> Ribosomes_Translating_G2
+
+}
+
+Action      Transcript_G_Translation_Finishes Does.Transform {
+
+    1 Ribosomes_Translating_G2 ---[ Rate = 0.000704 ]-> 1 Ribosomes  +   1 G_Proteins
+
+}
+
+
+////////////
+// L Translation
+
+
+Action      Transcript_L_Translation_Begins Does.Transform {
+
+    1 L_Transcripts + 1 Ribosomes ---[ Rate = 0.1 ]-> 1 L_Transcripts + 1 Ribosomes_Translating_L1
+
+}
+
+Action      Transcript_L_Translation_Continues Does.Transform {
+
+    1 Ribosomes_Translating_L1 ---[ Rate = 0.0014 ]-> Ribosomes_Translating_L2
+
+}
+
+Action      Transcript_L_Translation_Finishes Does.Transform {
+
+    1 Ribosomes_Translating_L2 ---[ Rate = 0.0014 ]-> 1 Ribosomes  +   1 L_Proteins
+
+}
+
+
+//////////////////////////////////////////////////////////////
+////
+//  Replication Reactions
+////
+
+
+////////////
+// Replicate VSVN1_Genome
+
+
+Action      Replication_of_VSVN1_Genome_Begins Does.Transform {
+
+    1 VSVN1_Genomes + 1 Polymerases + 1258 N_Proteins ---[ Rate = 0.1 ]-> 1 VSVN1_Genomes + 1 Replicating_VSVN1_Genomes_1
+
+}
+
+Action      Replication_of_VSVN1_Genome_Continues Does.Transform {
+
+    1 Replicating_VSVN1_Genomes_1 ---[ Rate = 0.00267 ]-> 1 Replicating_VSVN1_Genomes_2
+
+}
+
+Action      Transcript_N_Translation_Begins Does.Transform {
+
+    1 Replicating_VSVN1_Genomes_2 ---[ Rate = 0.00267 ]-> 1 Polymerases + 1 VSVN1_AntiGenomes + 0 VSVN1_Genome_Errors
+
+}
+
+
+////////////
+// Replicate VSVN1_AntiGenome
+
+
+Action      Replication_of_VSVN1_AntiGenome_Begins Does.Transform {
+
+    1 VSVN1_AntiGenomes + 1 Polymerases + 1258 N_Proteins ---[ Rate = 0.1 ]-> 1 VSVN1_AntiGenomes + 1 Replicating_VSVN1_AntiGenomes_1
+
+}
+
+Action      Replication_of_VSVN1_AntiGenome_Continues Does.Transform {
+
+    1 Replicating_VSVN1_AntiGenomes_1 ---[ Rate = 0.00267 ]-> 1 Replicating_VSVN1_AntiGenomes_2
+
+}
+
+Action      Transcript_N_Translation_Begins Does.Transform {
+
+    1 Replicating_VSVN1_AntiGenomes_2 ---[ Rate = 0.00267 ]-> 1 Polymerases + 1 VSVN1_Genomes + 0 VSVN1_AntiGenome_Errors
+
+}
+
+
+TimeSeries MyTS {  Does {
+        Record Separately the Amount of Part        VSVN1_Genomes 
+        From                    0 
+        Until                   10000 
+
+        Report changes exceeding  0.01    [ Relative ]     // Options are: "Relative" }}
+
+TimeSeries MyTS {  Does {
+        Record Separately the Amount of Part        N_Transcripts 
+        From                    0 
+        Until                   10000 
+
+        Report changes exceeding  0.01    [ Relative ]     // Options are: "Relative" }}
+
+TimeSeries MyTS {  Does {
+        Record Separately the Amount of Part        N_Proteins 
+        From                    0 
+        Until                   10000 
+
+        Report changes exceeding  0.01    [ Relative ]     // Options are: "Relative" }}
+
+
+/!!
+
+TimeSeries MyTS {  Does {
+        Record Separately the Amount of Part        G_Proteins 
+        
+}}
+
+        Record Separately the Amount of Part        Polymerases 
+        Record Separately the Amount of Part        Ribosomes 
+        Record Separately the Amount of Part        Le_Transcripts 
+        Record Separately the Amount of Part        N_Transcripts 
+        Record Separately the Amount of Part        P_Transcripts 
+        Record Separately the Amount of Part        M_Transcripts 
+        Record Separately the Amount of Part        G_Transcripts 
+        Record Separately the Amount of Part        L_Transcripts 
+        Record Separately the Amount of Part        N_Proteins 
+        Record Separately the Amount of Part        P_Proteins 
+        Record Separately the Amount of Part        M_Proteins 
+        Record Separately the Amount of Part        L_Proteins 
+        Record Separately the Amount of Part        VSVN1_AntiGenomes 
+        Record Separately the Amount of Part        VSVN1_Genomes_Condensed 
+
+!!/
+
+ 

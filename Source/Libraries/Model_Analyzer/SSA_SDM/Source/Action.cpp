@@ -50,6 +50,8 @@ EMA::Action::Action() {
 
 EMA::Action::Action(const Action_ID ID_vpar) {
     ID = ID_vpar;
+    Propensity_Function.DefineFun("nCr", nCr);
+    Propensity_Function.SetExpr("");
     Propensity = NAN;
 }
 
@@ -117,10 +119,25 @@ std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
     return IDs_Of_Affected_Parts;
 }
 
-void EMA::Action::Set_Propensity_Function(const mu::Parser& Propensity_Function_rpar) {
-    Propensity_Function = mu::Parser(Propensity_Function_rpar);
+void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,
+                                          std::vector<Part>& Parts_rpar,
+                                          const std::vector<std::string>& Memo_IDs_rpar) {
+    Propensity_Function.SetExpr(Expression_rpar);
+    Update_Propensity();
 }
 
-mu::Parser EMA::Action::Get_Propensity_Function() const {
+void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
+                                            const std::vector<std::string>& Memo_IDs_rpar) {
+    mu::varmap_type Variables = Propensity_Function.GetUsedVar();
+    mu::varmap_type::const_iterator Var_it = Variables.begin();
+    for(; Var_it != Variables.end(); ++Var_it) {
+        std::string Memo_ID = Var_it->first;
+        Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+        double* Part_Amount_ptr = Parts_rpar[ID].Get_Amount_ptr();
+        Propensity_Function.DefineVar(Memo_ID, Part_Amount_ptr);
+    }
+}
+
+mu::Parser EMA::Action::Get_Propensity_Function() {
     return Propensity_Function;
 }

@@ -43,7 +43,9 @@
 #define SSA_SDM_Tests_Action_hpp
 
 #include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Translate_Memo_ID.hpp>
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
+#include <Evolvix_Headers/Model_Analyzer/nCr.hpp>
 
 #include <muParser/muParser.h>
 
@@ -112,12 +114,23 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @param     mu::Parser object that serves as the propensity function
         ///
-        void Set_Propensity_Function(const mu::Parser&);
+        void Set_Propensity_Function(const std::string& Expression_rpar,
+                                     std::vector<Part>& Parts_rpar,
+                                     const std::vector<std::string>& Memo_IDs_rpar);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Matches the variables in a muParser expression to the corresponding Parts' amounts.
+        ///  @param     std::vector<Part> which is all the Parts in the model.
+        ///  @param     std::vector<std::string> constains all of the Memo_IDs
+        ///             sorted by their corresponding Part_IDs.
+        ///
+        void Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
+                                       const std::vector<std::string>& Memo_IDs_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    mu::Parser which is the propensity function
         ///
-        mu::Parser Get_Propensity_Function() const;
+        mu::Parser Get_Propensity_Function();
         
     private:
         Action_ID ID; ///< Unique identifier of the action

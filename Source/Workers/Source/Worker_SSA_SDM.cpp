@@ -57,7 +57,7 @@ void E::Worker::Start(const EIR::Interface_Output& IntRep_rpar) {
 void E::Worker_SSA_SDM::Start(const EIR::Interface_Output& IntRep_rpar) {
     E::Model_Analyzer::SSA_SDM SDM_Simulator;
     
-    ELOG(INFO, "Initializng the SSA_SDM_Worker.");
+    ELOG(INFO, "Initializing the SSA_SDM_Worker.");
     SDM_Simulator.Initialize(IntRep_rpar);
     
     E::Query::TimeSeries_Amounts_Manager TSM;
