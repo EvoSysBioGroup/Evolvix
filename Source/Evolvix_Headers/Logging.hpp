@@ -55,6 +55,12 @@
 #include <boost/log/sources/record_ostream.hpp>
 #include <boost/log/utility/empty_deleter.hpp>
 
+#include <boost/chrono.hpp>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 ///  @brief     Use these macros for reporting the severity level of messages.
 #define ERROR   Evolvix::Logger::Severity::Error
 #define WARNING Evolvix::Logger::Severity::Warning

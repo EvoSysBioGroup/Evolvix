@@ -47,7 +47,7 @@ EMA::Action::Action() {
     throw "Attempted to create an Action with the Action's default constructor.";
 }
 
-EMA::Action::Action(const Action_ID ID_vpar) {
+EMA::Action::Action(const Evolvix::Action_ID ID_vpar) {
     ID = ID_vpar;
     Propensity = NAN;
 }

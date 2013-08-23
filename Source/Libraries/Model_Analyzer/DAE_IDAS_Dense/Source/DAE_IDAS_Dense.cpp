@@ -52,7 +52,7 @@ EMA::DAE_IDAS_Dense::DAE_IDAS_Dense() {
 EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 }
 
-void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& IDAS_rpar) {
+void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Output& IDAS_rpar) {
 
     NumberOfParts = IDAS_rpar.Get_EIR__Part__ID_Maximal(); //It takes the dots into consideration so thats why it divides
     
@@ -157,7 +157,7 @@ double EMA::DAE_IDAS_Dense::Get_Part_Amount_PreviousTimeStep(const size_t Part_I
     return Data_container(StateVariables_PreviousTimeStep, Part_ID_vpar);
 }
 
-void EMA::DAE_IDAS_Dense::Start(Query::TimeSeries_Amounts_Manager& TSM_rpar){
+void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar){
     TSM_rpar.Model_ref = this;
     Time_Start += Step_Size;
     Time_Global_Current = Time_Start;
@@ -274,11 +274,11 @@ void EMA::DAE_IDAS_Dense::Set_Time_Stop(double){
     
 }
 
-double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Part_ID Part_ID_vpar, const double Amount_Input_vpar) const {    
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Time(const Evolvix::Part_ID Part_ID_vpar, const double Amount_Input_vpar) const {    
     return Time_Global_Current;
 }
  
-double EMA::DAE_IDAS_Dense::Get_Interpolated_Amount(const Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
+double EMA::DAE_IDAS_Dense::Get_Interpolated_Amount(const Evolvix::Part_ID Part_ID_vpar, const double Time_Input_vpar) const {
     N_Vector Interpolated_Values = N_VNew_Serial(NumberOfParts);
     IDAGetDky(ida_mem, Time_Input_vpar, 0, Interpolated_Values);
     return Data_container(Interpolated_Values, Part_ID_vpar);

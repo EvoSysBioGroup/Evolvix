@@ -158,7 +158,7 @@ function(Process_Command_Line_Args)
     
     # Handle cleaning requests here since it wipes out the cache files
     # We need to do this so we can save variables again to the cache
-    if(CleanEvolvix)
+    if(CleanEvolvix AND NOT WIN32)
         Clean_Evolvix_Build_Components()
     endif()
 

@@ -16,7 +16,7 @@ EQ::TimeSeries_Amounts_Manager::TimeSeries_Amounts_Manager() {
 EQ::TimeSeries_Amounts_Manager::~TimeSeries_Amounts_Manager() {
 }
 
-void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Output &TS_rpar) {
+void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Interface_Output &TS_rpar) {
 
 
     

@@ -121,10 +121,8 @@ foreach(file ${Evolvix_Language_Grammar_Files})
             OUTPUT ${temp_Parser_header_dest}
             OUTPUT ${temp_token_file}
             COMMAND ${ANTLR_COMMAND} ${file}
-            COMMAND ${CMAKE_COMMAND} -E copy   ${temp_Parser_header_src} ${temp_Parser_header_dest}
-            COMMAND ${CMAKE_COMMAND} -E copy   ${temp_Lexer_header_src}  ${temp_Lexer_header_dest}
-            COMMAND ${CMAKE_COMMAND} -E remove ${temp_Parser_header_src} 
-            COMMAND ${CMAKE_COMMAND} -E remove ${temp_Lexer_header_src}
+            COMMAND ${CMAKE_COMMAND} -E rename   ${temp_Parser_header_src} ${temp_Parser_header_dest}
+            COMMAND ${CMAKE_COMMAND} -E rename   ${temp_Lexer_header_src}  ${temp_Lexer_header_dest}
             DEPENDS ${file}
         )
     endif()

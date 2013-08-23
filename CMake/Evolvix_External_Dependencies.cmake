@@ -101,69 +101,56 @@ function(Set_Up_External_Project_boost)
 #TODO add logic for switching between debug and release versions of boost
 
     if(NOT BOOST_TARGET_EXISTS)    
-		
-#		SET(CMAKE_INCLUDE_PATH ${CMAKE_INCLUDE_PATH} ${EVOLVIX_BUILD_DEPS_DIR}/include/boost)
-#        SET(CMAKE_LIBRARY_PATH ${CMAKE_LIBRARY_PATH} ${EVOLVIX_BUILD_DEPS_DIR}/lib)
-#
-#        set(Boost_USE_STATIC_LIBS ON) 
-#        set(Boost_USE_MULTITHREADED ON)  
-#        find_package(Boost ${EVOLVIX_BOOST_MAJOR_VERSION}.${EVOLVIX_BOOST_MINOR_VERSION}.${EVOLVIX_BOOST_PATCH_VERSION} EXACT
-#            COMPONENTS
-#                filesystem
-#                system
-#                log
-#                thread
-#                chrono
-#                date_time
-#            PATHS
-#                ${EVOLVIX_BUILD_DEPS_DIR}/lib
-#        ) 
-#        
-#        if(Boost_FOUND)
-#            set(BOOST_FILESYSTEM_LIB  Boost_FILESYSTEM_LIBRARY CACHE INTERNAL "")
-#            set(BOOST_SYSTEM_LIB      Boost_SYSTEM_LIBRARY CACHE INTERNAL "")
-#            set(BOOST_LOG_LIB         Boost_LOG_LIBRARY CACHE INTERNAL "")
-#            set(BOOST_LOG_SETUP_LIB   Boost_THREAD_LIBRARY CACHE INTERNAL "")
-#            set(BOOST_THREAD_LIB      Boost_CHRONO_LIBRARY CACHE INTERNAL "")
-#            set(BOOST_CHRONO_LIB      Boost_DATE_TIME_LIBRARY CACHE INTERNAL "")
-#            
-#            add_custom_target(boost) # The libraries are here, but we still need a target for other components to reference
-#
-#        else()
-        
-    		set(VISUAL_STUDIO FALSE)
+		        
+    	set(Visual_Studio FALSE)
             
-    		if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+    	if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
     		
-    			set(VISUAL_STUDIO TRUE)
+    		set(Visual_Studio TRUE)
+
+			#set(boost_B2 b2 runtime-link=static)
     
-                set(boost_BOOTSTRAP_COMMAND ${EVOLVIX_SOURCE_BOOST_DIR}/bootstrap.bat)
-                set(boost_B2 "b2 ")
-            
-            elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-                set(boost_BOOTSTRAP_COMMAND "${EVOLVIX_SOURCE_BOOST_DIR}/bootstrap.sh" )
+        elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
+            set(boost_BOOTSTRAP_COMMAND "${EVOLVIX_SOURCE_BOOST_DIR}/bootstrap.sh" )
                 
-                #this line of code is not tested, so it may not work
-                set(boost_B2 ./b2 variant=debug toolset=gcc cxxflags=-std=c++11)
+            #this line of code is not tested, so it may not work
+            set(boost_B2 ./b2 toolset=gcc cxxflags=-std=c++11)
             
-            elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-                set(boost_BOOTSTRAP_COMMAND "${EVOLVIX_SOURCE_BOOST_DIR}/bootstrap.sh" )
+        elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+            set(boost_BOOTSTRAP_COMMAND "${EVOLVIX_SOURCE_BOOST_DIR}/bootstrap.sh" )
                 
-                #TODO add logic for switching between debug and release
-                set(boost_B2 ./b2 variant=debug toolset=clang cxxflags=-std=c++11\ -stdlib=libc++ linkflags=-stdlib=libc++)
+            #TODO add logic for switching between debug and release
+            set(boost_B2 ./b2 toolset=clang cxxflags=-std=c++11\ -stdlib=libc++ linkflags=-stdlib=libc++)
             
-            else()
-                message(FATAL "Edit this line for your compiler, so that boost's b2 executable uses the proper C++11 library")
-            endif()
+        else()
+            message(FATAL "Edit this line for your compiler, so that boost's b2 executable uses the proper C++11 library")
+        endif()
     
-            set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_BOOST_DIR})
+		if (Visual_Studio)
+			add_custom_target(boost)
+
+			# ToDo : Put some of these here for each library (or just fix this so it works and we don't need to import libraries...):
+			#    add_library(name STATIC IMPORTED)
+			#    set_property(TARGET name PROPERTY IMPORTED_LOCATION ${path}/libname.lib)
+			#
+
+			set(BOOST_FILESYSTEM_LIB  ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_filesystem-vc110-mt-gd-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib CACHE INTERNAL "")
+			set(BOOST_SYSTEM_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_system-vc110-mt-gd-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib     CACHE INTERNAL "")
+			set(BOOST_LOG_LIB         ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_log-vc110-mt-gd-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib        CACHE INTERNAL "")
+			set(BOOST_LOG_SETUP_LIB   ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_log_setup-vc110-mt-gd-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib  CACHE INTERNAL "")
+			set(BOOST_THREAD_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_thread-vc110-mt-gd-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib     CACHE INTERNAL "")
+			set(BOOST_DATE_TIME_LIB   ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_date_time-vc110-mt-gd-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib  CACHE INTERNAL "")
+
+		else()
+			set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_BOOST_DIR})
             
-            set(boost_COMMAND ${boost_B2}
-                architecture=x86  address-model=64
-                --prefix=${EVOLVIX_BUILD_DEPS_DIR}
-                link=static
-                --stagedir=${EVOLVIX_BUILD_DEPS_DIR} stage
-            )
+			set(boost_COMMAND ${boost_B2}
+				architecture=x86  address-model=64
+				--prefix=${EVOLVIX_BUILD_DEPS_DIR}
+				link=static
+				variant=debug
+				--build-dir=${EVOLVIX_BUILD_DEPS_DIR}/boost
+			)
     
     		ExternalProject_Add(boost
     			SOURCE_DIR ${EVOLVIX_SOURCE_BOOST_DIR}
@@ -176,32 +163,23 @@ function(Set_Up_External_Project_boost)
     			LOG_INSTALL 1
     		)
     
-            if(VISUAL_STUDIO)
-                set(BOOST_FILESYSTEM_LIB  ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_filesystem-vc110-mt-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib CACHE INTERNAL "")
-                set(BOOST_SYSTEM_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_system-vc110-mt-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib     CACHE INTERNAL "")
-                set(BOOST_LOG_LIB         ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_log-vc110-mt-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib        CACHE INTERNAL "")
-                set(BOOST_THREAD_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_thread-vc110-mt-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib     CACHE INTERNAL "")
-                set(BOOST_CHRONO_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_chrono-vc110-mt-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib     CACHE INTERNAL "")
-                set(BOOST_DATE_TIME_LIB   ${EVOLVIX_BUILD_DEPS_DIR}/lib/libboost_date_time-vc110-mt-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}.lib  CACHE INTERNAL "")
-            else()
-                set(BOOST_FILESYSTEM_LIB  ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_filesystem${CMAKE_STATIC_LIBRARY_SUFFIX}  CACHE INTERNAL "")
-                set(BOOST_SYSTEM_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_system${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
-                set(BOOST_LOG_LIB         ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_log${CMAKE_STATIC_LIBRARY_SUFFIX}         CACHE INTERNAL "")
-                set(BOOST_THREAD_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_thread${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
-                set(BOOST_CHRONO_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_chrono${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
-                set(BOOST_DATE_TIME_LIB   ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_date_time${CMAKE_STATIC_LIBRARY_SUFFIX}   CACHE INTERNAL "")
-            endif()
-    
-            add_custom_command(
-                TARGET boost
-                POST_BUILD
-        
-                COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_BUILD_DEPS_DIR}/include/boost-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}/boost  ${EVOLVIX_BUILD_DEPS_DIR}/include/boost
-                COMMAND ${CMAKE_COMMAND} -E remove_directory ${EVOLVIX_BUILD_DEPS_DIR}/include/boost-1_54
-            )
+			set(BOOST_FILESYSTEM_LIB  ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_filesystem${CMAKE_STATIC_LIBRARY_SUFFIX}  CACHE INTERNAL "")
+			set(BOOST_SYSTEM_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_system${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
+			set(BOOST_LOG_LIB         ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_log${CMAKE_STATIC_LIBRARY_SUFFIX}         CACHE INTERNAL "")
+			set(BOOST_THREAD_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_thread${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
+			set(BOOST_CHRONO_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_chrono${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
+			set(BOOST_DATE_TIME_LIB   ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}boost_date_time${CMAKE_STATIC_LIBRARY_SUFFIX}   CACHE INTERNAL "")
 
-#        endif()
+			add_custom_command(
+				TARGET boost
+				POST_BUILD
         
+				COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_BUILD_DEPS_DIR}/include/boost-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}/boost  ${EVOLVIX_BUILD_DEPS_DIR}/include/boost
+				COMMAND ${CMAKE_COMMAND} -E remove_directory ${EVOLVIX_BUILD_DEPS_DIR}/include/boost-1_54
+			)
+
+		endif()
+    
         set(BOOST_TARGET_EXISTS TRUE CACHE INTERNAL "")
         
     endif()

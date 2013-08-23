@@ -49,6 +49,7 @@ add_executable(Logging_Tests
                 "${CMAKE_CURRENT_SOURCE_DIR}/Logging_Tests.cpp"
                 "${EVOLVIX_HEADER_DIR}/Logging.hpp")
 
+
 add_dependencies(Logging_Tests gmock)
 
 add_test(Logging_Tests Logging_Tests)
@@ -61,6 +62,6 @@ target_link_libraries(Logging_Tests
                         ${BOOST_SYSTEM_LIB}
                         ${BOOST_LOG_LIB}
                         ${BOOST_THREAD_LIB}
+                        ${BOOST_DATE_TIME_LIB}
                         ${BOOST_LOG_SETUP_LIB}
-                        ${BOOST_CHRONO_LIB}
-                        ${BOOST_DATE_TIME_LIB})
+)

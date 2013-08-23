@@ -41,6 +41,10 @@
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
+#ifdef _WIN32
+#include <Windows.h>
+#endif
+
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
@@ -256,7 +260,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 }
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
-                 const TimeSeries_ID& TS_ID,                // TimeSeries_ID
+                 const Evolvix::TimeSeries_ID& TS_ID,                // TimeSeries_ID
                  const std::string& Observed_Part_Identifier,     // Part_Indentifier (Part_ID, Memo_ID, Part_Name)
                  const std::string& StartTime,              // Time_Start
                  const std::string& StopTime,               // EndTime
@@ -305,7 +309,7 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
 }
 
 void EIR::Interface_Input::Set_EIR__Simulation__Time(
-                         const Simulation_ID& Sim_ID,
+                         const Evolvix::Simulation_ID& Sim_ID,
                          const std::string& Time_Start,
                          const std::string& Time_Stop){
     EPB::Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new  EPB::Simulation_Does_Section_Fields;
@@ -319,7 +323,7 @@ void EIR::Interface_Input::Set_EIR__Simulation__Time(
 }
 
 void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
-                        const Simulation_ID& Sim_ID,
+                        const Evolvix::Simulation_ID& Sim_ID,
                         const std::string& Relative_Tolerance,
                         const std::string& InitialStepsize)
 {
@@ -336,7 +340,7 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     
 }
 
-void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID Sim_ID_vpar, const int64 Number_Of_Runs_vpar) {
+void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Evolvix::Simulation_ID Sim_ID_vpar, const Evolvix::int64 Number_Of_Runs_vpar) {
     
     EPB::Field_Simulation_Details_SSA_SDM *SSA_SDM_Protobuf = new  EPB::Field_Simulation_Details_SSA_SDM;
     Internal_Rep_ptr->mutable_simulation(Sim_ID_vpar)->mutable_specific()->mutable_is()->set_simulation_type("SSA_SDM");
@@ -355,7 +359,7 @@ void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Simulation
 }
 
 void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
-                                                         const Part_ID PT_ID,
+                                                         const Evolvix::Part_ID PT_ID,
                                                          const std::string& Init_Value)
 {
     
@@ -365,12 +369,12 @@ void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
 }
 
 void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
-                                    const Action_ID Action_ID_vpar,
-                                    const Item_ID NamespaceID_vpar,
+                                    const Evolvix::Action_ID Action_ID_vpar,
+                                    const Evolvix::Item_ID NamespaceID_vpar,
                                     const std::string& UserName_rpar,
                                     const std::string& UserIndex_rpar,
                                     const std::string& SubCatName_rpar,
-                                    const Item_ID SubCatID_vpar) {
+                                    const Evolvix::Item_ID SubCatID_vpar) {
     Protobuf::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Rate_Equation_Input* Protobuf_Rate_ptr
     =
     Internal_Rep_ptr->
@@ -387,7 +391,6 @@ void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
 
 bool EIR::Interface_Input::is_ID(const std::string& str)
 {
-    std::string::const_iterator it = str.begin();
-    while (it != str.end() && std::isdigit(*it)) ++it;
-    return !str.empty() && it == str.end();
+
+	return(strspn( str.c_str(), "0123456789" ) == str.size());
 }

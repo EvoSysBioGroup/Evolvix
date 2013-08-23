@@ -144,7 +144,7 @@ EPB::Quest* Evolvix::Parser::Create_Predator_Prey_Internal_Rep() {
 }
 
 
-EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(std::string Quest_File_Path)
+EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(const std::string Quest_File_Path)
 {
 
 ////
@@ -152,7 +152,7 @@ EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(std::string Quest_File_Pa
 ////
     if (Quest_File_Path.empty())
     {
-        std::cerr << "" << std::endl;
+        std::cerr << "File path passed to Evolvix_File_Parsing was empty. This should be an error." << std::endl;
     }else
     {
         BFS::path Quest_Path = Quest_File_Path;

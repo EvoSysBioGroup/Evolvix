@@ -101,7 +101,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
     
 }
 
-void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(Action_ID Action_ID_vpar) {
+void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(Evolvix::Action_ID Action_ID_vpar) {
     
     size_t Max_Index
     =
@@ -173,7 +173,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
 }
 
 
-void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Part_ID& Part_ID_vpar, Interface_Output& Interface_Out) {
+void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Evolvix::Part_ID& Part_ID_vpar, Interface_Output& Interface_Out) {
     
     std::stringstream Expression;
     

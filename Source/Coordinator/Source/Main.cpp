@@ -77,7 +77,10 @@
 //
 
 #include <sys/types.h>
+
+#ifndef _WIN32
 #include <unistd.h>
+#endif
 
 #include <iostream>
 #include <fstream>
@@ -157,7 +160,7 @@ int main(int argc, char* argv[]) {
     Evolvix::Parser myParser;
 
     // Parses the actual file input
-    EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.c_str());
+	EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.string().c_str());
     
     // Runs the demo model
     //EPB::Quest* Internal_Rep_ptr = myParser.Create_Predator_Prey_Internal_Rep();

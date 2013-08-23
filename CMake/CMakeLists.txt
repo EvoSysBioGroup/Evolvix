@@ -63,7 +63,13 @@ if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
     
     include(CTest)
     include(Evolvix_External_Dependencies)
-    
+
+    # Workaround for gtest and gmock with C++11 on Windows
+    if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+        add_definitions(-D_VARIADIC_MAX=10)
+	add_definitions(-DBOOST_CHRONO_HEADER_ONLY)
+    endif()
+
     # Include the most commonly used header directories
     # ToDo : This should be removed. Evolvix headers should be moved to build
     include_directories("${EVOLVIX_SOURCE_DIR}")
