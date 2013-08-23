@@ -149,8 +149,11 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
     for(; Var_it != Variables.end(); ++Var_it) {
         std::string Memo_ID = Var_it->first;
         
+        //needs to be defined outside of the try-catch block
+        //otherwise ID goes out out scope, and Parts_rpar[ID] doesn't work
+        Part_ID ID;
         try {
-            Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+            ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
         } catch(const Worker_Exception& Ex_rpar) {
             std::stringstream Msg;
             Msg

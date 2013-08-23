@@ -76,7 +76,7 @@ int main(int argc, char **argv) {
     return RUN_ALL_TESTS();
 }
 
-class Bad_Quest_Tests : public ::testing::Test {
+class Quest_Tests : public ::testing::Test {
 protected:
     
     //SetUp puts the Evolvix Quest file path into Quest_Path_Stream
@@ -109,16 +109,23 @@ protected:
     EMA::SSA_SDM SDM_Sim;
 };
 
-TEST_F(Bad_Quest_Tests, Negative_Rate) {
+//does not have an associated issue
+TEST_F(Quest_Tests, Negative_Rate) {
     EXPECT_THROW(SDM_Sim.Initialize(IntRep), E::Worker_Exception);
 }
 
-TEST_F(Bad_Quest_Tests, All_Initial_Propensities_Zero) {
+//see EWORKER-6
+TEST_F(Quest_Tests, All_Initial_Propensities_Zero) {
     SDM_Sim.Initialize(IntRep);
     SDM_Sim.Start(TSM);
     ELOG(INFO, "Warning is expected as part of the test.");
 }
 
+//see ETOOLS-43
+TEST_F(Quest_Tests, First_Action_Zero_Propensity) {
+    SDM_Sim.Initialize(IntRep);
+    SDM_Sim.Start(TSM);
+}
 
 
 /*
