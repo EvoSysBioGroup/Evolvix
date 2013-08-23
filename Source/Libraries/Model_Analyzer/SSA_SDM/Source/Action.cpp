@@ -50,7 +50,7 @@ EMA::Action::Action() {
 
 EMA::Action::Action(const Action_ID ID_vpar) {
     ID = ID_vpar;
-    Propensity_Function.DefineFun("nCr", nCr);
+    Propensity_Function.DefineFun("nCr", nCr, false);
     Propensity_Function.SetExpr("");
     Propensity = NAN;
 }
@@ -80,8 +80,9 @@ void EMA::Action::Update_Propensity() {
     } catch(mu::Parser::exception_type &Exception) {
         std::stringstream Msg;
         Msg
-        << "Failed to evaluate the propensity function." << std::endl
-        << Exception.GetMsg()
+        << "Could not evaluate the propensity function." << std::endl
+        << Exception.GetMsg() << std::endl
+        << "Action: " << Get_ID() << std::endl
         << "Function: " << Propensity_Function.GetExpr();
         
         throw E::Worker_Exception(Msg.str());
@@ -123,16 +124,43 @@ void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,
                                           std::vector<Part>& Parts_rpar,
                                           const std::vector<std::string>& Memo_IDs_rpar) {
     Propensity_Function.SetExpr(Expression_rpar);
+    Link_Variables_To_Amounts(Parts_rpar, Memo_IDs_rpar);
     Update_Propensity();
 }
 
 void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
                                             const std::vector<std::string>& Memo_IDs_rpar) {
-    mu::varmap_type Variables = Propensity_Function.GetUsedVar();
+    mu::varmap_type Variables;
+    
+    try {
+        Variables = Propensity_Function.GetUsedVar();
+    } catch(const mu::Parser::exception_type& Ex_rpar) {
+        std::stringstream Msg;
+        Msg
+        << "Could not parse the variables." << std::endl
+        << Ex_rpar.GetMsg() << std::endl
+        << "Action: " << Get_ID() << std::endl
+        << "Function: " << Propensity_Function.GetExpr();
+        
+        throw Worker_Exception(Msg.str());
+    }
+
     mu::varmap_type::const_iterator Var_it = Variables.begin();
     for(; Var_it != Variables.end(); ++Var_it) {
         std::string Memo_ID = Var_it->first;
-        Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+        
+        try {
+            Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+        } catch(const Worker_Exception& Ex_rpar) {
+            std::stringstream Msg;
+            Msg
+            << Ex_rpar.what() << std::endl
+            << "Action " << Get_ID() << std::endl
+            << "Function: " << Propensity_Function.GetExpr() << std::endl;
+            
+            throw Worker_Exception(Msg.str());
+        }
+        
         double* Part_Amount_ptr = Parts_rpar[ID].Get_Amount_ptr();
         Propensity_Function.DefineVar(Memo_ID, Part_Amount_ptr);
     }

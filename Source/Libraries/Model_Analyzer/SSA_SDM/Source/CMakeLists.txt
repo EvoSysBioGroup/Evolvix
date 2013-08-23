@@ -55,7 +55,6 @@ add_library(SSA_SDM_Lib STATIC
     ${Model_Analyzer_Header}
     ${Types_Header}
     ${nCr_Header}
-    ${Translate_Memo_ID_Header}
     ${SSA_SDM_Headers}  
     ${SSA_SDM_CPP_Files}
 )

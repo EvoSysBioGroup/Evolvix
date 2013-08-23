@@ -48,6 +48,7 @@
 #include <Evolvix_Headers/Model_Analyzer/nCr.hpp>
 
 #include <muParser/muParser.h>
+#include <boost/lexical_cast.hpp>
 
 #include <vector>
 #include <utility>

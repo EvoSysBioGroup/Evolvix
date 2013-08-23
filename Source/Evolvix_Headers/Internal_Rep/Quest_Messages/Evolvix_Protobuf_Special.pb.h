@@ -4169,10 +4169,10 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_unknowncategoryitem_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > starttime_source_;
   double starttime_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   bool timeseries_is_flux_through_actions_;
   bool timeseries_is_phasediagram_not_sum_;
   ::google::protobuf::int32 accuracymethod_;
-  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   double stoptime_;
   ::Evolvix::Internal_Rep::Protobuf::String_Source* unit_time_source_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::String_Source > startcondition_source_;
