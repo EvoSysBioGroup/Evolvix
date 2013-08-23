@@ -46,7 +46,9 @@ Set_Up_External_Project_boost()
 
 add_library(Logger_Lib
                 "${CMAKE_CURRENT_SOURCE_DIR}/Logger.cpp"
-                "${EVOLVIX_HEADER_DIR}/Logger.hpp")
+                "${CMAKE_CURRENT_SOURCE_DIR}/Record.cpp"
+                "${EVOLVIX_HEADER_DIR}/Logger.hpp"
+                "${EVOLVIX_HEADER_DIR}/Record.hpp")
 
 add_dependencies(Logger_Lib boost)
 

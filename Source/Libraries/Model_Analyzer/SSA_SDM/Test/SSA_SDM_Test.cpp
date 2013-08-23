@@ -129,7 +129,7 @@ TEST_F(Quest_Tests, First_Action_Zero_Propensity) {
 }
 
 //see ETOOLS-40
-TEST_F(Quest_Tests, Stoich_Equal_To_4) {
+TEST_F(Quest_Tests, Stoich_Equal_To_10) {
     SDM_Sim.Initialize(IntRep);
     SDM_Sim.Start(TSM);
 }

@@ -58,10 +58,16 @@
 #include <boost/date_time/posix_time/posix_time.hpp>
 
 #include <Evolvix_Headers/Types.hpp>
+#include <Evolvix_Headers/Record.hpp>
 
-///  @brief     Use this macros for logging. The first parameter is severity,
-///             and the second parameter is the message.
-#define ELOG(Sev, Msg) (Evolvix::Logger::Log((Sev), (Msg)))
+///  @brief     Use this macro for logging.
+///  @details   Use it like this: ELOG_FAST(Severity) << "My message"
+///             The macro does not evaluate the insertion operators unless
+///             the message will actually be recorded, so you do not have to
+///             worry about unrecorded messages slowing down the code.
+#define ELOG(Sev) if(Evolvix::Logger::Accepting_Sink_Exists(Sev)) \
+                        *Evolvix::Logger::Create_Record(Sev)
+
 
 ///  @brief     Use these macros for reporting the severity level of messages.
 #define ERROR   Evolvix::Severity::Error
@@ -74,20 +80,8 @@ namespace Logging = boost::log;
 namespace Expr    = boost::log::expressions;
 
 namespace Evolvix {
-    ///  @brief     Defines the possibly severity levels for all logging message.
-    enum Severity {
-        Debug,
-        Info,
-        Warning,
-        Error
-    };
-    
-    ///  @brief     Used by the Logger to create the records.
-    std::ostream& operator<<(std::ostream& Stream_rpar,
-                             const Severity& Sev_rpar);
-
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief   ￼Use the static methods of this class for logging in Evolvix.  ￼
+///  @brief   ￼Use the macros and static methods of this class for logging in Evolvix.  ￼
 ////////////////////////////////////////////////////////////////////////////////
     class Logger {
     public:
@@ -122,13 +116,16 @@ namespace Evolvix {
         void Set_To_Debug_Logging();
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     ￼
-        ///  @details   ￼
-        ///  @param     ￼ ￼
-        ///  @param   ￼ ￼       ￼
+        ///  @brief     <#ToDo_brief_description#>
+        ///  @details   <#ToDo_detailed_description#>
+        ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
+        ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
+        ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
+        ///  @sa        <#ToDo_see_also_name#>
         ///
-        static void Log(const Severity& Severity_rpar,
-                        const std::string& Message_rpar);
+        static bool Accepting_Sink_Exists(const Severity& Sev_rpar);
+        
+        static std::unique_ptr<Record> Create_Record(const Severity& Sev_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Sets the logging filter to debug.

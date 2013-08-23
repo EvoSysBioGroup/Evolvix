@@ -45,23 +45,6 @@ namespace E = Evolvix;
 
 std::unique_ptr<E::Logger> E::Logger::Instance_ptr(new E::Logger);
 
-std::ostream& E::operator<<(std::ostream& Stream_rpar,
-                            const E::Severity& Sev_rpar) {
-    static const char* Sev_Strings[] =
-    {
-        "Debug",
-        "Info",
-        "Warning",
-        "Error"
-    };
-    
-    assert(static_cast<std::size_t>(Sev_rpar) <
-           sizeof(Sev_Strings) / sizeof(*Sev_Strings));
-    
-    Stream_rpar << Sev_Strings[Sev_rpar];
-    return Stream_rpar;
-}
-
 E::Logger::Logger() {
     Logging::add_common_attributes();
     Initialize_stdout_Sink();
@@ -98,9 +81,19 @@ void E::Logger::Set_To_Debug_Logging() {
     Sink_File_ptr->locked_backend()->auto_flush(true);
 }
 
-void E::Logger::Log(const Severity& Severity_rpar,
-                    const std::string& Message_rpar) {
-    BOOST_LOG_SEV(Instance_ptr->Sev_Logger, Severity_rpar) << Message_rpar;
+bool E::Logger::Accepting_Sink_Exists(const Severity& Sev_rpar) {
+    Logging::record rec =
+        Instance_ptr->Sev_Logger.open_record
+        (
+            Logging::keywords::severity = Sev_rpar
+        );
+    
+    if(rec) return true;
+    return false;
+}
+
+std::unique_ptr<E::Record> E::Logger::Create_Record(const Severity& Sev_rpar) {
+    return std::unique_ptr<Record>(new Record(Sev_rpar));
 }
 
 void E::Logger::Log_With_Debug_Settings() {
