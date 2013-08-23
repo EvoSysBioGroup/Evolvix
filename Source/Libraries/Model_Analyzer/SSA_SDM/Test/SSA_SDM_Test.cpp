@@ -1,4 +1,5 @@
-/// 
+
+///
 ///  @file  SSA_SDM_Test.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
@@ -123,6 +124,12 @@ TEST_F(Quest_Tests, All_Initial_Propensities_Zero) {
 
 //see ETOOLS-43
 TEST_F(Quest_Tests, First_Action_Zero_Propensity) {
+    SDM_Sim.Initialize(IntRep);
+    SDM_Sim.Start(TSM);
+}
+
+//see ETOOLS-40
+TEST_F(Quest_Tests, Stoich_Equal_To_4) {
     SDM_Sim.Initialize(IntRep);
     SDM_Sim.Start(TSM);
 }
