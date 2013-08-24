@@ -43,6 +43,23 @@
 
 namespace E = Evolvix;
 
+std::ostream& E::operator<<(std::ostream& Stream_rpar,
+                         const Severity& Sev_rpar) {
+    static const char* Sev_Strings[] =
+    {
+        "Debug",
+        "Info",
+        "Warning",
+        "Error"
+    };
+    
+    assert(static_cast<std::size_t>(Sev_rpar) <
+           sizeof(Sev_Strings) / sizeof(*Sev_Strings));
+    
+    Stream_rpar << Sev_Strings[Sev_rpar];
+    return Stream_rpar;
+}
+
 boost::log::sources::severity_logger<E::Severity> E::Record::Sev_Logger;
 
 E::Record::Record() : Sev(Invalid_Sev) {}

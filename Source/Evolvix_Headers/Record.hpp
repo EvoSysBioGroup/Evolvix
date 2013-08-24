@@ -45,8 +45,6 @@
 #include <iostream>
 #include <sstream>
 
-#include <Evolvix_Headers/Severity.hpp>
-
 #include <boost/log/core.hpp>
 #include <boost/log/expressions.hpp>
 #include <boost/log/sinks/text_file_backend.hpp>
@@ -60,6 +58,17 @@
 #include <boost/date_time/posix_time/posix_time.hpp>
 
 namespace Evolvix {
+    enum Severity {
+        Debug,
+        Info,
+        Warning,
+        Error,
+        Invalid_Sev
+    };
+    
+    std::ostream& operator<<(std::ostream& Stream_rpar,
+                             const Severity& Sev_rpar);
+    
     class Record {
         //Msg_rpar must support the << operator
         template<typename T>
@@ -78,6 +87,8 @@ namespace Evolvix {
 
     private:
         static boost::log::sources::severity_logger<Severity> Sev_Logger;
+        
+        ///  @brief     Used to put severity data in the records.
         
         const Severity Sev;
         

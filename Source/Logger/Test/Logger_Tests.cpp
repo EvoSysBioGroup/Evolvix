@@ -66,5 +66,6 @@ TEST(Logger, Switch_Between_Debug_Normal) {
 
 TEST(Logger, Fast_Logging) {
     int a = 42;
-    ELOG(WARNING) << "first msg" << "second msg: " << a;
+    int b = 55;
+    ELOG(WARNING) << "first msg" << "second msg: " << a << b;
 }
