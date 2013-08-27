@@ -222,15 +222,15 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
     }
     
     for( size_t Current_TS = 0; Current_TS < Interface_Out.Get_EIR__Part__ID_Maximal(); Current_TS++){
-        Interface_In.Set_EIR__TimeSeries_Details(Interface_In.Add_TimeSeries(),                // TimeSeries_ID
+        Interface_In.Set_EIR__TimeSeries_Details(Interface_In.Add_TimeSeries(),              // TimeSeries_ID
                                                  Interface_In.int_to_string(Current_TS),     // Part_Name
                                                  Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Start()),// Time_Start
-                                                 Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Stop()),                   // EndTime
+                                                 Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Stop()), // Time_Stop
                                                  "",             // LowerLimit_Value [ DEFAULT = 0 ]
                                                  "",             // UpperLimit_Value [ DEFAULT = 0 ]
-                                                 "1",             // RecordFlux [ DEFAULT = 0 ]
+                                                 "0",             // RecordFlux [ DEFAULT = 0 ]
                                                  "0",      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
-                                                 ".10",      // AcurracyTolerance [ DEFAULT = 0 ]
+                                                 ".2",      // AcurracyTolerance [ DEFAULT = 0 ]
                                                  "",    // AcurracyTolerance_2 [ DEFAULT = 0 ]
                                                  "", // ReportingTime_Interval [ DEFAULT = 0 ]
                                                  "",         // Crossing_Times [ DEFAULT empty ]

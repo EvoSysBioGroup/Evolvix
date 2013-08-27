@@ -61,7 +61,7 @@ void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rp
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
-    
+    Time_Stop += Interface_rpar.Get_EIR__Time__Simulation_Stop()*1.0e-6;
     Initialize_Parts(Interface_rpar);
     Initialize_Actions(Interface_rpar);
     Initialize_Propensity_Dependencies(Interface_rpar.Get_EIR__Part_Memo_IDs());
@@ -129,6 +129,7 @@ void EMA::SSA_SDM::Initialize_Propensities(const Internal_Rep::Interface_Output&
 }
 
 void EMA::SSA_SDM::Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpar, const std::vector<std::string>& Memo_IDs_rpar) {
+    
     mu::varmap_type Variables = Propensity_Function_rpar.GetUsedVar();
     mu::varmap_type::const_iterator Var_it = Variables.begin();
     for(; Var_it != Variables.end(); ++Var_it) {
@@ -284,7 +285,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
     Total_Propensity += add_vpar;
     Total_Propensity -= sub_vpar;
     
-    if(AbsErrUpperBound >= MaxRelErr * Total_Propensity) {
+    if(AbsErrUpperBound > MaxRelErr * Total_Propensity) {
         //recalculate total_propensity
         Total_Propensity = 0;
         std::vector<Action>::const_iterator Action_it = Actions.begin();

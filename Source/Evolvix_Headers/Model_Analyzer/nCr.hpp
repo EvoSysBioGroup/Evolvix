@@ -48,9 +48,29 @@
 
 namespace Evolvix {
 namespace Model_Analyzer {
+/*
     static double nCr(double n_vpar, double r_vpar) {
         assert(r_vpar > 0);
         assert(n_vpar >= 0);
+        
+        double Answer = 1;
+        
+        if(n_vpar < r_vpar) {
+            Answer = 0;
+        } else {
+            while(r_vpar != 1) {
+                Answer *= n_vpar--/r_vpar--;
+            }
+        }
+        Answer *= n_vpar;
+        
+        return Answer;
+    };
+    */
+    
+    static double nCr(double n_vpar, double r_vpar) {
+       //assert(r_vpar > 0);
+       //assert(n_vpar >= 0);
         
         double Answer = 1;
         

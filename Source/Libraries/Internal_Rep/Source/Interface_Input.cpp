@@ -258,10 +258,10 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                  const TimeSeries_ID& TS_ID,                // TimeSeries_ID
                  const std::string& Observed_Part_Identifier,     // Part_Indentifier (Part_ID, Memo_ID, Part_Name)
-                 const std::string& StartTime,              // Time_Start
-                 const std::string& StopTime,               // EndTime
-                 const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0 ]
-                 const std::string& UpperLimit,             // UpperLimit_Value [ DEFAULT = 0 ]
+                 const std::string& StartTime,              // StartTime [ DEFAULT Simulation Start Time ]
+                 const std::string& StopTime,               // StopTime [ DEFAULT Simulation Stop Time ]
+                 const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0.1234 ]
+                 const std::string& UpperLimit,             // UpperLimit_Value [ DEFAULT = 0.1234 ]
                  const std::string& RecordFlux,
                  const std::string& AccuracyMethod_ID,      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
                  const std::string& AcurracyTolerance,      // AcurracyTolerance [ DEFAULT = 0 ]
@@ -273,13 +273,25 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
     
+    EPB::Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new  EPB::Simulation_Does_Section_Fields;
+    
     if(is_ID(Observed_Part_Identifier)) {
         TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
     } else {
         TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
     }
-    TS_ProtoBuf->set_starttime(to_double(StartTime));
-    TS_ProtoBuf->set_stoptime(to_double(StopTime));
+    if(!StartTime.empty()){
+        TS_ProtoBuf->set_starttime(to_double(StartTime));
+    } else {
+        TS_ProtoBuf->set_starttime(SimDoes_ProtoBuf->time_start());
+    }
+    
+    if(!StopTime.empty()){
+        TS_ProtoBuf->set_stoptime(to_double(StopTime));
+    } else {
+        TS_ProtoBuf->set_stoptime(SimDoes_ProtoBuf->time_stop());
+    }
+    
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
     if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
     

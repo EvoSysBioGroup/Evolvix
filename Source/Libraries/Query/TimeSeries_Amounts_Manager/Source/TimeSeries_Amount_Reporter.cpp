@@ -25,7 +25,7 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
     Delta_Amount = ChangesExceeding_Limit_1_vpar;
     Delta_Amount_2 = ChangesExceeding_Limit_2_vpar;
     RecordFlux = false;
-    if(TS_ID_vpar == 0 || TS_ID_vpar == 1) {RecordFlux = RecordFlux_vpar;}
+    //if(TS_ID_vpar == 0 || TS_ID_vpar == 1) {RecordFlux = RecordFlux_vpar;}
     
     if (ReportingTime_Interval_vpar == 0) {
         IntervalTime = false;

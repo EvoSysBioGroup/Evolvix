@@ -62,7 +62,7 @@ for (i in 1:NumFile) {
     if (i == 1)
     {
     plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-    title(main="TimeSeries Overview", cex.main=TitleSize)
+    title(main="Overview ", cex.main=TitleSize)
     mtext("Parts",line=2.4, side=2, cex= LabelSize)
     mtext("Time", side=1, line=1.4, cex= LabelSize)
     lines(Data, type="l", col=i)
@@ -74,10 +74,24 @@ for (i in 1:NumFile) {
 
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
-  	Title <- paste("TimeSeries ", names(Data[2]), sep="")
+  	Title <- paste("Fixed Axis ", names(Data[2]), sep="")
 	par(mar=PlotMargin)
 	par(mgp=PlotAxis)
   	plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+    title(main=Title, cex.main=TitleSize)
+    mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
+    mtext("Time", side=1, line=1.4, cex= LabelSize)
+    lines(Data, type="l", col=i)
+}
+
+for (i in 1:NumFile) {
+  	Data <- read.table(TS.InputFiles[i], header=TRUE)
+  	vec_Time[(2*i-1):(2*i)] <- c(min(Data[,1]),max(Data[,1]))
+  	vec_Count[(2*i-1):(2*i)] <- c(min(Data[,2]),max(Data[,2]))
+  	Title <- paste(names(Data[2]), sep="")
+  	par(mar=PlotMargin)
+	par(mgp=PlotAxis)
+	plot(Data, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, las= 1)
     title(main=Title, cex.main=TitleSize)
     mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
     mtext("Time", side=1, line=1.4, cex= LabelSize)
