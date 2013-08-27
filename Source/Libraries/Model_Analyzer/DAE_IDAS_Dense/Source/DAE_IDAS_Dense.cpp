@@ -54,7 +54,7 @@ EMA::DAE_IDAS_Dense::~DAE_IDAS_Dense() {
 
 void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Output& IDAS_rpar) {
 
-    NumberOfParts = IDAS_rpar.Get_EIR__Part__ID_Maximal(); //It takes the dots into consideration so thats why it divides
+    NumberOfParts = (int)IDAS_rpar.Get_EIR__Part__ID_Maximal(); //It takes the dots into consideration so thats why it divides
     
     StateVariables = N_VNew_Serial(NumberOfParts);
     DerivativeVariables = N_VNew_Serial(NumberOfParts);
@@ -162,8 +162,10 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
     Time_Start += Step_Size;
     Time_Global_Current = Time_Start;
     
-    int rootsfound[muRoots.size()];
+    // This is not valid C++ code...
+//    int rootsfound[muRoots.size()];
 
+    int* rootsfound = new int(muRoots.size());
     
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
@@ -254,6 +256,8 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
         }
     }
 
+    delete[] rootsfound;
+    
     /* Free StateVariables and SetOfAbsoluteTolerances vectors */    
     N_VDestroy_Serial(StateVariables);
     N_VDestroy_Serial(DerivativeVariables);

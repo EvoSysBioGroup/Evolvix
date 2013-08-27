@@ -143,13 +143,13 @@ TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
     // TODO: PROBLEM:  The following call to the Interface returns "0", whereas the internal representation has the correct number... 
     std::cout << "\nPROBLEM:  The following call to the Interface returns 0, whereas the internal representation has the correct number... \nManual test output...: ";
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().population().PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().population().PrintDebugString()  ;
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().PrintDebugString()  ;
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().PrintDebugString()  ;
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).PrintDebugString()  ;
     std::cout << "\nCheck this manually: The function that is supposed to find the right name doesn't find it, as the internal name finding index is not initialized...A manual check of int_F shows it should be 14, but it actually is : "<< Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     ) <<"\n";
 
     

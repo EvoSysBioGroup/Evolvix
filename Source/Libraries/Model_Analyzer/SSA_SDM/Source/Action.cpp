@@ -39,6 +39,7 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
+#include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;

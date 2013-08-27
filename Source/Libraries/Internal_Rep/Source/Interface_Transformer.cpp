@@ -73,7 +73,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
         EPB::Field_Part_Population* Part_Action_ptr
         =
         Internal_Rep_ptr->
-        mutable_part(Current_Part)->
+        mutable_part((int)Current_Part)->
         mutable_specific()->
         mutable_does()->
         mutable_population();
@@ -83,18 +83,18 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
         
         for (size_t i = 0; i < Actions.size(); i++){
             double NetChange = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(Actions[i],Current_Part);
-            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled(i)->set_net_change(NetChange);
+            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled((int)i)->set_net_change(NetChange);
             
             std::stringstream Rate;
             
             Rate << Internal_Rep_ptr->
-            action(Actions[i]).
+            action(Actions[(int)i]).
             specific().
             does().
             parttransformation_exponentialwaitingtime_forward().
             action_specific_rate_equation_instantiated_muparser();
             
-            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled(i)->set_change_rate(Rate.str());
+            Part_Action_ptr->mutable_amount_change_rate_causedby_action_compiled((int)i)->set_change_rate(Rate.str());
         }
         Construct_muParser_Expressions_DAE_For_Part(Current_Part, Interface_Out);
     }
@@ -106,7 +106,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
     size_t Max_Index
     =
     Internal_Rep_ptr->
-    action(Action_ID_vpar).
+    action((int)Action_ID_vpar).
     specific().
     does().
     parttransformation_exponentialwaitingtime_forward().
@@ -115,7 +115,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
     std::string Rate
     =
     Internal_Rep_ptr->
-    action(Action_ID_vpar).
+    action((int)Action_ID_vpar).
     specific().
     does().
     parttransformation_exponentialwaitingtime_forward().
@@ -129,18 +129,18 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         const Part_ID ID
         =
         Internal_Rep_ptr->
-        action(Action_ID_vpar).
+        action((int)Action_ID_vpar).
         specific().
         does().
         parttransformation_exponentialwaitingtime_forward().
-        part_consumed(i).
+        part_consumed((int)i).
         part_id().
         current_id();
         
         const std::string Memo_ID
         =
         Internal_Rep_ptr->
-        part(ID).
+        part((int)ID).
         general().
         is().
         identity().
@@ -150,11 +150,11 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         const double Amount_Used
         =
         Internal_Rep_ptr->
-        action(Action_ID_vpar).
+        action((int)Action_ID_vpar).
         specific().
         does().
         parttransformation_exponentialwaitingtime_forward().
-        part_consumed(i).
+        part_consumed((int)i).
         part_amount_change_size_static();
         
         if(Amount_Used > 1) {
@@ -164,7 +164,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         }
         
         Internal_Rep_ptr->
-        mutable_action(Action_ID_vpar)->
+        mutable_action((int)Action_ID_vpar)->
         mutable_specific()->
         mutable_does()->
         mutable_parttransformation_exponentialwaitingtime_forward()->
@@ -182,7 +182,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Evo
     EPB::Field_Part_Population* Part_ptr
     =
     Internal_Rep_ptr->
-    mutable_part(Part_ID_vpar)->
+    mutable_part((int)Part_ID_vpar)->
     mutable_specific()->
     mutable_does()->
     mutable_population();
@@ -190,7 +190,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Evo
     for(size_t Current_Action = 0; Current_Action < Part_ptr->amount_change_rate_causedby_action_compiled_size(); Current_Action++) {
 
         EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action Change_Action_ptr
-        = Part_ptr->amount_change_rate_causedby_action_compiled(Current_Action);
+        = Part_ptr->amount_change_rate_causedby_action_compiled((int)Current_Action);
         
         if(Change_Action_ptr.net_change() != 0){
             if(Change_Action_ptr.net_change() > 0){
@@ -206,7 +206,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Evo
     }
     
     Internal_Rep_ptr->
-    mutable_part(Part_ID_vpar)->
+    mutable_part((int)Part_ID_vpar)->
     mutable_specific()->
     mutable_does()->
     mutable_population()->

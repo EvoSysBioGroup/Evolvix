@@ -78,17 +78,17 @@ Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namesp
         Item_ProtoBuf->set_memo_id(MemoID);
         
         Internal_Rep_ptr->
-        mutable_part(PT_ID)->
+        mutable_part((int)PT_ID)->
         mutable_general()->
         mutable_is()->
         mutable_identity()->
         set_allocated_item_id(Item_ProtoBuf);
         
-        Internal_Rep_ptr->mutable_part(PT_ID)->
+        Internal_Rep_ptr->mutable_part((int)PT_ID)->
         mutable_general()->mutable_is()->mutable_identity()->
         mutable_username()->set_value_current(Part_Name_rpar);
         
-        Internal_Rep_ptr->mutable_part(PT_ID)->
+        Internal_Rep_ptr->mutable_part((int)PT_ID)->
         mutable_general()->mutable_is()->mutable_identity()->
         mutable_userindex()->set_value_current(Part_UserIndex_vpar);
         
@@ -124,7 +124,7 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(){
     Item_ProtoBuf->set_current_id(TS_ID);
     Item_ProtoBuf->set_memo_id(MemoID);
     
-    Internal_Rep_ptr->mutable_timeseries(TS_ID)->
+    Internal_Rep_ptr->mutable_timeseries((int)TS_ID)->
     mutable_general()->mutable_is()->mutable_identity()->
     set_allocated_item_id(Item_ProtoBuf);
     
@@ -139,14 +139,14 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(const std::string& T
     TimeSeries_ID TS_ID = Internal_Rep_ptr->timeseries_size()-1;
     std::string MemoID = "TimeSeries_" + int_to_string(TS_ID);
     
-    Internal_Rep_ptr->mutable_timeseries(TS_ID)->
+    Internal_Rep_ptr->mutable_timeseries((int)TS_ID)->
     mutable_general()->mutable_is()->mutable_identity()->
     mutable_username()->set_value_current(TS_Name_rpar);
     
     Item_ProtoBuf->set_current_id(TS_ID);
     Item_ProtoBuf->set_memo_id(MemoID);
     
-    Internal_Rep_ptr->mutable_timeseries(TS_ID)->
+    Internal_Rep_ptr->mutable_timeseries((int)TS_ID)->
     mutable_general()->mutable_is()->mutable_identity()->
     set_allocated_item_id(Item_ProtoBuf);
     
@@ -164,7 +164,7 @@ Evolvix::Simulation_ID EIR::Interface_Input::Add_Simulation(){
     Item_ProtoBuf->set_current_id(Sim_ID);
     Item_ProtoBuf->set_memo_id(MemoID);
     
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)->
+    Internal_Rep_ptr->mutable_simulation((int)Sim_ID)->
     mutable_general()->mutable_is()->mutable_identity()->
     set_allocated_item_id(Item_ProtoBuf);
     
@@ -184,7 +184,7 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
     Internal_Rep_ptr->add_action();
     
     Internal_Rep_ptr->
-    mutable_action(ID)->
+    mutable_action((int)ID)->
     mutable_general()->
     mutable_is()->
     mutable_identity()->
@@ -208,7 +208,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
         =  
         Internal_Rep_ptr->
-        mutable_action(Action_ID_vpar)->
+        mutable_action((int)Action_ID_vpar)->
         mutable_specific()->
         mutable_does()->
         mutable_parttransformation_exponentialwaitingtime_forward();
@@ -240,7 +240,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     EPB::Field_Part_Population* Part_Action_ptr
     =
     Internal_Rep_ptr->
-    mutable_part(Part_Name_To_ID_Map[Part_Name_rpar])->
+    mutable_part((int)Part_Name_To_ID_Map[Part_Name_rpar])->
     mutable_specific()->
     mutable_does()->
     mutable_population();
@@ -302,7 +302,7 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
     if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_record_time_when_crossing_amounts(Crossing_Amounts);}
     if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_file_name(Filename);}
     
-    Internal_Rep_ptr->mutable_timeseries(TS_ID)
+    Internal_Rep_ptr->mutable_timeseries((int)TS_ID)
     ->mutable_specific()->mutable_does()
     ->set_allocated_amount_details(TS_ProtoBuf);
 
@@ -317,7 +317,7 @@ void EIR::Interface_Input::Set_EIR__Simulation__Time(
     SimDoes_ProtoBuf->set_time_start(to_double(Time_Start));
     SimDoes_ProtoBuf->set_time_stop(to_double(Time_Stop));
     
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()
+    Internal_Rep_ptr->mutable_simulation((int)Sim_ID)->mutable_specific()
     ->set_allocated_does(SimDoes_ProtoBuf);
     
 }
@@ -330,11 +330,11 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
     
     EPB::Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new  EPB::Field_Simulation_Details_DAE_IDAS_dense;
     
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)->mutable_specific()->mutable_is()->set_simulation_type("DAE_IDAS_Dense");
+    Internal_Rep_ptr->mutable_simulation((int)Sim_ID)->mutable_specific()->mutable_is()->set_simulation_type("DAE_IDAS_Dense");
     
     DAE_IDAS_ProtoBuf->set_initialstepsize(to_double(InitialStepsize));
     DAE_IDAS_ProtoBuf->set_relativetolerance(to_double(Relative_Tolerance));
-    Internal_Rep_ptr->mutable_simulation(Sim_ID)
+    Internal_Rep_ptr->mutable_simulation((int)Sim_ID)
     ->mutable_specific()->mutable_is()
     ->set_allocated_details_dae_idas_dense(DAE_IDAS_ProtoBuf);
     
@@ -343,16 +343,16 @@ void EIR::Interface_Input::Set_EIR__Simulation__DAE_IDAS_Details(
 void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Evolvix::Simulation_ID Sim_ID_vpar, const Evolvix::int64 Number_Of_Runs_vpar) {
     
     EPB::Field_Simulation_Details_SSA_SDM *SSA_SDM_Protobuf = new  EPB::Field_Simulation_Details_SSA_SDM;
-    Internal_Rep_ptr->mutable_simulation(Sim_ID_vpar)->mutable_specific()->mutable_is()->set_simulation_type("SSA_SDM");
+    Internal_Rep_ptr->mutable_simulation((int)Sim_ID_vpar)->mutable_specific()->mutable_is()->set_simulation_type("SSA_SDM");
     
     Internal_Rep_ptr->
-    mutable_simulation(Sim_ID_vpar)->
+    mutable_simulation((int)Sim_ID_vpar)->
     mutable_specific()->
     mutable_is()->
     set_allocated_details_ssa_sdm(SSA_SDM_Protobuf);
     
     Internal_Rep_ptr->
-    mutable_simulation(Sim_ID_vpar)->
+    mutable_simulation((int)Sim_ID_vpar)->
     mutable_specific()->
     mutable_does()->
     set_number_of_runs(Number_Of_Runs_vpar);
@@ -363,7 +363,7 @@ void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
                                                          const std::string& Init_Value)
 {
     
-    Internal_Rep_ptr->mutable_part(PT_ID)->
+    Internal_Rep_ptr->mutable_part((int)PT_ID)->
     mutable_specific()->mutable_does()->mutable_population()
     ->set_amount_initial_population(to_double(Init_Value));
 }
@@ -378,7 +378,7 @@ void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
     Protobuf::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Rate_Equation_Input* Protobuf_Rate_ptr
     =
     Internal_Rep_ptr->
-    mutable_action(Action_ID_vpar)->
+    mutable_action((int)Action_ID_vpar)->
     mutable_specific()->
     mutable_does()->
     mutable_parttransformation_exponentialwaitingtime_forward()->

@@ -49,22 +49,26 @@ set(Evolvix_Quest_Header_Files)
 
 file(GLOB_RECURSE Evolvix_Proto_Files "${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/*.proto")
 
-set(Generate_Protobuf_COMMAND "${PROTOC_BIN}" "-I=${EVOLVIX_SOURCE_QUEST_PROTO_DIR}" "--cpp_out=${EVOLVIX_SOURCE_QUEST_LIB_DIR}")
+# Put together the base of the protocol buffer command.
+set(Generate_Protobuf_COMMAND ${PROTOC_BIN} -I=${EVOLVIX_SOURCE_QUEST_PROTO_DIR} --cpp_out=${EVOLVIX_SOURCE_QUEST_LIB_DIR})
 
+# Iterate through the *.proto files that were found and generate a custom command to produce sources from them
 foreach(file ${Evolvix_Proto_Files})
+
     get_filename_component(temp_base_name ${file} NAME_WE)
     set(temp_base_name    ${temp_base_name}.pb)
+
     set(temp_header_src   ${EVOLVIX_SOURCE_QUEST_LIB_DIR}/${temp_base_name}.h)
     set(temp_header_dest  ${EVOLVIX_HEADER_QUEST_LIB_DIR}/${temp_base_name}.h)
     set(temp_cc_file_name ${EVOLVIX_SOURCE_QUEST_LIB_DIR}/${temp_base_name}.cc)
+
     set(Evolvix_Quest_Header_Files ${Evolvix_Quest_Header_Files} ${temp_header_dest})
     set(Evolvix_Quest_CC_Files     ${Evolvix_Quest_CC_Files}     ${temp_cc_file_name})
-    
+
     add_custom_command(
         OUTPUT ${temp_header_dest} ${temp_cc_file_name}
         COMMAND ${Generate_Protobuf_COMMAND} ${file}
-        COMMAND ${CMAKE_COMMAND} -E copy ${temp_header_src} ${EVOLVIX_HEADER_QUEST_LIB_DIR}
-        COMMAND ${CMAKE_COMMAND} -E remove ${temp_header_src}
+        COMMAND ${CMAKE_COMMAND} -E rename ${temp_header_src} ${temp_header_dest}
         DEPENDS ${file}
     )
     

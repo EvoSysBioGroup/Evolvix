@@ -37,27 +37,76 @@ typename Lexer<ImplTraits>::TokenSourceType* Lexer<ImplTraits>::get_tokSource()
 	return this;
 }
 
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+// The following error function was adapted by LL for Evolvix
+//
 template<class ImplTraits>
 void Lexer<ImplTraits>::displayRecognitionError( ANTLR_UINT8** , ExceptionBaseType* ex)
 {
 	StringStreamType	err_stream;
+    
+    
+    err_stream << "\n*** Oops! The Evolvix Lexer had problems understanding your code near the following position: \n";
+
+
+    // Composing the User friendly part of the Error message
+    
+	// See if there is a 'filename' we can use
+	//
+    err_stream << "    Filename    :   " ;
 
 	// See if there is a 'filename' we can use
     //
     if( ex->getName().empty() )
     {
-		err_stream << "-unknown source-(";
+		err_stream << " Unknown source. ";
     }
     else
-    {
+	{   // there is a file name to report.
 		err_stream << ex->get_streamName().c_str();
-		err_stream << "(";
     }
 
-	err_stream << ex->get_line() << ")";
-    err_stream << ": lexer error " <<  ex->getType() << " :\n\t"
-			   << ex->get_message() << " at offset "
-			   << ex->get_charPositionInLine()+1 << ", ";
+
+	// Next comes the line number and position in line
+	//
+	err_stream      
+                    << "\n" 
+                    << "    Problem probably started while reading Linenumber :   "
+                    << this->get_state()->get_tokenStartLine()   << "   " 
+                    << "  Position in line :   "
+                    << ( this->get_state()->get_tokenStartCharPositionInLine() + 1 )
+                    << "\n"
+                    << "    Problem became obvious while reading Linenumber   :   "         
+                    << ex->get_line()   << "   "                 
+                    << "  Position in line :   "
+                    << ( this->get_rec()->get_state()->get_exception()->get_charPositionInLine() +1 )
+                    << "\n" 
+                    << "    Error reason is probably :    "
+                    << ex->get_message() 
+                    << "\n" 
+                    ;
+    
+    
+    
+    
+// Original ANTLR Lexer messages example:    
+//    ./e.txt(65): lexer error 0 :
+//	Unexpected character at offset 1, (end of input).
+//	 This indicates a poorly specified lexer RULE
+//	 or unterminated input element such as: "STRING["]
+//	 The lexer was matching from line 39, offset 2, which
+//	 looks like this:
+//		          4311763647
+//  
+
+ // Get Errors for experts...
+    
+	err_stream << "        For Experts : \n" ;
+	err_stream << "        Lexer Error Type :   "  <<  ex->getType() << " : "   << ex->get_message() << "\n" ;
+
 
 	{
 		ANTLR_UINT32	width;
@@ -69,12 +118,12 @@ void Lexer<ImplTraits>::displayRecognitionError( ANTLR_UINT8** , ExceptionBaseTy
 		{
 			if	(isprint(ex->get_c() ))
 			{
-				err_stream << "near '" << ex->get_c() << "' :\n";
+				err_stream << "        Near : '" << ex->get_c() << "' ";
 			}
 			else
 			{
 				char tmp[128];
-				sprintf( tmp, "near char(%#02X) :\n", ex->get_c() );
+				sprintf( tmp, "        Near : char(%#02X) :\n", ex->get_c() );
 				err_stream << tmp;
 			}
 			err_stream << "\t";
@@ -83,29 +132,116 @@ void Lexer<ImplTraits>::displayRecognitionError( ANTLR_UINT8** , ExceptionBaseTy
 		}
 		else
 		{
-			err_stream << "(end of input).\n\t This indicates a poorly specified lexer RULE\n\t or unterminated input element such as: \"STRING[\"]\n";
-			err_stream << "\t The lexer was matching from line "
+			err_stream 
+                    << "        End of input file was reached by the lexer.\n"
+                    << "        This may indicate that a paired input symbol like was not closed in your source code.\n"
+                    << "        Examples include   \", \"\"\", /!!, etc   not closed by   \", \"\"\", !!/, etc.\n"
+                    << "        If this is not true, this error could also be caused by a poorly specified Lexer rule;\n"
+                    << "        in this case, email the Evolvix developers with your source code.\n";
+			
+            
+            
+            err_stream << "        The lexer was matching from line "
 					   << this->get_state()->get_tokenStartLine()
 					   << ", offset " << this->get_state()->get_tokenStartCharPositionInLine()
-					   << ", which\n\t ";
+					   << ",\n        which ";
 			width = ANTLR_UINT32_CAST(((ANTLR_UINT8*)(m_input->get_data() )+
 										(m_input->size())) -
 										(ANTLR_UINT8*)(this->get_state()->get_tokenStartCharIndex() ));
 
 			if	(width >= 1)
 			{
-				err_stream << "looks like this:\n\t\t";
+				err_stream << "looks like this :   ";
 				err_stream.width( width > 20 ? 20 : width );
-				err_stream << this->get_state()->get_tokenStartCharIndex() << "\n";
+				err_stream << this->get_state()->get_tokenStartCharIndex() << "   (tokenStartCharIndex)\n";
 			}
 			else
 			{
-				err_stream << "is also the end of the line, so you must check your lexer rules\n";
+				err_stream << "is also the end of the line\n"
+                    << "        (email Evolvix developers with your source code to check the Lexer rules).\n";
 			}
 		}
 	}
+	err_stream << "\n";
+
+    // print to screen:
 	ImplTraits::displayRecognitionError( err_stream.str() );
 }
+
+
+// The untouched C++ error reporting function from the original ANTLR C++ Target:
+//
+//template<class ImplTraits>
+//void Lexer<ImplTraits>::displayRecognitionError( ANTLR_UINT8** , ExceptionBaseType* ex)
+//{
+//	StringStreamType	err_stream;
+//
+//	// See if there is a 'filename' we can use
+//    //
+//    if( ex->getName().empty() )
+//    {
+//		err_stream << "-unknown source-(";
+//    }
+//    else
+//    {
+//		err_stream << ex->get_streamName().c_str();
+//		err_stream << "(";
+//    }
+//
+//	err_stream << ex->get_line() << ")";
+//    err_stream << ": lexer error " <<  ex->getType() << " :\n\t"
+//			   << ex->get_message() << " at offset "
+//			   << ex->get_charPositionInLine()+1 << ", ";
+//
+//	{
+//		ANTLR_UINT32	width;
+//
+//		width	= ANTLR_UINT32_CAST(( (ANTLR_UINT8*)(m_input->get_data()) +
+//									  (m_input->size() )) - (ANTLR_UINT8*)( ex->get_index() ));
+//
+//		if	(width >= 1)
+//		{
+//			if	(isprint(ex->get_c() ))
+//			{
+//				err_stream << "near '" << ex->get_c() << "' :\n";
+//			}
+//			else
+//			{
+//				char tmp[128];
+//				sprintf( tmp, "near char(%#02X) :\n", ex->get_c() );
+//				err_stream << tmp;
+//			}
+//			err_stream << "\t";
+//			err_stream.width( width > 20 ? 20 : width );
+//			err_stream << ex->get_index() << "\n";
+//		}
+//		else
+//		{
+//			err_stream << "(end of input).\n\t This indicates a poorly specified lexer RULE\n\t or unterminated input element such as: \"STRING[\"]\n";
+//			err_stream << "\t The lexer was matching from line "
+//					   << this->get_state()->get_tokenStartLine()
+//					   << ", offset " << this->get_state()->get_tokenStartCharPositionInLine()
+//					   << ", which\n\t ";
+//			width = ANTLR_UINT32_CAST(((ANTLR_UINT8*)(m_input->get_data() )+
+//										(m_input->size())) -
+//										(ANTLR_UINT8*)(this->get_state()->get_tokenStartCharIndex() ));
+//
+//			if	(width >= 1)
+//			{
+//				err_stream << "looks like this:\n\t\t";
+//				err_stream.width( width > 20 ? 20 : width );
+//				err_stream << this->get_state()->get_tokenStartCharIndex() << "\n";
+//			}
+//			else
+//			{
+//				err_stream << "is also the end of the line, so you must check your lexer rules\n";
+//			}
+//		}
+//	}
+//	ImplTraits::displayRecognitionError( err_stream.str() );
+//}
+
+
 
 template<class ImplTraits>
 void Lexer<ImplTraits>::fillExceptionData( ExceptionBaseType* ex )
