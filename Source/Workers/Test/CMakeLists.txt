@@ -46,7 +46,8 @@ Set_Up_External_Project_gmock()
 Set_Up_External_Project_gtest()
 
 set(Common_Worker_Test_Libs
-	Worker_Lib
+    ${BOOST_FILESYSTEM_LIB}
+    ${BOOST_SYSTEM_LIB}
     ${GMOCK_LIB}
     ${GTEST_MAIN_LIB}
     ${GTEST_LIB}
@@ -57,12 +58,12 @@ set(Common_Worker_Test_Libs
 #  SSA_SDM
 ##
 
-add_executable(Worker_SSA_SDM_Tests  "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp")
-add_dependencies(Worker_SSA_SDM_Tests gmock Worker_Lib SSA_SDM_Lib)
+add_executable(Worker_SSA_SDM_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp")
+
+target_link_libraries(Worker_SSA_SDM_Tests ${Common_Worker_Test_Libs})
+
+add_dependencies(Worker_SSA_SDM_Tests gmock Worker_SSA_SDM)
 add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests)
-target_link_libraries(Worker_SSA_SDM_Tests
-                      ${Common_Worker_Test_Libs}
-                      SSA_SDM_Lib)
 
 #######################
 ##

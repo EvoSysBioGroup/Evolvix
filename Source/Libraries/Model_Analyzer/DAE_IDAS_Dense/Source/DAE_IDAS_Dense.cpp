@@ -356,6 +356,7 @@ int EMA::DAE_IDAS_Dense::DAE_System(realtype t, N_Vector States, N_Vector Deriva
     
     catch (mu::Parser::exception_type &e)
     {
+        std::cout << 
         std::cout << e.GetMsg() << std::endl;
         return (-1);
     }

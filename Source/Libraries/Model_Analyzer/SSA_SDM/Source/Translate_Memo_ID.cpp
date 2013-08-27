@@ -1,5 +1,5 @@
 /// 
-///  @file  Logging_Tests.cpp
+///  @file  Translate_Memo_ID.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 8/16/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 8/22/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -39,21 +39,29 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include <gtest/gtest.h>
-#include <Evolvix_Headers/Logging.hpp>
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Translate_Memo_ID.hpp>
+#include <string>
 
-namespace E = Evolvix;
+namespace EMA = Evolvix::Model_Analyzer;
 
-TEST(Logging, Testing_the_Testing) {
-    E::Logger::Log(DEBUG, "my debug  message");
-    E::Logger::Log(INFO, "my info  message");
-    E::Logger::Log(WARNING, "my warning message");
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     Translates a Memo_ID into a Part_ID.
+///  @param     std::string is the Memo_ID to be translated
+///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
+///  @return    Part_ID contains the Part_ID corresponding to the Memo_ID.
+///
+Evolvix::Part_ID EMA::Translate_Memo_ID(const std::string& Memo_ID_rpar,
+                                        const std::vector<std::string>& Memo_IDs_rpar) {
+    std::vector<std::string>::const_iterator Memo_ID_it =
+        std::find(Memo_IDs_rpar.begin(), Memo_IDs_rpar.end(), Memo_ID_rpar);
     
-    E::Logger::Set_To_Debug_Logging();
-    
-    E::Logger::Log(DEBUG, "my debug  message");
-    E::Logger::Log(INFO, "my info  message");
-    E::Logger::Log(WARNING, "my warning message");
-    
-    EXPECT_EQ(3,3);
+    if(Memo_ID_it == Memo_IDs_rpar.end()) {
+        std::stringstream Msg;
+        Msg
+        << "Could not find the Memo_ID " << Memo_ID_rpar
+        << " in the Evolvix internal representation.";
+        
+        throw Worker_Exception(Msg.str());
+    }
+    return Memo_ID_it - Memo_IDs_rpar.begin();
 }

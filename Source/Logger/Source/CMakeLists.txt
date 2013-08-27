@@ -42,22 +42,18 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_gmock()
-Set_Up_External_Project_gtest()
+Set_Up_External_Project_boost()
 
-add_executable(Logging_Tests
-                "${CMAKE_CURRENT_SOURCE_DIR}/Logging_Tests.cpp"
-                "${EVOLVIX_HEADER_DIR}/Logging.hpp")
+add_library(Logger_Lib
+                "${CMAKE_CURRENT_SOURCE_DIR}/Logger.cpp"
+                "${CMAKE_CURRENT_SOURCE_DIR}/Record.cpp"
+                "${EVOLVIX_HEADER_DIR}/Logger.hpp"
+                "${EVOLVIX_HEADER_DIR}/Record.hpp"
+)
 
+add_dependencies(Logger_Lib boost)
 
-add_dependencies(Logging_Tests gmock)
-
-add_test(Logging_Tests Logging_Tests)
-
-target_link_libraries(Logging_Tests
-                        ${GMOCK_LIB}
-                        ${GTEST_MAIN_LIB}
-                        ${GTEST_LIB}
+target_link_libraries(Logger_Lib
                         ${BOOST_FILESYSTEM_LIB}
                         ${BOOST_SYSTEM_LIB}
                         ${BOOST_LOG_LIB}

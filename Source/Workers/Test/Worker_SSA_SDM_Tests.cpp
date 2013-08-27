@@ -34,7 +34,9 @@
 //////////////////////////////////////////////////////////////////////////////
 
 #include "gtest/gtest.h"
+#include "boost/filesystem.hpp"
 
-TEST(myCase, myTest) {
+TEST(SimpleTest, MyTest) {
     EXPECT_EQ(3,3);
 }
+

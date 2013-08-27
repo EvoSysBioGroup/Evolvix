@@ -41,7 +41,7 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
-namespace EMA = Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::SSA_SDM::SSA_SDM() {
     RNG = Random_Number_Generator();
@@ -70,17 +70,27 @@ void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Int
 void EMA::SSA_SDM::Initialize_Parts(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
     for(Part_ID ID = 0; ID < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
         Parts.push_back(Part(ID));
+        
+        //check that the part amount exists in the internal representation
         Parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(ID));
         Parts.back().Update_Previous_Amount();
     }
-    assert(Parts.size() > 0);
+    
+    if(Parts.size() == 0) {
+        throw Worker_Exception("Zero parts in the Evolvix internal representation");
+    }
+    //assert(Parts.size() > 0)
 }
 
 void EMA::SSA_SDM::Initialize_Actions(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
     for(Action_ID ID = 0; ID < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
         Actions.push_back(Action(ID));
     }
-    assert(Actions.size() > 0);
+    
+    if(Actions.size() == 0) {
+        throw Worker_Exception("Zero actions in the Evolvix internal representation.");
+    }
+    //assert(Actions.size() > 0)
     
     std::vector<Action>::iterator Action_it = Actions.begin();
     for(; Action_it != Actions.end(); ++Action_it) {
@@ -117,32 +127,9 @@ void EMA::SSA_SDM::Initialize_Propensities(const Evolvix::Internal_Rep::Interfac
     for(; Action_it != Actions.end(); ++Action_it) {
         //create the Propensity Function and set its expression
         std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
-        mu::Parser Propensity_Function;
-        Propensity_Function.DefineFun("nCr", nCr);
-        Propensity_Function.SetExpr(Propensity_Expression);
-        Link_Variables_To_Amounts(Propensity_Function, Memo_IDs);
-        Action_it->Set_Propensity_Function(Propensity_Function);
-        Action_it->Update_Propensity();
-        assert(Action_it->Get_Propensity() >= 0);
+        Action_it->Set_Propensity_Function(Propensity_Expression, Parts, Memo_IDs);
         Update_Total_Propensity(Action_it->Get_Propensity(), 0);
     }
-}
-
-void EMA::SSA_SDM::Link_Variables_To_Amounts(mu::Parser& Propensity_Function_rpar, const std::vector<std::string>& Memo_IDs_rpar) {
-    mu::varmap_type Variables = Propensity_Function_rpar.GetUsedVar();
-    mu::varmap_type::const_iterator Var_it = Variables.begin();
-    for(; Var_it != Variables.end(); ++Var_it) {
-        std::string Memo_ID = Var_it->first;
-        Part_ID ID = Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
-        double* Part_Amount_ptr = Parts[ID].Get_Amount_ptr();
-        Propensity_Function_rpar.DefineVar(Memo_ID, Part_Amount_ptr);
-    }
-}
-
-Evolvix::Part_ID EMA::SSA_SDM::Translate_Memo_ID(const std::string& Memo_ID_rpar, const std::vector<std::string>& Memo_IDs_rpar) const {
-    std::vector<std::string>::const_iterator Memo_ID_it = std::find(Memo_IDs_rpar.begin(), Memo_IDs_rpar.end(), Memo_ID_rpar);
-    assert(Memo_ID_it != Memo_IDs_rpar.end());
-    return Memo_ID_it - Memo_IDs_rpar.begin();
 }
 
 void EMA::SSA_SDM::Initialize_Propensity_Dependencies(const std::vector<std::string>& Memo_IDs_rpar) {
@@ -175,7 +162,7 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Evolvix::Part_ID>&
     mu::varmap_type::const_iterator Var_it = Variables_rpar.begin();
     for(; Var_it != Variables_rpar.end(); ++Var_it) {
         std::string Memo_ID = Var_it->first;
-        Part_ID ID = Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+        Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
         std::vector<Part_ID>::const_iterator Part_ID_it = std::find(Parts_rpar.begin(), Parts_rpar.end(), ID);
         if(Part_ID_it != Parts_rpar.end()) {
             return true;
@@ -186,6 +173,13 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Evolvix::Part_ID>&
 
 void EMA::SSA_SDM::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     TSM_rpar.Model_ref = this;
+    
+    if(Total_Propensity == 0) {
+        Time_Current = Time_Stop;
+        TSM_rpar.Report_Requested_Amounts(Time_Current);
+        ELOG(WARNING, "No Actions occured. All initial propensities were zero.");
+        return;
+    }
     
     while(true) {
         Step_Forward_In_Time();
