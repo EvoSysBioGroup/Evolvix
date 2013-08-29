@@ -44,8 +44,10 @@ endif()
 
 Set_Up_External_Project_gmock()
 Set_Up_External_Project_gtest()
+Set_Up_External_Project_boost()
 
 set(Common_Worker_Test_Libs
+	
     ${BOOST_FILESYSTEM_LIB}
     ${BOOST_SYSTEM_LIB}
     ${GMOCK_LIB}
@@ -58,21 +60,53 @@ set(Common_Worker_Test_Libs
 #  SSA_SDM
 ##
 
-add_executable(Worker_SSA_SDM_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp")
+project(Worker_SSA_SDM_Tests) 
 
-target_link_libraries(Worker_SSA_SDM_Tests ${Common_Worker_Test_Libs})
+add_executable(Worker_SSA_SDM_Tests
+	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp"
+)
 
-add_dependencies(Worker_SSA_SDM_Tests gmock Worker_SSA_SDM)
-add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests)
+add_dependencies(Worker_SSA_SDM_Tests
+	Worker_Lib
+	SSA_SDM_Lib
+	gmock
+	gtest
+	boost
+)
+
+target_link_libraries(Worker_SSA_SDM_Tests
+	${Common_Worker_Test_Libs}
+	SSA_SDM_Lib
+)
+
+add_test(Worker_SSA_SDM_Tests
+	Worker_SSA_SDM_Tests
+)
 
 #######################
 ##
 #  DAE_IDAS
 ##
-add_executable(Worker_DAE_IDAS_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense_Tests.cpp")
-add_dependencies(Worker_DAE_IDAS_Tests gmock Worker_Lib DAE_IDAS_Dense_Lib)
-add_test(Worker_DAE_IDAS_Tests Worker_DAE_IDAS_Tests)
-target_link_libraries(Worker_DAE_IDAS_Tests
-                      ${Common_Worker_Test_Libs}
-                      DAE_IDAS_Dense_Lib)
 
+project(Worker_DAE_IDAS_Tests)
+
+add_executable(Worker_DAE_IDAS_Tests
+	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense_Tests.cpp"
+)
+
+add_dependencies(Worker_DAE_IDAS_Tests
+	Worker_Lib
+	DAE_IDAS_Dense_Lib
+	gmock
+	gtest
+	boost
+)
+
+target_link_libraries(Worker_DAE_IDAS_Tests
+	${Common_Worker_Test_Libs}
+    DAE_IDAS_Dense_Lib
+)
+
+add_test(Worker_DAE_IDAS_Tests
+	Worker_DAE_IDAS_Tests
+)

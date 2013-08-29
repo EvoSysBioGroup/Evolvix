@@ -86,7 +86,7 @@ if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
     add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
     add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}"            "${EVOLVIX_BUILD_PARSER_DIR}/lib")
-    add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"            "${EVOLVIX_BUILD_LOGGER_DIR}/lib")
+    add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGGER_DIR}/lib")
     
     
     #######################

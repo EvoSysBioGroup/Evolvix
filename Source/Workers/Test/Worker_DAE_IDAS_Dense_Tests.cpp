@@ -33,17 +33,18 @@
 //  OF THE POSSIBILITY OF SUCH DAMAGE.
 //////////////////////////////////////////////////////////////////////////////
 
+#include <vector>
+#include <string>
+#include <fstream>
+
 #include "gtest/gtest.h"
+
+#include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
-#include <vector>
-#include <string>
-#include <fstream>
-
-using namespace Evolvix::Internal_Rep::Protobuf;
 
 TEST(myCase, myTest) {
     EXPECT_EQ(3,3);

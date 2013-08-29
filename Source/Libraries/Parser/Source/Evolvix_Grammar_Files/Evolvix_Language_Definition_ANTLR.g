@@ -83,7 +83,7 @@ tokens
 	KS_Has		='Has';
 	KS_Does		='Does';
 	
-	KF_Transform	= 'Transform' ;  // TODO check: Currently for Action.Does only; Can I allow this token for eg. Part.Does too? I think yes, but I'm not sure.
+	KF_Transform	= 'Transform' ;   // TODO check: Currently for Action.Does only; Can I allow this token for eg. Part.Does too? I think yes, but I'm not sure.
 	
     // Keywords for Implicit Statements (KI_...)
 	KI_Simulate				='Simulate' ;

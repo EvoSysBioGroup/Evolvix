@@ -39,8 +39,8 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef ODEIDAS_H
-#define	ODEIDAS_H
+#ifndef DAE_IDAS_DENSE_H
+#define	DAE_IDAS_DENSE_H
 
 #include <vector>
 #include <fstream>

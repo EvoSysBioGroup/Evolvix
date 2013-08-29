@@ -80,6 +80,9 @@
 
 #ifndef _WIN32
 #include <unistd.h>
+#else
+#include <stdio.h>
+#include <direct.h>
 #endif
 
 #include <iostream>
@@ -111,12 +114,17 @@ int main(int argc, char* argv[]) {
 ///  @todo      Set up better command line arg handling code
 ///  @todo      Make a --condor arg to direct jobs to condor
 
+	char cCurrentPath[FILENAME_MAX];
+
+	GetModuleFileName(NULL,cCurrentPath,_MAX_PATH);
 
 ////
 //   Coordinator Initialization
 ////
     std::cout    << "Welcome to Evolvix!\n"
             << "Version 0.0.1 will end after processing your file " << std::endl ;
+
+    BFS::path Application_File_Path = cCurrentPath;
     
 ////
 //   Determine which file to parse from command line (or use default), and verify it's existence.
@@ -131,7 +139,28 @@ int main(int argc, char* argv[]) {
     }else if (argc == 2){
         Quest_File_Path = argv[1];
     }else{
-        Quest_File_Path = "./e.txt";
+
+#ifdef _WIN32
+
+	BFS::path Default_Filename = "e.txt";
+		
+	Quest_File_Path = Application_File_Path.remove_filename();
+	Quest_File_Path /= Default_Filename;
+
+		
+		
+		//std::stringstream Build_Quest_Path;
+
+		//Quest_File_Path = Application_File_Path.remove_filename();
+		//Quest_File_Path.append(Default_Filename,Default_Filename.codecvt());
+
+//		Build_Quest_Path << Application_File_Path.generic_string() << Default_Filename;
+//		Quest_File_Path = Build_Quest_Path.str();
+
+		std::cout << std::endl << Quest_File_Path << std::endl << std::endl;
+#else
+		Quest_File_Path = "./e.txt";
+#endif
         default_file = true;
     }
     
