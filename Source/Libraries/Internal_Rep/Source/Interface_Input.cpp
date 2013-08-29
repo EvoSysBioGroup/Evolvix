@@ -273,28 +273,25 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
     
-    EPB::Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new  EPB::Simulation_Does_Section_Fields;
     
     if(is_ID(Observed_Part_Identifier)) {
         TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
     } else {
         TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
     }
-    if(!StartTime.empty()){
-        TS_ProtoBuf->set_starttime(to_double(StartTime));
-    } else {
-        TS_ProtoBuf->set_starttime(SimDoes_ProtoBuf->time_start());
-    }
+
+    TS_ProtoBuf->set_starttime(0);
+    TS_ProtoBuf->set_stoptime(-1);
+    TS_ProtoBuf->set_lowerlimit(0.123456);
+    TS_ProtoBuf->set_upperlimit(0.123456);
+    TS_ProtoBuf->set_timeseries_is_flux_through_actions(true);
+    TS_ProtoBuf->set_accuracymethod(2);
+    TS_ProtoBuf->set_accuracy(0.05);
     
-    if(!StopTime.empty()){
-        TS_ProtoBuf->set_stoptime(to_double(StopTime));
-    } else {
-        TS_ProtoBuf->set_stoptime(SimDoes_ProtoBuf->time_stop());
-    }
-    
+    if(!StartTime.empty()){TS_ProtoBuf->set_starttime(to_double(StartTime));}
+    if(!StopTime.empty()){TS_ProtoBuf->set_stoptime(to_double(StopTime));}
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
     if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
-    
     if(!RecordFlux.empty()){TS_ProtoBuf->set_timeseries_is_flux_through_actions(to_bool(RecordFlux));}
     
     if(!AccuracyMethod_ID.empty()){

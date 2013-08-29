@@ -24,7 +24,7 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
     Delta_type = ChangesExceeding_Measure_vpar;
     Delta_Amount = ChangesExceeding_Limit_1_vpar;
     Delta_Amount_2 = ChangesExceeding_Limit_2_vpar;
-    RecordFlux = false;
+    RecordFlux = RecordFlux_vpar;
     //if(TS_ID_vpar == 0 || TS_ID_vpar == 1) {RecordFlux = RecordFlux_vpar;}
     
     if (ReportingTime_Interval_vpar == 0) {
@@ -164,7 +164,7 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(doubl
     switch(Delta_type){
 
         case 0: //RELATIVE
-            if(Current_vpar == 0 && PartAmount_LastTimeStep == 0){
+            if(Current_vpar == 0 && LastTimeStep_vpar == 0){
                 return false;
             }
             if(LastTimeStep_vpar == 0 || Delta_Amount <= fabs(LastTimeStep_vpar - Current_vpar)/fabs(LastTimeStep_vpar)){
@@ -191,7 +191,10 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(doubl
             }
             break;
         case 3:// WRMS
-            if(Delta_Amount < fabs (fabs (LastTimeStep_vpar)- fabs (Current_vpar))){
+            if(Current_vpar == 0 && LastTimeStep_vpar == 0){
+                return false;
+            }
+            if(Delta_Amount < 1/(1.0e-8*LastTimeStep_vpar + Delta_Amount_2) - 1/(1.0e-8*Current_vpar + Delta_Amount_2)){
                 return true;
             } else {
                 return false;
@@ -238,13 +241,13 @@ EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_I
         }
     }
     
-    std::cout << "ParLimits" << std::endl;
+
 }
 
 EQ::TimeSeries_PartLimits_Reporter::~TimeSeries_PartLimits_Reporter() {}
 
 void EQ::TimeSeries_PartLimits_Reporter::Report_Amount(const double& Time_Global_Current_rpar) {
-        std::cout << "CALCR" << std::endl;
+
     if (RecordFlux){
         Time_Current = Time_Global_Current_rpar;
         if (Is_Within_Limits(TSC_Min_Amount, TSC_Max_Amount, EstimateFlux(TSM_ref->Get_Part_Amount(Part_ID), Time_Current))){
@@ -333,6 +336,28 @@ void EQ::TimeSeries_PartLimits_Reporter::Time_Activity(){
 }
 
 inline bool EQ::TimeSeries_PartLimits_Reporter::Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar) {
+    
+    if( Test_Value_vpar == 0.123456){
+        return false;
+    }
+    
+    if( Limit_Max_vpar == 0.123456){
+        if (Limit_Min_vpar <= Test_Value_vpar) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
+    if( Limit_Min_vpar == 0.123456){
+        if (Test_Value_vpar <= Limit_Max_vpar) {
+            return true;
+        } else {
+            return false;
+        }
+        
+    }
+    
     if (Limit_Min_vpar <= Test_Value_vpar && Test_Value_vpar <= Limit_Max_vpar) {
         return true;
     } else {
