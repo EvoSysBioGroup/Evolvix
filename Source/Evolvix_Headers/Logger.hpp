@@ -61,7 +61,7 @@
 #include "Evolvix_Headers/Record.hpp"
 
 ///  @brief     Use this macro for logging.
-///  @details   Use it like this: ELOG_FAST(Severity) << "My message"
+///  @details   Use it like this: ELOG(Severity) << "My message"
 ///             The macro does not evaluate the insertion operators unless
 ///             the message will actually be recorded, so you do not have to
 ///             worry about unrecorded messages slowing down the code.

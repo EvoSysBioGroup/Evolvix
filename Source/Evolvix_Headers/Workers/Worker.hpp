@@ -72,7 +72,7 @@ int main(int argc, char* argv[]) {
     namespace E = Evolvix;
     namespace EIR = Evolvix::Internal_Rep;
     
-    ELOG(INFO, "Starting the Worker.");
+    ELOG(INFO) << "Starting the Worker.";
     
     //should only be passed the path to the internal rep file
     assert(argc < 3);
@@ -81,9 +81,7 @@ int main(int argc, char* argv[]) {
     argc == 2 ? Quest_Path = argv[1] : Quest_Path = "./e.epb";
     
     if(! BFS::exists(Quest_Path)) {
-        std::stringstream Msg;
-        Msg << "Could not find Quest file at " << Quest_Path;
-        ELOG(ERROR, Msg.str());
+        ELOG(ERROR) << "Could not find Quest file at " << Quest_Path;
         return 1;
     }
     
@@ -91,13 +89,11 @@ int main(int argc, char* argv[]) {
     EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
     std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
     if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-        ELOG(ERROR, "Failed to parse Quest file in the Worker.");
+        ELOG(ERROR) << "Failed to parse Quest file in the Worker.";
         return 1;
     }
     
-    std::stringstream Msg;
-    Msg << "Using Quest file found at " << Quest_Path;
-    ELOG(INFO, Msg.str());
+    ELOG(INFO) << "Using Quest file found at " << Quest_Path;
     
     EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
     EIR::Interface_Output IntRep(Internal_Rep_ptr);
@@ -112,7 +108,7 @@ int main(int argc, char* argv[]) {
     try {
         Worker.Start(IntRep);
     } catch(const E::Worker_Exception& Ex_rpar) {
-        ELOG(ERROR, Ex_rpar.what());
+        ELOG(ERROR) << Ex_rpar.what();
         return 1;
     }
 }

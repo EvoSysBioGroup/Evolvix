@@ -177,7 +177,7 @@ void EMA::SSA_SDM::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     if(Total_Propensity == 0) {
         Time_Current = Time_Stop;
         TSM_rpar.Report_Requested_Amounts(Time_Current);
-        ELOG(WARNING, "No Actions occured. All initial propensities were zero.");
+        ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;
     }
     
