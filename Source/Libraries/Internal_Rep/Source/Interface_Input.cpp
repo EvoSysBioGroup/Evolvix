@@ -48,11 +48,13 @@
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
-EIR::Interface_Input::Interface_Input() : Internal_Rep_ptr(NULL) {}
+EIR::Interface_Input::Interface_Input() :
+    Internal_Rep_ptr(NULL),
+    Next_Action_ID(0) {}
 
 EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
-    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
-    }
+    Internal_Rep_ptr(Internal_Rep_ptr_vpar),
+    Next_Action_ID(0) {}
 
 void EIR::Interface_Input::Set_Internal_Rep(EPB::Quest*  const Internal_Rep_ptr_vpar  ) {
     Internal_Rep_ptr = Internal_Rep_ptr_vpar;

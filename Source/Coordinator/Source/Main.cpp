@@ -116,7 +116,9 @@ int main(int argc, char* argv[]) {
 
 	char cCurrentPath[FILENAME_MAX];
 
+#ifdef _WIN32
 	GetModuleFileName(NULL,cCurrentPath,_MAX_PATH);
+#endif
 
 ////
 //   Coordinator Initialization
