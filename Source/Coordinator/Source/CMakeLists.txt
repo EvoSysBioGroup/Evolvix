@@ -74,10 +74,8 @@ set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Model
 ##
 
 # Demo Quest File
-# Grab the file name without the path so we can...
-get_filename_component(temp_file_name ${Evolvix_Coordinator_Source_Demo_Quest} NAME)
 # Build the output file path to use in the custom command OUTPUT option and the copy function
-set(temp_quest_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/${temp_file_name})
+set(temp_quest_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Quest.Evolvix.txt)
 add_custom_command(
     OUTPUT ${temp_quest_output_file}
     COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Source_Demo_Quest} ${temp_quest_output_file}

@@ -13,7 +13,7 @@ Simulate 5 times stochastically
  
 Action    Rabbits_Breeding        {Does { Transform { 
  
-   1.0  Rabbits    ----[ Rate =  0.06  ]-> 2.0  Rabbits
+   1.0  Rabbits    ----[ Rate =  6  ]-> 2.0  Rabbits
 
 }}}
  
