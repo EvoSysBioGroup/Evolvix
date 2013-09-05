@@ -102,12 +102,10 @@ void Print_Usage(char*);
 
 void Print_Usage(char* Executable_Name){
         std::cerr << "Usage:  " << Executable_Name << "    Name_Of_Your_Evolvix_File" << std::endl;
-        std::cerr << "Usage:  " << Executable_Name << "    Name_Of_Your_Evolvix_File" << std::endl;
 }
 
 int main(int argc, char* argv[]) {
 
-    const std::string Test_Script_Path = "../../../../Evolvix_Application/scripts/_Run_Me_In_Terminal.sh";
     const std::string ODE_IDAS_Executable_Path = "../../../Worker/Debug";
     
 
@@ -118,6 +116,7 @@ int main(int argc, char* argv[]) {
 
 #ifdef _WIN32
 	GetModuleFileName(NULL,cCurrentPath,_MAX_PATH);
+    BFS::path Application_File_Path = cCurrentPath;
 #endif
 
 ////
@@ -125,8 +124,6 @@ int main(int argc, char* argv[]) {
 ////
     std::cout    << "Welcome to Evolvix!\n"
             << "Version 0.0.1 will end after processing your file " << std::endl ;
-
-    BFS::path Application_File_Path = cCurrentPath;
     
 ////
 //   Determine which file to parse from command line (or use default), and verify it's existence.
@@ -144,22 +141,13 @@ int main(int argc, char* argv[]) {
 
 #ifdef _WIN32
 
-	BFS::path Default_Filename = "e.txt";
-		
-	Quest_File_Path = Application_File_Path.remove_filename();
+	BFS::path Default_Filename = "Quest.Evolvix.txt";
+	
+	Application_File_Path.remove_filename();
+	Quest_File_Path = Application_File_Path;
 	Quest_File_Path /= Default_Filename;
 
-		
-		
-		//std::stringstream Build_Quest_Path;
-
-		//Quest_File_Path = Application_File_Path.remove_filename();
-		//Quest_File_Path.append(Default_Filename,Default_Filename.codecvt());
-
-//		Build_Quest_Path << Application_File_Path.generic_string() << Default_Filename;
-//		Quest_File_Path = Build_Quest_Path.str();
-
-		std::cout << std::endl << Quest_File_Path << std::endl << std::endl;
+	std::cout << std::endl << Quest_File_Path << std::endl << std::endl;
 #else
 		Quest_File_Path = "./e.txt";
 #endif
@@ -239,9 +227,19 @@ int main(int argc, char* argv[]) {
 
     output.close();
 
-    std::stringstream run_cmd;
-    run_cmd << "./scripts/Run_and_Plot.sh " << Formatted_Protobuf_Filename.str();
+	BFS::path Base_Quest_Name = Quest_File_Path.stem();
 
+	std::stringstream run_cmd;
+
+#ifndef _WIN32
+	run_cmd << "./scripts/Run_and_Plot.sh ";
+#else
+	run_cmd << Application_File_Path.string() << "\\scripts\\Run_and_Plot.bat ";
+#endif
+
+	run_cmd << Base_Quest_Name.string() << " stochastic ";
+
+	std::cout << "Script text: " << run_cmd.str().c_str() << std::endl << std::endl;
     std::system(run_cmd.str().c_str());
 
 

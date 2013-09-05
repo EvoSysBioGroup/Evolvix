@@ -57,10 +57,11 @@ include_directories (${EVOLVIX_BUILD_PARSER_DIR})
 # define set of sources
 set(Evolvix_Coordinator_Sources             ${EVOLVIX_SOURCE_COORDINATOR_DIR}/Main.cpp)
 
-set(Evolvix_Coordinator_Run_and_Plot_sh     ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Run_and_Plot.sh)
+set(Evolvix_Coordinator_Run_and_Plot        ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Run_and_Plot)
 set(Evolvix_Coordinator_Plotting_R_Script   ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/TS_RScript.R)
 set(Evolvix_Coordinator_Source_Scripts
-    ${Evolvix_Coordinator_Run_and_Plot_sh}
+    ${Evolvix_Coordinator_Run_and_Plot}.sh
+    ${Evolvix_Coordinator_Run_and_Plot}.bat
     ${Evolvix_Coordinator_Plotting_R_Script}
 )
 
@@ -84,12 +85,16 @@ add_custom_command(
 
 
 # Copy the Run and Plot script that actually calls the worker and then runs R to build the plots into the build dir so running from the IDE works correctly
-get_filename_component(temp_file_name ${Evolvix_Coordinator_Run_and_Plot_sh} NAME)
+get_filename_component(temp_file_name ${Evolvix_Coordinator_Run_and_Plot} NAME)
 set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Scripts/${temp_file_name})
-set(Evolvix_Coordinator_Build_Scripts ${temp_script_output_file})
+set(Evolvix_Coordinator_Build_Scripts
+	${temp_script_output_file}.sh
+	${temp_script_output_file}.bat
+)
 add_custom_command(
-    OUTPUT ${temp_script_output_file}
-    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Run_and_Plot_sh} ${temp_script_output_file}
+    OUTPUT ${temp_script_output_file}.sh ${temp_script_output_file}.bat
+    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Run_and_Plot}.sh ${temp_script_output_file}.sh
+    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Run_and_Plot}.bat ${temp_script_output_file}.bat
     DEPENDS ${Evolvix_Coordinator_Run_and_Plot_sh}
 )
 
@@ -136,7 +141,7 @@ add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_
 target_link_libraries (
 		Coordinator
 		Evolvix_Parser_Lib
-	    Internal_Rep_Lib
+		Internal_Rep_Lib
 		Lex_Cast_Lib
 		${BOOST_FILESYSTEM_LIB}
 		${BOOST_SYSTEM_LIB}

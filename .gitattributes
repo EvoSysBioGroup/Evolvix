@@ -1,0 +1,6 @@
+
+*.jpg binary 
+*.png binary 
+*.pdf binary 
+
+*.g   text eol=lf 
