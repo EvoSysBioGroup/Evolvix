@@ -18,14 +18,12 @@ EQ::TimeSeries_Amounts_Manager::~TimeSeries_Amounts_Manager() {
 
 void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Output &TS_rpar) {
 
-
-    
     for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
         if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__Exists ( Current_TimeSeries )){
             if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) == 0.123456 &&
                TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) == 0.123456){
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
-                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries,0),
                     Current_TimeSeries,
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TimeSeries),
@@ -38,7 +36,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
                     *this)));
             } else {
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
-                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0),
                     Current_TimeSeries,
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TimeSeries),
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TimeSeries),
@@ -55,9 +53,9 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Internal_Rep::Interface_Ou
             }
         }
          
-     TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)), TS_rpar.Get_EIR__TimeSeriesAmountsManager__User_Name(Current_TimeSeries)).c_str())));
+     TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)), TS_rpar.Get_EIR__TimeSeriesAmountsManager__User_Name(Current_TimeSeries)).c_str())));
      
-     *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << std::endl;
+     *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << std::endl;
  
      }
 

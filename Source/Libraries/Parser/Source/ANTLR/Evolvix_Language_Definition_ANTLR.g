@@ -1588,6 +1588,8 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 				Quest_Input->Set_EIR__TimeSeries_Details(
                             $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID,   // TS_ID,
                             $d_TimeSeries_Does_Observe_Part.text ,   // I may as well give the PartID if I have to check it anyhow...   $c_TimeSeries_Statement::Last_Parsed_Part_ID,        // Part_ID
+                            "",
+                            "",
                             $c_TimeSeries_Statement::Start_Time ,        // Time_Start
                             $c_TimeSeries_Statement::Stop_Time ,       // EndTime
                             $c_TimeSeries_Statement::Lower_Limit ,         // LowerLimit_Value

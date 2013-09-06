@@ -256,35 +256,38 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 }
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
-                 const TimeSeries_ID& TS_ID,                // TimeSeries_ID
-                 const std::string& Observed_Part_Identifier,     // Part_Indentifier (Part_ID, Memo_ID, Part_Name)
-                 const std::string& StartTime,              // StartTime [ DEFAULT Simulation Start Time ]
-                 const std::string& StopTime,               // StopTime [ DEFAULT Simulation Stop Time ]
-                 const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0.1234 ]
-                 const std::string& UpperLimit,             // UpperLimit_Value [ DEFAULT = 0.1234 ]
-                 const std::string& RecordFlux,
-                 const std::string& AccuracyMethod_ID,      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
-                 const std::string& AcurracyTolerance,      // AcurracyTolerance [ DEFAULT = 0 ]
-                 const std::string& AcurracyTolerance_2,    // AcurracyTolerance_2 [ DEFAULT = 0 ]
-                 const std::string& ReportingTime_Interval, // ReportingTime_Interval [ DEFAULT = 0 ]
-                 const std::string& Crossing_Times,         // Crossing_Times [ DEFAULT empty ]
-                 const std::string& Crossing_Amounts,       // Crossing_Amounts [ DEFAULT empty ]
-                 const std::string& Filename )              // File_Name  [ DEFAULT empty ]
+                const TimeSeries_ID& TS_ID,                 // TimeSeries_ID
+                const std::string& Observed_Part_Identifier,// Part_Indentifier (Part_ID, Memo_ID, Part_Name)
+                const std::string& RecordFlux,              // RecordFlux   [ DEFAULT = false ]
+                const std::string& PhaseDiagram,            // PhaseDiagram [ DEFAULT = false ]
+                const std::string& StartTime,               // StartTime [ DEFAULT Simulation Start Time ]
+                const std::string& StopTime,                // StopTime [ DEFAULT Simulation Stop Time ]
+                const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = 0.1234 ]
+                const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 0.1234 ]
+                const std::string& AccuracyMethod_ID,       // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
+                const std::string& AcurracyTolerance,       // AcurracyTolerance [ DEFAULT = 0 ]
+                const std::string& AcurracyTolerance_2,     // AcurracyTolerance_2 [ DEFAULT = 0 ]
+                const std::string& ReportingTime_Interval,  // ReportingTime_Interval [ DEFAULT = 0 ]
+                const std::string& Crossing_Times,          // Crossing_Times [ DEFAULT empty ]
+                const std::string& Crossing_Amounts,        // Crossing_Amounts [ DEFAULT empty ]
+                const std::string& Filename )               // File_Name  [ DEFAULT empty ]
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
     
     
+    TS_ProtoBuf->add_observed_part();
     if(is_ID(Observed_Part_Identifier)) {
-        TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
+        TS_ProtoBuf->mutable_observed_part(0)->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
     } else {
-        TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
+        TS_ProtoBuf->mutable_observed_part(0)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
     }
 
+    TS_ProtoBuf->set_timeseries_is_flux_through_actions(false);
+    TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(false);
     TS_ProtoBuf->set_starttime(0);
     TS_ProtoBuf->set_stoptime(-1);
     TS_ProtoBuf->set_lowerlimit(0.123456);
     TS_ProtoBuf->set_upperlimit(0.123456);
-    TS_ProtoBuf->set_timeseries_is_flux_through_actions(true);
     TS_ProtoBuf->set_accuracymethod(2);
     TS_ProtoBuf->set_accuracy(0.05);
     

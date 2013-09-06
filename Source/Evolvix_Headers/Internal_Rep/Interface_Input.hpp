@@ -139,21 +139,22 @@ namespace Internal_Rep {
         
 
         void Set_EIR__TimeSeries_Details(
-             const TimeSeries_ID& TS_ID,                    // TimeSeries_ID
-             const std::string& Observed_Part,              // Part_ID
-             const std::string& StartTime,                  // Time_Start
-             const std::string& StopTime,                   // EndTime
-             const std::string& LowerLimit,                 // LowerLimit_Value
-             const std::string& UpperLimit,                 // UpperLimit_Value
-             const std::string& RecordFlux,
-             const std::string& Error_ComputationMethod_ID, // ChangesExceeding_Measure [ DEFAULT = 0 ]
-             const std::string& ErrorTolerance,             // ChangesExceeding Limit_1 [ DEFAULT = 0 ]
-             const std::string& ErrorTolerance_2,           // ChangesExceeding Limit_2 [ DEFAULT = 0 ]
-             const std::string& ReportingTime_Interval,     // ReportingTime_Interval [ DEFAULT = 0 ]
-             const std::string& Crossing_Times,             // Record_Amounts_When_Crossing_Times [ DEFAULT empty ]
-             const std::string& Crossing_Amounts,           // Record_Times_When_Crossing_values [ DEFAULT empty ]
-             const std::string& Filename ) ;
-                
+                            const TimeSeries_ID& TS_ID,                 // TimeSeries_ID
+                            const std::string& Observed_Part_Identifier,// Part_Indentifier (Part_ID, Memo_ID, Part_Name)
+                            const std::string& RecordFlux,              // RecordFlux   [ DEFAULT = false ]
+                            const std::string& PhaseDiagram,            // PhaseDiagram [ DEFAULT = false ]
+                            const std::string& StartTime,               // StartTime [ DEFAULT Simulation Start Time ]
+                            const std::string& StopTime,                // StopTime [ DEFAULT Simulation Stop Time ]
+                            const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = 0.1234 ]
+                            const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 0.1234 ]
+                            const std::string& AccuracyMethod_ID,       // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
+                            const std::string& AcurracyTolerance,       // AcurracyTolerance [ DEFAULT = 0 ]
+                            const std::string& AcurracyTolerance_2,     // AcurracyTolerance_2 [ DEFAULT = 0 ]
+                            const std::string& ReportingTime_Interval,  // ReportingTime_Interval [ DEFAULT = 0 ]
+                            const std::string& Crossing_Times,          // Crossing_Times [ DEFAULT empty ]
+                            const std::string& Crossing_Amounts,        // Crossing_Amounts [ DEFAULT empty ]
+                            const std::string& Filename );              // File_Name  [ DEFAULT empty ]
+        
         void Set_EIR__Simulation__DAE_IDAS_Details(
              const Simulation_ID&   Sim_ID,
              const std::string&     Relative_Tolerance,

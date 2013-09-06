@@ -558,7 +558,7 @@ message Field_TimeSeries_Amount_Details {
 
         }        
                 
-        optional    Observed_Item       Observed_Part                   = 3 ;
+        repeated    Observed_Item       Observed_Part                   = 3 ;
         optional    Observed_Item       Observed_Group                  = 4 ;   // TODO: implement later
         optional    Observed_Item       Observed_Action                 = 5 ;
         optional    Observed_Item       Observed_UnknownCategoryItem    = 6 ;   // Parser sorts into this if Category not clear; Transformer must find Category and move for observation to happen.

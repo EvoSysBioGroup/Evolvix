@@ -91,19 +91,19 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& IDAS_
         
         if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries) == false){
         
-            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) != 0.1234){
+            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) != 0.123456){
                 std::ostringstream rootFunc;
                 
                 muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries));
-                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << " - (" << muRootValues.back() << ")";
+                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" << muRootValues.back() << ")";
                 muRoots.push_back(rootFunc.str());
             }
             
-            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) != 0.1234){
+            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) != 0.123456){
                 std::ostringstream rootFunc;
                 
                 muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries));
-                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << " - (" << muRootValues.back() << ")";
+                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" << muRootValues.back() << ")";
                 muRoots.push_back(rootFunc.str());
             }
         
@@ -117,7 +117,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Internal_Rep::Interface_Output& IDAS_
                     next = Values.find(",", current);
                     std::string token = Values.substr(current, next - current);
                     muRootValues.push_back(atof(token.c_str()));
-                    rootFnc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << " - (" <<  muRootValues.back() << ")";
+                    rootFnc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" <<  muRootValues.back() << ")";
                     muRoots.push_back(rootFnc.str());
                 }
             }

@@ -223,11 +223,12 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
         for( size_t Current_Part = 0; Current_Part < Interface_Out.Get_EIR__Part__ID_Maximal(); Current_Part++){
             Interface_In.Set_EIR__TimeSeries_Details(Interface_In.Add_TimeSeries(),              // TimeSeries_ID
                                                      Interface_In.int_to_string(Current_Part),     // Part_Name
+                                                     "",             // RecordFlux [ DEFAULT = false ]
+                                                     "",             // PhaseDiagram [ DEFAULT = false ]
                                                      Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Start()),// Time_Start
                                                      Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Stop()), // Time_Stop
                                                      "",             // LowerLimit_Value [ DEFAULT = 0.123456 ]
                                                      "",             // UpperLimit_Value [ DEFAULT = 0.123456 ]
-                                                     "",             // RecordFlux [ DEFAULT = 0 ]
                                                      "",      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
                                                      "",      // AcurracyTolerance [ DEFAULT = 0 ]
                                                      "",    // AcurracyTolerance_2 [ DEFAULT = 0 ]
@@ -235,6 +236,7 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
                                                      "",         // Crossing_Times [ DEFAULT empty ]
                                                      "",       // Crossing_Amounts [ DEFAULT empty ]
                                                      "");              // File_Name  [ DEFAULT empty ]
+                                                                   
         }
     } else {
         
@@ -243,6 +245,11 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
                 Internal_Rep_ptr->mutable_timeseries(Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->
                 set_stoptime(Interface_Out.Get_EIR__Time__Simulation_Stop());
+            }
+     
+            if (Interface_Out.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TS) && Interface_Out.Get_EIR__Simulation__Type(0) == 0 && Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TS) == 0){
+                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                mutable_specific()->mutable_does()->mutable_amount_details()->set_reportingtime_interval(Interface_Out.Get_EIR__Time__Simulation_Stop()/1000);
             }
         }
     }

@@ -61,7 +61,7 @@ void EMA::SSA_SDM::Initialize(const Internal_Rep::Interface_Output& Interface_rp
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
-    Time_Stop += Interface_rpar.Get_EIR__Time__Simulation_Stop()*1.0e-6;
+    Time_Stop += Interface_rpar.Get_EIR__Time__Simulation_Stop()*1.0e-6; //Time gets increased by a bit to include in TSM
     Initialize_Parts(Interface_rpar);
     Initialize_Actions(Interface_rpar);
     Initialize_Propensity_Dependencies(Interface_rpar.Get_EIR__Part_Memo_IDs());

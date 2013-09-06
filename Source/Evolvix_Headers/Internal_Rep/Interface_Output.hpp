@@ -147,9 +147,11 @@ namespace Evolvix {
             ///
             
             virtual std::string   Get_EIR__TimeSeriesAmountsManager__User_Name(TimeSeries_ID) const;
-            virtual Item_ID       Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
-            virtual Part_ID       Get_EIR__TimeSeriesAmountsManager__Part_ID(TimeSeries_ID) const;
-            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID) const;
+            virtual TimeSeries_ID Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
+            virtual size_t        Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(TimeSeries_ID ID_vpar) const;
+            virtual Part_ID       Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(TimeSeries_ID, Part_ID) const;
+            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Observed_Part_Memo_ID(TimeSeries_ID, Part_ID)  const;
+            
             virtual bool          Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ) const;
             virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( TimeSeries_ID ) const;  // throws an exception if access out of bounds. 
             virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( TimeSeries_ID ) const; // throws an exception if access out of bounds.

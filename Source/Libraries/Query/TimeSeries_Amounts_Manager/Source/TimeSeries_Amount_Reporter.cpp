@@ -25,7 +25,7 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
     Delta_Amount = ChangesExceeding_Limit_1_vpar;
     Delta_Amount_2 = ChangesExceeding_Limit_2_vpar;
     RecordFlux = RecordFlux_vpar;
-    //if(TS_ID_vpar == 0 || TS_ID_vpar == 1) {RecordFlux = RecordFlux_vpar;}
+    //if(TS_ID_vpar == 1) {RecordFlux = RecordFlux_vpar;}
     
     if (ReportingTime_Interval_vpar == 0) {
         IntervalTime = false;
@@ -129,6 +129,7 @@ void EQ::TimeSeries_NoLimits_Reporter::Report_Amount(const double& Time_Global_C
 
 void EQ::TimeSeries_NoLimits_Reporter::Time_Activity() {
         PartAmount_Current = TSM_ref->Get_Interpolated_Amount(Part_ID, TSC_Min_Time.second);
+    
     if(RecordFlux){
         Stack.push(std::make_pair(TSC_Min_Time.second, PartAmount_Current));
         AmountSum += PartAmount_Current;
@@ -144,7 +145,7 @@ void EQ::TimeSeries_NoLimits_Reporter::Time_Activity() {
             Stack.pop();
         }
         
-        if( TSC_Min_Time.second != 0){
+        if(Stack.size() > 1){
             Current_Flux = (ProductSum - Stack.size()*(TimeSum/Stack.size())*(AmountSum/Stack.size()))/(SquaredTimeSum -Stack.size()*pow(TimeSum/Stack.size(), 2));
             TS_Report_Observation(TSC_Min_Time.second, Current_Flux);
             Previous_Flux = Current_Flux;
@@ -247,22 +248,19 @@ EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_I
 EQ::TimeSeries_PartLimits_Reporter::~TimeSeries_PartLimits_Reporter() {}
 
 void EQ::TimeSeries_PartLimits_Reporter::Report_Amount(const double& Time_Global_Current_rpar) {
-
+    
     if (RecordFlux){
-        Time_Current = Time_Global_Current_rpar;
+    Time_Current = Time_Global_Current_rpar;
         if (Is_Within_Limits(TSC_Min_Amount, TSC_Max_Amount, EstimateFlux(TSM_ref->Get_Part_Amount(Part_ID), Time_Current))){
             if (!Active_Part_Reporting) {
                 Observing_Amount(TSC_Max_Amount, TSC_Min_Amount, true); // Reports Enter Region
             }
             TimeSeries_NoLimits_Reporter::Report_Amount(Time_Current);
-            
         } else if (Active_Part_Reporting) {
             Observing_Amount(TSC_Min_Amount, TSC_Max_Amount, false); // Reports Exit Region
-            
-        } else if (FixedAmount) { // Fix Amount type
-            for(std::vector<double>::iterator it = AmountPriority.begin(); it != AmountPriority.end(); it++){
-                Observing_Amount(*it, *it, false);
-            }
+        }
+        else {
+            Previous_Flux = CalculateFlux(TSM_ref->Get_Part_Amount(Part_ID), Time_Current);
         }
     } else {
     
@@ -286,11 +284,19 @@ void EQ::TimeSeries_PartLimits_Reporter::Report_Amount(const double& Time_Global
 void EQ::TimeSeries_PartLimits_Reporter::Observing_Amount(double TSReport_Amount_Limit_a, double TSReport_Amount_Limit_b, bool active) {
     
     if(RecordFlux){
-        if (Is_Within_Limits(EstimateFlux(TSM_ref->Get_Part_Amount(Part_ID), Time_Current), Previous_Flux, TSM_ref->Get_LastTimeStep()), TSReport_Amount_Limit_a) {
-            TS_Report_Observation(TSM_ref->Get_Interpolated_Time(Part_ID, TSReport_Amount_Limit_a), EstimateFlux(TSReport_Amount_Limit_a, TSM_ref->Get_Interpolated_Time(Part_ID, TSReport_Amount_Limit_a)));
+
+        if(Stack.size() > 1){
+            double Next_Flux = EstimateFlux(TSM_ref->Get_Part_Amount(Part_ID), Time_Current);
             
-        } else if (Is_Within_Limits(Previous_Flux, EstimateFlux(TSM_ref->Get_Part_Amount(Part_ID), Time_Current), TSReport_Amount_Limit_b)) {
-            TS_Report_Observation(TSM_ref->Get_Interpolated_Time(Part_ID, TSReport_Amount_Limit_b), EstimateFlux(TSReport_Amount_Limit_b, TSM_ref->Get_Interpolated_Time(Part_ID, TSReport_Amount_Limit_b)));
+            if (Is_Within_Limits(Next_Flux, Previous_Flux, TSReport_Amount_Limit_a)) {
+                Current_Flux = TSReport_Amount_Limit_a;
+                
+            } else if (Is_Within_Limits(Previous_Flux, Next_Flux, TSReport_Amount_Limit_b)) {
+                Current_Flux = TSReport_Amount_Limit_b;
+            }
+            double Time = (TSM_ref->Get_LastTimeStep()*Current_Flux - TSM_ref->Get_LastTimeStep()*Next_Flux - Time_Current*Current_Flux + Time_Current*Previous_Flux)/(Previous_Flux-Next_Flux);
+            TS_Report_Observation(Time, Current_Flux);
+            Previous_Flux = Current_Flux;
         }
     } else {
     
@@ -305,11 +311,14 @@ void EQ::TimeSeries_PartLimits_Reporter::Observing_Amount(double TSReport_Amount
 }
 
 void EQ::TimeSeries_PartLimits_Reporter::Time_Activity(){
-    std::cout << "CALCT" << std::endl;
+
+    
+
     switch(TSC_Min_Time.first){
         case 0:
             if(RecordFlux){
-                if (Is_Within_Limits(TSC_Min_Amount, TSC_Max_Amount, EstimateFlux(TSM_ref->Get_Part_Amount(Part_ID), TSC_Min_Time.second))){
+                
+                if (Stack.size() < 1 || Is_Within_Limits(TSC_Min_Amount, TSC_Max_Amount, EstimateFlux(TSM_ref->Get_Part_Amount(Part_ID), TSC_Min_Time.second))){
                     TimeSeries_NoLimits_Reporter::Time_Activity();
                 }
             } else {
@@ -366,7 +375,7 @@ inline bool EQ::TimeSeries_PartLimits_Reporter::Is_Within_Limits(double Limit_Mi
 }    
 
 double EQ::TimeSeries_PartLimits_Reporter::EstimateFlux(double PartAmount_vpar, double Time_vpar){
-    if(Time_vpar == 0){ Time_vpar += TSC_Max_Time*1e-8;}
+    
     double ASum = AmountSum;
     double TSum = TimeSum;
     double STSum = SquaredTimeSum;
@@ -386,17 +395,22 @@ double EQ::TimeSeries_PartLimits_Reporter::EstimateFlux(double PartAmount_vpar, 
         CStackSize--;
     }
     
-    double Flux = (PSum - CStackSize*(TSum/CStackSize)*(ASum/CStackSize))/(STSum -CStackSize*pow(TSum/CStackSize, 2));
+    double p = CStackSize*pow(TSum/CStackSize, 2);
+    double Flux = (PSum - CStackSize*(TSum/CStackSize)*(ASum/CStackSize))/(STSum -p);
+    if(TS_ID ==1){
+   // std::cout << PartAmount_vpar << "\t" << ASum << "\t" << TSum << "\t" << STSum << "\t" << PSum << "\t" << CStackSize <<  "\t" << Flux << "\t Estimate"  << std::endl;
+    }
     return Flux;
 }
 
 double EQ::TimeSeries_PartLimits_Reporter::CalculateFlux(double PartAmount_vpar, double Time_vpar){
     
-    Stack.push(std::make_pair(TSC_Min_Time.second, PartAmount_Current));
-    AmountSum += PartAmount_Current;
-    TimeSum += TSC_Min_Time.second;
-    SquaredTimeSum += TSC_Min_Time.second*TSC_Min_Time.second;
-    ProductSum += TSC_Min_Time.second*PartAmount_Current;
+    Stack.push(std::make_pair(Time_vpar, PartAmount_vpar));
+    AmountSum += PartAmount_vpar;
+    TimeSum += Time_vpar;
+    SquaredTimeSum += Time_vpar*Time_vpar;
+    ProductSum += Time_vpar*PartAmount_vpar;
+    
     
     if(Stack.size() > StackSize){
         AmountSum -= Stack.front().second;
@@ -406,8 +420,10 @@ double EQ::TimeSeries_PartLimits_Reporter::CalculateFlux(double PartAmount_vpar,
         Stack.pop();
     }
     
-    double Flux = (ProductSum - Stack.size()*(TimeSum/Stack.size())*(AmountSum/Stack.size()))/(SquaredTimeSum -Stack.size()*pow(TimeSum/Stack.size(), 2));
-    std::cout << "CALC" << std::endl;
-    //std::cout << Stack.size() << "\t" << ProductSum << " - " << Stack.size()*(TimeSum/Stack.size())*(AmountSum/Stack.size()) << "\t = " << ProductSum-Stack.size()*(TimeSum/Stack.size())*(AmountSum/Stack.size()) <<  "\t \t" << SquaredTimeSum << " - " << Stack.size()*pow(TimeSum/Stack.size(), 2) << "\t = " << SquaredTimeSum - Stack.size()*pow(TimeSum/Stack.size(), 2) << " " << Time_vpar << "\t" << Current_Flux << " CALC" << std::endl;
+    double p = Stack.size()*pow(TimeSum/Stack.size(), 2);
+    double Flux = (ProductSum - Stack.size()*(TimeSum/Stack.size())*(AmountSum/Stack.size()))/(SquaredTimeSum -p);
+    if(TS_ID ==1){
+    //std::cout << PartAmount_vpar << "\t" << AmountSum << "\t" << TimeSum << "\t" << SquaredTimeSum << "\t" << ProductSum << "\t" << Stack.size() << "\t" << Flux << "\t Calculate"  << std::endl;
+    }
     return Flux;
 }

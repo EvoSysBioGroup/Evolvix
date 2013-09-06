@@ -187,12 +187,16 @@ Evolvix::TimeSeries_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager_
     return Internal_Rep_ptr->timeseries_size();
     
 }
-Evolvix::Part_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Part_ID( TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().current_id();
+size_t EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(TimeSeries_ID ID_vpar) const{
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part_size();
     
 }
-std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part().item_id().memo_id();
+Evolvix::Part_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(TimeSeries_ID ID_vpar, Part_ID Observed_Part_ID_vpar) const{
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part(Observed_Part_ID_vpar).item_id().current_id();
+    
+}
+std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Observed_Part_Memo_ID(TimeSeries_ID ID_vpar, Part_ID Observed_Part_ID_vpar) const{
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part(Observed_Part_ID_vpar).item_id().memo_id();
     
 }
 bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ID_vpar ) const{
