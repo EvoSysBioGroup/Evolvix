@@ -119,7 +119,7 @@ TEST_F(Quest_Tests, Negative_Rate) {
 TEST_F(Quest_Tests, All_Initial_Propensities_Zero) {
     SDM_Sim.Initialize(IntRep);
     SDM_Sim.Start(TSM);
-    ELOG(INFO, "Warning is expected as part of the test.");
+    ELOG(INFO) << "Warning is expected as part of the test.";
 }
 
 //see ETOOLS-43
