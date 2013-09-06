@@ -147,7 +147,6 @@ set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM  
 # The universal dependency include dirs
 include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 
-
 #########
 #########
 #
@@ -168,6 +167,20 @@ set(EVOLVIX_EXAMPLE_QUEST_FILES
     ${EVOLVIX_ROOT_DIR}/Examples/Models/FoxesRabbits.Evolvix.txt
     CACHE INTERNAL ""
 )
+
+if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+
+	# Set warnings high so we tend towards better coding practices
+	set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} /Wall /Wp64"     CACHE INTERNAL "")
+	set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS "${CMAKE_CXX_FLAGS} /Wp64"           CACHE INTERNAL "")
+
+else()
+
+	# Set warnings high so we tend towards better coding practices
+	set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -Wall -pedantic" CACHE INTERNAL "")
+	set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS  ${CMAKE_CXX_FLAGS}                  CACHE INTERNAL "")
+
+endif()
 
 
 
