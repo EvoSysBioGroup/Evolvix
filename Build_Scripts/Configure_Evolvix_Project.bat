@@ -1,10 +1,8 @@
 
 @ECHO OFF
 
-pushd ..
-mkdir Build
-pushd Build
+mkdir ..\Build
+pushd ..\Build
 cmake -G"Visual Studio 11 Win64" ../CMake
-popd
 popd
 
