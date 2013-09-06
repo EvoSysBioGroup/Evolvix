@@ -46,8 +46,9 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
+#include "Evolvix_Headers/Workers/Worker_Exception.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Model_Analyzer/nCr.hpp"
+#include "Evolvix_Headers/Logger.hpp"
 
 #include "boost/random/exponential_distribution.hpp"
 #include "boost/random/uniform_real_distribution.hpp"
@@ -58,7 +59,6 @@
 
 #include <fstream>
 #include <limits>
-
 
 namespace Evolvix {
 namespace Model_Analyzer {
@@ -201,21 +201,6 @@ namespace Model_Analyzer {
         void Initialize_Propensities(const Internal_Rep::Interface_Output&);
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Matches the variables in a muParser expression to the corresponding Parts' amounts.
-        ///  @param     mu::Parser which is the Propensity_Function of some Action.
-        ///  @param     std::vector<std::string> constains all of the Memo_IDs sorted by their corresponding Part_IDs.
-        ///
-        void Link_Variables_To_Amounts(mu::Parser&, const std::vector<std::string>&);
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Translates a Memo_ID into a Part_ID.
-        ///  @param     std::string is the Memo_ID to be translated
-        ///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
-        ///  @return    Part_ID contains the Part_ID corresponding to the Memo_ID.
-        ///
-        Part_ID Translate_Memo_ID(const std::string&, const std::vector<std::string>&) const;
-        
-        ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes Propensity_Dependencies.
         ///
         void Initialize_Propensity_Dependencies(const std::vector<std::string>&);
@@ -224,7 +209,8 @@ namespace Model_Analyzer {
         ///  @param     Action_ID of the Action whose dependent propensities will be returned.
         ///  @return    std::vector<Action*> whose elements point to the Actions with dependent propensities.
         ///
-        std::vector<Action*> Get_Dependent_Propensities(const Action_ID, const std::vector<std::string>&);
+        std::vector<Action*> Get_Dependent_Propensities(const Action_ID,
+                                                        const std::vector<std::string>&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Checks to see if there is a Part within both of the parameters.

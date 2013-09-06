@@ -42,6 +42,7 @@
 #ifndef Interface_Tests_Interface_Input_hpp
 #define Interface_Tests_Interface_Input_hpp
 
+#include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 #include <boost/lexical_cast.hpp>
@@ -202,7 +203,7 @@ namespace Internal_Rep {
         Protobuf::Quest*  Internal_Rep_ptr;  // not const to allow setting this later, as e.g. needed for testing...
         boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
         
-        Action_ID Next_Action_ID = 0;
+        Action_ID Next_Action_ID;
     
         
     };

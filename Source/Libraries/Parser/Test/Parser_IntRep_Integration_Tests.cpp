@@ -39,7 +39,7 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Parser/Evolvix_File_Parsing.hpp"
+#include "Evolvix_Headers/Parser.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 #include <sstream>
@@ -49,18 +49,19 @@
 
 #include "boost/filesystem.hpp"
 
-namespace E = ::Evolvix;
+namespace E   = ::Evolvix;
+namespace EPB = ::Evolvix::Internal_Rep::Protobuf;
 
 //since Build_Dir is in an unnamed namespace, it is not accessible outside the
 //translation unit
 namespace {
-    std::string Exec_Build_Dir;
+    std::string Build_Dir;
 }
 
 class Build_Dir_Env : public ::testing::Environment {
 public:
-    Build_Dir_Env(const std::string& Exec_Path_rpar) {
-        Exec_Build_Dir = Exec_Path_rpar;
+    Build_Dir_Env(const std::string& Dir_rpar) {
+        Build_Dir = Dir_rpar;
     }
 };
 
@@ -68,9 +69,9 @@ int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     
     //argv[0] contains the path to the executable for this file
-    std::string Exec_Path =
-        boost::filesystem::path(argv[0]).parent_path().string();
-    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Exec_Path));
+    std::string Dir =
+    boost::filesystem::path(argv[0]).parent_path().string();
+    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Dir));
     
     return RUN_ALL_TESTS();
 }
@@ -83,7 +84,7 @@ protected:
     virtual void SetUp() {
         std::stringstream Quest_Path_Stream;
         Quest_Path_Stream
-            << Exec_Build_Dir
+            << Build_Dir
             << "/Quest_Files/"
             << ::testing::UnitTest::GetInstance()->current_test_info()->name()
             << ".txt";
@@ -143,13 +144,13 @@ TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
     // TODO: PROBLEM:  The following call to the Interface returns "0", whereas the internal representation has the correct number... 
     std::cout << "\nPROBLEM:  The following call to the Interface returns 0, whereas the internal representation has the correct number... \nManual test output...: ";
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().population().PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().population().PrintDebugString()  ;
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().does().PrintDebugString()  ;
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).specific().PrintDebugString()  ;
     Interface_Out.Quest_Internal_Rep_ReadOnly4Debug_ptr()->part(
-                                                                Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).PrintDebugString()  ;
+                                                                (int)Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     )  ).PrintDebugString()  ;
     std::cout << "\nCheck this manually: The function that is supposed to find the right name doesn't find it, as the internal name finding index is not initialized...A manual check of int_F shows it should be 14, but it actually is : "<< Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "int_F"     ) <<"\n";
 
     

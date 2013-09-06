@@ -42,23 +42,23 @@
 #ifndef WORKER_H
 #define	WORKER_H
 
-/// \todo Shouldn't include this header. Remove when Internal_Rep class exists.
-#include "Evolvix_Protobuf_Full.pb.h"
-
-/// \todo Shouldn't include this header. Remove when Internal_Rep class exists.
 #include "Evolvix_Headers/Internal_Rep.hpp"
-#include "boost/filesystem.hpp"
+#include "Evolvix_Headers/Logger.hpp"
+#include "Evolvix_Headers/Workers/Worker_Exception.hpp"
 #include <fstream>
+#include "boost/filesystem.hpp"
+#include <sstream>
 
 namespace Evolvix {
-    class Worker {
-    public:
-        Worker() {}
-        virtual ~Worker() {}
-        
-        /// \todo Change when Internal_Rep class exists.
-        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
-    };
+class Worker {
+public:
+    Worker() {}
+    virtual ~Worker() {}
+    
+    /// \todo Change when Internal_Rep class exists.
+    /// \todo write documentation
+    void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+};
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -72,6 +72,8 @@ int main(int argc, char* argv[]) {
     namespace E = Evolvix;
     namespace EIR = Evolvix::Internal_Rep;
     
+    ELOG(INFO) << "Starting the Worker.";
+    
     //should only be passed the path to the internal rep file
     assert(argc < 3);
     
@@ -79,33 +81,36 @@ int main(int argc, char* argv[]) {
     argc == 2 ? Quest_Path = argv[1] : Quest_Path = "./e.epb";
     
     if(! BFS::exists(Quest_Path)) {
-        BFS::path Absolute_Quest_Path(BFS::current_path() / Quest_Path);
-        Absolute_Quest_Path = Absolute_Quest_Path.normalize();
-        
-        /// \todo Should throw an exception, but no code catches right now.
-        std::cerr << "Quest file not found in " << Quest_Path << std::endl;
+        ELOG(ERROR) << "Could not find Quest file at " << Quest_Path;
         return 1;
     }
-    
     
     /// \todo Change this code once the Internal_Rep class exists
     EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
     std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
     if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-        std::cerr << "Failed to parse quest file in worker" << std::endl;
+        ELOG(ERROR) << "Failed to parse Quest file in the Worker.";
         return 1;
     }
-
-    std::cout << "\n\n\npath param: " << Quest_Path << "\n";
+    
+    ELOG(INFO) << "Using Quest file found at " << Quest_Path;
     
     EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
     EIR::Interface_Output IntRep(Internal_Rep_ptr);
+    
     Quest_Transform.Expand_Representation();
-    std::cout << Internal_Rep_ptr->DebugString();
+    //std::cout << Internal_Rep_ptr->DebugString();
     
-    
+    IntRep.Set_EIR__Simulation__Simulation_ID(0);
+
     E::Worker Worker;
-    Worker.Start(IntRep);
+    
+    try {
+        Worker.Start(IntRep);
+    } catch(const E::Worker_Exception& Ex_rpar) {
+        ELOG(ERROR) << Ex_rpar.what();
+        return 1;
+    }
 }
 
 #endif	/* WORKER_H */

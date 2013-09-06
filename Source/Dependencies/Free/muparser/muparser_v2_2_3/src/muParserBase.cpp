@@ -1210,6 +1210,7 @@ namespace mu
                 break;
    
         case cmVAR:
+                
                 stVal.push(opt);
                 m_vRPN.AddVar( static_cast<value_type*>(opt.GetVar()) );
                 break;

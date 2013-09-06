@@ -34,3 +34,193 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   Build Targets - Non-code related build targets
+##
+#/////////////////////////////////////////////////////////////////////////////
+
+macro(Add_Evolvix_Clean_CMake_Target)
+    if(NOT TARGET Evolvix_Clean_CMake)
+        add_custom_target(Evolvix_Clean_CMake
+            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/cmake_install.cmake"
+            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/CMakeCache.txt"
+            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/CTestTestfile.cmake"
+            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/DartConfiguration.tcl"
+            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/Makefile"
+            COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}/CMakeFiles"
+            COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}/CMakeScripts"
+        )
+    endif()
+endmacro()
+
+macro(Add_Evolvix_Clean_All_Target)
+    if(NOT TARGET Evolvix_Clean_All)
+        add_custom_target(Evolvix_Clean_All
+            COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}"
+        )
+    endif()
+endmacro()
+
+#/////////////////////////////////////////////////////////////////////////////
+
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   Function to remove Evolvix related build files prior to meta-building the project
+#   
+#   Files and directories are added manually as necessary
+##
+#/////////////////////////////////////////////////////////////////////////////
+function(Clean_Evolvix_Build_Components)
+    message("Cleaning the Evolvix Build directory and CMake files")
+    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/cmake_install.cmake")
+    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/CTestTestfile.cmake")
+    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/DartConfiguration.tcl")
+    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/Makefile")
+
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/Testing")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/Evolvix.xcodeproj")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeFiles")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeScripts")
+
+    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeCache.txt")
+    
+    # We just blew out the cache, so we need to set our global variables again
+    include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
+    
+endfunction()
+#/////////////////////////////////////////////////////////////////////////////
+
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   Function to delete all of the external dependency related build files
+#
+#   All of the external dependency build files should be in the Evolvix/Build/Dependencies folder
+##
+#/////////////////////////////////////////////////////////////////////////////
+function(Clean_Evolvix_Dependencies_Dir)
+    message("Cleaning the Evolvix Dependencies directory")
+    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DEPS_DIR}")
+endfunction()
+#/////////////////////////////////////////////////////////////////////////////
+
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   Build the Doxygen generated developer documentation
+##
+#/////////////////////////////////////////////////////////////////////////////
+    # ToDo : This should also be implemented as a custom target so that it can be generated via a build generator
+function(Build_Evolvix_Developer_Docs)
+
+    # Make sure the build version of the Documentation folder exists
+    file(MAKE_DIRECTORY "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
+    file(MAKE_DIRECTORY "${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}")
+    
+    # Generate standard Doxygen output
+    configure_file("${EVOLVIX_DOXYFILE_MAIN_IN}" "${EVOLVIX_DOXYFILE_MAIN_OUT}")
+    execute_process(
+        COMMAND "${DOXYGEN_EXECUTABLE}" "${EVOLVIX_DOXYFILE_MAIN_OUT}"
+        WORKING_DIRECTORY "${EVOLVIX_SOURCE_DIR}"
+    )
+
+    # Generate documentation for the Evolvix protocol buffer messages
+    configure_file("${EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN}" "${EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT}")
+    execute_process(
+        COMMAND "${DOXYGEN_EXECUTABLE}" "${EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT}"
+        WORKING_DIRECTORY "${EVOLVIX_SOURCE_QUEST_PROTO_DIR}"
+    )
+
+endfunction()
+#/////////////////////////////////////////////////////////////////////////////
+
+
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   This is where inconsistency between command line args is detected.
+#   It is also used to set up global variables related to the command line args.
+##
+#/////////////////////////////////////////////////////////////////////////////
+function(Process_Command_Line_Args)
+
+    # Set user configurable options from the command line or GUI
+    option(WithDocs     "Produce generated Devloper Documents"                                              OFF)
+    option(DocsOnly     "Only produce developer documentation, then exit"                                   OFF)
+    option(CleanEvolvix "Clean the Evolvix build directory before meta-building the project"                ON)
+    option(CleanDeps    "Clean the external dependencies build folder before meta-building the project"     OFF)
+    option(NoTests      "Turn off the unit and integration tests targets"                                   OFF)
+    
+    # Handle cleaning requests here since it wipes out the cache files
+    # We need to do this so we can save variables again to the cache
+    if(CleanEvolvix AND NOT WIN32)
+        Clean_Evolvix_Build_Components()
+    endif()
+
+    if(CleanDeps)
+        Clean_Evolvix_Dependencies_Dir()
+    endif()
+    
+    # Translate the shorter command line args into more readable variable names and save to cache
+    set(PRODUCE_EVOLVIX_DOCUMENTATION      ${WithDocs}     CACHE INTERNAL "")
+    set(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION ${DocsOnly}     CACHE INTERNAL "")
+    set(EVOLVIX_DONT_GENERATE_TEST_TARGETS ${NoTests}      CACHE INTERNAL "")
+
+    # Set flags for finding external dependencies not included with the Evolvix package
+    if(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION OR PRODUCE_EVOLVIX_DOCUMENTATION)
+        set(EVOLVIX_FIND_DOXYGEN TRUE CACHE INTERNAL "")
+        set(EVOLVIX_FIND_PYTHON TRUE  CACHE INTERNAL "")        
+    endif()
+    
+
+endfunction()
+#/////////////////////////////////////////////////////////////////////////////
+
+
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#
+##
+#/////////////////////////////////////////////////////////////////////////////
+macro(Find_System_Installed_External_Dependencies)
+
+    if(EVOLVIX_FIND_DOXYGEN)
+        find_package(Doxygen)
+    endif()    
+
+    if(EVOLVIX_FIND_PYTHON)
+        find_package(PythonInterp)
+    endif() 
+
+endmacro()
+#/////////////////////////////////////////////////////////////////////////////
+
+
+#/////////////////////////////////////////////////////////////////////////////
+macro(Process_Build_Independent_Command_Line_Args)
+
+    # Handle producing documenation as necessary
+    if(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION OR PRODUCE_EVOLVIX_DOCUMENTATION)
+        if(DOXYGEN_FOUND)
+            Build_Evolvix_Developer_Docs()
+            message("Documentation is in XXX.")
+            if(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION)
+                set(EVOLVIX_EXIT_BEFORE_META_BUILD TRUE)
+                message("Documentation only requested. The project will not be configured. Have fun developing Evolvix!")
+            endif()
+        else()
+            message("Developer documentation was requested, but Doxygen was not found on this computer.")
+            message(FATAL_ERROR "Doxygen is required to produce the Evolvix developer documentation.")
+        endif()
+    endif()
+
+endmacro()
+
+
+

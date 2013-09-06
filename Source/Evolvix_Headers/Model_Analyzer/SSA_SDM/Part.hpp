@@ -42,7 +42,7 @@
 #ifndef SSA_SDM_Tests_Part_hpp
 #define SSA_SDM_Tests_Part_hpp
 
-#include "Evolvix_Headers/Types.hpp"
+#include "Evolvix_Headers/Evolvix.hpp"
 
 namespace Evolvix {
 namespace Model_Analyzer {

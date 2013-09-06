@@ -44,7 +44,9 @@
 
 #include <cassert>
 
+#ifndef _WIN32
 #pragma GCC diagnostic ignored "-Wunused"
+#endif
 
 namespace Evolvix {
 namespace Model_Analyzer {

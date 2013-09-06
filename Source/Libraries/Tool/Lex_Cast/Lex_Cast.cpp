@@ -41,7 +41,7 @@
 
 #include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Tool/Lex_Cast.hpp"
-#include <tr1/cstdint>
+#include <cstdint>
 #include <string>
 
 ////////////////////////////////////////////////////////////////////////////////

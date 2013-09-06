@@ -41,13 +41,13 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
 
-namespace EMA = Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::Part::Part() {
     throw "Attempted to create a Part with the Part's default constructor.";
 }
 
-EMA::Part::Part(const Part_ID ID_vpar) {
+EMA::Part::Part(const Evolvix::Part_ID ID_vpar) {
     Amount = 0;
     Previous_Amount = 0;
     ID = ID_vpar;

@@ -56,11 +56,7 @@
 #include <vector>
 #include <fstream>
 
-#include "Evolvix_ProtoBuf_Basic.pb.h"
-#include "Evolvix_ProtoBuf_Full.pb.h"
-#include "Evolvix_ProtoBuf_General.pb.h"
-#include "Evolvix_ProtoBuf_Special.pb.h"
-#include "Evolvix_Headers/Types.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace Evolvix {
     namespace Internal_Rep {
@@ -186,6 +182,7 @@ namespace Evolvix {
             virtual double                    Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID, Part_ID ) const;
             virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Consumed( Action_ID) const;
             virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Produced( Action_ID) const;
+            std::string                     Get_EIR__Action_Name(Action_ID) const;
             
             ////////////////////////////////////////////////////////////////////////////////
             
