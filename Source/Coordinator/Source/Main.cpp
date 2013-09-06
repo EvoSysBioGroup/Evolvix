@@ -122,8 +122,8 @@ int main(int argc, char* argv[]) {
 ////
 //   Coordinator Initialization
 ////
-    std::cout    << "Welcome to Evolvix!\n"
-            << "Version 0.0.1 will end after processing your file " << std::endl ;
+    std::cout << std::endl << std::endl << "Welcome to Evolvix!" << std::endl << std::endl
+            << "Version 0.0.3 will end after processing your file " << std::endl << std::endl;
     
 ////
 //   Determine which file to parse from command line (or use default), and verify it's existence.
@@ -144,19 +144,18 @@ int main(int argc, char* argv[]) {
 	BFS::path Default_Filename = "Quest.Evolvix.txt";
 	
 	Application_File_Path.remove_filename();
-	Quest_File_Path = Application_File_Path;
-	Quest_File_Path /= Default_Filename;
+	Quest_File_Path = Default_Filename;
 
 	std::cout << std::endl << Quest_File_Path << std::endl << std::endl;
 #else
-		Quest_File_Path = "./e.txt";
+		Quest_File_Path = "Quest.Evolvix.txt";
 #endif
         default_file = true;
     }
     
     if (! BFS::exists(Quest_File_Path)) {
         if (default_file){
-            std::cerr << "\nNo default file e.txt was found in the current working directory.\n\n" << std::endl;
+            std::cerr << "\nNo default file " << Quest_File_Path.string() << " was found in the current working directory.\n\n" << std::endl;
         }else{
             std::cerr << "\nThe input argument: " << Quest_File_Path.string() << " was not found.";
             std::cerr << "Please check that the name is correct and that the file exists." << std::endl;
@@ -167,23 +166,20 @@ int main(int argc, char* argv[]) {
 
     }
     
-        std::cout << "Processing quest file: " << Quest_File_Path.string() << std::endl ;
+        std::cout << "Parsing quest file: " << Quest_File_Path.string() << std::endl << std::endl ;
     
 
 ///  @todo      Determine if the file is text or a pre-parsed proto file
 
     
 ////
-//   Create an protobuf message instance object and pass that to the parser with the file name
+//   Create a parser object to parse the Quest file
 ////
     Evolvix::Parser myParser;
 
     // Parses the actual file input
 	EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.string().c_str());
     
-    // Runs the demo model
-    //EPB::Quest* Internal_Rep_ptr = myParser.Create_Predator_Prey_Internal_Rep();
-
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
         return -1;
@@ -192,15 +188,9 @@ int main(int argc, char* argv[]) {
 
     
 ////
-//   Tell interface to convert to full (either in one func or in several steps)
+//   Here is where transformers will go
 ////
 
-
-    // For now we're just running all the transformers without checking if it's necessary.
-    // This is probably more efficient than iterating through tasks and simulations to see if a particular
-    // type of simulation is present.  This will also be handled by a post processing step for generalization
-    // and easy analyzer expansion later, so it's not worth writing the code to iterate twice here.  (It
-    // should be in the interface anyway...)
 
 
 ////
@@ -216,7 +206,7 @@ int main(int argc, char* argv[]) {
     strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
     
     std::stringstream Formatted_Protobuf_Filename;
-    Formatted_Protobuf_Filename << Quest_File_Path.string() << Time_Stamp << ".epb";
+    Formatted_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb";
 
     std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
 
@@ -227,19 +217,18 @@ int main(int argc, char* argv[]) {
 
     output.close();
 
-	BFS::path Base_Quest_Name = Quest_File_Path.stem();
-
 	std::stringstream run_cmd;
 
 #ifndef _WIN32
 	run_cmd << "./scripts/Run_and_Plot.sh ";
 #else
+	Application_File_Path.remove_filename();
 	run_cmd << Application_File_Path.string() << "\\scripts\\Run_and_Plot.bat ";
 #endif
 
-	run_cmd << Base_Quest_Name.string() << " stochastic ";
+	run_cmd << Quest_File_Path.string() << " " << Formatted_Protobuf_Filename.str() << " stochastic ";
 
-	std::cout << "Script text: " << run_cmd.str().c_str() << std::endl << std::endl;
+	//std::cout << "Script text: " << run_cmd.str().c_str() << std::endl << std::endl;
     std::system(run_cmd.str().c_str());
 
 

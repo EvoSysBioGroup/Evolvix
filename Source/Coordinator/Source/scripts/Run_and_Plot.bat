@@ -9,14 +9,26 @@ REM Set the PDF viewer of your choice here.  Will work with most recent versions
 REM Anything else, and you are on your own with regard to command line settings and integration with this script.
 SET USER_DEFINED_PDFVIEWER_PATH=
 
-REM Check for an input filename
-IF [%1]==[] ECHO No filename passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
+REM Check for an input text Quest filename
+IF [%1]==[] ECHO No parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
+IF NOT EXIST "%1%" (
+    ECHO Quest filename "%1%" passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
+    EXIT /b
+)
+
+REM Check for an input Protobuf Quest filename
+IF [%2]==[] ECHO Not enough parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
+IF NOT EXIST "%2%" (
+    ECHO Processed Quest filename %2 passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
+    EXIT /b
+)
 
 REM Check for what type of worker to run
-IF [%2]==[] ECHO No worker type passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
-IF [%2]==[stochastic]    SET WORKER_EXECUTABLE=Worker_SSA_SDM.exe
-IF [%2]==[deterministic] SET WORKER_EXECUTABLE=Worker_DAE_IDAS_Dense.exe
-IF NOT DEFINED WORKER_EXECUTABLE ECHO Worker type not set correctly. "%2%" is not valid. Try "stochastic" or "deterministic". Exiting. && EXIT /b
+IF [%3]==[] ECHO Not enough parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
+IF [%3]==[stochastic]    SET WORKER_EXECUTABLE=Worker_SSA_SDM.exe
+IF [%3]==[deterministic] SET WORKER_EXECUTABLE=Worker_DAE_IDAS_Dense.exe
+IF NOT DEFINED WORKER_EXECUTABLE ECHO Worker type not set correctly. "%3%" is not valid. Try "stochastic" or "deterministic". Exiting. && EXIT /b
+
 
 REM Now we grab the date and time and format them for the file names
 REM This is not portable, since date and time change based on location
@@ -70,25 +82,25 @@ SET WORKER_PATH=%COORD_ROOT_PATH%\..\..\Workers\Debug
 REM For using the workers in a local dir, like for a user install
 REM SET WORKER_PATH=%COORD_ROOT_PATH%\Workers
 
-SET MOST_RECENT_PATH=%COORD_ROOT_PATH%\Results\Most_Recent
-SET TEMP_RESULT_PATH=%COORD_ROOT_PATH%\Results\Temporary
-SET SAVE_RESULT_PATH=%COORD_ROOT_PATH%\Results\Save
+SET MOST_RECENT_PATH=Results\Most_Recent
+SET TEMP_RESULT_PATH=Results\Temporary
+SET SAVE_RESULT_PATH=Results\Save
 
 ECHO. && ECHO. && ECHO. && ECHO *****************
 
-RD /S /Q "%COORD_ROOT_PATH%/Results/Most_Recent/"  >> Run_and_Plot.log
+IF EXIST "%MOST_RECENT_PATH%" RD /S /Q "%MOST_RECENT_PATH%\"  >> Run_and_Plot.log
 
 REM make most recent folders
 MKDIR "%MOST_RECENT_PATH%\Raw_Time_Series"
 MKDIR "%MOST_RECENT_PATH%\PDFs"
 MKDIR "%MOST_RECENT_PATH%\Quest"
 
-SET QUEST_FILE_NAME=%1%
-ECHO. && ECHO Using %QUEST_FILE_NAME% as the root input filename.
+SET QUEST_TEXT_FILE_NAME=%1%
+SET QUEST_EPB_FILE_NAME=%2%
+ECHO. && ECHO Using epb file: %QUEST_EPB_FILE_NAME%.
 
-FOR %%f IN (%QUEST_FILE_NAME%*.epb) DO SET QUEST_PROTO_FILE=%%f
-MOVE "%QUEST_PROTO_FILE%" "%MOST_RECENT_PATH%\Quest\" >> Run_and_Plot.log
-COPY %QUEST_FILE_NAME%.txt "%MOST_RECENT_PATH%\Quest\" >> Run_and_Plot.log
+MOVE %QUEST_EPB_FILE_NAME%  "%MOST_RECENT_PATH%\Quest\" >> Run_and_Plot.log
+COPY %QUEST_TEXT_FILE_NAME% "%MOST_RECENT_PATH%\Quest\" >> Run_and_Plot.log
 
 REM Change directory so the Evolvix time series data output goes into the right spot
 PUSHD "%MOST_RECENT_PATH%\Raw_Time_Series"
@@ -97,8 +109,8 @@ REM Run Evolvix on the input file
 ECHO. && ECHO Running Evolvix Worker...
 
 REM Run the worker
-ECHO Run Worker: "%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_PROTO_FILE% >> Run_and_Plot.log
-"%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_PROTO_FILE%
+ECHO Run Worker: "%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME% >> Run_and_Plot.log
+"%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME%
 
 ECHO. && ECHO Evolvix Worker completed running successfully.
 
@@ -106,13 +118,13 @@ REM Pop back to whatever dir we were in before changing for the worker
 POPD
 
 REM Run the R script to generate the PDFs
-ECHO. && ECHO "Running Rscript..."
-ECHO Rscript Cmd: "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\TS_RScript.R" "%COORD_ROOT_PATH%\Results" >> Run_and_Plot.log
-"%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\TS_RScript.R" "%COORD_ROOT_PATH%\Results"
+ECHO. && ECHO Running Rscript on data files.
+ECHO Rscript Cmd: "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\TS_RScript.R" "Results" >> Run_and_Plot.log
+"%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\TS_RScript.R" "Results"  >> Run_and_Plot.log
 
-ECHO. && ECHO R script has completed successfully.
+ECHO. && ECHO R script has completed processing data successfully.
 
-ECHO. && ECHO Performing cleanup on directories
+ECHO. && ECHO Performing cleanup on directories.
 IF NOT EXIST "%TEMP_RESULT_PATH%" MKDIR "%TEMP_RESULT_PATH%" >> Run_and_Plot.log
 IF NOT EXIST "%SAVE_RESULT_PATH%" MKDIR "%SAVE_RESULT_PATH%" >> Run_and_Plot.log
 
@@ -124,9 +136,9 @@ SET CURRENT_DATE_AND_TIME=%ts:~0,4%-%ts:~4,2%-%ts:~6,2%__%ts:~8,10%
 
 XCOPY "%MOST_RECENT_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%" /S /I /Q >> Run_and_Plot.log
 
-REM http://partners.adobe.com/public/developer/en/acrobat/PDFOpenParameters.pdf
 IF DEFINED "%USER_DEFINED_PDFVIEWER_PATH%" (
-	IF EXIST "%USER_DEFINED_PDFVIEWER_PATH%"  "%USER_DEFINED_PDFVIEWER_PATH%" "%COORD_ROOT_PATH%\Results\Most_Recent\PDFs\TSC_Overview.pdf"
+	REM If you set USER_DEFINED_PDFVIEWER_PATH, then you are on your own with regard to setting flags or modifying this line as necessary
+	IF EXIST "%USER_DEFINED_PDFVIEWER_PATH%"  "%USER_DEFINED_PDFVIEWER_PATH%" "%MOST_RECENT_PATH%\PDFs\TSC_Overview.pdf"
 	ELSE (
 		ECHO. && ECHO. && ECHO.
 		ECHO *** Unable to find user defined PDF viewer: "%USER_DEFINED_PDFVIEWER_PATH%". *** Exiting.
@@ -154,15 +166,17 @@ IF DEFINED "%USER_DEFINED_PDFVIEWER_PATH%" (
 		ECHO. && ECHO. && ECHO.
 		ECHO *** Unable to find the Adobe Acrobat or Reader directories ***.
 		ECHO. && ECHO You can find the final PDFs here:
-		ECHO "%COORD_ROOT_PATH%\Results\Most_Recent\PDFs"
+		ECHO "%MOST_RECENT_PATH%\PDFs\"
 		ECHO. && ECHO. && ECHO.
 	) ELSE (
 		ECHO. && ECHO PDF viewer found.
-		%ACROBAT_PATH% "%COORD_ROOT_PATH%\Results\Most_Recent\PDFs\TSC_Overview.pdf"
+		
+		REM http://partners.adobe.com/public/developer/en/acrobat/PDFOpenParameters.pdf
+		%ACROBAT_PATH% "%MOST_RECENT_PATH%\PDFs\TSC_Overview.pdf"
 	)
 )
 
-ECHO. && ECHO Running and plotting of %QUEST_PROTO_FILE% is complete. && ECHO. && ECHO.
+ECHO. && ECHO Running and plotting of %QUEST_EPB_FILE_NAME% is complete. && ECHO. && ECHO.
 
 EXIT /b
 
