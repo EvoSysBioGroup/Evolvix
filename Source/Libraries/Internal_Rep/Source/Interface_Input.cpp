@@ -48,13 +48,11 @@
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
-EIR::Interface_Input::Interface_Input() :
-    Internal_Rep_ptr(NULL),
-    Next_Action_ID(0) {}
+EIR::Interface_Input::Interface_Input() : Internal_Rep_ptr(NULL) {}
 
 EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
-    Internal_Rep_ptr(Internal_Rep_ptr_vpar),
-    Next_Action_ID(0) {}
+    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
+    }
 
 void EIR::Interface_Input::Set_Internal_Rep(EPB::Quest*  const Internal_Rep_ptr_vpar  ) {
     Internal_Rep_ptr = Internal_Rep_ptr_vpar;
@@ -262,41 +260,59 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 }
 
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
-                 const Evolvix::TimeSeries_ID& TS_ID,                // TimeSeries_ID
-                 const std::string& Observed_Part_Identifier,     // Part_Indentifier (Part_ID, Memo_ID, Part_Name)
-                 const std::string& StartTime,              // Time_Start
-                 const std::string& StopTime,               // EndTime
-                 const std::string& LowerLimit,             // LowerLimit_Value [ DEFAULT = 0 ]
-                 const std::string& UpperLimit,             // UpperLimit_Value [ DEFAULT = 0 ]
-                 const std::string& AccuracyMethod_ID,      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
-                 const std::string& AcurracyTolerance,      // AcurracyTolerance [ DEFAULT = 0 ]
-                 const std::string& AcurracyTolerance_2,    // AcurracyTolerance_2 [ DEFAULT = 0 ]
-                 const std::string& ReportingTime_Interval, // ReportingTime_Interval [ DEFAULT = 0 ]
-                 const std::string& Crossing_Times,         // Crossing_Times [ DEFAULT empty ]
-                 const std::string& Crossing_Amounts,       // Crossing_Amounts [ DEFAULT empty ]
-                 const std::string& Filename )              // File_Name  [ DEFAULT empty ]
+                const Evolvix::TimeSeries_ID& TS_ID,                 // TimeSeries_ID
+                const std::string& Observed_Part_Identifier,// Part_Indentifier (Part_ID, Memo_ID, Part_Name)
+                const std::string& RecordFlux,              // RecordFlux   [ DEFAULT = false ]
+                const std::string& PhaseDiagram,            // PhaseDiagram [ DEFAULT = false ]
+                const std::string& StartTime,               // StartTime [ DEFAULT Simulation Start Time ]
+                const std::string& StopTime,                // StopTime [ DEFAULT Simulation Stop Time ]
+                const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = 0.1234 ]
+                const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 0.1234 ]
+                const std::string& AccuracyMethod_ID,       // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
+                const std::string& AcurracyTolerance,       // AcurracyTolerance [ DEFAULT = 0 ]
+                const std::string& AcurracyTolerance_2,     // AcurracyTolerance_2 [ DEFAULT = 0 ]
+                const std::string& ReportingTime_Interval,  // ReportingTime_Interval [ DEFAULT = 0 ]
+                const std::string& Crossing_Times,          // Crossing_Times [ DEFAULT empty ]
+                const std::string& Crossing_Amounts,        // Crossing_Amounts [ DEFAULT empty ]
+                const std::string& Filename )               // File_Name  [ DEFAULT empty ]
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
     
+    
+    TS_ProtoBuf->add_observed_part();
     if(is_ID(Observed_Part_Identifier)) {
-        TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
+        TS_ProtoBuf->mutable_observed_part(0)->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
     } else {
-        TS_ProtoBuf->mutable_observed_part()->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
+        TS_ProtoBuf->mutable_observed_part(0)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
     }
-    TS_ProtoBuf->set_starttime(to_double(StartTime));
-    TS_ProtoBuf->set_stoptime(to_double(StopTime));
+
+    TS_ProtoBuf->set_timeseries_is_flux_through_actions(false);
+    TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(false);
+    TS_ProtoBuf->set_starttime(0);
+    TS_ProtoBuf->set_stoptime(-1);
+    TS_ProtoBuf->set_lowerlimit(0.123456);
+    TS_ProtoBuf->set_upperlimit(0.123456);
+    TS_ProtoBuf->set_accuracymethod(2);
+    TS_ProtoBuf->set_accuracy(0.05);
+    
+    if(!StartTime.empty()){TS_ProtoBuf->set_starttime(to_double(StartTime));}
+    if(!StopTime.empty()){TS_ProtoBuf->set_stoptime(to_double(StopTime));}
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
     if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
+    if(!RecordFlux.empty()){TS_ProtoBuf->set_timeseries_is_flux_through_actions(to_bool(RecordFlux));}
     
     if(!AccuracyMethod_ID.empty()){
         if(AccuracyMethod_ID == "Relative"){
-                TS_ProtoBuf->set_accuracymethod(0);
+            TS_ProtoBuf->set_accuracymethod(0);
         } else if(AccuracyMethod_ID == "Absolute"){
-                TS_ProtoBuf->set_accuracymethod(1);
-        } else {
-                TS_ProtoBuf->set_accuracymethod(2);
+            TS_ProtoBuf->set_accuracymethod(1);
+        } else if(AccuracyMethod_ID == "Magnitudinal"){
+            TS_ProtoBuf->set_accuracymethod(2);
+        } else if(AccuracyMethod_ID == "WRMS"){
+            TS_ProtoBuf->set_accuracymethod(3);
         };
     }
+    
     if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_double(AcurracyTolerance));}
     if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_double(AcurracyTolerance_2));}
     if(!ReportingTime_Interval.empty()){TS_ProtoBuf->set_reportingtime_interval(to_double(ReportingTime_Interval));}
@@ -393,6 +409,7 @@ void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
 
 bool EIR::Interface_Input::is_ID(const std::string& str)
 {
-
-	return(strspn( str.c_str(), "0123456789" ) == str.size());
+    std::string::const_iterator it = str.begin();
+    while (it != str.end() && std::isdigit(*it)) ++it;
+    return !str.empty() && it == str.end();
 }

@@ -48,7 +48,6 @@ namespace Evolvix {
      * @sa TimeSeries_NoLimits_Reporter::TimePriority
      */
     typedef std::priority_queue< std::pair<int, double>, std::vector<std::pair<int, double> >, PairComparator<int, double> > PQ;
-
     /********************************************************************************
 
      * @brief TimeSeries NoLimits Reporter class.
@@ -87,6 +86,7 @@ namespace Evolvix {
                 int ChangesExceeding_Measure_vpar,
                 double ChangesExceeding_Limit_1_vpar,
                 double ChangesExceeding_Limit_2_vpar,
+                bool RecordFlux_vpar,
                 double ReportingTime_Interval_vpar,
                 std::string Record_Amounts_When_Crossing_Times_vpar,
                 TimeSeries_Amounts_Manager& TSM_rpar);    
@@ -218,6 +218,12 @@ namespace Evolvix {
          @var Delta_Amount
          */
         double Delta_Amount;
+
+        /**
+         @details Stores the Delta_Amount_2 value
+         @var Delta_Amount_2
+         */
+        double Delta_Amount_2;
         
         /** 
          @details Stores the size of the Time Interval
@@ -280,7 +286,19 @@ namespace Evolvix {
          @details This function determines if the Amounts should be reported according to the Delta (Accuracy specified by the User) the user specified. Returns true if the Amount should be reported and false if not.
          @sa TimeSeries_NoLimits_Reporter::Report_Amount()
          */
-        inline bool CurrentTimeStepIsInteresting(); 
+        inline bool CurrentTimeStepIsInteresting(double Current_vpar, double LastTimeStep_vpar);
+        
+        bool RecordFlux;
+        double Current_Flux;
+        double Previous_Flux;
+        
+        int StackSize;
+        std::queue<double> AmountsStack;
+        std::queue<std::pair<double,double> > Stack;
+        double AmountSum;
+        double TimeSum;
+        double SquaredTimeSum;
+        double ProductSum;
     };
 
     /** 
@@ -318,7 +336,8 @@ namespace Evolvix {
         TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
             double Time_Start_vpar, double EndTime_vpar,
             double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
-            int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
+            bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
+            double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
             double ReportingTime_Interval_vpar,
             std::string Record_Amounts_When_Crossing_Times_vpar,
             std::string Record_Times_When_Crossing_Amounts,
@@ -374,7 +393,10 @@ namespace Evolvix {
          * @param Test_Value_vpar of type double
          */
         inline bool Is_Within_Limits(double Limit_Min_vpar, double Limit_Max_vpar, double Test_Value_vpar);
-       
+        
+        double EstimateFlux(double PartAmount_vpar, double Time_vpar);
+        double CalculateFlux(double PartAmount_vpar, double Time_vpar);
+        double Time_Current;
     };
 }}
 

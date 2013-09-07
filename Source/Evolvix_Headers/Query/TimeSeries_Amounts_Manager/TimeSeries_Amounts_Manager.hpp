@@ -13,6 +13,8 @@
 #include <sstream>
 #include <fstream>
 #include <memory>
+#include <queue>
+#include <math.h>
 
 #include "boost/shared_ptr.hpp"
 #include "boost/heap/fibonacci_heap.hpp"
@@ -232,6 +234,7 @@ namespace Evolvix {
          * @return The name of the file
          */
         std::string Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar);
+        
     };
 }}
 #endif	/* TimeSeries_AmountS_MANAGER_H */

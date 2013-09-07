@@ -1128,73 +1128,74 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "obuf.Number_Source\022\036\n\rValue_Missing\030\010 \001("
     "\001:\007-1e+301\022J\n\024Value_Invalid_Source\030\t \001(\013"
     "2,.Evolvix.Internal_Rep.Protobuf.Number_"
-    "Source\022\036\n\rValue_Invalid\030\n \001(\001:\007-1e+302\"\213"
-    "\020\n\037Field_TimeSeries_Amount_Details\022*\n\"Ti"
-    "meSeries_Is_Flux_Through_Actions\030\001 \001(\010\022*"
-    "\n\"TimeSeries_Is_PhaseDiagram_Not_Sum\030\002 \001"
-    "(\010\022c\n\rObserved_Part\030\003 \001(\0132L.Evolvix.Inte"
-    "rnal_Rep.Protobuf.Field_TimeSeries_Amoun"
-    "t_Details.Observed_Item\022d\n\016Observed_Grou"
-    "p\030\004 \001(\0132L.Evolvix.Internal_Rep.Protobuf."
-    "Field_TimeSeries_Amount_Details.Observed"
-    "_Item\022e\n\017Observed_Action\030\005 \001(\0132L.Evolvix"
-    ".Internal_Rep.Protobuf.Field_TimeSeries_"
-    "Amount_Details.Observed_Item\022r\n\034Observed"
-    "_UnknownCategoryItem\030\006 \001(\0132L.Evolvix.Int"
-    "ernal_Rep.Protobuf.Field_TimeSeries_Amou"
-    "nt_Details.Observed_Item\022F\n\020StartTime_So"
-    "urce\030\007 \003(\0132,.Evolvix.Internal_Rep.Protob"
-    "uf.Number_Source\022\021\n\tStartTime\030\010 \001(\001\022E\n\017S"
-    "topTime_Source\030\t \003(\0132,.Evolvix.Internal_"
-    "Rep.Protobuf.Number_Source\022\020\n\010StopTime\030\n"
-    " \001(\001\022F\n\020Unit_Time_Source\030\013 \001(\0132,.Evolvix"
-    ".Internal_Rep.Protobuf.String_Source\022K\n\025"
-    "StartCondition_Source\030\014 \003(\0132,.Evolvix.In"
-    "ternal_Rep.Protobuf.String_Source\022(\n Sta"
-    "rtCondition_Equation_MuParser\030\r \001(\t\022J\n\024S"
-    "topCondition_Source\030\016 \003(\0132,.Evolvix.Inte"
-    "rnal_Rep.Protobuf.String_Source\022\'\n\037StopC"
-    "ondition_Equation_MuParser\030\017 \001(\t\022G\n\021Lowe"
-    "rLimit_Source\030\020 \003(\0132,.Evolvix.Internal_R"
-    "ep.Protobuf.Number_Source\022\025\n\nLowerLimit\030"
-    "\021 \001(\001:\0010\022G\n\021UpperLimit_Source\030\022 \003(\0132,.Ev"
-    "olvix.Internal_Rep.Protobuf.Number_Sourc"
-    "e\022\025\n\nUpperLimit\030\023 \001(\001:\0010\022K\n\025Unit_of_Limi"
-    "ts_Source\030\024 \001(\0132,.Evolvix.Internal_Rep.P"
-    "rotobuf.String_Source\022d\n.ContinuouslyMon"
-    "itored_ExclusionCriteria_Source\030\025 \003(\0132,."
+    "Source\022\036\n\rValue_Invalid\030\n \001(\001:\007-1e+302\"\234"
+    "\020\n\037Field_TimeSeries_Amount_Details\0221\n\"Ti"
+    "meSeries_Is_Flux_Through_Actions\030\001 \001(\010:\005"
+    "false\022*\n\"TimeSeries_Is_PhaseDiagram_Not_"
+    "Sum\030\002 \001(\010\022c\n\rObserved_Part\030\003 \003(\0132L.Evolv"
+    "ix.Internal_Rep.Protobuf.Field_TimeSerie"
+    "s_Amount_Details.Observed_Item\022d\n\016Observ"
+    "ed_Group\030\004 \001(\0132L.Evolvix.Internal_Rep.Pr"
+    "otobuf.Field_TimeSeries_Amount_Details.O"
+    "bserved_Item\022e\n\017Observed_Action\030\005 \001(\0132L."
+    "Evolvix.Internal_Rep.Protobuf.Field_Time"
+    "Series_Amount_Details.Observed_Item\022r\n\034O"
+    "bserved_UnknownCategoryItem\030\006 \001(\0132L.Evol"
+    "vix.Internal_Rep.Protobuf.Field_TimeSeri"
+    "es_Amount_Details.Observed_Item\022F\n\020Start"
+    "Time_Source\030\007 \003(\0132,.Evolvix.Internal_Rep"
+    ".Protobuf.Number_Source\022\021\n\tStartTime\030\010 \001"
+    "(\001\022E\n\017StopTime_Source\030\t \003(\0132,.Evolvix.In"
+    "ternal_Rep.Protobuf.Number_Source\022\020\n\010Sto"
+    "pTime\030\n \001(\001\022F\n\020Unit_Time_Source\030\013 \001(\0132,."
     "Evolvix.Internal_Rep.Protobuf.String_Sou"
-    "rce\022A\n9ContinuouslyMonitored_ExclusionCr"
-    "iteria_Equation_MuParser\030\026 \001(\t\022M\n\017Accura"
-    "cy_Source\030\027 \001(\01324.Evolvix.Internal_Rep.P"
-    "rotobuf.ErrorTolerance_Source\022\031\n\016Accurac"
-    "yMethod\030\030 \001(\005:\0010\022\023\n\010Accuracy\030\031 \001(\001:\0010\022\025\n"
-    "\nAccuracy_2\030\032 \001(\001:\0010\022!\n\026ReportingTime_In"
-    "terval\030\033 \001(\001:\0010\022(\n Record_Value_When_Cro"
-    "ssing_Times\030\034 \001(\t\022)\n!Record_Time_When_Cr"
-    "ossing_Amounts\030\035 \001(\t\022\021\n\tFile_Name\030\036 \001(\t\032"
-    "\252\002\n\rObserved_Item\022F\n\020Item_Name_Source\030\001 "
-    "\001(\0132,.Evolvix.Internal_Rep.Protobuf.Stri"
-    "ng_Source\022<\n\007Item_ID\030\002 \001(\0132+.Evolvix.Int"
-    "ernal_Rep.Protobuf.Item_ID_Core\022J\n\024Item_"
-    "Category_Source\030\003 \001(\0132,.Evolvix.Internal"
-    "_Rep.Protobuf.String_Source\022G\n\rItem_Cate"
-    "gory\030\004 \001(\01620.Evolvix.Internal_Rep.Protob"
-    "uf.ItemCategory_Enum\"\264\001\n Field_Simulatio"
-    "n_Details_SSA_SDM\022O\n\021LazyUpdate_Source\030\001"
-    " \001(\01324.Evolvix.Internal_Rep.Protobuf.Err"
-    "orTolerance_Source\022\?\n\010Accuracy\030\002 \001(\0132-.E"
-    "volvix.Internal_Rep.Protobuf.ErrorTolera"
-    "nce\"\202\003\n\'Field_Simulation_Details_DAE_IDA"
-    "S_dense\022L\n\026InitialStepsize_Source\030\001 \001(\0132"
-    ",.Evolvix.Internal_Rep.Protobuf.Number_S"
-    "ource\022\027\n\017InitialStepsize\030\002 \001(\001\022N\n\030Relati"
-    "veTolerance_Source\030\003 \001(\0132,.Evolvix.Inter"
-    "nal_Rep.Protobuf.Number_Source\022!\n\021Relati"
-    "veTolerance\030\005 \001(\001:\0061e-010\022X\n\"DAE_Equatio"
-    "n_MuParserString_Source\030\010 \003(\0132,.Evolvix."
-    "Internal_Rep.Protobuf.String_Source\022#\n\033D"
-    "AE_Equation_MuParserString\030\t \003(\t", 12072);
+    "rce\022K\n\025StartCondition_Source\030\014 \003(\0132,.Evo"
+    "lvix.Internal_Rep.Protobuf.String_Source"
+    "\022(\n StartCondition_Equation_MuParser\030\r \001"
+    "(\t\022J\n\024StopCondition_Source\030\016 \003(\0132,.Evolv"
+    "ix.Internal_Rep.Protobuf.String_Source\022\'"
+    "\n\037StopCondition_Equation_MuParser\030\017 \001(\t\022"
+    "G\n\021LowerLimit_Source\030\020 \003(\0132,.Evolvix.Int"
+    "ernal_Rep.Protobuf.Number_Source\022\032\n\nLowe"
+    "rLimit\030\021 \001(\001:\0060.1234\022G\n\021UpperLimit_Sourc"
+    "e\030\022 \003(\0132,.Evolvix.Internal_Rep.Protobuf."
+    "Number_Source\022\032\n\nUpperLimit\030\023 \001(\001:\0060.123"
+    "4\022K\n\025Unit_of_Limits_Source\030\024 \001(\0132,.Evolv"
+    "ix.Internal_Rep.Protobuf.String_Source\022d"
+    "\n.ContinuouslyMonitored_ExclusionCriteri"
+    "a_Source\030\025 \003(\0132,.Evolvix.Internal_Rep.Pr"
+    "otobuf.String_Source\022A\n9ContinuouslyMoni"
+    "tored_ExclusionCriteria_Equation_MuParse"
+    "r\030\026 \001(\t\022M\n\017Accuracy_Source\030\027 \001(\01324.Evolv"
+    "ix.Internal_Rep.Protobuf.ErrorTolerance_"
+    "Source\022\031\n\016AccuracyMethod\030\030 \001(\005:\0010\022\023\n\010Acc"
+    "uracy\030\031 \001(\001:\0010\022\025\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n"
+    "\026ReportingTime_Interval\030\033 \001(\001:\0010\022(\n Reco"
+    "rd_Value_When_Crossing_Times\030\034 \001(\t\022)\n!Re"
+    "cord_Time_When_Crossing_Amounts\030\035 \001(\t\022\021\n"
+    "\tFile_Name\030\036 \001(\t\032\252\002\n\rObserved_Item\022F\n\020It"
+    "em_Name_Source\030\001 \001(\0132,.Evolvix.Internal_"
+    "Rep.Protobuf.String_Source\022<\n\007Item_ID\030\002 "
+    "\001(\0132+.Evolvix.Internal_Rep.Protobuf.Item"
+    "_ID_Core\022J\n\024Item_Category_Source\030\003 \001(\0132,"
+    ".Evolvix.Internal_Rep.Protobuf.String_So"
+    "urce\022G\n\rItem_Category\030\004 \001(\01620.Evolvix.In"
+    "ternal_Rep.Protobuf.ItemCategory_Enum\"\264\001"
+    "\n Field_Simulation_Details_SSA_SDM\022O\n\021La"
+    "zyUpdate_Source\030\001 \001(\01324.Evolvix.Internal"
+    "_Rep.Protobuf.ErrorTolerance_Source\022\?\n\010A"
+    "ccuracy\030\002 \001(\0132-.Evolvix.Internal_Rep.Pro"
+    "tobuf.ErrorTolerance\"\201\003\n\'Field_Simulatio"
+    "n_Details_DAE_IDAS_dense\022L\n\026InitialSteps"
+    "ize_Source\030\001 \001(\0132,.Evolvix.Internal_Rep."
+    "Protobuf.Number_Source\022\027\n\017InitialStepsiz"
+    "e\030\002 \001(\001\022N\n\030RelativeTolerance_Source\030\003 \001("
+    "\0132,.Evolvix.Internal_Rep.Protobuf.Number"
+    "_Source\022 \n\021RelativeTolerance\030\005 \001(\001:\0051e-1"
+    "0\022X\n\"DAE_Equation_MuParserString_Source\030"
+    "\010 \003(\0132,.Evolvix.Internal_Rep.Protobuf.St"
+    "ring_Source\022#\n\033DAE_Equation_MuParserStri"
+    "ng\030\t \003(\t", 12088);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Special.proto", &protobuf_RegisterTypes);
   Model_Sections::default_instance_ = new Model_Sections();
@@ -11910,7 +11911,6 @@ Field_TimeSeries_Amount_Details::Field_TimeSeries_Amount_Details()
 }
 
 void Field_TimeSeries_Amount_Details::InitAsDefaultInstance() {
-  observed_part_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item*>(&::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::default_instance());
   observed_group_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item*>(&::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::default_instance());
   observed_action_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item*>(&::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::default_instance());
   observed_unknowncategoryitem_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item*>(&::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::default_instance());
@@ -11929,7 +11929,6 @@ void Field_TimeSeries_Amount_Details::SharedCtor() {
   _cached_size_ = 0;
   timeseries_is_flux_through_actions_ = false;
   timeseries_is_phasediagram_not_sum_ = false;
-  observed_part_ = NULL;
   observed_group_ = NULL;
   observed_action_ = NULL;
   observed_unknowncategoryitem_ = NULL;
@@ -11938,8 +11937,8 @@ void Field_TimeSeries_Amount_Details::SharedCtor() {
   unit_time_source_ = NULL;
   startcondition_equation_muparser_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
   stopcondition_equation_muparser_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  lowerlimit_ = 0;
-  upperlimit_ = 0;
+  lowerlimit_ = 0.1234;
+  upperlimit_ = 0.1234;
   unit_of_limits_source_ = NULL;
   continuouslymonitored_exclusioncriteria_equation_muparser_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
   accuracy_source_ = NULL;
@@ -11977,7 +11976,6 @@ void Field_TimeSeries_Amount_Details::SharedDtor() {
     delete file_name_;
   }
   if (this != default_instance_) {
-    delete observed_part_;
     delete observed_group_;
     delete observed_action_;
     delete observed_unknowncategoryitem_;
@@ -12012,9 +12010,6 @@ void Field_TimeSeries_Amount_Details::Clear() {
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
     timeseries_is_flux_through_actions_ = false;
     timeseries_is_phasediagram_not_sum_ = false;
-    if (has_observed_part()) {
-      if (observed_part_ != NULL) observed_part_->::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::Clear();
-    }
     if (has_observed_group()) {
       if (observed_group_ != NULL) observed_group_->::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::Clear();
     }
@@ -12043,8 +12038,8 @@ void Field_TimeSeries_Amount_Details::Clear() {
     }
   }
   if (_has_bits_[16 / 32] & (0xffu << (16 % 32))) {
-    lowerlimit_ = 0;
-    upperlimit_ = 0;
+    lowerlimit_ = 0.1234;
+    upperlimit_ = 0.1234;
     if (has_unit_of_limits_source()) {
       if (unit_of_limits_source_ != NULL) unit_of_limits_source_->::Evolvix::Internal_Rep::Protobuf::String_Source::Clear();
     }
@@ -12078,6 +12073,7 @@ void Field_TimeSeries_Amount_Details::Clear() {
       }
     }
   }
+  observed_part_.Clear();
   starttime_source_.Clear();
   stoptime_source_.Clear();
   startcondition_source_.Clear();
@@ -12095,7 +12091,7 @@ bool Field_TimeSeries_Amount_Details::MergePartialFromCodedStream(
   ::google::protobuf::uint32 tag;
   while ((tag = input->ReadTag()) != 0) {
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional bool TimeSeries_Is_Flux_Through_Actions = 1;
+      // optional bool TimeSeries_Is_Flux_Through_Actions = 1 [default = false];
       case 1: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
@@ -12126,16 +12122,17 @@ bool Field_TimeSeries_Amount_Details::MergePartialFromCodedStream(
         break;
       }
 
-      // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
+      // repeated .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
       case 3: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
          parse_Observed_Part:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
-               input, mutable_observed_part()));
+                input, add_observed_part()));
         } else {
           goto handle_uninterpreted;
         }
+        if (input->ExpectTag(26)) goto parse_Observed_Part;
         if (input->ExpectTag(34)) goto parse_Observed_Group;
         break;
       }
@@ -12337,7 +12334,7 @@ bool Field_TimeSeries_Amount_Details::MergePartialFromCodedStream(
         break;
       }
 
-      // optional double LowerLimit = 17 [default = 0];
+      // optional double LowerLimit = 17 [default = 0.1234];
       case 17: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
@@ -12368,7 +12365,7 @@ bool Field_TimeSeries_Amount_Details::MergePartialFromCodedStream(
         break;
       }
 
-      // optional double UpperLimit = 19 [default = 0];
+      // optional double UpperLimit = 19 [default = 0.1234];
       case 19: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
@@ -12577,7 +12574,7 @@ bool Field_TimeSeries_Amount_Details::MergePartialFromCodedStream(
 
 void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional bool TimeSeries_Is_Flux_Through_Actions = 1;
+  // optional bool TimeSeries_Is_Flux_Through_Actions = 1 [default = false];
   if (has_timeseries_is_flux_through_actions()) {
     ::google::protobuf::internal::WireFormatLite::WriteBool(1, this->timeseries_is_flux_through_actions(), output);
   }
@@ -12587,10 +12584,10 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormatLite::WriteBool(2, this->timeseries_is_phasediagram_not_sum(), output);
   }
 
-  // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
-  if (has_observed_part()) {
+  // repeated .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
+  for (int i = 0; i < this->observed_part_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      3, this->observed_part(), output);
+      3, this->observed_part(i), output);
   }
 
   // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Group = 4;
@@ -12675,7 +12672,7 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
       16, this->lowerlimit_source(i), output);
   }
 
-  // optional double LowerLimit = 17 [default = 0];
+  // optional double LowerLimit = 17 [default = 0.1234];
   if (has_lowerlimit()) {
     ::google::protobuf::internal::WireFormatLite::WriteDouble(17, this->lowerlimit(), output);
   }
@@ -12686,7 +12683,7 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
       18, this->upperlimit_source(i), output);
   }
 
-  // optional double UpperLimit = 19 [default = 0];
+  // optional double UpperLimit = 19 [default = 0.1234];
   if (has_upperlimit()) {
     ::google::protobuf::internal::WireFormatLite::WriteDouble(19, this->upperlimit(), output);
   }
@@ -12773,7 +12770,7 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
 
 ::google::protobuf::uint8* Field_TimeSeries_Amount_Details::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional bool TimeSeries_Is_Flux_Through_Actions = 1;
+  // optional bool TimeSeries_Is_Flux_Through_Actions = 1 [default = false];
   if (has_timeseries_is_flux_through_actions()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(1, this->timeseries_is_flux_through_actions(), target);
   }
@@ -12783,11 +12780,11 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(2, this->timeseries_is_phasediagram_not_sum(), target);
   }
 
-  // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
-  if (has_observed_part()) {
+  // repeated .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
+  for (int i = 0; i < this->observed_part_size(); i++) {
     target = ::google::protobuf::internal::WireFormatLite::
       WriteMessageNoVirtualToArray(
-        3, this->observed_part(), target);
+        3, this->observed_part(i), target);
   }
 
   // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Group = 4;
@@ -12883,7 +12880,7 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
         16, this->lowerlimit_source(i), target);
   }
 
-  // optional double LowerLimit = 17 [default = 0];
+  // optional double LowerLimit = 17 [default = 0.1234];
   if (has_lowerlimit()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(17, this->lowerlimit(), target);
   }
@@ -12895,7 +12892,7 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
         18, this->upperlimit_source(i), target);
   }
 
-  // optional double UpperLimit = 19 [default = 0];
+  // optional double UpperLimit = 19 [default = 0.1234];
   if (has_upperlimit()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(19, this->upperlimit(), target);
   }
@@ -12992,7 +12989,7 @@ int Field_TimeSeries_Amount_Details::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional bool TimeSeries_Is_Flux_Through_Actions = 1;
+    // optional bool TimeSeries_Is_Flux_Through_Actions = 1 [default = false];
     if (has_timeseries_is_flux_through_actions()) {
       total_size += 1 + 1;
     }
@@ -13000,13 +12997,6 @@ int Field_TimeSeries_Amount_Details::ByteSize() const {
     // optional bool TimeSeries_Is_PhaseDiagram_Not_Sum = 2;
     if (has_timeseries_is_phasediagram_not_sum()) {
       total_size += 1 + 1;
-    }
-
-    // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
-    if (has_observed_part()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->observed_part());
     }
 
     // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Group = 4;
@@ -13065,12 +13055,12 @@ int Field_TimeSeries_Amount_Details::ByteSize() const {
 
   }
   if (_has_bits_[16 / 32] & (0xffu << (16 % 32))) {
-    // optional double LowerLimit = 17 [default = 0];
+    // optional double LowerLimit = 17 [default = 0.1234];
     if (has_lowerlimit()) {
       total_size += 2 + 8;
     }
 
-    // optional double UpperLimit = 19 [default = 0];
+    // optional double UpperLimit = 19 [default = 0.1234];
     if (has_upperlimit()) {
       total_size += 2 + 8;
     }
@@ -13142,6 +13132,14 @@ int Field_TimeSeries_Amount_Details::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
+  total_size += 1 * this->observed_part_size();
+  for (int i = 0; i < this->observed_part_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->observed_part(i));
+  }
+
   // repeated .Evolvix.Internal_Rep.Protobuf.Number_Source StartTime_Source = 7;
   total_size += 1 * this->starttime_source_size();
   for (int i = 0; i < this->starttime_source_size(); i++) {
@@ -13223,6 +13221,7 @@ void Field_TimeSeries_Amount_Details::MergeFrom(const ::google::protobuf::Messag
 
 void Field_TimeSeries_Amount_Details::MergeFrom(const Field_TimeSeries_Amount_Details& from) {
   GOOGLE_CHECK_NE(&from, this);
+  observed_part_.MergeFrom(from.observed_part_);
   starttime_source_.MergeFrom(from.starttime_source_);
   stoptime_source_.MergeFrom(from.stoptime_source_);
   startcondition_source_.MergeFrom(from.startcondition_source_);
@@ -13236,9 +13235,6 @@ void Field_TimeSeries_Amount_Details::MergeFrom(const Field_TimeSeries_Amount_De
     }
     if (from.has_timeseries_is_phasediagram_not_sum()) {
       set_timeseries_is_phasediagram_not_sum(from.timeseries_is_phasediagram_not_sum());
-    }
-    if (from.has_observed_part()) {
-      mutable_observed_part()->::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::MergeFrom(from.observed_part());
     }
     if (from.has_observed_group()) {
       mutable_observed_group()->::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::MergeFrom(from.observed_group());
@@ -13331,7 +13327,7 @@ void Field_TimeSeries_Amount_Details::Swap(Field_TimeSeries_Amount_Details* othe
   if (other != this) {
     std::swap(timeseries_is_flux_through_actions_, other->timeseries_is_flux_through_actions_);
     std::swap(timeseries_is_phasediagram_not_sum_, other->timeseries_is_phasediagram_not_sum_);
-    std::swap(observed_part_, other->observed_part_);
+    observed_part_.Swap(&other->observed_part_);
     std::swap(observed_group_, other->observed_group_);
     std::swap(observed_action_, other->observed_action_);
     std::swap(observed_unknowncategoryitem_, other->observed_unknowncategoryitem_);
@@ -13664,7 +13660,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SharedCtor() {
   initialstepsize_source_ = NULL;
   initialstepsize_ = 0;
   relativetolerance_source_ = NULL;
-  relativetolerance_ = 1e-010;
+  relativetolerance_ = 1e-10;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -13709,7 +13705,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::Clear() {
     if (has_relativetolerance_source()) {
       if (relativetolerance_source_ != NULL) relativetolerance_source_->::Evolvix::Internal_Rep::Protobuf::Number_Source::Clear();
     }
-    relativetolerance_ = 1e-010;
+    relativetolerance_ = 1e-10;
   }
   dae_equation_muparserstring_source_.Clear();
   dae_equation_muparserstring_.Clear();
@@ -13766,7 +13762,7 @@ bool Field_Simulation_Details_DAE_IDAS_dense::MergePartialFromCodedStream(
         break;
       }
 
-      // optional double RelativeTolerance = 5 [default = 1e-010];
+      // optional double RelativeTolerance = 5 [default = 1e-10];
       case 5: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
@@ -13851,7 +13847,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
       3, this->relativetolerance_source(), output);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relativetolerance(), output);
   }
@@ -13898,7 +13894,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
         3, this->relativetolerance_source(), target);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relativetolerance(), target);
   }
@@ -13949,7 +13945,7 @@ int Field_Simulation_Details_DAE_IDAS_dense::ByteSize() const {
           this->relativetolerance_source());
     }
 
-    // optional double RelativeTolerance = 5 [default = 1e-010];
+    // optional double RelativeTolerance = 5 [default = 1e-10];
     if (has_relativetolerance()) {
       total_size += 1 + 8;
     }

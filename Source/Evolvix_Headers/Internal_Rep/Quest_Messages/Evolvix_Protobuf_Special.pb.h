@@ -3823,7 +3823,7 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
-  // optional bool TimeSeries_Is_Flux_Through_Actions = 1;
+  // optional bool TimeSeries_Is_Flux_Through_Actions = 1 [default = false];
   inline bool has_timeseries_is_flux_through_actions() const;
   inline void clear_timeseries_is_flux_through_actions();
   static const int kTimeSeriesIsFluxThroughActionsFieldNumber = 1;
@@ -3837,14 +3837,17 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   inline bool timeseries_is_phasediagram_not_sum() const;
   inline void set_timeseries_is_phasediagram_not_sum(bool value);
 
-  // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
-  inline bool has_observed_part() const;
+  // repeated .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
+  inline int observed_part_size() const;
   inline void clear_observed_part();
   static const int kObservedPartFieldNumber = 3;
-  inline const ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item& observed_part() const;
-  inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* mutable_observed_part();
-  inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* release_observed_part();
-  inline void set_allocated_observed_part(::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_part);
+  inline const ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item& observed_part(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* mutable_observed_part(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* add_observed_part();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item >&
+      observed_part() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item >*
+      mutable_observed_part();
 
   // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Group = 4;
   inline bool has_observed_group() const;
@@ -3980,7 +3983,7 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source >*
       mutable_lowerlimit_source();
 
-  // optional double LowerLimit = 17 [default = 0];
+  // optional double LowerLimit = 17 [default = 0.1234];
   inline bool has_lowerlimit() const;
   inline void clear_lowerlimit();
   static const int kLowerLimitFieldNumber = 17;
@@ -3999,7 +4002,7 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source >*
       mutable_upperlimit_source();
 
-  // optional double UpperLimit = 19 [default = 0];
+  // optional double UpperLimit = 19 [default = 0.1234];
   inline bool has_upperlimit() const;
   inline void clear_upperlimit();
   static const int kUpperLimitFieldNumber = 19;
@@ -4118,8 +4121,6 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   inline void clear_has_timeseries_is_flux_through_actions();
   inline void set_has_timeseries_is_phasediagram_not_sum();
   inline void clear_has_timeseries_is_phasediagram_not_sum();
-  inline void set_has_observed_part();
-  inline void clear_has_observed_part();
   inline void set_has_observed_group();
   inline void clear_has_observed_group();
   inline void set_has_observed_action();
@@ -4163,16 +4164,16 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
-  ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_part_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item > observed_part_;
   ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_group_;
   ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_action_;
   ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_unknowncategoryitem_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > starttime_source_;
   double starttime_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   bool timeseries_is_flux_through_actions_;
   bool timeseries_is_phasediagram_not_sum_;
   ::google::protobuf::int32 accuracymethod_;
-  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   double stoptime_;
   ::Evolvix::Internal_Rep::Protobuf::String_Source* unit_time_source_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::String_Source > startcondition_source_;
@@ -4381,7 +4382,7 @@ class Field_Simulation_Details_DAE_IDAS_dense : public ::google::protobuf::Messa
   inline ::Evolvix::Internal_Rep::Protobuf::Number_Source* release_relativetolerance_source();
   inline void set_allocated_relativetolerance_source(::Evolvix::Internal_Rep::Protobuf::Number_Source* relativetolerance_source);
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   inline bool has_relativetolerance() const;
   inline void clear_relativetolerance();
   static const int kRelativeToleranceFieldNumber = 5;
@@ -9719,7 +9720,7 @@ inline void Field_TimeSeries_Amount_Details_Observed_Item::set_item_category(::E
 
 // Field_TimeSeries_Amount_Details
 
-// optional bool TimeSeries_Is_Flux_Through_Actions = 1;
+// optional bool TimeSeries_Is_Flux_Through_Actions = 1 [default = false];
 inline bool Field_TimeSeries_Amount_Details::has_timeseries_is_flux_through_actions() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
@@ -9763,42 +9764,29 @@ inline void Field_TimeSeries_Amount_Details::set_timeseries_is_phasediagram_not_
   timeseries_is_phasediagram_not_sum_ = value;
 }
 
-// optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
-inline bool Field_TimeSeries_Amount_Details::has_observed_part() const {
-  return (_has_bits_[0] & 0x00000004u) != 0;
-}
-inline void Field_TimeSeries_Amount_Details::set_has_observed_part() {
-  _has_bits_[0] |= 0x00000004u;
-}
-inline void Field_TimeSeries_Amount_Details::clear_has_observed_part() {
-  _has_bits_[0] &= ~0x00000004u;
+// repeated .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Part = 3;
+inline int Field_TimeSeries_Amount_Details::observed_part_size() const {
+  return observed_part_.size();
 }
 inline void Field_TimeSeries_Amount_Details::clear_observed_part() {
-  if (observed_part_ != NULL) observed_part_->::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item::Clear();
-  clear_has_observed_part();
+  observed_part_.Clear();
 }
-inline const ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item& Field_TimeSeries_Amount_Details::observed_part() const {
-  return observed_part_ != NULL ? *observed_part_ : *default_instance_->observed_part_;
+inline const ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item& Field_TimeSeries_Amount_Details::observed_part(int index) const {
+  return observed_part_.Get(index);
 }
-inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* Field_TimeSeries_Amount_Details::mutable_observed_part() {
-  set_has_observed_part();
-  if (observed_part_ == NULL) observed_part_ = new ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item;
+inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* Field_TimeSeries_Amount_Details::mutable_observed_part(int index) {
+  return observed_part_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* Field_TimeSeries_Amount_Details::add_observed_part() {
+  return observed_part_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item >&
+Field_TimeSeries_Amount_Details::observed_part() const {
   return observed_part_;
 }
-inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* Field_TimeSeries_Amount_Details::release_observed_part() {
-  clear_has_observed_part();
-  ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* temp = observed_part_;
-  observed_part_ = NULL;
-  return temp;
-}
-inline void Field_TimeSeries_Amount_Details::set_allocated_observed_part(::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_part) {
-  delete observed_part_;
-  observed_part_ = observed_part;
-  if (observed_part) {
-    set_has_observed_part();
-  } else {
-    clear_has_observed_part();
-  }
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item >*
+Field_TimeSeries_Amount_Details::mutable_observed_part() {
+  return &observed_part_;
 }
 
 // optional .Evolvix.Internal_Rep.Protobuf.Field_TimeSeries_Amount_Details.Observed_Item Observed_Group = 4;
@@ -10262,7 +10250,7 @@ Field_TimeSeries_Amount_Details::mutable_lowerlimit_source() {
   return &lowerlimit_source_;
 }
 
-// optional double LowerLimit = 17 [default = 0];
+// optional double LowerLimit = 17 [default = 0.1234];
 inline bool Field_TimeSeries_Amount_Details::has_lowerlimit() const {
   return (_has_bits_[0] & 0x00010000u) != 0;
 }
@@ -10273,7 +10261,7 @@ inline void Field_TimeSeries_Amount_Details::clear_has_lowerlimit() {
   _has_bits_[0] &= ~0x00010000u;
 }
 inline void Field_TimeSeries_Amount_Details::clear_lowerlimit() {
-  lowerlimit_ = 0;
+  lowerlimit_ = 0.1234;
   clear_has_lowerlimit();
 }
 inline double Field_TimeSeries_Amount_Details::lowerlimit() const {
@@ -10309,7 +10297,7 @@ Field_TimeSeries_Amount_Details::mutable_upperlimit_source() {
   return &upperlimit_source_;
 }
 
-// optional double UpperLimit = 19 [default = 0];
+// optional double UpperLimit = 19 [default = 0.1234];
 inline bool Field_TimeSeries_Amount_Details::has_upperlimit() const {
   return (_has_bits_[0] & 0x00040000u) != 0;
 }
@@ -10320,7 +10308,7 @@ inline void Field_TimeSeries_Amount_Details::clear_has_upperlimit() {
   _has_bits_[0] &= ~0x00040000u;
 }
 inline void Field_TimeSeries_Amount_Details::clear_upperlimit() {
-  upperlimit_ = 0;
+  upperlimit_ = 0.1234;
   clear_has_upperlimit();
 }
 inline double Field_TimeSeries_Amount_Details::upperlimit() const {
@@ -10982,7 +10970,7 @@ inline void Field_Simulation_Details_DAE_IDAS_dense::set_allocated_relativetoler
   }
 }
 
-// optional double RelativeTolerance = 5 [default = 1e-010];
+// optional double RelativeTolerance = 5 [default = 1e-10];
 inline bool Field_Simulation_Details_DAE_IDAS_dense::has_relativetolerance() const {
   return (_has_bits_[0] & 0x00000008u) != 0;
 }
@@ -10993,7 +10981,7 @@ inline void Field_Simulation_Details_DAE_IDAS_dense::clear_has_relativetolerance
   _has_bits_[0] &= ~0x00000008u;
 }
 inline void Field_Simulation_Details_DAE_IDAS_dense::clear_relativetolerance() {
-  relativetolerance_ = 1e-010;
+  relativetolerance_ = 1e-10;
   clear_has_relativetolerance();
 }
 inline double Field_Simulation_Details_DAE_IDAS_dense::relativetolerance() const {

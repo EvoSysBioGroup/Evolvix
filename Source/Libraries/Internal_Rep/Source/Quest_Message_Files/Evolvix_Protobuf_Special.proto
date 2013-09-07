@@ -532,7 +532,7 @@ message Field_TimeSeries_Amount_Details {
         //  TODO: Currently these cannot be mixed (Is that a necessary restriction????)
         //  TODO: Find an enum or something better than a bool to decide... ??
         //
-        optional    bool                TimeSeries_Is_Flux_Through_Actions      = 1 ; 
+        optional    bool                TimeSeries_Is_Flux_Through_Actions      = 1 [ default = false ];
         
         // Fundamental decision 2 : Is this a phase diagram or not?
         // Default = 0; // Timeseries is a Sum (and not a phase diagram)
@@ -558,7 +558,7 @@ message Field_TimeSeries_Amount_Details {
 
         }        
                 
-        optional    Observed_Item       Observed_Part                   = 3 ;
+        repeated    Observed_Item       Observed_Part                   = 3 ;
         optional    Observed_Item       Observed_Group                  = 4 ;   // TODO: implement later
         optional    Observed_Item       Observed_Action                 = 5 ;
         optional    Observed_Item       Observed_UnknownCategoryItem    = 6 ;   // Parser sorts into this if Category not clear; Transformer must find Category and move for observation to happen.
@@ -599,10 +599,10 @@ message Field_TimeSeries_Amount_Details {
 		
         // to provide shortcuts to the most frequent limit conditions: These are part of the big OR chain that turns recording on/off (i.e. all conditions must be false for recording to occur).
 		repeated    Number_Source       LowerLimit_Source                   = 16 ;
-		optional    double              LowerLimit                          = 17 [ default = 0 ];  // ready for direct use in code
+		optional    double              LowerLimit                          = 17 [ default = 0.1234 ];  // Do not change default
 		        
 		repeated    Number_Source       UpperLimit_Source                   = 18 ;
-		optional    double              UpperLimit                          = 19 [ default = 0 ];  // ready for direct use in code
+		optional    double              UpperLimit                          = 19 [ default = 0.1234 ];  // Do not change default
 		        
 		optional    String_Source       Unit_of_Limits_Source               = 20 ; 
 

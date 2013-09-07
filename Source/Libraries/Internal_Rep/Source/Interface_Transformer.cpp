@@ -217,36 +217,41 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE_For_Part(Evo
 void EIR::Interface_Transformer::Construct_TimeSeries(){
     Interface_Output Interface_Out (Internal_Rep_ptr);
     Interface_Input Interface_In (Internal_Rep_ptr);
-    if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal() != 0){
-        return;
-    }
     
-    for( size_t Current_TS = 0; Current_TS < Interface_Out.Get_EIR__Part__ID_Maximal(); Current_TS++){
-        Interface_In.Set_EIR__TimeSeries_Details(Interface_In.Add_TimeSeries(),                // TimeSeries_ID
-                                                 Interface_In.int_to_string(Current_TS),     // Part_Name
-                                                 Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Start()),// Time_Start
-                                                 Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Stop()),                   // EndTime
-                                                 "",             // LowerLimit_Value [ DEFAULT = 0 ]
-                                                 "",             // UpperLimit_Value [ DEFAULT = 0 ]
-                                                 "",      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
-                                                 "",      // AcurracyTolerance [ DEFAULT = 0 ]
-                                                 "",    // AcurracyTolerance_2 [ DEFAULT = 0 ]
-                                                 "", // ReportingTime_Interval [ DEFAULT = 0 ]
-                                                 "",         // Crossing_Times [ DEFAULT empty ]
-                                                 "",       // Crossing_Amounts [ DEFAULT empty ]
-                                                 "");              // File_Name  [ DEFAULT empty ]
-    }
     
+    if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal() == 0){
+        for( size_t Current_Part = 0; Current_Part < Interface_Out.Get_EIR__Part__ID_Maximal(); Current_Part++){
+            Interface_In.Set_EIR__TimeSeries_Details(Interface_In.Add_TimeSeries(),              // TimeSeries_ID
+                                                     Interface_In.int_to_string(Current_Part),     // Part_Name
+                                                     "",             // RecordFlux [ DEFAULT = false ]
+                                                     "",             // PhaseDiagram [ DEFAULT = false ]
+                                                     Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Start()),// Time_Start
+                                                     Interface_In.double_to_string(Interface_Out.Get_EIR__Time__Simulation_Stop()), // Time_Stop
+                                                     "",             // LowerLimit_Value [ DEFAULT = 0.123456 ]
+                                                     "",             // UpperLimit_Value [ DEFAULT = 0.123456 ]
+                                                     "",      // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
+                                                     "",      // AcurracyTolerance [ DEFAULT = 0 ]
+                                                     "",    // AcurracyTolerance_2 [ DEFAULT = 0 ]
+                                                     "", // ReportingTime_Interval [ DEFAULT = 0 ]
+                                                     "",         // Crossing_Times [ DEFAULT empty ]
+                                                     "",       // Crossing_Amounts [ DEFAULT empty ]
+                                                     "");              // File_Name  [ DEFAULT empty ]
+                                                                   
+        }
+    } else {
+        
+        for( size_t Current_TS = 0; Current_TS < Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TS++){
+            if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TS) == -1){
+                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                mutable_specific()->mutable_does()->mutable_amount_details()->
+                set_stoptime(Interface_Out.Get_EIR__Time__Simulation_Stop());
+            }
+     
+            if (Interface_Out.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TS) && Interface_Out.Get_EIR__Simulation__Type(0) == 0 && Interface_Out.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TS) == 0){
+                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                mutable_specific()->mutable_does()->mutable_amount_details()->set_reportingtime_interval(Interface_Out.Get_EIR__Time__Simulation_Stop()/1000);
+            }
+        }
+    }
     
 }
-
-
-
-
-
-
-
-
-
-
-

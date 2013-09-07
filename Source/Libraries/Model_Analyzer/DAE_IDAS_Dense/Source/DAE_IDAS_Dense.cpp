@@ -61,7 +61,6 @@ void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Outp
     StateVariables_PreviousTimeStep = N_VNew_Serial(NumberOfParts);
     N_Vector Constraints = N_VNew_Serial(NumberOfParts);
     N_VConst(1.0, Constraints);
-    
     RelativeTolerance = IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__RelativeTolerance();
     Time_Start = IDAS_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = IDAS_rpar.Get_EIR__Time__Simulation_Stop() + RelativeTolerance;
@@ -73,46 +72,54 @@ void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Outp
         muVariables.push_back(IDAS_rpar.Get_EIR__Part__Memo_ID(i));
     }
 
-    for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
-        Data_container(DerivativeVariables, i) = 0;
-        muValues.push_back(0);
-        muVariables.push_back(IDAS_rpar.Get_EIR__Part__Memo_ID(i) + "d");
-    }
     for(std::vector<int>::size_type i = 0; i != IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal(); i++){
         if( IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists(i)){
             muEquations.push_back(IDAS_rpar.Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString(i));
         }
+    }
+
+    for(std::vector<int>::size_type i = 0; i != NumberOfParts; i++) {
+        muValues.push_back(0);
+        muVariables.push_back(IDAS_rpar.Get_EIR__Part__Memo_ID(i) + "d");
+        Set_DerivativeValues(i);
+        Data_container(DerivativeVariables, i) = muValues.back();
     }
     
     Initialize_Equations();
     
     for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
         
-        if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) != IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries)){
-            std::ostringstream rootFunc;
-            
-            muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries));
-            rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << " - (" << muRootValues.back() << ")";
-            muRoots.push_back(rootFunc.str());
-            rootFunc.str(std::string());
-            
-            muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries));
-            rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << " - (" << muRootValues.back() << ")";
-            muRoots.push_back(rootFunc.str());
-        }
+        if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries) == false){
         
-        if(!IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries).empty()){
-            std::string Values = IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries);
-            size_t current;
-            size_t next = 0;
-            while (next != std::string::npos){
-                std::ostringstream rootFnc;
-                current = next;
-                next = Values.find(",", current);
-                std::string token = Values.substr(current, next - current);
-                muRootValues.push_back(atof(token.c_str()));
-                rootFnc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Part_ID(Current_TimeSeries)) << " - (" <<  muRootValues.back() << ")";
-                muRoots.push_back(rootFnc.str());
+            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) != 0.123456){
+                std::ostringstream rootFunc;
+                
+                muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries));
+                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" << muRootValues.back() << ")";
+                muRoots.push_back(rootFunc.str());
+            }
+            
+            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) != 0.123456){
+                std::ostringstream rootFunc;
+                
+                muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries));
+                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" << muRootValues.back() << ")";
+                muRoots.push_back(rootFunc.str());
+            }
+        
+            if(!IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries).empty()){
+                std::string Values = IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries);
+                size_t current;
+                size_t next = 0;
+                while (next != std::string::npos){
+                    std::ostringstream rootFnc;
+                    current = next;
+                    next = Values.find(",", current);
+                    std::string token = Values.substr(current, next - current);
+                    muRootValues.push_back(atof(token.c_str()));
+                    rootFnc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" <<  muRootValues.back() << ")";
+                    muRoots.push_back(rootFnc.str());
+                }
             }
         }
     }
@@ -132,9 +139,10 @@ void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Outp
     ida_status= IDAInit(ida_mem, DAE_System, Time_Start, StateVariables, DerivativeVariables);
    
     ida_status= IDASetConstraints(ida_mem, Constraints);
+    
     /* Call IDASVtolerances to specify the scalar relative tolerance
      * and vector absolute tolerances */
-    ida_status= IDASStolerances(ida_mem, RelativeTolerance, RelativeTolerance);
+    ida_status= IDASStolerances(ida_mem,  RelativeTolerance,  RelativeTolerance);
     
     /* Call IDARootInit to initialize the roots*/
     if(!muRoots.empty()){
@@ -162,10 +170,9 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
     Time_Start += Step_Size;
     Time_Global_Current = Time_Start;
     
-    // This is not valid C++ code...
-//    int rootsfound[muRoots.size()];
-
     int* rootsfound = new int(muRoots.size());
+    
+    int c = 0;
     
     while(1) {
         Time_Global_LastTimeStep = Time_Global_Current;
@@ -173,9 +180,22 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
         for(int i = 0; i < NumberOfParts; i++) {
             Data_container(StateVariables_PreviousTimeStep,i) = Data_container(StateVariables,i);
         }
-    
+
+
+        
        ida_status= IDASolve(ida_mem, Time_Start, &Time_Global_Current, StateVariables, DerivativeVariables, IDA_ONE_STEP);
 
+
+        if(Time_Global_Current > 100){
+            long b;
+            realtype a;
+            c++;
+            IDAGetLastStep(ida_mem, &a);
+            IDAGetNumResEvals(ida_mem, &b);
+            
+            std::cout << a <<  " " << b << " " << c << " " << Time_Global_Current << std::endl;
+        }
+        
         TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
         if (ida_status == IDA_ROOT_RETURN) {
             IDAGetRootInfo(ida_mem, rootsfound);
@@ -289,6 +309,26 @@ double EMA::DAE_IDAS_Dense::Get_Interpolated_Amount(const Evolvix::Part_ID Part_
 }
 
 
+void EMA::DAE_IDAS_Dense::Set_DerivativeValues(size_t i){
+    mu::Parser muDerivExp;
+    std::string Derivative = muVariables.back();
+    Derivative = muEquations[i].substr(Derivative.size()+1, std::string::npos);
+    Derivative.insert(0,"0");
+    muDerivExp.DefineFun("nCr", nCr);
+    muDerivExp.SetExpr(Derivative);
+    Link_Variables_To_Amounts(muDerivExp);
+    
+    try {
+        muValues.back() = muDerivExp.Eval();
+    }
+    
+    catch (mu::Parser::exception_type &e)
+    {
+        std::cout << e.GetMsg() << std::endl;
+    }
+        
+}
+
 void EMA::DAE_IDAS_Dense::Initialize_Equations()
 {
     muExpression.resize(muEquations.size());
@@ -328,15 +368,23 @@ void EMA::DAE_IDAS_Dense::Initialize_Roots()
 }
 
 void EMA::DAE_IDAS_Dense::Link_Variables_To_Amounts(mu::Parser& Expression) {
-    mu::varmap_type UsedVariables = Expression.GetUsedVar();
-    mu::varmap_type::const_iterator Var_it = UsedVariables.begin();
+    try {
+        
+        mu::varmap_type UsedVariables = Expression.GetUsedVar();
+        mu::varmap_type::const_iterator Var_it = UsedVariables.begin();
     
-    for(; Var_it != UsedVariables.end(); ++Var_it) {
-        std::string Memo_ID = Var_it->first;
-        std::vector<std::string>::iterator Memo_ID_it = std::find(muVariables.begin(), muVariables.end(), Memo_ID);
-        Part_ID ID = Memo_ID_it - muVariables.begin();
-        Expression.DefineVar(Memo_ID, &muValues[ID]);
+        for(; Var_it != UsedVariables.end(); ++Var_it) {
+            std::string Memo_ID = Var_it->first;
+            std::vector<std::string>::iterator Memo_ID_it = std::find(muVariables.begin(), muVariables.end(), Memo_ID);
+            Part_ID ID = Memo_ID_it - muVariables.begin();
+            Expression.DefineVar(Memo_ID, &muValues[ID]);
+        }
+                
+    } catch (mu::Parser::exception_type &e)
+    {
+        std::cout << e.GetMsg() << std::endl;
     }
+    
 }
 
 int EMA::DAE_IDAS_Dense::DAE_System(realtype t, N_Vector States, N_Vector Derivatives, N_Vector Residual, void *user_data)

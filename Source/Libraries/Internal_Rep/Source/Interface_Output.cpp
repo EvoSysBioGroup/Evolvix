@@ -187,12 +187,16 @@ Evolvix::TimeSeries_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager_
     return Internal_Rep_ptr->timeseries_size();
     
 }
-Evolvix::Part_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Part_ID(Evolvix::TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().observed_part().item_id().current_id();
+size_t EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Evolvix::TimeSeries_ID ID_vpar) const{
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part_size();
     
 }
-std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(Evolvix::TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().observed_part().item_id().memo_id();
+Evolvix::Part_ID EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Evolvix::TimeSeries_ID ID_vpar, Evolvix::Part_ID Observed_Part_ID_vpar) const{
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part(Observed_Part_ID_vpar).item_id().current_id();
+    
+}
+std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Observed_Part_Memo_ID(Evolvix::TimeSeries_ID ID_vpar, Evolvix::Part_ID Observed_Part_ID_vpar) const{
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part(Observed_Part_ID_vpar).item_id().memo_id();
     
 }
 bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Exists (Evolvix::TimeSeries_ID ID_vpar) const{
@@ -237,6 +241,10 @@ double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__AcurracyToleran
 double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 (Evolvix::TimeSeries_ID ID_vpar) const{
     return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().accuracy_2();
     
+}
+
+bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Flux( Evolvix::TimeSeries_ID ID_vpar ) const {
+    return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().timeseries_is_flux_through_actions();
 }
 ////////////////////////////////////////////////////////////////////////////////
 

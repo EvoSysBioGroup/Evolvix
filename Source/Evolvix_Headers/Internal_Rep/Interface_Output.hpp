@@ -92,18 +92,18 @@ namespace Evolvix {
             /// Get all WorkUnit_Task that need to be done
             /// compare scheduled analyzers to calling analyzer to see if the task can be performed.
             ///
-            virtual void                Set_EIR__Task__Task_ID( const Task_ID );
-            virtual Item_ID             Get_EIR__Task__ID_Maximal () const;
-            virtual bool                Get_EIR__Task__Exists ( const Task_ID ) const;
+            virtual void                Set_EIR__Task__Task_ID( const Evolvix::Task_ID );
+            virtual Evolvix::Item_ID    Get_EIR__Task__ID_Maximal () const;
+            virtual bool                Get_EIR__Task__Exists ( const Evolvix::Task_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////
 
                 
                 
             ////////////////////////////////////////////////////////////////////////////////
             /// DAE_IDAS_Dense and SSA_SDM Required Inputs
-            virtual void                 Set_EIR__Simulation__Simulation_ID(const Simulation_ID New_Simulation);
-            virtual Item_ID        Get_EIR__Simulation__ID_Maximal () const;
-            virtual int            Get_EIR__Simulation__Type(const Simulation_ID) const;
+            virtual void           Set_EIR__Simulation__Simulation_ID(const Evolvix::Simulation_ID New_Simulation);
+            virtual Evolvix::Item_ID Get_EIR__Simulation__ID_Maximal () const;
+            virtual int            Get_EIR__Simulation__Type(const Evolvix::Simulation_ID) const;
             virtual double         Get_EIR__Time__Simulation_Start () const;  // throws an exception if access out of bounds.
             virtual double         Get_EIR__Time__Simulation_Stop () const; // throws an exception if access out of bounds.
             
@@ -111,13 +111,13 @@ namespace Evolvix {
             
             /// Get a list of all Parts for the Model_ID associated with this Task_ID
             ///
-            virtual std::string    Get_EIR__Part__User_Index(Part_ID) const;
-            virtual std::string    Get_EIR__Part__User_Name(Part_ID) const;
-            virtual Item_ID        Get_EIR__Part__ID_Maximal ( ) const;
-            virtual bool           Get_EIR__Part__Exists( Part_ID ) const;
-            virtual std::string    Get_EIR__Part__Memo_ID ( Part_ID ) const;  // throws an exception if access out of bounds.
-            virtual double         Get_EIR__Part__Amount_Initial ( Part_ID ) const;  // throws an exception if access out of bounds.
-            virtual std::vector<Evolvix::Action_ID> Get_EIR__Part__Actions_Causing_Change(Part_ID) const;
+            virtual std::string    Get_EIR__Part__User_Index(Evolvix::Part_ID) const;
+            virtual std::string    Get_EIR__Part__User_Name(Evolvix::Part_ID) const;
+            virtual Evolvix::Item_ID Get_EIR__Part__ID_Maximal ( ) const;
+            virtual bool           Get_EIR__Part__Exists( Evolvix::Part_ID ) const;
+            virtual std::string    Get_EIR__Part__Memo_ID ( Evolvix::Part_ID ) const;  // throws an exception if access out of bounds.
+            virtual double         Get_EIR__Part__Amount_Initial ( Evolvix::Part_ID ) const;  // throws an exception if access out of bounds.
+            virtual std::vector<Evolvix::Action_ID> Get_EIR__Part__Actions_Causing_Change(Evolvix::Part_ID) const;
             ////////////////////////////////////////////////////////////////////////////////
 
                 
@@ -127,13 +127,13 @@ namespace Evolvix {
             // The ModelAnalyzer specific parameters are only returned if this is a Task for the right model analyzer. 
             // You need to check this, else an exception is thrown.
             virtual bool          Get_EIR__Simulation__DAE_IDAS_Dense__Exists () const;  // i.e. the Task is indeed for this Analyzer
-            const Item_ID       Get_EIR__Simulation__DAE_IDAS_Dense__ID_Maximal () const;  // i.e. the Task is indeed for this Analyzer
+            const Evolvix::Item_ID Get_EIR__Simulation__DAE_IDAS_Dense__ID_Maximal () const;  // i.e. the Task is indeed for this Analyzer
             virtual double        Get_EIR__Simulation__DAE_IDAS_Dense__InitialStepsize () const;
             virtual double        Get_EIR__Simulation__DAE_IDAS_Dense__RelativeTolerance () const;
-            virtual double        Get_EIR__Simulation__DAE_IDAS_Dense__AbsoluteTolerance (Item_ID) const;
-            virtual Item_ID       Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal () const;
-            virtual bool          Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists (Item_ID) const;
-            virtual std::string   Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString (Item_ID) const;  // throws an exception if access out of bounds.
+            virtual double        Get_EIR__Simulation__DAE_IDAS_Dense__AbsoluteTolerance (Evolvix::Item_ID) const;
+            virtual Evolvix::Item_ID Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__ID_Maximal () const;
+            virtual bool          Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__Exists (Evolvix::Item_ID) const;
+            virtual std::string   Get_EIR__Simulation__DAE_IDAS_Dense__DAE_Equation__MuParserString (Evolvix::Item_ID) const;  // throws an exception if access out of bounds.
 
             ////////////////////////////////////////////////////////////////////////////////     
             
@@ -142,44 +142,47 @@ namespace Evolvix {
             /// Get a list of all Timeseries for this Task_ID
             ///
             
-            virtual std::string   Get_EIR__TimeSeriesAmountsManager__User_Name(TimeSeries_ID) const;
-            virtual Item_ID       Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
-            virtual Part_ID       Get_EIR__TimeSeriesAmountsManager__Part_ID(TimeSeries_ID) const;
-            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Part_Memo_ID(TimeSeries_ID) const;
-            virtual bool          Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( TimeSeries_ID ) const;  // throws an exception if access out of bounds. 
-            virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( TimeSeries_ID ) const; // throws an exception if access out of bounds.
-            virtual double        Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( TimeSeries_ID ) const;     // throws an exception if access out of bounds.
-            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( TimeSeries_ID ) const;
-            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( TimeSeries_ID ) const;
-            virtual size_t        Get_EIR__TimeSeriesAmountsManager__Accuracy ( TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance ( TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 ( TimeSeries_ID ) const;
+            virtual std::string            Get_EIR__TimeSeriesAmountsManager__User_Name(Evolvix::TimeSeries_ID) const;
+            virtual Evolvix::TimeSeries_ID Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
+            virtual size_t                 Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Evolvix::TimeSeries_ID ID_vpar) const;
+            virtual Evolvix::Part_ID       Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Evolvix::TimeSeries_ID, Evolvix::Part_ID) const;
+            virtual std::string            Get_EIR__TimeSeriesAmountsManager__Observed_Part_Memo_ID(Evolvix::TimeSeries_ID, Evolvix::Part_ID)  const;
+            
+            virtual bool          Get_EIR__TimeSeriesAmountsManager__Exists ( Evolvix::TimeSeries_ID ) const;
+            virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( Evolvix::TimeSeries_ID ) const;  // throws an exception if access out of bounds. 
+            virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( Evolvix::TimeSeries_ID ) const; // throws an exception if access out of bounds.
+            virtual double        Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( Evolvix::TimeSeries_ID ) const;     // throws an exception if access out of bounds.
+            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( Evolvix::TimeSeries_ID ) const;
+            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( Evolvix::TimeSeries_ID ) const;
+            virtual double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( Evolvix::TimeSeries_ID ) const;
+            virtual double        Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( Evolvix::TimeSeries_ID ) const;
+            virtual size_t        Get_EIR__TimeSeriesAmountsManager__Accuracy ( Evolvix::TimeSeries_ID ) const;
+            virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance ( Evolvix::TimeSeries_ID ) const;
+            virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 ( Evolvix::TimeSeries_ID ) const;
+            virtual bool          Get_EIR__TimeSeriesAmountsManager__Flux( Evolvix::TimeSeries_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////
 
 
                 
             ////////////////////////////////////////////////////////////////////////////////
             /// SSA_SDM Required Inputs
-            virtual bool                      Get_EIR__SSA_SDM_Task__Exists ( Task_ID ) const;
+            virtual bool                      Get_EIR__SSA_SDM_Task__Exists ( Evolvix::Task_ID ) const;
             virtual Evolvix::int64            Get_EIR__SSA_SDM_Number_Of_Runs(Evolvix::Simulation_ID) const;
-            virtual double                    Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Item_ID ) const;   
-            virtual Item_ID                   Get_EIR__Action__ID_Maximal() const;
-            virtual bool                      Get_EIR__Action__Exists ( Item_ID ) const;
-            virtual std::string               Get_EIR__Action__PropensityFunction_MuParserString( Item_ID ) const; 
-            virtual std::vector<Item_ID>      Get_EIR__Action__AffectedBy_Part__ID( Action_ID) const;
-            virtual bool                      Get_EIR__Action__AffectedBy_Part__Exists( Action_ID) const;
-            std::string               Get_EIR__Action__AffectedBy_Part__Memo_ID( Action_ID, Part_ID) const;
+            virtual double                    Get_EIR__SSA_SDM_Task__Analyzer_Parameter__LazyUpdateThreshold ( Evolvix::Item_ID ) const;   
+            virtual Evolvix::Item_ID          Get_EIR__Action__ID_Maximal() const;
+            virtual bool                      Get_EIR__Action__Exists ( Evolvix::Item_ID ) const;
+            virtual std::string               Get_EIR__Action__PropensityFunction_MuParserString( Evolvix::Item_ID ) const; 
+            virtual std::vector<Item_ID>      Get_EIR__Action__AffectedBy_Part__ID( Evolvix::Action_ID) const;
+            virtual bool                      Get_EIR__Action__AffectedBy_Part__Exists( Evolvix::Action_ID) const;
+            std::string               Get_EIR__Action__AffectedBy_Part__Memo_ID( Evolvix::Action_ID, Evolvix::Part_ID) const;
             virtual std::vector<std::string>  Get_EIR__Part_Memo_IDs() const;
-            virtual Item_ID                   Get_EIR__Action__Affects_Part__ID_Maximal(Action_ID) const;
-            virtual bool                      Get_EIR__Action__Affects_Part__Exists(Action_ID) const;
-            Item_ID                   Get_EIR__Action__Affects_Part__ID( Action_ID, Part_ID ) const;
-            virtual double                    Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Action_ID, Part_ID ) const;
-            virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Consumed( Action_ID) const;
-            virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Produced( Action_ID) const;
-            std::string                     Get_EIR__Action_Name(Action_ID) const;
+            virtual Evolvix::Item_ID                   Get_EIR__Action__Affects_Part__ID_Maximal(Evolvix::Action_ID) const;
+            virtual bool                      Get_EIR__Action__Affects_Part__Exists(Evolvix::Action_ID) const;
+            Evolvix::Item_ID                  Get_EIR__Action__Affects_Part__ID( Evolvix::Action_ID, Evolvix::Part_ID ) const;
+            virtual double                    Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Evolvix::Action_ID, Evolvix::Part_ID ) const;
+            virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Consumed( Evolvix::Action_ID) const;
+            virtual std::vector<Evolvix::Part_ID> Get_EIR__Action__Parts_Produced( Evolvix::Action_ID) const;
+            std::string                       Get_EIR__Action_Name(Evolvix::Action_ID) const;
             
             ////////////////////////////////////////////////////////////////////////////////
             
@@ -208,8 +211,8 @@ namespace Evolvix {
 
         private:
             const Protobuf::Quest* Internal_Rep_ptr;
-            Task_ID Current_Task;
-            Simulation_ID Current_Simulation;
+            Evolvix::Task_ID Current_Task;
+            Evolvix::Simulation_ID Current_Simulation;
         };
 }}
 

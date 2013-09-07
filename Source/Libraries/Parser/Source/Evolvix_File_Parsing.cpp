@@ -124,12 +124,16 @@ EPB::Quest* Evolvix::Parser::Create_Predator_Prey_Internal_Rep() {
                                              "",
                                              "",
                                              "",
+                                             "",
+                                             "",
                                              "");
     
     Quest_Write.Set_EIR__TimeSeries_Details(TS_2_ID,
                                              "1",
                                              Sim_Time_Start,
                                              Sim_Time_Stop,
+                                             "",
+                                             "",
                                              "",
                                              "",
                                              "",

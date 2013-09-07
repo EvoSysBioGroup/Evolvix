@@ -140,34 +140,36 @@ namespace Internal_Rep {
         
 
         void Set_EIR__TimeSeries_Details(
-             const TimeSeries_ID& TS_ID,                    // TimeSeries_ID
-             const std::string& Observed_Part,              // Part_ID
-             const std::string& StartTime,                  // Time_Start
-             const std::string& StopTime,                   // EndTime
-             const std::string& LowerLimit,                 // LowerLimit_Value
-             const std::string& UpperLimit,                 // UpperLimit_Value
-             const std::string& Error_ComputationMethod_ID, // ChangesExceeding_Measure [ DEFAULT = 0 ]
-             const std::string& ErrorTolerance,             // ChangesExceeding Limit_1 [ DEFAULT = 0 ]
-             const std::string& ErrorTolerance_2,           // ChangesExceeding Limit_2 [ DEFAULT = 0 ]
-             const std::string& ReportingTime_Interval,     // ReportingTime_Interval [ DEFAULT = 0 ]
-             const std::string& Crossing_Times,             // Record_Amounts_When_Crossing_Times [ DEFAULT empty ]
-             const std::string& Crossing_Amounts,           // Record_Times_When_Crossing_values [ DEFAULT empty ]
-             const std::string& Filename ) ;
-                
+                            const Evolvix::TimeSeries_ID& TS_ID,        // TimeSeries_ID
+                            const std::string& Observed_Part_Identifier,// Part_Indentifier (Part_ID, Memo_ID, Part_Name)
+                            const std::string& RecordFlux,              // RecordFlux   [ DEFAULT = false ]
+                            const std::string& PhaseDiagram,            // PhaseDiagram [ DEFAULT = false ]
+                            const std::string& StartTime,               // StartTime [ DEFAULT Simulation Start Time ]
+                            const std::string& StopTime,                // StopTime [ DEFAULT Simulation Stop Time ]
+                            const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = 0.1234 ]
+                            const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 0.1234 ]
+                            const std::string& AccuracyMethod_ID,       // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
+                            const std::string& AcurracyTolerance,       // AcurracyTolerance [ DEFAULT = 0 ]
+                            const std::string& AcurracyTolerance_2,     // AcurracyTolerance_2 [ DEFAULT = 0 ]
+                            const std::string& ReportingTime_Interval,  // ReportingTime_Interval [ DEFAULT = 0 ]
+                            const std::string& Crossing_Times,          // Crossing_Times [ DEFAULT empty ]
+                            const std::string& Crossing_Amounts,        // Crossing_Amounts [ DEFAULT empty ]
+                            const std::string& Filename );              // File_Name  [ DEFAULT empty ]
+        
         void Set_EIR__Simulation__DAE_IDAS_Details(
-             const Simulation_ID&   Sim_ID,
+             const Evolvix::Simulation_ID&   Sim_ID,
              const std::string&     Relative_Tolerance,
              const std::string&     InitialStepsize);
         
         void Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID, const Evolvix::int64);
         
         void Set_EIR__Simulation__Time(
-             const Simulation_ID&   Sim_ID,
+             const Evolvix::Simulation_ID&   Sim_ID,
              const std::string&     Time_Start,
              const std::string&     Time_Stop);
         
         void Set_EIR__Part__Amount_Initial(
-             const Part_ID PT_ID,
+             const Evolvix::Part_ID PT_ID,
              const std::string& Init_Value);
         
         bool            to_bool         (const std::string& str){ return boost::lexical_cast<bool>(str);}
@@ -180,10 +182,10 @@ namespace Internal_Rep {
         uint32          to_uint32       (const std::string& str){ return boost::lexical_cast<uint32>(str);}
         uint64          to_uint64       (const std::string& str){ return boost::lexical_cast<uint32>(str);}
         
-        Part_ID         to_Part_ID      (const std::string& str){ return boost::lexical_cast<Part_ID>(str);}
-        TimeSeries_ID   to_TimeSeries_ID(const std::string& str){ return boost::lexical_cast<TimeSeries_ID>(str);}
-        Action_ID       to_Action_ID    (const std::string& str){ return boost::lexical_cast<Action_ID>(str);}
-        Simulation_ID   to_Simulation_ID(const std::string& str){ return boost::lexical_cast<Simulation_ID>(str);}
+        Evolvix::Part_ID         to_Part_ID      (const std::string& str){ return boost::lexical_cast<Part_ID>(str);}
+        Evolvix::TimeSeries_ID   to_TimeSeries_ID(const std::string& str){ return boost::lexical_cast<TimeSeries_ID>(str);}
+        Evolvix::Action_ID       to_Action_ID    (const std::string& str){ return boost::lexical_cast<Action_ID>(str);}
+        Evolvix::Simulation_ID   to_Simulation_ID(const std::string& str){ return boost::lexical_cast<Simulation_ID>(str);}
         
         std::string     double_to_string(const double val){ return boost::lexical_cast<std::string>(val);}
         std::string     int_to_string   (const int64 val){ return boost::lexical_cast<std::string>(val);}
@@ -201,7 +203,7 @@ namespace Internal_Rep {
         Protobuf::Quest*  Internal_Rep_ptr;  // not const to allow setting this later, as e.g. needed for testing...
         boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
         
-        Action_ID Next_Action_ID;
+        Evolvix::Action_ID Next_Action_ID;
     
         
     };
