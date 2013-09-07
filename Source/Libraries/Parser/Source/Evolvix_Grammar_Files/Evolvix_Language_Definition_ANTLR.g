@@ -1643,8 +1643,10 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
                             
                             $c_TimeSeries_Statement::Parts_Identifier_List,   // Iratxo wants comma separated list that is further parsed in c++. 
                             
-                            //       	std::string  			DerivativeOrder ; 			/// more than bool  	Amount + Flux   ( +  FluxChange + derivative3 + higher derivatives?) ;
-      						// 			std::string  			CombinationType; 			/// more than bool  	"Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding" 
+                            $c_TimeSeries_Statement::DerivativeOrder,  //       	std::string  			DerivativeOrder ; 			/// more than bool  	Amount + Flux   ( +  FluxChange + derivative3 + higher derivatives?) ;
+                            $c_TimeSeries_Statement::CombinationType,  // 			std::string  			CombinationType; 			/// more than bool  	"Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding" 
+                            
+      						
                             
                             $c_TimeSeries_Statement::Start_Time ,        // Time_Start
                             $c_TimeSeries_Statement::Stop_Time ,       // EndTime
