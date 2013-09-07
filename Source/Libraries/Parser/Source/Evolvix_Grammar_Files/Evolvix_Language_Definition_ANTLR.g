@@ -89,6 +89,9 @@ tokens
 	KI_Simulate				='Simulate' ;
 	KI_Initial				='Initial' ;
 	
+	Keyword_Amount			='Amount' ;
+	Keyword_Flux			='Flux' ;
+	
 	
 	// Other Keywords used throughout Evolvix
  	K_Replace		='Replace' ;
@@ -406,7 +409,8 @@ c_Statement_Explicit
 @after{  	
 
 		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
-			std::cout  << "    Complete   Statement_Explicit   after parsing =    " << $text<<  std::endl ; 
+		//   std::cout  << "    Complete   Statement_Explicit   after parsing =    " << $  text   <<  std::endl ;    // If this is called, it leads to crashes... for  Debug Parser Verbosity =  2000
+		     std::cout  << "    Completed the parsing of an explicit statement  " <<    std::endl ; 
 		}
 
 
@@ -1406,6 +1410,12 @@ b_Equation  				:	b_String		;
 	    Evolvix::TimeSeries_ID  	Currently_Parsed_TimeSeries_ID ;
       	Evolvix::Part_ID  			Last_Parsed_Part_ID ;
       	
+      	std::string  			Parts_Identifier_List ;
+      	std::string  			DerivativeOrder ; 			/// more than bool  					RecordFlux   +  Amount + FluxChange + higher derivatives?;
+      	std::string  			CombinationType; 			/// more than bool  					PhaseDiagram + Separately + Adding up;
+      	std::string  			Crossing_Times_List ;
+      	std::string  			Crossing_Value_List ;
+      	
       	std::string  		Start_Time ;
       	std::string  		Stop_Time ;
       	std::string  		Lower_Limit ;
@@ -1425,15 +1435,23 @@ b_Equation  				:	b_String		;
 		$c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID = 0;
 		$c_TimeSeries_Statement::Last_Parsed_Part_ID = 0;
 		
-		$c_TimeSeries_Statement::Start_Time = "";
-		$c_TimeSeries_Statement::Stop_Time = "";
-		$c_TimeSeries_Statement::Lower_Limit ="";
-		$c_TimeSeries_Statement::Upper_Limit ="";
-		$c_TimeSeries_Statement::AccuracyMethod ="";
-		$c_TimeSeries_Statement::Accuracy  ="";
-		$c_TimeSeries_Statement::Accuracy2  ="";
-		$c_TimeSeries_Statement::ReportingTime_Interval ="";
+		$c_TimeSeries_Statement::Start_Time = "0.0";
+		$c_TimeSeries_Statement::Stop_Time = "1000";
+		$c_TimeSeries_Statement::Lower_Limit ="-1e100";
+		$c_TimeSeries_Statement::Upper_Limit ="1e100";
+		$c_TimeSeries_Statement::AccuracyMethod ="Relative";
+		$c_TimeSeries_Statement::Accuracy  ="0.1";
+		$c_TimeSeries_Statement::Accuracy2  ="0";
+		$c_TimeSeries_Statement::ReportingTime_Interval ="0";
 		$c_TimeSeries_Statement::Results_File_Name ="";
+			
+			
+		$c_TimeSeries_Statement::Parts_Identifier_List = "";
+		$c_TimeSeries_Statement::Crossing_Times_List = "";
+		$c_TimeSeries_Statement::Crossing_Value_List = "";
+		$c_TimeSeries_Statement::DerivativeOrder = "Amount" ;  	// = false ;  // record amounts, not "Flux"
+		$c_TimeSeries_Statement::CombinationType = "Separately" ; 	// = false;	 // = not a PhaseDiagram = not "Simultaneously" and not "Adding"
+			
 			
 		
 		// DEBUG:
@@ -1525,16 +1543,52 @@ s_TimeSeries_Does_Section   		:	i_TimeSeries_Does_Field_TimeSeries_Amount_Detail
 i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	:	
 	
-		'Record' ws+  ('the' ws+ )?
-		'Separately' ws+  'the' ws+    // TODO read in:  d_TimeSeries_Does_SumCategory
-		// TODO later: Insert additional options: "the? Phase Diagram of the " or "the? Sum of the"; 
-		// Default if missing:  "Separately the" i.e. using only essential data, if multiple Parts/Actions etc are listed...
-		'Amount' ws+ 
+		'Record' ws+  								//('the' ws+ )?
+		
+		 // TODO
+		s_TimeSeries_Is_CombinationType    ws+   	// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding"/ ("Summing"/" the Sum of ")
+													// 'Separately' ws+  
+
+													// TODO read in:  d_TimeSeries_Does_SumCategory
+													// TODO later: Insert additional options: "the? Phase Diagram of the " or "the? Sum of the"; 
+													// Default if missing:  "Separately the" i.e. using only essential data, if multiple Parts/Actions etc are listed...
+		
+		'the' ws+    
+		 // TODO
+		s_TimeSeries_Is_DerivativeOrder     		// "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, .....
+		{    
+				$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text ;
+				// DEBUG: 
+		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+									<< " ) Does     DerivativeOrder = "  << $c_TimeSeries_Statement::DerivativeOrder  
+									 << std::endl; 
+				}
+		}
+			
+		 ws+ 
 		(
-		 	'of' ws+     // TODO later:  Could be Amount / Flux / etc
-			// TODO later: replace these specific choices by the SubCategory_Source... of Timeseries...
-			(		( 'Part' ws+ {  $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;
-							 }  d_TimeSeries_Does_Observe_Part ws*  ) /// TODO later, once the Interface can handle it( (',' ws*)? d_TimeSeries_Does_Observe_Part ws*)* )  // a list of parts, possibly separated by a comma 
+		 	'of' ws+     							// TODO later:  Could be Amount / Flux / etc
+													// TODO later: replace these specific choices by the SubCategory_Source... of Timeseries...
+													
+													
+			(		( 'Part' ws+ {  $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;    // later : Action or Group too...
+							 }  
+					   
+					    // TODO 					   d_TimeSeries_Does_Observe_Parts_Identifier_List ws*  // was d_TimeSeries_Does_Observe_Part
+
+						( d_TimeSeries_Does_Observe_Parts_Identifier_List    // comma separated value list
+									 	// ws* and assignment of string is in lower list...
+										
+						)?
+					   
+					) 
+					   
+					   // New : pass list of parts, separated by comma and whitespace, but not by comments on to the interface as 1 string. The string is parsed there.
+					   // Old:  TODO later, once the Interface can handle it( (',' ws*)? d_TimeSeries_Does_Observe_Part ws*)* )  // a list of parts, possibly separated by a comma 
+					   
+					   
+					   
 			// 	|	( 'Action' d_TimeSeries_Does_Observe_Action+ ws*)
 			// 	|	( 'Group' d_TimeSeries_Does_Observe_Group+ ws*)
 			// 	|	( d_TimeSeries_Does_Observe_Unknown+ ws*)
@@ -1549,12 +1603,29 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* b_Units?  	ws* )?
 //		( 'Ignore' ws+  'values' ws+  'if' ws+      	d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion		ws*	  )?
 		( 'Report' ws+  'changes' ws+  'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	
-					ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  ']'	ws*   )?   // Option: are: "Relative" "Absolute" "ErrorOfMagnitude"
+		
+		// TODO
+					ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  ']'	ws*   )?   // Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
 		( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws* b_Units?  	ws* )?
-//		( 'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
-//						d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?  	ws* )?
-//		( 'Report' ws+  'values' ws+  'when' ws+  'crossing' ws+  'times' ws+  
-//						d_TimeSeries_Does_Record_Value_When_Crossing_Times ( (',' ws*)? d_TimeSeries_Does_Record_Value_When_Crossing_Times )*  	ws+ b_Units?  	ws* )?
+		
+		
+		// TODO
+		( 'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
+						d_TimeSeries_Does_Record_Time_When_Crossing_Value_List    // comma separated value list
+						b_Units?  	ws* 
+															// Old --- d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?  	ws* )?
+		)?
+		
+						
+		( 'Report' ws+  'values' ws+  'when' ws+  'crossing' ws+  'times' ws+  
+						d_TimeSeries_Does_Record_Value_When_Crossing_Times_List   // comma separated value list
+						b_Units?  	ws* 
+															// Old --- d_TimeSeries_Does_Record_Value_When_Crossing_Times ( (',' ws*)? d_TimeSeries_Does_Record_Value_When_Crossing_Times )*  	ws+ b_Units?  	ws* )?
+		)?
+		
+
+
+
 		( 'Write' ws+  'results' ws+  'to' ws+  'new' ws+  'text' ws+  'file' ws+  d_TimeSeries_Does_Results_File_Name  	ws* )?
 		
 		
@@ -1566,25 +1637,15 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 			
 			
 			
-			
-	
-				//	1. Get the Part_ID for the part in this timeseries  from the Interface      or create a new one if none already exists  (
-				//     TODO: Check if creating a new part should happen here?? It probably should not matter if parts are created here...
-	        	$c_TimeSeries_Statement::Last_Parsed_Part_ID
-	        		= static_cast <Evolvix::Part_ID> (
-		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
-		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
-		                    $d_TimeSeries_Does_Observe_Part.text , 	// currently used name of the Part
-		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
-	                        "" , 		// SubCategory_Name   
-	                        0 )  		// SubCategory_ID
-	                ) ;
-			
-						
 
 				Quest_Input->Set_EIR__TimeSeries_Details(
                             $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID,   // TS_ID,
-                            $d_TimeSeries_Does_Observe_Part.text ,   // I may as well give the PartID if I have to check it anyhow...   $c_TimeSeries_Statement::Last_Parsed_Part_ID,        // Part_ID
+                            
+                            $c_TimeSeries_Statement::Parts_Identifier_List,   // Iratxo wants comma separated list that is further parsed in c++. 
+                            
+                            //       	std::string  			DerivativeOrder ; 			/// more than bool  	Amount + Flux   ( +  FluxChange + derivative3 + higher derivatives?) ;
+      						// 			std::string  			CombinationType; 			/// more than bool  	"Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding" 
+                            
                             $c_TimeSeries_Statement::Start_Time ,        // Time_Start
                             $c_TimeSeries_Statement::Stop_Time ,       // EndTime
                             $c_TimeSeries_Statement::Lower_Limit ,         // LowerLimit_Value
@@ -1593,17 +1654,13 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
                             $c_TimeSeries_Statement::Accuracy,         // AcurracyTolerance
                             $c_TimeSeries_Statement::Accuracy2 ,         // AcurracyTolerance_2
                             $c_TimeSeries_Statement::ReportingTime_Interval ,         // ReportingTime_Interval
-                            "",         // Crossing_Times
-                            "",         // Crossing_values
+                            
+                            $c_TimeSeries_Statement::Crossing_Times_List,         // Crossing_Times
+                            $c_TimeSeries_Statement::Crossing_Value_List,         // Crossing_values
+                            
                             $c_TimeSeries_Statement::Results_File_Name );        // File_Name
-     
-			    // TODO:  What about adding the following Functions?  TODO: Either add here or add when setting up Timeseries in the first place...
-				// 	$c_TimeSeries_Statement::UserName = ""; 
-				// 	$c_TimeSeries_Statement::UserIndex = "";
-				// 	$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
-				// 	$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = "";         // There are many of these==> can only hold the last one...
- 		
-				
+                            
+                            
 				
 
 								
@@ -1612,7 +1669,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 						std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
 						<< "   UserName = "  << $c_TimeSeries_Statement::UserName 
 						<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  
-						<< "   Last_Parsed_Part_ID = "  << $c_TimeSeries_Statement::Last_Parsed_Part_ID  
+				//		<< "   Last_Parsed_Part_ID = "  << $c_TimeSeries_Statement::Last_Parsed_Part_ID  
 						<< std::endl; 
 				}
 			}  
@@ -1623,6 +1680,9 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 ///d_TimeSeries_Does_Start_Condition 
 ///d_TimeSeries_Does_Stop_Condition 
 ///d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion
+
+// Iratxo Sept 2013 done:
+// Flux + Phase diagram  (but not sum)
 ///d_TimeSeries_Does_Record_Value_When_Crossing_Times
 ///d_TimeSeries_Does_Record_Time_When_Crossing_Amounts
 
@@ -1638,7 +1698,100 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 // d_TimeSeries_Does_Results_File_Name
 	
  
-	
+ 
+ 
+ 
+ // todo define the following rules: 
+ 
+s_TimeSeries_Is_CombinationType   
+		// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding "    (= much better than "Summing" or " the Sum of ")
+	:	   IDENTIFIER  
+			{    
+				$c_TimeSeries_Statement::CombinationType = $IDENTIFIER.text ;
+				// DEBUG: 
+		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+									<< " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl; 
+				}
+			}
+	;
+
+  	
+s_TimeSeries_Is_DerivativeOrder     		
+		// "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, .....
+	:	   (Keyword_Amount) | (Keyword_Flux) // IDENTIFIER  
+		
+ 		;
+
+ 
+ 
+d_TimeSeries_Does_Observe_Parts_Identifier_List   			// list of parts with commas...
+ 	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
+				{    
+					$c_TimeSeries_Statement::Parts_Identifier_List = $text ;
+					// DEBUG: 
+			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+										<< " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_Statement::Parts_Identifier_List   << std::endl; 
+					}
+				}		
+ 	}  
+ 	:
+			b_UserName ws*  (   ','		  ws*	b_UserName 	 ws* 		 )*
+	;
+
+
+ 
+d_TimeSeries_Does_Record_Time_When_Crossing_Value_List   			// comma separated value list
+ 	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
+				{    
+					$c_TimeSeries_Statement::Crossing_Value_List = $text ;
+					// DEBUG: 
+			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+										<< " ) Does     Crossing_Value_List = "  << $c_TimeSeries_Statement::Crossing_Value_List   << std::endl; 
+					}
+				}		
+ 	}  
+ 	:
+			b_Number_Unsigned ws*  (   ','		  ws*	b_Number_Unsigned 	 ws* 		 )*
+	;
+
+
+
+ 
+d_TimeSeries_Does_Record_Value_When_Crossing_Times_List   			// comma separated times list
+ 	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
+				{    
+					$c_TimeSeries_Statement::Crossing_Times_List = $text ;
+					// DEBUG: 
+			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+										<< " ) Does     Crossing_Times_List = "  << $c_TimeSeries_Statement::Crossing_Times_List   << std::endl; 
+					}
+				}		
+ 	}  
+ 	:
+			b_Number_Unsigned ws*  (   ','		  ws*	b_Number_Unsigned 	 ws* 		 )*
+	;
+
+
+
+
+
+	 
+
+
+
+
+
+
+
+
+
+
+
+					   	
 		
 d_TimeSeries_Does_Start_Time
 	:	 b_Number_Unsigned 
@@ -1684,8 +1837,11 @@ d_TimeSeries_Does_Upper_Limit
 				}
 			}  
 	;
+	
+	
+// TODO  adjust here and in iratxo's code   to 	     Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
 d_TimeSeries_Does_AccuracyMethod
-	:	 IDENTIFIER // b_Number_Unsigned 
+	:	('%')?  IDENTIFIER ('WRMS')?  ('Difference')? // b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
 				// DEBUG: 
@@ -1792,7 +1948,7 @@ i_Part_Initialize_Amount
 				std::cout << "\n--- Found beginning of:   i_Part_Initialize_Amount \n";
 		}
  	}
-	:	( 	KI_Initial ws+ 'Amount' ws+ 
+	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
 			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
 			 '=' ws* b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
 			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
@@ -3071,7 +3227,7 @@ STRING
        	 //  -  Is it really not possible to bring back the line of arbitrary many quotes to help optical demarkation of Details text.
        	        	 
          '"""'   (options {greedy=false;}:.)* '"""'   // works
-        |   '"' (ESC_SEQ|~('\\'|'\n'|'"'))* '"'
+        |   '"' (ESC_SEQ|~('\\'|'\n'|'"'))* '"'        // TODO: Should the \n be in here? Why can't that be in a String??  . Also, handle EOF better...
         )
 	;
 	
