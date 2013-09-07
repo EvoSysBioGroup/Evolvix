@@ -106,24 +106,29 @@ void Print_Usage(char* Executable_Name){
 
 int main(int argc, char* argv[]) {
 
-    const std::string ODE_IDAS_Executable_Path = "../../../Worker/Debug";
-    
-
 ///  @todo      Set up better command line arg handling code
 ///  @todo      Make a --condor arg to direct jobs to condor
 
-	char cCurrentPath[FILENAME_MAX];
-
+// For system specific details on how to get the bin path:
+// http://stackoverflow.com/questions/1023306/finding-current-executables-path-without-proc-self-exe
+    
 #ifdef _WIN32
-	GetModuleFileName(NULL,cCurrentPath,_MAX_PATH);
-    BFS::path Application_File_Path = cCurrentPath;
+    char *pathbuff = new char[_MAX_PATH];
+
+	GetModuleFileName(NULL,pathbuff,_MAX_PATH);
+    BFS::path Application_File_Path(pathbuff);
+
+    free(pathbuff);
+#else
+    BFS::path Application_File_Path(argv[0]);
 #endif
+    Application_File_Path.remove_filename();
+    //std::cout << "Bin Path: " << Application_File_Path << std::endl << std::endl;
 
 ////
 //   Coordinator Initialization
 ////
-    std::cout    << "Welcome to Evolvix!\n"
-            << "Version 0.0.1 will end after processing your file " << std::endl ;
+    std::cout    << "Welcome to Evolvix!" << std::endl << "Version 0.1 will end after processing your file " << std::endl << std::endl ;
     
 ////
 //   Determine which file to parse from command line (or use default), and verify it's existence.
@@ -132,33 +137,24 @@ int main(int argc, char* argv[]) {
     bool default_file = false;
     
     if (argc > 2) {
-        std::cerr << "\nYou entered too many arguments on the command line.\n\n" << std::endl;
+        std::cerr << std::endl << "You entered too many arguments on the command line." << std::endl << std::endl << std::endl;
         Print_Usage(argv[0]);
         return -1;
     }else if (argc == 2){
         Quest_File_Path = argv[1];
     }else{
 
-#ifdef _WIN32
-
-	BFS::path Default_Filename = "Quest.Evolvix.txt";
-	
-	Application_File_Path.remove_filename();
-	Quest_File_Path = Application_File_Path;
-	Quest_File_Path /= Default_Filename;
-
-	std::cout << std::endl << Quest_File_Path << std::endl << std::endl;
-#else
-		Quest_File_Path = "./e.txt";
-#endif
+        Quest_File_Path = BFS::current_path() / "Quest.Evolvix.txt";
         default_file = true;
     }
+
+    //std::cout << "Quest File: " << Quest_File_Path << std::endl << std::endl;
     
     if (! BFS::exists(Quest_File_Path)) {
         if (default_file){
-            std::cerr << "\nNo default file e.txt was found in the current working directory.\n\n" << std::endl;
+            std::cerr << "\nNo default file " << Quest_File_Path << " was found in the current working directory.\n\n" << std::endl;
         }else{
-            std::cerr << "\nThe input argument: " << Quest_File_Path.string() << " was not found.";
+            std::cerr << "\nThe input argument: " << Quest_File_Path << " was not found.";
             std::cerr << "Please check that the name is correct and that the file exists." << std::endl;
         }
         
@@ -167,7 +163,7 @@ int main(int argc, char* argv[]) {
 
     }
     
-        std::cout << "Processing quest file: " << Quest_File_Path.string() << std::endl ;
+    std::cout << "Processing quest file: " << Quest_File_Path << std::endl ;
     
 
 ///  @todo      Determine if the file is text or a pre-parsed proto file
@@ -216,7 +212,9 @@ int main(int argc, char* argv[]) {
     strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
     
     std::stringstream Formatted_Protobuf_Filename;
-    Formatted_Protobuf_Filename << Quest_File_Path.string() << Time_Stamp << ".epb";
+    Formatted_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb";
+    
+    // std::cout << "Formatted EPB file: "  << Formatted_Protobuf_Filename.str() << std::endl << std::endl;
 
     std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
 
@@ -227,19 +225,19 @@ int main(int argc, char* argv[]) {
 
     output.close();
 
-	BFS::path Base_Quest_Name = Quest_File_Path.stem();
-
 	std::stringstream run_cmd;
+    
+    run_cmd << Application_File_Path.string();
 
 #ifndef _WIN32
-	run_cmd << "./scripts/Run_and_Plot.sh ";
+	run_cmd << "/scripts/Run_and_Plot.sh ";
 #else
-	run_cmd << Application_File_Path.string() << "\\scripts\\Run_and_Plot.bat ";
+	run_cmd << "\\scripts\\Run_and_Plot.bat ";
 #endif
 
-	run_cmd << Base_Quest_Name.string() << " stochastic ";
+	run_cmd << Quest_File_Path.string() << " " << Formatted_Protobuf_Filename.str() << " stochastic ";
 
-	std::cout << "Script text: " << run_cmd.str().c_str() << std::endl << std::endl;
+	std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
     std::system(run_cmd.str().c_str());
 
 
