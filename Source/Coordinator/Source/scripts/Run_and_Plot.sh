@@ -8,6 +8,9 @@ set -e
 APPLICATION_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
 
+# Start a log file
+echo -e "Run_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n\n" > Run_and_Plot.log
+
 # To run in the project build directory
 WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
 
@@ -24,34 +27,38 @@ mkdir -p "Results/Most_Recent/PDFs"
 mkdir -p "Results/Most_Recent/Quest"
 
 #Get command line parameters
-[ $# -eq 0 ] && echo -e "No command line parameters given.  Exiting." && exit -1
-[[ ! -a $1]]   && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
-[[ ! -a $2]]   && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
-if [[ ! ($3 == "stochastic" || $3 == "deterministic")]] echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script." && exit -1
+[ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." && exit -1
+[[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
+[[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
+if [[ ! ($3 == "stochastic") || ($3 == "deterministic")]]; then
+    echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script."
+    exit -1
+fi
 
 QUEST_TXT_FILE_NAME=$1
 QUEST_EPB_FILE_NAME=$2
 SIMULATION_TYPE=$3
 
-echo -e "Using ${QUEST_EPB_FILE_NAME} as the Evolvix input file.\n"
-mv ${QUEST_EPB_FILE_NAME} "Results/Most_Recent/Quest/"
-cp "${QUEST_TXT_FILE_NAME}" "Results/Most_Recent/Quest/"
+echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n"
+mv ${QUEST_EPB_FILE_NAME} Results/Most_Recent/Quest/
+cp ${QUEST_TXT_FILE_NAME} Results/Most_Recent/Quest/
 
 
 #change directory so the Evolvix time series data output goes into the right spot
-pushd "Results/Most_Recent/Raw_Time_Series"
+pushd Results/Most_Recent/Raw_Time_Series
 
 
 # Set the appropriate binary to use
-if [${SIMULATION_TYPE} == "stochastic"]
+if [ ${SIMULATION_TYPE} == "stochastic" ]; then
     WORKER_BIN=${WORKER_PATH}/Worker_SSA_SDM
-elif [${SIMULATION_TYPE} == "deterministic"]
+elif [ ${SIMULATION_TYPE} == "deterministic" ]; then
     WORKER_BIN=${WORKER_PATH}/Worker_DAE_IDAS_Dense
 fi
 
 
 # Call the worker
-echo -e "Running Evolvix Worker\n"
+echo -e "Running Evolvix Worker:\n${WORKER_BIN}"
+echo -e "Running Evolvix Worker:\n${WORKER_BIN}"
 ${WORKER_BIN} ../Quest/${QUEST_EPB_FILE_NAME}
 
 # Get back to the original directory

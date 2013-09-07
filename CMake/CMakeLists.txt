@@ -56,19 +56,25 @@ Process_Build_Independent_Command_Line_Args()
 
 # There are valid conditions where we want to exit before actually producing generator files.  Test for that before continuing.
 if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
-    
-    # Set the project name.
+
+	# Set the project name.
     project(Evolvix)
     set(APPLICATION_NAME ${PROJECT_NAME})
     
     include(CTest)
     include(Evolvix_External_Dependencies)
 
-    # Workaround for gtest and gmock with C++11 on Windows
-    if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-        add_definitions(-D_VARIADIC_MAX=10)
+	if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+
+		# Workaround for gtest and gmock with C++11 on Windows
+		add_definitions(-D_VARIADIC_MAX=10)
+	
+	endif()
+
+	# Set warnings high so we tend towards better coding practices
+	# set(CMAKE_CXX_FLAGS ${EVOLVIX_CMAKE_CXX_FLAGS})
+
 	add_definitions(-DBOOST_CHRONO_HEADER_ONLY)
-    endif()
 
     # Include the most commonly used header directories
     # ToDo : This should be removed. Evolvix headers should be moved to build
