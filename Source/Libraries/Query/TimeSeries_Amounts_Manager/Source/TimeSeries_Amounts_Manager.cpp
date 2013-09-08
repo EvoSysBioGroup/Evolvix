@@ -17,13 +17,13 @@ EQ::TimeSeries_Amounts_Manager::~TimeSeries_Amounts_Manager() {
 }
 
 void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Interface_Output &TS_rpar) {
-    bool Pair = true;
+    bool Pair = false;
     WaitforNext = false;
     size_t TSR_ID = 0;
     for (Evolvix::TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
-        for(Evolvix::Part_ID Observed_Part = 0; TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++){
-                if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) == -1.0e300 &&
-                   TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) == 1.0e300){
+        for(Evolvix::Part_ID Observed_Part = 0; Observed_Part < TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++){
+                if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) == -1.0e100 &&
+                   TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) == 1.0e100){
                         TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
                         TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part),
                         Current_TimeSeries,
@@ -56,7 +56,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Int
                         *this)));
                 }
             if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries)) Pair = !Pair;
-            if(Pair){
+            if(!Pair){
                 if(!TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries)) {
                 TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries), TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries), TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part))))));
                   
@@ -68,8 +68,8 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Int
                     TSR_PhaseDiagrams.push_back(TSR_ID -1);
                     TSR_PhaseDiagrams.push_back(TSR_ID);
                 }
-                TSR_ID++;
             }
+            TSR_ID++;
         }
     }
 
@@ -108,7 +108,8 @@ void EQ::TimeSeries_Amounts_Manager::Report_Requested_Amounts(const double& Time
 
 std::string EQ::TimeSeries_Amounts_Manager::Name_File(size_t TS_ID_vpar, bool Flux, bool PhaseDiagram,  std::string Part_UserName_vpar) {
     
-    std::stringstream TS_Name = "TS_";
+    std::stringstream TS_Name;
+    TS_Name << "TS_";
     TS_Name << TS_ID_vpar;
     if(Flux){
         TS_Name << "_Flux_";
@@ -119,7 +120,7 @@ std::string EQ::TimeSeries_Amounts_Manager::Name_File(size_t TS_ID_vpar, bool Fl
     if(PhaseDiagram) TS_Name << "PhaseDiagram_";
     TS_Name<< Part_UserName_vpar << "_" << ".txt";
     
-    return TS_Name.c_str();
+    return TS_Name.str().c_str();
 }
 
 void EQ::TimeSeries_Amounts_Manager::Print_Result(size_t TSR_ID_vpar, double& ReportTime_rpar, double& ReportAmount_rpar){
@@ -129,11 +130,16 @@ void EQ::TimeSeries_Amounts_Manager::Print_Result(size_t TSR_ID_vpar, double& Re
         for(size_t i = 0; i < TSR_PhaseDiagrams.size(); i++){
             if(TSR_PhaseDiagrams[i] == TSR_ID_vpar){
                 if(!WaitforNext){
-                WaitforNext = true;
-                PD_val = ReportAmount_rpar;
+                    WaitforNext = true;
+                    PD_val = ReportAmount_rpar;
+                    TSR_ID_old = TSR_ID_vpar;
                 } else {
                     WaitforNext = false;
-                    *TS_container(TS_Files.at(TSR_ID_vpar)).get() << PD_val << "\t" << ReportAmount_rpar << std::endl;
+                    if( TSR_ID_vpar < TSR_ID_old ){
+                    *TS_container(TS_Files.at(TSR_ID_vpar)).get() << ReportAmount_rpar << "\t" << PD_val << std::endl;
+                    } else {
+                    *TS_container(TS_Files.at(TSR_ID_old)).get() << PD_val << "\t" << ReportAmount_rpar << std::endl;                        
+                    }
                 }
             }
         }

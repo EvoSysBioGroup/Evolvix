@@ -188,7 +188,7 @@ EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(const std::string Quest_F
     std::cout << "             ========== Parse Start =========="  << std::endl;  //"<<=== Parse Start"
     eParser.c_QuestFile();
     std::cout << "             ========== Parse End   =========="  << std::endl;  //"<<=== Parse End"
-    
+    //std::cout << Internal_Rep_ptr->DebugString();
     return myNewQuest;
 }
 

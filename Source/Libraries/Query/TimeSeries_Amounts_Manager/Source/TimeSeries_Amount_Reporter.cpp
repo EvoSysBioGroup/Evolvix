@@ -12,14 +12,14 @@ namespace EQ = Evolvix::Query;
 EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double Time_Start_vpar, double EndTime_vpar,
         int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
-        bool RecordFlux_vpar, bool PhaseDiagram_vpar, double ReportingTime_Interval_vpar,
+        bool RecordFlux_vpar, double ReportingTime_Interval_vpar,
         std::string Record_Amounts_When_Crossing_Times_vpar,
         size_t TSR_ID_vpar,
         TimeSeries_Amounts_Manager& TSM_rpar) {
     
     Part_ID = Part_ID_vpar;
     TS_ID = TS_ID_vpar;
-    TSR_ID = TSR_ID_vpar
+    TSR_ID = TSR_ID_vpar;
     TSC_Max_Time = EndTime_vpar;    
     ReportingTime_Interval = ReportingTime_Interval_vpar;
     TSM_ref = &TSM_rpar;
@@ -27,7 +27,6 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
     Delta_Amount = ChangesExceeding_Limit_1_vpar;
     Delta_Amount_2 = ChangesExceeding_Limit_2_vpar;
     RecordFlux = RecordFlux_vpar;
-    PhaseDiagram = PhaseDiagram_vpar;
     if (ReportingTime_Interval_vpar == 0) {
         IntervalTime = false;
         if(EndTime_vpar != 0) {
@@ -213,7 +212,7 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(doubl
 EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double Time_Start_vpar, double EndTime_vpar,
         double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
-        bool RecordFlux_vpar,  bool PhaseDiagram_vpar, int ChangesExceeding_Measure_vpar,
+        bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
         double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
         double ReportingTime_Interval_vpar,
         std::string Record_Amounts_When_Crossing_Times_vpar,
@@ -223,7 +222,7 @@ EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_I
 : TimeSeries_NoLimits_Reporter(Part_ID_vpar, TS_ID_vpar,
         Time_Start_vpar, EndTime_vpar,
         ChangesExceeding_Measure_vpar, ChangesExceeding_Limit_1_vpar, ChangesExceeding_Limit_2_vpar,
-        RecordFlux_vpar, PhaseDiagram_vpar, ReportingTime_Interval_vpar, Record_Amounts_When_Crossing_Times_vpar, TSR_ID_vpar,
+        RecordFlux_vpar, ReportingTime_Interval_vpar, Record_Amounts_When_Crossing_Times_vpar, TSR_ID_vpar,
         TSM_rpar){
     
     TSC_Min_Amount = LowerLimit_Value_vpar;

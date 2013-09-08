@@ -86,7 +86,7 @@ namespace Evolvix {
                 int ChangesExceeding_Measure_vpar,
                 double ChangesExceeding_Limit_1_vpar,
                 double ChangesExceeding_Limit_2_vpar,
-                bool RecordFlux_vpar, bool PhaseDiagram_vpar,
+                bool RecordFlux_vpar,
                 double ReportingTime_Interval_vpar,
                 std::string Record_Amounts_When_Crossing_Times_vpar,
                 size_t TSR_ID_vpar,
@@ -300,8 +300,8 @@ namespace Evolvix {
         double TimeSum;
         double SquaredTimeSum;
         double ProductSum;
-                size_t TSR_ID;
-        bool PhaseDiagram;
+        size_t TSR_ID;
+
     };
 
     /** 
@@ -339,7 +339,7 @@ namespace Evolvix {
         TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
             double Time_Start_vpar, double EndTime_vpar,
             double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
-            bool RecordFlux_vpar, bool PhaseDiagram_vpar, int ChangesExceeding_Measure_vpar,
+            bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
             double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
             double ReportingTime_Interval_vpar,
             std::string Record_Amounts_When_Crossing_Times_vpar,

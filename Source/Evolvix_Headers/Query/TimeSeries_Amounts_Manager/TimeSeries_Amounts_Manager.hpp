@@ -237,6 +237,7 @@ namespace Evolvix {
         std::vector<int> TSR_PhaseDiagrams;
         bool WaitforNext;
         double PD_val;
+        size_t TSR_ID_old;
     };
 }}
 #endif	/* TimeSeries_AmountS_MANAGER_H */

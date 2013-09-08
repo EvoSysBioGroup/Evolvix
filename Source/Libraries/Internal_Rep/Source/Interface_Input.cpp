@@ -48,10 +48,13 @@
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
-EIR::Interface_Input::Interface_Input() : Internal_Rep_ptr(NULL) {}
+EIR::Interface_Input::Interface_Input() : Internal_Rep_ptr(NULL) {
+        Next_Action_ID = 0;
+}
 
 EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
     Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
+        Next_Action_ID = 0;
     }
 
 void EIR::Interface_Input::Set_Internal_Rep(EPB::Quest*  const Internal_Rep_ptr_vpar  ) {
@@ -278,40 +281,44 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
     size_t Part_num = 0;
-    size_t next = 0;
     size_t current;
-    while (next != std::string::npos){
-        current = next;
-        next = Observed_Part_Identifier.find(",", current);
-        std::string Observed_Part = Observed_Part_Identifier.substr(current, next - current);
-        Observed_Part.erase(std::remove(Observed_Part.begin(), Observed_Part.end(), "\t"), Observed_Part.end());
-        Observed_Part.erase(std::remove(Observed_Part.begin(), Observed_Part.end(), " "), Observed_Part.end());
+    size_t next = -1;
+    std::string Observed_Part;
+    
+    // Loop that reads the file and looks for illegal characters to tokenize
+    do {
+        current = next + 1;
+        
+        //Looks for characters that do not belong to the LegalChars set and returns the position
+        next = Observed_Part_Identifier.find_first_of(",", current);
+        Observed_Part = Observed_Part_Identifier.substr(current, next - current);
+        Observed_Part.erase(remove_if(Observed_Part.begin(), Observed_Part.end(), isspace), Observed_Part.end());
         
         TS_ProtoBuf->add_observed_part();
-        if(is_ID(Observed_Part_Identifier)) {
+        if(is_ID(Observed_Part)) {
             TS_ProtoBuf->mutable_observed_part(Part_num)->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part));
         } else {
             TS_ProtoBuf->mutable_observed_part(Part_num)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part]);
         }
         Part_num++;
     }
-
+    while (next != std::string::npos);
+    
     TS_ProtoBuf->set_timeseries_is_flux_through_actions(false);
     TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(false);
     TS_ProtoBuf->set_starttime(0);
     TS_ProtoBuf->set_stoptime(-1);
-    TS_ProtoBuf->set_lowerlimit(-1.0e300);
-    TS_ProtoBuf->set_upperlimit(1.0e300);
+    TS_ProtoBuf->set_lowerlimit(-1.0e100);
+    TS_ProtoBuf->set_upperlimit(1.0e100);
     TS_ProtoBuf->set_accuracymethod(2);
     TS_ProtoBuf->set_accuracy(0.05);
     
     if(RecordFlux == "Flux"){TS_ProtoBuf->set_timeseries_is_flux_through_actions(true);}
-    if(PhaseDiagram == "Combined"){TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(true);}
+    if(PhaseDiagram == "Simultaneously"){TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(true);}
     if(!StartTime.empty()){TS_ProtoBuf->set_starttime(to_double(StartTime));}
     if(!StopTime.empty()){TS_ProtoBuf->set_stoptime(to_double(StopTime));}
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
     if(!UpperLimit.empty()){TS_ProtoBuf->set_upperlimit(to_double(UpperLimit));}
-    if(!RecordFlux.empty()){TS_ProtoBuf->set_timeseries_is_flux_through_actions(to_bool(RecordFlux));}
     
     if(!AccuracyMethod_ID.empty()){
         if(AccuracyMethod_ID == "Relative"){
@@ -320,7 +327,7 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
             TS_ProtoBuf->set_accuracymethod(1);
         } else if(AccuracyMethod_ID == "Magnitudinal"){
             TS_ProtoBuf->set_accuracymethod(2);
-        } else if(AccuracyMethod_ID == "RealAbsMixed"){
+        } else if(AccuracyMethod_ID == "RelAbsMix"){
             TS_ProtoBuf->set_accuracymethod(3);
         };
     }
