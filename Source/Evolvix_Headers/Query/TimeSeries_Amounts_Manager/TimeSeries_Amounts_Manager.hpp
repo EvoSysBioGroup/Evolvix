@@ -192,7 +192,7 @@ namespace Evolvix {
          * @param ReportAmount_rpar of type double&
          * @sa TimeSeries_NoLimits_Reporter
          */
-        void Print_Result(size_t TS_ID_vpar, double& ReportTime_rpar, double& ReportAmount_rpar);
+        void Print_Result(size_t TSR_ID_vpar, double& ReportTime_rpar, double& ReportAmount_rpar);
         
         /**
          * Reference to the ModelAnalyzer_abstract.
@@ -233,8 +233,10 @@ namespace Evolvix {
          * @param Part_ID_vpar
          * @return The name of the file
          */
-        std::string Name_File(size_t TS_ID_vpar, std::string Part_UserName_vpar, std::string Part_UserIndex_vpar);
-        
+        std::string Name_File(size_t TS_ID_vpar, bool Flux, bool PhaseDiagram,  std::string Part_UserName_vpar);
+        std::vector<int> TSR_PhaseDiagrams;
+        bool WaitforNext;
+        double PD_val;
     };
 }}
 #endif	/* TimeSeries_AmountS_MANAGER_H */
