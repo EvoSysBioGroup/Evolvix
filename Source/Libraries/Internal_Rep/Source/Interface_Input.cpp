@@ -407,9 +407,7 @@ void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
     set_value_current(Rate_vpar);
 }
 
-bool EIR::Interface_Input::is_ID(const std::string& str)
+bool EIR::Interface_Input::is_ID(const std::string& Potential_ID)
 {
-    std::string::const_iterator it = str.begin();
-    while (it != str.end() && std::isdigit(*it)) ++it;
-    return !str.empty() && it == str.end();
+    return( strspn( Potential_ID.c_str(), "0123456789" ) == Potential_ID.size() );
 }
