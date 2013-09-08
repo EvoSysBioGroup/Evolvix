@@ -47,6 +47,8 @@
 
 #include <boost/lexical_cast.hpp>
 #include <boost/unordered_map.hpp>
+#include <algorithm>
+#include <string>
 
 namespace Evolvix {
 

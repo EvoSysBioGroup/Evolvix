@@ -264,12 +264,12 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                 const TimeSeries_ID& TS_ID,                 // TimeSeries_ID
                 const std::string& Observed_Part_Identifier,// Part_Indentifier (Part_ID, Memo_ID, Part_Name)
-                const std::string& RecordFlux,              // RecordFlux   [ DEFAULT = false ]
-                const std::string& PhaseDiagram,            // PhaseDiagram [ DEFAULT = false ]
+                const std::string& RecordFlux,              // RecordFlux   [ DEFAULT = Amount ]
+                const std::string& PhaseDiagram,            // PhaseDiagram [ DEFAULT = Separately ]
                 const std::string& StartTime,               // StartTime [ DEFAULT Simulation Start Time ]
                 const std::string& StopTime,                // StopTime [ DEFAULT Simulation Stop Time ]
-                const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = 0.1234 ]
-                const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 0.1234 ]
+                const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = -1.0e300 ]
+                const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 1.0e300 ]
                 const std::string& AccuracyMethod_ID,       // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
                 const std::string& AcurracyTolerance,       // AcurracyTolerance [ DEFAULT = 0 ]
                 const std::string& AcurracyTolerance_2,     // AcurracyTolerance_2 [ DEFAULT = 0 ]
@@ -279,24 +279,36 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                 const std::string& Filename )               // File_Name  [ DEFAULT empty ]
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
-    
-    
-    TS_ProtoBuf->add_observed_part();
-    if(is_ID(Observed_Part_Identifier)) {
-        TS_ProtoBuf->mutable_observed_part(0)->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part_Identifier));
-    } else {
-        TS_ProtoBuf->mutable_observed_part(0)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part_Identifier]);
+    size_t Part_num = 0;
+    size_t next = 0;
+    size_t current;
+    while (next != std::string::npos){
+        current = next;
+        next = Observed_Part_Identifier.find(",", current);
+        std::string Observed_Part = Observed_Part_Identifier.substr(current, next - current);
+        Observed_Part.erase(std::remove(Observed_Part.begin(), Observed_Part.end(), "\t"), Observed_Part.end());
+        Observed_Part.erase(std::remove(Observed_Part.begin(), Observed_Part.end(), " "), Observed_Part.end());
+        
+        TS_ProtoBuf->add_observed_part();
+        if(is_ID(Observed_Part_Identifier)) {
+            TS_ProtoBuf->mutable_observed_part(Part_num)->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part));
+        } else {
+            TS_ProtoBuf->mutable_observed_part(Part_num)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part]);
+        }
+        Part_num++;
     }
 
     TS_ProtoBuf->set_timeseries_is_flux_through_actions(false);
     TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(false);
     TS_ProtoBuf->set_starttime(0);
     TS_ProtoBuf->set_stoptime(-1);
-    TS_ProtoBuf->set_lowerlimit(0.123456);
-    TS_ProtoBuf->set_upperlimit(0.123456);
+    TS_ProtoBuf->set_lowerlimit(-1.0e300);
+    TS_ProtoBuf->set_upperlimit(1.0e300);
     TS_ProtoBuf->set_accuracymethod(2);
     TS_ProtoBuf->set_accuracy(0.05);
     
+    if(RecordFlux == "Flux"){TS_ProtoBuf->set_timeseries_is_flux_through_actions(true);}
+    if(PhaseDiagram == "Combined"){TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(true);}
     if(!StartTime.empty()){TS_ProtoBuf->set_starttime(to_double(StartTime));}
     if(!StopTime.empty()){TS_ProtoBuf->set_stoptime(to_double(StopTime));}
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
@@ -310,7 +322,7 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
             TS_ProtoBuf->set_accuracymethod(1);
         } else if(AccuracyMethod_ID == "Magnitudinal"){
             TS_ProtoBuf->set_accuracymethod(2);
-        } else if(AccuracyMethod_ID == "WRMS"){
+        } else if(AccuracyMethod_ID == "RealAbsMixed"){
             TS_ProtoBuf->set_accuracymethod(3);
         };
     }
@@ -413,4 +425,11 @@ bool EIR::Interface_Input::is_ID(const std::string& str)
 {
 
 	return(strspn( str.c_str(), "0123456789" ) == str.size());
+}
+
+
+std::string EIR::Interface_Input::tokenize_string(const std::string& str)
+{
+
+
 }
