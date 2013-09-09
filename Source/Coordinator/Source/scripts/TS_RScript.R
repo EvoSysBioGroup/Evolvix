@@ -41,13 +41,13 @@ for (i in 1:NumFile) {
     if( nrow(Data) > 1){
         vec_Time[(2*i-1):(2*i)] <- c(min(Data[,1]),max(Data[,1]))
         vec_Count[(2*i-1):(2*i)] <- c(min(Data[,2]),max(Data[,2]))
-        plot(Data, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, las= 1)
+        plot(Data, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, lwd=.2,  las= 1)
     }
     else
     {
         vec_Time[(2*i-1):(2*i)] <- c(NA,NA)
         vec_Count[(2*i-1):(2*i)] <- c(NA,NA)
-        plot(empty, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, las= 1)
+        plot(empty, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, lwd=.2, las= 1)
     }
 
         title(main=Title, cex.main=TitleSize)

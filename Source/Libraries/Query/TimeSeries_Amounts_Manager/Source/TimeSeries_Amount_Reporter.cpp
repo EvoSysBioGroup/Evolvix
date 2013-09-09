@@ -168,7 +168,7 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(doubl
             if(Current_vpar == 0 && LastTimeStep_vpar == 0){
                 return false;
             }
-            if(LastTimeStep_vpar == 0 || Delta_Amount <= fabs(LastTimeStep_vpar - Current_vpar)/fabs(LastTimeStep_vpar)){
+            if(LastTimeStep_vpar == 0 || Delta_Amount/100 <= fabs(LastTimeStep_vpar - Current_vpar)/fabs(LastTimeStep_vpar)){
                 return true;
             } else {
                 return false;
