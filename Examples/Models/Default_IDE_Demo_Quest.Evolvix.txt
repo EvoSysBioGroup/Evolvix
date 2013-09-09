@@ -1,0 +1,261 @@
+
+
+Evolvix Quest HareLynxDynamics  {  Question :   "Can we see simple predator prey cycles?" }
+
+// This model is based on parameters estimated by Jacob Goldfinger from real Hare-Lynx time series.
+
+Initial Amount of Lynx      = 8500    
+Initial Amount of Hares      = 26800   
+
+ 
+Action  1   Hares_Breeding    {   
+
+    Hares               -----[ Rate =  1.5      ]-----> 2  Hares
+    
+}
+Action  2   Lynx_Breeding      { 
+ 
+    Hares   +   Lynx  -----[ Rate = 0.000045    ]-----> 2  Lynx
+
+} 
+Action  3   Lynx_Dying         { 
+ 
+    Lynx                -----[ Rate = 0.225       ]-----> 0  Lynx
+
+}  
+
+Action  4   Foxes_Playing_With_Food { 
+ 
+    Hares   +   Lynx    -----[ Rate = 0.000225    ]-----> Lynx
+
+}
+     
+     
+     
+Simulate stochastically     until 100
+
+  //   Simulate deterministically          until 1000   // with {  relative tolerance = 0.00000001;  initial stepsize = 0.001; }
+
+      
+ 
+ 
+ 
+TimeSeries Predator {  Does {
+        Record Separately the Amount of Part        Lynx 
+        From                    0       ["years"] 
+        Until                   100     ["years"] 
+         
+        Report changes exceeding  20   [ Absolute ]     
+
+}}
+ 
+TimeSeries Prey { Does {
+        Record Separately the Amount of Part        Hares 
+        From                    0    ["years"] 
+        Until                   100  ["years"] 
+         
+        Report changes exceeding  20    [ Absolute ]   
+
+}}
+
+
+
+
+// Documentation
+
+// For the Equations and parameter values of this model, see
+// Otto & Day 2007 "A Biologists Guide to Mathematical Modeling in Ecology and Evolution", 
+// p. 76 (eq3.18) and p141 (fig 4.17, parameters)
+
+// Initial Amount of Foxes     = 40   // vary from 25 (extreme cycles) ... to 50 (expected flat line) to 100 (other extreme)
+
+
+
+/!!
+
+
+
+
+
+Evolvix Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
+
+
+Initial Amount of Foxes     = 40    
+Initial Amount of Rabbits   = 500   
+
+ 
+Action  1   Rabbits_Breeding    {   
+    Rabbits             -----[ Rate = 0.5      ]-----> 2  Rabbits
+}
+Action  2   Foxes_Breeding      { 
+    Foxes   +   Rabbits -----[ Rate = 0.0002    ]-----> 2  Foxes
+} 
+Action  3   Foxes_Dying         { 
+    Foxes               -----[ Rate = 0.1       ]-----> 0  Foxes
+}  
+Action  4 Foxes_Playing_With_Food   { 
+    1 Rabbits +  1.0 Foxes  ----[   Rate = 0.0098  ]->   Foxes
+}
+
+     
+  Simulate stochastically     until 1000
+  //   Simulate deterministically          until 1000   // with {  relative tolerance = 0.00000001;  initial stepsize = 0.001; }
+
+      
+ 
+ 
+ 
+TimeSeries MyTS {  Does {
+        Record Separately the Amount of Part        Foxes 
+        From                    0       ["years"] 
+        Until                   1000  ["years"] 
+        Ignore values below     0
+        Ignore values above     3000
+         
+        Report changes exceeding  3   [ Absolute ]       // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        //  Report one value every    1  ["years"] 
+
+}}
+ 
+TimeSeries MyTS { Does {
+        Record Separately the Amount of Part        Rabbits 
+        From                    0    ["years"] 
+        Until                   1000  ["years"] 
+        Ignore values below     0
+        Ignore values above     3000
+         
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        //  Report one value every    1  ["years"] 
+
+}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/!!
+
+
+
+Evolvix Quest Foxes_and_Rabbits  {  Question :   "Can we see simple predator prey cycles?" }
+
+
+Initial Amount of Foxes     = 40    
+Initial Amount of Rabbits   = 500   
+
+ 
+Action  1   Rabbits_Breeding    {   
+    Rabbits             -----[ Rate = 0.5      ]-----> 2  Rabbits
+}
+Action  2   Foxes_Breeding      { 
+    Foxes   +   Rabbits -----[ Rate = 0.0002    ]-----> 2  Foxes
+} 
+Action  3   Foxes_Dying         { 
+    Foxes               -----[ Rate = 0.1       ]-----> 0  Foxes
+}  
+Action  4 Foxes_Playing_With_Food   { 
+    1 Rabbits +  1.0 Foxes  ----[   Rate = 0.0098  ]->   Foxes
+}
+
+     
+  Simulate stochastically     until 1000
+  //   Simulate deterministically          until 1000   // with {  relative tolerance = 0.00000001;  initial stepsize = 0.001; }
+
+      
+ 
+ 
+ 
+TimeSeries MyTS {  Does {
+        Record Separately the Amount of Part        Foxes 
+        From                    0       ["years"] 
+        Until                   1000  ["years"] 
+        Ignore values below     0
+        Ignore values above     3000
+         
+        Report changes exceeding  3   [ Absolute ]       // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        //  Report one value every    1  ["years"] 
+
+}}
+ 
+TimeSeries MyTS { Does {
+        Record Separately the Amount of Part        Rabbits 
+        From                    0    ["years"] 
+        Until                   1000  ["years"] 
+        Ignore values below     0
+        Ignore values above     3000
+         
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        //  Report one value every    1  ["years"] 
+
+}}
+
+
+
+// Documentation
+
+// For the Equations and parameter values of this model, see
+// Otto & Day 2007 "A Biologists Guide to Mathematical Modeling in Ecology and Evolution", 
+// p. 76 (eq3.18) and p141 (fig 4.17, parameters)
+
+// Initial Amount of Foxes     = 40   // vary from 25 (extreme cycles) ... to 50 (expected flat line) to 100 (other extreme)
+
+
+
+
+
+
+Evolvix Quest HareLynxDynamics  {  
+    Question :   "Can we see simple predator prey cycles?" 
+}
+
+
+
+
+
+
+Action  1   Hares_Breeding {   
+    Hares               -----[ Rate = 1.5       ]-----> 2  Hares
+}
+Action  2   Lynx_Breeding { 
+    Hares   +   Lynx    -----[ Rate = 0.000045  ]-----> 2  Lynx
+} 
+Action  3   Lynx_Dying { 
+    Lynx                -----[ Rate = 0.225     ]-----> 0  Lynx
+}  
+Action  4   Hares_Killed { 
+    Hares   +   Lynx    -----[ Rate = 0.000225  ]-----> Lynx
+}
+
+ 
+TimeSeries Predator {  Does {
+        Record Separately the Amount of Part            Lynx 
+        From                    0           ["years"] 
+        Until                   100         ["years"] 
+        Report changes exceeding  0.2005    [ Relative ]     
+}}
+ 
+TimeSeries Prey { Does {
+        Record Separately the Amount of Part            Hares 
+        From                    0           ["years"] 
+        Until                   100         ["years"] 
+        Report changes exceeding  0.2005    [ Relative ]   
+
+}}
+
+
+
+
+
+!!/
+
+!!/

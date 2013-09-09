@@ -65,7 +65,7 @@ set(Evolvix_Coordinator_Source_Scripts
     ${Evolvix_Coordinator_Plotting_R_Script}
 )
 
-set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Models/e.txt)
+set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Models/Default_IDE_Demo_Quest.Evolvix.txt)
 
 
 
