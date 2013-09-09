@@ -31,8 +31,8 @@ mkdir -p "Results/Most_Recent/Quest"
 [[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
 [[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
 if [[ ! (($3 == "stochastic") || ($3 == "deterministic"))]]; then
-    echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script."
-    exit -1
+echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script."
+exit -1
 fi
 
 QUEST_TXT_FILE_NAME=$1
@@ -50,9 +50,9 @@ pushd Results/Most_Recent/Raw_Time_Series
 
 # Set the appropriate binary to use
 if [ ${SIMULATION_TYPE} == "stochastic" ]; then
-    WORKER_BIN=${WORKER_PATH}/Worker_SSA_SDM
+WORKER_BIN=${WORKER_PATH}/Worker_SSA_SDM
 elif [ ${SIMULATION_TYPE} == "deterministic" ]; then
-    WORKER_BIN=${WORKER_PATH}/Worker_DAE_IDAS_Dense
+WORKER_BIN=${WORKER_PATH}/Worker_DAE_IDAS_Dense
 fi
 
 
@@ -80,6 +80,16 @@ mv "Results/Archive/Most_Recent" "Results/Archive/eData_${DATE_AND_TIME}"
 
 echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Archive/eData_${DATE_AND_TIME}\n\n\n"
 
-open -a "Preview" "Results/Most_Recent/PDFs/TSC_Overview.pdf"
+# Open the overview PDF
+#
+# Do not commit to a specific program, as the user may prefer another one. 
+# 
+# open -a "Preview" "Results/Most_Recent/PDFs/TSC_Overview.pdf" Problem: too slow on some macs.
+#
+# open -a "Adobe Reader" "Results/Most_Recent/PDFs/TSC_Overview.pdf" Problem: Reader V11 does not open pdf 2 if pdf 1 is still open...
+# 
+# On MacOSX it is not necessary to specify the program, just use "open ..."
+# 
+open  "Results/Most_Recent/PDFs/TSC_Overview.pdf"
 
 
