@@ -226,14 +226,11 @@ int main(int argc, char* argv[]) {
 	run_cmd << "\\scripts\\Run_and_Plot.bat ";
 #endif
 
-	run_cmd << Quest_File_Path.string() << " " << Formatted_Protobuf_Filename.str() << " stochastic ";
+	run_cmd << Quest_File_Path.string() << " " << Formatted_Protobuf_Filename.str();
 
 	//std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
 
-    std::system(run_cmd.str().c_str());
-
-
-/*
+    EIR::Interface_Output Quest_Read(Internal_Rep_ptr);
     Evolvix::uint64 Simulation_Count = 0;
 
     for (Evolvix::Task_ID Current_Task_ID = 0; Current_Task_ID < Quest_Read.Get_EIR__Task__ID_Maximal(); Current_Task_ID++)
@@ -246,22 +243,22 @@ int main(int argc, char* argv[]) {
             
                 case 0:
                     if(!Quest_Read.Get_EIR__Simulation__DAE_IDAS_Dense__Exists()){}//{throw exception}
-                        //  if condor, write submit code
-                        //  if local, use std::system(xargs)
-                        //  std::system(Test_Script_Path.c_str());
-                        Simulation_Count++; // = Simulation_Count + num_sims_run
-                        break;
+                    //  if condor, write submit code
+                    //  if local, use std::system(xargs)
+                    //  std::system(Test_Script_Path.c_str());
+                    run_cmd << " stochastic";
+                    Simulation_Count++; // = Simulation_Count + num_sims_run
+                    break;
                 case 1:
                     if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists(Current_Task_ID)){}//{throw exception}
-                        //  if condor, write submit code
-                        std::system(Test_Script_Path.c_str());
-                        Simulation_Count++; // = Simulation_Count + num_sims_run
-                        break;
+                    run_cmd << " deterministic";
+                    Simulation_Count++; // = Simulation_Count + num_sims_run
+                    break;
             }
+            std::system(run_cmd.str().c_str());
         }
     }
 
-*/
 
 
 

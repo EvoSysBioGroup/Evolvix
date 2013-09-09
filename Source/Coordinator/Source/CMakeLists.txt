@@ -135,7 +135,7 @@ add_executable(Coordinator
     ${temp_quest_output_file}
 )
 
-add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib Worker_SSA_SDM)
+add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib Worker_SSA_SDM Worker_DAE_IDAS_Dense)
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (
