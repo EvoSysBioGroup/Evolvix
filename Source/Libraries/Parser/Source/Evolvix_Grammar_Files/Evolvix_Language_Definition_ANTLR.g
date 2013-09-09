@@ -711,9 +711,9 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 				)?
 				( 	(   'Forward' ws* )? KC_Rate  ws* 
 					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
-							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*  )*
+							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*    )*
 					)?
-					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws*  // cover implicit MassAction, has only 1 rate parameter
+					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
 					)?
 				
 				)?
@@ -1082,7 +1082,7 @@ i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter \n";
 		}
 	}
-	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  
+	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  (ws* b_Units )? 
 	 		{   // Do we need this C++ block??
 	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
 	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
@@ -1595,31 +1595,31 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 			// 	|	( 'all Parts' ws*)
 			)+    // If none are given here, the default is to record all Parts, using the parameters set below
 		)?
-		( 'From'  	ws+   d_TimeSeries_Does_Start_Time    			ws*	b_Units?  	ws* )?
-		( 'Until' 	ws+   d_TimeSeries_Does_Stop_Time  				ws*	b_Units?  	ws* )?
-// 			( 'From'  	ws+   d_TimeSeries_Does_Start_Condition    			ws*	b_Units?  	ws* )?
-// 			( 'Until' 	ws+   d_TimeSeries_Does_Stop_Condition  			ws*	b_Units?  	ws* )?
-		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws*	b_Units? 	ws*  )?
-		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* b_Units?  	ws* )?
+		( 'From'  	ws+   d_TimeSeries_Does_Start_Time    			ws*	  (b_Units ws*)?    )?
+		( 'Until' 	ws+   d_TimeSeries_Does_Stop_Time  				ws*	  (b_Units ws*)?    )?
+// 			( 'From'  	ws+   d_TimeSeries_Does_Start_Condition    			ws*		  (b_Units ws*)?     )?
+// 			( 'Until' 	ws+   d_TimeSeries_Does_Stop_Condition  			ws*		  (b_Units ws*)?     )?
+		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws*		  (b_Units ws*)?      )?
+		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* 	  (b_Units ws*)?     )?
 //		( 'Ignore' ws+  'values' ws+  'if' ws+      	d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion		ws*	  )?
-		( 'Report' ws+  'changes' ws+  'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	
+		( 'Report' ws+  'changes' ws+ ('over' ws+ 'time'  ws+)? 'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	
 		
 		// TODO
-					ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  ']'	ws*   )?   // Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
-		( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws* b_Units?  	ws* )?
+					ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  	  (b_Units ws*)?    ']'	ws*   )?   // Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
+		( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws*  (b_Units ws*)?  )?
 		
 		
 		// TODO
 		( 'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
 						d_TimeSeries_Does_Record_Time_When_Crossing_Value_List    // comma separated value list
-						b_Units?  	ws* 
+						 (b_Units ws*)?  
 															// Old --- d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?  	ws* )?
 		)?
 		
 						
 		( 'Report' ws+  'values' ws+  'when' ws+  'crossing' ws+  'times' ws+  
 						d_TimeSeries_Does_Record_Value_When_Crossing_Times_List   // comma separated value list
-						b_Units?  	ws* 
+						 (b_Units ws*)?  
 															// Old --- d_TimeSeries_Does_Record_Value_When_Crossing_Times ( (',' ws*)? d_TimeSeries_Does_Record_Value_When_Crossing_Times )*  	ws+ b_Units?  	ws* )?
 		)?
 		
@@ -1843,7 +1843,7 @@ d_TimeSeries_Does_Upper_Limit
 	
 // TODO  adjust here and in iratxo's code   to 	     Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
 d_TimeSeries_Does_AccuracyMethod
-	:	('%')?  IDENTIFIER ('WRMS')?  ('Difference')? // b_Number_Unsigned 
+	:	('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')? // b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
 				// DEBUG: 
@@ -1952,7 +1952,7 @@ i_Part_Initialize_Amount
  	}
 	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
 			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
-			 '=' ws* b_Part_Initialize_Amount_Amount  						{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
+			 '=' ws* b_Part_Initialize_Amount_Amount  (ws* b_Units )? 		{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
 			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
  			
@@ -2041,12 +2041,12 @@ i_Simulate_Easy_Start
 		(
 			'from'  ws+ b_Simulation_Time_Start ws* {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-		(	( 'to' | 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units?  )?	
+		(	( 'to' | 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units? ws* )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
 	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		)?
-		( ws* 'with'  ws* '{'  ws*  
+		(  'with'  ws* '{'  ws*  
 			(
 			(    'relative'  ws* 'tolerance'   ws* '='  ws* b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
 			|
