@@ -30,7 +30,7 @@ mkdir -p "Results/Most_Recent/Quest"
 [ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." && exit -1
 [[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
 [[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
-if [[ ! ($3 == "stochastic") || ($3 == "deterministic")]]; then
+if [[ ! (($3 == "stochastic") || ($3 == "deterministic"))]]; then
     echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script."
     exit -1
 fi
@@ -58,7 +58,6 @@ fi
 
 # Call the worker
 echo -e "Running Evolvix Worker:\n${WORKER_BIN}"
-echo -e "Running Evolvix Worker:\n${WORKER_BIN}"
 ${WORKER_BIN} ../Quest/${QUEST_EPB_FILE_NAME}
 
 # Get back to the original directory
@@ -66,7 +65,9 @@ popd
 
 #run the R script to generate the PDFs
 echo -e "Plotting data produced by the worker\n"
-Rscript "${APPLICATION_DIR}/scripts/TS_RScript.R" "Results"
+echo -e "Current dir:\n"
+pwd
+Rscript "${APPLICATION_DIR}/scripts/TS_RScript.R" ./Results
 
 #make the archive folder
 mkdir -p "Results/Archive"
