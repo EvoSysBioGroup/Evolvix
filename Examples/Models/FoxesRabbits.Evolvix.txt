@@ -15,14 +15,14 @@ Simulate 5 times stochastically     until 100  ["days"]
  
 Action    Rabbits_Breeding        {Does { Transform { 
  
-   1  Rabbits    ----[ Rate =  65  ]-> 2 Rabbits
+   1  Rabbit    ----[ Rate =  65  ]-> 2 Rabbit
 
 }}}
  
  
 Action    Foxes_Breeding        {Does { Transform { 
  
-   1 Foxes   + 1  Rabbits  ----[ Rate = 0.092  ]-> 2 Foxes
+   1 Foxes   + 1  Rabbit  ----[ Rate = 0.092  ]-> 2 Foxes
 
 }}}
  

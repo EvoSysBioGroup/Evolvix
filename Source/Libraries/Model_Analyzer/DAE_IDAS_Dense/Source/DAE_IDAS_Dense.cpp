@@ -88,37 +88,49 @@ void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Outp
     Initialize_Equations();
     
     for (TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
-        
         if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries) == false){
         
-            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) != 0.123456){
-                std::ostringstream rootFunc;
+            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) != -1.0e100){
                 
-                muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries));
-                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" << muRootValues.back() << ")";
-                muRoots.push_back(rootFunc.str());
+                for (Part_ID Observed_Part = 0; Observed_Part < IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++) {
+                    std::ostringstream rootFunc;
+                    
+                    muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries));
+                    rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << " - (" << muRootValues.back() << ")";
+                    muRoots.push_back(rootFunc.str());
+                }
             }
             
-            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) != 0.123456){
-                std::ostringstream rootFunc;
+            if(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) != 1.0e100){
+                for (Part_ID Observed_Part = 0; Observed_Part < IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++) {
+                    std::ostringstream rootFunc;
                 
-                muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries));
-                rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" << muRootValues.back() << ")";
-                muRoots.push_back(rootFunc.str());
+                    muRootValues.push_back(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries));
+                    rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << " - (" << muRootValues.back() << ")";
+                    muRoots.push_back(rootFunc.str());
+                }
             }
         
             if(!IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries).empty()){
-                std::string Values = IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries);
-                size_t current;
-                size_t next = 0;
-                while (next != std::string::npos){
-                    std::ostringstream rootFnc;
-                    current = next;
-                    next = Values.find(",", current);
-                    std::string token = Values.substr(current, next - current);
-                    muRootValues.push_back(atof(token.c_str()));
-                    rootFnc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, 0)) << " - (" <<  muRootValues.back() << ")";
-                    muRoots.push_back(rootFnc.str());
+                for (Part_ID Observed_Part = 0; Observed_Part < IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++) {
+                    std::ostringstream rootFunc;
+                    size_t current;
+                    size_t next = -1;
+                    std::string token;
+                    std::string Values = IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries);
+                    
+                    do {
+                        current = next + 1;
+    
+                        next = Values.find_first_of(",", current);
+                        token = Values.substr(current, next - current);
+                        token.erase(remove_if(token.begin(), token.end(), isspace), token.end());
+                        muRootValues.push_back(atof(token.c_str()));
+                        rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << " - (" <<  muRootValues.back() << ")";
+                        muRoots.push_back(rootFunc.str());
+                        
+                    }
+                    while (next != std::string::npos);
                 }
             }
         }
