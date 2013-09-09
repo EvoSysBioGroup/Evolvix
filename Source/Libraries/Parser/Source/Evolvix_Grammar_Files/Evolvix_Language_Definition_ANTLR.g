@@ -1435,14 +1435,14 @@ b_Equation  				:	b_String		;
 		$c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID = 0;
 		$c_TimeSeries_Statement::Last_Parsed_Part_ID = 0;
 		
-		$c_TimeSeries_Statement::Start_Time = "0.0";
-		$c_TimeSeries_Statement::Stop_Time = "1000";
-		$c_TimeSeries_Statement::Lower_Limit ="-1e100";
-		$c_TimeSeries_Statement::Upper_Limit ="1e100";
-		$c_TimeSeries_Statement::AccuracyMethod ="Relative";
-		$c_TimeSeries_Statement::Accuracy  ="0.1";
-		$c_TimeSeries_Statement::Accuracy2  ="0";
-		$c_TimeSeries_Statement::ReportingTime_Interval ="0";
+		$c_TimeSeries_Statement::Start_Time = "";
+		$c_TimeSeries_Statement::Stop_Time = "";
+		$c_TimeSeries_Statement::Lower_Limit ="";
+		$c_TimeSeries_Statement::Upper_Limit ="";
+		$c_TimeSeries_Statement::AccuracyMethod ="";
+		$c_TimeSeries_Statement::Accuracy  ="";
+		$c_TimeSeries_Statement::Accuracy2  ="";
+		$c_TimeSeries_Statement::ReportingTime_Interval ="";
 		$c_TimeSeries_Statement::Results_File_Name ="";
 			
 			
