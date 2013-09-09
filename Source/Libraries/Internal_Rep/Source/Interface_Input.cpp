@@ -269,8 +269,8 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                 const std::string& PhaseDiagram,            // PhaseDiagram [ DEFAULT = Separately ]
                 const std::string& StartTime,               // StartTime [ DEFAULT Simulation Start Time ]
                 const std::string& StopTime,                // StopTime [ DEFAULT Simulation Stop Time ]
-                const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = -1.0e300 ]
-                const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 1.0e300 ]
+                const std::string& LowerLimit,              // LowerLimit_Value [ DEFAULT = -1.0e100 ]
+                const std::string& UpperLimit,              // UpperLimit_Value [ DEFAULT = 1.0e100 ]
                 const std::string& AccuracyMethod_ID,       // Accuracy [DEFAULT = 0] Relative, Absolute, ErrorOfMagnitude
                 const std::string& AcurracyTolerance,       // AcurracyTolerance [ DEFAULT = 0 ]
                 const std::string& AcurracyTolerance_2,     // AcurracyTolerance_2 [ DEFAULT = 0 ]
