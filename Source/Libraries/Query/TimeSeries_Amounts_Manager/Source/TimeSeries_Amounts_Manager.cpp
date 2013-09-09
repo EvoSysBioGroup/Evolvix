@@ -22,51 +22,51 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Int
     size_t TSR_ID = 0;
     for (Evolvix::TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
         for(Evolvix::Part_ID Observed_Part = 0; Observed_Part < TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++){
-                if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) == -1.0e100 &&
-                   TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) == 1.0e100){
-                        TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part),
-                        Current_TimeSeries,
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Accuracy(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
-                        TSR_ID,
-                        *this)));
-                } else {
-                        TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part),
-                        Current_TimeSeries,
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Accuracy(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
-                        TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries),
-                        TSR_ID,
-                        *this)));
-                }
+            if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) == -1.0e100 && TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) == 1.0e100){
+                    TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part),
+                    Current_TimeSeries,
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Accuracy(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
+                    TSR_ID,
+                    *this)));
+            } else {
+                    TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_PartLimits_Reporter(
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part),
+                    Current_TimeSeries,
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Accuracy(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Current_TimeSeries),
+                    TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries),
+                    TSR_ID,
+                    *this)));
+            }
             if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries)) Pair = !Pair;
             if(!Pair){
                 if(!TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries)) {
-                TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries), TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries), TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part))))));
-                  
-                    *TS_container(TS_Files.back()).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << std::endl;
+                TS_Files[TSR_ID] = TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries), TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries), TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)))));
+                    
+                    *TS_container(TS_Files[TSR_ID]).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << std::endl;
                   
                 } else {
-                TS_Files.push_back(TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries), TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries), TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) + "_&_" + TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part-1))))));
-                    *TS_container(TS_Files.back()).get() <<  TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part-1)) << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << std::endl;
-                    TSR_PhaseDiagrams.push_back(TSR_ID -1);
-                    TSR_PhaseDiagrams.push_back(TSR_ID);
+                TS_Files[TSR_ID] = TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries), TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries), TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) + "_&_" + TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part+1)))));
+                    
+                    *TS_container(TS_Files[TSR_ID]).get() <<  TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part+1)) << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << std::endl;
+                    
+                    TSR_PhaseDiagrams.push_back(std::make_pair(Current_TimeSeries, std::make_pair(TSR_ID, TSR_ID+1)));
                 }
             }
             TSR_ID++;
@@ -123,28 +123,31 @@ std::string EQ::TimeSeries_Amounts_Manager::Name_File(size_t TS_ID_vpar, bool Fl
     return TS_Name.str().c_str();
 }
 
-void EQ::TimeSeries_Amounts_Manager::Print_Result(size_t TSR_ID_vpar, double& ReportTime_rpar, double& ReportAmount_rpar){
-    if(TSR_PhaseDiagrams.empty()){
-        *TS_container(TS_Files.at(TSR_ID_vpar)).get() << ReportTime_rpar << "\t" << ReportAmount_rpar << std::endl;
-    } else {
+void EQ::TimeSeries_Amounts_Manager::Print_Result(size_t TS_ID_vpar, size_t TSR_ID_vpar, double& ReportTime_rpar, double& ReportAmount_rpar){
+    if(!TSR_PhaseDiagrams.empty()){
         for(size_t i = 0; i < TSR_PhaseDiagrams.size(); i++){
-            if(TSR_PhaseDiagrams[i] == TSR_ID_vpar){
-                if(!WaitforNext){
-                    WaitforNext = true;
-                    PD_val = ReportAmount_rpar;
-                    TSR_ID_old = TSR_ID_vpar;
-                } else {
-                    WaitforNext = false;
-                    if( TSR_ID_vpar < TSR_ID_old ){
-                    *TS_container(TS_Files.at(TSR_ID_vpar)).get() << ReportAmount_rpar << "\t" << PD_val << std::endl;
+            if(TSR_PhaseDiagrams[i].first == TS_ID_vpar){
+                if(TSR_PhaseDiagrams[i].second.first == TSR_ID_vpar || TSR_PhaseDiagrams[i].second.second == TSR_ID_vpar){
+                    if(!WaitforNext){
+                        WaitforNext = true;
+                        PD_val = ReportAmount_rpar;
+                        TSR_ID_old = TSR_ID_vpar;
                     } else {
-                    *TS_container(TS_Files.at(TSR_ID_old)).get() << PD_val << "\t" << ReportAmount_rpar << std::endl;                        
+                        WaitforNext = false;
+                        if( TSR_ID_vpar < TSR_ID_old ){
+                            *TS_container(TS_Files[TSR_ID_vpar]).get() << ReportAmount_rpar << "\t" << PD_val << std::endl;
+                        } else {
+                            *TS_container(TS_Files[TSR_ID_old]).get() << PD_val << "\t" << ReportAmount_rpar << std::endl;
+                        }
                     }
+                    return;
                 }
             }
         }
     }
+    *TS_container(TS_Files[TSR_ID_vpar]).get() << ReportTime_rpar << "\t" << ReportAmount_rpar << std::endl;
 }
+
 
 
 double EQ::TimeSeries_Amounts_Manager::Get_Part_Amount(const size_t Part_ID_vpar){

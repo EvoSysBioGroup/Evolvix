@@ -15,6 +15,7 @@
 #include <memory>
 #include <queue>
 #include <math.h>
+#include <unordered_map>
 
 #include "boost/shared_ptr.hpp"
 #include "boost/heap/fibonacci_heap.hpp"
@@ -192,7 +193,7 @@ namespace Evolvix {
          * @param ReportAmount_rpar of type double&
          * @sa TimeSeries_NoLimits_Reporter
          */
-        void Print_Result(size_t TSR_ID_vpar, double& ReportTime_rpar, double& ReportAmount_rpar);
+        void Print_Result(size_t TS_ID_vpar, size_t TSR_ID_vpar, double& ReportTime_rpar, double& ReportAmount_rpar);
         
         /**
          * Reference to the ModelAnalyzer_abstract.
@@ -213,7 +214,7 @@ namespace Evolvix {
          * TS_container of boost::shared_ptr pointers to file.
          * @var TimeSeries_Amounts_Manager::TS_Files
          */
-        std::vector<TS_container> TS_Files;
+        std::unordered_map< size_t, TS_container> TS_Files;
         
         /**
          * Fibonacci min-heap container sorted by TimeSeries_Amount_Reporter::TSC_Min_Time.second
@@ -234,7 +235,7 @@ namespace Evolvix {
          * @return The name of the file
          */
         std::string Name_File(size_t TS_ID_vpar, bool Flux, bool PhaseDiagram,  std::string Part_UserName_vpar);
-        std::vector<int> TSR_PhaseDiagrams;
+        std::vector<std::pair<size_t, std::pair< size_t, size_t > > > TSR_PhaseDiagrams;
         bool WaitforNext;
         double PD_val;
         size_t TSR_ID_old;

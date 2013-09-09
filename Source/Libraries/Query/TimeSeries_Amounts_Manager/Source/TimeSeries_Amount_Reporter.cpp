@@ -158,7 +158,7 @@ void EQ::TimeSeries_NoLimits_Reporter::Time_Activity() {
 }
 
 inline void EQ::TimeSeries_NoLimits_Reporter::TS_Report_Observation(double ReportTime, double ReportValue) {
-    TSM_ref->Print_Result(TSR_ID, ReportTime, ReportValue);
+    TSM_ref->Print_Result(TS_ID, TSR_ID, ReportTime, ReportValue);
 }
 
 inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(double Current_vpar, double LastTimeStep_vpar){
