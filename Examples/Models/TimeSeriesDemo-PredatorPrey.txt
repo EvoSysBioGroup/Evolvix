@@ -56,19 +56,23 @@ Action    Foxes_Playing_With_Food   { Does { Transform {
 
 }}}
 
-//Simulate stochastically until 100
-Simulate deterministically until 100
+Simulate stochastically until 100
+// Simulate deterministically until 100
  
-/!!
-TimeSeries Preya { Does {
-        Record Simultaneously the Amount of Part	Hares,Lynx, Foxes,Lynx, Lynx,Rabbits, Foxes,Rabbits
-}}
+ 
+TimeSeries Preya { 
+        Report Simultaneously the Amount of Part	Hares,Lynx, Foxes,Lynx, Lynx,Rabbits, Foxes,Rabbits
+} 
 
-TimeSeries Prey { Does {
-        Record Separately the Amount of Part        Lynx, Hares, Foxes, Rabbits
-}}
+TimeSeries Prey { 
+        Report Separately the Amount of Part        Lynx, Hares, Foxes, Rabbits
+} 
 
-TimeSeries Predator {  Does {
-        Record Separately the Flux of Part        Lynx, Hares, Foxes, Rabbits
-}}
-!!/
+TimeSeries Predator {  
+        Report Separately the Flux of Part        Lynx, Hares, Foxes, Rabbits
+} 
+
+ TimeSeries Predator {  
+        Report Simultaneously the Flux of Part        Lynx, Hares, Foxes, Rabbits
+} 
+ 

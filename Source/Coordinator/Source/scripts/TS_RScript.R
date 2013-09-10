@@ -1,13 +1,14 @@
 #!/usr/bin/Rscript
 #THIS IS THE LATEST WORKING VERSION
 
-cat("\nSetting directories and Timestamp..\n")
+cat("\n\n*****************\nR-plotting has started ... \n")
+#cat("\nSetting directories and Timestamp..\n")
 #set directories and Timestamp
 Directory <- paste(commandArgs(TRUE)[1], "Most_Recent", sep="/")
 
 PDF_Directory <- paste(Directory, "/", "PDFs", sep="")
 TS_Directory  <- paste(Directory, "/", "Raw_Time_Series", sep="")
-cat("Gathering the Time Series files..\n")
+cat("    Gathering the Time Series files..\n")
 TS.InputFiles <- list.files(TS_Directory, pattern="^TS_.*\\.txt$", full=TRUE)
 NumFile <- length(TS.InputFiles)
 vec_Time <- rep(NA, 2*NumFile)
@@ -29,7 +30,7 @@ TitleSize <- .9
 AxisSize <- .7
 Symbol <- 4
 SymbolSize <- .4
-cat("Printing Independent Files..\n")
+cat("    Printing Independent Files..\n")
 #Printing the Plots with independent Axis
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
@@ -89,7 +90,7 @@ Time_lim <- c(min(vec_Time, na.rm=TRUE), max(vec_Time, na.rm=TRUE))
 Count_lim <- c(min(vec_Count, na.rm=TRUE), max(vec_Count, na.rm=TRUE))
 
 #Printing the Plots to the Overview File
-cat("Printing the Plots to the Overview File..\n")
+cat("    Printing the Overview Plot to the Overview File ...\n")
 pdf(paste(PDF_Directory, "/", "TS_Overview", ".pdf", sep=""), width = PDFWidth, height = PDFHeight)
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
@@ -135,6 +136,9 @@ for (i in 1:NumFile) {
     }
     
 }
+
+cat("    Printing the other plots to the Overview File ...\n")
+
 
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
@@ -199,4 +203,5 @@ for (i in 1:NumFile) {
 
 dev.off()
 
-cat("DONE\n")
+cat("\nR-plotting has finished ... \n*****************\n\n")
+
