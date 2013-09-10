@@ -42,13 +42,13 @@
 #ifndef SSA_SDM_Tests_Action_hpp
 #define SSA_SDM_Tests_Action_hpp
 
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Translate_Memo_ID.hpp"
-#include "Evolvix_Headers/Workers/Worker_Exception.hpp"
-#include "Evolvix_Headers/Model_Analyzer/nCr.hpp"
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Translate_Memo_ID.hpp>
+#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
+#include <Evolvix_Headers/Model_Analyzer/nCr.hpp>
 
-#include "muParser/muParser.h"
-#include "boost/lexical_cast.hpp"
+#include <muParser/muParser.h>
+#include <boost/lexical_cast.hpp>
 
 #include <vector>
 #include <utility>

@@ -39,14 +39,13 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Evolvix.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp>
 
 namespace EMA = ::Evolvix::Model_Analyzer;
 namespace E   = ::Evolvix;
 
 EMA::Action::Action() {
-    throw "Attempted to create an Action with the Action's default constructor.";
+    throw E::Worker_Exception("Attempted to create an Action with the default constructor.");
 }
 
 EMA::Action::Action(const Evolvix::Action_ID ID_vpar) {

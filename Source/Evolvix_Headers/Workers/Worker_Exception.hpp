@@ -53,6 +53,9 @@ namespace Evolvix {
         Worker_Exception(const std::string& Msg_rpar) :
         std::runtime_error(Msg_rpar) {}
         
+        Worker_Exception(const char* Msg_ptr) :
+        std::runtime_error(Msg_ptr) {}
+        
         virtual ~Worker_Exception() {}
     };
 }

@@ -41,6 +41,10 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
+#ifdef _WIN32
+	#include "Windows.h"
+#endif
+
 namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::SSA_SDM::SSA_SDM() {
@@ -52,12 +56,24 @@ EMA::SSA_SDM::~SSA_SDM() {}
 void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
     /// \todo Set the RNG from outside the SSA_SDM simulator
     RNG = Random_Number_Generator();
-    std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
     
-    //read a 32 byte block
-    int Block;
-    Dev_Random.read((char*)&Block, sizeof(int));
-    RNG.Seed(Block);
+    #if defined(__linux__) || defined(__APPLE__)
+        std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
+        assert(!Dev_Random.fail());
+    
+        //read a 32 byte block
+        int Block;
+        Dev_Random.read((char*)&Block, sizeof(int));
+        RNG.Seed(Block);
+    #elif _WIN32
+        /// \todo The simulations need to be at least 1 millisecond apart,
+        /// which should be the case, but we shouldn't rely on it.
+		RNG.Seed((uint32_t)GetTickCount());
+    #else
+        RNG.Seed(0);
+        ELOG(WARNING) << "Can't detect the OS, so the random number generator"
+                         "seed is defaulting to zero.";
+    #endif
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
@@ -263,7 +279,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
     static double AbsErrUpperBound = 0;
     
     //evaluates to 2^-32 for a 32 bit random number generator
-    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max()) * CHAR_BIT);
+    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max BOOST_PREVENT_MACRO_SUBSTITUTION ()) * CHAR_BIT);
     
     //see "Errors in Summation" in
     //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
