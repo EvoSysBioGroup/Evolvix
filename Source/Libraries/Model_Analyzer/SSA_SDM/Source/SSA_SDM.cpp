@@ -59,12 +59,15 @@ void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Int
     
     #if defined(__linux__) || defined(__APPLE__)
         std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
-        int Block;
+        assert(!Dev_Random.fail());
     
         //read a 32 byte block
+        int Block;
         Dev_Random.read((char*)&Block, sizeof(int));
         RNG.Seed(Block);
     #elif _WIN32
+        /// \todo The simulations need to be at least 1 millisecond apart,
+        /// which should be the case, but we shouldn't rely on it.
 		RNG.Seed((uint32_t)GetTickCount());
     #else
         RNG.Seed(0);
