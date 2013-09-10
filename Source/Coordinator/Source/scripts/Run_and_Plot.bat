@@ -138,7 +138,7 @@ XCOPY "%MOST_RECENT_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%" /S
 
 IF DEFINED "%USER_DEFINED_PDFVIEWER_PATH%" (
 	REM If you set USER_DEFINED_PDFVIEWER_PATH, then you are on your own with regard to setting flags or modifying this line as necessary
-	IF EXIST "%USER_DEFINED_PDFVIEWER_PATH%"  "%USER_DEFINED_PDFVIEWER_PATH%" "%MOST_RECENT_PATH%\PDFs\TSC_Overview.pdf"
+	IF EXIST "%USER_DEFINED_PDFVIEWER_PATH%"  "%USER_DEFINED_PDFVIEWER_PATH%" "%MOST_RECENT_PATH%\PDFs\TS_Overview.pdf"
 	ELSE (
 		ECHO. && ECHO. && ECHO.
 		ECHO *** Unable to find user defined PDF viewer: "%USER_DEFINED_PDFVIEWER_PATH%". *** Exiting.
@@ -172,7 +172,7 @@ IF DEFINED "%USER_DEFINED_PDFVIEWER_PATH%" (
 		ECHO. && ECHO PDF viewer found.
 		
 		REM http://partners.adobe.com/public/developer/en/acrobat/PDFOpenParameters.pdf
-		%ACROBAT_PATH% "%MOST_RECENT_PATH%\PDFs\TSC_Overview.pdf"
+		%ACROBAT_PATH% "%MOST_RECENT_PATH%\PDFs\TS_Overview.pdf"
 	)
 )
 

@@ -84,12 +84,12 @@ echo -e "*****************\n\nA copy of the new PDFs and raw time series data is
 #
 # Do not commit to a specific program, as the user may prefer another one. 
 # 
-# open -a "Preview" "Results/Most_Recent/PDFs/TSC_Overview.pdf" Problem: too slow on some macs.
+# open -a "Preview" "Results/Most_Recent/PDFs/TS_Overview.pdf" Problem: too slow on some macs.
 #
-# open -a "Adobe Reader" "Results/Most_Recent/PDFs/TSC_Overview.pdf" Problem: Reader V11 does not open pdf 2 if pdf 1 is still open...
+# open -a "Adobe Reader" "Results/Most_Recent/PDFs/TS_Overview.pdf" Problem: Reader V11 does not open pdf 2 if pdf 1 is still open...
 # 
 # On MacOSX it is not necessary to specify the program, just use "open ..."
 # 
-open  "Results/Most_Recent/PDFs/TSC_Overview.pdf"
+open  "Results/Most_Recent/PDFs/TS_Overview.pdf"
 
 

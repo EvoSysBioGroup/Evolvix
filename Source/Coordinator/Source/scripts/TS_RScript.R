@@ -33,15 +33,13 @@ cat("Printing Independent Files..\n")
 #Printing the Plots with independent Axis
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
-    Title <- paste("TimeSeries ", names(Data[2]), sep="")
     
-    if (grepl( "PhaseDiagram", TS.InputFiles[i])) {
-        PD_Title <-paste("PhaseDiagram", colnames(Data)[1], colnames(Data)[2], sep= " ")
-        TS.OutputFiles[i] = paste(PDF_Directory, "/", PD_Title, "_", i-1, ".pdf", sep="")
+    if (grepl( "_PhaseDiagram_", TS.InputFiles[i])) {
+        PD_Title <-paste(colnames(Data)[1], "-", colnames(Data)[2], sep= " ")
+        TS.OutputFiles[i] = paste(PDF_Directory, "/", "TS_", i-1, "_", PD_Title, ".pdf", sep="")
         pdf(TS.OutputFiles[i], width = PDFWidth, height = PDFHeight)
         par(mar=PlotMargin)
         par(mgp=PlotAxis)
-        
         vec_Time[(2*i-1):(2*i)] <- c(NA,NA)
         vec_Count[(2*i-1):(2*i)] <- c(NA,NA)
         plot(Data, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, lwd=.2,  las= 1)
@@ -52,7 +50,11 @@ for (i in 1:NumFile) {
     }
     else
     {
-        TS.OutputFiles[i] = paste(PDF_Directory, "/", Title, "_", i-1, ".pdf", sep="")
+        if (grepl( "_Flux_", TS.InputFiles[i])) {
+            TS.OutputFiles[i] = paste(PDF_Directory, "/", "TS_", i-1, "_", "Flux_", names(Data[2]), ".pdf", sep="")
+        } else {
+            TS.OutputFiles[i] = paste(PDF_Directory, "/", "TS_", i-1, "_", "Amount_", names(Data[2]), ".pdf", sep="")
+        }
         pdf(TS.OutputFiles[i], width = PDFWidth, height = PDFHeight)
         par(mar=PlotMargin)
         par(mgp=PlotAxis)
@@ -68,8 +70,13 @@ for (i in 1:NumFile) {
             vec_Count[(2*i-1):(2*i)] <- c(NA,NA)
             plot(empty, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, lwd=.2, las= 1)
         }
-        title(main=Title, cex.main=TitleSize)
+        title(main=names(Data[2]), cex.main=TitleSize)
         mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
+        if (grepl( "_Flux_", TS.InputFiles[i])) {
+            mtext("Flux", side=3, line=0.05, cex= LabelSize*0.5)
+        } else {
+            mtext("Amount", side=3, line=0.05, cex= LabelSize*0.5)
+        }
         mtext("Time", side=1, line=1.4, cex= LabelSize)
         lines(Data, type="l", col=i)
     }
@@ -83,7 +90,7 @@ Count_lim <- c(min(vec_Count, na.rm=TRUE), max(vec_Count, na.rm=TRUE))
 
 #Printing the Plots to the Overview File
 cat("Printing the Plots to the Overview File..\n")
-pdf(paste(PDF_Directory, "/", "TSC_Overview", ".pdf", sep=""), width = PDFWidth, height = PDFHeight)
+pdf(paste(PDF_Directory, "/", "TS_Overview", ".pdf", sep=""), width = PDFWidth, height = PDFHeight)
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
     par(mar=PlotMargin)
@@ -132,7 +139,7 @@ for (i in 1:NumFile) {
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
     if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
-        Title <- paste("Fixed Axis ", names(Data[2]), sep="")
+        Title <- paste(names(Data[2]))
         par(mar=PlotMargin)
         par(mgp=PlotAxis)
         if( nrow(Data) > 1){
@@ -143,6 +150,11 @@ for (i in 1:NumFile) {
             plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
         }
         title(main=Title, cex.main=TitleSize)
+        if (grepl( "_Flux_", TS.InputFiles[i])) {
+            mtext("Flux with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
+        } else {
+            mtext("Amount with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
+        }
         mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
         mtext("Time", side=1, line=1.4, cex= LabelSize)
         lines(Data, type="l", col=i)
@@ -151,7 +163,7 @@ for (i in 1:NumFile) {
 
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
-    Title <- paste(names(Data[2]), sep="")
+    Title <- paste(names(Data[2]))
   	par(mar=PlotMargin)
 	par(mgp=PlotAxis)
     if( nrow(Data) > 1){
@@ -164,11 +176,21 @@ for (i in 1:NumFile) {
     if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
         title(main=Title, cex.main=TitleSize)
         mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
+        if (grepl( "_Flux_", TS.InputFiles[i])) {
+            mtext("Flux", side=3, line=0.05, cex= LabelSize*0.5)
+        } else {
+            mtext("Amount", side=3, line=0.05, cex= LabelSize*0.5)
+        }
         mtext("Time", side=1, line=1.4, cex= LabelSize)
         lines(Data, type="l", col=i)
     } else {
-        PD_Title <-paste("PhaseDiagram", colnames(Data)[1], colnames(Data)[2], sep= " ")
+        PD_Title <-paste(colnames(Data)[1], "-", colnames(Data)[2], sep= " ")
         title(main=PD_Title, cex.main=TitleSize)
+        if (grepl( "_Flux_", TS.InputFiles[i])) {
+            mtext("PhaseDiagram of Fluxes", side=3, line=0.05, cex= LabelSize*0.5)
+        } else {
+            mtext("PhaseDiagram of Amounts", side=3, line=0.05, cex= LabelSize*0.5)
+        }
         mtext(colnames(Data)[1],line=2.4, side=2, cex= LabelSize)
         mtext(colnames(Data)[2], side=1, line=1.4, cex= LabelSize)
         lines(Data, type="l", col=i)
