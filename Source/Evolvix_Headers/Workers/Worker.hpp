@@ -111,7 +111,7 @@ int main(int argc, char* argv[]) {
     EIR::Interface_Output IntRep(Internal_Rep_ptr);
     
     Quest_Transform.Expand_Representation();
-    std::cout << Internal_Rep_ptr->DebugString() ;
+    // std::cout << Internal_Rep_ptr->DebugString() ;
     
     // Write a debug EIR to file after transforming.
     // Give it the same name as the epb file with some addon

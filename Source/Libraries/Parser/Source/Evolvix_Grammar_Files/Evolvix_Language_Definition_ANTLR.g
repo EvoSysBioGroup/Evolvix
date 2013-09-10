@@ -1623,7 +1623,31 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 
 		( 'Report' ws+  'whenever' ws+ 
 		
-		 	(  	// values change...
+		  (
+		 	(	// times change
+		 		//
+				// Scheme for all options:
+				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
+				//  																Report whenever times change by ...  
+				// (option  = 4)       |  Time                                 |   1      [   "anytimeunit" ]
+				
+				 'times'  ws+  'change' ws+  'by' ws+ 
+		 		 d_TimeSeries_Does_ReportingTime_Interval 				// TODO: merge this with "Accuracy"?
+		 		 ws*	  (b_Units ws*)?     							//== the same as: '[' ws*  string   ws*   ']'	ws*  
+		 		 
+		 		 {  // must set d_TimeSeries_Does_AccuracyMethod   to "Time"  
+		 		 	// and set both Accuracy and ReportingTime_Interval.
+		 		 	$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
+		 		 	// DEBUG: 
+			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+										<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
+					}
+		 		 }
+		 	
+		 	)  	// end times change...
+		 	|
+			(  	// values change...
 		 		'values' ws+ 'change' ws+ 'by' ws+ 
 		 		 d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws*
 		 		 '[' ws*  d_TimeSeries_Does_AccuracyMethod   ws*   ']'	ws*  
@@ -1642,30 +1666,9 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 				
 
 		 	)  	// end values change...
-		 	|
-		 	(	// times change
-		 		//
-				// Scheme for all options:
-				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
-				//  																Report whenever times change by ...  
-				// (option  = 4):       |  Time                                 |   1      [   "anytimeunit" ]
-		 		'times' ws+ 'change' ws+ 'by' ws+ 
-		 		 d_TimeSeries_Does_ReportingTime_Interval 				// TODO: merge this with "Accuracy"?
-		 		 ws*	  (b_Units ws*)?     							//== the same as: '[' ws*  string   ws*   ']'	ws*  
-		 		 
-		 		 {  // must set d_TimeSeries_Does_AccuracyMethod   to "Time"  
-		 		 	// and set both Accuracy and ReportingTime_Interval.
-		 		 	$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
-		 		 	// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-										<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
-					}
-		 		 }
-		 	
-		 	)  	// end times change...
-		
 	
+		  )
+		  
 		)?   // end of reporting whenever...
 		
 				
@@ -1960,8 +1963,8 @@ d_TimeSeries_Does_Accuracy2
 d_TimeSeries_Does_ReportingTime_Interval
 	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::ReportingTime_Interval = $b_Number_Unsigned.text ;
-				$c_TimeSeries_Statement::Accuracy = $b_Number_Unsigned.text ;						// TODO: Remove the transient need to submit through 2 chanels.
+				$c_TimeSeries_Statement::Accuracy   = $b_Number_Unsigned.text ;
+				$c_TimeSeries_Statement::ReportingTime_Interval  = $c_TimeSeries_Statement::Accuracy  ;						// TODO: Remove the transient need to submit through 2 chanels.
 				// DEBUG: 
 		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 

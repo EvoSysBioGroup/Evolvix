@@ -1,0 +1,74 @@
+
+
+Evolvix Quest HareLynxDynamics  {  Question :   "Can we see simple predator prey cycles?" }
+
+// This model is based on parameters estimated by Jacob Goldfinger from real Hare-Lynx time series.
+
+Initial Amount of Lynx      = 8500    
+Initial Amount of Hares      = 26800   
+Initial Amount of Foxes = 40
+Initial Amount of Rabbits = 150
+ 
+Action  1   Hares_Breeding    {   
+
+    Hares               -----[ Rate =  1.5      ]-----> 2  Hares
+    
+}
+Action  2   Lynx_Breeding      { 
+ 
+    Hares   +   Lynx  -----[ Rate = 0.000045    ]-----> 2  Lynx
+
+} 
+Action  3   Lynx_Dying         { 
+ 
+    Lynx                -----[ Rate = 0.225       ]-----> 0  Lynx
+
+}  
+
+Action  4   Foxes_Playing_With_Food { 
+ 
+    Hares   +   Lynx    -----[ Rate = 0.000225    ]-----> Lynx
+
+}
+    
+Action    Rabbits_Breeding          { Does { Transform { 
+ 
+   1.0  Rabbits    ----[ Rate =  0.5  ]-> 2.0  Rabbits
+
+}}} 
+ 
+ 
+Action    Foxes_Breeding            { Does { Transform { 
+ 
+   1.0  Foxes   + 1.0   Rabbits  ----[ Rate = 0.0002  ]-> 2.0  Foxes
+
+}}}
+ 
+Action    Foxes_Dying               { Does { Transform { 
+ 
+   1.0   Foxes  ----[ Rate = 0.1  ]-> 0.0  Foxes
+
+}}}
+ 
+Action    Foxes_Playing_With_Food   { Does { Transform { 
+ 
+   1.0   Rabbits + 1.0 Foxes  ----[   Rate = 0.0098  ]-> 1.0  Foxes
+
+}}}
+
+//Simulate stochastically until 100
+Simulate deterministically until 100
+ 
+/!!
+TimeSeries Preya { Does {
+        Record Simultaneously the Amount of Part	Hares,Lynx, Foxes,Lynx, Lynx,Rabbits, Foxes,Rabbits
+}}
+
+TimeSeries Prey { Does {
+        Record Separately the Amount of Part        Lynx, Hares, Foxes, Rabbits
+}}
+
+TimeSeries Predator {  Does {
+        Record Separately the Flux of Part        Lynx, Hares, Foxes, Rabbits
+}}
+!!/
