@@ -4170,10 +4170,10 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_unknowncategoryitem_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > starttime_source_;
   double starttime_;
-  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   bool timeseries_is_flux_through_actions_;
   bool timeseries_is_phasediagram_not_sum_;
   ::google::protobuf::int32 accuracymethod_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   double stoptime_;
   ::Evolvix::Internal_Rep::Protobuf::String_Source* unit_time_source_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::String_Source > startcondition_source_;
@@ -4382,7 +4382,7 @@ class Field_Simulation_Details_DAE_IDAS_dense : public ::google::protobuf::Messa
   inline ::Evolvix::Internal_Rep::Protobuf::Number_Source* release_relativetolerance_source();
   inline void set_allocated_relativetolerance_source(::Evolvix::Internal_Rep::Protobuf::Number_Source* relativetolerance_source);
 
-  // optional double RelativeTolerance = 5 [default = 1e-10];
+  // optional double RelativeTolerance = 5 [default = 1e-010];
   inline bool has_relativetolerance() const;
   inline void clear_relativetolerance();
   static const int kRelativeToleranceFieldNumber = 5;
@@ -10970,7 +10970,7 @@ inline void Field_Simulation_Details_DAE_IDAS_dense::set_allocated_relativetoler
   }
 }
 
-// optional double RelativeTolerance = 5 [default = 1e-10];
+// optional double RelativeTolerance = 5 [default = 1e-010];
 inline bool Field_Simulation_Details_DAE_IDAS_dense::has_relativetolerance() const {
   return (_has_bits_[0] & 0x00000008u) != 0;
 }
@@ -10981,7 +10981,7 @@ inline void Field_Simulation_Details_DAE_IDAS_dense::clear_has_relativetolerance
   _has_bits_[0] &= ~0x00000008u;
 }
 inline void Field_Simulation_Details_DAE_IDAS_dense::clear_relativetolerance() {
-  relativetolerance_ = 1e-10;
+  relativetolerance_ = 1e-010;
   clear_has_relativetolerance();
 }
 inline double Field_Simulation_Details_DAE_IDAS_dense::relativetolerance() const {
