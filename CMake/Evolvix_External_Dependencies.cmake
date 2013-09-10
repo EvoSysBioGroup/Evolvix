@@ -331,14 +331,15 @@ endfunction()
 function(Set_Up_External_Project_muparser)
 
     if(NOT MUPARSER_TARGET_EXISTS)    
+        set(muParser_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_MUPARSER_DIR}/configure)
     
-		if(${CMAKE_CFG_INTDIR}=="Debug" OR ${CMAKE_CFG_INTDIR}=="RelWithDebInfo")
+		#if(${CMAKE_CFG_INTDIR}=="Debug" OR ${CMAKE_CFG_INTDIR}=="RelWithDebInfo")
 			set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--enable-debug=yes")
 			set(MUPARSER_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparserd${CMAKE_STATIC_LIBRARY_SUFFIX})
-		else()
-			set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--enable-debug=no")
-			set(MUPARSER_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
-		endif()
+		#else()
+		#	set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "--enable-debug=no")
+		#	set(MUPARSER_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
+		#endif()
         
 		set(MUPARSER_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_LIB_NAME} CACHE INTERNAL "")
 
@@ -346,16 +347,14 @@ function(Set_Up_External_Project_muparser)
 
 			set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_MUPARSER_DIR})
 
-			set(muParser_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_MUPARSER_DIR}/configure)
-        
 			if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-				set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
+				set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++ -I/Users/Kurt/Downloads/boost_1_54_0")
 			else()
 				message(FATAL_ERROR "Unsupported compiler.")
 			endif()
         
 			set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} --prefix=${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser "--enable-shared=no" "--enable-samples=no")
-        
+			        
 			ExternalProject_Add(muparser
 				SOURCE_DIR ${EVOLVIX_SOURCE_MUPARSER_DIR}
 				BINARY_DIR ${EVOLVIX_BUILD_MUPARSER_DIR}

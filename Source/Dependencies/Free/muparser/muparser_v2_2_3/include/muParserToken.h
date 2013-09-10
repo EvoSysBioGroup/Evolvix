@@ -35,6 +35,8 @@
 #include "muParserError.h"
 #include "muParserCallback.h"
 
+#include "boost/lexical_cast.hpp"
+
 /** \file
     \brief This file contains the parser token definition.
 */
@@ -271,6 +273,12 @@ namespace mu
       */
       ECmdCode GetCode() const
       {
+        try {
+            double Value = boost::lexical_cast<double>(m_strTok);
+        } catch(boost::bad_lexical_cast const& Ex_rpar) {
+            //do something else
+        }
+          
         if (m_pCallback.get())
         {
           return m_pCallback->GetCode();
