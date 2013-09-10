@@ -351,7 +351,7 @@ function(Set_Up_External_Project_muparser)
 				set(muParser_CONFIGURE_COMMAND
 					${muParser_CONFIGURE_COMMAND}
 					"CXX=clang++"
-					"CXXFLAGS=-std=c++11 -stdlib=libc++ -I${EVOLVIX_BUILD_DEPS_DIR}/include")
+					"CXXFLAGS=-std=c++11 -stdlib=libc++")
 			else()
 				message(FATAL_ERROR "Unsupported compiler.")
 			endif()

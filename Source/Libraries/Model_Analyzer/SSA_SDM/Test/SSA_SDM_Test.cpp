@@ -109,7 +109,6 @@ protected:
     EMA::SSA_SDM SDM_Sim;
 };
 
-/*
 //does not have an associated issue
 TEST_F(Quest_Tests, Negative_Rate) {
     EXPECT_THROW(SDM_Sim.Initialize(IntRep), E::Worker_Exception);
@@ -132,10 +131,16 @@ TEST_F(Quest_Tests, First_Action_Zero_Propensity) {
 TEST_F(Quest_Tests, Stoich_Equal_To_10) {
     SDM_Sim.Initialize(IntRep);
     SDM_Sim.Start(TSM);
-}*/
+}
 
 //see ESHARED-17
-TEST_F(Quest_Tests, LargeConstant_1000_2) {
+TEST_F(Quest_Tests, LargeConstant_1000point2) {
+    SDM_Sim.Initialize(IntRep);
+    SDM_Sim.Start(TSM);
+}
+
+//see ESHARED-17
+TEST_F(Quest_Tests, LargeConstant_1000) {
     SDM_Sim.Initialize(IntRep);
     SDM_Sim.Start(TSM);
 }

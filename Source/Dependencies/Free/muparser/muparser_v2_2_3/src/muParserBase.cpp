@@ -47,7 +47,9 @@ using namespace std;
 
 namespace mu
 {
-  std::locale ParserBase::s_locale = std::locale(std::locale::classic(), new change_dec_sep<char_type>('.'));
+  //changing this line to the one below it fixed ESHARED-17
+  //std::locale ParserBase::s_locale = std::locale(std::locale::classic(), new change_dec_sep<char_type>('.'));
+  std::locale ParserBase::s_locale = std::locale(); 
 
   bool ParserBase::g_DbgDumpCmdCode = false;
   bool ParserBase::g_DbgDumpStack = false;

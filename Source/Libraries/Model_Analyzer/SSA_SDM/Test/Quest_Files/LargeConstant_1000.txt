@@ -16,7 +16,8 @@ Initial Amount of O2  = 1000
 Initial Amount of Hb  = 1000
 
         
-Simulate  stochastically   
+Simulate  stochastically until 0.01
+
 
 TimeSeries MyTSA { Does {
         Record Separately the Amount of Part        O2 
