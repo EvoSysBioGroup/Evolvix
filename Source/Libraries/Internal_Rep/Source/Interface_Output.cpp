@@ -198,7 +198,7 @@ std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Observed_P
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().observed_part(Observed_Part_ID_vpar).item_id().memo_id();
     
 }
-bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Exists ( TimeSeries_ID ID_vpar ) const{
+bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Exists ( Evolvix::TimeSeries_ID ID_vpar ) const{
     return true;
 }
 double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Time_Start (Evolvix::TimeSeries_ID ID_vpar) const{
@@ -243,7 +243,7 @@ bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Flux( Evolvix::Ti
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().timeseries_is_flux_through_actions();
 }
 
-bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__PhaseDiagram( TimeSeries_ID ID_vpar ) const {
+bool EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__PhaseDiagram( Evolvix::TimeSeries_ID ID_vpar ) const {
     return Internal_Rep_ptr->timeseries(ID_vpar).specific().does().amount_details().timeseries_is_phasediagram_not_sum();
 }
 
