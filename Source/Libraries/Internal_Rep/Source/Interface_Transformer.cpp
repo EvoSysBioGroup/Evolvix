@@ -270,6 +270,28 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
                 Internal_Rep_ptr->mutable_timeseries(Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->set_accuracy(Interface_Out.Get_EIR__Time__Simulation_Stop()/3000);
             }
+            
+            if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TS) > Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TS)){
+                
+                std::stringstream err_msg;
+                err_msg << "Error found in TimeSeries " << Current_TS << ": 'From' is greater than 'Until' " << Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TS) << " > " << Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TS);
+                throw Worker_Exception(err_msg.str());
+            }
+            
+            if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TS) > Interface_Out.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TS)){
+            
+                std::stringstream err_msg;
+                err_msg << "Error found in TimeSeries " << Current_TS << ": 'Ignore values below' is greater than 'Ignore values above' "<< Interface_Out.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TS) << ">" <<  Interface_Out.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TS);
+                throw Worker_Exception(err_msg.str());
+            }
+            
+            if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TS) < 0){
+                
+                std::stringstream err_msg;
+                err_msg << "Error found in TimeSeries " << Current_TS << ": 'Report changes over time of' has a negative value " << Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TS);
+                throw Worker_Exception(err_msg.str());
+            }
+            
         }
     }
     

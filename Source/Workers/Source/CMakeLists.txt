@@ -50,6 +50,7 @@ project(Workers)
 #Construct the library
 add_library(Worker_Lib STATIC 
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker.hpp"
+	"${EVOLVIX_HEADER_DIR}/Workers/Worker_Exception.hpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker.cpp"
 )
 	
