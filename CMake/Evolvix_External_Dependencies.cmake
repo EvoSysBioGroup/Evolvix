@@ -348,7 +348,10 @@ function(Set_Up_External_Project_muparser)
 			set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_MUPARSER_DIR})
 
 			if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-				set(muParser_CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++ -I/Users/Kurt/Downloads/boost_1_54_0")
+				set(muParser_CONFIGURE_COMMAND
+					${muParser_CONFIGURE_COMMAND}
+					"CXX=clang++"
+					"CXXFLAGS=-std=c++11 -stdlib=libc++ -I${EVOLVIX_BUILD_DEPS_DIR}/include")
 			else()
 				message(FATAL_ERROR "Unsupported compiler.")
 			endif()
@@ -360,6 +363,8 @@ function(Set_Up_External_Project_muparser)
 				BINARY_DIR ${EVOLVIX_BUILD_MUPARSER_DIR}
 				CONFIGURE_COMMAND ${muParser_CONFIGURE_COMMAND}
 			)
+			
+			add_dependencies(muparser boost)
         
 			# Copy the libs into the dependencies lib dir
 			ADD_CUSTOM_COMMAND(
