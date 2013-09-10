@@ -52,12 +52,21 @@ EMA::SSA_SDM::~SSA_SDM() {}
 void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
     /// \todo Set the RNG from outside the SSA_SDM simulator
     RNG = Random_Number_Generator();
-    std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
     
-    //read a 32 byte block
-    int Block;
-    Dev_Random.read((char*)&Block, sizeof(int));
-    RNG.Seed(Block);
+    #if defined(__linux__) || defined(__APPLE__)
+        std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
+        int Block;
+    
+        //read a 32 byte block
+        Dev_Random.read((char*)&Block, sizeof(int));
+        RNG.Seed(Block);
+    #elif _WIN32
+    
+    #else
+        RNG.Seed(0);
+        ELOG(WARNING) << "Can't detect the OS, so the random number generator"
+                         "seed is defaulting to zero.";
+    #endif
     
     Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
     Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
