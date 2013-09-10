@@ -1519,12 +1519,13 @@ b_Equation  				:	b_String		;
 				( KS_Is ws* '{' ws* s_TimeSeries_Is_Section ws* '}' ws*)?
 			|	( KS_Has ws* '{' ws* s_TimeSeries_Has_Section ws* '}' ws*)?
 			|	( KS_Does ws* '{' ws* s_TimeSeries_Does_Section ws* '}' ws*)?
+			|	( i_TimeSeries_Does_Field_TimeSeries_Amount_Details ws* )?     // direct option for 
 		)
 		// | 	 // TODO: DEBUG: This code does not currently work!
 		// |   ( i_TimeSeries_Does_Field_TimeSeries_Amount_Details ws*)?  
 		
 		
-
+ 
 		
 		
 		) // end of sections
@@ -1537,38 +1538,43 @@ b_Equation  				:	b_String		;
 	
 s_TimeSeries_Is_Section  			:	's_TimeSeries_Is_Section' ;	
 s_TimeSeries_Has_Section  			:	's_TimeSeries_Has_Section' ;	
-s_TimeSeries_Does_Section   		:	i_TimeSeries_Does_Field_TimeSeries_Amount_Details  | f_Fields_General ;
+s_TimeSeries_Does_Section   		:	i_TimeSeries_Does_Field_TimeSeries_Amount_Details  ; //  | f_Fields_General ;
 
 
 i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	:	
 	
-		'Record' ws+  								//('the' ws+ )?
+		'Report' ws+  								//('the' ws+ )?
 		
-		 // TODO
-		s_TimeSeries_Is_CombinationType    ws+   	// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding"/ ("Summing"/" the Sum of ")
+		 // Default = "Separately"
+		( s_TimeSeries_Is_CombinationType    ws+)?   	// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding" (for sums)   /// rejected ("Summing"/" the Sum of ")
 													// 'Separately' ws+  
 
 													// TODO read in:  d_TimeSeries_Does_SumCategory
 													// TODO later: Insert additional options: "the? Phase Diagram of the " or "the? Sum of the"; 
 													// Default if missing:  "Separately the" i.e. using only essential data, if multiple Parts/Actions etc are listed...
 		
-		'the' ws+    
-		 // TODO
-		s_TimeSeries_Is_DerivativeOrder     		// "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, .....
-		{    
-				$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     DerivativeOrder = "  << $c_TimeSeries_Statement::DerivativeOrder  
-									 << std::endl; 
-				}
-		}
-			
-		 ws+ 
+		// Default = "Amount"
+		( 
+			'the' ws+  ('values' ws+ 'of' ws+ 'the' ws+ )? 
+			 // TODO
+			s_TimeSeries_Is_DerivativeOrder   ws+       // "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, ....
+			( b_Units ws*)? 							// Timeseries demand that all reported values are in the SAME UNITS, which are specified HERE ONLY. DRY: Do not repeat yourself.
+			'of' ws+   
+			{    
+					$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text ;
+					// DEBUG: 
+			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+										<< " ) Does     DerivativeOrder = "  << $c_TimeSeries_Statement::DerivativeOrder  
+										 << std::endl; 
+					}
+			}
+		
+		)?
+		 
 		(
-		 	'of' ws+     							// TODO later:  Could be Amount / Flux / etc
+		 	  							// TODO later:  Could be Amount / Flux / etc
 													// TODO later: replace these specific choices by the SubCategory_Source... of Timeseries...
 													
 													
@@ -1595,24 +1601,86 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 			// 	|	( 'all Parts' ws*)
 			)+    // If none are given here, the default is to record all Parts, using the parameters set below
 		)?
+		
+		
 		( 'From'  	ws+   d_TimeSeries_Does_Start_Time    			ws*	  (b_Units ws*)?    )?
 		( 'Until' 	ws+   d_TimeSeries_Does_Stop_Time  				ws*	  (b_Units ws*)?    )?
 // 			( 'From'  	ws+   d_TimeSeries_Does_Start_Condition    			ws*		  (b_Units ws*)?     )?
 // 			( 'Until' 	ws+   d_TimeSeries_Does_Stop_Condition  			ws*		  (b_Units ws*)?     )?
-		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws*		  (b_Units ws*)?      )?
-		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* 	  (b_Units ws*)?     )?
+		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws*		  (b_Units ws*)?      )?    // TODO expand to : some mParser computable expression exclusion criterion 
+		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* 	  (b_Units ws*)?     )?     // TODO expand to : some mParser computable expression exclusion criterion 
 //		( 'Ignore' ws+  'values' ws+  'if' ws+      	d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion		ws*	  )?
-		( 'Report' ws+  'changes' ws+ ('over' ws+ 'time'  ws+)? 'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	
+
+
+			
+		/// Final sentences           
+		/// (see Confluence https://evosysbio.atlassian.net/wiki/display/ELANG/TimeSeries    for design decision): 
+			
+		/// Report whenever (Condition)   // this is the real structure: Condition can be "values change by..." or "time changes by..."
+		/// Report  whenever values change by  5 [ % Relative Difference   ]  // extend later: default: "to linearly interpolated values using the last x observations"(or similar) | "to the last value"
+		/// Report  whenever times change by 5 [min  ]   // no need to have Intervall there ==> no need to say "changes by *a* 5 min Intervall"... 
+
+
+		( 'Report' ws+  'whenever' ws+ 
 		
-		// TODO
-					ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  	  (b_Units ws*)?    ']'	ws*   )?   // Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
-		( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws*  (b_Units ws*)?  )?
+		 	(  	// values change...
+		 		'values' ws+ 'change' ws+ 'by' ws+ 
+		 		 d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws*
+		 		 '[' ws*  d_TimeSeries_Does_AccuracyMethod   ws*   ']'	ws*  
+		 		 
+		 		// parsing details and printing is done in the more specific rules...
+		 		//
+				// Scheme for all options:
+				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
+				//                                                                 Report whenever values change by ...
+				// (option  = 0):       |  Relative                             |   1      [ % Relative Difference ]
+				// (option  = 1):       |  Absolute                             |   1      [   Absolute Difference ]
+				// (option  = 2):       |  Magnitudinal                         |   1      [   Magnitudinal Difference ]
+				// (option  = 3):       |  RelAbsMix                            |   1 0.5  [   RelAbsMix WRMS Difference ]   /// TODO: Is the relative part here in % or not? Which comes first?
+				//  																Report whenever times change by ...      /// see below
+				// (option  = 4):       |  Time                                 |   1      [   "anytimeunit" ]
+				
+
+		 	)  	// end values change...
+		 	|
+		 	(	// times change
+		 		//
+				// Scheme for all options:
+				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
+				//  																Report whenever times change by ...  
+				// (option  = 4):       |  Time                                 |   1      [   "anytimeunit" ]
+		 		'times' ws+ 'change' ws+ 'by' ws+ 
+		 		 d_TimeSeries_Does_ReportingTime_Interval 				// TODO: merge this with "Accuracy"?
+		 		 ws*	  (b_Units ws*)?     							//== the same as: '[' ws*  string   ws*   ']'	ws*  
+		 		 
+		 		 {  // must set d_TimeSeries_Does_AccuracyMethod   to "Time"  
+		 		 	// and set both Accuracy and ReportingTime_Interval.
+		 		 	$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
+		 		 	// DEBUG: 
+			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
+										<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
+					}
+		 		 }
+		 	
+		 	)  	// end times change...
+		
+	
+		)?   // end of reporting whenever...
+		
+				
+						// OLD LEGACY CODE:
+						// ( 'Report' ws+  'changes' ws+ ('over' ws+ 'time'  ws+)? 'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	
+						//				ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  	  (b_Units ws*)?    ']'	ws*   )?   // Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
+						// ( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws*  (b_Units ws*)?  )?
+							
+		
 		
 		
 		// TODO
 		( 'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
 						d_TimeSeries_Does_Record_Time_When_Crossing_Value_List    // comma separated value list
-						 (b_Units ws*)?  
+						 // only define units for values above... (b_Units ws*)?  
 															// Old --- d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?  	ws* )?
 		)?
 		
@@ -1625,7 +1693,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		
 
 
-
+		// not  yet used by TimeSeriesManager
 		( 'Write' ws+  'results' ws+  'to' ws+  'new' ws+  'text' ws+  'file' ws+  d_TimeSeries_Does_Results_File_Name  	ws* )?
 		
 		
@@ -1655,7 +1723,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
                             $c_TimeSeries_Statement::AccuracyMethod,         // Error_ComputationMethod_Name
                             $c_TimeSeries_Statement::Accuracy,         // AcurracyTolerance
                             $c_TimeSeries_Statement::Accuracy2 ,         // AcurracyTolerance_2
-                            $c_TimeSeries_Statement::ReportingTime_Interval ,         // ReportingTime_Interval
+                            $c_TimeSeries_Statement::ReportingTime_Interval ,         // ReportingTime_Interval   // TODO : clean up : no longer used.
                             
                             $c_TimeSeries_Statement::Crossing_Times_List,         // Crossing_Times
                             $c_TimeSeries_Statement::Crossing_Value_List,         // Crossing_values
@@ -1843,7 +1911,21 @@ d_TimeSeries_Does_Upper_Limit
 	
 // TODO  adjust here and in iratxo's code   to 	     Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
 d_TimeSeries_Does_AccuracyMethod
-	:	('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')? // b_Number_Unsigned 
+	:	
+		 		//
+				// Scheme for all options:
+				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
+				//  All here:                                                      Report whenever values change by ...
+				// (option  = 0):       |  Relative                             |   1      [ % Relative Difference ]
+				// (option  = 1):       |  Absolute                             |   1      [   Absolute Difference ]
+				// (option  = 2):       |  Magnitudinal                         |   1      [   Magnitudinal Difference ]
+				// (option  = 3):       |  RelAbsMix                            |   1 0.5  [   RelAbsMix WRMS Difference ]   /// TODO: Is the relative part here in % or not? Which comes first?
+				// Not here: 													   Report whenever times change by ...      /// see below
+				// (option  = 4):       |  Time                                 |   1      [   "anytimeunit" ]
+					
+	
+	
+		('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')?  
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
 				// DEBUG: 
@@ -1879,6 +1961,7 @@ d_TimeSeries_Does_ReportingTime_Interval
 	:	 b_Number_Unsigned 
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::ReportingTime_Interval = $b_Number_Unsigned.text ;
+				$c_TimeSeries_Statement::Accuracy = $b_Number_Unsigned.text ;						// TODO: Remove the transient need to submit through 2 chanels.
 				// DEBUG: 
 		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
