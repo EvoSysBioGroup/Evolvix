@@ -306,15 +306,21 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
     
     TS_ProtoBuf->set_timeseries_is_flux_through_actions(false);
     TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(false);
-    TS_ProtoBuf->set_starttime(0);
+    TS_ProtoBuf->set_starttime(-1);
     TS_ProtoBuf->set_stoptime(-1);
     TS_ProtoBuf->set_lowerlimit(-1.0e100);
     TS_ProtoBuf->set_upperlimit(1.0e100);
     TS_ProtoBuf->set_accuracymethod(2);
     TS_ProtoBuf->set_accuracy(0.05);
     
-    if(RecordFlux == "Flux"){TS_ProtoBuf->set_timeseries_is_flux_through_actions(true);}
-    if(PhaseDiagram == "Simultaneously"){TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(true);}
+    if(RecordFlux == "Flux"){
+        TS_ProtoBuf->set_timeseries_is_flux_through_actions(true);
+        TS_ProtoBuf->set_accuracy(-1);
+    }
+    if(PhaseDiagram == "Simultaneously"){
+        TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(true);
+        TS_ProtoBuf->set_accuracy(-1);
+    }
     if(!StartTime.empty()){TS_ProtoBuf->set_starttime(to_double(StartTime));}
     if(!StopTime.empty()){TS_ProtoBuf->set_stoptime(to_double(StopTime));}
     if(!LowerLimit.empty()){TS_ProtoBuf->set_lowerlimit(to_double(LowerLimit));}
@@ -329,12 +335,13 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
             TS_ProtoBuf->set_accuracymethod(2);
         } else if(AccuracyMethod_ID == "RelAbsMix"){
             TS_ProtoBuf->set_accuracymethod(3);
+        } else if(AccuracyMethod_ID == "Time"){
+            TS_ProtoBuf->set_accuracymethod(4);
         };
     }
     
     if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_double(AcurracyTolerance));}
     if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_double(AcurracyTolerance_2));}
-    if(!ReportingTime_Interval.empty()){TS_ProtoBuf->set_reportingtime_interval(to_double(ReportingTime_Interval));}
     if(!Crossing_Times.empty()){TS_ProtoBuf->set_record_value_when_crossing_times(Crossing_Times);}
     if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_record_time_when_crossing_amounts(Crossing_Amounts);}
     if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_file_name(Filename);}
