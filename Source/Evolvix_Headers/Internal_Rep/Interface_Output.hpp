@@ -151,7 +151,6 @@ namespace Evolvix {
             virtual bool          Get_EIR__TimeSeriesAmountsManager__Exists ( Evolvix::TimeSeries_ID ) const;
             virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( Evolvix::TimeSeries_ID ) const;  // throws an exception if access out of bounds. 
             virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( Evolvix::TimeSeries_ID ) const; // throws an exception if access out of bounds.
-            virtual double        Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval ( Evolvix::TimeSeries_ID ) const;     // throws an exception if access out of bounds.
             virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( Evolvix::TimeSeries_ID ) const;
             virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( Evolvix::TimeSeries_ID ) const;
             virtual double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( Evolvix::TimeSeries_ID ) const;

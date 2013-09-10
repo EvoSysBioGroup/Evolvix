@@ -12,7 +12,7 @@ namespace EQ = Evolvix::Query;
 EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
         double Time_Start_vpar, double EndTime_vpar,
         int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
-        bool RecordFlux_vpar, double ReportingTime_Interval_vpar,
+        bool RecordFlux_vpar,
         std::string Record_Amounts_When_Crossing_Times_vpar,
         size_t TSR_ID_vpar,
         TimeSeries_Amounts_Manager& TSM_rpar) {
@@ -21,13 +21,13 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
     TS_ID = TS_ID_vpar;
     TSR_ID = TSR_ID_vpar;
     TSC_Max_Time = EndTime_vpar;    
-    ReportingTime_Interval = ReportingTime_Interval_vpar;
     TSM_ref = &TSM_rpar;
     Delta_type = ChangesExceeding_Measure_vpar;
     Delta_Amount = ChangesExceeding_Limit_1_vpar;
     Delta_Amount_2 = ChangesExceeding_Limit_2_vpar;
     RecordFlux = RecordFlux_vpar;
-    if (ReportingTime_Interval_vpar == 0) {
+    
+    if (Delta_type != 4) {
         IntervalTime = false;
         if(EndTime_vpar != 0) {
             TSC_Min_Time = std::make_pair(0, Time_Start_vpar); //StepTime
@@ -36,6 +36,7 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
         }
         
     } else {
+        ReportingTime_Interval = Delta_Amount;
         IntervalTime = true;
         if(EndTime_vpar != 0) {
         Interval_time = std::make_pair(2, Time_Start_vpar);
@@ -201,7 +202,9 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(doubl
                 return false;
             }
             break;
-            
+        case 4://TIME INTERVAL
+            std::cout << "YOU SHOULD NOT BE HERE" << std::endl;
+            return false;
         default:
             return false;
     }   
@@ -214,7 +217,6 @@ EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_I
         double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
         bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
         double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
-        double ReportingTime_Interval_vpar,
         std::string Record_Amounts_When_Crossing_Times_vpar,
         std::string Record_Times_When_Crossing_Amounts,
         size_t TSR_ID_vpar,
@@ -222,7 +224,7 @@ EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_I
 : TimeSeries_NoLimits_Reporter(Part_ID_vpar, TS_ID_vpar,
         Time_Start_vpar, EndTime_vpar,
         ChangesExceeding_Measure_vpar, ChangesExceeding_Limit_1_vpar, ChangesExceeding_Limit_2_vpar,
-        RecordFlux_vpar, ReportingTime_Interval_vpar, Record_Amounts_When_Crossing_Times_vpar, TSR_ID_vpar,
+        RecordFlux_vpar, Record_Amounts_When_Crossing_Times_vpar, TSR_ID_vpar,
         TSM_rpar){
     
     TSC_Min_Amount = LowerLimit_Value_vpar;

@@ -65,9 +65,9 @@ cat("Printing the Plots to the Overview File..\n")
 pdf(paste(PDF_Directory, "/", "TSC_Overview", ".pdf", sep=""), width = PDFWidth, height = PDFHeight)
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
+    par(mar=PlotMargin)
+    par(mgp=PlotAxis)
     if( nrow(Data) > 1){
-        par(mar=PlotMargin)
-        par(mgp=PlotAxis)
         
         if (i == 1)
         {
@@ -80,8 +80,20 @@ for (i in 1:NumFile) {
         else
         {lines(Data, type="p", pch=Symbol, cex = SymbolSize, col=i, lwd=.2)
          lines(Data, type="l", col=i)}
+    } 
+    else 
+    {
+        if (i == 1)
+        {
+            plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+            title(main="Overview ", cex.main=TitleSize)
+            mtext("Parts",line=2.4, side=2, cex= LabelSize)
+            mtext("Time", side=1, line=1.4, cex= LabelSize)
+            lines(Data, type="l", col=i)
+        }
     }
-}
+
+}   
 
 for (i in 1:NumFile) {
 
@@ -108,11 +120,11 @@ for (i in 1:NumFile) {
   	par(mar=PlotMargin)
 	par(mgp=PlotAxis)
     if( nrow(Data) > 1){
-    plot(Data, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, las= 1)
+    plot(Data, col=i, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, lwd=.2, las= 1)
     }
     else
     {
-    plot(empty, col=i, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, las= 1)
+    plot(empty, col=i, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex =SymbolSize, lwd=.2, las= 1)
     }
     title(main=Title, cex.main=TitleSize)
     mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)

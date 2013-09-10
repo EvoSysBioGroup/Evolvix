@@ -235,10 +235,9 @@ namespace Evolvix {
          * @return The name of the file
          */
         std::string Name_File(size_t TS_ID_vpar, bool Flux, bool PhaseDiagram,  std::string Part_UserName_vpar);
-        std::vector<std::pair<size_t, std::pair< size_t, size_t > > > TSR_PhaseDiagrams;
-        bool WaitforNext;
-        double PD_val;
-        size_t TSR_ID_old;
+        std::vector<std::pair<size_t, std::pair< size_t, size_t > > >TSR_PhaseDiagrams;
+        std::vector<std::pair<bool, int> > WaitforNext;
+        std::vector<double> PD_val;
     };
 }}
 #endif	/* TimeSeries_AmountS_MANAGER_H */

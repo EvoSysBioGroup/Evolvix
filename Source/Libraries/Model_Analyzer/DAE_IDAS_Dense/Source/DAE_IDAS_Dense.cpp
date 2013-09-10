@@ -192,26 +192,13 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
         for(int i = 0; i < NumberOfParts; i++) {
             Data_container(StateVariables_PreviousTimeStep,i) = Data_container(StateVariables,i);
         }
-
-
         
        ida_status= IDASolve(ida_mem, Time_Start, &Time_Global_Current, StateVariables, DerivativeVariables, IDA_ONE_STEP);
 
-
-        if(Time_Global_Current > 100){
-            long b;
-            realtype a;
-            c++;
-            IDAGetLastStep(ida_mem, &a);
-            IDAGetNumResEvals(ida_mem, &b);
-            
-            std::cout << a <<  " " << b << " " << c << " " << Time_Global_Current << std::endl;
-        }
         
         TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
         if (ida_status == IDA_ROOT_RETURN) {
             IDAGetRootInfo(ida_mem, rootsfound);
-            std::cout << rootsfound[0] << " " << rootsfound[1] << " " << rootsfound[2] << " " << rootsfound[3] << " // " << " " << Time_Global_Current << std::endl;
         }
         
         if (ida_status == IDA_TSTOP_RETURN) {

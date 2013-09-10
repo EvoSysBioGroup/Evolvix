@@ -209,10 +209,7 @@ double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Time_Stop (Evol
     return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().stoptime();
     
 }
-double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__ReportingTime_Interval (Evolvix::TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().reportingtime_interval();
-    
-}
+
 std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times (Evolvix::TimeSeries_ID ID_vpar) const{
     return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().record_value_when_crossing_times();
     

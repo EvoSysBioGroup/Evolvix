@@ -105,13 +105,13 @@ int main(int argc, char* argv[]) {
         ELOG(ERROR) << "Failed to write Quest_Stream_AsParsed in Worker.";
         return 1;
     }
-    
+    Quest_Stream_AsParsed.close();
     
     EIR::Interface_Transformer Quest_Transform ( Internal_Rep_ptr ) ;
     EIR::Interface_Output IntRep(Internal_Rep_ptr);
     
     Quest_Transform.Expand_Representation();
-    
+    std::cout << Internal_Rep_ptr->DebugString() ;
     
     // Write a debug EIR to file after transforming.
     // Give it the same name as the epb file with some addon
@@ -122,8 +122,7 @@ int main(int argc, char* argv[]) {
         ELOG(ERROR) << "Failed to write Quest_Stream_AsExpanded in Worker.";
         return 1;
     }
-
-    
+    Quest_Stream_AsExpanded.close();
     
     // DEBUG Protofile to screen:  std::cout << Internal_Rep_ptr->DebugString();
     
@@ -135,7 +134,20 @@ int main(int argc, char* argv[]) {
         Worker.Start(IntRep);
     } catch(const E::Worker_Exception& Ex_rpar) {
         ELOG(ERROR) << Ex_rpar.what();
-        return 1;
+
+        // Write a debug EIR to file after transforming.
+        // Give it the same name as the epb file with some addon
+        std::string Quest_Path_AfterSimulation_error = Quest_Path + ".AfterSimulation_error.txt";
+        std::ofstream Quest_Stream_AfterSimulation_error (Quest_Path_AfterSimulation_error.c_str(), std::ios::out | std::ios::trunc);
+        Quest_Stream_AfterSimulation_error << Internal_Rep_ptr->DebugString() ;
+        
+        if(!  Quest_Stream_AfterSimulation_error ) {
+            ELOG(ERROR) << "Failed to write Quest_Stream_AfterSimulation_error in Worker.";
+            return 1;
+        }
+        
+        Quest_Stream_AfterSimulation_error.close();
+            return 1;
     }
     
     
@@ -149,7 +161,11 @@ int main(int argc, char* argv[]) {
         return 1;
     }
     
+    Quest_Stream_AfterSimulation.close();
     
+    
+    
+
     
 }
 

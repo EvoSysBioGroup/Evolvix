@@ -87,7 +87,6 @@ namespace Evolvix {
                 double ChangesExceeding_Limit_1_vpar,
                 double ChangesExceeding_Limit_2_vpar,
                 bool RecordFlux_vpar,
-                double ReportingTime_Interval_vpar,
                 std::string Record_Amounts_When_Crossing_Times_vpar,
                 size_t TSR_ID_vpar,
                 TimeSeries_Amounts_Manager& TSM_rpar);    
@@ -341,7 +340,6 @@ namespace Evolvix {
             double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
             bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
             double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
-            double ReportingTime_Interval_vpar,
             std::string Record_Amounts_When_Crossing_Times_vpar,
             std::string Record_Times_When_Crossing_Amounts,
             size_t TSR_ID_vpar,
