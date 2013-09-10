@@ -42,7 +42,8 @@
 #ifndef SSA_SDM_Tests_Part_hpp
 #define SSA_SDM_Tests_Part_hpp
 
-#include "Evolvix_Headers/Evolvix.hpp"
+#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
+#include <Evolvix_Headers/Evolvix.hpp>
 
 namespace Evolvix {
 namespace Model_Analyzer {
@@ -60,7 +61,7 @@ namespace Model_Analyzer {
         ///  @brief     Nondefault constructor
         ///  @param     Part_ID parameter is used to set the Part's ID
         ///
-        Part(const Part_ID);
+        Part(const Evolvix::Part_ID);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Destructor
@@ -97,12 +98,12 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Part_ID of the part.
         ///
-        Part_ID Get_ID() const;
+        Evolvix::Part_ID Get_ID() const;
         
     private:
         double Amount; ///< The current amount of the Part
         double Previous_Amount; ///< Amount of the Part at the previous time step.
-        Part_ID ID; ///< The Part's unique ID
+        Evolvix::Part_ID ID; ///< The Part's unique ID
     };
 }}
 
