@@ -41,6 +41,10 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
+#ifdef _WIN32
+	#include "Windows.h"
+#endif
+
 namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::SSA_SDM::SSA_SDM() {
@@ -61,7 +65,7 @@ void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Int
         Dev_Random.read((char*)&Block, sizeof(int));
         RNG.Seed(Block);
     #elif _WIN32
-    
+		RNG.Seed((uint32_t)GetTickCount());
     #else
         RNG.Seed(0);
         ELOG(WARNING) << "Can't detect the OS, so the random number generator"
@@ -272,7 +276,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
     static double AbsErrUpperBound = 0;
     
     //evaluates to 2^-32 for a 32 bit random number generator
-    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max()) * CHAR_BIT);
+    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max BOOST_PREVENT_MACRO_SUBSTITUTION ()) * CHAR_BIT);
     
     //see "Errors in Summation" in
     //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
