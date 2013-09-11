@@ -42683,7 +42683,7 @@ Evolvix_Language_Definition_ANTLRParser::i_Simulate_Easy_Start()
             	                		}
             	                	}
             	                    break;
-            	                case EOF:
+            	                case  (ANTLR_UINT32)EOF:
             	                	{
             	                		{
             	                		    int LA305_3 = this->LA(2);
@@ -45145,7 +45145,7 @@ Evolvix_Language_Definition_ANTLRParser::d_InfoBlock()
             	                		alt339=1;
             	                	}
             	                    break;
-            	                case EOF:
+            	                case  (ANTLR_UINT32)EOF:
             	                case K_INFOTYPE:
             	                case K_INFOTYPE_QUEST_DOCU:
             	                case LINE_ENDING:

@@ -163,8 +163,9 @@ set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest
 
 # Example Quest files can go here
 set(EVOLVIX_EXAMPLE_QUEST_FILES
-    ${EVOLVIX_ROOT_DIR}/Examples/Models/e.txt
-    ${EVOLVIX_ROOT_DIR}/Examples/Models/FoxesRabbits.Evolvix.txt
+    ${EVOLVIX_ROOT_DIR}/Examples/Models_Demo/Default_IDE_Demo_Quest.Evolvix.txt
+    ${EVOLVIX_ROOT_DIR}/Examples/Models_Start_Here/1_Oxyglobin_HelloWorld.Evolvix.txt
+    ${EVOLVIX_ROOT_DIR}/Examples/Models_Start_Here/2_PredatorPrey_SimpleToy.Evolvix.txt
     CACHE INTERNAL ""
 )
 
