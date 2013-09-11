@@ -41,10 +41,6 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
-#ifdef _WIN32
-	#include "Windows.h"
-#endif
-
 namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::SSA_SDM::SSA_SDM() {
@@ -75,7 +71,8 @@ void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Int
                          "seed is defaulting to zero.";
     #endif
     
-    Time_Current = Interface_rpar.Get_EIR__Time__Simulation_Start();
+    Time_Offset = Interface_rpar.Get_EIR__Time__Simulation_Start();
+    Time_Epochs.push_back(0);
     Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
     Time_Stop += Interface_rpar.Get_EIR__Time__Simulation_Stop()*1.0e-6; //Time gets increased by a bit to include in TSM
     Initialize_Parts(Interface_rpar);
@@ -191,38 +188,76 @@ void EMA::SSA_SDM::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     TSM_rpar.Model_ref = this;
     
     if(Total_Propensity == 0) {
-        Time_Current = Time_Stop;
-        TSM_rpar.Report_Requested_Amounts(Time_Current);
+        Set_Current_Time(Time_Stop);
+        TSM_rpar.Report_Requested_Amounts(Get_Current_Time());
         ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;
     }
     
     while(true) {
         Step_Forward_In_Time();
-        if(Time_Current > Time_Stop) {
-            Time_Current = Time_Stop;
-            TSM_rpar.Report_Requested_Amounts(Time_Current);
+        if(Get_Current_Time() > Time_Stop) {
+            Set_Current_Time(Time_Stop);
+            TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
             break;
         }
         
         Action_ID Next_Action = Get_Next_Action();
         Actions[Next_Action].Execute();
         Update_Propensities(Next_Action);
-        TSM_rpar.Report_Requested_Amounts(Time_Current);
+        TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
         Actions[Next_Action].Update_Previous_Time_Step_Part_Amounts();
         
         if(Total_Propensity == 0) {
-            Time_Current = Time_Stop;
-            TSM_rpar.Report_Requested_Amounts(Time_Current);
+            Set_Current_Time(Time_Stop);
+            TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
             break;
         }
     }
 }
 
+void EMA::SSA_SDM::Set_Current_Time(const double Time_vpar) {
+    Time_Offset = Time_vpar;
+    Time_Epochs.clear();
+    Time_Epochs.push_back(0);
+}
+
+double EMA::SSA_SDM::Get_Current_Time() const {
+    double Current_Time = 0;
+    std::vector<double>::const_iterator Time_it = Time_Epochs.begin();
+    for(; Time_it != Time_Epochs.end(); ++Time_it) Current_Time += *Time_it;
+    Current_Time += Time_Offset;
+    
+    if(Current_Time > std::numeric_limits<double>::max()) {
+        throw ::Evolvix::Worker_Exception("Simulation time larger than a double");
+    }
+    return Current_Time;
+}
+
 void EMA::SSA_SDM::Step_Forward_In_Time() {
     boost::random::exponential_distribution<> Exp_Dist;
     Exp_Dist.param(Total_Propensity);
-    Time_Current += Exp_Dist(RNG);
+    Advance_Time(Exp_Dist(RNG));
+}
+
+void EMA::SSA_SDM::Advance_Time(const double Increment_vpar) {
+    const double POW_2_21 = pow(2,21);
+    
+    //if we need do not need to reset the offset
+    if(Time_Offset < POW_2_21 * Increment_vpar) {
+        Time_Offset += Increment_vpar;
+    } else { //need to reset the offset
+        assert(!Time_Epochs.empty());
+        
+        //if the last epoch is not too big
+        if(Time_Epochs.back() < POW_2_21 * Time_Offset) {
+            Time_Epochs.back() += Time_Offset;
+            Time_Offset = Increment_vpar;
+        } else { //the last epoch is too big
+            Time_Epochs.push_back(Time_Offset);
+            Time_Offset = Increment_vpar;
+        }
+    }
 }
 
 Evolvix::Action_ID EMA::SSA_SDM::Get_Next_Action() {
@@ -310,10 +345,6 @@ void EMA::SSA_SDM::Set_Random_Number_Generator(Random_Number_Generator& RNG_rpar
     RNG = RNG_rpar;
 }
 
-double EMA::SSA_SDM::Get_Time_Current() const {
-    return Time_Current;
-}
-
 double EMA::SSA_SDM::Get_Part_Amount(const Evolvix::Part_ID ID_vpar) const {
     return Parts[ID_vpar].Get_Amount();
 }
@@ -327,5 +358,5 @@ double EMA::SSA_SDM::Get_Interpolated_Amount(const Evolvix::Part_ID ID_vpar, con
 }
 
 double EMA::SSA_SDM::Get_Interpolated_Time(const Evolvix::Part_ID ID_vpar, const double Amount_vpar) const {
-    return Time_Current;
+    return Get_Current_Time();
 }

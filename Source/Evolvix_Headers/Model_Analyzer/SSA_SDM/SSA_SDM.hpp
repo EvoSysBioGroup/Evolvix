@@ -60,6 +60,10 @@
 #include <fstream>
 #include <limits>
 
+#ifdef _WIN32
+    #include "Windows.h"
+#endif
+
 namespace Evolvix {
 namespace Model_Analyzer {
     
@@ -101,11 +105,6 @@ namespace Model_Analyzer {
         void Set_Random_Number_Generator(Random_Number_Generator&);
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @return    Time_Current of the simulation.
-        ///
-        double Get_Time_Current() const;
-        
-        ////////////////////////////////////////////////////////////////////////////////
         ///  @param     Part_ID that determines which Part's Amount will be returned.
         ///  @return    The Part's current Amount.
         ///
@@ -137,7 +136,9 @@ namespace Model_Analyzer {
         
         double Total_Propensity; ///< The total propensity at the current time within the simulation.
         
-        double Time_Current; ///< Current time within the simulation.  Not wall clock time.
+        double Time_Offset; ///< Sum of the Time_Epochs and Time_Offset is the current simulation time.
+        
+        std::vector<double> Time_Epochs; ///< Sum of the Time_Epochs and Time_Offset is the current simulation time.
         
         double Time_Stop; ///< Time to end the simulation.  Not wall clock time.
         
@@ -150,10 +151,27 @@ namespace Model_Analyzer {
         boost::unordered_map<Action_ID, std::vector<Action*> > Propensity_Dependencies; ///< Use an Action ID to look up which propensities are dependent on the Action.
         
         ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief    Sets the current simulation time.
+        ///  @param    double that the current time will be set to.
+        ///
+        void Set_Current_Time(const double);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Current time in the simulation.
+        ///
+        double Get_Current_Time() const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     The time to the next Action is exponentially distributed, and the parameter is equal to the Total_Propensity.
         ///  @return    Time to the next Action.
         ///
         void Step_Forward_In_Time();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief    Advances the current simulation time.
+        ///  @param    double that the will be added to the current simulation time.
+        ///
+        void Advance_Time(const double);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     The next Action is chosen based on the Actions' propensities.
