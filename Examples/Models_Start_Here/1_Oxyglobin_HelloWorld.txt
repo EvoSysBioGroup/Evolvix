@@ -1,0 +1,34 @@
+// Hello World in Evolvix
+// The simplest possible Evolvix program
+// 
+// Any "//" is a comment that will be ignored by the Evolvix Parser which interprets this file.
+// You can add such comments almost anywhere to take notes etc.
+// 
+
+
+
+
+Evolvix Quest {  Question: "Time to O2 equilibrium?" }
+
+Action 1 Bind {
+   O2 + Hb ----[Rate = 2.5]----> Oxyhemoglobin
+}
+
+Action 2 Release {
+   Oxyhemoglobin  ----[Rate = 5.0 ]----> O2 + Hb
+} 
+
+Initial Amount of Oxyhemoglobin  = 300
+
+Simulate stochastically     until 0.1 ["min"]
+ //  Simulate deterministically   until 0.1 ["min"]
+
+
+
+
+
+// the following is not needed; but it makes the plots look a bit nicer.
+TimeSeries {
+    Report Part O2, Hb, Oxyhemoglobin
+    Report whenever values change by 2 [ Absolute Difference]
+}
