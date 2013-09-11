@@ -43,6 +43,8 @@
 #define Internal_Rep_Interface_Transformer_hpp
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix_Headers/Workers/Worker_Exception.hpp"
+
 #include <sstream>
 
 namespace Evolvix {

@@ -60,14 +60,14 @@ namespace Model_Analyzer {
         if(n_vpar < r_vpar) {
             Answer = 0;
         } else {
-            while(r_vpar != 1) {
+            while(r_vpar > 1) {
                 Answer *= n_vpar--/r_vpar--;
             }
         }
         Answer *= n_vpar;
         
         return Answer;
-    };
+    }
 }}
 
 #endif

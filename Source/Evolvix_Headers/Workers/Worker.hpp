@@ -107,10 +107,17 @@ int main(int argc, char* argv[]) {
     }
     Quest_Stream_AsParsed.close();
     
+    
+
     EIR::Interface_Transformer Quest_Transform ( Internal_Rep_ptr ) ;
     EIR::Interface_Output IntRep(Internal_Rep_ptr);
-    
+    try {
     Quest_Transform.Expand_Representation();
+        
+    } catch(const E::Worker_Exception& Ex_rpar) {
+        ELOG(ERROR) << Ex_rpar.what();
+    }
+   
     // std::cout << Internal_Rep_ptr->DebugString() ;
     
     // Write a debug EIR to file after transforming.
