@@ -10,15 +10,15 @@ REM Anything else, and you are on your own with regard to command line settings 
 SET USER_DEFINED_PDFVIEWER_PATH=
 
 REM Check for an input text Quest filename
-IF [%1]==[] ECHO No parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
-IF NOT EXIST "%1%" (
-    ECHO Quest filename "%1%" passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
+IF [%1%]==[] ECHO No parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
+IF NOT EXIST %1% (
+    ECHO Quest filename %1% passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
     EXIT /b
 )
 
 REM Check for an input Protobuf Quest filename
 IF [%2]==[] ECHO Not enough parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
-IF NOT EXIST "%2%" (
+IF NOT EXIST %2% (
     ECHO Processed Quest filename %2 passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
     EXIT /b
 )
@@ -109,8 +109,8 @@ REM Run Evolvix on the input file
 ECHO. && ECHO Running Evolvix Worker...
 
 REM Run the worker
-ECHO Run Worker: "%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME% >> Run_and_Plot.log
-"%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME%
+ECHO Run Worker: "%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> Run_and_Plot.log
+"%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME:"=%
 
 ECHO. && ECHO Evolvix Worker completed running successfully.
 

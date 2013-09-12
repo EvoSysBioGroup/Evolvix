@@ -218,15 +218,15 @@ int main(int argc, char* argv[]) {
 
 	std::stringstream run_cmd;
     
-    run_cmd << Application_File_Path.string();
+    run_cmd << "\"\"" << Application_File_Path.string();
 
 #ifndef _WIN32
-	run_cmd << "/scripts/Run_and_Plot.sh ";
+	run_cmd << "/scripts/Run_and_Plot.sh\" \"";
 #else
-	run_cmd << "\\scripts\\Run_and_Plot.bat ";
+	run_cmd << "\\scripts\\Run_and_Plot.bat\" \"";
 #endif
 
-	run_cmd << Quest_File_Path.string() << " " << Formatted_Protobuf_Filename.str();
+	run_cmd << Quest_File_Path.string() << "\" \"" << Formatted_Protobuf_Filename.str() << "\" ";
 
 	//std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
 
@@ -246,15 +246,18 @@ int main(int argc, char* argv[]) {
                     //  if condor, write submit code
                     //  if local, use std::system(xargs)
                     //  std::system(Test_Script_Path.c_str());
-                    run_cmd << " stochastic";
+                    run_cmd << "stochastic";
                     Simulation_Count++; // = Simulation_Count + num_sims_run
                     break;
                 case 1:
                     if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists(Current_Task_ID)){}//{throw exception}
-                    run_cmd << " deterministic";
+                    run_cmd << "deterministic";
                     Simulation_Count++; // = Simulation_Count + num_sims_run
                     break;
             }
+			run_cmd << "\"";
+
+			std::cout << run_cmd.str().c_str() << std::endl;
             std::system(run_cmd.str().c_str());
         }
     }
