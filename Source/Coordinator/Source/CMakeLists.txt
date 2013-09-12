@@ -58,7 +58,7 @@ include_directories (${EVOLVIX_BUILD_PARSER_DIR})
 set(Evolvix_Coordinator_Sources             ${EVOLVIX_SOURCE_COORDINATOR_DIR}/Main.cpp)
 
 set(Evolvix_Coordinator_Run_and_Plot        ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Run_and_Plot)
-set(Evolvix_Coordinator_Plotting_R_Script   ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/TS_RScript.R)
+set(Evolvix_Coordinator_Plotting_R_Script   ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Plot_Time_Series_Data.R)
 set(Evolvix_Coordinator_Source_Scripts
     ${Evolvix_Coordinator_Run_and_Plot}.sh
     ${Evolvix_Coordinator_Run_and_Plot}.bat

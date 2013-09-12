@@ -4,10 +4,9 @@
 cat("\n\n*****************\nR-plotting has started ... \n")
 #cat("\nSetting directories and Timestamp..\n")
 #set directories and Timestamp
-Directory <- paste(commandArgs(TRUE)[1], "Most_Recent", sep="/")
 
-PDF_Directory <- paste(Directory, "/", "PDFs", sep="")
-TS_Directory  <- paste(Directory, "/", "Raw_Time_Series", sep="")
+TS_Directory  <- commandArgs(TRUE)[1]
+PDF_Directory <- commandArgs(TRUE)[2]
 cat("    Gathering the Time Series files..\n")
 TS.InputFiles <- list.files(TS_Directory, pattern="^TS_.*\\.txt$", full=TRUE)
 NumFile <- length(TS.InputFiles)

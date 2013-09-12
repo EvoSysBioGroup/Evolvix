@@ -65,9 +65,7 @@ popd
 
 #run the R script to generate the PDFs
 echo -e "Plotting data produced by the worker\n"
-echo -e "Current dir:\n"
-pwd
-Rscript "${APPLICATION_DIR}/scripts/TS_RScript.R" ./Results
+Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs
 
 #make the archive folder
 mkdir -p "Results/Temporary"
