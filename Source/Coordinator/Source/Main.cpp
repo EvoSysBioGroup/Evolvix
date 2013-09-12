@@ -144,7 +144,7 @@ int main(int argc, char* argv[]) {
         Quest_File_Path = argv[1];
     }else{
 
-        Quest_File_Path = BFS::current_path() / "Quest.Evolvix.txt";
+        Quest_File_Path = BFS::current_path() / "Default_Quest.Evolvix.txt";
         default_file = true;
     }
 

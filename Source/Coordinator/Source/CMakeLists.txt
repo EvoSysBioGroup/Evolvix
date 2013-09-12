@@ -65,7 +65,7 @@ set(Evolvix_Coordinator_Source_Scripts
     ${Evolvix_Coordinator_Plotting_R_Script}
 )
 
-set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Models_Demo/Default_IDE_Demo_Quest.Evolvix.txt)
+set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Models/Demo/Default_Quest.Evolvix.txt)
 
 
 
@@ -76,7 +76,7 @@ set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Model
 
 # Demo Quest File
 # Build the output file path to use in the custom command OUTPUT option and the copy function
-set(temp_quest_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Quest.Evolvix.txt)
+set(temp_quest_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Default_Quest.Evolvix.txt)
 add_custom_command(
     OUTPUT ${temp_quest_output_file}
     COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Source_Demo_Quest} ${temp_quest_output_file}
