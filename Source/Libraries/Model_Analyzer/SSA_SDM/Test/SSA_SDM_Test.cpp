@@ -92,9 +92,7 @@ protected:
         EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
         std::ifstream Quest_Stream(Quest_Path_Stream.str().c_str(), std::ios::in | std::ios::binary);
         if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-            ELOG(ERROR)
-            << "Could not parse the Quest file "
-            << Quest_Path_Stream.str();
+            //ELOG(ERROR) << "Could not parse the Quest file " << Quest_Path_Stream.str();
             FAIL();
         }
         EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
