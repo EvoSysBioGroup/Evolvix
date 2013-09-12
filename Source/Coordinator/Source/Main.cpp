@@ -218,12 +218,11 @@ int main(int argc, char* argv[]) {
 
 	std::stringstream run_cmd;
     
-    run_cmd << "\"\"" << Application_File_Path.string();
 
-#ifndef _WIN32
-	run_cmd << "/scripts/Run_and_Plot.sh\" \"";
+#ifdef _WIN32
+    run_cmd << "\"\"" << Application_File_Path.string() << "\\scripts\\Run_and_Plot.bat\" \"";
 #else
-	run_cmd << "\\scripts\\Run_and_Plot.bat\" \"";
+    run_cmd << "\"" << Application_File_Path.string() << "/scripts/Run_and_Plot.sh\" \"";
 #endif
 
 	run_cmd << Quest_File_Path.string() << "\" \"" << Formatted_Protobuf_Filename.str() << "\" ";
@@ -255,9 +254,11 @@ int main(int argc, char* argv[]) {
                     Simulation_Count++; // = Simulation_Count + num_sims_run
                     break;
             }
+#ifdef _WIN32
 			run_cmd << "\"";
+#endif
 
-			std::cout << run_cmd.str().c_str() << std::endl;
+			//std::cout << run_cmd.str().c_str() << std::endl;
             std::system(run_cmd.str().c_str());
         }
     }

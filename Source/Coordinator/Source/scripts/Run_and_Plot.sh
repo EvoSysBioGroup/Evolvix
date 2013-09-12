@@ -15,7 +15,7 @@ echo -e "Run_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n\n" > Run_and_Pl
 WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
 
 # To run in local dir
-#WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
+#WORKER_PATH=${APPLICATION_DIR}/Workers
 
 echo -e "\n\n\n*****************\n" | tee -a Run_and_Plot.log
 
@@ -41,7 +41,7 @@ SIMULATION_TYPE=$3
 
 echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n" | tee -a Run_and_Plot.log
 mv ${QUEST_EPB_FILE_NAME} Results/Most_Recent/Quest/ >> Run_and_Plot.log
-cp ${QUEST_TXT_FILE_NAME} Results/Most_Recent/Quest/ >> Run_and_Plot.log
+cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> Run_and_Plot.log
 
 
 #change directory so the Evolvix time series data output goes into the right spot
@@ -58,7 +58,7 @@ fi
 
 # Call the worker
 echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> Run_and_Plot.log
-${WORKER_BIN} ../Quest/${QUEST_EPB_FILE_NAME} | tee -a Run_and_Plot.log
+"${WORKER_BIN}" ../Quest/${QUEST_EPB_FILE_NAME} | tee -a Run_and_Plot.log
 
 # Get back to the original directory
 popd >> Run_and_Plot.log
