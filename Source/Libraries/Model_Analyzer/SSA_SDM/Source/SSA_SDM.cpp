@@ -241,7 +241,9 @@ void EMA::SSA_SDM::Step_Forward_In_Time() {
 }
 
 void EMA::SSA_SDM::Advance_Time(const double Increment_vpar) {
+    //assumes that size of RNG's result type is 32 bits
     const double POW_2_21 = pow(2,21);
+    assert(sizeof(RNG.max() == 4));
     
     //if we need do not need to reset the offset
     if(Time_Offset < POW_2_21 * Increment_vpar) {
@@ -314,7 +316,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
     static double AbsErrUpperBound = 0;
     
     //evaluates to 2^-32 for a 32 bit random number generator
-    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max BOOST_PREVENT_MACRO_SUBSTITUTION ()) * CHAR_BIT);
+    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max()) * CHAR_BIT);
     
     //see "Errors in Summation" in
     //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
