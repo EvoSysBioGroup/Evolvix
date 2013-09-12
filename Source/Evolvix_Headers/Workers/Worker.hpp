@@ -71,6 +71,9 @@ int main(int argc, char* argv[]) {
     namespace BFS = boost::filesystem;
     namespace E = Evolvix;
     namespace EIR = Evolvix::Internal_Rep;
+
+    /// @todo Provide a way for ELOG to "tee" messages to screen
+    std::cout << "Evolvix Worker Version 0.1 is starting" << std::endl <<std::endl;
     
     ELOG(INFO) << "Starting the Worker.";
     
@@ -78,7 +81,7 @@ int main(int argc, char* argv[]) {
     assert(argc < 3);
     
     std::string Quest_Path;
-    argc == 2 ? Quest_Path = argv[1] : Quest_Path = "./e.epb";
+    argc == 2 ? Quest_Path = argv[1] : Quest_Path = "Default_Quest.Evolvix.epb";
     
     if(! BFS::exists(Quest_Path)) {
         ELOG(ERROR) << "Could not find Quest file at " << Quest_Path;

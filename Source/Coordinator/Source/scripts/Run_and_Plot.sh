@@ -17,21 +17,21 @@ WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
 # To run in local dir
 #WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
 
-echo -e "\n\n\n*****************\n"
+echo -e "\n\n\n*****************\n" | tee -a Run_and_Plot.log
 
-rm -rf "Results/Most_Recent/"
+rm -rf "Results/Most_Recent/" | tee -a Run_and_Plot.log
 
 #make most recent folders
-mkdir -p "Results/Most_Recent/Raw_Time_Series"
-mkdir -p "Results/Most_Recent/PDFs"
-mkdir -p "Results/Most_Recent/Quest"
+mkdir -p "Results/Most_Recent/Raw_Time_Series" | tee -a Run_and_Plot.log
+mkdir -p "Results/Most_Recent/PDFs" | tee -a Run_and_Plot.log
+mkdir -p "Results/Most_Recent/Quest" | tee -a Run_and_Plot.log
 
 #Get command line parameters
-[ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." && exit -1
-[[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
-[[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." && exit -1
+[ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." | tee -a Run_and_Plot.log && exit -1
+[[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a Run_and_Plot.log && exit -1
+[[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a Run_and_Plot.log && exit -1
 if [[ ! (($3 == "stochastic") || ($3 == "deterministic"))]]; then
-echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script."
+echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script." | tee -a Run_and_Plot.log
 exit -1
 fi
 
@@ -39,13 +39,13 @@ QUEST_TXT_FILE_NAME=$1
 QUEST_EPB_FILE_NAME=$2
 SIMULATION_TYPE=$3
 
-echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n"
-mv ${QUEST_EPB_FILE_NAME} Results/Most_Recent/Quest/
-cp ${QUEST_TXT_FILE_NAME} Results/Most_Recent/Quest/
+echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n" | tee -a Run_and_Plot.log
+mv ${QUEST_EPB_FILE_NAME} Results/Most_Recent/Quest/ >> Run_and_Plot.log
+cp ${QUEST_TXT_FILE_NAME} Results/Most_Recent/Quest/ >> Run_and_Plot.log
 
 
 #change directory so the Evolvix time series data output goes into the right spot
-pushd Results/Most_Recent/Raw_Time_Series
+pushd Results/Most_Recent/Raw_Time_Series >> Run_and_Plot.log
 
 
 # Set the appropriate binary to use
@@ -57,26 +57,26 @@ fi
 
 
 # Call the worker
-echo -e "Running Evolvix Worker:\n${WORKER_BIN}"
-${WORKER_BIN} ../Quest/${QUEST_EPB_FILE_NAME}
+echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> Run_and_Plot.log
+${WORKER_BIN} ../Quest/${QUEST_EPB_FILE_NAME} | tee -a Run_and_Plot.log
 
 # Get back to the original directory
-popd
+popd >> Run_and_Plot.log
 
 #run the R script to generate the PDFs
-echo -e "Plotting data produced by the worker\n"
-Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs
+echo -e "Plotting data produced by the worker\n" | tee -a Run_and_Plot.log
+Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs >> Run_and_Plot.log
 
 #make the archive folder
-mkdir -p "Results/Temporary"
+mkdir -p "Results/Temporary"  >> Run_and_Plot.log
 
 
 #create a copy the most recently generated data and place it in the Evolvix directory
-cp -r "Results/Most_Recent" "Results/Temporary/"
-mv "Results/Temporary/Most_Recent" "Results/Temporary/eData_${DATE_AND_TIME}"
+cp -r "Results/Most_Recent" "Results/Temporary/" | tee -a Run_and_Plot.log
+mv "Results/Temporary/Most_Recent" "Results/Temporary/eData_${DATE_AND_TIME}" | tee -a Run_and_Plot.log
 
 
-echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Temporary/eData_${DATE_AND_TIME}\n\n\n"
+echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Temporary/eData_${DATE_AND_TIME}\n\n\n" | tee -a Run_and_Plot.log
 
 # Open the overview PDF
 #
@@ -88,6 +88,6 @@ echo -e "*****************\n\nA copy of the new PDFs and raw time series data is
 # 
 # On MacOSX it is not necessary to specify the program, just use "open ..."
 # 
-open  "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf"
+open  "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a Run_and_Plot.log
 
 
