@@ -70,15 +70,15 @@ pwd
 Rscript "${APPLICATION_DIR}/scripts/TS_RScript.R" ./Results
 
 #make the archive folder
-mkdir -p "Results/Archive"
+mkdir -p "Results/Temporary"
 
 
 #create a copy the most recently generated data and place it in the Evolvix directory
-cp -r "Results/Most_Recent" "Results/Archive/"
-mv "Results/Archive/Most_Recent" "Results/Archive/eData_${DATE_AND_TIME}"
+cp -r "Results/Most_Recent" "Results/Temporary/"
+mv "Results/Temporary/Most_Recent" "Results/Temporary/eData_${DATE_AND_TIME}"
 
 
-echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Archive/eData_${DATE_AND_TIME}\n\n\n"
+echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Temporary/eData_${DATE_AND_TIME}\n\n\n"
 
 # Open the overview PDF
 #
@@ -90,6 +90,6 @@ echo -e "*****************\n\nA copy of the new PDFs and raw time series data is
 # 
 # On MacOSX it is not necessary to specify the program, just use "open ..."
 # 
-open  "Results/Most_Recent/PDFs/TS_Overview.pdf"
+open  "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf"
 
 

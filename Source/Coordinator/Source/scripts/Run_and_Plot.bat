@@ -172,7 +172,7 @@ IF DEFINED "%USER_DEFINED_PDFVIEWER_PATH%" (
 		ECHO. && ECHO PDF viewer found.
 		
 		REM http://partners.adobe.com/public/developer/en/acrobat/PDFOpenParameters.pdf
-		%ACROBAT_PATH% "%MOST_RECENT_PATH%\PDFs\TS_Overview.pdf"
+		%ACROBAT_PATH% "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\PDFs\TS_Overview.pdf"
 	)
 )
 
