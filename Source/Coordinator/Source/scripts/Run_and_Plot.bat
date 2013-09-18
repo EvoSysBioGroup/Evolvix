@@ -5,10 +5,6 @@ REM Set the R application dir path here, *excluding* the .../Rscript.exe filenam
 REM For example: UDRP=C:\Program Files\R\R-3.0.1\bin\x64
 SET USER_DEFINED_RSCRIPT_PATH=
 
-REM Set the PDF viewer of your choice here.  Will work with most recent versions of Adobe Acrobat Reader or Pro
-REM Anything else, and you are on your own with regard to command line settings and integration with this script.
-SET USER_DEFINED_PDFVIEWER_PATH=
-
 REM Check for an input text Quest filename
 IF [%1%]==[] ECHO No parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
 IF NOT EXIST %1% (
@@ -136,45 +132,7 @@ SET CURRENT_DATE_AND_TIME=%ts:~0,4%-%ts:~4,2%-%ts:~6,2%__%ts:~8,10%
 
 XCOPY "%MOST_RECENT_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%" /S /I /Q >> Run_and_Plot.log
 
-IF DEFINED "%USER_DEFINED_PDFVIEWER_PATH%" (
-	REM If you set USER_DEFINED_PDFVIEWER_PATH, then you are on your own with regard to setting flags or modifying this line as necessary
-	IF EXIST "%USER_DEFINED_PDFVIEWER_PATH%"  "%USER_DEFINED_PDFVIEWER_PATH%" "%MOST_RECENT_PATH%\PDFs\TS_Overview.pdf"
-	ELSE (
-		ECHO. && ECHO. && ECHO.
-		ECHO *** Unable to find user defined PDF viewer: "%USER_DEFINED_PDFVIEWER_PATH%". *** Exiting.
-		ECHO. && ECHO. && ECHO.
-		EXIT /b
-	)
-) ELSE (
-	ECHO. && ECHO Looking for a PDF viewer.
-
-	REM Look for the Acrobat.exe or AcroRD32.exe executables to open the summary pdf
-	REM This could also be done via the registry
-	REM HKLM\Software\Microsoft\Windows\CurrentVersion\App Paths\Acrobat.EXE\Path
-
-	IF EXIST "C:\Program Files\Adobe\Acrobat*" FOR /F "delims=" %%d IN ('DIR /B ^"C:\Program Files\Adobe\Acrobat*^"') DO SET ACROBAT_PATH="C:\Program Files\Adobe\%%d\Acrobat\Acrobat.exe"
-
-	IF NOT DEFINED ACROBAT_PATH (
-		IF EXIST "C:\Program Files (x86)\Adobe\Acrobat*" FOR /F "delims=" %%d IN ('DIR /B ^"C:\Program Files ^(x86^)\Adobe\Acrobat*^"') DO SET ACROBAT_PATH="C:\Program Files (x86)\Adobe\%%d\Acrobat\Acrobat.exe"
-	)
-
-	IF NOT DEFINED ACROBAT_PATH (
-		IF EXIST "C:\Program Files (x86)\Adobe\Reader*" FOR /F "delims=" %%d IN ('DIR /B ^"C:\Program Files ^(x86^)\Adobe\Reader*^"') DO SET ACROBAT_PATH="C:\Program Files (x86)\Adobe\%%d\Reader\AcroRD32.exe"
-	)
-
-	IF NOT DEFINED ACROBAT_PATH (
-		ECHO. && ECHO. && ECHO.
-		ECHO *** Unable to find the Adobe Acrobat or Reader directories ***.
-		ECHO. && ECHO You can find the final PDFs here:
-		ECHO "%MOST_RECENT_PATH%\PDFs\"
-		ECHO. && ECHO. && ECHO.
-	) ELSE (
-		ECHO. && ECHO PDF viewer found.
-		
-		REM http://partners.adobe.com/public/developer/en/acrobat/PDFOpenParameters.pdf
-		%ACROBAT_PATH% "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\PDFs\TS_Overview.pdf"
-	)
-)
+START "Opening PDF" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\PDFs\TS_Overview.pdf"
 
 ECHO. && ECHO Running and plotting of %QUEST_EPB_FILE_NAME% is complete. && ECHO. && ECHO.
 
