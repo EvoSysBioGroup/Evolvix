@@ -73,10 +73,10 @@ REM Get's the path of the batch file, not the current working directory
 SET COORD_ROOT_PATH=%~dp0..
 
 REM For using the worker in the standard development path
-SET WORKER_PATH=%COORD_ROOT_PATH%\..\..\Workers\Debug
+SET WORKER_RELATIVE_BUILD_PATH=%COORD_ROOT_PATH%\..\..\Workers\Debug
 
 REM For using the workers in a local dir, like for a user install
-REM SET WORKER_PATH=%COORD_ROOT_PATH%\Workers
+SET WORKER_LOCAL_PATH=%COORD_ROOT_PATH%\Workers
 
 SET MOST_RECENT_PATH=Results\Most_Recent
 SET TEMP_RESULT_PATH=Results\Temporary
@@ -104,9 +104,27 @@ PUSHD "%MOST_RECENT_PATH%\Raw_Time_Series"
 REM Run Evolvix on the input file
 ECHO. && ECHO Running Evolvix Worker...
 
-REM Run the worker
-ECHO Run Worker: "%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> Run_and_Plot.log
-"%WORKER_PATH%\%WORKER_EXECUTABLE%" ..\Quest\%QUEST_EPB_FILE_NAME:"=%
+REM Test for the binary file in the two usual locations.  Prefer the local directory.
+IF EXIST "%WORKER_LOCAL_PATH%\%WORKER_EXECUTABLE%" (
+	SET WORKER_FULL_PATH=%WORKER_LOCAL_PATH%\%WORKER_EXECUTABLE%
+) ELSE (
+	IF EXIST "%WORKER_RELATIVE_BUILD_PATH%\%WORKER_EXECUTABLE%" (
+		SET WORKER_FULL_PATH=%WORKER_RELATIVE_BUILD_PATH%\%WORKER_EXECUTABLE%
+	) ELSE (
+		ECHO. && ECHO. && ECHO.
+		ECHO *******************************************************************
+		ECHO *******************************************************************
+		ECHO *** Unable to find the %WORKER_EXECUTABLE% worker executable. ***
+		ECHO *******************************************************************
+		ECHO *******************************************************************
+		ECHO. && ECHO. && ECHO. && ECHO Exiting.
+		ECHO. && ECHO. && ECHO.
+		EXIT /b
+	)
+)
+
+ECHO Run Worker: "%WORKER_FULL_PATH%" ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> Run_and_Plot.log
+"%WORKER_FULL_PATH%" ..\Quest\%QUEST_EPB_FILE_NAME:"=%
 
 ECHO. && ECHO Evolvix Worker completed running successfully.
 
