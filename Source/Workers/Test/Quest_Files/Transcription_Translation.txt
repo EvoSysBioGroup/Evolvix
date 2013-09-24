@@ -1,0 +1,23 @@
+Evolvix Quest Transcription_Translation  {  Question :  "Is CFD working?" }
+
+Action Transcription {
+     1.0 Gene ----[Rate = 2]----> 1.0 Gene + 1.0 mRNA
+}
+
+Action Translation {
+     1.0 mRNA ----[Rate = 10]----> 1.0 mRNA + 1.0 Protein
+}
+
+Action mRNA_Degradation {
+     1.0 mRNA ----[Rate = 0.25]----> 0.0 mRNA
+}
+
+Action Protein_Degradation {
+     1.0 Protein ----[Rate = 1.0]----> 0.0 Protein
+}
+
+Initial Amount of Gene    = 1
+Initial Amount of mRNA    = 0
+Initial Amount of Protein = 0
+
+Simulate  stochastically 

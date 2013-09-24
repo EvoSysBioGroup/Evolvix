@@ -142,6 +142,12 @@ if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
         
         add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
             "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
+            
+        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
+            "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
+            
+        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Test"
+            "${EVOLVIX_BUILD_LIB_DIR}/Tool/Test")
         
         add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
             "${EVOLVIX_BUILD_WORKERS_DIR}/Test")

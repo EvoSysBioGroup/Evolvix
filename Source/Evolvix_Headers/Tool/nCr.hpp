@@ -1,5 +1,5 @@
 /// 
-///  @file  Translate_Memo_ID.hpp
+///  @file  nCr.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 8/22/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 6/27/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -32,32 +32,42 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     Defines some functions necessary for calculating propensities.
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Evolvix_Translate_Memo_ID_hpp
-#define Evolvix_Translate_Memo_ID_hpp
+#ifndef nCr_hpp
+#define nCr_hpp
 
-#include <Evolvix_Headers/Types.hpp>
-#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
-#include <vector>
-#include <sstream>
-#include <algorithm>
+#include <cassert>
+
+#ifndef _WIN32
+#pragma GCC diagnostic ignored "-Wunused"
+#endif
 
 namespace Evolvix {
 namespace Model_Analyzer {
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Translates a Memo_ID into a Part_ID.
-    ///  @param     std::string is the Memo_ID to be translated
-    ///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
-    ///  @return    Part_ID contains the Part_ID corresponding to the Memo_ID.
-    ///
-    Evolvix::Part_ID Translate_Memo_ID(const std::string& Memo_ID_rpar,
-                                       const std::vector<std::string>& Memo_IDs_rpar);
+
+    static double nCr(double n_vpar, double r_vpar) {
+        assert(r_vpar > 0);
+        assert(n_vpar >= 0);
+        
+        double Answer = 1;
+        
+        if(n_vpar < r_vpar) {
+            Answer = 0;
+        } else {
+            while(r_vpar > 1) {
+                Answer *= n_vpar--/r_vpar--;
+            }
+        }
+        Answer *= n_vpar;
+        
+        return Answer;
+    }
 }}
 
 #endif

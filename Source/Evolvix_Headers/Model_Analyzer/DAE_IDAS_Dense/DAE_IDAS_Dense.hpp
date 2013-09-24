@@ -48,7 +48,7 @@
 #include <algorithm> 
 #include <stdio.h>
 #include "muParser/muParser.h"
-#include "Evolvix_Headers/Model_Analyzer/nCr.hpp"
+#include "Evolvix_Headers/Tool/nCr.hpp"
 
 #define Data_container(v,i)    NV_Ith_S(v,i)
 

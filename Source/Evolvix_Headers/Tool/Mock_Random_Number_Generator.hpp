@@ -1,5 +1,5 @@
 /// 
-///  @file  Random_Number_Generator_Tests.cpp
+///  @file  Mock_Random_Number_Generator.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 6/20/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 9/24/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -32,35 +32,37 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      none
-///  @bug       none
+///  @todo      <#ToDo_here#>
+///  @bug       <#ToDo_here#>
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     none
-///  @details   none
+///  @brief     <#ToDo_brief_description#>
+///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "gtest/gtest.h"
-#include "boost/random/uniform_real_distribution.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
+#ifndef Evolvix_Mock_Random_Number_Generator_hpp
+#define Evolvix_Mock_Random_Number_Generator_hpp
 
-namespace EMA = Evolvix::Model_Analyzer;
+#include <Evolvix_Headers/Tool/Random_Number_Generator.hpp>
+#include <gmock/gmock.h>
 
-TEST(RandomNumberGenerator, DefaultConstructor) {
-    boost::random::uniform_real_distribution<> U01;
-    EMA::Random_Number_Generator RNG_1;
-    EMA::Random_Number_Generator RNG_2;
-    for(size_t i = 0; i < 10; ++i) {
-        EXPECT_EQ(U01(RNG_1), U01(RNG_2));
-    }
+namespace Evolvix {
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief   Mock of the Random_Number_Generator
+    ///  @details Use this class to generate a simple sequence of (nonrandom) numbers.
+    ///  @sa      Random_Number_Generator
+    ////////////////////////////////////////////////////////////////////////////////
+    class Mock_Random_Number_Generator : public Random_Number_Generator {
+    public:
+        MOCK_METHOD0(Get_RN, result_type());
+        
+        virtual result_type operator()() {
+            return Get_RN();
+        }
+        
+        MOCK_METHOD0(min BOOST_PREVENT_MACRO_SUBSTITUTION, result_type());
+        MOCK_METHOD0(max BOOST_PREVENT_MACRO_SUBSTITUTION, result_type());
+        
+    };
 }
 
-TEST(RandomNumberGenerator, DifferentSeeds) {
-    boost::random::uniform_real_distribution<> U01;
-    EMA::Random_Number_Generator RNG_1;
-    EMA::Random_Number_Generator RNG_2;
-    RNG_1.Seed(0);
-    RNG_2.Seed(1);
-    for(size_t i = 0; i < 10; ++i) {
-        EXPECT_NE(U01(RNG_1), U01(RNG_2));
-    }
-}
+#endif

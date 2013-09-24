@@ -136,6 +136,7 @@ set(EVOLVIX_BUILD_LOGGER_DIR  ${EVOLVIX_BUILD_DIR}/Logger            CACHE INTER
 
 #Model analyzers
 set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM            CACHE INTERNAL "")
+set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD            CACHE INTERNAL "")
 
 #########
 #########

@@ -43,15 +43,12 @@
 
 namespace EMA = ::Evolvix::Model_Analyzer;
 
-EMA::SSA_SDM::SSA_SDM() {
-    RNG = Random_Number_Generator();
-}
+EMA::SSA_SDM::SSA_SDM() {}
 
 EMA::SSA_SDM::~SSA_SDM() {}
 
 void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    /// \todo Set the RNG from outside the SSA_SDM simulator
-    RNG = Random_Number_Generator();
+    /// \todo create the RNG from outside the SSA_SDM simulator
     
     #if defined(__linux__) || defined(__APPLE__)
         std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
@@ -304,7 +301,11 @@ void EMA::SSA_SDM::Update_Propensities(const Evolvix::Action_ID ID_vpar) {
     
     //make sure there's at least one nonzero propensity
     if(Propensity_Went_To_Zero) {
-        std::vector<Action>::const_iterator it = std::find_if(Actions.begin(), Actions.end(), boost::bind(&Action::Get_Propensity, _1) > 0);
+        std::vector<Action>::const_iterator it =
+            std::find_if(Actions.begin(),
+                         Actions.end(),
+                         boost::bind(&Action::Get_Propensity, _1) > 0);
+        
         if(it == Actions.end()) Total_Propensity = 0;
     }
 }

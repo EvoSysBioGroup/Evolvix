@@ -1,5 +1,5 @@
 /// 
-///  @file  nCr.hpp
+///  @file  Random_Number_Generator_Tests.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 6/27/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 6/20/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -35,39 +35,32 @@
 ///  @todo      none
 ///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     Defines some functions necessary for calculating propensities.
+///  @brief     none
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Worker_Tests_nCr_hpp
-#define Worker_Tests_nCr_hpp
+#include "gtest/gtest.h"
+#include "boost/random/uniform_real_distribution.hpp"
+#include "Evolvix_Headers/Tool/Random_Number_Generator.hpp"
 
-#include <cassert>
+namespace E = ::Evolvix;
 
-#ifndef _WIN32
-#pragma GCC diagnostic ignored "-Wunused"
-#endif
-
-namespace Evolvix {
-namespace Model_Analyzer {
-
-    static double nCr(double n_vpar, double r_vpar) {
-        assert(r_vpar > 0);
-        assert(n_vpar >= 0);
-        
-        double Answer = 1;
-        
-        if(n_vpar < r_vpar) {
-            Answer = 0;
-        } else {
-            while(r_vpar > 1) {
-                Answer *= n_vpar--/r_vpar--;
-            }
-        }
-        Answer *= n_vpar;
-        
-        return Answer;
+TEST(RandomNumberGenerator, DefaultConstructor) {
+    boost::random::uniform_real_distribution<> U01;
+    E::Random_Number_Generator RNG_1;
+    E::Random_Number_Generator RNG_2;
+    for(size_t i = 0; i < 10; ++i) {
+        EXPECT_EQ(U01(RNG_1), U01(RNG_2));
     }
-}}
+}
 
-#endif
+TEST(RandomNumberGenerator, DifferentSeeds) {
+    boost::random::uniform_real_distribution<> U01;
+    E::Random_Number_Generator RNG_1;
+    E::Random_Number_Generator RNG_2;
+    RNG_1.Seed(0);
+    RNG_2.Seed(1);
+    for(size_t i = 0; i < 10; ++i) {
+        EXPECT_NE(U01(RNG_1), U01(RNG_2));
+    }
+}

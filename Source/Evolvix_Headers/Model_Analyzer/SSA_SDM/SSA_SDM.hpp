@@ -39,13 +39,13 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef SSA_SDM_Test_SDM_Simulator_hpp
-#define SSA_SDM_Test_SDM_Simulator_hpp
+#ifndef SSA_SDM_hpp
+#define SSA_SDM_hpp
 
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp"
+#include "Evolvix_Headers/Tool/Random_Number_Generator.hpp"
 #include "Evolvix_Headers/Workers/Worker_Exception.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Logger.hpp"
@@ -70,7 +70,8 @@ namespace Model_Analyzer {
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Produces a stochastic time series of a system of Parts and Actions.
-    ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al., Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
+    ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al.,
+    ///           Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
     ////////////////////////////////////////////////////////////////////////////////
     class SSA_SDM : public Model_Analyzer {
     public:
@@ -103,7 +104,7 @@ namespace Model_Analyzer {
         ///  @details   When the generator is used by the simulator, the state of the generator changes.
         ///  @param     Random_Number_Generator to be used by the stochatic simulation algorithm.
         ///
-        void Set_Random_Number_Generator(Random_Number_Generator&);
+        void Set_Random_Number_Generator(::Evolvix::Random_Number_Generator&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @param     Part_ID that determines which Part's Amount will be returned.
@@ -133,7 +134,7 @@ namespace Model_Analyzer {
         virtual double Get_Interpolated_Time(const Part_ID, const double) const;
         
     private:
-        Random_Number_Generator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
+        ::Evolvix::Random_Number_Generator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
         
         double Total_Propensity; ///< The total propensity at the current time within the simulation.
         
@@ -149,7 +150,7 @@ namespace Model_Analyzer {
         
         std::vector<Part> Parts; ///< Stores all of the Parts in the model.
         
-        boost::unordered_map<Action_ID, std::vector<Action*> > Propensity_Dependencies; ///< Use an Action ID to look up which propensities are dependent on the Action.
+        boost::unordered_map<Action_ID, std::vector<Action*>> Propensity_Dependencies; ///< Use an Action ID to look up which propensities are dependent on the Action.
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief    Sets the current simulation time.

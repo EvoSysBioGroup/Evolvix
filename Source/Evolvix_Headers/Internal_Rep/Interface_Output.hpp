@@ -208,9 +208,11 @@ namespace Evolvix {
             const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
                 return Internal_Rep_ptr; 
             }
+            
+            const Protobuf::Quest* Internal_Rep_ptr;
 
         private:
-            const Protobuf::Quest* Internal_Rep_ptr;
+            
             Evolvix::Task_ID Current_Task;
             Evolvix::Simulation_ID Current_Simulation;
         };

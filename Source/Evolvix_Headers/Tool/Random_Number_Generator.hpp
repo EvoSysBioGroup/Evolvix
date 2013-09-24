@@ -39,13 +39,12 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef SSA_SDM_Tests_Random_Number_Generator_hpp
-#define SSA_SDM_Tests_Random_Number_Generator_hpp
+#ifndef Random_Number_Generator_hpp
+#define Random_Number_Generator_hpp
 
 #include "boost/random/mersenne_twister.hpp"
 
 namespace Evolvix {
-namespace Model_Analyzer {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Can be used to generate pseudorandom numbers.  Use in conjunction with a boost random variable distribution, such as boost::random::uniform_real_distribution.
     ///  @details Wraps a pseudorandom number generator; for example, boost::random::mt19937.
@@ -79,16 +78,16 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Returns the smallest possible pseudorandom number, which is defined by the underlying generator.
         ///
-        result_type min() BOOST_PREVENT_MACRO_SUBSTITUTION;
+        virtual result_type min() BOOST_PREVENT_MACRO_SUBSTITUTION;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Returns the largest possible pseudorandom number, which is defined by the underlying generator.
         ///
-        result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION;
+        virtual result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION;
         
     private:
         boost::random::mt19937 MT_Gen; ///< The generator wrapped by this Random_Number_Generator class.
     };
-}}
+}
 
 #endif
