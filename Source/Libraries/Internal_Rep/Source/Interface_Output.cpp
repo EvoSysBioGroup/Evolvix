@@ -210,13 +210,20 @@ double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Time_Stop (Evol
     
 }
 
-std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times (Evolvix::TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().record_value_when_crossing_times();
+std::vector<double> EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times(Evolvix::TimeSeries_ID ID_vpar) const{
+    std::vector<double> Record_Amounts_When_Crossing_Times;
+    for(int i = 0; i < Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().record_value_when_crossing_times_size(); i++) {
+        Record_Amounts_When_Crossing_Times.push_back(Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().record_value_when_crossing_times(i));
+    }
+    return Record_Amounts_When_Crossing_Times;
     
 }
-std::string EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts (Evolvix::TimeSeries_ID ID_vpar) const{
-    return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().record_time_when_crossing_amounts();
-    
+std::vector<double> EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Evolvix::TimeSeries_ID ID_vpar) const{
+    std::vector<double> Record_Times_When_Crossing_Amounts;
+    for(int i = 0; i < Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().record_time_when_crossing_amounts_size(); i++) {
+        Record_Times_When_Crossing_Amounts.push_back(Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().record_time_when_crossing_amounts(i));
+    }
+    return Record_Times_When_Crossing_Amounts;
 }
 double EIR::Interface_Output::Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value (Evolvix::TimeSeries_ID ID_vpar) const{
     return Internal_Rep_ptr->timeseries((int)ID_vpar).specific().does().amount_details().lowerlimit();

@@ -87,7 +87,7 @@ namespace Evolvix {
                 double ChangesExceeding_Limit_1_vpar,
                 double ChangesExceeding_Limit_2_vpar,
                 bool RecordFlux_vpar,
-                std::string Record_Amounts_When_Crossing_Times_vpar,
+                std::vector<double> Record_Amounts_When_Crossing_Times_vpar,
                 size_t TSR_ID_vpar,
                 TimeSeries_Amounts_Manager& TSM_rpar);    
         /**
@@ -142,6 +142,7 @@ namespace Evolvix {
          */
         const int Get_TSC_Min_Time_type() const { return TSC_Min_Time.first ;}
         
+        const bool Get_TSC_FixedAmount() const { return FixedAmount; }
         /** 
          @details If IntervalTime is true, then this method updates every step the IntervalTime by pushing a std::pair Interval_time to the TimePriority
          @sa TimeSeries_NoLimits_Reporter::Interval_time
@@ -340,8 +341,8 @@ namespace Evolvix {
             double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
             bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
             double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
-            std::string Record_Amounts_When_Crossing_Times_vpar,
-            std::string Record_Times_When_Crossing_Amounts,
+            std::vector<double> Record_Amounts_When_Crossing_Times_vpar,
+            std::vector<double> Record_Times_When_Crossing_Amounts,
             size_t TSR_ID_vpar,
             TimeSeries_Amounts_Manager& TSM_rpar);
         
