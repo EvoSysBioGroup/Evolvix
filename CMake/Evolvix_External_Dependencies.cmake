@@ -120,7 +120,7 @@ function(Set_Up_External_Project_boost)
             set(boost_BOOTSTRAP_COMMAND "${EVOLVIX_SOURCE_BOOST_DIR}/bootstrap.sh" )
                 
             #TODO add logic for switching between debug and release
-            set(boost_B2 ./b2 toolset=clang cxxflags=-std=c++11\ -stdlib=libc++ linkflags=-stdlib=libc++)
+            set(boost_B2 ./b2 toolset=clang cxxflags=-arch\ x86_64\ -fvisibility=hidden\ -fvisibility-inlines-hidden\ -ftemplate-depth=256\ -std=c++11\ -stdlib=libc++ linkflags=-stdlib=libc++)
             
         else()
             message(FATAL "Edit this line for your compiler, so that boost's b2 executable uses the proper C++11 library")
@@ -151,7 +151,7 @@ function(Set_Up_External_Project_boost)
 				variant=debug
 				--build-dir=${EVOLVIX_BUILD_DEPS_DIR}/boost
 			)
-    
+    			
     		ExternalProject_Add(boost
     			SOURCE_DIR ${EVOLVIX_SOURCE_BOOST_DIR}
     			CONFIGURE_COMMAND ${boost_BOOTSTRAP_COMMAND}
