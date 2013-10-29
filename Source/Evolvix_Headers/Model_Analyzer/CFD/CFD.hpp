@@ -122,6 +122,8 @@ namespace Model_Analyzer {
                                           const std::vector<std::string>&
                                           Memo_IDs_rpar);
         
+        void Print_Propensity_Functions() const;
+        
         virtual double Get_Part_Amount(const Part_ID) const;
         
         ////////////////////////////////////////////////////////////////////////////////

@@ -75,7 +75,7 @@ namespace Evolvix {
                 > Matrix_Pair_t;
         typedef std::shared_ptr<::Evolvix::Random_Number_Generator> RNG_t;
         
-        boost::numeric::ublas::matrix<double> Experimental_Data;
+        //boost::numeric::ublas::matrix<double> Experimental_Data;
         
         boost::numeric::ublas::matrix<double> Deriv_Means;
         
@@ -103,7 +103,7 @@ namespace Evolvix {
         
         void Load_Info_For_CFD();
         
-        void Load_Experimental_Data(::Evolvix::Part_ID Max_ID_vpar);
+        //void Load_Experimental_Data(::Evolvix::Part_ID Max_ID_vpar);
         
         void Run_CFD(const ::Evolvix::Internal_Rep::Interface_Output&
                      IntRep_rpar);
@@ -121,10 +121,15 @@ namespace Evolvix {
         void Set_Propensity_Functions(const ::Evolvix::Internal_Rep::Interface_Output& IntRep_rpar,
                                       ::Evolvix::Model_Analyzer::CFD& CFD_rpar);
         
-        String_Pair_t Get_Propensity_Function(::Evolvix::Action_ID ID_vpar,
-                                              double Param_Value_vpar,
-                                              const ::Evolvix::Internal_Rep::Interface_Output&
-                                                IntRep_rpar);
+        String_Pair_t Get_Propensity_Function_Perturbed(::Evolvix::Action_ID ID_vpar,
+                                                            double Param_Value_vpar,
+                                                            const ::Evolvix::Internal_Rep::Interface_Output&
+                                                            IntRep_rpar);
+        
+        std::string Get_Propensity_Function_Not_Perturbed(::Evolvix::Action_ID ID_vpar,
+                                                          double Param_Value_vpar,
+                                                          const ::Evolvix::Internal_Rep::Interface_Output&
+                                                            IntRep_rpar);
         
         void Calculate_Deriv_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
                                                     IntRep_rpar,

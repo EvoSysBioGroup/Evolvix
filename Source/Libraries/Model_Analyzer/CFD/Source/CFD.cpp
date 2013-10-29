@@ -175,6 +175,18 @@ void EMA::CFD::Set_All_Propensity_Functions(const std::vector<
     }
 }
 
+void EMA::CFD::Print_Propensity_Functions() const {
+    for(const auto Action : Actions) {
+        std::cout << "ID: " << Action.Get_ID()
+                  << std::endl
+                  << Action.Get_Propensity_Functions().first.GetExpr()
+                  << std::endl
+                  << Action.Get_Propensity_Functions().second.GetExpr()
+                  << std::endl << std::endl;
+    }
+    std::cout << "**************" << std::endl << std::endl;
+}
+
 void EMA::CFD::Set_Propensity_Functions(const E::Action_ID ID_vpar,
                                         const std::pair<std::string, std::string>&
                                             Propensity_Functions_rpar,

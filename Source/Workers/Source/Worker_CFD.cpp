@@ -47,7 +47,7 @@ namespace EMA = ::Evolvix::Model_Analyzer;
 namespace ublas = boost::numeric::ublas;
 
 E::Worker_CFD::Worker_CFD()
-: Rel_Eps(0.1),
+: Rel_Eps(0.02),
   RNG_ptr(Create_RNG()) {}
 
 std::shared_ptr<E::Random_Number_Generator> E::Worker_CFD::Create_RNG() const {
@@ -73,7 +73,7 @@ void E::Worker::Start(const EIR::Interface_Output& IntRep_rpar) {
 void E::Worker_CFD::Start(const EIR::Interface_Output& IntRep_rpar) {
     ELOG(INFO) << "Starting the CFD Worker.";
     Load_Info_For_CFD();
-    Load_Experimental_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal());
+    //Load_Experimental_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal());
 
     Run_CFD(IntRep_rpar);
     
@@ -130,6 +130,7 @@ void E::Worker_CFD::Load_Info_For_CFD() {
     }
 }
 
+/*
 void E::Worker_CFD::Load_Experimental_Data(E::Part_ID Max_ID_vpar) {
     std::ifstream Data_File("Data.txt");
     if(! Data_File.is_open()) {
@@ -152,7 +153,7 @@ void E::Worker_CFD::Load_Experimental_Data(E::Part_ID Max_ID_vpar) {
         }
         ++ID_Index;
     }
-}
+}*/
 
 void E::Worker_CFD::Run_CFD(const EIR::Interface_Output& IntRep_rpar) {
     CFD_Simulator.Initialize(IntRep_rpar);
@@ -173,7 +174,7 @@ void E::Worker_CFD::Run_CFD(const EIR::Interface_Output& IntRep_rpar) {
                 << Current_Vals_Unknown_Parameters.size() << std::endl;
     
     Means_File  << IntRep_rpar.Get_EIR__Part__ID_Maximal() << ", "
-                << Times_To_Record.size() << ", ";
+                << Times_To_Record.size() << ", " << std::endl;
     
     auto Time_it = Times_To_Record.begin();
     for(; Time_it != Times_To_Record.end() - 1; ++Time_it) {
@@ -223,92 +224,6 @@ void E::Worker_CFD::Calculate_Derivs(const ::Evolvix::Internal_Rep::Interface_Ou
     }
 }
 
-void E::Worker_CFD::Calculate_Deriv_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
-                                                            IntRep_rpar,
-                                                         double Abs_Eps) {
-    ublas::matrix<double> Squared_Diffs =
-        ublas::zero_matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
-                                   Times_To_Record.size());
-    
-    double Std_Error_Max = std::numeric_limits<double>::infinity();
-    double Min_Runs = 10;
-    double Total_Runs = 0;
-    
-    while(Std_Error_Max > Std_Error_Target || Total_Runs < Min_Runs) {
-        ublas::matrix<double> Current_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
-                                           Times_To_Record.size());
-        CFD_Simulator.Reset(IntRep_rpar);
-        
-        size_t Time_Point_Index = 0;
-        for(auto Time_Point : Times_To_Record) {
-            while(true) {
-                if(CFD_Simulator.Get_Time_Of_Next_Event() > Time_Point) {
-                    for(size_t i = 0; i < Current_Data.size1(); ++i) {
-                        std::pair<double, double> Amounts;
-                        Amounts = CFD_Simulator.Get_Part_Amounts(i);
-                        //Current_Data(i, Time_Point_Index) =
-                        //(Amounts.first - Amounts.second) / Abs_Eps;
-                        
-                        Current_Data(i, Time_Point_Index) =
-                            (
-                             (Amounts.first - Experimental_Data(i, Time_Point_Index)) *
-                             (Amounts.first - Experimental_Data(i, Time_Point_Index)) -
-                             
-                             (Amounts.second - Experimental_Data(i, Time_Point_Index)) *
-                             (Amounts.second - Experimental_Data(i, Time_Point_Index))
-                            )
-                            / Abs_Eps;
-                        
-//                        Current_Data(i, Time_Point_Index) =
-//                            (Amounts.first - Experimental_Data(i, Time_Point_Index) -
-//                             Amounts.second - Experimental_Data(i, Time_Point_Index)) / Abs_Eps;
-                    }
-                    //std::cout << "Current data: " << Current_Data << std::endl;
-                    ++Time_Point_Index;
-                    break; //go to next time point
-                } else {
-                    CFD_Simulator.Step_Forward_In_Time();
-                }
-            }
-        }
-        //check if std dev of differences is less than target std dev for all times
-        ++Total_Runs;
-        //recalculate Deriv_Means and Deriv_Std_Errors
-        Std_Error_Max = 0;
-        
-        //std::cout << Current_Data << std::endl;
-        //std::cout << Deriv_Means << std::endl;
-        //std::cout << Deriv_Std_Errors << std::endl << std::endl;
-        
-        for(size_t i = 0; i < Current_Data.size1(); ++i) {
-            for(size_t j = 0; j < Current_Data.size2(); ++j) {
-                double Temp1 = Current_Data(i,j) - Deriv_Means(i,j);
-                
-                Deriv_Means(i,j) = Deriv_Means(i,j) + (Current_Data(i,j)
-                                                       - Deriv_Means(i,j)) / Total_Runs;
-                
-                double Temp2 = Current_Data(i,j) - Deriv_Means(i,j);
-                
-                Squared_Diffs(i, j) = Squared_Diffs(i, j) + Temp1 * Temp2;
-                
-                if(Total_Runs > 1) {
-                    Deriv_Std_Errors(i,j) = sqrt(Squared_Diffs(i, j) / (Total_Runs-1));
-                    Deriv_Std_Errors(i,j) = Deriv_Std_Errors(i,j) / sqrt(Total_Runs);
-                } else {
-                    Deriv_Std_Errors(i,j) = std::numeric_limits<double>::infinity();
-                }
-                
-                if(Deriv_Std_Errors(i,j) > Std_Error_Max) {
-                    if(Deriv_Means(i,j) != 0) {
-                        Std_Error_Max = Deriv_Std_Errors(i,j) / fabs(Deriv_Means(i,j));
-                    }
-                }
-            }
-        }
-        
-    }
-}
-
 void E::Worker_CFD::Set_Propensity_Functions(std::pair<E::Action_ID, double> Param_Pair_vpar,
                                              const EIR::Interface_Output& IntRep_rpar,
                                              EMA::CFD& CFD_rpar) {
@@ -325,10 +240,18 @@ void E::Worker_CFD::Set_Propensity_Functions(std::pair<E::Action_ID, double> Par
             );
     }
     
+    for(const auto Param_Pair : Current_Vals_Unknown_Parameters) {
+        std::string Prop_Func = 
+            Get_Propensity_Function_Not_Perturbed(Param_Pair.first,
+                                                  Param_Pair.second,
+                                                  IntRep_rpar);
+        All_Prop_Funcs[Param_Pair.first] = std::make_pair<>(Prop_Func, Prop_Func);
+    }
+    
     All_Prop_Funcs[Param_Pair_vpar.first] =
-        Get_Propensity_Function(Param_Pair_vpar.first,
-                                Param_Pair_vpar.second,
-                                IntRep_rpar);
+        Get_Propensity_Function_Perturbed(Param_Pair_vpar.first,
+                                          Param_Pair_vpar.second,
+                                          IntRep_rpar);
     
     std::vector<std::string> Memo_IDs = IntRep_rpar.Get_EIR__Part_Memo_IDs();
     CFD_rpar.Set_All_Propensity_Functions(All_Prop_Funcs,
@@ -336,9 +259,9 @@ void E::Worker_CFD::Set_Propensity_Functions(std::pair<E::Action_ID, double> Par
 }
 
 
-E::Worker_CFD::String_Pair_t E::Worker_CFD::Get_Propensity_Function(::Evolvix::Action_ID ID_vpar,
-                                                                    double Param_Value_vpar,
-                                                                    const EIR::Interface_Output& IntRep_rpar) {
+E::Worker_CFD::String_Pair_t E::Worker_CFD::Get_Propensity_Function_Perturbed(::Evolvix::Action_ID ID_vpar,
+                                                                              double Param_Value_vpar,
+                                                                              const EIR::Interface_Output& IntRep_rpar) {
     const EIR::Protobuf::Quest* Internal_Rep_ptr = IntRep_rpar.Internal_Rep_ptr;
     
     size_t Max_Index
@@ -350,20 +273,8 @@ E::Worker_CFD::String_Pair_t E::Worker_CFD::Get_Propensity_Function(::Evolvix::A
     parttransformation_exponentialwaitingtime_forward().
     part_consumed_size();
     
-    std::string Rate_str
-    =
-    Internal_Rep_ptr->
-    action((int)ID_vpar).
-    specific().
-    does().
-    parttransformation_exponentialwaitingtime_forward().
-    rate_equation_input(0).
-    content_source().
-    value_current();
-    
-    double Rate = atof(Rate_str.c_str());
-    double Rate_Constant_Low  = Rate * (1 + Rel_Eps/2);
-    double Rate_Constant_High = Rate * (1 - Rel_Eps/2);
+    double Rate_Constant_Low  = Param_Value_vpar * (1 - Rel_Eps/2);
+    double Rate_Constant_High = Param_Value_vpar * (1 + Rel_Eps/2);
     
     std::stringstream Expr;
     Expr << 1;
@@ -414,6 +325,93 @@ E::Worker_CFD::String_Pair_t E::Worker_CFD::Get_Propensity_Function(::Evolvix::A
     return std::make_pair<>(Expr_High.str(), Expr_Low.str());
 }
 
+void E::Worker_CFD::Calculate_Deriv_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
+                                                         IntRep_rpar,
+                                                         double Abs_Eps) {
+    ublas::matrix<double> Squared_Diffs =
+    ublas::zero_matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+                               Times_To_Record.size());
+    
+    double Std_Error_Max = std::numeric_limits<double>::infinity();
+    double Min_Runs = 10;
+    double Total_Runs = 0;
+    
+    while(Std_Error_Max > Std_Error_Target || Total_Runs < Min_Runs) {
+        ublas::matrix<double> Current_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+                                           Times_To_Record.size());
+        CFD_Simulator.Reset(IntRep_rpar);
+        //CFD_Simulator.Print_Propensity_Functions();
+        
+        size_t Time_Point_Index = 0;
+        for(auto Time_Point : Times_To_Record) {
+            while(true) {
+                if(CFD_Simulator.Get_Time_Of_Next_Event() > Time_Point) {
+                    for(size_t i = 0; i < Current_Data.size1(); ++i) {
+                        std::pair<double, double> Amounts;
+                        Amounts = CFD_Simulator.Get_Part_Amounts(i);
+                        Current_Data(i, Time_Point_Index) =
+                        (Amounts.first - Amounts.second) / Abs_Eps;
+                        
+                        //                        Current_Data(i, Time_Point_Index) =
+                        //                            (
+                        //                             (Amounts.first - Experimental_Data(i, Time_Point_Index)) *
+                        //                             (Amounts.first - Experimental_Data(i, Time_Point_Index)) -
+                        //
+                        //                             (Amounts.second - Experimental_Data(i, Time_Point_Index)) *
+                        //                             (Amounts.second - Experimental_Data(i, Time_Point_Index))
+                        //                            )
+                        //                            / Abs_Eps;
+                        
+                        //                        Current_Data(i, Time_Point_Index) =
+                        //                            (Amounts.first - Experimental_Data(i, Time_Point_Index) -
+                        //                             Amounts.second - Experimental_Data(i, Time_Point_Index)) / Abs_Eps;
+                    }
+                    //std::cout << "Current data: " << Current_Data << std::endl;
+                    ++Time_Point_Index;
+                    break; //go to next time point
+                } else {
+                    CFD_Simulator.Step_Forward_In_Time();
+                }
+            }
+        }
+        //check if std dev of differences is less than target std dev for all times
+        ++Total_Runs;
+        //recalculate Deriv_Means and Deriv_Std_Errors
+        Std_Error_Max = 0;
+        
+        //std::cout << Current_Data << std::endl;
+        //std::cout << Deriv_Means << std::endl;
+        //std::cout << Deriv_Std_Errors << std::endl << std::endl;
+        
+        for(size_t i = 0; i < Current_Data.size1(); ++i) {
+            for(size_t j = 0; j < Current_Data.size2(); ++j) {
+                double Temp1 = Current_Data(i,j) - Deriv_Means(i,j);
+                
+                Deriv_Means(i,j) = Deriv_Means(i,j) + (Current_Data(i,j)
+                                                       - Deriv_Means(i,j)) / Total_Runs;
+                
+                double Temp2 = Current_Data(i,j) - Deriv_Means(i,j);
+                
+                Squared_Diffs(i, j) = Squared_Diffs(i, j) + Temp1 * Temp2;
+                
+                if(Total_Runs > 1) {
+                    Deriv_Std_Errors(i,j) = sqrt(Squared_Diffs(i, j) / (Total_Runs-1));
+                    Deriv_Std_Errors(i,j) = Deriv_Std_Errors(i,j) / sqrt(Total_Runs);
+                } else {
+                    Deriv_Std_Errors(i,j) = std::numeric_limits<double>::infinity();
+                }
+                
+                if(Deriv_Std_Errors(i,j) > Std_Error_Max) {
+                    if(Deriv_Means(i,j) != 0) {
+                        Std_Error_Max = Deriv_Std_Errors(i,j) / fabs(Deriv_Means(i,j));
+                    }
+                }
+            }
+        }
+        
+    }
+}
+
 void E::Worker_CFD::Write_Deriv_Means_And_Std_Errors(E::Action_ID ID_vpar) const {
     std::ofstream Derivs_File("Derivatives.txt", std::ios::out | std::ios::app);
     Write_Matrix_To_File(Derivs_File, Deriv_Means);
@@ -449,8 +447,91 @@ void E::Worker_CFD::Calculate_Means(const ::Evolvix::Internal_Rep::Interface_Out
     Write_Matrix_To_File(Means_File, Means_Std_Errors);
 }
 
+void E::Worker_CFD::Set_Propensity_Functions(const EIR::Interface_Output& IntRep_rpar,
+                                             EMA::CFD& CFD_rpar) {
+    std::vector<std::pair<std::string, std::string>> All_Prop_Funcs;
+    
+    for(size_t ID = 0; ID < IntRep_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
+        std::string Prop_Function =
+        IntRep_rpar.Get_EIR__Action__PropensityFunction_MuParserString(ID);
+        
+        All_Prop_Funcs.push_back
+            (
+                std::make_pair<>(Prop_Function, Prop_Function)
+            );
+    }
+    
+    for(auto Param_Pair : Current_Vals_Unknown_Parameters) {
+        std::string Prop_Func = Get_Propensity_Function_Not_Perturbed(Param_Pair.first,
+                                                                      Param_Pair.second,
+                                                                      IntRep_rpar);
+        All_Prop_Funcs[Param_Pair.first] = std::make_pair<>(Prop_Func, Prop_Func);
+    }
+    
+    std::vector<std::string> Memo_IDs = IntRep_rpar.Get_EIR__Part_Memo_IDs();
+    CFD_rpar.Set_All_Propensity_Functions(All_Prop_Funcs,
+                                          Memo_IDs);
+}
+
+std::string E::Worker_CFD::Get_Propensity_Function_Not_Perturbed(::Evolvix::Action_ID ID_vpar,
+                                                                 double Param_Value_vpar,
+                                                                 const EIR::Interface_Output& IntRep_rpar) {
+    const EIR::Protobuf::Quest* Internal_Rep_ptr = IntRep_rpar.Internal_Rep_ptr;
+    
+    size_t Max_Index
+    =
+    Internal_Rep_ptr->
+    action((int)ID_vpar).
+    specific().
+    does().
+    parttransformation_exponentialwaitingtime_forward().
+    part_consumed_size();
+    
+    std::stringstream Expr;
+    Expr << Param_Value_vpar;
+    for(size_t i = 0; i < Max_Index; i++) {
+        const Part_ID ID
+        =
+        Internal_Rep_ptr->
+        action((int)ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        part_consumed((int)i).
+        part_id().
+        current_id();
+        
+        const std::string Memo_ID
+        =
+        Internal_Rep_ptr->
+        part((int)ID).
+        general().
+        is().
+        identity().
+        item_id().
+        memo_id();
+        
+        const double Amount_Used
+        =
+        Internal_Rep_ptr->
+        action((int)ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        part_consumed((int)i).
+        part_amount_change_size_static();
+        
+        if(Amount_Used > 1) {
+            Expr << Param_Value_vpar << "*nCr(" << Memo_ID << "," << Amount_Used << ")";
+        } else {
+            Expr << "*" << Memo_ID;
+        }
+    }
+    return Expr.str();
+}
+
 void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
-                                                        IntRep_rpar) {
+                                                   IntRep_rpar) {
     ublas::matrix<double> Squared_Diffs =
     ublas::zero_matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
                                Times_To_Record.size());
@@ -463,6 +544,7 @@ void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep
         ublas::matrix<double> Current_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
                                            Times_To_Record.size());
         CFD_Simulator.Reset(IntRep_rpar);
+        //CFD_Simulator.Print_Propensity_Functions();
         
         size_t Time_Point_Index = 0;
         for(auto Time_Point : Times_To_Record) {
@@ -471,9 +553,11 @@ void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep
                     for(size_t i = 0; i < Current_Data.size1(); ++i) {
                         std::pair<double, double> Amounts;
                         Amounts = CFD_Simulator.Get_Part_Amounts(i);
-                        Current_Data(i, Time_Point_Index) =
-                            (Amounts.first - Experimental_Data(i, Time_Point_Index)) *
-                            (Amounts.first - Experimental_Data(i, Time_Point_Index));
+                        //                        Current_Data(i, Time_Point_Index) =
+                        //                            (Amounts.first - Experimental_Data(i, Time_Point_Index)) *
+                        //                            (Amounts.second - Experimental_Data(i, Time_Point_Index));
+                        
+                        Current_Data(i, Time_Point_Index) = Amounts.first;
                     }
                     //std::cout << "Current data: " << Current_Data << std::endl;
                     ++Time_Point_Index;
@@ -491,7 +575,7 @@ void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep
                 double Temp1 = Current_Data(i,j) - Means(i,j);
                 
                 Means(i,j) = Means(i,j) + (Current_Data(i,j)
-                             - Means(i,j)) / Total_Runs;
+                                           - Means(i,j)) / Total_Runs;
                 
                 double Temp2 = Current_Data(i,j) - Means(i,j);
                 
@@ -503,7 +587,7 @@ void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep
                 } else {
                     Means_Std_Errors(i,j) = std::numeric_limits<double>::infinity();
                 }
-
+                
                 if(Means_Std_Errors(i,j) / fabs(Means(i,j)) > Std_Error_Max) {
                     if(Means(i,j) != 0) {
                         Std_Error_Max = Means_Std_Errors(i,j) / fabs(Means(i,j));
@@ -513,26 +597,6 @@ void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep
         }
     }
 }
-
-void E::Worker_CFD::Set_Propensity_Functions(const EIR::Interface_Output& IntRep_rpar,
-                                             EMA::CFD& CFD_rpar) {
-    std::vector<std::pair<std::string, std::string>> All_Prop_Funcs;
-    
-    for(size_t ID = 0; ID < IntRep_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
-        std::string Prop_Function =
-        IntRep_rpar.Get_EIR__Action__PropensityFunction_MuParserString(ID);
-        
-        All_Prop_Funcs.push_back
-            (
-                std::make_pair<>(Prop_Function, Prop_Function)
-            );
-    }
-    
-    std::vector<std::string> Memo_IDs = IntRep_rpar.Get_EIR__Part_Memo_IDs();
-    CFD_rpar.Set_All_Propensity_Functions(All_Prop_Funcs,
-                                          Memo_IDs);
-}
-
 
 void E::Worker_CFD::Write_Matrix_To_File(std::ofstream& File_rpar,
                                          const ublas::matrix<double>& Mat_rpar) const {
