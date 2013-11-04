@@ -162,14 +162,13 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         } else {
             Expression << "*" << Memo_ID;
         }
-        
-        Internal_Rep_ptr->
-        mutable_action((int)Action_ID_vpar)->
-        mutable_specific()->
-        mutable_does()->
-        mutable_parttransformation_exponentialwaitingtime_forward()->
-        set_action_specific_rate_equation_instantiated_muparser(Expression.str());
     }
+    Internal_Rep_ptr->
+    mutable_action((int)Action_ID_vpar)->
+    mutable_specific()->
+    mutable_does()->
+    mutable_parttransformation_exponentialwaitingtime_forward()->
+    set_action_specific_rate_equation_instantiated_muparser(Expression.str());
 }
 
 
