@@ -64,12 +64,24 @@ if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
     include(CTest)
     include(Evolvix_External_Dependencies)
 
+
+	# Do whatever needs to be done specifically for Visual Studio
 	if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
 
 		# Workaround for gtest and gmock with C++11 on Windows
 		add_definitions(-D_VARIADIC_MAX=10)
 	
 	endif()
+
+	#  Do whatever needs to be done specifically for Xcode
+    if(CMAKE_GENERATOR STREQUAL Xcode)
+    
+    	# Hack to get Xcode to recognize this is a C++11 project.
+    	set(CMAKE_XCODE_ATTRIBUTE_GCC_VERSION "com.apple.compilers.llvm.clang.1_0")
+    	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LANGUAGE_STANDARD "c++11")
+    	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LIBRARY "libc++")
+    	
+    endif()
 
 	# Set warnings high so we tend towards better coding practices
 	# set(CMAKE_CXX_FLAGS ${EVOLVIX_CMAKE_CXX_FLAGS})
