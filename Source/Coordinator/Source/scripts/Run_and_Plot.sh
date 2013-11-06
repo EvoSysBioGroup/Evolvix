@@ -65,7 +65,7 @@ popd >> Run_and_Plot.log
 
 #run the R script to generate the PDFs
 echo -e "Plotting data produced by the worker\n" | tee -a Run_and_Plot.log
-Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs >> Run_and_Plot.log
+Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs  DATE_AND_TIME  >> Run_and_Plot.log
 
 #make the archive folder
 mkdir -p "Results/Temporary"  >> Run_and_Plot.log
