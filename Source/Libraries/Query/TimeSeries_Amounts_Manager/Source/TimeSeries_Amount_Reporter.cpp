@@ -10,12 +10,12 @@
 namespace EQ = Evolvix::Query;
 
 EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
-        double Time_Start_vpar, double EndTime_vpar,
-        int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
-        bool RecordFlux_vpar,
-        std::string Record_Amounts_When_Crossing_Times_vpar,
-        size_t TSR_ID_vpar,
-        TimeSeries_Amounts_Manager& TSM_rpar) {
+                                                               double Time_Start_vpar, double EndTime_vpar,
+                                                               int ChangesExceeding_Measure_vpar, double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
+                                                               bool RecordFlux_vpar,
+                                                               std::vector<double> Record_Amounts_When_Crossing_Times_vpar,
+                                                               size_t TSR_ID_vpar,
+                                                               TimeSeries_Amounts_Manager& TSM_rpar) {
     
     Part_ID = Part_ID_vpar;
     TS_ID = TS_ID_vpar;
@@ -26,11 +26,12 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
     Delta_Amount = ChangesExceeding_Limit_1_vpar;
     Delta_Amount_2 = ChangesExceeding_Limit_2_vpar;
     RecordFlux = RecordFlux_vpar;
+    FixedAmount = false;
     
     if (Delta_type != 4) {
         IntervalTime = false;
         if(EndTime_vpar != 0) {
-            TSC_Min_Time = std::make_pair(0, Time_Start_vpar); //StepTime
+            TSC_Min_Time = std::make_pair(0, Time_Start_vpar);
             TimePriority.push(std::make_pair(0, EndTime_vpar));
             TimePriority.push(TSC_Min_Time);
         }
@@ -47,15 +48,9 @@ EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vp
 
 
     if (Record_Amounts_When_Crossing_Times_vpar.size() != 0) {
-        char * cstr, *p;
-        cstr = new char[Record_Amounts_When_Crossing_Times_vpar.size() + 1];
-        strcpy(cstr, Record_Amounts_When_Crossing_Times_vpar.c_str());
-        p = strtok(cstr, ",");
-        while (p != NULL) {
-            TimePriority.push(std::make_pair(1, atof(p))); //Fixed
-            p = strtok(NULL, ",");
+        for (int i = 0; i < Record_Amounts_When_Crossing_Times_vpar.size(); i++){
+            TimePriority.push(std::make_pair(1, Record_Amounts_When_Crossing_Times_vpar[i])); //Fixed
         }
-        
         TSC_Min_Time = TimePriority.top();
     }
     
@@ -203,7 +198,6 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(doubl
             }
             break;
         case 4://TIME INTERVAL
-            std::cout << "YOU SHOULD NOT BE HERE" << std::endl;
             return false;
         default:
             return false;
@@ -213,19 +207,19 @@ inline bool EQ::TimeSeries_NoLimits_Reporter::CurrentTimeStepIsInteresting(doubl
 // PART LIMITS
 
 EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,
-        double Time_Start_vpar, double EndTime_vpar,
-        double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
-        bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
-        double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
-        std::string Record_Amounts_When_Crossing_Times_vpar,
-        std::string Record_Times_When_Crossing_Amounts,
-        size_t TSR_ID_vpar,
-        TimeSeries_Amounts_Manager& TSM_rpar)
+                                                                   double Time_Start_vpar, double EndTime_vpar,
+                                                                   double LowerLimit_Value_vpar, double UpperLimit_Value_vpar,
+                                                                   bool RecordFlux_vpar, int ChangesExceeding_Measure_vpar,
+                                                                   double ChangesExceeding_Limit_1_vpar, double ChangesExceeding_Limit_2_vpar,
+                                                                   std::vector<double> Record_Amounts_When_Crossing_Times_vpar,
+                                                                   std::vector<double> Record_Times_When_Crossing_Amounts,
+                                                                   size_t TSR_ID_vpar,
+                                                                   TimeSeries_Amounts_Manager& TSM_rpar)
 : TimeSeries_NoLimits_Reporter(Part_ID_vpar, TS_ID_vpar,
-        Time_Start_vpar, EndTime_vpar,
-        ChangesExceeding_Measure_vpar, ChangesExceeding_Limit_1_vpar, ChangesExceeding_Limit_2_vpar,
-        RecordFlux_vpar, Record_Amounts_When_Crossing_Times_vpar, TSR_ID_vpar,
-        TSM_rpar){
+                               Time_Start_vpar, EndTime_vpar,
+                               ChangesExceeding_Measure_vpar, ChangesExceeding_Limit_1_vpar, ChangesExceeding_Limit_2_vpar,
+                               RecordFlux_vpar, Record_Amounts_When_Crossing_Times_vpar, TSR_ID_vpar,
+                               TSM_rpar){
     
     TSC_Min_Amount = LowerLimit_Value_vpar;
     TSC_Max_Amount = UpperLimit_Value_vpar;
@@ -234,14 +228,9 @@ EQ::TimeSeries_PartLimits_Reporter::TimeSeries_PartLimits_Reporter(size_t Part_I
     Active_Part_Reporting = false;
     
     if (Record_Times_When_Crossing_Amounts.size() != 0) {
-        FixedAmount = true; 
-        char * cstr, *p;
-        cstr = new char[Record_Times_When_Crossing_Amounts.size() + 1];
-        strcpy(cstr, Record_Times_When_Crossing_Amounts.c_str());
-        p = strtok(cstr, ",");
-        while (p != NULL) {
-            AmountPriority.push_back(atof(p)); //Fixed
-            p = strtok(NULL, ",");
+        for (int i = 0; i < Record_Times_When_Crossing_Amounts.size(); i++){
+            AmountPriority.push_back(Record_Times_When_Crossing_Amounts[i]); //Fixed
+            FixedAmount = true;
         }
     }
     
@@ -268,15 +257,18 @@ void EQ::TimeSeries_PartLimits_Reporter::Report_Amount(const double& Time_Global
     } else {
     
         if (Is_Within_Limits(TSC_Min_Amount, TSC_Max_Amount, TSM_ref->Get_Part_Amount(Part_ID))) {
+            
             if (!Active_Part_Reporting) {
                 Observing_Amount(TSC_Max_Amount, TSC_Min_Amount, true); // Reports Enter Region
             }
+            
             TimeSeries_NoLimits_Reporter::Report_Amount(Time_Global_Current_rpar);
 
         } else if (Active_Part_Reporting) {
             Observing_Amount(TSC_Min_Amount, TSC_Max_Amount, false); // Reports Exit Region
-
-        } else if (FixedAmount) { // Fix Amount type
+        }
+        
+        if (FixedAmount) { // Fix Amount type
             for(std::vector<double>::iterator it = AmountPriority.begin(); it != AmountPriority.end(); it++){
             Observing_Amount(*it, *it, false);
             }

@@ -4079,29 +4079,29 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   inline double reportingtime_interval() const;
   inline void set_reportingtime_interval(double value);
 
-  // optional string Record_Value_When_Crossing_Times = 28;
-  inline bool has_record_value_when_crossing_times() const;
+  // repeated double Record_Value_When_Crossing_Times = 28;
+  inline int record_value_when_crossing_times_size() const;
   inline void clear_record_value_when_crossing_times();
   static const int kRecordValueWhenCrossingTimesFieldNumber = 28;
-  inline const ::std::string& record_value_when_crossing_times() const;
-  inline void set_record_value_when_crossing_times(const ::std::string& value);
-  inline void set_record_value_when_crossing_times(const char* value);
-  inline void set_record_value_when_crossing_times(const char* value, size_t size);
-  inline ::std::string* mutable_record_value_when_crossing_times();
-  inline ::std::string* release_record_value_when_crossing_times();
-  inline void set_allocated_record_value_when_crossing_times(::std::string* record_value_when_crossing_times);
+  inline double record_value_when_crossing_times(int index) const;
+  inline void set_record_value_when_crossing_times(int index, double value);
+  inline void add_record_value_when_crossing_times(double value);
+  inline const ::google::protobuf::RepeatedField< double >&
+      record_value_when_crossing_times() const;
+  inline ::google::protobuf::RepeatedField< double >*
+      mutable_record_value_when_crossing_times();
 
-  // optional string Record_Time_When_Crossing_Amounts = 29;
-  inline bool has_record_time_when_crossing_amounts() const;
+  // repeated double Record_Time_When_Crossing_Amounts = 29;
+  inline int record_time_when_crossing_amounts_size() const;
   inline void clear_record_time_when_crossing_amounts();
   static const int kRecordTimeWhenCrossingAmountsFieldNumber = 29;
-  inline const ::std::string& record_time_when_crossing_amounts() const;
-  inline void set_record_time_when_crossing_amounts(const ::std::string& value);
-  inline void set_record_time_when_crossing_amounts(const char* value);
-  inline void set_record_time_when_crossing_amounts(const char* value, size_t size);
-  inline ::std::string* mutable_record_time_when_crossing_amounts();
-  inline ::std::string* release_record_time_when_crossing_amounts();
-  inline void set_allocated_record_time_when_crossing_amounts(::std::string* record_time_when_crossing_amounts);
+  inline double record_time_when_crossing_amounts(int index) const;
+  inline void set_record_time_when_crossing_amounts(int index, double value);
+  inline void add_record_time_when_crossing_amounts(double value);
+  inline const ::google::protobuf::RepeatedField< double >&
+      record_time_when_crossing_amounts() const;
+  inline ::google::protobuf::RepeatedField< double >*
+      mutable_record_time_when_crossing_amounts();
 
   // optional string File_Name = 30;
   inline bool has_file_name() const;
@@ -4155,10 +4155,6 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   inline void clear_has_accuracy_2();
   inline void set_has_reportingtime_interval();
   inline void clear_has_reportingtime_interval();
-  inline void set_has_record_value_when_crossing_times();
-  inline void clear_has_record_value_when_crossing_times();
-  inline void set_has_record_time_when_crossing_amounts();
-  inline void clear_has_record_time_when_crossing_amounts();
   inline void set_has_file_name();
   inline void clear_has_file_name();
 
@@ -4170,10 +4166,10 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details_Observed_Item* observed_unknowncategoryitem_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > starttime_source_;
   double starttime_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   bool timeseries_is_flux_through_actions_;
   bool timeseries_is_phasediagram_not_sum_;
   ::google::protobuf::int32 accuracymethod_;
-  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Number_Source > stoptime_source_;
   double stoptime_;
   ::Evolvix::Internal_Rep::Protobuf::String_Source* unit_time_source_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::String_Source > startcondition_source_;
@@ -4191,8 +4187,8 @@ class Field_TimeSeries_Amount_Details : public ::google::protobuf::Message {
   double accuracy_;
   double accuracy_2_;
   double reportingtime_interval_;
-  ::std::string* record_value_when_crossing_times_;
-  ::std::string* record_time_when_crossing_amounts_;
+  ::google::protobuf::RepeatedField< double > record_value_when_crossing_times_;
+  ::google::protobuf::RepeatedField< double > record_time_when_crossing_amounts_;
   ::std::string* file_name_;
 
   mutable int _cached_size_;
@@ -4382,7 +4378,7 @@ class Field_Simulation_Details_DAE_IDAS_dense : public ::google::protobuf::Messa
   inline ::Evolvix::Internal_Rep::Protobuf::Number_Source* release_relativetolerance_source();
   inline void set_allocated_relativetolerance_source(::Evolvix::Internal_Rep::Protobuf::Number_Source* relativetolerance_source);
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   inline bool has_relativetolerance() const;
   inline void clear_relativetolerance();
   static const int kRelativeToleranceFieldNumber = 5;
@@ -10578,144 +10574,54 @@ inline void Field_TimeSeries_Amount_Details::set_reportingtime_interval(double v
   reportingtime_interval_ = value;
 }
 
-// optional string Record_Value_When_Crossing_Times = 28;
-inline bool Field_TimeSeries_Amount_Details::has_record_value_when_crossing_times() const {
-  return (_has_bits_[0] & 0x08000000u) != 0;
-}
-inline void Field_TimeSeries_Amount_Details::set_has_record_value_when_crossing_times() {
-  _has_bits_[0] |= 0x08000000u;
-}
-inline void Field_TimeSeries_Amount_Details::clear_has_record_value_when_crossing_times() {
-  _has_bits_[0] &= ~0x08000000u;
+// repeated double Record_Value_When_Crossing_Times = 28;
+inline int Field_TimeSeries_Amount_Details::record_value_when_crossing_times_size() const {
+  return record_value_when_crossing_times_.size();
 }
 inline void Field_TimeSeries_Amount_Details::clear_record_value_when_crossing_times() {
-  if (record_value_when_crossing_times_ != &::google::protobuf::internal::kEmptyString) {
-    record_value_when_crossing_times_->clear();
-  }
-  clear_has_record_value_when_crossing_times();
+  record_value_when_crossing_times_.Clear();
 }
-inline const ::std::string& Field_TimeSeries_Amount_Details::record_value_when_crossing_times() const {
-  return *record_value_when_crossing_times_;
+inline double Field_TimeSeries_Amount_Details::record_value_when_crossing_times(int index) const {
+  return record_value_when_crossing_times_.Get(index);
 }
-inline void Field_TimeSeries_Amount_Details::set_record_value_when_crossing_times(const ::std::string& value) {
-  set_has_record_value_when_crossing_times();
-  if (record_value_when_crossing_times_ == &::google::protobuf::internal::kEmptyString) {
-    record_value_when_crossing_times_ = new ::std::string;
-  }
-  record_value_when_crossing_times_->assign(value);
+inline void Field_TimeSeries_Amount_Details::set_record_value_when_crossing_times(int index, double value) {
+  record_value_when_crossing_times_.Set(index, value);
 }
-inline void Field_TimeSeries_Amount_Details::set_record_value_when_crossing_times(const char* value) {
-  set_has_record_value_when_crossing_times();
-  if (record_value_when_crossing_times_ == &::google::protobuf::internal::kEmptyString) {
-    record_value_when_crossing_times_ = new ::std::string;
-  }
-  record_value_when_crossing_times_->assign(value);
+inline void Field_TimeSeries_Amount_Details::add_record_value_when_crossing_times(double value) {
+  record_value_when_crossing_times_.Add(value);
 }
-inline void Field_TimeSeries_Amount_Details::set_record_value_when_crossing_times(const char* value, size_t size) {
-  set_has_record_value_when_crossing_times();
-  if (record_value_when_crossing_times_ == &::google::protobuf::internal::kEmptyString) {
-    record_value_when_crossing_times_ = new ::std::string;
-  }
-  record_value_when_crossing_times_->assign(reinterpret_cast<const char*>(value), size);
-}
-inline ::std::string* Field_TimeSeries_Amount_Details::mutable_record_value_when_crossing_times() {
-  set_has_record_value_when_crossing_times();
-  if (record_value_when_crossing_times_ == &::google::protobuf::internal::kEmptyString) {
-    record_value_when_crossing_times_ = new ::std::string;
-  }
+inline const ::google::protobuf::RepeatedField< double >&
+Field_TimeSeries_Amount_Details::record_value_when_crossing_times() const {
   return record_value_when_crossing_times_;
 }
-inline ::std::string* Field_TimeSeries_Amount_Details::release_record_value_when_crossing_times() {
-  clear_has_record_value_when_crossing_times();
-  if (record_value_when_crossing_times_ == &::google::protobuf::internal::kEmptyString) {
-    return NULL;
-  } else {
-    ::std::string* temp = record_value_when_crossing_times_;
-    record_value_when_crossing_times_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-    return temp;
-  }
-}
-inline void Field_TimeSeries_Amount_Details::set_allocated_record_value_when_crossing_times(::std::string* record_value_when_crossing_times) {
-  if (record_value_when_crossing_times_ != &::google::protobuf::internal::kEmptyString) {
-    delete record_value_when_crossing_times_;
-  }
-  if (record_value_when_crossing_times) {
-    set_has_record_value_when_crossing_times();
-    record_value_when_crossing_times_ = record_value_when_crossing_times;
-  } else {
-    clear_has_record_value_when_crossing_times();
-    record_value_when_crossing_times_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  }
+inline ::google::protobuf::RepeatedField< double >*
+Field_TimeSeries_Amount_Details::mutable_record_value_when_crossing_times() {
+  return &record_value_when_crossing_times_;
 }
 
-// optional string Record_Time_When_Crossing_Amounts = 29;
-inline bool Field_TimeSeries_Amount_Details::has_record_time_when_crossing_amounts() const {
-  return (_has_bits_[0] & 0x10000000u) != 0;
-}
-inline void Field_TimeSeries_Amount_Details::set_has_record_time_when_crossing_amounts() {
-  _has_bits_[0] |= 0x10000000u;
-}
-inline void Field_TimeSeries_Amount_Details::clear_has_record_time_when_crossing_amounts() {
-  _has_bits_[0] &= ~0x10000000u;
+// repeated double Record_Time_When_Crossing_Amounts = 29;
+inline int Field_TimeSeries_Amount_Details::record_time_when_crossing_amounts_size() const {
+  return record_time_when_crossing_amounts_.size();
 }
 inline void Field_TimeSeries_Amount_Details::clear_record_time_when_crossing_amounts() {
-  if (record_time_when_crossing_amounts_ != &::google::protobuf::internal::kEmptyString) {
-    record_time_when_crossing_amounts_->clear();
-  }
-  clear_has_record_time_when_crossing_amounts();
+  record_time_when_crossing_amounts_.Clear();
 }
-inline const ::std::string& Field_TimeSeries_Amount_Details::record_time_when_crossing_amounts() const {
-  return *record_time_when_crossing_amounts_;
+inline double Field_TimeSeries_Amount_Details::record_time_when_crossing_amounts(int index) const {
+  return record_time_when_crossing_amounts_.Get(index);
 }
-inline void Field_TimeSeries_Amount_Details::set_record_time_when_crossing_amounts(const ::std::string& value) {
-  set_has_record_time_when_crossing_amounts();
-  if (record_time_when_crossing_amounts_ == &::google::protobuf::internal::kEmptyString) {
-    record_time_when_crossing_amounts_ = new ::std::string;
-  }
-  record_time_when_crossing_amounts_->assign(value);
+inline void Field_TimeSeries_Amount_Details::set_record_time_when_crossing_amounts(int index, double value) {
+  record_time_when_crossing_amounts_.Set(index, value);
 }
-inline void Field_TimeSeries_Amount_Details::set_record_time_when_crossing_amounts(const char* value) {
-  set_has_record_time_when_crossing_amounts();
-  if (record_time_when_crossing_amounts_ == &::google::protobuf::internal::kEmptyString) {
-    record_time_when_crossing_amounts_ = new ::std::string;
-  }
-  record_time_when_crossing_amounts_->assign(value);
+inline void Field_TimeSeries_Amount_Details::add_record_time_when_crossing_amounts(double value) {
+  record_time_when_crossing_amounts_.Add(value);
 }
-inline void Field_TimeSeries_Amount_Details::set_record_time_when_crossing_amounts(const char* value, size_t size) {
-  set_has_record_time_when_crossing_amounts();
-  if (record_time_when_crossing_amounts_ == &::google::protobuf::internal::kEmptyString) {
-    record_time_when_crossing_amounts_ = new ::std::string;
-  }
-  record_time_when_crossing_amounts_->assign(reinterpret_cast<const char*>(value), size);
-}
-inline ::std::string* Field_TimeSeries_Amount_Details::mutable_record_time_when_crossing_amounts() {
-  set_has_record_time_when_crossing_amounts();
-  if (record_time_when_crossing_amounts_ == &::google::protobuf::internal::kEmptyString) {
-    record_time_when_crossing_amounts_ = new ::std::string;
-  }
+inline const ::google::protobuf::RepeatedField< double >&
+Field_TimeSeries_Amount_Details::record_time_when_crossing_amounts() const {
   return record_time_when_crossing_amounts_;
 }
-inline ::std::string* Field_TimeSeries_Amount_Details::release_record_time_when_crossing_amounts() {
-  clear_has_record_time_when_crossing_amounts();
-  if (record_time_when_crossing_amounts_ == &::google::protobuf::internal::kEmptyString) {
-    return NULL;
-  } else {
-    ::std::string* temp = record_time_when_crossing_amounts_;
-    record_time_when_crossing_amounts_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-    return temp;
-  }
-}
-inline void Field_TimeSeries_Amount_Details::set_allocated_record_time_when_crossing_amounts(::std::string* record_time_when_crossing_amounts) {
-  if (record_time_when_crossing_amounts_ != &::google::protobuf::internal::kEmptyString) {
-    delete record_time_when_crossing_amounts_;
-  }
-  if (record_time_when_crossing_amounts) {
-    set_has_record_time_when_crossing_amounts();
-    record_time_when_crossing_amounts_ = record_time_when_crossing_amounts;
-  } else {
-    clear_has_record_time_when_crossing_amounts();
-    record_time_when_crossing_amounts_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  }
+inline ::google::protobuf::RepeatedField< double >*
+Field_TimeSeries_Amount_Details::mutable_record_time_when_crossing_amounts() {
+  return &record_time_when_crossing_amounts_;
 }
 
 // optional string File_Name = 30;
@@ -10970,7 +10876,7 @@ inline void Field_Simulation_Details_DAE_IDAS_dense::set_allocated_relativetoler
   }
 }
 
-// optional double RelativeTolerance = 5 [default = 1e-010];
+// optional double RelativeTolerance = 5 [default = 1e-10];
 inline bool Field_Simulation_Details_DAE_IDAS_dense::has_relativetolerance() const {
   return (_has_bits_[0] & 0x00000008u) != 0;
 }
@@ -10981,7 +10887,7 @@ inline void Field_Simulation_Details_DAE_IDAS_dense::clear_has_relativetolerance
   _has_bits_[0] &= ~0x00000008u;
 }
 inline void Field_Simulation_Details_DAE_IDAS_dense::clear_relativetolerance() {
-  relativetolerance_ = 1e-010;
+  relativetolerance_ = 1e-10;
   clear_has_relativetolerance();
 }
 inline double Field_Simulation_Details_DAE_IDAS_dense::relativetolerance() const {

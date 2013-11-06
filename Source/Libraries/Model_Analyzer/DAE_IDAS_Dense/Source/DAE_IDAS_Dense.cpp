@@ -112,25 +112,18 @@ void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Outp
             }
         
             if(!IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries).empty()){
-                for (Part_ID Observed_Part = 0; Observed_Part < IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++) {
-                    std::ostringstream rootFunc;
-                    size_t current;
-                    size_t next = -1;
-                    std::string token;
-                    std::string Values = IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries);
-                    
-                    do {
-                        current = next + 1;
-    
-                        next = Values.find_first_of(",", current);
-                        token = Values.substr(current, next - current);
-                        token.erase(remove_if(token.begin(), token.end(), isspace), token.end());
-                        muRootValues.push_back(atof(token.c_str()));
-                        rootFunc << IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << " - (" <<  muRootValues.back() << ")";
-                        muRoots.push_back(rootFunc.str());
+                int presize = muRootValues.size();
+                std::vector<double> Record_Times_When_Crossing_Amounts = IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries);
+
+                muRootValues.insert(muRootValues.end(), Record_Times_When_Crossing_Amounts.begin(), Record_Times_When_Crossing_Amounts.end());
+                
+                for(Part_ID Observed_Part = 0; Observed_Part < IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++){
+                    for (size_t Amount = presize; Amount < muRootValues.size(); Amount++) {
+                        std::ostringstream rootFunc;
                         
+                        rootFunc <<  IDAS_rpar.Get_EIR__Part__Memo_ID(IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << " - (" <<  muRootValues[Amount] << ")";
+                        muRoots.push_back(rootFunc.str());
                     }
-                    while (next != std::string::npos);
                 }
             }
         }
@@ -192,14 +185,18 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
         for(int i = 0; i < NumberOfParts; i++) {
             Data_container(StateVariables_PreviousTimeStep,i) = Data_container(StateVariables,i);
         }
-        
+
        ida_status= IDASolve(ida_mem, Time_Start, &Time_Global_Current, StateVariables, DerivativeVariables, IDA_ONE_STEP);
 
+        if (ida_status == IDA_ROOT_RETURN) {
+
+            IDAGetRootInfo(ida_mem, rootsfound);
+            //std::cout << rootsfound[0] << " " << rootsfound[1] << " " << rootsfound[2] << " " << rootsfound[3] << " " << rootsfound[4] << " " << rootsfound[5] << " " << rootsfound[6] << " " << rootsfound[7] << " " << rootsfound[8] << " " << rootsfound[9] << " " << rootsfound[10] << " " << rootsfound[11] << std::endl;
+        }
+        
         
         TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
-        if (ida_status == IDA_ROOT_RETURN) {
-            IDAGetRootInfo(ida_mem, rootsfound);
-        }
+
         
         if (ida_status == IDA_TSTOP_RETURN) {
             break;

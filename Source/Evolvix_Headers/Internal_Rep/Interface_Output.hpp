@@ -142,24 +142,23 @@ namespace Evolvix {
             /// Get a list of all Timeseries for this Task_ID
             ///
             
-            virtual std::string            Get_EIR__TimeSeriesAmountsManager__User_Name(Evolvix::TimeSeries_ID) const;
-            virtual Evolvix::TimeSeries_ID Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
-            virtual size_t                 Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Evolvix::TimeSeries_ID ID_vpar) const;
-            virtual Evolvix::Part_ID       Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Evolvix::TimeSeries_ID, Evolvix::Part_ID) const;
-            virtual std::string            Get_EIR__TimeSeriesAmountsManager__Observed_Part_Memo_ID(Evolvix::TimeSeries_ID, Evolvix::Part_ID)  const;
-            
-            virtual bool          Get_EIR__TimeSeriesAmountsManager__Exists ( Evolvix::TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Start ( Evolvix::TimeSeries_ID ) const;  // throws an exception if access out of bounds. 
-            virtual double        Get_EIR__TimeSeriesAmountsManager__Time_Stop ( Evolvix::TimeSeries_ID ) const; // throws an exception if access out of bounds.
-            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times ( Evolvix::TimeSeries_ID ) const;
-            virtual std::string   Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts ( Evolvix::TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( Evolvix::TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( Evolvix::TimeSeries_ID ) const;
-            virtual size_t        Get_EIR__TimeSeriesAmountsManager__Accuracy ( Evolvix::TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance ( Evolvix::TimeSeries_ID ) const;
-            virtual double        Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 ( Evolvix::TimeSeries_ID ) const;
-            virtual bool          Get_EIR__TimeSeriesAmountsManager__Flux( Evolvix::TimeSeries_ID ) const;
-            virtual bool          Get_EIR__TimeSeriesAmountsManager__PhaseDiagram( Evolvix::TimeSeries_ID ) const;
+            virtual std::string             Get_EIR__TimeSeriesAmountsManager__User_Name(Evolvix::TimeSeries_ID) const;
+            virtual Evolvix::TimeSeries_ID  Get_EIR__TimeSeriesAmountsManager__ID_Maximal( ) const;
+            virtual size_t                  Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Evolvix::TimeSeries_ID) const;
+            virtual Evolvix::Part_ID        Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Evolvix::TimeSeries_ID, Evolvix::Part_ID) const;
+            virtual std::string             Get_EIR__TimeSeriesAmountsManager__Observed_Part_Memo_ID(Evolvix::TimeSeries_ID, Evolvix::Part_ID)  const;
+            virtual bool                    Get_EIR__TimeSeriesAmountsManager__Exists ( Evolvix::TimeSeries_ID ) const;
+            virtual double                  Get_EIR__TimeSeriesAmountsManager__Time_Start ( Evolvix::TimeSeries_ID ) const;
+            virtual double                  Get_EIR__TimeSeriesAmountsManager__Time_Stop ( Evolvix::TimeSeries_ID ) const;
+            virtual std::vector<double>     Get_EIR__TimeSeriesAmountsManager__Record_Amounts_When_Crossing_Times( Evolvix::TimeSeries_ID) const;
+            virtual std::vector<double>     Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts( Evolvix::TimeSeries_ID) const;
+            virtual double                  Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value ( Evolvix::TimeSeries_ID ) const;
+            virtual double                  Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value ( Evolvix::TimeSeries_ID ) const;
+            virtual size_t                  Get_EIR__TimeSeriesAmountsManager__Accuracy ( Evolvix::TimeSeries_ID ) const;
+            virtual double                  Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance ( Evolvix::TimeSeries_ID ) const;
+            virtual double                  Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance_2 ( Evolvix::TimeSeries_ID ) const;
+            virtual bool                    Get_EIR__TimeSeriesAmountsManager__Flux( Evolvix::TimeSeries_ID ) const;
+            virtual bool                    Get_EIR__TimeSeriesAmountsManager__PhaseDiagram( Evolvix::TimeSeries_ID ) const;
             ////////////////////////////////////////////////////////////////////////////////
 
 

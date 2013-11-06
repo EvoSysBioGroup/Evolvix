@@ -206,7 +206,7 @@ namespace Internal_Rep {
         boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
         
         Evolvix::Action_ID Next_Action_ID;
-    
+        void tokenize_string(const std::string&, Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details*, int);
         
     };
 
