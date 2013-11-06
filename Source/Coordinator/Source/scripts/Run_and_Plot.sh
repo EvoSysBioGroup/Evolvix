@@ -8,8 +8,11 @@ set -e
 APPLICATION_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
 
+# Fix a position for the run and plot log.
+FIXED_LOG_PATH=${APPLICATION_DIR}/Run_and_Plot.log
+
 # Start a log file
-echo -e "Run_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n\n" > Run_and_Plot.log
+echo -e "Run_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n\n" > ${FIXED_LOG_PATH}
 
 # To run in the project build directory
 WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
@@ -17,21 +20,21 @@ WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
 # To run in local dir
 #WORKER_PATH=${APPLICATION_DIR}/Workers
 
-echo -e "\n\n\n*****************\n" | tee -a Run_and_Plot.log
+echo -e "\n\n\n*****************\n" | tee -a ${FIXED_LOG_PATH}
 
-rm -rf "Results/Most_Recent/" | tee -a Run_and_Plot.log
+rm -rf "Results/Most_Recent/" | tee -a ${FIXED_LOG_PATH}
 
 #make most recent folders
-mkdir -p "Results/Most_Recent/Raw_Time_Series" | tee -a Run_and_Plot.log
-mkdir -p "Results/Most_Recent/PDFs" | tee -a Run_and_Plot.log
-mkdir -p "Results/Most_Recent/Quest" | tee -a Run_and_Plot.log
+mkdir -p "Results/Most_Recent/Raw_Time_Series" | tee -a ${FIXED_LOG_PATH}
+mkdir -p "Results/Most_Recent/PDFs" | tee -a ${FIXED_LOG_PATH}
+mkdir -p "Results/Most_Recent/Quest" | tee -a ${FIXED_LOG_PATH}
 
 #Get command line parameters
-[ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." | tee -a Run_and_Plot.log && exit -1
-[[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a Run_and_Plot.log && exit -1
-[[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a Run_and_Plot.log && exit -1
+[ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." | tee -a ${FIXED_LOG_PATH} && exit -1
+[[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a ${FIXED_LOG_PATH} && exit -1
+[[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a ${FIXED_LOG_PATH} && exit -1
 if [[ ! (($3 == "stochastic") || ($3 == "deterministic"))]]; then
-echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script." | tee -a Run_and_Plot.log
+echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script." | tee -a ${FIXED_LOG_PATH}
 exit -1
 fi
 
@@ -39,13 +42,13 @@ QUEST_TXT_FILE_NAME=$1
 QUEST_EPB_FILE_NAME=$2
 SIMULATION_TYPE=$3
 
-echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n" | tee -a Run_and_Plot.log
-mv ${QUEST_EPB_FILE_NAME} Results/Most_Recent/Quest/ >> Run_and_Plot.log
-cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> Run_and_Plot.log
+echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n" | tee -a ${FIXED_LOG_PATH}
+mv ${QUEST_EPB_FILE_NAME} Results/Most_Recent/Quest/ >> ${FIXED_LOG_PATH}
+cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> ${FIXED_LOG_PATH}
 
 
 #change directory so the Evolvix time series data output goes into the right spot
-pushd Results/Most_Recent/Raw_Time_Series >> Run_and_Plot.log
+pushd Results/Most_Recent/Raw_Time_Series >> ${FIXED_LOG_PATH}
 
 
 # Set the appropriate binary to use
@@ -57,26 +60,26 @@ fi
 
 
 # Call the worker
-echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> Run_and_Plot.log
-"${WORKER_BIN}" ../Quest/${QUEST_EPB_FILE_NAME} | tee -a Run_and_Plot.log
+echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> ${FIXED_LOG_PATH}
+"${WORKER_BIN}" ../Quest/${QUEST_EPB_FILE_NAME} | tee -a ${FIXED_LOG_PATH}
 
 # Get back to the original directory
-popd >> Run_and_Plot.log
+popd >> ${FIXED_LOG_PATH}
 
 #run the R script to generate the PDFs
-echo -e "Plotting data produced by the worker\n" | tee -a Run_and_Plot.log
-Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs >> Run_and_Plot.log
+echo -e "Plotting data produced by the worker\n" | tee -a ${FIXED_LOG_PATH}
+Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs >> ${FIXED_LOG_PATH}
 
 #make the archive folder
-mkdir -p "Results/Temporary"  >> Run_and_Plot.log
+mkdir -p "Results/Temporary"  >> ${FIXED_LOG_PATH}
 
 
 #create a copy the most recently generated data and place it in the Evolvix directory
-cp -r "Results/Most_Recent" "Results/Temporary/" | tee -a Run_and_Plot.log
-mv "Results/Temporary/Most_Recent" "Results/Temporary/eData_${DATE_AND_TIME}" | tee -a Run_and_Plot.log
+cp -r "Results/Most_Recent" "Results/Temporary/" | tee -a ${FIXED_LOG_PATH}
+mv "Results/Temporary/Most_Recent" "Results/Temporary/eData_${DATE_AND_TIME}" | tee -a ${FIXED_LOG_PATH}
 
 
-echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Temporary/eData_${DATE_AND_TIME}\n\n\n" | tee -a Run_and_Plot.log
+echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Temporary/eData_${DATE_AND_TIME}\n\n\n" | tee -a ${FIXED_LOG_PATH}
 
 # Open the overview PDF
 #
@@ -88,6 +91,6 @@ echo -e "*****************\n\nA copy of the new PDFs and raw time series data is
 # 
 # On MacOSX it is not necessary to specify the program, just use "open ..."
 # 
-open  "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a Run_and_Plot.log
+open  "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a ${FIXED_LOG_PATH}
 
 
