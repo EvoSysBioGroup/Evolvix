@@ -135,7 +135,10 @@ int main(int argc, char* argv[]) {
     Quest_Stream_AsExpanded.close();
     
     // DEBUG Protofile to screen:
-    std::cout << Internal_Rep_ptr->DebugString();
+    //
+    // Please do not use this any more if it can be avoided.
+    // instead: please use the equivalent output in the results/Quest folder
+    // std::cout << Internal_Rep_ptr->DebugString();
     
     IntRep.Set_EIR__Simulation__Simulation_ID(0);
 
