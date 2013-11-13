@@ -68,6 +68,7 @@ target_link_libraries(Worker_Lib
                       ${BOOST_LOG_SETUP_LIB}
                       ${BOOST_CHRONO_LIB}
                       ${BOOST_DATE_TIME_LIB}
+                      ${BOOST_PROG_OPTS_LIB}
 )
                       
 #######################
@@ -118,9 +119,6 @@ target_link_libraries(Worker_SSA_SDM
     Worker_Lib
     SSA_SDM_Lib
 )
-
-
-
 
 
 
