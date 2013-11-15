@@ -42,22 +42,65 @@
 #ifndef WORKER_H
 #define	WORKER_H
 
-#include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Logger.hpp"
-#include "Evolvix_Headers/Workers/Worker_Exception.hpp"
+#include <Evolvix_Headers/Internal_Rep.hpp>
+#include <Evolvix_Headers/Logger.hpp>
+#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
+
 #include <fstream>
-#include "boost/filesystem.hpp"
 #include <sstream>
+
+#include <boost/program_options.hpp>
+#include <boost/filesystem.hpp>
 
 namespace Evolvix {
 class Worker {
 public:
-    Worker() {}
-    virtual ~Worker() {}
+    Worker();
+    
+    Worker(int argc, char* argv[]);
+    
+    virtual ~Worker();
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @return    True if the --help option was used. False otherwise.
+    ///
+    bool Help_Opt_Used() const;
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Loads the quest specified by Quest_Path.
+    ///  @details   The Quest_Path is set to Default_Quest.Evolvix.epb is no
+    ///             path is specified via the command line.
+    ///  @throws    Worker_Exception if the Quest is not successfuly loaded.
+    ///
+    void Load_Quest();
     
     /// \todo Change when Internal_Rep class exists.
     /// \todo write documentation
     void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+
+private:
+    ::boost::program_options::variables_map Var_Map;
+    
+    ::boost::program_options::options_description Opts_Desc;
+    
+    ::boost::program_options::positional_options_description Pos_Opts_Desc;
+    
+    std::string Quest_Path;
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Processes the command line options.
+    ///  @return    boost::program_options::variables_map containing the option data.
+    ///
+    void Set_Opts(int argc, char* argv[]);
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Sets the Quest_Path, which is based on the command line options.
+    ///  @details   The Quest_Path is set to Default_Quest.Evolvix.epb is no
+    ///             path is specified via the command line.
+    ///  @throws    Worker_Exception if the Quest_Path is invalid.
+    ///
+    void Set_Quest_Path();
+
 };
 }
 
@@ -66,117 +109,6 @@ public:
 ///  @param     String which points to an Evolvix Quest file.
 ///  @return    0 if successful, 1 if not successful
 ///
-
-int main(int argc, char* argv[]) {
-    namespace BFS = boost::filesystem;
-    namespace E = Evolvix;
-    namespace EIR = Evolvix::Internal_Rep;
-
-    /// @todo Provide a way for ELOG to "tee" messages to screen
-    std::cout << "Evolvix Worker Version 0.1 is starting" << std::endl <<std::endl;
-    
-    ELOG(INFO) << "Starting the Worker.";
-    
-    //should only be passed the path to the internal rep file
-    assert(argc < 3);
-    
-    std::string Quest_Path;
-    argc == 2 ? Quest_Path = argv[1] : Quest_Path = "Default_Quest.Evolvix.epb";
-    
-    if(! BFS::exists(Quest_Path)) {
-        ELOG(ERROR) << "Could not find Quest file at " << Quest_Path;
-        return 1;
-    }
-    
-    /// \todo Change this code once the Internal_Rep class exists
-    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
-    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
-    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-        ELOG(ERROR) << "Failed to parse Quest file in the Worker.";
-        return 1;
-    }
-    
-    ELOG(INFO) << "Using Quest file found at " << Quest_Path;
-    
-    
-    // Write a debug EIR to file before transforming.
-    // Give it the same name as the epb file with some addon
-    std::string Quest_Path_AsParsed = Quest_Path + ".AsParsed.txt";
-    std::ofstream Quest_Stream_AsParsed (Quest_Path_AsParsed.c_str(), std::ios::out | std::ios::trunc);
-    Quest_Stream_AsParsed << Internal_Rep_ptr->DebugString() ;
-    if(!  Quest_Stream_AsParsed  ) {
-        ELOG(ERROR) << "Failed to write Quest_Stream_AsParsed in Worker.";
-        return 1;
-    }
-    Quest_Stream_AsParsed.close();
-    
-    
-
-    EIR::Interface_Transformer Quest_Transform ( Internal_Rep_ptr ) ;
-    EIR::Interface_Output IntRep(Internal_Rep_ptr);
-    try {
-    Quest_Transform.Expand_Representation();
-        
-    } catch(const E::Worker_Exception& Ex_rpar) {
-        ELOG(ERROR) << Ex_rpar.what();
-    }
-   
-    // std::cout << Internal_Rep_ptr->DebugString() ;
-    
-    // Write a debug EIR to file after transforming.
-    // Give it the same name as the epb file with some addon
-    std::string Quest_Path_AsExpanded = Quest_Path + ".AsExpanded.txt";
-    std::ofstream Quest_Stream_AsExpanded (Quest_Path_AsExpanded.c_str(), std::ios::out | std::ios::trunc);
-    Quest_Stream_AsExpanded << Internal_Rep_ptr->DebugString() ;
-    if(!  Quest_Stream_AsExpanded ) {
-        ELOG(ERROR) << "Failed to write Quest_Stream_AsExpanded in Worker.";
-        return 1;
-    }
-    Quest_Stream_AsExpanded.close();
-    
-    // DEBUG Protofile to screen:  std::cout << Internal_Rep_ptr->DebugString();
-    
-    IntRep.Set_EIR__Simulation__Simulation_ID(0);
-
-    E::Worker Worker;
-    
-    try {
-        Worker.Start(IntRep);
-    } catch(const E::Worker_Exception& Ex_rpar) {
-        ELOG(ERROR) << Ex_rpar.what();
-
-        // Write a debug EIR to file after transforming.
-        // Give it the same name as the epb file with some addon
-        std::string Quest_Path_AfterSimulation_error = Quest_Path + ".AfterSimulation_error.txt";
-        std::ofstream Quest_Stream_AfterSimulation_error (Quest_Path_AfterSimulation_error.c_str(), std::ios::out | std::ios::trunc);
-        Quest_Stream_AfterSimulation_error << Internal_Rep_ptr->DebugString() ;
-        
-        if(!  Quest_Stream_AfterSimulation_error ) {
-            ELOG(ERROR) << "Failed to write Quest_Stream_AfterSimulation_error in Worker.";
-            return 1;
-        }
-        
-        Quest_Stream_AfterSimulation_error.close();
-            return 1;
-    }
-    
-    
-    // Write a debug EIR to file after transforming.
-    // Give it the same name as the epb file with some addon
-    std::string Quest_Path_AfterSimulation = Quest_Path + ".AfterSimulation.txt";
-    std::ofstream Quest_Stream_AfterSimulation (Quest_Path_AfterSimulation.c_str(), std::ios::out | std::ios::trunc);
-    Quest_Stream_AfterSimulation << Internal_Rep_ptr->DebugString() ;
-    if(!  Quest_Stream_AfterSimulation ) {
-        ELOG(ERROR) << "Failed to write Quest_Stream_AfterSimulation in Worker.";
-        return 1;
-    }
-    
-    Quest_Stream_AfterSimulation.close();
-    
-    
-    
-
-    
-}
+int main(int argc, char* argv[]);
 
 #endif	/* WORKER_H */

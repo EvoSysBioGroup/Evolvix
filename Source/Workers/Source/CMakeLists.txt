@@ -61,6 +61,7 @@ add_dependencies(Worker_Lib
 
 target_link_libraries(Worker_Lib
                       Internal_Rep_Lib
+                      Logger_Lib
                       ${BOOST_FILESYSTEM_LIB}
                       ${BOOST_SYSTEM_LIB}
                       ${BOOST_LOG_LIB}
@@ -70,7 +71,7 @@ target_link_libraries(Worker_Lib
                       ${BOOST_DATE_TIME_LIB}
                       ${BOOST_PROG_OPTS_LIB}
 )
-                      
+        
 #######################
 ##
 #  TSM
