@@ -1,5 +1,5 @@
 /// 
-///  @file  Random_Number_Generator.cpp
+///  @file  Propensity_Function_Utils.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 6/20/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 8/22/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -32,33 +32,38 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      A copy constructor will eventually be needed.
-///  @bug       none
+///  @todo      <#ToDo_here#>
+///  @bug       <#ToDo_here#>
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     none
-///  @details   none
+///  @brief     <#ToDo_brief_description#>
+///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/Random_Number_Generator.hpp"
+#ifndef Propensity_Function_Utils_hpp
+#define Propensity_Function_Utils_hpp
 
-namespace EMA = ::Evolvix::Model_Analyzer;
+#include <Evolvix_Headers/Types.hpp>
+#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
+#include <Evolvix_Headers/Model_Analyzer/CFD/CFD_Part.hpp>
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
+#include <muParser/muParser.h>
+#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 
-EMA::Random_Number_Generator::Random_Number_Generator() {}
+#include <vector>
+#include <sstream>
+#include <algorithm>
 
-EMA::Random_Number_Generator::~Random_Number_Generator() {}
-
-EMA::Random_Number_Generator::result_type EMA::Random_Number_Generator::operator()() {
-    return MT_Gen();
-}
-
-void EMA::Random_Number_Generator::Seed(uint32_t Seed_vpar) {
-    MT_Gen.seed(Seed_vpar);
-}
-
-EMA::Random_Number_Generator::result_type EMA::Random_Number_Generator::min() BOOST_PREVENT_MACRO_SUBSTITUTION {
-    return MT_Gen.min();
-}
-
-EMA::Random_Number_Generator::result_type EMA::Random_Number_Generator::max() BOOST_PREVENT_MACRO_SUBSTITUTION {
-    return MT_Gen.max();
-}
+namespace Evolvix {
+namespace Model_Analyzer {
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Translates a Memo_ID into a Part_ID.
+    ///  @param     std::string is the Memo_ID to be translated
+    ///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
+    ///  @return    Part_ID contains the Part_ID corresponding to the Memo_ID.
+    ///
+    Evolvix::Part_ID Translate_Memo_ID(const std::string& Memo_ID_rpar,
+                                       const std::vector<
+                                            std::string
+                                       >& Memo_IDs_rpar);
+}}
+#endif

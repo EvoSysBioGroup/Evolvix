@@ -48,41 +48,7 @@ namespace ublas = boost::numeric::ublas;
 
 E::Worker_CFD::Worker_CFD()
 : Rel_Eps(0.02),
-  RNG_ptr(Create_RNG()) {
-//      try {
-//          PO::options_description Desc("Allowed options");
-//          Desc.add_options()
-//          ("help,h", "Produce help message.")
-//          ("quest,q", PO::value<std::string>(), "Set Evolvix quest path")
-//          ("rtol", "Set the minimum relative tolerance of the estimates.")
-//          ;
-//          
-//          PO::positional_options_description Pos_Opt_Desc;
-//          Pos_Opt_Desc.add("quest", 1); //the "1" means max # of quests is 1
-//          
-//          PO::store(PO::command_line_parser(argc_vpar, argv_vpar)
-//                    .options(Desc).positional(Pos_Opt_Desc).run(),
-//                    Var_Map);
-//          PO::notify(Var_Map);
-//          
-//          //return if "help" was chosen
-//          if(Var_Map.count("help") || Var_Map.empty()) {
-//              std::cout << std::endl
-//              << "Worker_CFD [Quest_File] [options]"
-//              << std::endl << std::endl
-//              << Desc << std::endl;
-//              return;
-//          }
-//          
-//          if(Var_Map.count("quest")) {
-//              std::cout << Var_Map["quest"].as<std::string>() << std::endl;
-//          }
-//      }
-//      catch(std::exception& Ex_rpar) {
-//          std::cerr << Ex_rpar.what() << std::endl;
-//      }
-
-}
+  RNG_ptr(Create_RNG()) {}
 
 std::shared_ptr<E::Random_Number_Generator> E::Worker_CFD::Create_RNG() const {
     std::shared_ptr<E::Random_Number_Generator> RNG_ptr =

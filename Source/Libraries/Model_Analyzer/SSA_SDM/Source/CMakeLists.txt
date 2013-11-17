@@ -46,15 +46,23 @@ Set_Up_External_Project_muparser()
 
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
 set(Types_Header "${EVOLVIX_HEADER_DIR}/Types.hpp")
-set(nCr_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/nCr.hpp")
+set(nCr_Header "${EVOLVIX_HEADER_DIR}/Tool/nCr.hpp")
+set(RNG_Header "${EVOLVIX_HEADER_DIR}/Tool/Random_Number_Generator.hpp")
+set(Propensity_Function_Utils_Header "${EVOLVIX_HEADER_DIR}/Tool/Propensity_Function_Utils.hpp")
 file(GLOB SSA_SDM_Headers "${EVOLVIX_HEADER_DIR}/Model_Analyzer/SSA_SDM/*.hpp")
-file(GLOB SSA_SDM_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+
+file(GLOB SSA_SDM_CPP_Files
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
+    "${EVOLVIX_SOURCE_LIB_DIR}/Tool/Random_Number_Generator.cpp"
+    "${EVOLVIX_SOURCE_LIB_DIR}/Tool/Propensity_Function_Utils.cpp")
 
 #Construct the library
 add_library(SSA_SDM_Lib STATIC
     ${Model_Analyzer_Header}
     ${Types_Header}
     ${nCr_Header}
+    ${RNG_Header}
+    ${Propensity_Function_Utils_Header}
     ${SSA_SDM_Headers}  
     ${SSA_SDM_CPP_Files}
 )

@@ -66,7 +66,7 @@ Evolvix::Action_ID EMA::Action::Get_ID() const {
 }
 
 void EMA::Action::Execute() {
-    std::vector<std::pair<Part*, double> >::iterator Pair_it = Affected_Parts.begin();
+    std::vector<std::pair<Part*, double>>::iterator Pair_it = Affected_Parts.begin();
     for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
         Part* Part_ptr = Pair_it->first;
         double Net_Change = Pair_it->second;
@@ -100,7 +100,7 @@ void EMA::Action::Update_Propensity() {
 }
 
 void EMA::Action::Update_Previous_Time_Step_Part_Amounts() {
-    std::vector<std::pair<Part*, double> >::iterator Pair_it = Affected_Parts.begin();
+    std::vector<std::pair<Part*, double>>::iterator Pair_it = Affected_Parts.begin();
     for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
         Pair_it->first->Update_Previous_Amount();
     }
@@ -113,7 +113,7 @@ void EMA::Action::Add_Affected_Part(const std::pair<Part*, double>&  Affected_Pa
 
 std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
     std::vector<Evolvix::Part_ID> IDs_Of_Affected_Parts;
-    std::vector<std::pair<Part*, double> >::const_iterator Pair_it = Affected_Parts.begin();
+    std::vector<std::pair<Part*, double>>::const_iterator Pair_it = Affected_Parts.begin();
     for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
         IDs_Of_Affected_Parts.push_back(Pair_it->first->Get_ID());
     }
@@ -124,13 +124,16 @@ void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,
                                           std::vector<Part>& Parts_rpar,
                                           const std::vector<std::string>& Memo_IDs_rpar) {
     Propensity_Function.SetExpr(Expression_rpar);
-    Link_Variables_To_Amounts(Parts_rpar, Memo_IDs_rpar);
+    Link_Variables_To_Amounts(Parts_rpar,
+                              Memo_IDs_rpar);
     Update_Propensity();
 }
 
 void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
-                                            const std::vector<std::string>& Memo_IDs_rpar) {
-    mu::varmap_type Variables;
+                                            const std::vector<
+                                                std::string
+                                            >& Memo_IDs_rpar) {
+    ::mu::varmap_type Variables;
     
     try {
         Variables = Propensity_Function.GetUsedVar();
@@ -139,13 +142,12 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
         Msg
         << "Could not parse the variables." << std::endl
         << Ex_rpar.GetMsg() << std::endl
-        << "Action: " << Get_ID() << std::endl
         << "Function: " << Propensity_Function.GetExpr();
         
         throw Worker_Exception(Msg.str());
     }
-
-    mu::varmap_type::const_iterator Var_it = Variables.begin();
+    
+    ::mu::varmap_type::const_iterator Var_it = Variables.begin();
     for(; Var_it != Variables.end(); ++Var_it) {
         std::string Memo_ID = Var_it->first;
         
@@ -158,7 +160,6 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
             std::stringstream Msg;
             Msg
             << Ex_rpar.what() << std::endl
-            << "Action " << Get_ID() << std::endl
             << "Function: " << Propensity_Function.GetExpr() << std::endl;
             
             throw Worker_Exception(Msg.str());

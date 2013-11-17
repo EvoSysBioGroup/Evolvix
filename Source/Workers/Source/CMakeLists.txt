@@ -121,5 +121,28 @@ target_link_libraries(Worker_SSA_SDM
     SSA_SDM_Lib
 )
 
+#######################
+##
+#  CFD
+##
+
+project(Worker_CFD)
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Source"
+                 "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/lib"
+)
+
+add_executable(Worker_CFD
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_CFD.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD.cpp"
+)
+
+target_link_libraries(Worker_CFD
+    Worker_Lib
+    TSM_Lib
+    CFD_Lib
+)
+
+
 
 

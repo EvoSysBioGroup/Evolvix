@@ -1,5 +1,5 @@
 /// 
-///  @file  Translate_Memo_ID.cpp
+///  @file  nCr_Tests.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 8/22/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 7/1/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -32,36 +32,39 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Translate_Memo_ID.hpp>
-#include <string>
+#include "gtest/gtest.h"
+#include "Evolvix_Headers/Tool/nCr.hpp"
+#include "Evolvix_Headers/Types.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 
-////////////////////////////////////////////////////////////////////////////////
-///  @brief     Translates a Memo_ID into a Part_ID.
-///  @param     std::string is the Memo_ID to be translated
-///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
-///  @return    Part_ID contains the Part_ID corresponding to the Memo_ID.
-///
-Evolvix::Part_ID EMA::Translate_Memo_ID(const std::string& Memo_ID_rpar,
-                                        const std::vector<std::string>& Memo_IDs_rpar) {
-    std::vector<std::string>::const_iterator Memo_ID_it =
-        std::find(Memo_IDs_rpar.begin(), Memo_IDs_rpar.end(), Memo_ID_rpar);
+TEST(nCr, NZeroChoose1) {
+    EXPECT_EQ(EMA::nCr(0,1),0);
+
+}
+
+TEST(nCr, N1Choose1) {
+    EXPECT_EQ(1, EMA::nCr(1,1));
+}
+
+TEST(nCr, VariousParameters) {
+    EXPECT_EQ(50,         EMA::nCr(50,1));
+    EXPECT_EQ(15,         EMA::nCr(6,2));
+    EXPECT_EQ(1,          EMA::nCr(3,3));
+    EXPECT_EQ(1140,       EMA::nCr(20,3));
+    EXPECT_EQ(1249975000, EMA::nCr(50000, 2));
+    EXPECT_EQ(2573031125, EMA::nCr(500, 4));
     
-    if(Memo_ID_it == Memo_IDs_rpar.end()) {
-        std::stringstream Msg;
-        Msg
-        << "Could not find the Memo_ID " << Memo_ID_rpar
-        << " in the Evolvix internal representation.";
-        
-        throw Worker_Exception(Msg.str());
-    }
-    return Memo_ID_it - Memo_IDs_rpar.begin();
+    double Expected_Answer = 202432507874625006000.0;
+    EXPECT_EQ(Expected_Answer, EMA::nCr(30000, 5));
+    
+    Expected_Answer = 21694879210030382895825000.0;
+    EXPECT_EQ(Expected_Answer, EMA::nCr(50000, 6));
 }
