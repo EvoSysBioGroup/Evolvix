@@ -46,7 +46,6 @@
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 #include <Evolvix_Headers/Model_Analyzer/CFD/CFD_Part.hpp>
 #include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
-#include <muParser/muParser.h>
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 
 #include <vector>

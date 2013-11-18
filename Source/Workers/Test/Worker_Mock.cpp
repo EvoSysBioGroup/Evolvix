@@ -1,5 +1,5 @@
 /// 
-///  @file  Mock_Worker.hpp
+///  @file  Worker_Mock.cpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -39,9 +39,24 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Evolvix_Mock_Worker_hpp
-#define Evolvix_Mock_Worker_hpp
+#include <Evolvix_Headers/Workers/Worker_Mock.hpp>
 
+namespace E = ::Evolvix;
 
+int main(int argc, char* argv[]) {
+    E::Worker_Mock myWorker;
+    return myWorker.Initialize_And_Run(argc, argv);
+}
 
-#endif
+E::Worker_Mock::Worker_Mock() {}
+
+E::Worker_Mock::~Worker_Mock() {}
+
+void E::Worker_Mock::Define_Extra_Opts(int argc, char* argv[]) {
+    Opts_Desc.add_options()
+    ("Mock_Extra_Opt,m" , "Test option.");
+}
+
+void E::Worker_Mock::Run() {
+    std::cout << "Test run.";
+}

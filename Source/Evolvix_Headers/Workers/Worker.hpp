@@ -42,12 +42,18 @@
 #ifndef WORKER_H
 #define	WORKER_H
 
+#ifndef WORKER_TYPE
+    #define WORKER_TYPE Worker
+#endif
+
 #include <Evolvix_Headers/Internal_Rep.hpp>
 #include <Evolvix_Headers/Logger.hpp>
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 
 #include <fstream>
 #include <sstream>
+#include <type_traits>
+#include <assert.h>
 
 #include <boost/program_options.hpp>
 #include <boost/filesystem.hpp>
@@ -57,14 +63,42 @@ class Worker {
 public:
     Worker();
     
-    Worker(int argc, char* argv[]);
-    
     virtual ~Worker();
+
+    virtual int Initialize_And_Run(int argc, char* argv[]);
+
+protected:
+    ::boost::program_options::variables_map Var_Map;
+    
+    ::boost::program_options::options_description Opts_Desc;
+    
+    ::boost::program_options::positional_options_description Pos_Opts_Desc;
+    
+    ::Evolvix::Internal_Rep::Interface_Output Int_Rep;
+    
+private:
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Sets all of the command line options.
+    ///  @throws    Worker_Exception
+    ///
+    void Set_Opts(int argc, char* argv[]);
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Sets the basic command line options.
+    ///  @throws    Worker_Exception
+    ///
+    void Define_Basic_Opts(int argc, char* argv[]);
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Sets the extra command line options.
+    ///  @throws    Worker_Exception
+    ///
+    virtual void Define_Extra_Opts(int argc, char* argv[]);
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @return    True if the --help option was used. False otherwise.
     ///
-    bool Help_Opt_Used() const;
+    virtual bool Help_Opt_Used() const;
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Loads the quest specified by Quest_Path.
@@ -72,26 +106,7 @@ public:
     ///             path is specified via the command line.
     ///  @throws    Worker_Exception if the Quest is not successfuly loaded.
     ///
-    void Load_Quest();
-    
-    /// \todo Change when Internal_Rep class exists.
-    /// \todo write documentation
-    void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
-
-private:
-    ::boost::program_options::variables_map Var_Map;
-    
-    ::boost::program_options::options_description Opts_Desc;
-    
-    ::boost::program_options::positional_options_description Pos_Opts_Desc;
-    
-    std::string Quest_Path;
-    
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Processes the command line options.
-    ///  @return    boost::program_options::variables_map containing the option data.
-    ///
-    void Set_Opts(int argc, char* argv[]);
+    virtual void Load_Quest();
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Sets the Quest_Path, which is based on the command line options.
@@ -99,8 +114,11 @@ private:
     ///             path is specified via the command line.
     ///  @throws    Worker_Exception if the Quest_Path is invalid.
     ///
-    void Set_Quest_Path();
-
+    std::string Get_Quest_Path();
+    
+    /// \todo Change when Internal_Rep class exists.
+    /// \todo write documentation
+    virtual void Run();
 };
 }
 
@@ -110,5 +128,13 @@ private:
 ///  @return    0 if successful, 1 if not successful
 ///
 int main(int argc, char* argv[]);
+
+/*main function should look like
+ int main(int argc, char* argv[]) {
+ WORKER_TYPE myWorker(argc, argv);
+ myWorker.Initialize_And_Run();
+ }
+*/
+
 
 #endif	/* WORKER_H */

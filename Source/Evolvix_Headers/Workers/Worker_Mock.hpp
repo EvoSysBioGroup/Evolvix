@@ -1,5 +1,5 @@
 /// 
-///  @file  Mock_Worker.cpp
+///  @file  Worker_Mock.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -39,6 +39,26 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
+#ifndef Evolvix_Worker_Mock_hpp
+#define Evolvix_Worker_Mock_hpp
+
 #include <Evolvix_Headers/Workers/Worker.hpp>
 
-void ::Evolvix::Worker::Start(const ::Evolvix::Internal_Rep::Interface_Output& Int_Rep_rpar) {}
+namespace Evolvix {
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief   Use for testing general Worker functionality.
+    ////////////////////////////////////////////////////////////////////////////////
+    class Worker_Mock : public Worker {
+    public:
+        Worker_Mock();
+        
+        virtual ~Worker_Mock();
+        
+        virtual void Define_Extra_Opts(int argc, char* argv[]);
+        
+        virtual void Run();
+    };
+}
+
+
+#endif

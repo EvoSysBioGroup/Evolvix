@@ -43,25 +43,25 @@
 
 namespace E = ::Evolvix;
 
-int main(int argc, char* argv[]) {
-    try {
-        E::Worker Worker(argc, argv);
-        
-        //do not continue if the user is just using the --help option
-        if(Worker.Help_Opt_Used()) return 0;
+//int main(int argc, char* argv[]) {
+//    try {
+//        E::Worker Worker(argc, argv);
+//        
+//        //do not continue if the user is just using the --help option
+//        if(Worker.Help_Opt_Used()) return 0;
+//
+//        std::cout << "Evolvix Worker Version 0.1.6 is starting."
+//                  << std::endl <<std::endl;
+//        
+//        ELOG(INFO) << "Starting the Worker.";
+//        Worker.Load_Quest();
+//        Worker.Start(Int_Rep);
+//    } catch(const E::Worker_Exception& Ex_rpar) {
+//        ELOG(ERROR) << Ex_rpar.what();
+//        return 1;
+//    }
+//    return 0;
 
-        std::cout << "Evolvix Worker Version 0.1.6 is starting."
-                  << std::endl <<std::endl;
-        
-        ELOG(INFO) << "Starting the Worker.";
-        Worker.Load_Quest();
-        //Worker.Start(IntRep);
-    } catch(const E::Worker_Exception& Ex_rpar) {
-        ELOG(ERROR) << Ex_rpar.what();
-        return 1;
-    }
-    return 0;
-    
     /// @todo Provide a way for ELOG to "tee" messages to screen
     
 
@@ -125,50 +125,66 @@ int main(int argc, char* argv[]) {
      }
      
      Quest_Stream_AfterSimulation.close();*/
-}
+//}
 
-E::Worker::Worker() {}
+E::Worker::Worker()
+: Opts_Desc("Allowed options") {}
 
-E::Worker::Worker(int argc_vpar, char* argv_vpar[])
-    : Opts_Desc("Allowed options:") {
-    Set_Opts(argc_vpar, argv_vpar);
-}
+E::Worker::~Worker(){}
 
-void E::Worker::Set_Opts(int argc_vpar, char* argv_vpar[]) {
-    namespace PO = ::boost::program_options;
-    
+int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
     try {
-        Opts_Desc.add_options()
-        ("help,h", "Produce help message.")
-        ("quest,q", PO::value<std::string>(), "Set Evolvix quest path.")
-        ;
+        Set_Opts(argc, argv);
         
-        Pos_Opts_Desc.add("quest", 1); //the "1" means max # of quests is 1
-        
-        PO::store(PO::command_line_parser(argc_vpar, argv_vpar)
-                  .options(Opts_Desc).positional(Pos_Opts_Desc).run(),
-                  Var_Map);
-        PO::notify(Var_Map);
-        
-        //return if "help" was chosen
-        if(Var_Map.count("help")) {
-            std::cout << std::endl
-            << "Worker_CFD [Quest_File] [options]"
-            << std::endl << std::endl
-            << Opts_Desc << std::endl;
+        if(Help_Opt_Used()) {
+            std::cout << "Worker [Quest_File] [options]"
+                      << std::endl << std::endl
+                      << Opts_Desc << std::endl;
+            return 0;
         }
+        Load_Quest();
+        Run();
+    } catch(const std::exception& Ex_rpar) {
+        ELOG(ERROR) << Ex_rpar.what();
+        return 1;
     }
-    catch(std::exception& Ex_rpar) {
-        std::cerr << Ex_rpar.what() << std::endl;
-        //put in message saying to use --help
-    }
+    return 0;
+}
+
+void E::Worker::Set_Opts(int argc, char* argv[]) {
+    Define_Basic_Opts(argc, argv);
+    Define_Extra_Opts(argc, argv);
+    
+    namespace PO = ::boost::program_options;
+    PO::store(PO::command_line_parser(argc, argv)
+              .options(Opts_Desc).positional(Pos_Opts_Desc).run(),
+              Var_Map);
+    PO::notify(Var_Map);
+}
+
+void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
+    namespace PO = ::boost::program_options;
+    Opts_Desc.add_options()
+    ("help,h", "Produce help message.")
+    ("quest,q", PO::value<std::string>(), "Set Evolvix quest path.");
+    
+    Pos_Opts_Desc.add("quest", 1); //the "1" means max # of quests is 1
+}
+
+void E::Worker::Define_Extra_Opts(int argc, char* argv[]) {
+    throw Worker_Exception("Attempting to set extra program options for the "
+                           "base Worker class.");
+}
+
+bool E::Worker::Help_Opt_Used() const {
+    return Var_Map.count("help") > 0; //returns true if --help option used
 }
 
 void E::Worker::Load_Quest() {
     /// \todo Change the code in this function once the Internal_Rep class exists
     namespace EIR = Evolvix::Internal_Rep;
     
-    Set_Quest_Path();
+    std::string Quest_Path = Get_Quest_Path();
     
     EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
     std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
@@ -179,18 +195,13 @@ void E::Worker::Load_Quest() {
     ELOG(INFO) << "Using Quest file at " << Quest_Path;
     
     EIR::Interface_Transformer Quest_Transform ( Internal_Rep_ptr ) ;
-    EIR::Interface_Output IntRep(Internal_Rep_ptr);
-    try {
-        Quest_Transform.Expand_Representation();
-        
-    } catch(const E::Worker_Exception& Ex_rpar) {
-        ELOG(ERROR) << Ex_rpar.what();
-    }
-    
-    IntRep.Set_EIR__Simulation__Simulation_ID(0);
+    Int_Rep = EIR::Interface_Output(Internal_Rep_ptr);
+    Quest_Transform.Expand_Representation();
+    Int_Rep.Set_EIR__Simulation__Simulation_ID(0);
 }
     
-void E::Worker::Set_Quest_Path() {
+std::string E::Worker::Get_Quest_Path() {
+    std::string Quest_Path;
     if(Var_Map.count("quest")) {
         Quest_Path = Var_Map["quest"].as<std::string>();
     } else {
@@ -202,10 +213,12 @@ void E::Worker::Set_Quest_Path() {
         stream << "Could not find Quest file at " << Quest_Path;
         throw Worker_Exception(stream.str());
     }
+    return Quest_Path;
 }
 
-E::Worker::~Worker(){}
-
-bool E::Worker::Help_Opt_Used() const {
-    return Var_Map.count("help") > 0; //returns true if --help option used
+void E::Worker::Run() {
+    throw Worker_Exception("Cannot run the Worker base class. Make sure "
+                           "that the main function creates a derived Worker "
+                           "object. Also check that the virtual Run() function "
+                           "is overridden in the derived Worker class.");
 }

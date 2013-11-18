@@ -66,7 +66,7 @@ add_executable(Worker_Tests
 
 add_dependencies(Worker_Tests
 	Worker_Lib
-	Mock_Worker
+	Worker_Mock
 	gmock
 	gtest
 	boost
@@ -93,19 +93,20 @@ add_custom_command(
 
 #######################
 ##
-#  Mock_Worker
+#  Worker_Mock
 ##
-add_executable(Mock_Worker
-    "${CMAKE_CURRENT_SOURCE_DIR}/Mock_Worker.cpp"
+add_executable(Worker_Mock
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
 )
 
-add_dependencies(Mock_Worker
+add_dependencies(Worker_Mock
     Worker_Lib
 )
 
-target_link_libraries(Mock_Worker Worker_Lib)
+target_link_libraries(Worker_Mock Worker_Lib)
 
-set_target_properties(Mock_Worker PROPERTIES LINKER_LANGUAGE "CXX")
+set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
 
 #######################
 ##

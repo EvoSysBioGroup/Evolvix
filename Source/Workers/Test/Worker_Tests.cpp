@@ -48,11 +48,13 @@ namespace BFS = ::boost::filesystem;
 
 class Prog_Opts_Tests : public ::testing::Test {
 protected:
-    virtual void SetUp() {}
+    virtual void SetUp() {
+        Run_Regex = std::regex("Test run.");
+    }
     
-    static std::string Capture_Output(std::string Command) {
+    static std::pair<int, std::string> Get_Ret_Code_And_Output(std::string Command) {
         FILE* Pipe = popen(Command.c_str(), "r");
-        if (!Pipe) return "";
+        if (!Pipe) return std::make_pair<>(1, "");
         
         char Buffer[128];
         std::string Output = "";
@@ -60,51 +62,81 @@ protected:
             if(fgets(Buffer, 128, Pipe) != NULL)
                 Output += Buffer;
         }
-        pclose(Pipe);
-        return Output;
+        //ret value of command is pclose(Pipe)/256
+        return std::make_pair<>(pclose(Pipe)/256, Output);
     }
     
-    static void Check_Output(const std::string& Output_rpar,
-                             const std::regex& Regex_rpar) {
-        if(std::regex_search(Output_rpar.begin(),
-                             Output_rpar.end(),
-                             Regex_rpar))
-        {
-            SUCCEED();
-        } else {
-            FAIL();
-        }
+    static bool Regex_Found(const std::string& Output_rpar,
+                            const std::regex& Regex_rpar) {
+        if(std::regex_search(Output_rpar, Regex_rpar)) return true;
+        return false;
     }
+
+    std::regex Run_Regex;
 };
 
-TEST_F(Prog_Opts_Tests, Default) {
+TEST_F(Prog_Opts_Tests, Help) {
+    auto Info_Long_Opt  = Get_Ret_Code_And_Output("./Worker_Mock --help");
+    auto Info_Short_Opt = Get_Ret_Code_And_Output("./Worker_Mock -h");
+    
+    EXPECT_EQ(0, Info_Long_Opt.first);
+    EXPECT_EQ(0, Info_Short_Opt.first);
+    
+    //checks that the help menu displays and that Worker_Mock's
+    //Define_Extra_Opts function is called.
+    std::string Regex_str("Mock_Extra_Opt");
+    std::regex Regex(Regex_str);
+    EXPECT_TRUE(Regex_Found(Info_Long_Opt.second, Regex));
+    EXPECT_TRUE(Regex_Found(Info_Short_Opt.second, Regex));
+}
+
+TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
+    auto Info = Get_Ret_Code_And_Output("./Worker_Mock");
+    EXPECT_EQ(1, Info.first); //ret code is 1 because default quest not found
+}
+
+TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
     BFS::copy("./Quest_Files/Default_Quest.Evolvix.epb",
               "./Default_Quest.Evolvix.epb");
-    std::string Output = Capture_Output("./Mock_Worker");
+    auto Info = Get_Ret_Code_And_Output("./Worker_Mock");
     BFS::remove("./Default_Quest.Evolvix.epb");
-        std::cout << Output;
-    std::regex Regex("Evolvix Worker Version [0-9]+.[0-9]+.[0-9]+ is starting.");
-    Check_Output(Output, Regex);
     
-    std::smatch result;
-    std::regex Error_Regex("Error*");
-
-    ASSERT_FALSE(std::regex_search(Output.begin(),
-                                   Output.end(),
-                                   Error_Regex));
+    //check that the worker ran successfully
+    EXPECT_EQ(0, Info.first); //ret code should be 0
+    EXPECT_TRUE(Regex_Found(Info.second, Run_Regex));
 }
 
-TEST_F(Prog_Opts_Tests, No_Default_Quest) {
-    std::string Output = Capture_Output("./Mock_Worker");
-    std::regex Regex("*Could not find Quest file at*");
-    Check_Output(Output, Regex);
+TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
+    auto Info = Get_Ret_Code_And_Output("./Worker_Mock Bad_Path.epb");
+    EXPECT_EQ(1, Info.first);
 }
 
-TEST_F(Prog_Opts_Tests, Help) {
-    std::string Output_Long = Capture_Output("./Mock_Worker --help");
-    std::string Output_Short = Capture_Output("./Mock_Worker -h");
+TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
+    std::string Cmd1 = "./Worker_Mock Quest_Files/Transcription_Translation.epb";
+    auto Info_Positional
+        = Get_Ret_Code_And_Output(Cmd1.c_str());
     
-    std::regex Regex("Allowed options:");
-    Check_Output(Output_Long, Regex);
-    Check_Output(Output_Short, Regex);
+    std::string Cmd2 = "./Worker_Mock -qQuest_Files/Transcription_Translation.epb";
+    auto Info_Explicit
+        = Get_Ret_Code_And_Output(Cmd2.c_str());
+    
+    //check that the worker ran
+    EXPECT_EQ(0, Info_Positional.first);
+    EXPECT_EQ(0, Info_Explicit.first);
+    EXPECT_TRUE(Regex_Found(Info_Positional.second, Run_Regex));
+    EXPECT_TRUE(Regex_Found(Info_Explicit.second,   Run_Regex));
+}
+
+TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
+    auto Info
+        = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb -h");
+    EXPECT_EQ(0, Info.first);
+    
+    //checks that the help menu displays and that Worker_Mock's
+    //Define_Extra_Opts function is called.
+    EXPECT_TRUE(Regex_Found(Info.second, std::regex("*Mock_Extra_Opt*")));
+    
+    //check that the worker did not run
+    EXPECT_FALSE(Regex_Found(Info.second, Run_Regex));
+    
 }

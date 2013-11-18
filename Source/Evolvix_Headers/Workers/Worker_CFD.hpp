@@ -42,6 +42,8 @@
 #ifndef WORKER_CFD_hpp
 #define	WORKER_CFD_hpp
 
+#define WORKER_TYPE Worker_CFD
+
 #include "Evolvix_Headers/Workers/Worker.hpp"
 #include "Evolvix_Headers/Model_Analyzer/CFD/CFD.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
@@ -61,11 +63,13 @@ namespace Evolvix {
     class Worker_CFD : public Worker {
     public:
         Worker_CFD();
+        
         virtual ~Worker_CFD();
         
-        /// \todo Change this code once the Internal_Rep class exists
+        virtual void Define_Extra_Opts(int argc, char* argv[]);
+        
         /// \todo add documentation
-        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+        virtual void Run();
     
     private:
         typedef std::pair<std::string, std::string> String_Pair_t;
@@ -105,43 +109,29 @@ namespace Evolvix {
         
         //void Load_Experimental_Data(::Evolvix::Part_ID Max_ID_vpar);
         
-        void Run_CFD(const ::Evolvix::Internal_Rep::Interface_Output&
-                     IntRep_rpar);
+        void Get_Means();
         
-        void Get_Means(const ::Evolvix::Internal_Rep::Interface_Output&
-                       IntRep_rpar);
+        void Calculate_Derivs();
         
-        void Calculate_Derivs(const ::Evolvix::Internal_Rep::Interface_Output&
-                                IntRep_rpar);
-        
-        void Set_Propensity_Functions(std::pair<::Evolvix::Action_ID, double> Param_Pair_vpar,
-                                      const ::Evolvix::Internal_Rep::Interface_Output& IntRep_rpar,
+        void Set_Propensity_Functions(std::pair<::Evolvix::Action_ID,
+                                      double> Param_Pair_vpar,
                                       ::Evolvix::Model_Analyzer::CFD& CFD_rpar);
         
-        void Set_Propensity_Functions(const ::Evolvix::Internal_Rep::Interface_Output& IntRep_rpar,
-                                      ::Evolvix::Model_Analyzer::CFD& CFD_rpar);
+        void Set_Propensity_Functions(::Evolvix::Model_Analyzer::CFD& CFD_rpar);
         
         String_Pair_t Get_Propensity_Function_Perturbed(::Evolvix::Action_ID ID_vpar,
-                                                            double Param_Value_vpar,
-                                                            const ::Evolvix::Internal_Rep::Interface_Output&
-                                                            IntRep_rpar);
+                                                            double Param_Value_vpar);
         
         std::string Get_Propensity_Function_Not_Perturbed(::Evolvix::Action_ID ID_vpar,
-                                                          double Param_Value_vpar,
-                                                          const ::Evolvix::Internal_Rep::Interface_Output&
-                                                            IntRep_rpar);
+                                                          double Param_Value_vpar);
         
-        void Calculate_Deriv_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
-                                                    IntRep_rpar,
-                                                  double Abs_Eps);
+        void Calculate_Deriv_Means_And_Std_Errors(double Abs_Eps);
         
-        void Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
-                                                IntRep_rpar);
+        void Calculate_Means_And_Std_Errors();
         
         void Write_Deriv_Means_And_Std_Errors(::Evolvix::Action_ID ID_vpar) const;
         
-        void Calculate_Means(const ::Evolvix::Internal_Rep::Interface_Output&
-                                IntRep_rpar);
+        void Calculate_Means();
         
         void Write_Matrix_To_File(std::ofstream& File_rpar,
                                   const boost::numeric::ublas::matrix<double>& Mat_rpar) const;

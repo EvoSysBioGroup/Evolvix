@@ -46,6 +46,11 @@ namespace EIR = ::Evolvix::Internal_Rep;
 namespace EMA = ::Evolvix::Model_Analyzer;
 namespace ublas = boost::numeric::ublas;
 
+int main(int argc, char* argv[]) {
+    E::Worker_CFD myWorker;
+    myWorker.Initialize_And_Run(argc, argv);
+}
+
 E::Worker_CFD::Worker_CFD()
 : Rel_Eps(0.02),
   RNG_ptr(Create_RNG()) {}
@@ -65,20 +70,58 @@ std::shared_ptr<E::Random_Number_Generator> E::Worker_CFD::Create_RNG() const {
 
 E::Worker_CFD::~Worker_CFD() {}
 
-void E::Worker::Start(const EIR::Interface_Output& IntRep_rpar) {
-    E::Worker_CFD Worker_CFD_Instance;
-    Worker_CFD_Instance.Start(IntRep_rpar);
+void E::Worker_CFD::Define_Extra_Opts(int argc, char* argv[]) {
+        Opts_Desc.add_options()
+        ("both,b" , "Estimate the expected values and derivatives.")
+        ("func,f" , "Only estimate the expected values.")
+        ("deriv,d" , "Only estimate the derivatives.")
+        ("rtol,r" , "Relative tolerance for the estimates.")
+        ("eps,e" , "Epsilon for the finite differences.");
 }
 
-void E::Worker_CFD::Start(const EIR::Interface_Output& IntRep_rpar) {
+void E::Worker_CFD::Run() {
+    //check that the options are sane (ie -f and -d are not both used, or in conjunction with -b)
+
+    
     ELOG(INFO) << "Starting the CFD Worker.";
     Load_Info_For_CFD();
-    //Load_Experimental_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal());
-
-    Run_CFD(IntRep_rpar);
     
-    //std::cout << "std dev: " << Standard_Dev_Target;
-    //std::cout << "param  : " << Current_Vals_Unknown_Parameters[0];
+    //Load_Experimental_Data(Int_Rep.Get_EIR__Part__ID_Maximal());
+    
+    CFD_Simulator.Initialize(Int_Rep);
+    CFD_Simulator.Set_Random_Number_Generator(RNG_ptr);
+    
+    if(boost::filesystem::exists("Output")) {
+        boost::filesystem::remove_all("Output");
+    }
+    
+    boost::filesystem::create_directories("Output");
+    chdir("Output");
+    
+    std::ofstream Derivs_File("Derivatives.txt");
+    std::ofstream Means_File("Means.txt");
+    
+    Derivs_File << Int_Rep.Get_EIR__Part__ID_Maximal() << ", "
+    << Times_To_Record.size() << ", "
+    << Current_Vals_Unknown_Parameters.size() << std::endl;
+    
+    Means_File  << Int_Rep.Get_EIR__Part__ID_Maximal() << ", "
+    << Times_To_Record.size() << ", " << std::endl;
+    
+    auto Time_it = Times_To_Record.begin();
+    for(; Time_it != Times_To_Record.end() - 1; ++Time_it) {
+        Derivs_File << *Time_it << ", ";
+        Means_File  << *Time_it << ", ";
+    }
+    Derivs_File << *Time_it << std::endl << std::endl;
+    Means_File  << *Time_it << std::endl << std::endl;
+    
+    Calculate_Means();
+    
+    CFD_Simulator.Reset(Int_Rep);
+    
+    Calculate_Derivs();
+    
     ELOG(INFO) << "CFD Worker finished.";
 }
 
@@ -155,51 +198,14 @@ void E::Worker_CFD::Load_Experimental_Data(E::Part_ID Max_ID_vpar) {
     }
 }*/
 
-void E::Worker_CFD::Run_CFD(const EIR::Interface_Output& IntRep_rpar) {
-    CFD_Simulator.Initialize(IntRep_rpar);
-    CFD_Simulator.Set_Random_Number_Generator(RNG_ptr);
-    
-    if(boost::filesystem::exists("Output")) {
-        boost::filesystem::remove_all("Output");
-    }
-    
-    boost::filesystem::create_directories("Output");
-    chdir("Output");
-        
-    std::ofstream Derivs_File("Derivatives.txt");
-    std::ofstream Means_File("Means.txt");
-    
-    Derivs_File << IntRep_rpar.Get_EIR__Part__ID_Maximal() << ", "
-                << Times_To_Record.size() << ", "
-                << Current_Vals_Unknown_Parameters.size() << std::endl;
-    
-    Means_File  << IntRep_rpar.Get_EIR__Part__ID_Maximal() << ", "
-                << Times_To_Record.size() << ", " << std::endl;
-    
-    auto Time_it = Times_To_Record.begin();
-    for(; Time_it != Times_To_Record.end() - 1; ++Time_it) {
-        Derivs_File << *Time_it << ", ";
-        Means_File  << *Time_it << ", ";
-    }
-    Derivs_File << *Time_it << std::endl << std::endl;
-    Means_File  << *Time_it << std::endl << std::endl;
-    
-    Calculate_Means(IntRep_rpar);
-
-    CFD_Simulator.Reset(IntRep_rpar);
-    
-    Calculate_Derivs(IntRep_rpar);
-}
-
-void E::Worker_CFD::Calculate_Derivs(const ::Evolvix::Internal_Rep::Interface_Output&
-                                        IntRep_rpar) {
+void E::Worker_CFD::Calculate_Derivs() {
     for(auto Param_Pair : Current_Vals_Unknown_Parameters) {
         Deriv_Means =
-        ublas::zero_matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+        ublas::zero_matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                    Times_To_Record.size());
         
         Deriv_Std_Errors =
-        ublas::matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+        ublas::matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
                               Times_To_Record.size());
         
         
@@ -212,10 +218,10 @@ void E::Worker_CFD::Calculate_Derivs(const ::Evolvix::Internal_Rep::Interface_Ou
         assert(Deriv_Means.size1() == Deriv_Std_Errors.size1() &&
                Deriv_Means.size2() == Deriv_Std_Errors.size2());
         
-        Set_Propensity_Functions(Param_Pair, IntRep_rpar, CFD_Simulator);
+        Set_Propensity_Functions(Param_Pair, CFD_Simulator);
         
         double Abs_Eps = Param_Pair.second * Rel_Eps;
-        Calculate_Deriv_Means_And_Std_Errors(IntRep_rpar, Abs_Eps);
+        Calculate_Deriv_Means_And_Std_Errors(Abs_Eps);
         
         //std::cout << "Deriv means: " << Deriv_Means << std::endl;
         //std::cout << "Deriv std errors: " << Deriv_Std_Errors << std::endl << std::endl;
@@ -225,13 +231,12 @@ void E::Worker_CFD::Calculate_Derivs(const ::Evolvix::Internal_Rep::Interface_Ou
 }
 
 void E::Worker_CFD::Set_Propensity_Functions(std::pair<E::Action_ID, double> Param_Pair_vpar,
-                                             const EIR::Interface_Output& IntRep_rpar,
                                              EMA::CFD& CFD_rpar) {
     std::vector<std::pair<std::string, std::string>> All_Prop_Funcs;
     
-    for(size_t ID = 0; ID < IntRep_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
+    for(size_t ID = 0; ID < Int_Rep.Get_EIR__Action__ID_Maximal(); ++ID) {
         std::string Prop_Function =
-            IntRep_rpar.Get_EIR__Action__PropensityFunction_MuParserString(ID);
+            Int_Rep.Get_EIR__Action__PropensityFunction_MuParserString(ID);
         
         
         All_Prop_Funcs.push_back
@@ -243,26 +248,23 @@ void E::Worker_CFD::Set_Propensity_Functions(std::pair<E::Action_ID, double> Par
     for(const auto Param_Pair : Current_Vals_Unknown_Parameters) {
         std::string Prop_Func = 
             Get_Propensity_Function_Not_Perturbed(Param_Pair.first,
-                                                  Param_Pair.second,
-                                                  IntRep_rpar);
+                                                  Param_Pair.second);
         All_Prop_Funcs[Param_Pair.first] = std::make_pair<>(Prop_Func, Prop_Func);
     }
     
     All_Prop_Funcs[Param_Pair_vpar.first] =
         Get_Propensity_Function_Perturbed(Param_Pair_vpar.first,
-                                          Param_Pair_vpar.second,
-                                          IntRep_rpar);
+                                          Param_Pair_vpar.second);
     
-    std::vector<std::string> Memo_IDs = IntRep_rpar.Get_EIR__Part_Memo_IDs();
+    std::vector<std::string> Memo_IDs = Int_Rep.Get_EIR__Part_Memo_IDs();
     CFD_rpar.Set_All_Propensity_Functions(All_Prop_Funcs,
                                                Memo_IDs);
 }
 
 
 E::Worker_CFD::String_Pair_t E::Worker_CFD::Get_Propensity_Function_Perturbed(::Evolvix::Action_ID ID_vpar,
-                                                                              double Param_Value_vpar,
-                                                                              const EIR::Interface_Output& IntRep_rpar) {
-    const EIR::Protobuf::Quest* Internal_Rep_ptr = IntRep_rpar.Internal_Rep_ptr;
+                                                                              double Param_Value_vpar) {
+    const EIR::Protobuf::Quest* Internal_Rep_ptr = Int_Rep.Internal_Rep_ptr;
     
     size_t Max_Index
     =
@@ -325,11 +327,9 @@ E::Worker_CFD::String_Pair_t E::Worker_CFD::Get_Propensity_Function_Perturbed(::
     return std::make_pair<>(Expr_High.str(), Expr_Low.str());
 }
 
-void E::Worker_CFD::Calculate_Deriv_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
-                                                         IntRep_rpar,
-                                                         double Abs_Eps) {
+void E::Worker_CFD::Calculate_Deriv_Means_And_Std_Errors(double Abs_Eps) {
     ublas::matrix<double> Squared_Diffs =
-    ublas::zero_matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+    ublas::zero_matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                Times_To_Record.size());
     
     double Std_Error_Max = std::numeric_limits<double>::infinity();
@@ -337,9 +337,9 @@ void E::Worker_CFD::Calculate_Deriv_Means_And_Std_Errors(const ::Evolvix::Intern
     double Total_Runs = 0;
     
     while(Std_Error_Max > Std_Error_Target || Total_Runs < Min_Runs) {
-        ublas::matrix<double> Current_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+        ublas::matrix<double> Current_Data(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                            Times_To_Record.size());
-        CFD_Simulator.Reset(IntRep_rpar);
+        CFD_Simulator.Reset(Int_Rep);
         //CFD_Simulator.Print_Propensity_Functions();
         
         size_t Time_Point_Index = 0;
@@ -418,12 +418,11 @@ void E::Worker_CFD::Write_Deriv_Means_And_Std_Errors(E::Action_ID ID_vpar) const
     Write_Matrix_To_File(Derivs_File, Deriv_Std_Errors);
 }
 
-void E::Worker_CFD::Calculate_Means(const ::Evolvix::Internal_Rep::Interface_Output&
-                                        IntRep_rpar) {
-    Means = ublas::zero_matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+void E::Worker_CFD::Calculate_Means() {
+    Means = ublas::zero_matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                        Times_To_Record.size());
     
-    Means_Std_Errors = ublas::matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+    Means_Std_Errors = ublas::matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                              Times_To_Record.size());
     
     for(size_t i = 0; i < Deriv_Std_Errors.size1(); ++i) {
@@ -435,9 +434,9 @@ void E::Worker_CFD::Calculate_Means(const ::Evolvix::Internal_Rep::Interface_Out
     assert(Deriv_Means.size1() == Deriv_Std_Errors.size1() &&
            Deriv_Means.size2() == Deriv_Std_Errors.size2());
     
-    Set_Propensity_Functions(IntRep_rpar, CFD_Simulator);
+    Set_Propensity_Functions(CFD_Simulator);
     
-    Calculate_Means_And_Std_Errors(IntRep_rpar);
+    Calculate_Means_And_Std_Errors();
     
     //std::cout << "Means: " << Means << std::endl;
     //std::cout << "Means std errors: " << Means_Std_Errors << std::endl << std::endl;
@@ -447,13 +446,12 @@ void E::Worker_CFD::Calculate_Means(const ::Evolvix::Internal_Rep::Interface_Out
     Write_Matrix_To_File(Means_File, Means_Std_Errors);
 }
 
-void E::Worker_CFD::Set_Propensity_Functions(const EIR::Interface_Output& IntRep_rpar,
-                                             EMA::CFD& CFD_rpar) {
+void E::Worker_CFD::Set_Propensity_Functions(EMA::CFD& CFD_rpar) {
     std::vector<std::pair<std::string, std::string>> All_Prop_Funcs;
     
-    for(size_t ID = 0; ID < IntRep_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
+    for(size_t ID = 0; ID < Int_Rep.Get_EIR__Action__ID_Maximal(); ++ID) {
         std::string Prop_Function =
-        IntRep_rpar.Get_EIR__Action__PropensityFunction_MuParserString(ID);
+        Int_Rep.Get_EIR__Action__PropensityFunction_MuParserString(ID);
         
         All_Prop_Funcs.push_back
             (
@@ -463,20 +461,18 @@ void E::Worker_CFD::Set_Propensity_Functions(const EIR::Interface_Output& IntRep
     
     for(auto Param_Pair : Current_Vals_Unknown_Parameters) {
         std::string Prop_Func = Get_Propensity_Function_Not_Perturbed(Param_Pair.first,
-                                                                      Param_Pair.second,
-                                                                      IntRep_rpar);
+                                                                      Param_Pair.second);
         All_Prop_Funcs[Param_Pair.first] = std::make_pair<>(Prop_Func, Prop_Func);
     }
     
-    std::vector<std::string> Memo_IDs = IntRep_rpar.Get_EIR__Part_Memo_IDs();
+    std::vector<std::string> Memo_IDs = Int_Rep.Get_EIR__Part_Memo_IDs();
     CFD_rpar.Set_All_Propensity_Functions(All_Prop_Funcs,
                                           Memo_IDs);
 }
 
 std::string E::Worker_CFD::Get_Propensity_Function_Not_Perturbed(::Evolvix::Action_ID ID_vpar,
-                                                                 double Param_Value_vpar,
-                                                                 const EIR::Interface_Output& IntRep_rpar) {
-    const EIR::Protobuf::Quest* Internal_Rep_ptr = IntRep_rpar.Internal_Rep_ptr;
+                                                                 double Param_Value_vpar) {
+    const EIR::Protobuf::Quest* Internal_Rep_ptr = Int_Rep.Internal_Rep_ptr;
     
     size_t Max_Index
     =
@@ -530,10 +526,9 @@ std::string E::Worker_CFD::Get_Propensity_Function_Not_Perturbed(::Evolvix::Acti
     return Expr.str();
 }
 
-void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep::Interface_Output&
-                                                   IntRep_rpar) {
+void E::Worker_CFD::Calculate_Means_And_Std_Errors() {
     ublas::matrix<double> Squared_Diffs =
-    ublas::zero_matrix<double>(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+    ublas::zero_matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                Times_To_Record.size());
     
     double Std_Error_Max = std::numeric_limits<double>::infinity();
@@ -541,9 +536,9 @@ void E::Worker_CFD::Calculate_Means_And_Std_Errors(const ::Evolvix::Internal_Rep
     double Total_Runs = 0;
     
     while(Std_Error_Max > Std_Error_Target || Total_Runs < Min_Runs) {
-        ublas::matrix<double> Current_Data(IntRep_rpar.Get_EIR__Part__ID_Maximal(),
+        ublas::matrix<double> Current_Data(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                            Times_To_Record.size());
-        CFD_Simulator.Reset(IntRep_rpar);
+        CFD_Simulator.Reset(Int_Rep);
         //CFD_Simulator.Print_Propensity_Functions();
         
         size_t Time_Point_Index = 0;

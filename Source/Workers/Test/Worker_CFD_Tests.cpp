@@ -99,7 +99,10 @@ protected:
 //mRNA degradation is approx. -318.073
 TEST_F(Worker_CFD_Tests, Transcription_Translation) {
     //assume that Worker_CFD knows which parameters are unknown
-    int Return_Code = std::system(Start_Worker_Command.c_str());
-    if(Return_Code) FAIL();
+    EXPECT_EQ(0, std::system(Start_Worker_Command.c_str()));
+}
+
+TEST(Worker_CFD_Opts, Relative_Tolerance) {
+    
 }
 
