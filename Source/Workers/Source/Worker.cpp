@@ -32,100 +32,15 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     Implements the Worker.
 ////////////////////////////////////////////////////////////////////////////////
 
 #include <Evolvix_Headers/Workers/Worker.hpp>
 
 namespace E = ::Evolvix;
-
-//int main(int argc, char* argv[]) {
-//    try {
-//        E::Worker Worker(argc, argv);
-//        
-//        //do not continue if the user is just using the --help option
-//        if(Worker.Help_Opt_Used()) return 0;
-//
-//        std::cout << "Evolvix Worker Version 0.1.6 is starting."
-//                  << std::endl <<std::endl;
-//        
-//        ELOG(INFO) << "Starting the Worker.";
-//        Worker.Load_Quest();
-//        Worker.Start(Int_Rep);
-//    } catch(const E::Worker_Exception& Ex_rpar) {
-//        ELOG(ERROR) << Ex_rpar.what();
-//        return 1;
-//    }
-//    return 0;
-
-    /// @todo Provide a way for ELOG to "tee" messages to screen
-    
-
-    
-    /*
-     // Write a debug EIR to file before transforming.
-     // Give it the same name as the epb file with some addon
-     std::string Quest_Path_AsParsed = Quest_Path + ".AsParsed.txt";
-     std::ofstream Quest_Stream_AsParsed (Quest_Path_AsParsed.c_str(), std::ios::out | std::ios::trunc);
-     //Quest_Stream_AsParsed << Internal_Rep_ptr->DebugString() ;
-     if(!  Quest_Stream_AsParsed  ) {
-     ELOG(ERROR) << "Failed to write Quest_Stream_AsParsed in Worker.";
-     return 1;
-     }
-     Quest_Stream_AsParsed.close();*/
-    
-    
-  
-    /*
-     // std::cout << Internal_Rep_ptr->DebugString() ;
-     
-     // Write a debug EIR to file after transforming.
-     // Give it the same name as the epb file with some addon
-     
-     std::string Quest_Path_AsExpanded = Quest_Path + ".AsExpanded.txt";
-     std::ofstream Quest_Stream_AsExpanded (Quest_Path_AsExpanded.c_str(), std::ios::out | std::ios::trunc);
-     //Quest_Stream_AsExpanded << Internal_Rep_ptr->DebugString() ;
-     if(!  Quest_Stream_AsExpanded ) {
-     ELOG(ERROR) << "Failed to write Quest_Stream_AsExpanded in Worker.";
-     return 1;
-     }
-     Quest_Stream_AsExpanded.close();
-     
-     // DEBUG Protofile to screen:  std::cout << Internal_Rep_ptr->DebugString();
-     */
-
-        /*
-         // Write a debug EIR to file after transforming.
-         // Give it the same name as the epb file with some addon
-         std::string Quest_Path_AfterSio on mulation_error = Quest_Path + ".AfterSimulation_error.txt";
-         std::ofstream Quest_Stream_AfterSimulation_error (Quest_Path_AfterSimulation_error.c_str(), std::ios::out | std::ios::trunc);
-         //Quest_Stream_AfterSimulation_error << Internal_Rep_ptr->DebugString() ;
-         
-         if(!  Quest_Stream_AfterSimulation_error ) {
-         ELOG(ERROR) << "Failed to write Quest_Stream_AfterSimulation_error in Worker.";
-         return 1;
-         }
-         
-         Quest_Stream_AfterSimulation_error.close();
-         return 1;*/
-    
-    /*
-     // Write a debug EIR to file after transforming.
-     // Give it the same name as the epb file with some addon
-     std::string Quest_Path_AfterSimulation = Quest_Path + ".AfterSimulation.txt";
-     std::ofstream Quest_Stream_AfterSimulation (Quest_Path_AfterSimulation.c_str(), std::ios::out | std::ios::trunc);
-     //Quest_Stream_AfterSimulation << Internal_Rep_ptr->DebugString() ;
-     if(!  Quest_Stream_AfterSimulation ) {
-     ELOG(ERROR) << "Failed to write Quest_Stream_AfterSimulation in Worker.";
-     return 1;
-     }
-     
-     Quest_Stream_AfterSimulation.close();*/
-//}
 
 E::Worker::Worker()
 : Opts_Desc("Allowed options") {}
@@ -142,6 +57,9 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
                       << Opts_Desc << std::endl;
             return 0;
         }
+        
+        /// \todo add ELOG way to communicate with user
+        std::cout << "Evolvix Worker Version 0.1.6 is starting." << std::endl;
         Load_Quest();
         Run();
     } catch(const std::exception& Ex_rpar) {
@@ -165,10 +83,10 @@ void E::Worker::Set_Opts(int argc, char* argv[]) {
 void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     namespace PO = ::boost::program_options;
     Opts_Desc.add_options()
-    ("help,h", "Produce help message.")
-    ("quest,q", PO::value<std::string>(), "Set Evolvix quest path.");
+    ("Help,h", "Produce help message.")
+    ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.");
     
-    Pos_Opts_Desc.add("quest", 1); //the "1" means max # of quests is 1
+    Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
 }
 
 void E::Worker::Define_Extra_Opts(int argc, char* argv[]) {
@@ -177,7 +95,7 @@ void E::Worker::Define_Extra_Opts(int argc, char* argv[]) {
 }
 
 bool E::Worker::Help_Opt_Used() const {
-    return Var_Map.count("help") > 0; //returns true if --help option used
+    return Var_Map.count("Help") > 0; //returns true if --help option used
 }
 
 void E::Worker::Load_Quest() {
@@ -202,8 +120,8 @@ void E::Worker::Load_Quest() {
     
 std::string E::Worker::Get_Quest_Path() {
     std::string Quest_Path;
-    if(Var_Map.count("quest")) {
-        Quest_Path = Var_Map["quest"].as<std::string>();
+    if(Var_Map.count("Quest")) {
+        Quest_Path = Var_Map["Quest"].as<std::string>();
     } else {
         Quest_Path = "Default_Quest.Evolvix.epb";
     }

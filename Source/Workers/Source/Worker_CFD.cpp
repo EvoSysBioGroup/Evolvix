@@ -41,18 +41,21 @@
 
 #include "Evolvix_Headers/Workers/Worker_CFD.hpp"
 
-namespace E = ::Evolvix;
-namespace EIR = ::Evolvix::Internal_Rep;
-namespace EMA = ::Evolvix::Model_Analyzer;
-namespace ublas = boost::numeric::ublas;
+namespace E     = ::Evolvix;
+namespace EIR   = ::Evolvix::Internal_Rep;
+namespace EMA   = ::Evolvix::Model_Analyzer;
+namespace ublas = ::boost::numeric::ublas;
+namespace BFS   = ::boost::filesystem;
 
 int main(int argc, char* argv[]) {
     E::Worker_CFD myWorker;
-    myWorker.Initialize_And_Run(argc, argv);
+    return myWorker.Initialize_And_Run(argc, argv);
 }
 
 E::Worker_CFD::Worker_CFD()
-: Rel_Eps(0.02),
+: Rel_Tol_Means(std::numeric_limits<double>::signaling_NaN()),
+  Rel_Tol_Derivs(std::numeric_limits<double>::signaling_NaN()),
+  Rel_Eps(std::numeric_limits<double>::signaling_NaN()),
   RNG_ptr(Create_RNG()) {}
 
 std::shared_ptr<E::Random_Number_Generator> E::Worker_CFD::Create_RNG() const {
@@ -71,58 +74,82 @@ std::shared_ptr<E::Random_Number_Generator> E::Worker_CFD::Create_RNG() const {
 E::Worker_CFD::~Worker_CFD() {}
 
 void E::Worker_CFD::Define_Extra_Opts(int argc, char* argv[]) {
-        Opts_Desc.add_options()
-        ("both,b" , "Estimate the expected values and derivatives.")
-        ("func,f" , "Only estimate the expected values.")
-        ("deriv,d" , "Only estimate the derivatives.")
-        ("rtol,r" , "Relative tolerance for the estimates.")
-        ("eps,e" , "Epsilon for the finite differences.");
+    namespace PO = ::boost::program_options;
+    Opts_Desc.add_options()
+        ("Mean_Err,m", PO::value<double>(&Rel_Tol_Means)
+                     , "Estimate the expected molecule amounts to the "
+                       "given error. The error is defined as the estimated "
+                       "relative standard error of the mean (ie SE/|mu|).")
+    
+        ("Deriv_Err,d", PO::value<double>(&Rel_Tol_Derivs)
+                      , "Estimate the derivates to the given error. The "
+                        "error is defined as the estimated relative standard "
+                        "error of the mean (ie SE/|mu|).")
+    
+        ("Rel_Eps", PO::value<double>(&Rel_Eps)->default_value(0.05, "0.05")
+                       , "Relative epsilon for the finite differences.");
 }
 
 void E::Worker_CFD::Run() {
-    //check that the options are sane (ie -f and -d are not both used, or in conjunction with -b)
-
-    
     ELOG(INFO) << "Starting the CFD Worker.";
+    Check_Prog_Opts();
     Load_Info_For_CFD();
-    
     //Load_Experimental_Data(Int_Rep.Get_EIR__Part__ID_Maximal());
-    
     CFD_Simulator.Initialize(Int_Rep);
     CFD_Simulator.Set_Random_Number_Generator(RNG_ptr);
     
-    if(boost::filesystem::exists("Output")) {
-        boost::filesystem::remove_all("Output");
-    }
-    
-    boost::filesystem::create_directories("Output");
+    if(! BFS::exists("Output")) BFS::create_directory("Output");
     chdir("Output");
+
+    assert(Var_Map.count("Mean_Err") == 1 || Var_Map.count("Mean_Err") == 0);
+    assert(Var_Map.count("Deriv_Err") == 1 || Var_Map.count("Deriv_Err") == 0);
     
-    std::ofstream Derivs_File("Derivatives.txt");
-    std::ofstream Means_File("Means.txt");
-    
-    Derivs_File << Int_Rep.Get_EIR__Part__ID_Maximal() << ", "
-    << Times_To_Record.size() << ", "
-    << Current_Vals_Unknown_Parameters.size() << std::endl;
-    
-    Means_File  << Int_Rep.Get_EIR__Part__ID_Maximal() << ", "
-    << Times_To_Record.size() << ", " << std::endl;
-    
-    auto Time_it = Times_To_Record.begin();
-    for(; Time_it != Times_To_Record.end() - 1; ++Time_it) {
-        Derivs_File << *Time_it << ", ";
-        Means_File  << *Time_it << ", ";
+    if(Var_Map.count("Mean_Err") && ! Var_Map.count("Deriv_Err")) {
+        Calculate_Means();
+    } else if(! Var_Map.count("Mean_Err") && Var_Map.count("Deriv_Err")) {
+        Calculate_Derivs();
+    } else if(Var_Map.count("Mean_Err") && Var_Map.count("Deriv_Err")) {
+        Calculate_Means();
+        CFD_Simulator.Reset(Int_Rep);
+        Calculate_Derivs();
+    } else {
+        assert(false); //should never reach this
     }
-    Derivs_File << *Time_it << std::endl << std::endl;
-    Means_File  << *Time_it << std::endl << std::endl;
-    
-    Calculate_Means();
-    
-    CFD_Simulator.Reset(Int_Rep);
-    
-    Calculate_Derivs();
     
     ELOG(INFO) << "CFD Worker finished.";
+}
+
+void E::Worker_CFD::Check_Prog_Opts() const {
+    std::stringstream Error_Stream;
+    bool Error_Occurred = false;
+    
+    size_t Total_Count = Var_Map.count("Mean_Err") +
+                         Var_Map.count("Deriv_Err");
+    if(Total_Count == 0) {
+        ELOG(ERROR) << "Need to specify at least one of --Mean_Err or --Deriv_Err";
+        Error_Occurred = true;
+    }
+    
+    if(Rel_Tol_Means <= 0) {
+        ELOG(ERROR) << "--Mean_Err must be set to a value greater than 0";
+        Error_Occurred = true;
+    }
+    
+    if(Rel_Tol_Derivs <= 0) {
+        ELOG(ERROR) << "--Deriv_Err must be set to a value greater than 0";
+        Error_Occurred = true;
+    }
+    
+    //Rel_Eps has a default value, so it should always have a count==1
+    if(! Var_Map.count("Rel_Eps") || Rel_Eps <= 0 || Rel_Eps > 1) {
+        ELOG(ERROR) << "--Rel_Eps must be set to a value greater than 0 and less "
+                       "than (or equal to) 1";
+        Error_Occurred = true;
+    }
+    
+    if(Error_Occurred) {
+        throw Worker_Exception("Error(s) occurred while setting the options");
+    }
 }
 
 void E::Worker_CFD::Load_Info_For_CFD() {
@@ -133,11 +160,6 @@ void E::Worker_CFD::Load_Info_For_CFD() {
     }
     
     std::string Line;
-    std::getline(CFD_Info_File, Line);
-    std::istringstream iss_Info(Line);
-    iss_Info >> Std_Error_Target;
-    assert(Std_Error_Target > 0);
-    
     while(std::getline(CFD_Info_File, Line)) {
         E::Action_ID ID = std::numeric_limits<E::Action_ID>::signaling_NaN();
         double Param_Value = std::numeric_limits<double>::signaling_NaN();
@@ -199,6 +221,18 @@ void E::Worker_CFD::Load_Experimental_Data(E::Part_ID Max_ID_vpar) {
 }*/
 
 void E::Worker_CFD::Calculate_Derivs() {
+    std::ofstream Derivs_File("Derivatives.txt", std::ios::trunc | std::ios::out);
+    
+    Derivs_File << Int_Rep.Get_EIR__Part__ID_Maximal() << ", "
+    << Times_To_Record.size() << ", "
+    << Current_Vals_Unknown_Parameters.size() << std::endl;
+    
+    auto Time_it = Times_To_Record.begin();
+    for(; Time_it != Times_To_Record.end() - 1; ++Time_it) {
+        Derivs_File << *Time_it << ", ";
+    }
+    Derivs_File << *Time_it << std::endl << std::endl;
+    
     for(auto Param_Pair : Current_Vals_Unknown_Parameters) {
         Deriv_Means =
         ublas::zero_matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
@@ -336,7 +370,7 @@ void E::Worker_CFD::Calculate_Deriv_Means_And_Std_Errors(double Abs_Eps) {
     double Min_Runs = 10;
     double Total_Runs = 0;
     
-    while(Std_Error_Max > Std_Error_Target || Total_Runs < Min_Runs) {
+    while(Std_Error_Max > Rel_Tol_Derivs || Total_Runs < Min_Runs) {
         ublas::matrix<double> Current_Data(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                            Times_To_Record.size());
         CFD_Simulator.Reset(Int_Rep);
@@ -419,6 +453,16 @@ void E::Worker_CFD::Write_Deriv_Means_And_Std_Errors(E::Action_ID ID_vpar) const
 }
 
 void E::Worker_CFD::Calculate_Means() {
+    std::ofstream Means_File("Means.txt", std::ios::trunc | std::ios::out);
+    Means_File  << Int_Rep.Get_EIR__Part__ID_Maximal() << ", "
+    << Times_To_Record.size() << ", " << std::endl;
+    
+    auto Time_it = Times_To_Record.begin();
+    for(; Time_it != Times_To_Record.end() - 1; ++Time_it) {
+        Means_File << *Time_it << ", ";
+    }
+    Means_File << *Time_it << std::endl << std::endl;
+    
     Means = ublas::zero_matrix<double>(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                        Times_To_Record.size());
     
@@ -441,7 +485,6 @@ void E::Worker_CFD::Calculate_Means() {
     //std::cout << "Means: " << Means << std::endl;
     //std::cout << "Means std errors: " << Means_Std_Errors << std::endl << std::endl;
     
-    std::ofstream Means_File("Means.txt", std::ios::out | std::ios::app);
     Write_Matrix_To_File(Means_File, Means);
     Write_Matrix_To_File(Means_File, Means_Std_Errors);
 }
@@ -535,7 +578,7 @@ void E::Worker_CFD::Calculate_Means_And_Std_Errors() {
     double Min_Runs = 100;
     double Total_Runs = 0;
     
-    while(Std_Error_Max > Std_Error_Target || Total_Runs < Min_Runs) {
+    while(Std_Error_Max > Rel_Tol_Means || Total_Runs < Min_Runs) {
         ublas::matrix<double> Current_Data(Int_Rep.Get_EIR__Part__ID_Maximal(),
                                            Times_To_Record.size());
         CFD_Simulator.Reset(Int_Rep);

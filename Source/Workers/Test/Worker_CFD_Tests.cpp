@@ -35,7 +35,11 @@
 
 #include <gtest/gtest.h>
 #include <boost/filesystem/operations.hpp>
+#include <Evolvix_Headers/Workers/Worker_CFD.hpp>
 #include <cstdlib>
+
+namespace E = ::Evolvix;
+namespace BFS = ::boost::filesystem;
 
 //since Build_Dir is in an unnamed namespace, it is not accessible outside the
 //translation unit
@@ -61,7 +65,7 @@ int main(int argc, char **argv) {
     return RUN_ALL_TESTS();
 }
 
-class Worker_CFD_Tests : public ::testing::Test {
+class Worker_CFD_Quest_Tests : public ::testing::Test {
 protected:
     //SetUp puts the Evolvix Quest file path into Quest_Path
     //the name of the current test dictates which Quest file is chosen
@@ -90,6 +94,20 @@ protected:
     std::string Start_Worker_Command;
 };
 
+class Worker_CFD_Tests : public ::testing::Test {
+protected:
+    //SetUp puts the Evolvix Quest file path into Quest_Path
+    //the name of the current test dictates which Quest file is chosen
+    virtual void SetUp() {
+        BFS::copy("./Quest_Files/Default_Quest.Evolvix.epb",
+                  "./Default_Quest.Evolvix.epb");
+    }
+    
+    virtual void TearDown() {
+        BFS::remove("./Default_Quest.Evolvix.epb");
+    }
+};
+
 //check that the output matches the paper's results
 //paper is by David Anderson, and it's on coupled finite differences
 //
@@ -97,12 +115,39 @@ protected:
 //
 //derivative of the E[# proteins] at time 30 with respect to
 //mRNA degradation is approx. -318.073
-TEST_F(Worker_CFD_Tests, Transcription_Translation) {
-    //assume that Worker_CFD knows which parameters are unknown
-    EXPECT_EQ(0, std::system(Start_Worker_Command.c_str()));
+TEST_F(Worker_CFD_Quest_Tests, Transcription_Translation) {
+    std::string Basic_Command = Start_Worker_Command;
+    
+    std::string Mean_cmd(Basic_Command + " -m 0.3 --reps 0.05");
+    EXPECT_EQ(0, std::system(Mean_cmd.c_str())/256);
+//    
+//    std::string Deriv_cmd(Basic_Command + "-d 0.4 --reps 0.05");
+//    EXPECT_EQ(0, std::system(Deriv_cmd.c_str())/256);
 }
 
-TEST(Worker_CFD_Opts, Relative_Tolerance) {
-    
+
+TEST_F(Worker_CFD_Tests, Desired_Output_Underspecified) {
+    EXPECT_EQ(1, std::system("./Worker_CFD --reps 0.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m --reps 0.1")/256);
+}
+
+TEST_F(Worker_CFD_Tests, Desired_Output_Overspecified) {
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 -m 0.2 --reps 0.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -d 0.1 -d 0.2 --reps 0.1")/256);
+}
+
+TEST_F(Worker_CFD_Tests, Invalid_Rel_Tol) {
+    EXPECT_EQ(1, std::system("./Worker_CFD -m -0.25")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0")/256);
+}
+
+TEST_F(Worker_CFD_Tests, Invalid_Rel_Eps) {
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --reps -0.25")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --reps 0")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --reps 1.1")/256);
+}
+
+TEST_F(Worker_CFD_Tests, Multiple_Opts_Errors) {
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0 --reps 0")/256);
 }
 

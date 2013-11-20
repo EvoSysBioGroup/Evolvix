@@ -42,8 +42,6 @@
 #ifndef WORKER_CFD_hpp
 #define	WORKER_CFD_hpp
 
-#define WORKER_TYPE Worker_CFD
-
 #include "Evolvix_Headers/Workers/Worker.hpp"
 #include "Evolvix_Headers/Model_Analyzer/CFD/CFD.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
@@ -91,7 +89,9 @@ namespace Evolvix {
         
         ::Evolvix::Model_Analyzer::CFD CFD_Simulator;
         
-        double Std_Error_Target;
+        double Rel_Tol_Means;
+        
+        double Rel_Tol_Derivs;
         
         std::vector<
             std::pair<::Evolvix::Action_ID, double>>
@@ -104,6 +104,13 @@ namespace Evolvix {
         std::shared_ptr<::Evolvix::Random_Number_Generator> RNG_ptr;
         
         RNG_t Create_RNG() const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Checks that the options are sane.
+        ///  @details   It specifically looks for invalid combinations of options.
+        ///  @exception Worker_Exception thrown for invalid options
+        ///
+        void Check_Prog_Opts() const;
         
         void Load_Info_For_CFD();
         

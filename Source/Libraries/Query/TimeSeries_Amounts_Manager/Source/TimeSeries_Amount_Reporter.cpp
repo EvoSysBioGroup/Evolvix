@@ -5,7 +5,6 @@
  * Created on July 10, 2012, 10:04 PM
  */
 
-
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amount_Reporter.hpp"
 namespace EQ = Evolvix::Query;
 

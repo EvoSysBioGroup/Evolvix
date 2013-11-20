@@ -32,19 +32,17 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     Worker is a base class for the general Evolvix Worker.
+///  @details   A Worker requires a Quest file and then runs some analysis.
+///             To use this class, create a specific Worker that inherits from
+///             this class, then write main() and Run() functions.
 ////////////////////////////////////////////////////////////////////////////////
 
 #ifndef WORKER_H
 #define	WORKER_H
-
-#ifndef WORKER_TYPE
-    #define WORKER_TYPE Worker
-#endif
 
 #include <Evolvix_Headers/Internal_Rep.hpp>
 #include <Evolvix_Headers/Logger.hpp>
@@ -65,15 +63,23 @@ public:
     
     virtual ~Worker();
 
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Initializes and runs the Worker.
+    ///  @details   Loads the quest and command line options, then calls Worker::Run().
+    ///
     virtual int Initialize_And_Run(int argc, char* argv[]);
 
 protected:
+    ///  @brief     Stores the command line options with their values.
     ::boost::program_options::variables_map Var_Map;
     
+    ///  @brief     Describes the non-positional command line options.
     ::boost::program_options::options_description Opts_Desc;
     
+    ///  @brief     Describes the positional command line options.
     ::boost::program_options::positional_options_description Pos_Opts_Desc;
     
+    ///  @brief     Internal representation containing the Quest info.
     ::Evolvix::Internal_Rep::Interface_Output Int_Rep;
     
 private:
@@ -85,13 +91,13 @@ private:
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Sets the basic command line options.
-    ///  @throws    Worker_Exception
+    ///  @throws    std::exception if the command line options are invalid.
     ///
     void Define_Basic_Opts(int argc, char* argv[]);
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Sets the extra command line options.
-    ///  @throws    Worker_Exception
+    ///  @throws    std::exception if the command line options are invalid.
     ///
     virtual void Define_Extra_Opts(int argc, char* argv[]);
     
@@ -102,22 +108,23 @@ private:
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Loads the quest specified by Quest_Path.
-    ///  @details   The Quest_Path is set to Default_Quest.Evolvix.epb is no
-    ///             path is specified via the command line.
+    ///  @details   If no path is specified via the command line, the Quest_Path
+    ///             is set to Default_Quest.Evolvix.epb.
     ///  @throws    Worker_Exception if the Quest is not successfuly loaded.
     ///
     virtual void Load_Quest();
     
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Sets the Quest_Path, which is based on the command line options.
-    ///  @details   The Quest_Path is set to Default_Quest.Evolvix.epb is no
-    ///             path is specified via the command line.
+    ///  @return    std::string containing the Quest_Path
     ///  @throws    Worker_Exception if the Quest_Path is invalid.
     ///
     std::string Get_Quest_Path();
     
-    /// \todo Change when Internal_Rep class exists.
-    /// \todo write documentation
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Runs the Worker.
+    ///  @details   Implemented by subclasses of the Worker class.
+    ///  @throws    Worker_Exception
+    ///
     virtual void Run();
 };
 }
@@ -128,13 +135,16 @@ private:
 ///  @return    0 if successful, 1 if not successful
 ///
 int main(int argc, char* argv[]);
-
-/*main function should look like
- int main(int argc, char* argv[]) {
- WORKER_TYPE myWorker(argc, argv);
- myWorker.Initialize_And_Run();
- }
-*/
+/*!!!!!!!!!!!!
+ 
+Subclasses' main functions should look like
+ 
+int main(int argc, char* argv[]) {
+   WORKER_TYPE myWorker(argc, argv);
+   myWorker.Initialize_And_Run();
+}
+ 
+!!!!!!!!!!!!!!*/
 
 
 #endif	/* WORKER_H */
