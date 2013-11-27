@@ -6,6 +6,7 @@
  */
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amount_Reporter.hpp"
+#include <iostream>
 namespace EQ = Evolvix::Query;
 
 EQ::TimeSeries_NoLimits_Reporter::TimeSeries_NoLimits_Reporter(size_t Part_ID_vpar, size_t TS_ID_vpar,

@@ -47,14 +47,18 @@
 #include <Evolvix_Headers/Internal_Rep.hpp>
 #include <Evolvix_Headers/Logger.hpp>
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
+#include <Evolvix_Headers/Workers/Model_Change.hpp>
 
 #include <fstream>
 #include <sstream>
 #include <type_traits>
 #include <assert.h>
+#include <utility>
+#include <map>
 
 #include <boost/program_options.hpp>
 #include <boost/filesystem.hpp>
+#include <boost/lexical_cast.hpp>
 
 namespace Evolvix {
 class Worker {
@@ -68,7 +72,7 @@ public:
     ///  @details   Loads the quest and command line options, then calls Worker::Run().
     ///
     virtual int Initialize_And_Run(int argc, char* argv[]);
-
+    
 protected:
     ///  @brief     Stores the command line options with their values.
     ::boost::program_options::variables_map Var_Map;
@@ -83,6 +87,8 @@ protected:
     ::Evolvix::Internal_Rep::Interface_Output Int_Rep;
     
 private:
+    typedef std::vector<Model_Change> Changes_vec_t;
+    
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Sets all of the command line options.
     ///  @throws    Worker_Exception
@@ -119,6 +125,20 @@ private:
     ///  @throws    Worker_Exception if the Quest_Path is invalid.
     ///
     std::string Get_Quest_Path();
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Applies changes to the model, which are specified via the
+    ///             command line or the Evolvix_Config.txt file.
+    ///  @throws    Worker_Exception if an invalid Model_Change is found.
+    ///
+    void Apply_Model_Changes();
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Applies changes to the model, which are specified via the
+    ///             command line or the Evolvix_Config.txt file.
+    ///  @throws    Worker_Exception if an invalid Model_Change is found.
+    ///
+    void Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar) const;
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Runs the Worker.

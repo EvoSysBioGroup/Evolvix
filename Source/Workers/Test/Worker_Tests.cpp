@@ -76,7 +76,7 @@ protected:
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
-    auto Info_Long_Opt  = Get_Ret_Code_And_Output("./Worker_Mock --help");
+    auto Info_Long_Opt  = Get_Ret_Code_And_Output("./Worker_Mock --Help");
     auto Info_Short_Opt = Get_Ret_Code_And_Output("./Worker_Mock -h");
     
     EXPECT_EQ(0, Info_Long_Opt.first);
@@ -139,4 +139,73 @@ TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
     //check that the worker did not run
     EXPECT_FALSE(Regex_Found(Info.second, Run_Regex));
     
+}
+
+//in the future, check warning for "overriding initial amount of mRNA"
+TEST_F(Prog_Opts_Tests, Change_Model_Single_Token) {
+    auto Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=5");
+    EXPECT_EQ(0, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=5=");
+    EXPECT_EQ(1, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=");
+    EXPECT_EQ(1, Info.first);
+
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model \"mRNA 5\"");
+    EXPECT_EQ(1, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA-");
+    EXPECT_EQ(1, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model");
+    EXPECT_EQ(1, Info.first);
+
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA");
+    EXPECT_EQ(1, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=5=10");
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=ABC");
+    EXPECT_EQ(1, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA= 1");
+    EXPECT_EQ(1, Info.first);
+}
+
+TEST_F(Prog_Opts_Tests, Change_Model_Multi_Token) {
+    auto Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=5 Protein=2 Gene=6");
+    EXPECT_EQ(0, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=5TF=2");
+    EXPECT_EQ(1, Info.first);
+    
+    Info
+    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=5,TF=2");
+    EXPECT_EQ(1, Info.first);
 }

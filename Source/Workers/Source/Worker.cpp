@@ -61,6 +61,7 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
         /// \todo add ELOG way to communicate with user
         std::cout << "Evolvix Worker Version 0.1.6 is starting." << std::endl;
         Load_Quest();
+        Apply_Model_Changes();
         Run();
     } catch(const std::exception& Ex_rpar) {
         ELOG(ERROR) << Ex_rpar.what();
@@ -70,10 +71,20 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
 }
 
 void E::Worker::Set_Opts(int argc, char* argv[]) {
+    namespace BFS = ::boost::filesystem;
+    namespace PO = ::boost::program_options;
+    
     Define_Basic_Opts(argc, argv);
     Define_Extra_Opts(argc, argv);
     
-    namespace PO = ::boost::program_options;
+    if(BFS::exists("Evolvix_Config.txt")) {
+        std::ifstream Config_stream("Evolvix_Config.txt");
+        if(!Config_stream) {
+            throw Worker_Exception("Could not open Evolvix_Config.txt");
+        }
+        PO::store(PO::parse_config_file(Config_stream, Opts_Desc), Var_Map);
+    }
+    
     PO::store(PO::command_line_parser(argc, argv)
               .options(Opts_Desc).positional(Pos_Opts_Desc).run(),
               Var_Map);
@@ -84,7 +95,9 @@ void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     namespace PO = ::boost::program_options;
     Opts_Desc.add_options()
     ("Help,h", "Produce help message.")
-    ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.");
+    ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
+    ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
+        "Change a field in the model. This overwrites data in the Quest file.");
     
     Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
 }
@@ -132,6 +145,56 @@ std::string E::Worker::Get_Quest_Path() {
         throw Worker_Exception(stream.str());
     }
     return Quest_Path;
+}
+
+void E::Worker::Apply_Model_Changes() {
+    if(Var_Map.count("Change_Model") == 0) return;
+    
+    std::vector<Model_Change> Changes
+        = Var_Map["Change_Model"].as<std::vector<Model_Change>>();
+    
+    Warn_If_Duplicates(Changes);
+    
+    for(auto Change : std::move(Changes)) {
+        std::string Part_Name = Change.Get_Field();
+        double Amount;
+
+        bool Success = true;
+        try {
+            Amount = boost::lexical_cast<double>(Change.Get_Value());
+            if(! Int_Rep.Set_EIR__Part__Amount_Initial(std::move(Part_Name), Amount)) Success = false;
+        } catch(const boost::bad_lexical_cast& Ex_rpar) {
+            Success = false;
+        }
+
+        if(!Success) {
+            std::stringstream ss;
+            ss << "Could not change model. Invalid option. "
+            << "Field: " << Change.Get_Field() << "\t"
+            << "Value: " << Change.Get_Value();
+            throw Worker_Exception(ss.str());
+        }
+    }
+}
+
+void E::Worker::Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar) const {
+    //first we insert the Model_Change elements into a multimap
+    std::multimap<std::string, Model_Change> Changes_Set;
+    for(auto Change : Changes_rpar) {
+        Changes_Set.insert(std::make_pair<>(Change.Get_Field(), Change));
+    }
+    
+    //now we check for duplicates
+    auto it = Changes_Set.begin();
+    while(it != Changes_Set.end()) {
+        if(Changes_Set.count(it->first) > 1) {
+            std::stringstream ss;
+            ss << "Duplicated --Change_Model option. "
+               << "Field: " << it->second.Get_Field();
+            ELOG(WARNING) << ss.str();
+        }
+        it = Changes_Set.upper_bound(it->first);
+    }
 }
 
 void E::Worker::Run() {

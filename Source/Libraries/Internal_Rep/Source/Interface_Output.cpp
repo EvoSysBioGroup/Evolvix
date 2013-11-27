@@ -48,7 +48,7 @@ EIR::Interface_Output::Interface_Output() : Internal_Rep_ptr(NULL) {
 
 ////////////////////////////////////////////////////////////////////////////////
 /// Get all WorkUnit_Task that need to be done
-EIR::Interface_Output::Interface_Output(const Protobuf::Quest* const Internal_Rep_ptr_vpar) :
+EIR::Interface_Output::Interface_Output(Protobuf::Quest* const Internal_Rep_ptr_vpar) :
 Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
     Current_Simulation = 0;
     Current_Task = 0;
@@ -57,7 +57,7 @@ Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
 EIR::Interface_Output::~Interface_Output(){
 }
 
-void EIR::Interface_Output::Set_Internal_Rep(const Protobuf::Quest* const Internal_Rep_ptr_vpar) {
+void EIR::Interface_Output::Set_Internal_Rep(Protobuf::Quest* const Internal_Rep_ptr_vpar) {
     Internal_Rep_ptr = Internal_Rep_ptr_vpar;
 }
 
@@ -127,6 +127,26 @@ std::vector<std::string> EIR::Interface_Output::Get_EIR__Part_Memo_IDs() const {
         Memo_IDs.push_back(Memo_ID);
     }
     return Memo_IDs;
+}
+
+bool EIR::Interface_Output::Set_EIR__Part__Amount_Initial(std::string Part_Name_vpar, double Amount_vpar) {
+    
+    size_t Max_Index = Internal_Rep_ptr->part_size();
+    
+    //i will hold index of the matching part
+    size_t Matching_Part_Index = 0;
+    for(; Matching_Part_Index < Max_Index; ++Matching_Part_Index) {
+        std::string Part_Name =Internal_Rep_ptr->part(Matching_Part_Index).general().is().identity().username().value_current();
+        if(Part_Name_vpar == Part_Name) break;
+    }
+    
+    if(Matching_Part_Index == Max_Index) return false;
+    
+    Internal_Rep_ptr->mutable_part(Matching_Part_Index)->
+    mutable_specific()->mutable_does()->mutable_population()
+    ->set_amount_initial_population(Amount_vpar);
+    
+    return true;
 }
 
 double EIR::Interface_Output::Get_EIR__Part__Amount_Initial (Evolvix::Part_ID ID_vpar) const{

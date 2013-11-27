@@ -155,8 +155,8 @@ void E::Worker_CFD::Check_Prog_Opts() const {
 void E::Worker_CFD::Load_Info_For_CFD() {
     std::ifstream CFD_Info_File("Info_For_CFD.txt");
     if(! CFD_Info_File.is_open()) {
-        throw Worker_Exception("Could not find Info_For_CFD.txt. Make sure \
-                                the file is next to the CFD executable.");
+        throw Worker_Exception("Could not find Info_For_CFD.txt. Make sure "
+                                "the file is in your working directory.");
     }
     
     std::string Line;

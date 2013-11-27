@@ -58,5 +58,5 @@ void E::Worker_Mock::Define_Extra_Opts(int argc, char* argv[]) {
 }
 
 void E::Worker_Mock::Run() {
-    std::cout << "Test run.";
+    std::cout << "Test run." << std::endl;
 }

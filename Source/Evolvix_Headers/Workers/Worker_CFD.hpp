@@ -142,7 +142,6 @@ namespace Evolvix {
         
         void Write_Matrix_To_File(std::ofstream& File_rpar,
                                   const boost::numeric::ublas::matrix<double>& Mat_rpar) const;
-        
     };
 }
 #endif	/* WORKER_CFD_hpp */

@@ -51,7 +51,9 @@ project(Workers)
 add_library(Worker_Lib STATIC 
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker.hpp"
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker_Exception.hpp"
+	"${EVOLVIX_HEADER_DIR}/Workers/Model_Change.hpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker.cpp"
+	"${CMAKE_CURRENT_SOURCE_DIR}/Model_Change.cpp"
 )
 	
 add_dependencies(Worker_Lib
