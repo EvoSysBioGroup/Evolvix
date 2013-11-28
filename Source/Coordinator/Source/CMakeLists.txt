@@ -57,8 +57,9 @@ include_directories (${EVOLVIX_BUILD_PARSER_DIR})
 # define set of sources
 set(Evolvix_Coordinator_Sources             ${EVOLVIX_SOURCE_COORDINATOR_DIR}/Main.cpp)
 
-set(Evolvix_Coordinator_Run_and_Plot        ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Run_and_Plot)
-set(Evolvix_Coordinator_Plotting_R_Script   ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Plot_Time_Series_Data.R)
+set(Evolvix_Coordinator_Run_and_Plot                ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Run_and_Plot)
+set(Evolvix_Coordinator_Plotting_R_Script           ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Plot_Time_Series_Data.R)
+set(Evolvix_Coordinator_Plotting_R_Script_Config    ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Quest.Plot.Configuration.R)
 set(Evolvix_Coordinator_Source_Scripts
     ${Evolvix_Coordinator_Run_and_Plot}.sh
     ${Evolvix_Coordinator_Run_and_Plot}.bat
@@ -102,10 +103,12 @@ add_custom_command(
 # Copy the plotting script over to the build directory
 get_filename_component(temp_file_name ${Evolvix_Coordinator_Plotting_R_Script} NAME)
 set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Scripts/${temp_file_name})
+set(temp_script_config_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Quest.Plot.Configuration.R)
 set(Evolvix_Coordinator_Build_Scripts ${Evolvix_Coordinator_Build_Scripts} ${temp_script_output_file})
 add_custom_command(
-    OUTPUT ${temp_script_output_file}
+    OUTPUT ${temp_script_output_file} ${temp_script_config_output_file} 
     COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Plotting_R_Script} ${temp_script_output_file}
+    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Plotting_R_Script_Config} ${temp_script_config_output_file}
     DEPENDS ${Evolvix_Coordinator_Plotting_R_Script}
 )
 
