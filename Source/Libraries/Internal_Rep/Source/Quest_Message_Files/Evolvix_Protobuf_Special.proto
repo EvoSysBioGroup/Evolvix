@@ -634,13 +634,13 @@ message Field_TimeSeries_Amount_Details {
 		// needed for interesting phase diagrams, but the basic work is done here.
 		
 		
-		optional string         Record_Value_When_Crossing_Times = 28;
+		repeated double         Record_Value_When_Crossing_Times = 28;
 		// ="" // At the precise time of crossing, the value gets recorded. Transform into array that can be read by TimeSeriesAmountManagers and Reporters.
 		// PhaseDiagrams: If multiple values are requested, all values and times are recorded at all requested times.  
 		// Allows easy plots of stochastic distributions of where is X,Y at time t.
 
 
-		optional string         Record_Time_When_Crossing_Amounts = 29;
+		repeated double         Record_Time_When_Crossing_Amounts = 29;
 		// ="" // At the precise time of crossing a threshold value, the time and the threshold gets added to the recorded TimeSeries.  
 		// PhaseDiagrams: If multiple values are requested, all values are recorded when any of the specified thresholds is  
 		// crossed by any of the specified values. Allows thorough but easy analyses of the state of the system at the exact moment,  

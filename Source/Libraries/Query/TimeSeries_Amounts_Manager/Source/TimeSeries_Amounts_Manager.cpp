@@ -21,7 +21,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Int
     size_t TSR_ID = 0;
     for (Evolvix::TimeSeries_ID Current_TimeSeries = 0; Current_TimeSeries < TS_rpar.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TimeSeries++){
         for(Evolvix::Part_ID Observed_Part = 0; Observed_Part < TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries); Observed_Part++){
-            if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) == -1.0e100 && TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) == 1.0e100){
+            if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__LowerLimit_Value(Current_TimeSeries) == -1.0e100 && TS_rpar.Get_EIR__TimeSeriesAmountsManager__UpperLimit_Value(Current_TimeSeries) == 1.0e100 && TS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries).size() == 0){
                     TSR_Time_Inactive_heap.push(TSR_ptr(new TimeSeries_NoLimits_Reporter(
                     TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part),
                     Current_TimeSeries,
@@ -52,7 +52,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Int
                     *this)));
             }
             if(!Pair){
-                if(!TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries)) {
+                if(TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID_Maximal(Current_TimeSeries) == 1 || !TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries)) {
                 TS_Files[TSR_ID] = TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries), TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries), TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)))));
                     
                     *TS_container(TS_Files[TSR_ID]).get() << "Time" << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << std::endl;
@@ -81,8 +81,8 @@ void EQ::TimeSeries_Amounts_Manager::Report_Requested_Amounts(const double& Time
         
         TSR_Time_Inactive_heap.top()->Time_Activity();
         
-        if (TSR_Time_Inactive_heap.top()->Get_TSC_Min_Time_type() == 0) {
-            TSR_Time_Active_heap.push(TSR_Time_Inactive_heap.top()); //StepTime
+        if (TSR_Time_Inactive_heap.top()->Get_TSC_Min_Time_type() == 0 ) {
+            TSR_Time_Active_heap.push(TSR_Time_Inactive_heap.top()); //Normal Time or FixedAmount with Interval Time
         }
         
         if(TSR_Time_Inactive_heap.top()->Update_TSC()) {

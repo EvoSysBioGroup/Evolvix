@@ -30,6 +30,10 @@ AxisSize <- .7
 Symbol <- 4
 SymbolSize <- .4
 cat("    Printing Independent Files..\n")
+
+#Other Parameters
+FluxorAmountSeries = FALSE;
+
 #Printing the Plots with independent Axis
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
@@ -50,6 +54,7 @@ for (i in 1:NumFile) {
     }
     else
     {
+        FluxorAmountSeries = TRUE;
         if (grepl( "_Flux_", TS.InputFiles[i])) {
             TS.OutputFiles[i] = paste(PDF_Directory, "/", "TS_", i-1, "_", "Flux_", names(Data[2]), ".pdf", sep="")
         } else {
@@ -85,30 +90,46 @@ for (i in 1:NumFile) {
     
 }
 
+#Printing the Plots to the Overview File
+
+cat("    Printing the Overview Plot to the Overview File ...\n")
+pdf(paste(PDF_Directory, "/", "TS_Overview", ".pdf", sep=""), width = PDFWidth, height = PDFHeight)
+
+if(FluxorAmountSeries == TRUE){
+    
 Time_lim <- c(min(vec_Time, na.rm=TRUE), max(vec_Time, na.rm=TRUE))
 Count_lim <- c(min(vec_Count, na.rm=TRUE), max(vec_Count, na.rm=TRUE))
 
-#Printing the Plots to the Overview File
-cat("    Printing the Overview Plot to the Overview File ...\n")
-pdf(paste(PDF_Directory, "/", "TS_Overview", ".pdf", sep=""), width = PDFWidth, height = PDFHeight)
-for (i in 1:NumFile) {
-  	Data <- read.table(TS.InputFiles[i], header=TRUE)
-    par(mar=PlotMargin)
-    par(mgp=PlotAxis)
-    if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
-        if( nrow(Data) > 1){
-            
-            if (i == 1)
-            {
-                plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-                title(main="Overview ", cex.main=TitleSize)
-                mtext("Parts",line=2.4, side=2, cex= LabelSize)
-                mtext("Time", side=1, line=1.4, cex= LabelSize)
-                lines(Data, type="l", col=i)
+    for (i in 1:NumFile) {
+        Data <- read.table(TS.InputFiles[i], header=TRUE)
+        par(mar=PlotMargin)
+        par(mgp=PlotAxis)
+        if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
+            if( nrow(Data) > 1){
+                
+                if (i == 1)
+                {
+                    plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+                    title(main="Overview ", cex.main=TitleSize)
+                    mtext("Parts",line=2.4, side=2, cex= LabelSize)
+                    mtext("Time", side=1, line=1.4, cex= LabelSize)
+                    lines(Data, type="l", col=i)
+                }
+                else
+                {lines(Data, type="p", pch=Symbol, cex = SymbolSize, col=i, lwd=.2)
+                    lines(Data, type="l", col=i)}
             }
             else
-            {lines(Data, type="p", pch=Symbol, cex = SymbolSize, col=i, lwd=.2)
-                lines(Data, type="l", col=i)}
+            {
+                if (i == 1)
+                {
+                    plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+                    title(main="Overview ", cex.main=TitleSize)
+                    mtext("Parts",line=2.4, side=2, cex= LabelSize)
+                    mtext("Time", side=1, line=1.4, cex= LabelSize)
+                    lines(Data, type="l", col=i)
+                }
+            }
         }
         else
         {
@@ -121,46 +142,36 @@ for (i in 1:NumFile) {
                 lines(Data, type="l", col=i)
             }
         }
+        
     }
-    else
-    {
-        if (i == 1)
-        {
-            plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-            title(main="Overview ", cex.main=TitleSize)
-            mtext("Parts",line=2.4, side=2, cex= LabelSize)
+
+
+    cat("    Printing the other plots to the Overview File ...\n")
+
+
+    for (i in 1:NumFile) {
+        Data <- read.table(TS.InputFiles[i], header=TRUE)
+        if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
+            Title <- paste(names(Data[2]))
+            par(mar=PlotMargin)
+            par(mgp=PlotAxis)
+            if( nrow(Data) > 1){
+                plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+            }
+            else
+            {
+                plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+            }
+            title(main=Title, cex.main=TitleSize)
+            if (grepl( "_Flux_", TS.InputFiles[i])) {
+                mtext("Flux with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
+            } else {
+                mtext("Amount with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
+            }
+            mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
             mtext("Time", side=1, line=1.4, cex= LabelSize)
             lines(Data, type="l", col=i)
         }
-    }
-    
-}
-
-cat("    Printing the other plots to the Overview File ...\n")
-
-
-for (i in 1:NumFile) {
-  	Data <- read.table(TS.InputFiles[i], header=TRUE)
-    if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
-        Title <- paste(names(Data[2]))
-        par(mar=PlotMargin)
-        par(mgp=PlotAxis)
-        if( nrow(Data) > 1){
-            plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-        }
-        else
-        {
-            plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-        }
-        title(main=Title, cex.main=TitleSize)
-        if (grepl( "_Flux_", TS.InputFiles[i])) {
-            mtext("Flux with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
-        } else {
-            mtext("Amount with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
-        }
-        mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
-        mtext("Time", side=1, line=1.4, cex= LabelSize)
-        lines(Data, type="l", col=i)
     }
 }
 

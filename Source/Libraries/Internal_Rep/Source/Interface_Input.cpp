@@ -280,29 +280,7 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
                 const std::string& Filename )               // File_Name  [ DEFAULT empty ]
 {
     EPB::Field_TimeSeries_Amount_Details *TS_ProtoBuf = new EPB::Field_TimeSeries_Amount_Details;
-    size_t Part_num = 0;
-    size_t current;
-    size_t next = -1;
-    std::string Observed_Part;
-    
-    // Loop that reads the file and looks for illegal characters to tokenize
-    do {
-        current = next + 1;
-        
-        //Looks for characters that do not belong to the LegalChars set and returns the position
-        next = Observed_Part_Identifier.find_first_of(",", current);
-        Observed_Part = Observed_Part_Identifier.substr(current, next - current);
-        Observed_Part.erase(remove_if(Observed_Part.begin(), Observed_Part.end(), isspace), Observed_Part.end());
-        
-        TS_ProtoBuf->add_observed_part();
-        if(is_ID(Observed_Part)) {
-            TS_ProtoBuf->mutable_observed_part(Part_num)->mutable_item_id()->set_current_id(to_Part_ID(Observed_Part));
-        } else {
-            TS_ProtoBuf->mutable_observed_part(Part_num)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_Part]);
-        }
-        Part_num++;
-    }
-    while (next != std::string::npos);
+    tokenize_string(Observed_Part_Identifier, TS_ProtoBuf, 0); // Tokenize Parts
     
     TS_ProtoBuf->set_timeseries_is_flux_through_actions(false);
     TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(false);
@@ -342,9 +320,9 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
     
     if(!AcurracyTolerance.empty()){TS_ProtoBuf->set_accuracy(to_double(AcurracyTolerance));}
     if(!AcurracyTolerance_2.empty()){TS_ProtoBuf->set_accuracy_2(to_double(AcurracyTolerance_2));}
-    if(!Crossing_Times.empty()){TS_ProtoBuf->set_record_value_when_crossing_times(Crossing_Times);}
-    if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_record_time_when_crossing_amounts(Crossing_Amounts);}
-    if(!Crossing_Amounts.empty()){TS_ProtoBuf->set_file_name(Filename);}
+    if(!Crossing_Times.empty()){tokenize_string(Crossing_Times, TS_ProtoBuf, 1);}
+    if(!Crossing_Amounts.empty()){tokenize_string(Crossing_Amounts, TS_ProtoBuf, 2);}
+    if(!Filename.empty()){TS_ProtoBuf->set_file_name(Filename);}
     
     Internal_Rep_ptr->mutable_timeseries((int)TS_ID)
     ->mutable_specific()->mutable_does()
@@ -439,8 +417,44 @@ bool EIR::Interface_Input::is_ID(const std::string& Potential_ID)
 }
 
 
-//std::string EIR::Interface_Input::tokenize_string(const std::string& str)
-//{
+void EIR::Interface_Input::tokenize_string(const std::string& str, EPB::Field_TimeSeries_Amount_Details* TS_ProtoBuf, int input)
+{
+    size_t val_num = 0;
+    size_t current;
+    size_t next = -1;
+    std::string Observed_value;
+    
 
+    do {
+        current = next + 1;
+        next = str.find_first_of(",", current);
+        Observed_value = str.substr(current, next - current);
+        Observed_value.erase(remove_if(Observed_value.begin(), Observed_value.end(), isspace), Observed_value.end());
+        
+        switch (input) {
+            case 0:
+                TS_ProtoBuf->add_observed_part();
+                if(is_ID(Observed_value)) {
+                    TS_ProtoBuf->mutable_observed_part(val_num)->mutable_item_id()->set_current_id(to_Part_ID(Observed_value));
+                } else {
+                    TS_ProtoBuf->mutable_observed_part(val_num)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_value]);
+                }
+                break;
 
-//}
+            case 1:
+                TS_ProtoBuf->add_record_value_when_crossing_times(to_double(Observed_value));
+                break;
+                
+            case 2:
+                TS_ProtoBuf->add_record_time_when_crossing_amounts(to_double(Observed_value));
+                break;
+                
+            default:
+                break;
+        }
+
+        val_num++;
+    }
+    while (next != std::string::npos);
+
+}

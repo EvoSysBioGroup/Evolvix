@@ -1171,8 +1171,8 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "Source\022\031\n\016AccuracyMethod\030\030 \001(\005:\0010\022\023\n\010Acc"
     "uracy\030\031 \001(\001:\0010\022\025\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n"
     "\026ReportingTime_Interval\030\033 \001(\001:\0010\022(\n Reco"
-    "rd_Value_When_Crossing_Times\030\034 \001(\t\022)\n!Re"
-    "cord_Time_When_Crossing_Amounts\030\035 \001(\t\022\021\n"
+    "rd_Value_When_Crossing_Times\030\034 \003(\001\022)\n!Re"
+    "cord_Time_When_Crossing_Amounts\030\035 \003(\001\022\021\n"
     "\tFile_Name\030\036 \001(\t\032\252\002\n\rObserved_Item\022F\n\020It"
     "em_Name_Source\030\001 \001(\0132,.Evolvix.Internal_"
     "Rep.Protobuf.String_Source\022<\n\007Item_ID\030\002 "
@@ -1185,17 +1185,17 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "zyUpdate_Source\030\001 \001(\01324.Evolvix.Internal"
     "_Rep.Protobuf.ErrorTolerance_Source\022\?\n\010A"
     "ccuracy\030\002 \001(\0132-.Evolvix.Internal_Rep.Pro"
-    "tobuf.ErrorTolerance\"\202\003\n\'Field_Simulatio"
+    "tobuf.ErrorTolerance\"\201\003\n\'Field_Simulatio"
     "n_Details_DAE_IDAS_dense\022L\n\026InitialSteps"
     "ize_Source\030\001 \001(\0132,.Evolvix.Internal_Rep."
     "Protobuf.Number_Source\022\027\n\017InitialStepsiz"
     "e\030\002 \001(\001\022N\n\030RelativeTolerance_Source\030\003 \001("
     "\0132,.Evolvix.Internal_Rep.Protobuf.Number"
-    "_Source\022!\n\021RelativeTolerance\030\005 \001(\001:\0061e-0"
-    "10\022X\n\"DAE_Equation_MuParserString_Source"
-    "\030\010 \003(\0132,.Evolvix.Internal_Rep.Protobuf.S"
-    "tring_Source\022#\n\033DAE_Equation_MuParserStr"
-    "ing\030\t \003(\t", 12089);
+    "_Source\022 \n\021RelativeTolerance\030\005 \001(\001:\0051e-1"
+    "0\022X\n\"DAE_Equation_MuParserString_Source\030"
+    "\010 \003(\0132,.Evolvix.Internal_Rep.Protobuf.St"
+    "ring_Source\022#\n\033DAE_Equation_MuParserStri"
+    "ng\030\t \003(\t", 12088);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Special.proto", &protobuf_RegisterTypes);
   Model_Sections::default_instance_ = new Model_Sections();
@@ -11946,8 +11946,6 @@ void Field_TimeSeries_Amount_Details::SharedCtor() {
   accuracy_ = 0;
   accuracy_2_ = 0;
   reportingtime_interval_ = 0;
-  record_value_when_crossing_times_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  record_time_when_crossing_amounts_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
   file_name_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
@@ -11965,12 +11963,6 @@ void Field_TimeSeries_Amount_Details::SharedDtor() {
   }
   if (continuouslymonitored_exclusioncriteria_equation_muparser_ != &::google::protobuf::internal::kEmptyString) {
     delete continuouslymonitored_exclusioncriteria_equation_muparser_;
-  }
-  if (record_value_when_crossing_times_ != &::google::protobuf::internal::kEmptyString) {
-    delete record_value_when_crossing_times_;
-  }
-  if (record_time_when_crossing_amounts_ != &::google::protobuf::internal::kEmptyString) {
-    delete record_time_when_crossing_amounts_;
   }
   if (file_name_ != &::google::protobuf::internal::kEmptyString) {
     delete file_name_;
@@ -12057,16 +12049,6 @@ void Field_TimeSeries_Amount_Details::Clear() {
     accuracy_ = 0;
     accuracy_2_ = 0;
     reportingtime_interval_ = 0;
-    if (has_record_value_when_crossing_times()) {
-      if (record_value_when_crossing_times_ != &::google::protobuf::internal::kEmptyString) {
-        record_value_when_crossing_times_->clear();
-      }
-    }
-    if (has_record_time_when_crossing_amounts()) {
-      if (record_time_when_crossing_amounts_ != &::google::protobuf::internal::kEmptyString) {
-        record_time_when_crossing_amounts_->clear();
-      }
-    }
     if (has_file_name()) {
       if (file_name_ != &::google::protobuf::internal::kEmptyString) {
         file_name_->clear();
@@ -12081,6 +12063,8 @@ void Field_TimeSeries_Amount_Details::Clear() {
   lowerlimit_source_.Clear();
   upperlimit_source_.Clear();
   continuouslymonitored_exclusioncriteria_source_.Clear();
+  record_value_when_crossing_times_.Clear();
+  record_time_when_crossing_amounts_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -12501,40 +12485,50 @@ bool Field_TimeSeries_Amount_Details::MergePartialFromCodedStream(
         } else {
           goto handle_uninterpreted;
         }
-        if (input->ExpectTag(226)) goto parse_Record_Value_When_Crossing_Times;
+        if (input->ExpectTag(225)) goto parse_Record_Value_When_Crossing_Times;
         break;
       }
 
-      // optional string Record_Value_When_Crossing_Times = 28;
+      // repeated double Record_Value_When_Crossing_Times = 28;
       case 28: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
          parse_Record_Value_When_Crossing_Times:
-          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_record_value_when_crossing_times()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
-            this->record_value_when_crossing_times().data(), this->record_value_when_crossing_times().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+          DO_((::google::protobuf::internal::WireFormatLite::ReadRepeatedPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 2, 225, input, this->mutable_record_value_when_crossing_times())));
+        } else if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag)
+                   == ::google::protobuf::internal::WireFormatLite::
+                      WIRETYPE_LENGTH_DELIMITED) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPackedPrimitiveNoInline<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, this->mutable_record_value_when_crossing_times())));
         } else {
           goto handle_uninterpreted;
         }
-        if (input->ExpectTag(234)) goto parse_Record_Time_When_Crossing_Amounts;
+        if (input->ExpectTag(225)) goto parse_Record_Value_When_Crossing_Times;
+        if (input->ExpectTag(233)) goto parse_Record_Time_When_Crossing_Amounts;
         break;
       }
 
-      // optional string Record_Time_When_Crossing_Amounts = 29;
+      // repeated double Record_Time_When_Crossing_Amounts = 29;
       case 29: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
          parse_Record_Time_When_Crossing_Amounts:
-          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_record_time_when_crossing_amounts()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
-            this->record_time_when_crossing_amounts().data(), this->record_time_when_crossing_amounts().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+          DO_((::google::protobuf::internal::WireFormatLite::ReadRepeatedPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 2, 233, input, this->mutable_record_time_when_crossing_amounts())));
+        } else if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag)
+                   == ::google::protobuf::internal::WireFormatLite::
+                      WIRETYPE_LENGTH_DELIMITED) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPackedPrimitiveNoInline<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, this->mutable_record_time_when_crossing_amounts())));
         } else {
           goto handle_uninterpreted;
         }
+        if (input->ExpectTag(233)) goto parse_Record_Time_When_Crossing_Amounts;
         if (input->ExpectTag(242)) goto parse_File_Name;
         break;
       }
@@ -12735,22 +12729,16 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormatLite::WriteDouble(27, this->reportingtime_interval(), output);
   }
 
-  // optional string Record_Value_When_Crossing_Times = 28;
-  if (has_record_value_when_crossing_times()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
-      this->record_value_when_crossing_times().data(), this->record_value_when_crossing_times().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
-      28, this->record_value_when_crossing_times(), output);
+  // repeated double Record_Value_When_Crossing_Times = 28;
+  for (int i = 0; i < this->record_value_when_crossing_times_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(
+      28, this->record_value_when_crossing_times(i), output);
   }
 
-  // optional string Record_Time_When_Crossing_Amounts = 29;
-  if (has_record_time_when_crossing_amounts()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
-      this->record_time_when_crossing_amounts().data(), this->record_time_when_crossing_amounts().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
-      29, this->record_time_when_crossing_amounts(), output);
+  // repeated double Record_Time_When_Crossing_Amounts = 29;
+  for (int i = 0; i < this->record_time_when_crossing_amounts_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(
+      29, this->record_time_when_crossing_amounts(i), output);
   }
 
   // optional string File_Name = 30;
@@ -12948,24 +12936,16 @@ void Field_TimeSeries_Amount_Details::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(27, this->reportingtime_interval(), target);
   }
 
-  // optional string Record_Value_When_Crossing_Times = 28;
-  if (has_record_value_when_crossing_times()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
-      this->record_value_when_crossing_times().data(), this->record_value_when_crossing_times().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    target =
-      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
-        28, this->record_value_when_crossing_times(), target);
+  // repeated double Record_Value_When_Crossing_Times = 28;
+  for (int i = 0; i < this->record_value_when_crossing_times_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteDoubleToArray(28, this->record_value_when_crossing_times(i), target);
   }
 
-  // optional string Record_Time_When_Crossing_Amounts = 29;
-  if (has_record_time_when_crossing_amounts()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
-      this->record_time_when_crossing_amounts().data(), this->record_time_when_crossing_amounts().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    target =
-      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
-        29, this->record_time_when_crossing_amounts(), target);
+  // repeated double Record_Time_When_Crossing_Amounts = 29;
+  for (int i = 0; i < this->record_time_when_crossing_amounts_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteDoubleToArray(29, this->record_time_when_crossing_amounts(i), target);
   }
 
   // optional string File_Name = 30;
@@ -13110,20 +13090,6 @@ int Field_TimeSeries_Amount_Details::ByteSize() const {
       total_size += 2 + 8;
     }
 
-    // optional string Record_Value_When_Crossing_Times = 28;
-    if (has_record_value_when_crossing_times()) {
-      total_size += 2 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->record_value_when_crossing_times());
-    }
-
-    // optional string Record_Time_When_Crossing_Amounts = 29;
-    if (has_record_time_when_crossing_amounts()) {
-      total_size += 2 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->record_time_when_crossing_amounts());
-    }
-
     // optional string File_Name = 30;
     if (has_file_name()) {
       total_size += 2 +
@@ -13196,6 +13162,20 @@ int Field_TimeSeries_Amount_Details::ByteSize() const {
         this->continuouslymonitored_exclusioncriteria_source(i));
   }
 
+  // repeated double Record_Value_When_Crossing_Times = 28;
+  {
+    int data_size = 0;
+    data_size = 8 * this->record_value_when_crossing_times_size();
+    total_size += 2 * this->record_value_when_crossing_times_size() + data_size;
+  }
+
+  // repeated double Record_Time_When_Crossing_Amounts = 29;
+  {
+    int data_size = 0;
+    data_size = 8 * this->record_time_when_crossing_amounts_size();
+    total_size += 2 * this->record_time_when_crossing_amounts_size() + data_size;
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -13229,6 +13209,8 @@ void Field_TimeSeries_Amount_Details::MergeFrom(const Field_TimeSeries_Amount_De
   lowerlimit_source_.MergeFrom(from.lowerlimit_source_);
   upperlimit_source_.MergeFrom(from.upperlimit_source_);
   continuouslymonitored_exclusioncriteria_source_.MergeFrom(from.continuouslymonitored_exclusioncriteria_source_);
+  record_value_when_crossing_times_.MergeFrom(from.record_value_when_crossing_times_);
+  record_time_when_crossing_amounts_.MergeFrom(from.record_time_when_crossing_amounts_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
     if (from.has_timeseries_is_flux_through_actions()) {
       set_timeseries_is_flux_through_actions(from.timeseries_is_flux_through_actions());
@@ -13293,12 +13275,6 @@ void Field_TimeSeries_Amount_Details::MergeFrom(const Field_TimeSeries_Amount_De
     if (from.has_reportingtime_interval()) {
       set_reportingtime_interval(from.reportingtime_interval());
     }
-    if (from.has_record_value_when_crossing_times()) {
-      set_record_value_when_crossing_times(from.record_value_when_crossing_times());
-    }
-    if (from.has_record_time_when_crossing_amounts()) {
-      set_record_time_when_crossing_amounts(from.record_time_when_crossing_amounts());
-    }
     if (from.has_file_name()) {
       set_file_name(from.file_name());
     }
@@ -13352,8 +13328,8 @@ void Field_TimeSeries_Amount_Details::Swap(Field_TimeSeries_Amount_Details* othe
     std::swap(accuracy_, other->accuracy_);
     std::swap(accuracy_2_, other->accuracy_2_);
     std::swap(reportingtime_interval_, other->reportingtime_interval_);
-    std::swap(record_value_when_crossing_times_, other->record_value_when_crossing_times_);
-    std::swap(record_time_when_crossing_amounts_, other->record_time_when_crossing_amounts_);
+    record_value_when_crossing_times_.Swap(&other->record_value_when_crossing_times_);
+    record_time_when_crossing_amounts_.Swap(&other->record_time_when_crossing_amounts_);
     std::swap(file_name_, other->file_name_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
     _unknown_fields_.Swap(&other->_unknown_fields_);
@@ -13660,7 +13636,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SharedCtor() {
   initialstepsize_source_ = NULL;
   initialstepsize_ = 0;
   relativetolerance_source_ = NULL;
-  relativetolerance_ = 1e-010;
+  relativetolerance_ = 1e-10;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -13705,7 +13681,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::Clear() {
     if (has_relativetolerance_source()) {
       if (relativetolerance_source_ != NULL) relativetolerance_source_->::Evolvix::Internal_Rep::Protobuf::Number_Source::Clear();
     }
-    relativetolerance_ = 1e-010;
+    relativetolerance_ = 1e-10;
   }
   dae_equation_muparserstring_source_.Clear();
   dae_equation_muparserstring_.Clear();
@@ -13762,7 +13738,7 @@ bool Field_Simulation_Details_DAE_IDAS_dense::MergePartialFromCodedStream(
         break;
       }
 
-      // optional double RelativeTolerance = 5 [default = 1e-010];
+      // optional double RelativeTolerance = 5 [default = 1e-10];
       case 5: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
@@ -13847,7 +13823,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
       3, this->relativetolerance_source(), output);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relativetolerance(), output);
   }
@@ -13894,7 +13870,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
         3, this->relativetolerance_source(), target);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relativetolerance(), target);
   }
@@ -13945,7 +13921,7 @@ int Field_Simulation_Details_DAE_IDAS_dense::ByteSize() const {
           this->relativetolerance_source());
     }
 
-    // optional double RelativeTolerance = 5 [default = 1e-010];
+    // optional double RelativeTolerance = 5 [default = 1e-10];
     if (has_relativetolerance()) {
       total_size += 1 + 8;
     }
