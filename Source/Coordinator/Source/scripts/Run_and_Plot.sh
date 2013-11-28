@@ -68,7 +68,7 @@ popd >> ${FIXED_LOG_PATH}
 
 #run the R script to generate the PDFs
 echo -e "Plotting data produced by the worker\n" | tee -a ${FIXED_LOG_PATH}
-Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs >> ${FIXED_LOG_PATH}
+Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs DATE_AND_TIME >> ${FIXED_LOG_PATH}
 
 #make the archive folder
 mkdir -p "Results/Temporary"  >> ${FIXED_LOG_PATH}

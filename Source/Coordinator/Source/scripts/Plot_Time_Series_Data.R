@@ -7,6 +7,8 @@ cat("\n\n*****************\nR-plotting has started ... \n")
 
 TS_Directory  <- commandArgs(TRUE)[1]
 PDF_Directory <- commandArgs(TRUE)[2]
+DATE_AND_TIME <- commandArgs(TRUE)[3]
+
 cat("    Gathering the Time Series files..\n")
 TS.InputFiles <- list.files(TS_Directory, pattern="^TS_.*\\.txt$", full=TRUE)
 NumFile <- length(TS.InputFiles)

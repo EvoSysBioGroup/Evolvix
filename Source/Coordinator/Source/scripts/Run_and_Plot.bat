@@ -133,7 +133,7 @@ POPD
 
 REM Run the R script to generate the PDFs
 ECHO. && ECHO Running Rscript on data files.
-ECHO Rscript Cmd: "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R"  Results\Most_Recent\Raw_Time_Series Results\Most_Recent\PDFs >> Run_and_Plot.log
+ECHO Rscript Cmd: "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R"  Results\Most_Recent\Raw_Time_Series Results\Most_Recent\PDFs  DATE_AND_TIME  >> Run_and_Plot.log
 "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R"  Results\Most_Recent\Raw_Time_Series Results\Most_Recent\PDFs  >> Run_and_Plot.log
 
 ECHO. && ECHO R script has completed processing data successfully.
