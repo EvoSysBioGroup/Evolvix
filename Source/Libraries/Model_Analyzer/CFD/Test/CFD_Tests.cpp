@@ -89,8 +89,15 @@ protected:
       Part_2_Initial_Amount(0),
       Part_3_Initial_Amount(0),
       Action_0_Func("0.01*Part0*Part1"),
-      Action_1_Func("0.01*Part2*(Part2-1) * 0.5"),
-      Memo_IDs({"Part0", "Part1", "Part2", "Part3"}) {}
+      Action_1_Func("0.01*Part2*(Part2-1) * 0.5") {
+
+		std::vector<std::string> temp;
+		temp.push_back("Part0");
+		temp.push_back("Part1");
+		temp.push_back("Part2");
+		temp.push_back("Part3");
+		Memo_IDs = temp;
+	}
     
     
     virtual void SetUp() {
@@ -125,13 +132,20 @@ protected:
             .Times(AtLeast(1))
             .WillRepeatedly(Return(2));
         
+		std::vector<E::Part_ID> temp;
+		temp.push_back(0);
+		temp.push_back(1);
+		temp.push_back(2);
         EXPECT_CALL(Int_Rep, Get_EIR__Action__AffectedBy_Part__ID(0))
             .Times(AtLeast(1))
-            .WillRepeatedly(Return(std::vector<E::Part_ID>({0, 1, 2})));
+            .WillRepeatedly(Return(std::vector<E::Part_ID>(temp)));
         
+		temp.clear();
+		temp.push_back(2);
+		temp.push_back(3);
         EXPECT_CALL(Int_Rep, Get_EIR__Action__AffectedBy_Part__ID(1))
             .Times(AtLeast(1))
-            .WillRepeatedly(Return(std::vector<E::Part_ID>({2, 3})));
+            .WillRepeatedly(Return(std::vector<E::Part_ID>(temp)));
         
         //params = (Action_ID, Part_ID)
         EXPECT_CALL(Int_Rep,
@@ -178,7 +192,7 @@ protected:
     const std::string Action_0_Func;
     const std::string Action_1_Func;
     
-    const std::vector<std::string> Memo_IDs;
+    std::vector<std::string> Memo_IDs;
     
     EMA::CFD CFD_Sim;
 };
@@ -199,7 +213,7 @@ protected:
         std::ifstream Quest_Stream(Quest_Path_Stream.str().c_str(),
                                    std::ios::in | std::ios::binary);
         if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-            //ELOG(ERROR) << "Could not parse the Quest file " << Quest_Path_Stream.str();
+            //ELOG(CRITICAL) << "Could not parse the Quest file " << Quest_Path_Stream.str();
             FAIL();
         }
         EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);

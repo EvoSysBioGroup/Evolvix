@@ -75,7 +75,7 @@ namespace Evolvix {
                         boost::numeric::ublas::matrix<double>,
                         boost::numeric::ublas::matrix<double>
                 > Matrix_Pair_t;
-        typedef std::shared_ptr<::Evolvix::Random_Number_Generator> RNG_t;
+        typedef boost::shared_ptr<::Evolvix::Random_Number_Generator> RNG_t;
         
         //boost::numeric::ublas::matrix<double> Experimental_Data;
         
@@ -101,7 +101,8 @@ namespace Evolvix {
         
         std::vector<double> Times_To_Record;
         
-        std::shared_ptr<::Evolvix::Random_Number_Generator> RNG_ptr;
+        boost
+			::shared_ptr<::Evolvix::Random_Number_Generator> RNG_ptr;
         
         RNG_t Create_RNG() const;
         

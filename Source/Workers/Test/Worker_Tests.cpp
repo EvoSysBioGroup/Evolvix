@@ -53,7 +53,15 @@ protected:
     }
     
     static std::pair<int, std::string> Get_Ret_Code_And_Output(std::string Command) {
-        FILE* Pipe = popen(Command.c_str(), "r");
+		FILE* Pipe;
+		#if defined(__linux__) || defined(__APPLE__)
+			Pipe = popen(Command.c_str(), "r");
+		#elif _WIN32
+			Pipe = _popen(Command.c_str(), "r");
+		#else
+			ELOG(WARNING) << "Can't detect the OS.";
+		#endif
+
         if (!Pipe) return std::make_pair<>(1, "");
         
         char Buffer[128];
@@ -63,7 +71,14 @@ protected:
                 Output += Buffer;
         }
         //ret value of command is pclose(Pipe)/256
-        return std::make_pair<>(pclose(Pipe)/256, Output);
+        
+		#if defined(__linux__) || defined(__APPLE__)
+			return std::make_pair<>(pclose(Pipe)/256, Output);
+		#elif _WIN32
+			return std::make_pair<>(_pclose(Pipe)/256, Output);
+		#endif
+		throw std::exception("Failed test");
+		return std::make_pair<>(0, "");
     }
     
     static bool Regex_Found(const std::string& Output_rpar,

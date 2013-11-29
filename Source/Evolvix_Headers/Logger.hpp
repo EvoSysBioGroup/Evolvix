@@ -70,7 +70,7 @@
 
 
 ///  @brief     Use these macros for reporting the severity level of messages.
-#define ERROR   Evolvix::Severity::Error
+#define CRITICAL   Evolvix::Severity::Critical
 #define WARNING Evolvix::Severity::Warning
 #define INFO    Evolvix::Severity::Info
 #define DEBUG   Evolvix::Severity::Debug

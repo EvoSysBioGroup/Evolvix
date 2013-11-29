@@ -64,7 +64,7 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
         Apply_Model_Changes();
         Run();
     } catch(const std::exception& Ex_rpar) {
-        ELOG(ERROR) << Ex_rpar.what();
+        ELOG(CRITICAL) << Ex_rpar.what();
         return 1;
     }
     return 0;
@@ -102,10 +102,7 @@ void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
 }
 
-void E::Worker::Define_Extra_Opts(int argc, char* argv[]) {
-    throw Worker_Exception("Attempting to set extra program options for the "
-                           "base Worker class.");
-}
+void E::Worker::Define_Extra_Opts(int argc, char* argv[]) {}
 
 bool E::Worker::Help_Opt_Used() const {
     return Var_Map.count("Help") > 0; //returns true if --help option used

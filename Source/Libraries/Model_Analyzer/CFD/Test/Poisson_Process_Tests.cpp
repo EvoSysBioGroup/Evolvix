@@ -45,6 +45,8 @@
 #include <Evolvix_Headers/Types.hpp>
 #include <gtest/gtest.h>
 #include <algorithm>
+#include <boost/make_shared.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace E = ::Evolvix;
 namespace EMA = ::Evolvix::Model_Analyzer;
@@ -58,7 +60,7 @@ class Poisson_Process_Tests : public ::testing::Test {
 protected:
     typedef E::Mock_Random_Number_Generator Mock_RNG_t;
     
-    Poisson_Process_Tests() : RNG_ptr(std::make_shared<Mock_RNG_t>()),
+    Poisson_Process_Tests() : RNG_ptr(boost::make_shared<Mock_RNG_t>()),
                               Po_Proc(RNG_ptr) {}
     
     static result_type Next_RN;
@@ -83,7 +85,7 @@ protected:
                                    ::max()));
     }
     
-    std::shared_ptr<Mock_RNG_t> RNG_ptr;
+    boost::shared_ptr<Mock_RNG_t> RNG_ptr;
         
     EMA::Poisson_Process Po_Proc;
 };

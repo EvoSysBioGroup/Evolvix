@@ -46,7 +46,7 @@ namespace EMA = ::Evolvix::Model_Analyzer;
 namespace EIR = ::Evolvix::Internal_Rep;
 
 EMA::CFD::CFD()
-: RNG_ptr(std::make_shared<E::Random_Number_Generator>()),
+: RNG_ptr(boost::make_shared<E::Random_Number_Generator>()),
   Current_Action_ptr(nullptr),
   Time_Of_Next_Event(std::numeric_limits<double>::infinity()) {}
 
@@ -66,7 +66,7 @@ void EMA::CFD::Initialize(const EIR::Interface_Output& Interface_rpar) {
     #elif _WIN32
         /// \todo The simulations need to be at least 1 millisecond apart,
         /// which should be the case, but we shouldn't rely on it.
-		RNG.Seed((uint32_t)GetTickCount());
+		RNG_ptr->Seed((uint32_t)GetTickCount());
     #else
         RNG.Seed(0);
         ELOG(WARNING) << "Can't detect the OS, so the random number generator"
@@ -355,7 +355,7 @@ void EMA::CFD::Update_Event_Times() {
     }
 }
 
-void EMA::CFD::Set_Random_Number_Generator(std::shared_ptr
+void EMA::CFD::Set_Random_Number_Generator(boost::shared_ptr
                                            <E::Random_Number_Generator>
                                            RNG_ptr_vpar) {
     RNG_ptr = RNG_ptr_vpar;

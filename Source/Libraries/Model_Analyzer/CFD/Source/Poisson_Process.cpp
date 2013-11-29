@@ -48,12 +48,10 @@ EMA::Poisson_Process::Poisson_Process() {
     Reset();
 }
 
-EMA::Poisson_Process::Poisson_Process(std::shared_ptr
+EMA::Poisson_Process::Poisson_Process(boost::shared_ptr
                                       <E::Random_Number_Generator>
                                       RNG_ptr_vpar)
-: Poisson_Process() {
-    RNG_ptr = RNG_ptr_vpar;
-}
+									  : RNG_ptr(RNG_ptr_vpar) {}
 
 EMA::Poisson_Process::~Poisson_Process() {}
 

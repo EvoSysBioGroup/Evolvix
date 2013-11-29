@@ -49,7 +49,7 @@ EMA::CFD_Action::CFD_Action() {
 }
 
 EMA::CFD_Action::CFD_Action(const Evolvix::Action_ID ID_vpar,
-                            std::shared_ptr<E::Random_Number_Generator> RNG_ptr_vpar)
+                            boost::shared_ptr<E::Random_Number_Generator> RNG_ptr_vpar)
 : ID(ID_vpar),
   Poisson_Processes(std::make_tuple<>(Poisson_Process(RNG_ptr_vpar),
                                       Poisson_Process(RNG_ptr_vpar),
@@ -101,27 +101,29 @@ void EMA::CFD_Action::Execute() {
     }
     
     Min_Po_Proc_ptr->Go_To_Next_Event();
-        
+    std::vector<E::uint32> Which_Parts;    
     switch(Index_Min_Po_Proc) {
         case 0:
-            Update_Amounts_Of_Parts({1,2});
+			Which_Parts.push_back(1);
+			Which_Parts.push_back(2);
+            Update_Amounts_Of_Parts(Which_Parts);
             break;
         case 1:
-            Update_Amounts_Of_Parts({1});
+			Which_Parts.push_back(1);
+            Update_Amounts_Of_Parts(Which_Parts);
             break;
         case 2:
-            Update_Amounts_Of_Parts({2});
+			Which_Parts.push_back(2);
+            Update_Amounts_Of_Parts(Which_Parts);
             break;
         default: //should not reach the default case
             assert(false);
     }
 }
 
-void EMA::CFD_Action::Update_Amounts_Of_Parts(std::initializer_list
-                                                <E::uint32>
-                                                List_vpar) {
+void EMA::CFD_Action::Update_Amounts_Of_Parts(const std::vector<E::uint32>& Which_Parts_rpar) {
     for(auto Parts_And_Stoich : Affected_Parts) {
-        for(auto Index : List_vpar) {
+        for(auto Index : Which_Parts_rpar) {
             CFD_Part* Part_ptr = nullptr;
             double Net_Change = std::get<2>(Parts_And_Stoich);
             

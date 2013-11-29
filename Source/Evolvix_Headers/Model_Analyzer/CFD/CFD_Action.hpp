@@ -50,6 +50,7 @@
 
 #include <muParser/muParser.h>
 #include <boost/lexical_cast.hpp>
+#include <boost/smart_ptr/shared_ptr.hpp>
 
 #include <vector>
 #include <utility>
@@ -71,7 +72,7 @@ namespace Model_Analyzer {
         ///  @param     Action_ID is used to set the CFD_Action's ID.
         ///
         CFD_Action(const Action_ID,
-                   std::shared_ptr
+                   boost::shared_ptr
                         <::Evolvix::Random_Number_Generator>
                         RNG_ptr_vpar);
         
@@ -181,9 +182,7 @@ namespace Model_Analyzer {
         ///  @param     std::initializer_list<uint32> that tells the function
         ///             which parts' amounts need to be updated.
         ///
-        void Update_Amounts_Of_Parts(std::initializer_list
-                                        <::Evolvix::uint32>
-                                        List_vpar);
+        void Update_Amounts_Of_Parts(const std::vector<::Evolvix::uint32>& Which_Parts_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Evaluates a propensity function.

@@ -40,6 +40,8 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include <gtest/gtest.h>
+#include <boost/shared_ptr.hpp>
+#include <boost/make_shared.hpp>
 #include <Evolvix_Headers/Model_Analyzer/CFD/CFD_Action.hpp>
 #include <Evolvix_Headers/Model_Analyzer/CFD/CFD_Part.hpp>
 #include <Evolvix_Headers/Tool/Mock_Random_Number_Generator.hpp>
@@ -62,13 +64,18 @@ protected:
     }
     
     CFD_Action_Tests()
-        : RNG_ptr(std::make_shared<E::Mock_Random_Number_Generator>()),
+        : RNG_ptr(boost::make_shared<E::Mock_Random_Number_Generator>()),
           Action(0, RNG_ptr),
           Part0_Initial_Amount(10),
           Part1_Initial_Amount(5),
           Part0_Stoich(-1),
-          Part1_Stoich(2),
-          Memo_IDs({"Part0", "Part1"}) {}
+          Part1_Stoich(2)
+	{
+		std::vector<std::string> temp;
+		temp.push_back("Part0");
+		temp.push_back("Part1");
+		Memo_IDs = temp;
+	}
     
     virtual void SetUp() {
         EMA::CFD_Part Part0(0);
@@ -109,7 +116,7 @@ protected:
         
     }
     
-    std::shared_ptr<E::Mock_Random_Number_Generator> RNG_ptr;
+    boost::shared_ptr<E::Mock_Random_Number_Generator> RNG_ptr;
     
     EMA::CFD_Action Action;
     
@@ -119,15 +126,15 @@ protected:
     double Part0_Stoich;
     double Part1_Stoich;
     
-    const std::vector<std::string> Memo_IDs;
+    std::vector<std::string> Memo_IDs;
     std::vector<std::pair<EMA::CFD_Part, EMA::CFD_Part>> Parts;
 };
 
 result_type CFD_Action_Tests::Next_RN = 1;
 
 TEST(CFD_Action_Setup_Tests, Nondefault_Constructor) {
-    std::shared_ptr<E::Random_Number_Generator> RNG_ptr =
-    std::make_shared<E::Random_Number_Generator>();
+    boost::shared_ptr<E::Random_Number_Generator> RNG_ptr =
+    boost::make_shared<E::Random_Number_Generator>();
     
     EMA::CFD_Action MyAction1(0, RNG_ptr);
     EXPECT_EQ(0, MyAction1.Get_ID());
@@ -137,8 +144,8 @@ TEST(CFD_Action_Setup_Tests, Nondefault_Constructor) {
 }
 
 TEST(CFD_Action_Setup_Tests, Add_Affected_Parts) {
-    std::shared_ptr<E::Random_Number_Generator> RNG_ptr =
-    std::make_shared<E::Random_Number_Generator>();
+    boost::shared_ptr<E::Random_Number_Generator> RNG_ptr =
+    boost::make_shared<E::Random_Number_Generator>();
     
     EMA::CFD_Action Action(0, RNG_ptr);
     
@@ -169,8 +176,8 @@ TEST(CFD_Action_Setup_Tests, Add_Affected_Parts) {
 }
 
 TEST(CFD_Action_Setup_DeathTest, Add_Affected_Parts_DiffIDs) {
-    std::shared_ptr<E::Random_Number_Generator> RNG_ptr =
-    std::make_shared<E::Random_Number_Generator>();
+    boost::shared_ptr<E::Random_Number_Generator> RNG_ptr =
+    boost::make_shared<E::Random_Number_Generator>();
     
     EMA::CFD_Action Action(0, RNG_ptr);
     
@@ -183,8 +190,8 @@ TEST(CFD_Action_Setup_DeathTest, Add_Affected_Parts_DiffIDs) {
 }
 
 TEST(CFD_Action_DeathTest, Add_Affected_Parts_SamePtr) {
-    std::shared_ptr<E::Random_Number_Generator> RNG_ptr =
-    std::make_shared<E::Random_Number_Generator>();
+    boost::shared_ptr<E::Random_Number_Generator> RNG_ptr =
+    boost::make_shared<E::Random_Number_Generator>();
     
     EMA::CFD_Action Action(0, RNG_ptr);
     EMA::CFD_Part Part(0);

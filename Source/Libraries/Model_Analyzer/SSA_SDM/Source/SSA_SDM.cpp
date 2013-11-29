@@ -41,6 +41,7 @@
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
+namespace E = ::Evolvix;
 namespace EMA = ::Evolvix::Model_Analyzer;
 
 EMA::SSA_SDM::SSA_SDM() {}
@@ -344,7 +345,7 @@ void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double&
     }
 }
 
-void EMA::SSA_SDM::Set_Random_Number_Generator(Random_Number_Generator& RNG_rpar) {
+void EMA::SSA_SDM::Set_Random_Number_Generator(E::Random_Number_Generator& RNG_rpar) {
     RNG = RNG_rpar;
 }
 

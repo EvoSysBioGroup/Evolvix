@@ -45,24 +45,24 @@ namespace E = ::Evolvix;
 namespace EIR = ::Evolvix::Internal_Rep;
 namespace EMA = ::Evolvix::Model_Analyzer;
 
+int main(int argc, char* argv[]) {
+    E::Worker_SSA_SDM myWorker;
+    return myWorker.Initialize_And_Run(argc, argv);
+}
+
 E::Worker_SSA_SDM::Worker_SSA_SDM() {}
 
 E::Worker_SSA_SDM::~Worker_SSA_SDM() {}
 
-void E::Worker::Start(const EIR::Interface_Output& IntRep_rpar) {
-    E::Worker_SSA_SDM SDM_Worker;
-    SDM_Worker.Start(IntRep_rpar);
-}
-
-void E::Worker_SSA_SDM::Start(const EIR::Interface_Output& IntRep_rpar) {
+void E::Worker_SSA_SDM::Run() {
     E::Model_Analyzer::SSA_SDM SDM_Simulator;
     
     std::cout << "Initializing the SSA_SDM Worker." << std::endl << std::endl;
     ELOG(INFO) << "Initializing the SSA_SDM_Worker.";
-    SDM_Simulator.Initialize(IntRep_rpar);
+    SDM_Simulator.Initialize(Int_Rep);
     
     E::Query::TimeSeries_Amounts_Manager TSM;
-    TSM.Initialize(IntRep_rpar);
+    TSM.Initialize(Int_Rep);
     
     std::cout << "Starting the SSA_SDM Worker." << std::endl << std::endl;
     ELOG(INFO) << "Starting the SSA_SDM_Worker.";

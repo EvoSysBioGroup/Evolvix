@@ -49,6 +49,7 @@
 
 #include <boost/math/special_functions/fpclassify.hpp>
 #include <boost/random/exponential_distribution.hpp>
+#include <boost/smart_ptr/shared_ptr.hpp>
 
 namespace Evolvix {
 namespace Model_Analyzer {
@@ -70,7 +71,7 @@ namespace Model_Analyzer {
         ///  @brief     Nondefault constructor that sets the Random Number Generator.
         ///  @param     Random_Number_Generator that will be used.
         ///
-        Poisson_Process(std::shared_ptr
+        Poisson_Process(boost::shared_ptr
                         <::Evolvix::Random_Number_Generator>
                         RNG_ptr_vpar);
 
@@ -106,7 +107,7 @@ namespace Model_Analyzer {
         
         double Propensity; ///< Parameter for the exponential distribution of Time_Till_Next_Event
         
-        std::shared_ptr<::Evolvix::Random_Number_Generator> RNG_ptr;
+        boost::shared_ptr<::Evolvix::Random_Number_Generator> RNG_ptr;
         
         boost::random::exponential_distribution<> Exp_Dist;
         

@@ -95,7 +95,7 @@ protected:
                                    std::ios::in | std::ios::binary);
         
         if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-            ELOG(ERROR) << "Could not parse the Quest file "
+            ELOG(CRITICAL) << "Could not parse the Quest file "
                         << Quest_Path_Stream.str();
             FAIL();
         }

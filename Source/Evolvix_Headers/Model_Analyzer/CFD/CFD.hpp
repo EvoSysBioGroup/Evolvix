@@ -54,6 +54,7 @@
 #include "boost/random/uniform_real_distribution.hpp"
 #include "boost/unordered_map.hpp"
 #include "boost/bind.hpp"
+#include "boost/smart_ptr/shared_ptr.hpp"
 
 #include "muParser/muParser.h"
 
@@ -108,7 +109,7 @@ namespace Model_Analyzer {
         ///  @details   When the generator is used by the simulator, the state of the generator changes.
         ///  @param     Random_Number_Generator to be used by the stochatic simulation algorithm.
         ///
-        void Set_Random_Number_Generator(std::shared_ptr
+        void Set_Random_Number_Generator(boost::shared_ptr
                                          <::Evolvix::Random_Number_Generator>
                                          RNG_ptr_vpar);
         
@@ -176,7 +177,7 @@ namespace Model_Analyzer {
         
         ///  @brief     Generates the random variables that are used to produce
         //              the stochastic time series.
-        std::shared_ptr<::Evolvix::Random_Number_Generator> RNG_ptr;
+        boost::shared_ptr<::Evolvix::Random_Number_Generator> RNG_ptr;
         
         std::vector<CFD_Action> Actions; ///< Stores all of the CFD_Actions in the model.
         

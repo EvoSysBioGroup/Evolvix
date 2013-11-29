@@ -58,9 +58,9 @@ E::Worker_CFD::Worker_CFD()
   Rel_Eps(std::numeric_limits<double>::signaling_NaN()),
   RNG_ptr(Create_RNG()) {}
 
-std::shared_ptr<E::Random_Number_Generator> E::Worker_CFD::Create_RNG() const {
-    std::shared_ptr<E::Random_Number_Generator> RNG_ptr =
-    std::make_shared<E::Random_Number_Generator>();
+boost::shared_ptr<E::Random_Number_Generator> E::Worker_CFD::Create_RNG() const {
+    boost::shared_ptr<E::Random_Number_Generator> RNG_ptr =
+    boost::make_shared<E::Random_Number_Generator>();
     std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
     assert(! Dev_Random.fail());
     
@@ -99,7 +99,13 @@ void E::Worker_CFD::Run() {
     CFD_Simulator.Set_Random_Number_Generator(RNG_ptr);
     
     if(! BFS::exists("Output")) BFS::create_directory("Output");
-    chdir("Output");
+	#if defined(__linux__) || defined(__APPLE__)
+		chdir("Output");
+    #elif _WIN32
+        SetCurrentDirectory("Output");
+    #else
+        ELOG(CRITICAL) << "Can't detect the OS.";
+    #endif
 
     assert(Var_Map.count("Mean_Err") == 1 || Var_Map.count("Mean_Err") == 0);
     assert(Var_Map.count("Deriv_Err") == 1 || Var_Map.count("Deriv_Err") == 0);
@@ -126,23 +132,23 @@ void E::Worker_CFD::Check_Prog_Opts() const {
     size_t Total_Count = Var_Map.count("Mean_Err") +
                          Var_Map.count("Deriv_Err");
     if(Total_Count == 0) {
-        ELOG(ERROR) << "Need to specify at least one of --Mean_Err or --Deriv_Err";
+        ELOG(CRITICAL) << "Need to specify at least one of --Mean_Err or --Deriv_Err";
         Error_Occurred = true;
     }
     
     if(Rel_Tol_Means <= 0) {
-        ELOG(ERROR) << "--Mean_Err must be set to a value greater than 0";
+        ELOG(CRITICAL) << "--Mean_Err must be set to a value greater than 0";
         Error_Occurred = true;
     }
     
     if(Rel_Tol_Derivs <= 0) {
-        ELOG(ERROR) << "--Deriv_Err must be set to a value greater than 0";
+        ELOG(CRITICAL) << "--Deriv_Err must be set to a value greater than 0";
         Error_Occurred = true;
     }
     
     //Rel_Eps has a default value, so it should always have a count==1
     if(! Var_Map.count("Rel_Eps") || Rel_Eps <= 0 || Rel_Eps > 1) {
-        ELOG(ERROR) << "--Rel_Eps must be set to a value greater than 0 and less "
+        ELOG(CRITICAL) << "--Rel_Eps must be set to a value greater than 0 and less "
                        "than (or equal to) 1";
         Error_Occurred = true;
     }

@@ -178,7 +178,6 @@ function(Set_Up_External_Project_gmock)
 		endif()
 
 		set(gmock_cmake_args ${gmock_cmake_args} CPPFLAGS="-DGTEST_USE_OWN_TR1_TUPLE -D_VARIADIC_MAX=10")
-		add_definitions("_VARIADIC_MAX=10")
 		set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GMOCK_DIR}")
 
        	 	# Tell the rest of the project where to find the libs
