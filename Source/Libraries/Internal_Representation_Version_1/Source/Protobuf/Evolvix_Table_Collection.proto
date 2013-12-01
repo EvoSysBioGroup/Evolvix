@@ -1,0 +1,285 @@
+//
+// Purpose of file:     Define the Evolvix_Table_Collection for storing high dimensional data 
+//                      Access to this datastruct is mediated by the
+//
+//                           Evolvix Table Library
+//
+// Designed       :     Laurence Loewe 2013-11-28
+
+
+
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
+                    // TODO add proper file header for E files...
+                    
+                    
+                    //  The following line determines the namespace.  
+                    // package Evolvix.Internal_Rep.Protobuf;
+                    
+                    // Imported files
+                    // import "Evolvix_Protobuf_Basic.proto";
+                    // ...TODO...
+
+
+ 
+
+//////////////  Protobuf def of full Evolvix_Table_Collection   /////////////////// 
+///////////  (64MB limit default; 512MB max; for more: break down)  ///////////////
+
+
+// Open Naming Questions:
+ //  - Elements or Entries 
+//    or Coordinates or Positions ...
+
+
+
+
+//             Evolvix_Table_Collection
+//
+// Combines all header and data information into 1 big message
+//
+
+// FixedDimensions are defined only once by the values they allow. 
+//
+// ElementaryTable  or  SummaryTable
+//       no more   (since ambigue)  PivotTable or MultiDimensionalTable or Tensor ?
+
+
+
+
+message Evolvix_Table_Collection {
+
+    optional Table_Collection_Header                    Header          = 1 ;
+    optional Table_Collection_Dimension_Definitions     Dimensions      = 2 ;
+    
+    
+    optional ElementaryTable_Header        Header          = 1 ;
+    optional SummaryTable_Header        Header          = 1 ;
+
+    optional ElementaryTable_Data        Header          = 1 ;
+    optional SummaryTable_Header        Header          = 1 ;
+
+}
+ 
+ 
+ 
+
+ 
+ 
+message Table_Collection_Header {
+    // 
+
+	// Unique identifier in the bigger context if 
+    optional int64          Table_Collection_ID                             = 1 ;    
+        
+    optional TableNameInfo  Info                                    = 2 ;    
+        // All about naming for this level + documentation
+        
+        
+    optional TableLevelLimits  ElementaryTable_Limits               = 3 ;    
+        // All limits for each ElementaryTable at the level below the Set
+        
+    optional TableLevelLimits  SummaryTable_Limits                  = 4 ;    
+        // All limits for each SummaryTable at the level below the Set
+        
+    optional TableLevelLimits  Dimensions_Limits                    = 5 ;    
+        // Universal max limits for all dimensions in all pivot tables
+        
+    optional TableLevelLimits  ElementaryPositions_Limits           = 6 ;    
+        // Universal max limits for all positions in all dimensions
+        
+    optional TableLevelLimits  ElementaryValues_Limits              = 7 ;    
+        // Universal max limits for all values in all dimensions in all tables
+        
+        
+        
+        
+}
+
+
+
+message Table_Collection_Dimensions {
+        
+    // Define Dimensions and all their values here
+    // 
+    // Reason: This allows dimensions within a table set to be reusable, 
+    //         reducing the amount of data for large comparative studies.
+    //         Since Protobuf data are loaded into RAM, this can improve performance.
+    //
+    // Note:   It has the slightly unexpected consequence that for time series, 
+    //         that the time dimension and all its values are defined here 
+    //         and not next to the data that is associated with it.
+    //         If many time series with different time values are recorded separately,
+    //         then many corresponding dimension definitions will be stored here.
+    //         As this breaks time series down into smaller chunks, it will stretch the
+    //         amount of data ProtoBuf files will be able to hold 
+    //         if messages are recorded in individual files.
+    //
+    //         To avoid bloating the Table_Collection_Header message, all dimensions
+    //         are defined in their separate structures below. 
+    //
+    //         In other formats (e.g. simple text files) that do not use this library
+    //         for accessing the data, the various dimension definitions are
+    //         given / repeated in all necessary locations (e.g. in each timeseries).
+    
+
+
+    repeated Dimension_Definition    Dimension                  = 8 ;    
+        
+
+	// Unique identifier in the bigger context if 
+    optional int64          Table_Collection_ID                         = 1 ;    
+        
+    optional TableNameInfo  Info                                = 2 ;    
+        // All about naming for this level + documentation
+        
+        
+    optional TableLevelLimits  ElementaryTable_Limits            = 3 ;    
+        // All limits for each ElementaryTable at the level below the Set
+        
+    optional TableLevelLimits  SummaryTable_Limits               = 4 ;    
+        // All limits for each SummaryTable at the level below the Set
+        
+    optional TableLevelLimits  Dimensions_Limits                 = 5 ;    
+        // Universal max limits for all dimensions in all pivot tables
+        
+    optional TableLevelLimits  ElementaryPositions_Limits        = 6 ;    
+        // Universal max limits for all positions in all dimensions
+        
+    optional TableLevelLimits  ElementaryValues_Limits           = 7 ;    
+        // Universal max limits for all values in all dimensions in all tables
+        
+        
+        
+        
+}
+
+
+
+
+
+
+
+
+
+ 
+message ElementaryTable_Header {
+    // ElementaryTables record ALL individual elementary Data values, which can then
+    // later be summarized in SummaryTables that share some dimensions with the ElementaryTables
+    // but not all of them (they do summarize some aspects; equivalent to marginal tables/values).
+
+	// Unique identifier in the bigger context if 
+    optional int64          ElementaryTable_ID                          = 1 ;    
+        
+    optional TableNameInfo  Info                                        = 2 ;    
+        // All about naming for this level + documentation
+        
+    optional TableLevelLimits  Dimensions_Limits                         = 5 ;    
+        // Universal max limits for all dimensions in all pivot tables
+        
+    optional TableLevelLimits  ElementaryPositions_Limits                = 6 ;    
+        // Table-wide max limits for all positions in all dimensions
+        
+    optional TableLevelLimits  ElementaryValues_Limits                   = 7 ;    
+        // Table-wide max limits for all values in all dimensions in all tables
+
+}
+
+message SummaryTable_Header {
+    // SummaryTables summarizes some aspects of ElementaryTables (see there).
+    
+    /// Dimension.. shared.. def here.... 
+
+	// Unique identifier in the bigger context if 
+    optional int64          SummaryTable_ID                          = 1 ;    
+        
+    optional TableNameInfo  Info                                        = 2 ;    
+        // All about naming for this level + documentation
+        
+    optional TableLevelLimits  DimensionsLimits                         = 5 ;    
+        // Table-wide max limits for dimensions 
+        
+    optional TableLevelLimits  ElementaryPositionsLimits                = 6 ;    
+        // Table-wide max limits for all positions in all dimensions
+        
+    optional TableLevelLimits  ElementaryValuesLimits                   = 7 ;    
+        // Table-wide max limits for all values in all dimensions 
+
+}
+
+
+
+
+ 
+message TableNameInfo {
+    // Purpose: Bundle all info about the various entities that need to be referred to in a table
+
+	// If available, get all info on names from the Evolvix Symbol_ID. 
+	// If not, set this to default = 0 and use the two replacement names.
+    optional int64          Symbol_ID                       = 1 ;    
+        
+    optional string         NameSpeaking                    = 2 ;    // Human readable name, no spaces
+    optional string         NameShort                       = 3 ;    // MemoID like abbreviation
+    
+    optional string         InfoBlock                       = 4 ;    // Any string, if needed. 
+    
+}
+
+ 
+message TableLevelLimits {
+    // Purpose: Bundle all info on storage related limiations for this level of organization
+    //          (e.g. Table, Dimension ...); which level, is defined in the instantiation
+
+	// Total number of lower level entires allowed at this level
+    optional int64          Element_Number_Max           = 1 ;    
+
+    // Max size for each element
+    optional int64          Element_Size_Bytes_Max       = 2 ;    
+        
+	// Total number of lower level entires allowed at this level
+    optional int64          Combined_Size_Bytes_Max      = 3 ;    
+        
+    
+}
+
+
+
+
+
+    // Like wise define all other Item Categories:
+    // Each has the Protobuf and Interface classes for:
+    //
+    optional Task_Registry                  Task               = 5;    //  
+    optional Part_Registry                  Part               = 6;    //  
+    optional Action_Registry                Action             = 7;    //  
+    optional Rate_Registry                  Rate               = 8;    //  
+    optional TimeSeries_Registry            TimeSeries         = 9;    // 
+    optional Simulation_Registry            Simulation         = 10;   //  
+    
+    
+    
+    
+    
+    // Field Categories are a bit different:
+    // - Can only be part of an item; not independent. 
+    // - Each Field has the Protobuf and Interface classes for:
+    //      MyField_Registry          stored in Item
+    //      MyField                   stored in MyField_Registry.
+    // initially important:
+    //      Float64
+    //      ItemDefinedHere
+    //      ItemCopiedHere
+    //      ItemReference
+    //      FieldReference
+    //      Identifier
+    //      String
+    
+    
+    
+    
+    
+    
+}
+
