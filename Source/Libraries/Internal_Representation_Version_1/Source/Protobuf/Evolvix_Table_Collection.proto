@@ -57,6 +57,9 @@
 
 
 
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
 message Evolvix_Table_Collection {
 
     optional Table_Collection_Header                Collection_Header   = 1 ;
@@ -78,7 +81,8 @@ message Evolvix_Table_Collection {
 
 }
  
- 
+//////////////////////////////////////////////////////////////////////////////////////////
+//
 message Table_Collection_Header {
 
 	// Unique identifier in the bigger context if library handles many collections
@@ -87,19 +91,19 @@ message Table_Collection_Header {
     optional NameInfo       Info                                    = 2 ;    
         // All about naming + documentation of the collection
         
-    optional SizeLimit     Table_Limits                  = 3 ;    
+    optional SizeLimit     Table_Limits                             = 3 ;    
         // All limits for each Table at the level in the collection
         
-    optional SizeLimit  Dimension_Limits                    = 4 ;    
+    optional SizeLimit  Dimension_Limits                            = 4 ;    
         // Universal max limits for all dimensions in all tables
         
     optional SizeLimit  Elementary_Cell_Definition_Limits           = 5 ;    
         // Universal max limits for all positions in all dimensions
         
-    optional SizeLimit  Elementary_Cell_Value_Mix_Limits              = 6 ;    
+    optional SizeLimit  Elementary_Cell_Value_Mix_Limits            = 6 ;    
         // Universal max limits for all values in all dimensions in all tables
         
-    optional SizeLimit  Footnote_Limits              = 7 ;    
+    optional SizeLimit  Footnote_Limits                             = 7 ;    
         
         
         
@@ -107,7 +111,9 @@ message Table_Collection_Header {
 }
 
 
-
+//////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+//
 message Table_Collection_Dimension_Definition {
         
     // Define each Dimension and all its possible positions here
@@ -142,7 +148,7 @@ message Table_Collection_Dimension_Definition {
         
         
     // Limits for this dimension  and includes count for max # of positions  
-    optional SizeLimit          Dimension_Limit                    = 4 ;    
+    optional SizeLimit          Dimension_Limit                     = 4 ;    
 
     optional SizeLimit          Elementary_Cell_Definition_Limit    = 5 ;    
         
@@ -151,28 +157,55 @@ message Table_Collection_Dimension_Definition {
     optional SizeLimit          Footnote_Limit                      = 7 ;    
         
         
-    // Core data is here:
+    // Core data is here: 
+    // Careful: the index of a position is 0 for the first ...
+    // 
     repeated Elementary_Cell_Definition     Position                = 8 ;     
+ 
+
+    // A dimension that exists has size 1 (i.e. at least 1 value is defined = default)
+    // more values ==> keep adding and increase this counter (= size of Position array)
+    // 
+    optional  int64          CurrentDimensionSize                   = 11 ;    
+
+    // Must set this correctly, as array indexes depend on Dimension size
+    optional  bool           DimensionSizeIsFixed                   = 12 ;    
+    
+    // Must set this correctly, as indexing in other dimensions may depend on this
+    optional  bool           DimensionValuesAreFixed                = 13 ;    
+    
         
 }
 
 
 
+//////////////////////////////////////////////////////////////////////////////////////////
+// to quickly allow access for deeply nested values inside multiple dimensions:
+message DimensionPositionIndex {
+
+    // Starting with the lowest Dimension, list all indexed positions for each dimension
+    repeated  int64          PositionInDimension                           = 1 ;    
+
+
+}
 
 
 
-
-
- 
+//////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+//
 message Table_Header {
     // Tables record ALL individual elementary Data values, which can then
     // later be summarized in other Tables that share some dimensions
     // but not all of them (they do summarize some aspects; equivalent to marginal tables/values).
 
 	// Unique identifier in the bigger context if 
-    optional int64          Table_ID                          = 1 ;    
+    optional int64              Table_Collection_ID                 = 1 ;    
         
-    optional NameInfo       Info                                        = 2 ;    
+	// Unique identifier in the bigger context if 
+    optional int64          Table_ID                                = 2 ;    
+        
+    optional NameInfo       Info                                    = 3 ;    
         // All about naming for this level + documentation
         
         
@@ -180,63 +213,130 @@ message Table_Header {
     optional SizeLimit          Table_Limit                         = 4 ;    
         
     // Limits for this dimension  and includes count for max # of positions  
-    optional SizeLimit          Dimension_Limit                    = 4 ;    
+    optional SizeLimit          Dimension_Limit                     = 5 ;    
 
-    optional SizeLimit          Elementary_Cell_Definition_Limit    = 5 ;    
+    optional SizeLimit          Elementary_Cell_Definition_Limit    = 6 ;    
         
-    optional SizeLimit          Elementary_Cell_Value_Mix_Limit     = 6 ;    
+    optional SizeLimit          Elementary_Cell_Value_Mix_Limit     = 7 ;    
         
-    optional SizeLimit          Footnote_Limit                      = 7 ;   
+    optional SizeLimit          Footnote_Limit                      = 8 ;   
     
     // Dimension registry: Defines sequence and nature of dimensions, by pointing
     // to central dimesion registry
     repeated  int64          Dimension_ID                          = 10 ;    
         
+    
+    // HighestDimension of Table defines its Dimensionality. 
+    // index of positions must start with index 0 for the simple access to work!
+    // Lowest dimension     = 1  index = PosDim1 
+    // 2nd Lowest dimension = 2  index = PosDim2 * SizeDim_1 + PosDim1
+    // 3nd Lowest dimension = 3  index = PosDim3 * SizeDim_2 * SizeDim_1 +  PosDim2 * SizeDim_1 + PosDim1
+    // and so on
+    //     
+    optional  int64          TableDimensionality                           = 11 ;    
+    
+    // means Dimension is active means Positions can be added 
+    optional  bool          HighestDimensionIsClosed [ default = false ]   = 12 ;   
+    
+    
+    
+    // Cell Value Definitions and default values (it none other are provided): 
+    // Values here are overwritten by dimensionality defaults, 
+    // which are overwritten by the actual observed values if they exist.
+    //
+    optional  Elementary_Cell_Definition       Elementary_Cell_Default    = 13 ;    
+    
+    // Later: Point to default formatting too...
+    // optional  Elementary_Cell_Definition       Elementary_Cell_Default  = 14 ;    
+
+
+    // This is an enum defining, which of the dense data storage options is used.
+    // either one of the simple types or a combo type (see options in Table_Data)
+    optional  DenseTableType_ID       DenseTableType                    = 15 ;    
+    
+    // only two types for sparse tables: 
+    // Are all cells identical or do they need to carry their own definitions?
+    optional  SparseTableType_ID       SparseTableType                  = 16 ;    
+    
+    
 }
 
 
 
 
 
-/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO
-/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO
-/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO
+//////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+// Table_Data
+//
+// Record in such a way that this can work for sparse tables and dense tables of any dimensionality
+// - decide if sparse or not
+// Sparse: just add records in any order, as we arrive.
+// Dense lower levels: Add in groups (use defaults, if values are missing), cannot add values to dimension
+// Dense highest level: can add values to this dimension (and copies *all* lower level dimension values)
+// Dense allows closing the current highest level (i.e. fixing the number of positions in that dimension)
+// Iff highest dimension is closed a new, higher dimension can be added: 
+//    - need define a default value for this higher dimension that is
+//      used for all lower level dimensions (that may have been stored, when the higher dimension was not there yet)
+// Like in Lua: Tables have different types integrated: sparse and dense
+
 message Table_Data {
+
     // Tables record ALL individual elementary Data values 
 
 	// Unique identifier in the bigger context if 
-    optional int64          Table_ID                          = 1 ;    
+    optional int64              Table_Collection_ID                 = 1 ;    
         
-    optional NameInfo       Info                                        = 2 ;    
-        // All about naming for this level + documentation
-        
-        
-    // Universal max limits for all dimensions in all tables
-    optional SizeLimit          Table_Limit                         = 4 ;    
-        
-    // Limits for this dimension  and includes count for max # of positions  
-    optional SizeLimit          Dimension_Limit                    = 4 ;    
 
-    optional SizeLimit          Elementary_Cell_Definition_Limit    = 5 ;    
+	// Unique identifier in the bigger context if 
+    optional int64              Table_ID                            = 2 ;    
         
-    optional SizeLimit          Elementary_Cell_Value_Mix_Limit     = 6 ;    
-        
-    optional SizeLimit          Footnote_Limit                      = 7 ;   
+
+    // The following position arrays are in sync with the corresponding data arrays
+    // for each cell that is stored in the dense and sparse part of the table:
+    //   - position index as stored in DimensionPositionIndex 
+    //     (if higher dimensions are absent, the default position is assumed)
+    //   - cell data 
+
+
     
-    // Dimension registry: Defines sequence and nature of dimensions, by pointing
-    // to central dimesion registry
-    repeated  int64          Dimension_ID                          = 10 ;    
+    // Sparse Table 
+    // is used for rare odd ones out... or unknown dimensionalities
+    //
+        repeated DimensionPositionIndex         SparseTablePosition         = 4
+    
+        repeated Elementary_Cell_Definition     SparseCellDataValueDef      = 5
+        repeated Elementary_Cell_Value_Mix      SparseCellDataValueOnly     = 6
+    
+    
+    // Dense Table 
+    // used for anything regular
+    // Which of the following data types are used in the dense table part
+    // depends on the DenseTableType definition. All others remain empty.
+        
+        repeated DimensionPositionIndex     DenseTablePosition          = 3
+    
+        repeated Elementary_Cell_Definition     DenseCellDataValueDef   = 7 ;
+        repeated Elementary_Cell_Value_Mix      DenseCellDataValueOnly  = 8 ;
+    
+            
+        repeated Elementary_Cell_Float64    DenseCellData_Float64       = 10 ;
+        repeated Elementary_Cell_Bool       DenseCellData_Bool          = 11 ;
+        repeated Elementary_Cell_Int64      DenseCellData_Int64         = 12 ;
+        repeated Elementary_Cell_Time       DenseCellData_Time          = 13 ;
+        repeated Elementary_Cell_Bytes      DenseCellData_Bytes         = 14 ;
+        repeated Elementary_Cell_String     DenseCellData_String        = 15 ;
+        repeated Elementary_Cell_Hash       DenseCellData_Hash          = 16 ;
+        repeated Elementary_Cell_Table_ID   DenseCellData_Table_ID      = 17 ;
+
+
         
 }
 
-/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO
-/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO
-/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO/// TODO
 
 
-
-
- 
+//////////////////////////////////////////////////////////////////////////////////////////
  
 message SizeLimit  {
     // Purpose: Bundle all info on storage related limiations for this level of organization
@@ -261,7 +361,6 @@ message SizeLimit  {
 
 
 
-///    -------------------
 
 //////////////////////////////////////////////////////////////////////////////////////////
 //
