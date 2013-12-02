@@ -187,13 +187,20 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
         }
 
        ida_status= IDASolve(ida_mem, Time_Start, &Time_Global_Current, StateVariables, DerivativeVariables, IDA_ONE_STEP);
-
-        if (ida_status == IDA_ROOT_RETURN) {
-
-            IDAGetRootInfo(ida_mem, rootsfound);
-            //std::cout << rootsfound[0] << " " << rootsfound[1] << " " << rootsfound[2] << " " << rootsfound[3] << " " << rootsfound[4] << " " << rootsfound[5] << " " << rootsfound[6] << " " << rootsfound[7] << " " << rootsfound[8] << " " << rootsfound[9] << " " << rootsfound[10] << " " << rootsfound[11] << std::endl;
+        
+        bool failed = false;
+        std::stringstream failed_var;
+        for(int i = 0; i < NumberOfParts; i++) {
+            if(Data_container(StateVariables,i) >= 1.0e+20){
+                failed_var << " " << i;
+                failed = true;
+            }
         }
         
+        if(failed){
+            std::cout << "Part(s) :" << failed_var.str() << "," << " went above 1.0e20 value causing a precision error" << std::endl;
+            exit(EXIT_FAILURE);
+        }
         
         TSM_rpar.Report_Requested_Amounts(Time_Global_Current);
 
