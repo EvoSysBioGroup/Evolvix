@@ -55,7 +55,6 @@
 #include <assert.h>
 #include <utility>
 #include <map>
-
 #include <boost/program_options.hpp>
 #include <boost/filesystem.hpp>
 #include <boost/lexical_cast.hpp>

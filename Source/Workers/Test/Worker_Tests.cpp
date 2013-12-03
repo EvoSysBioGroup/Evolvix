@@ -44,6 +44,7 @@
 #include <regex>
 #include <boost/filesystem.hpp>
 
+
 namespace BFS = ::boost::filesystem;
 
 class Prog_Opts_Tests : public ::testing::Test {
@@ -77,7 +78,7 @@ protected:
 		#elif _WIN32
 			return std::make_pair<>(_pclose(Pipe)/256, Output);
 		#endif
-		throw std::exception("Failed test");
+		throw std::runtime_error("Failed test");
 		return std::make_pair<>(0, "");
     }
     
@@ -224,3 +225,4 @@ TEST_F(Prog_Opts_Tests, Change_Model_Multi_Token) {
                               "--Change_Model mRNA=5,TF=2");
     EXPECT_EQ(1, Info.first);
 }
+
