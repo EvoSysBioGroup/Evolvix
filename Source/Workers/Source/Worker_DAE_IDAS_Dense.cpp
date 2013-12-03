@@ -43,24 +43,24 @@
 
 namespace E = Evolvix;
 
+int main(int argc, char* argv[]) {
+    E::Worker_DAE_IDAS_Dense myWorker;
+    return myWorker.Initialize_And_Run(argc, argv);
+}
+
 E::Worker_DAE_IDAS_Dense::Worker_DAE_IDAS_Dense() {}
 
 E::Worker_DAE_IDAS_Dense::~Worker_DAE_IDAS_Dense() {}
 
-void E::Worker::Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar) {
-    E::Worker_DAE_IDAS_Dense IDAS_Worker;
-    IDAS_Worker.Start(IntRep_rpar);
-}
-
-void E::Worker_DAE_IDAS_Dense::Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar) {
+void E::Worker_DAE_IDAS_Dense::Run() {
     E::Model_Analyzer::DAE_IDAS_Dense DAE_Solver;
 
 
     std::cout << "Initializing the DAE_IDAS_Dense Worker" << std::endl << std::endl;
-    DAE_Solver.Initialize(IntRep_rpar);
+    DAE_Solver.Initialize(Int_Rep);
     
     E::Query::TimeSeries_Amounts_Manager TSM;
-    TSM.Initialize(IntRep_rpar);
+    TSM.Initialize(Int_Rep);
     
     std::cout << "Starting the DAE_IDAS_Dense Worker" << std::endl << std::endl;
     DAE_Solver.Start(TSM);

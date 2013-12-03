@@ -39,16 +39,17 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef SSA_SDM_Tests_Action_hpp
-#define SSA_SDM_Tests_Action_hpp
+#ifndef SSA_SDM_Action_hpp
+#define SSA_SDM_Action_hpp
 
 #include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
-#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Translate_Memo_ID.hpp>
+#include <Evolvix_Headers/Tool/Propensity_Function_Utils.hpp>
+#include <Evolvix_Headers/Tool/nCr.hpp>
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
-#include <Evolvix_Headers/Model_Analyzer/nCr.hpp>
 
 #include <muParser/muParser.h>
-#include <boost/lexical_cast.hpp>
+
+#include <boost/math/special_functions/fpclassify.hpp>
 
 #include <vector>
 #include <utility>
@@ -122,11 +123,13 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Matches the variables in a muParser expression to the corresponding Parts' amounts.
         ///  @param     std::vector<Part> which is all the Parts in the model.
-        ///  @param     std::vector<std::string> constains all of the Memo_IDs
+        ///  @param     std::vector<std::string> contains all of the Memo_IDs
         ///             sorted by their corresponding Part_IDs.
         ///
         void Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
-                                       const std::vector<std::string>& Memo_IDs_rpar);
+                                       const std::vector<
+                                            std::string
+                                       >& Memo_IDs_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    mu::Parser which is the propensity function
@@ -137,7 +140,7 @@ namespace Model_Analyzer {
         Action_ID ID; ///< Unique identifier of the action
         
         ///  @brief     Indicates which Parts are produced/consumed by the Action and the stoichiometry
-        std::vector<std::pair<Part*, double> > Affected_Parts;
+        std::vector<std::pair<Part*, double>> Affected_Parts;
         
         double Propensity; ///< The current propensity of the action.
         

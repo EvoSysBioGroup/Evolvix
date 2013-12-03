@@ -55,11 +55,10 @@ namespace Evolvix {
     class Worker_SSA_SDM : public Worker {
     public:
         Worker_SSA_SDM();
-        virtual ~Worker_SSA_SDM();
         
-        /// \todo Change this code once the Internal_Rep class exists
-        /// \todo add documentation
-        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+		virtual ~Worker_SSA_SDM();
+
+		virtual void Run();
     };
 }
 #endif	/* WORKER_SSA_SDM_H */

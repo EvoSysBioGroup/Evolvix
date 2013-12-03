@@ -51,7 +51,9 @@ project(Workers)
 add_library(Worker_Lib STATIC 
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker.hpp"
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker_Exception.hpp"
+	"${EVOLVIX_HEADER_DIR}/Workers/Model_Change.hpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker.cpp"
+	"${CMAKE_CURRENT_SOURCE_DIR}/Model_Change.cpp"
 )
 	
 add_dependencies(Worker_Lib
@@ -61,6 +63,7 @@ add_dependencies(Worker_Lib
 
 target_link_libraries(Worker_Lib
                       Internal_Rep_Lib
+                      Logger_Lib
                       ${BOOST_FILESYSTEM_LIB}
                       ${BOOST_SYSTEM_LIB}
                       ${BOOST_LOG_LIB}
@@ -68,8 +71,9 @@ target_link_libraries(Worker_Lib
                       ${BOOST_LOG_SETUP_LIB}
                       ${BOOST_CHRONO_LIB}
                       ${BOOST_DATE_TIME_LIB}
+                      ${BOOST_PROG_OPTS_LIB}
 )
-                      
+        
 #######################
 ##
 #  TSM
@@ -119,7 +123,27 @@ target_link_libraries(Worker_SSA_SDM
     SSA_SDM_Lib
 )
 
+#######################
+##
+#  CFD
+##
 
+project(Worker_CFD)
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Source"
+                 "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/lib"
+)
+
+add_executable(Worker_CFD
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_CFD.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD.cpp"
+)
+
+target_link_libraries(Worker_CFD
+    Worker_Lib
+    TSM_Lib
+    CFD_Lib
+)
 
 
 

@@ -39,8 +39,8 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef SSA_SDM_Tests_Part_hpp
-#define SSA_SDM_Tests_Part_hpp
+#ifndef SSA_SDM_Part_hpp
+#define SSA_SDM_Part_hpp
 
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 #include <Evolvix_Headers/Evolvix.hpp>

@@ -47,13 +47,66 @@ Set_Up_External_Project_gtest()
 Set_Up_External_Project_boost()
 
 set(Common_Worker_Test_Libs
-	
     ${BOOST_FILESYSTEM_LIB}
     ${BOOST_SYSTEM_LIB}
     ${GMOCK_LIB}
     ${GTEST_MAIN_LIB}
     ${GTEST_LIB}
 )
+
+#######################
+##
+#  Worker
+##
+project(Worker_Tests)
+
+add_executable(Worker_Tests
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Tests.cpp"
+)
+
+add_dependencies(Worker_Tests
+	Worker_Lib
+	Worker_Mock
+	gmock
+	gtest
+	boost
+)
+
+target_link_libraries(Worker_Tests
+	${Common_Worker_Test_Libs}
+	Worker_Lib
+)
+
+add_test(Worker_Tests
+	Worker_Tests
+)
+
+#copy the example Quests to the test directory
+add_custom_command(
+        TARGET Worker_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
+)
+
+#######################
+##
+#  Worker_Mock
+##
+add_executable(Worker_Mock
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
+)
+
+add_dependencies(Worker_Mock
+    Worker_Lib
+)
+
+target_link_libraries(Worker_Mock Worker_Lib)
+
+set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
 
 #######################
 ##
@@ -68,6 +121,7 @@ add_executable(Worker_SSA_SDM_Tests
 
 add_dependencies(Worker_SSA_SDM_Tests
 	Worker_Lib
+	Worker_Tests
 	SSA_SDM_Lib
 	gmock
 	gtest
@@ -83,6 +137,148 @@ add_test(Worker_SSA_SDM_Tests
 	Worker_SSA_SDM_Tests
 )
 
+# #######################
+# ##
+# #  CFD
+# ##
+# 
+# project(Worker_CFD_Tests) 
+# 
+# add_executable(Worker_CFD_Tests
+# 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
+# )
+# 
+# add_dependencies(Worker_CFD_Tests
+# 	Worker_Lib
+# 	Worker_Tests
+# 	Worker_CFD
+# 	CFD_Lib
+# 	gmock
+# 	gtest
+# 	boost
+# )
+# 
+# target_link_libraries(Worker_CFD_Tests
+# 	${Common_Worker_Test_Libs}
+# 	CFD_Lib
+# )
+# 
+# #CMAKE_CFG_INTDIR doesn't expand when it is in add_test, so it needs to be set like this
+# set(CFD_Test_Working_Dir "${EVOLVIX_BUILD_WORKERS_DIR}/Test/Debug")
+# message(WARNING "Worker_CFD_Tests fails in anything other than debug mode.")
+# 
+# add_test(NAME Worker_CFD_Tests
+#     WORKING_DIRECTORY "${CFD_Test_Working_Dir}"
+# 	COMMAND Worker_CFD_Tests
+# )
+# 
+# #copy Worker_CFD to the test directory
+# add_custom_command(
+#         TARGET Worker_CFD_Tests
+#         POST_BUILD
+# 
+#         COMMAND ${CMAKE_COMMAND} -E copy
+#             "${EVOLVIX_BUILD_WORKERS_DIR}/${CMAKE_CFG_INTDIR}/Worker_CFD"
+#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Worker_CFD"
+# )
+# 
+# #move Info_For_CFD.txt next to the Worker_CFD executable
+# add_custom_command(
+#         TARGET Worker_CFD_Tests
+#         POST_BUILD
+# 
+#         COMMAND ${CMAKE_COMMAND} -E copy
+#             "${CMAKE_CURRENT_SOURCE_DIR}/Info_For_CFD.txt"
+#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Info_For_CFD.txt"
+# )
+# 
+# #move Data.txt next to the Worker_CFD executable
+# add_custom_command(
+#         TARGET Worker_CFD_Tests
+#         POST_BUILD
+# 
+#         COMMAND ${CMAKE_COMMAND} -E copy
+#             "${CMAKE_CURRENT_SOURCE_DIR}/Data.txt"
+#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Data.txt"
+# )
+
+#######################
+##
+#  CFD
+##
+
+project(Worker_CFD_Tests) 
+
+add_executable(Worker_CFD_Tests
+	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
+)
+
+add_dependencies(Worker_CFD_Tests
+	Worker_Lib
+	Worker_CFD
+	CFD_Lib
+	gmock
+	gtest
+	boost
+)
+
+target_link_libraries(Worker_CFD_Tests
+	${Common_Worker_Test_Libs}
+	CFD_Lib
+)
+
+#CMAKE_CFG_INTDIR doesn't expand when it is in add_test, so it needs to be set like this
+set(CFD_Test_Working_Dir "${EVOLVIX_BUILD_WORKERS_DIR}/Test/Debug")
+message(WARNING "Worker_CFD_Tests fails in anything other than debug mode.")
+
+add_test(NAME Worker_CFD_Tests
+    WORKING_DIRECTORY "${CFD_Test_Working_Dir}"
+	COMMAND Worker_CFD_Tests
+)
+
+#copy Worker_CFD to the test directory
+add_custom_command(
+        TARGET Worker_CFD_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy
+            "${EVOLVIX_BUILD_WORKERS_DIR}/${CMAKE_CFG_INTDIR}/Worker_CFD"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Worker_CFD"
+)
+
+#copy the example Quests to the test directory
+add_custom_command(
+        TARGET Worker_CFD_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
+)
+
+#move Info_For_CFD.txt next to the Worker_CFD executable
+add_custom_command(
+        TARGET Worker_CFD_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy
+            "${CMAKE_CURRENT_SOURCE_DIR}/Info_For_CFD.txt"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Info_For_CFD.txt"
+)
+
+#move Data.txt next to the Worker_CFD executable
+add_custom_command(
+        TARGET Worker_CFD_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy
+            "${CMAKE_CURRENT_SOURCE_DIR}/Data.txt"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Data.txt"
+)
+
+
+
+
 #######################
 ##
 #  DAE_IDAS
@@ -97,6 +293,7 @@ add_executable(Worker_DAE_IDAS_Tests
 add_dependencies(Worker_DAE_IDAS_Tests
 	Worker_Lib
 	DAE_IDAS_Dense_Lib
+	Worker_Tests
 	gmock
 	gtest
 	boost

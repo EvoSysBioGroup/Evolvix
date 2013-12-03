@@ -58,7 +58,7 @@ namespace Evolvix {
         virtual ~Worker_DAE_IDAS_Dense();
         
         /// \todo Change this code once the Internal_Rep class exists
-        void Start(const Evolvix::Internal_Rep::Interface_Output& IntRep_rpar);
+        void Run();
     };
 }
 #endif	/* WORKER_DAE_IDAS_DENSE_H */

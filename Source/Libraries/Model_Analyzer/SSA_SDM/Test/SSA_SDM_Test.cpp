@@ -42,16 +42,15 @@
 
 #include <gtest/gtest.h>
 
+#include <boost/filesystem/operations.hpp>
+
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
-#include "Evolvix_Headers/Internal_Rep/Mock_Interface_Output.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
 namespace EMA = Evolvix::Model_Analyzer;
 namespace EIR = Evolvix::Internal_Rep;
 namespace E = ::Evolvix;
-
-using testing::Return;
 
 //since Build_Dir is in an unnamed namespace, it is not accessible outside the
 //translation unit
@@ -89,10 +88,15 @@ protected:
         << ::testing::UnitTest::GetInstance()->current_test_info()->name()
         << ".epb";
         
+        if(! boost::filesystem::exists(Quest_Path_Stream.str())) FAIL();
+        
         EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
-        std::ifstream Quest_Stream(Quest_Path_Stream.str().c_str(), std::ios::in | std::ios::binary);
+        std::ifstream Quest_Stream(Quest_Path_Stream.str().c_str(),
+                                   std::ios::in | std::ios::binary);
+        
         if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-            //ELOG(ERROR) << "Could not parse the Quest file " << Quest_Path_Stream.str();
+            ELOG(CRITICAL) << "Could not parse the Quest file "
+                        << Quest_Path_Stream.str();
             FAIL();
         }
         EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);

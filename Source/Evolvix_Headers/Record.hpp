@@ -62,7 +62,7 @@ namespace Evolvix {
         Debug,
         Info,
         Warning,
-        Error,
+        Critical,
         Invalid_Sev
     };
     

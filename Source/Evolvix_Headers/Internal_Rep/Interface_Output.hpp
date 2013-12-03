@@ -81,10 +81,10 @@ namespace Evolvix {
         class Interface_Output {
         public:
             Interface_Output();
-            Interface_Output(const Protobuf::Quest* const);
+            Interface_Output(Protobuf::Quest* const);
             virtual ~Interface_Output();
             
-            virtual void Set_Internal_Rep(const Protobuf::Quest* const);
+            virtual void Set_Internal_Rep(Protobuf::Quest* const);
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             
@@ -116,6 +116,9 @@ namespace Evolvix {
             virtual Evolvix::Item_ID Get_EIR__Part__ID_Maximal ( ) const;
             virtual bool           Get_EIR__Part__Exists( Evolvix::Part_ID ) const;
             virtual std::string    Get_EIR__Part__Memo_ID ( Evolvix::Part_ID ) const;  // throws an exception if access out of bounds.
+            
+            //returns true if successful, false otherwise
+            virtual bool          Set_EIR__Part__Amount_Initial (std::string Part_Name_vpar, double);
             virtual double         Get_EIR__Part__Amount_Initial ( Evolvix::Part_ID ) const;  // throws an exception if access out of bounds.
             virtual std::vector<Evolvix::Action_ID> Get_EIR__Part__Actions_Causing_Change(Evolvix::Part_ID) const;
             ////////////////////////////////////////////////////////////////////////////////
@@ -207,9 +210,11 @@ namespace Evolvix {
             const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
                 return Internal_Rep_ptr; 
             }
+            
+            Protobuf::Quest* Internal_Rep_ptr;
 
         private:
-            const Protobuf::Quest* Internal_Rep_ptr;
+            
             Evolvix::Task_ID Current_Task;
             Evolvix::Simulation_ID Current_Simulation;
         };

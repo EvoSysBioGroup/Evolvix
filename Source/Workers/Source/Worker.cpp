@@ -32,19 +32,171 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     Implements the Worker.
 ////////////////////////////////////////////////////////////////////////////////
 
-//#include "Evolvix_Headers/Worker.hpp"
-//
-//namespace E = Evolvix;
-//
-//
-//
-//E::Worker::Worker(){}
-//
-//E::Worker::~Worker(){}
+#include <Evolvix_Headers/Workers/Worker.hpp>
+
+namespace E = ::Evolvix;
+
+E::Worker::Worker()
+: Opts_Desc("Allowed options") {}
+
+E::Worker::~Worker(){}
+
+int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
+    try {
+        Set_Opts(argc, argv);
+        
+        if(Help_Opt_Used()) {
+            std::cout << "Worker [Quest_File] [options]"
+                      << std::endl << std::endl
+                      << Opts_Desc << std::endl;
+            return 0;
+        }
+        
+        /// \todo add ELOG way to communicate with user
+        std::cout << "Evolvix Worker Version 0.1.6 is starting." << std::endl;
+        Load_Quest();
+        Apply_Model_Changes();
+        Run();
+    } catch(const std::exception& Ex_rpar) {
+        ELOG(CRITICAL) << Ex_rpar.what();
+        return 1;
+    }
+    return 0;
+}
+
+void E::Worker::Set_Opts(int argc, char* argv[]) {
+    namespace BFS = ::boost::filesystem;
+    namespace PO = ::boost::program_options;
+    
+    Define_Basic_Opts(argc, argv);
+    Define_Extra_Opts(argc, argv);
+    
+    if(BFS::exists("Evolvix_Config.txt")) {
+        std::ifstream Config_stream("Evolvix_Config.txt");
+        if(!Config_stream) {
+            throw Worker_Exception("Could not open Evolvix_Config.txt");
+        }
+        PO::store(PO::parse_config_file(Config_stream, Opts_Desc), Var_Map);
+    }
+    
+    PO::store(PO::command_line_parser(argc, argv)
+              .options(Opts_Desc).positional(Pos_Opts_Desc).run(),
+              Var_Map);
+    PO::notify(Var_Map);
+}
+
+void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
+    namespace PO = ::boost::program_options;
+    Opts_Desc.add_options()
+    ("Help,h", "Produce help message.")
+    ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
+    ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
+        "Change a field in the model. This overwrites data in the Quest file.");
+    
+    Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
+}
+
+void E::Worker::Define_Extra_Opts(int argc, char* argv[]) {}
+
+bool E::Worker::Help_Opt_Used() const {
+    return Var_Map.count("Help") > 0; //returns true if --help option used
+}
+
+void E::Worker::Load_Quest() {
+    /// \todo Change the code in this function once the Internal_Rep class exists
+    namespace EIR = Evolvix::Internal_Rep;
+    
+    std::string Quest_Path = Get_Quest_Path();
+    
+    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
+    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
+    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
+        throw Worker_Exception("Failed to parse Quest file in the Worker.");
+    }
+    
+    ELOG(INFO) << "Using Quest file at " << Quest_Path;
+    
+    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+    Int_Rep = EIR::Interface_Output(Internal_Rep_ptr);
+    Quest_Transform.Expand_Representation();
+    Int_Rep.Set_EIR__Simulation__Simulation_ID(0);
+}
+    
+std::string E::Worker::Get_Quest_Path() {
+    std::string Quest_Path;
+    if(Var_Map.count("Quest")) {
+        Quest_Path = Var_Map["Quest"].as<std::string>();
+    } else {
+        Quest_Path = "Default_Quest.Evolvix.epb";
+    }
+    
+    if(! ::boost::filesystem::exists(Quest_Path)) {
+        std::stringstream stream;
+        stream << "Could not find Quest file at " << Quest_Path;
+        throw Worker_Exception(stream.str());
+    }
+    return Quest_Path;
+}
+
+void E::Worker::Apply_Model_Changes() {
+    if(Var_Map.count("Change_Model") == 0) return;
+    
+    std::vector<Model_Change> Changes
+        = Var_Map["Change_Model"].as<std::vector<Model_Change>>();
+    
+    Warn_If_Duplicates(Changes);
+    
+    for(auto Change : std::move(Changes)) {
+        std::string Part_Name = Change.Get_Field();
+        double Amount;
+
+        bool Success = true;
+        try {
+            Amount = boost::lexical_cast<double>(Change.Get_Value());
+            if(! Int_Rep.Set_EIR__Part__Amount_Initial(std::move(Part_Name), Amount)) Success = false;
+        } catch(const boost::bad_lexical_cast& Ex_rpar) {
+            Success = false;
+        }
+
+        if(!Success) {
+            std::stringstream ss;
+            ss << "Could not change model. Invalid option. "
+            << "Field: " << Change.Get_Field() << "\t"
+            << "Value: " << Change.Get_Value();
+            throw Worker_Exception(ss.str());
+        }
+    }
+}
+
+void E::Worker::Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar) const {
+    //first we insert the Model_Change elements into a multimap
+    std::multimap<std::string, Model_Change> Changes_Set;
+    for(auto Change : Changes_rpar) {
+        Changes_Set.insert(std::make_pair<>(Change.Get_Field(), Change));
+    }
+    
+    //now we check for duplicates
+    auto it = Changes_Set.begin();
+    while(it != Changes_Set.end()) {
+        if(Changes_Set.count(it->first) > 1) {
+            std::stringstream ss;
+            ss << "Duplicated --Change_Model option. "
+               << "Field: " << it->second.Get_Field();
+            ELOG(WARNING) << ss.str();
+        }
+        it = Changes_Set.upper_bound(it->first);
+    }
+}
+
+void E::Worker::Run() {
+    throw Worker_Exception("Cannot run the Worker base class. Make sure "
+                           "that the main function creates a derived Worker "
+                           "object. Also check that the virtual Run() function "
+                           "is overridden in the derived Worker class.");
+}
