@@ -1,3 +1,3 @@
 [submodule "Documentation/Evolvix"]
 	path = Documentation/Evolvix
-	url = /Volumes/MacData/ESBG/git/Evolvix/Documentation/Evolvix
+	url = gitolite@144.92.142.11:Evolvix-user-docs
