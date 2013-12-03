@@ -4,11 +4,13 @@
 //
 //                           Evolvix Table Library
 //
-// Modified       :     Laurence Loewe 2013-12-02
+// Modified       :     Laurence Loewe 2013-12-02  
+//                      This version was discussed with the Evolvix Core group for the first time today
+//
 // Designed       :     Laurence Loewe 2013-11-28
 
 
-
+ 
 
 
 //////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
