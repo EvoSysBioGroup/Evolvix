@@ -122,7 +122,7 @@ void E::Worker::Load_Quest() {
     
     ELOG(INFO) << "Using Quest file at " << Quest_Path;
     
-    EIR::Interface_Transformer Quest_Transform ( Internal_Rep_ptr ) ;
+    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
     Int_Rep = EIR::Interface_Output(Internal_Rep_ptr);
     Quest_Transform.Expand_Representation();
     Int_Rep.Set_EIR__Simulation__Simulation_ID(0);

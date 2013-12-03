@@ -43,6 +43,11 @@
 
 namespace E = Evolvix;
 
+int main(int argc, char* argv[]) {
+    E::Worker_DAE_IDAS_Dense myWorker;
+    return myWorker.Initialize_And_Run(argc, argv);
+}
+
 E::Worker_DAE_IDAS_Dense::Worker_DAE_IDAS_Dense() {}
 
 E::Worker_DAE_IDAS_Dense::~Worker_DAE_IDAS_Dense() {}
