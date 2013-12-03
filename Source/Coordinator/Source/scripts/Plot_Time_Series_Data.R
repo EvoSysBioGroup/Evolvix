@@ -5,10 +5,10 @@ cat("\n\n*****************\nR-plotting has started ... \n")
 #cat("\nSetting directories and Timestamp..\n")
 #set directories and Timestamp
 
-TS_Directory  <- commandArgs(TRUE)[1]
-PDF_Directory <- commandArgs(TRUE)[2]
-DATE_AND_TIME <- commandArgs(TRUE)[3]
-Quest_Configuration_File <- paste(dirname(dirname(dirname(TS_Directory))), "Quest.Plot.Configuration.R", sep="/")
+TS_Directory             <- commandArgs(TRUE)[1]
+Quest_Configuration_File <- commandArgs(TRUE)[2]
+PDF_Directory            <- commandArgs(TRUE)[3]
+DATE_AND_TIME            <- commandArgs(TRUE)[4]
 cat("    Gathering the Time Series files..\n")
 TS.InputFiles <- list.files(TS_Directory, pattern="^TS_.*\\.txt$", full=TRUE)
 NumFile <- length(TS.InputFiles)
