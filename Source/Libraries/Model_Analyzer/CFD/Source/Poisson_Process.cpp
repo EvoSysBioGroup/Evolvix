@@ -45,13 +45,15 @@ namespace EMA = ::Evolvix::Model_Analyzer;
 namespace E   = ::Evolvix;
 
 EMA::Poisson_Process::Poisson_Process() {
-    Reset();
+    throw Worker_Exception("Attemped to use Poisson_Process default constructor.");
 }
 
 EMA::Poisson_Process::Poisson_Process(boost::shared_ptr
                                       <E::Random_Number_Generator>
                                       RNG_ptr_vpar)
-									  : RNG_ptr(RNG_ptr_vpar) {}
+: RNG_ptr(RNG_ptr_vpar) {
+    Reset();
+}
 
 EMA::Poisson_Process::~Poisson_Process() {}
 

@@ -47,10 +47,42 @@
 
 namespace BFS = ::boost::filesystem;
 
+//since Build_Dir is in an unnamed namespace, it is not accessible outside the
+//translation unit
+namespace {
+    std::string Build_Dir;
+}
+
+class Build_Dir_Env : public ::testing::Environment {
+public:
+    Build_Dir_Env(const std::string& Dir_rpar) {
+        Build_Dir = Dir_rpar;
+    }
+};
+
+int main(int argc, char **argv) {
+    ::testing::InitGoogleTest(&argc, argv);
+    
+    //argv[0] contains the path to the executable for this file
+    std::string Dir =
+        boost::filesystem::path(argv[0]).parent_path().string();
+    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Dir));
+    
+    return RUN_ALL_TESTS();
+}
+
 class Prog_Opts_Tests : public ::testing::Test {
 protected:
     virtual void SetUp() {
         Run_Regex = std::regex("Test run.");
+        
+        #if defined(__linux__) || defined(__APPLE__)
+                chdir(Build_Dir.c_str());
+        #elif _WIN32
+                SetCurrentDirectory(Build_Dir.c_str());
+        #else
+                ELOG(CRITICAL) << "Can't detect the OS.";
+        #endif
     }
     
     static std::pair<int, std::string> Get_Ret_Code_And_Output(std::string Command) {

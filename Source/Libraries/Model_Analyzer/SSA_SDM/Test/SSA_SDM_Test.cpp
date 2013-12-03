@@ -70,7 +70,7 @@ int main(int argc, char **argv) {
     
     //argv[0] contains the path to the executable for this file
     std::string Dir =
-    boost::filesystem::path(argv[0]).parent_path().string();
+        boost::filesystem::path(argv[0]).parent_path().string();
     ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Dir));
     
     return RUN_ALL_TESTS();

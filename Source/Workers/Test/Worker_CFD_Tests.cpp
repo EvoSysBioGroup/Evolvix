@@ -118,22 +118,22 @@ protected:
 TEST_F(Worker_CFD_Quest_Tests, Transcription_Translation) {
     std::string Basic_Command = Start_Worker_Command;
     
-    std::string Mean_cmd(Basic_Command + " -m 0.3 --reps 0.05");
+    std::string Mean_cmd(Basic_Command + " -m 0.3 --Rel_Eps 0.05");
     EXPECT_EQ(0, std::system(Mean_cmd.c_str())/256);
 //    
-//    std::string Deriv_cmd(Basic_Command + "-d 0.4 --reps 0.05");
+//    std::string Deriv_cmd(Basic_Command + "-d 0.4 --Rel_Eps 0.05");
 //    EXPECT_EQ(0, std::system(Deriv_cmd.c_str())/256);
 }
 
 
 TEST_F(Worker_CFD_Tests, Desired_Output_Underspecified) {
-    EXPECT_EQ(1, std::system("./Worker_CFD --reps 0.1")/256);
-    EXPECT_EQ(1, std::system("./Worker_CFD -m --reps 0.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD --Rel_Eps 0.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m --Rel_Eps 0.1")/256);
 }
 
 TEST_F(Worker_CFD_Tests, Desired_Output_Overspecified) {
-    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 -m 0.2 --reps 0.1")/256);
-    EXPECT_EQ(1, std::system("./Worker_CFD -d 0.1 -d 0.2 --reps 0.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 -m 0.2 --Rel_Eps 0.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -d 0.1 -d 0.2 --Rel_Eps 0.1")/256);
 }
 
 TEST_F(Worker_CFD_Tests, Invalid_Rel_Tol) {
@@ -142,12 +142,12 @@ TEST_F(Worker_CFD_Tests, Invalid_Rel_Tol) {
 }
 
 TEST_F(Worker_CFD_Tests, Invalid_Rel_Eps) {
-    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --reps -0.25")/256);
-    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --reps 0")/256);
-    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --reps 1.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --Rel_Eps -0.25")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --Rel_Eps 0")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --Rel_Eps 1.1")/256);
 }
 
 TEST_F(Worker_CFD_Tests, Multiple_Opts_Errors) {
-    EXPECT_EQ(1, std::system("./Worker_CFD -m 0 --reps 0")/256);
+    EXPECT_EQ(1, std::system("./Worker_CFD -m 0 --Rel_Eps 0")/256);
 }
 

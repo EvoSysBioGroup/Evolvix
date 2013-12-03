@@ -331,8 +331,8 @@ void EMA::CFD::Step_Forward_In_Time() {
            Time_Of_Next_Event != std::numeric_limits<double>::signaling_NaN());
     
     if(Time_Of_Next_Event == std::numeric_limits<double>::infinity()) {
-        throw Worker_Exception("Cannot step forward. Time to next event is \
-                                infinity.");
+        throw Worker_Exception("Cannot step forward. Time to next event is "
+                                "infinity.");
     }
     
     Current_Time = Time_Of_Next_Event;

@@ -92,6 +92,10 @@ protected:
 
 result_type Poisson_Process_Tests::Next_RN = 1;
 
+TEST_F(Poisson_Process_Tests, Default_Constructor_Throws) {
+    EXPECT_THROW(EMA::Poisson_Process(), E::Worker_Exception);
+}
+
 TEST_F(Poisson_Process_Tests, Poisson_Processes_Share_Single_RNG) {
     EMA::Poisson_Process Po_Proc1(RNG_ptr);
     EMA::Poisson_Process Po_Proc2(RNG_ptr);
