@@ -8,7 +8,7 @@ cat("\n\n*****************\nR-plotting has started ... \n")
 TS_Directory  <- commandArgs(TRUE)[1]
 PDF_Directory <- commandArgs(TRUE)[2]
 DATE_AND_TIME <- commandArgs(TRUE)[3]
-
+Quest_Configuration_File <- paste(dirname(dirname(dirname(TS_Directory))), "Quest.Plot.Configuration.R", sep="/")
 cat("    Gathering the Time Series files..\n")
 TS.InputFiles <- list.files(TS_Directory, pattern="^TS_.*\\.txt$", full=TRUE)
 NumFile <- length(TS.InputFiles)
@@ -16,7 +16,6 @@ vec_Time <- rep(NA, 2*NumFile)
 vec_Count <- rep(NA, 2*NumFile)
 TS.OutputFiles= rep(NA, NumFile)
 empty <- matrix(c(0,0),ncol=2)
-
 
 #PDF Paramaters
 PDFWidth <- 3.375
@@ -32,10 +31,6 @@ AxisSize <- .7
 Symbol <- 4
 SymbolSize <- .4
 cat("    Printing Independent Files..\n")
-
-#Other Parameters
-FluxorAmountSeries = FALSE;
-
 #Printing the Plots with independent Axis
 for (i in 1:NumFile) {
   	Data <- read.table(TS.InputFiles[i], header=TRUE)
@@ -56,7 +51,6 @@ for (i in 1:NumFile) {
     }
     else
     {
-        FluxorAmountSeries = TRUE;
         if (grepl( "_Flux_", TS.InputFiles[i])) {
             TS.OutputFiles[i] = paste(PDF_Directory, "/", "TS_", i-1, "_", "Flux_", names(Data[2]), ".pdf", sep="")
         } else {
@@ -92,88 +86,225 @@ for (i in 1:NumFile) {
     
 }
 
+# Configure Overview Plot parameters
+    # Get limits from data loaded above
+    Time_lim <- c(min(vec_Time, na.rm=TRUE), max(vec_Time, na.rm=TRUE))
+    Count_lim <- c(min(vec_Count, na.rm=TRUE), max(vec_Count, na.rm=TRUE))
+    
+    # Axes labels are defined by externally known parameters that can be loaded 
+    # the values are overwritten, so that the latest one wins (if available)
+        # Define defaults here in case something goes wrong with the loading:
+        Evolvix_TimeSeries_Overview_Plot_Title_Main = "TimeSeries Overview"
+        Evolvix_TimeSeries_Overview_Plot_Title_Sub = ""
+        Evolvix_TimeSeries_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main = 2
+        Evolvix_TimeSeries_Overview_Plot_Title_Axis_x = "Time"
+        Evolvix_TimeSeries_Overview_Plot_Title_Axis_y = "Parts"
+        Evolvix_TimeSeries_Overview_Plot_Type = "b"
+        Evolvix_TimeSeries_Overview_Plot_Log = ""
+
+        Evolvix_PhaseDiagram_Overview_Plot_Title_Main = "PhaseDiagram Overview"
+        Evolvix_PhaseDiagram_Overview_Plot_Title_Sub = ""
+        Evolvix_PhaseDiagram_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main = 2
+        Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_x = "Amount of Parts"
+        Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_y = "Amount of Parts"
+        Evolvix_PhaseDiagram_Overview_Plot_Type = "l"
+        Evolvix_PhaseDiagram_Overview_Plot_Log = ""
+
+#        # Load customized Overview plot info (frist current (=script) directory, then UserDirectory
+#        PlotConfigurationFiles <- list.files(path = "./script", pattern="^Plot_Configure_.*\\.R$", full.names=TRUE)
+#    if (grepl  ("^.*\\Plot_Configure_Time_Series_Overview.R$", PlotConfigurationFiles[1])) {
+#        source (PlotConfigurationFiles[1])
+#    }
+#    if (grepl  ("^.*\\Plot_Configure_PhaseDiagram_Overview.R$", PlotConfigurationFiles[2])) {
+#        source (PlotConfigurationFiles[2])
+#    }
+#
+#        PlotConfigurationFiles <- list.files(TS_Directory, pattern="^Plot_Configure_.*$",  full.names=TRUE)
+#    if (grepl  ("^.*\\Plot_Configure_Time_Series_Overview.R$", PlotConfigurationFiles[1])) {
+#        source (PlotConfigurationFiles[1])
+#    }
+#    if (grepl  ("^.*\\Plot_Configure_PhaseDiagram_Overview.R$", PlotConfigurationFiles[2])) {
+#        source (PlotConfigurationFiles[2])
+#    }
+
+# load Quest title configuration from managed script file
+print("Attempting to load Quest.Plot.Configuration.R ...")
+source(Quest_Configuration_File)
+print(Quest_Configuration_File)
+
+
 #Printing the Plots to the Overview File
 
-cat("    Printing the Overview Plot to the Overview File ...\n")
+cat("    Printing the TimeSeries Overview Plot to the Overview File ...\n")
 pdf(paste(PDF_Directory, "/", "TS_Overview", ".pdf", sep=""), width = PDFWidth, height = PDFHeight)
-
-if(FluxorAmountSeries == TRUE){
-    
-Time_lim <- c(min(vec_Time, na.rm=TRUE), max(vec_Time, na.rm=TRUE))
-Count_lim <- c(min(vec_Count, na.rm=TRUE), max(vec_Count, na.rm=TRUE))
-
-    for (i in 1:NumFile) {
-        Data <- read.table(TS.InputFiles[i], header=TRUE)
-        par(mar=PlotMargin)
-        par(mgp=PlotAxis)
-        if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
-            if( nrow(Data) > 1){
+for (i in 1:NumFile) {
+  	Data <- read.table(TS.InputFiles[i], header=TRUE)
+    par(mar=PlotMargin)
+    par(mgp=PlotAxis)
+    if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
+        if( nrow(Data) > 1){
+            
+            if (i == 1)
+            {
+                plot(Data, xlim=Time_lim, ylim=Count_lim, log = Evolvix_TimeSeries_Overview_Plot_Log, 
+                        type=Evolvix_TimeSeries_Overview_Plot_Type, ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
                 
-                if (i == 1)
-                {
-                    plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-                    title(main="Overview ", cex.main=TitleSize)
-                    mtext("Parts",line=2.4, side=2, cex= LabelSize)
-                    mtext("Time", side=1, line=1.4, cex= LabelSize)
-                    lines(Data, type="l", col=i)
-                }
-                else
-                {lines(Data, type="p", pch=Symbol, cex = SymbolSize, col=i, lwd=.2)
-                    lines(Data, type="l", col=i)}
+                title(main=Evolvix_TimeSeries_Overview_Plot_Title_Main, cex.main=TitleSize)
+                
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Sub , 
+                         line=0, side=3, cex=TitleSize/Evolvix_TimeSeries_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main)
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Axis_y , 
+                         line=2.4, side=2, cex= LabelSize)
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Axis_x , 
+                         line=1.4, side=1, cex= LabelSize)
+                
+                # plot first dataset
+                lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, col=i)
             }
             else
-            {
-                if (i == 1)
-                {
-                    plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-                    title(main="Overview ", cex.main=TitleSize)
-                    mtext("Parts",line=2.4, side=2, cex= LabelSize)
-                    mtext("Time", side=1, line=1.4, cex= LabelSize)
-                    lines(Data, type="l", col=i)
-                }
+            {lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, col=i, lwd=.2)
+                lines(Data, type="l", col=i)
             }
         }
         else
         {
             if (i == 1)
             {
-                plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-                title(main="Overview ", cex.main=TitleSize)
-                mtext("Parts",line=2.4, side=2, cex= LabelSize)
-                mtext("Time", side=1, line=1.4, cex= LabelSize)
+                plot(empty, xlim=Time_lim, ylim=Count_lim,  log = Evolvix_TimeSeries_Overview_Plot_Log, 
+                        type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+                title(main=Evolvix_TimeSeries_Overview_Plot_Title_Main, cex.main=TitleSize)
+                
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Sub , 
+                         line=0, side=3, cex=TitleSize/Evolvix_TimeSeries_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main)
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Axis_y , 
+                         line=2.4, side=2, cex= LabelSize)
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Axis_x , 
+                         line=1.4, side=1, cex= LabelSize)
+                
+                lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type , col=i)
+            }
+        }
+    }
+    else
+    {
+        if (i == 1)
+        {
+            plot(empty, xlim=Time_lim, ylim=Count_lim,  log = Evolvix_TimeSeries_Overview_Plot_Log, 
+                        type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+                title(main=Evolvix_TimeSeries_Overview_Plot_Title_Main, cex.main=TitleSize)
+                
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Sub , 
+                         line=0, side=3, cex=TitleSize/Evolvix_TimeSeries_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main)
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Axis_y , 
+                         line=2.4, side=2, cex= LabelSize)
+                mtext(   text = Evolvix_TimeSeries_Overview_Plot_Title_Axis_x , 
+                         line=1.4, side=1, cex= LabelSize)
+                
+            lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, col=i)
+        }
+    }
+    
+}
+
+
+cat("    Printing the PhaseDiagram Overview Plot to the Overview File if existent ...\n")
+for (i in 1:NumFile) {
+  	Data <- read.table(TS.InputFiles[i], header=TRUE)
+    par(mar=PlotMargin)
+    par(mgp=PlotAxis)
+    if (grepl( "PhaseDiagram", TS.InputFiles[i]) == TRUE) {
+        if( nrow(Data) > 1){
+            
+            if (i == 1)
+            {
+                plot(empty,   xlim=Count_lim, ylim=Count_lim,  log = Evolvix_PhaseDiagram_Overview_Plot_Log, 
+                        type=Evolvix_PhaseDiagram_Overview_Plot_Type, ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+
+                title(main=Evolvix_PhaseDiagram_Overview_Plot_Title_Main, cex.main=TitleSize)
+                
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Sub , 
+                         line=0, side=3, cex=TitleSize/Evolvix_PhaseDiagram_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main)
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_y , 
+                         line=2.4, side=2, cex= LabelSize)
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_x , 
+                         line=1.4, side=1, cex= LabelSize)
+                
+                # plot first dataset
                 lines(Data, type="l", col=i)
             }
-        }
-        
-    }
-
-
-    cat("    Printing the other plots to the Overview File ...\n")
-
-
-    for (i in 1:NumFile) {
-        Data <- read.table(TS.InputFiles[i], header=TRUE)
-        if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
-            Title <- paste(names(Data[2]))
-            par(mar=PlotMargin)
-            par(mgp=PlotAxis)
-            if( nrow(Data) > 1){
-                plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
-            }
             else
-            {
-                plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+            {lines(Data, type=Evolvix_PhaseDiagram_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, col=i, lwd=.2)
+                lines(Data, type="l" , col=i)
             }
-            title(main=Title, cex.main=TitleSize)
-            if (grepl( "_Flux_", TS.InputFiles[i])) {
-                mtext("Flux with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
-            } else {
-                mtext("Amount with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
-            }
-            mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
-            mtext("Time", side=1, line=1.4, cex= LabelSize)
-            lines(Data, type="l", col=i)
         }
+        else
+        {
+            if (i == 1)
+            {
+                plot(empty, xlim=Count_lim, ylim=Count_lim, log = Evolvix_PhaseDiagram_Overview_Plot_Log, 
+                        type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+
+                title(main=Evolvix_PhaseDiagram_Overview_Plot_Title_Main, cex.main=TitleSize)
+                
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Sub , 
+                         line=0, side=3, cex=TitleSize/Evolvix_PhaseDiagram_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main)
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_y , 
+                         line=2.4, side=2, cex= LabelSize)
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_x , 
+                         line=1.4, side=1, cex= LabelSize)
+                
+                lines(Data, type=Evolvix_PhaseDiagram_Overview_Plot_Type, col=i)
+            }
+        }
+    }
+    else
+    {
+        if (i == 1)
+        {
+            plot(empty, xlim=Count_lim, ylim=Count_lim, log = Evolvix_PhaseDiagram_Overview_Plot_Log, 
+                        type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+
+                title(main=Evolvix_PhaseDiagram_Overview_Plot_Title_Main, cex.main=TitleSize)
+                
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Sub , 
+                         line=0, side=3, cex=TitleSize/Evolvix_PhaseDiagram_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main)
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_y , 
+                         line=2.4, side=2, cex= LabelSize)
+                mtext(   text = Evolvix_PhaseDiagram_Overview_Plot_Title_Axis_x , 
+                         line=1.4, side=1, cex= LabelSize)
+                
+            lines(Data, type=Evolvix_PhaseDiagram_Overview_Plot_Type, col=i)
+        }
+    }
+    
+}
+# End of PhaseDiagram overview
+
+cat("    Printing the other plots to the Overview File ...\n")
+
+
+for (i in 1:NumFile) {
+  	Data <- read.table(TS.InputFiles[i], header=TRUE)
+    if (grepl( "PhaseDiagram", TS.InputFiles[i]) == FALSE) {
+        Title <- paste(names(Data[2]))
+        par(mar=PlotMargin)
+        par(mgp=PlotAxis)
+        if( nrow(Data) > 1){
+            plot(Data, xlim=Time_lim, ylim=Count_lim, type="p", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+        }
+        else
+        {
+            plot(empty, xlim=Time_lim, ylim=Count_lim, type="n", ann=FALSE, cex.axis=AxisSize, pch=Symbol, cex = SymbolSize, col=i, lwd=.2, las = 1)
+        }
+        title(main=Title, cex.main=TitleSize)
+        if (grepl( "_Flux_", TS.InputFiles[i])) {
+            mtext("Flux with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
+        } else {
+            mtext("Amount with Fixed Axis", side=3, line=0.05, cex= LabelSize*0.5)
+        }
+        mtext(colnames(Data)[2],line=2.4, side=2, cex= LabelSize)
+        mtext("Time", side=1, line=1.4, cex= LabelSize)
+        lines(Data, type="l", col=i)
     }
 }
 

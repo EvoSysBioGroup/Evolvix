@@ -64,6 +64,7 @@ set(Evolvix_Coordinator_Source_Scripts
     ${Evolvix_Coordinator_Run_and_Plot}.sh
     ${Evolvix_Coordinator_Run_and_Plot}.bat
     ${Evolvix_Coordinator_Plotting_R_Script}
+    ${Evolvix_Coordinator_Plotting_R_Script_Config}
 )
 
 set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Models/Demo/Default_Quest.Evolvix.txt)
