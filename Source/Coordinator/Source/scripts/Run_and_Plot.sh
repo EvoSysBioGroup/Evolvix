@@ -9,7 +9,8 @@ APPLICATION_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
 
 # Fix a position for the run and plot log.
-FIXED_LOG_PATH=${APPLICATION_DIR}/Run_and_Plot.log
+LOG_NAME=Run_and_Plot.log
+FIXED_LOG_PATH=${APPLICATION_DIR}/${LOG_NAME}
 
 # Start a log file
 echo -e "Run_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n\n" > ${FIXED_LOG_PATH}
@@ -66,9 +67,17 @@ echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> ${FIXED_LOG_PATH}
 # Get back to the original directory
 popd >> ${FIXED_LOG_PATH}
 
+
+
+# copy the Quest.Plot.Configuration.R script
+cp -r "Quest.Plot.Configuration.R" "Results/Most_Recent/Quest/"  | tee -a ${FIXED_LOG_PATH}
+echo "Copied Quest.Plot.Configuration.R for documenting the latest Quest. "  >> ${FIXED_LOG_PATH}
+
+
 #run the R script to generate the PDFs
 echo -e "Plotting data produced by the worker\n" | tee -a ${FIXED_LOG_PATH}
-Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/PDFs DATE_AND_TIME >> ${FIXED_LOG_PATH}
+Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/Quest/Quest.Plot.Configuration.R ./Results/Most_Recent/PDFs DATE_AND_TIME >> ${FIXED_LOG_PATH}
+echo -e "Plotting complete\n" | tee -a ${FIXED_LOG_PATH}
 
 #make the archive folder
 mkdir -p "Results/Temporary"  >> ${FIXED_LOG_PATH}
@@ -94,3 +103,9 @@ echo -e "*****************\n\nA copy of the new PDFs and raw time series data is
 open  "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a ${FIXED_LOG_PATH}
 
 
+
+# only at the very end and without leaving a trace in the files:
+# create a copy the most recently generated log and place it in the Evolvix directory (archive and most recent)
+cp -r "${FIXED_LOG_PATH}" "Results/Temporary/eData_${DATE_AND_TIME}/"
+mv    "${FIXED_LOG_PATH}" "Results/Most_Recent/"
+echo "Run_and_Plot.sh script completed.  Exiting."
