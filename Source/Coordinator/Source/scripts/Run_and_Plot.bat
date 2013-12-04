@@ -37,11 +37,11 @@ REM As far as I can find, there is no portable date/time solution on Windows...
 FOR /f %%a in ('wmic os get LocalDateTime ^| findstr ^[0-9]') do (set ts=%%a)
 SET CURRENT_DATE_AND_TIME=%ts:~0,4%-%ts:~4,2%-%ts:~6,2%__%ts:~8,10%
 
-ECHO Run_and_Plot.bat Log File. Timestamp: %ts%  > %FIXED_LOG_PATH%
+ECHO Run_and_Plot.bat Log File. Timestamp: %ts%  > "%FIXED_LOG_PATH%"
 
 REM Check for a user defined R path
 IF DEFINED USER_DEFINED_RSCRIPT_PATH (
-	IF EXIST %USER_DEFINED_RSCRIPT_PATH%\Rscript.exe (
+	IF EXIST "%USER_DEFINED_RSCRIPT_PATH%\Rscript.exe" (
 		SET RSCRIPT_PATH=%USER_DEFINED_RSCRIPT_PATH%
 		SET RSCRIPT_BIN=%RSCRIPT_PATH%\Rscript.exe
 	) ELSE ECHO Unable to find the Rscript.exe file in %RSCRIPT_PATH%. Exiting. && EXIT /b
@@ -87,7 +87,7 @@ SET SAVE_RESULT_PATH=Results\Save
 
 ECHO. && ECHO. && ECHO. && ECHO *****************
 
-IF EXIST "%MOST_RECENT_PATH%" RD /S /Q "%MOST_RECENT_PATH%\"  >> %FIXED_LOG_PATH%
+IF EXIST "%MOST_RECENT_PATH%" RD /S /Q "%MOST_RECENT_PATH%\"  >> "%FIXED_LOG_PATH%"
 
 REM make most recent folders
 MKDIR "%MOST_RECENT_PATH%\Raw_Time_Series"
@@ -98,9 +98,9 @@ SET QUEST_TEXT_FILE_NAME=%1%
 SET QUEST_EPB_FILE_NAME=%2%
 ECHO. && ECHO Using epb file: %QUEST_EPB_FILE_NAME%.
 
-MOVE %QUEST_EPB_FILE_NAME%  "%MOST_RECENT_PATH%\Quest\" >> %FIXED_LOG_PATH%
-COPY %QUEST_TEXT_FILE_NAME% "%MOST_RECENT_PATH%\Quest\" >> %FIXED_LOG_PATH%
-COPY %COORD_ROOT_PATH%\Quest.Plot.Configuration.R "%MOST_RECENT_PATH%\Quest\" >> %FIXED_LOG_PATH%
+MOVE "%QUEST_EPB_FILE_NAME%"  "%MOST_RECENT_PATH%\Quest\" >> "%FIXED_LOG_PATH%"
+COPY "%QUEST_TEXT_FILE_NAME%" "%MOST_RECENT_PATH%\Quest\" >> "%FIXED_LOG_PATH%"
+COPY "%COORD_ROOT_PATH%\Quest.Plot.Configuration.R" "%MOST_RECENT_PATH%\Quest\" >> "%FIXED_LOG_PATH%"
 
 REM Change directory so the Evolvix time series data output goes into the right spot
 PUSHD "%MOST_RECENT_PATH%\Raw_Time_Series"
@@ -127,7 +127,7 @@ IF EXIST "%WORKER_LOCAL_PATH%\%WORKER_EXECUTABLE%" (
 	)
 )
 
-ECHO Run Worker: "%WORKER_FULL_PATH%" ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> %FIXED_LOG_PATH%
+ECHO Run Worker: "%WORKER_FULL_PATH%" ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> "%FIXED_LOG_PATH%"
 "%WORKER_FULL_PATH%" ..\Quest\%QUEST_EPB_FILE_NAME:"=%
 
 ECHO. && ECHO Evolvix Worker completed running successfully.
@@ -143,21 +143,21 @@ SET CURRENT_DATE_AND_TIME=%ts:~0,4%-%ts:~4,2%-%ts:~6,2%__%ts:~8,10%
 
 REM Run the R script to generate the PDFs
 ECHO. && ECHO Running Rscript on data files.
-ECHO Rscript Cmd: "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R"  Results\Most_Recent\Raw_Time_Series Results\Most_Recent\PDFs  DATE_AND_TIME  >> %FIXED_LOG_PATH%
-"%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R" %MOST_RECENT_PATH%\Raw_Time_Series  %MOST_RECENT_PATH%\Quest\Quest.Plot.Configuration.R %MOST_RECENT_PATH%\PDFs %CURRENT_DATE_AND_TIME%  >> %FIXED_LOG_PATH%
+ECHO Rscript Cmd: "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R"  Results\Most_Recent\Raw_Time_Series Results\Most_Recent\PDFs  DATE_AND_TIME  >> "%FIXED_LOG_PATH%"
+"%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R" "%MOST_RECENT_PATH%\Raw_Time_Series" "%MOST_RECENT_PATH%\Quest\Quest.Plot.Configuration.R" "%MOST_RECENT_PATH%\PDFs" "%CURRENT_DATE_AND_TIME%"  >> "%FIXED_LOG_PATH%"
 
 ECHO. && ECHO R script has completed processing data successfully.
 
 ECHO. && ECHO Performing cleanup on directories.
-IF NOT EXIST "%TEMP_RESULT_PATH%" MKDIR "%TEMP_RESULT_PATH%" >> %FIXED_LOG_PATH%
-IF NOT EXIST "%SAVE_RESULT_PATH%" MKDIR "%SAVE_RESULT_PATH%" >> %FIXED_LOG_PATH%
+IF NOT EXIST "%TEMP_RESULT_PATH%" MKDIR "%TEMP_RESULT_PATH%" >> "%FIXED_LOG_PATH%"
+IF NOT EXIST "%SAVE_RESULT_PATH%" MKDIR "%SAVE_RESULT_PATH%" >> "%FIXED_LOG_PATH%"
 
-XCOPY "%MOST_RECENT_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%" /S /I /Q >> %FIXED_LOG_PATH%
+XCOPY "%MOST_RECENT_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%" /S /I /Q >> "%FIXED_LOG_PATH%"
 
 START "Opening PDF" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\PDFs\TS_Overview.pdf"
 
-COPY  "%FIXED_LOG_PATH%" "%MOST_RECENT_PATH%\" >> %FIXED_LOG_PATH%
-MOVE  "%FIXED_LOG_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\" >> %FIXED_LOG_PATH%
+COPY  "%FIXED_LOG_PATH%" "%MOST_RECENT_PATH%\" >> "%FIXED_LOG_PATH%"
+MOVE  "%FIXED_LOG_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\" >> "%FIXED_LOG_PATH%"
 
 ECHO. && ECHO Running and plotting of %QUEST_EPB_FILE_NAME% is complete. && ECHO. && ECHO.
 
