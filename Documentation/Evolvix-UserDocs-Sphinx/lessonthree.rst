@@ -2,128 +2,95 @@
 Lesson 3: Changing the Time Series 
 ***********************************************
 
-In this third lesson, we will cover:
+In this third lesson, we will cover how to obtain a specific time series 
+of one or more parts from a Quest that tracks many parts.
 
-- How to obtain a specific time series from a Quest 
-- A review of how to construct a Quest
- 
-In the first two lessons, we have covered very simple biological
-systems. We have learned how to start a Quest, set the Initial Amounts
-of Parts, add the Actions, and
-enter Simulations. Our first two Quests had only a few Parts with only a
+We assume you have learned how to start a Quest, set the Initial Amounts
+of Parts, add the Actions, and to Simulate. 
+
+Our first two Quests had only a few Parts with only a
 few Actions. The systems you are interested in will likely have many
 Parts with many Actions. While it is extremely important for the
 computer to keep track of the Counts of all of the Parts... what about a
-situation where our Question is only concerned with the Count of one
+situation where our Question is only concerned with Amounts of one
 Part?
 
-By default, Evolvix outputs n+1 plots, one for each of the n Parts in the Quest and an
-overview plot that displays all the Parts together. This is a nice
-feature, but what if we had a Quest with 600 Parts... and a Question
-that was only concerned with a single Part? It would seem a little
-excessive to generate 601 time series.
+By default, Evolvix outputs n+1 standard time series plots, 
+one for each of the n Parts in the Quest and an
+overview plot that displays all the Parts together. This is nice
+to get started, but what if a Quest has 600 Parts... and we only need the TimeSeries of
+ a single Part? Why generate 601 time series and then search for the one we want?
 
-By defining a **TimeSeries**, we can tell Evolvix that we are only
-interested in a specific Part. Only the Parts that have TimeSeries
-defined will be plotted. By defining a single TimeSeries for a single in a 600
-Part Quest, Evolvix would generate a plot only for that 1 Part. 
-
-Creating a Quest with user-defined TimeSeries is easy! We follow the same procedure as our
-first two Quests with one additional step: define the TimeSeries.
+By defining a **TimeSeries** Query, we can tell Evolvix what specific Part we are interested in. 
+This overrides the default to report everything and now only the 
+Parts that have a TimeSeries Query
+defined will be plotted. 
 
 
-1.	Define the Quest and Question
-2.	Define the Initial Amounts of the Parts
-3.	Define the Actions
-4.	Define the Simulation 
-5.	Define the TimeSeries
-
-We will use the Hare-Lynx Quest from lesson one as a basis for this Quest. We will follow
-the exact same procedures for steps 1-4, so refer to the first two lessons if you need
-a refresher on how to define Quests, Initial Amounts, Actions, and Simulations.
-
-1. Define the Quest and Question
---------------------------------
-
-In this Quest, we will only be interested in the Hares. So we will change our question
-accordingly to reflect this fact. 
-
-.. parsed-literal::
-	**Evolvix Quest** { **Question**: How many *hares* will there be in five years? } 
-
-2. Define the Initial Amounts of the Parts
+1. Starting point: Your Quest
 ------------------------------------------
 
-We want to use this exact same system as in Lesson 1. So we need to include the same
-Initial Amounts of the Parts. Nothing is changed here.
+Creating a Quest with user-defined TimeSeries is easy! Here we use the Hare-Lynx 
+model that we defined in Lesson 1, but with one additional step: define the TimeSeries.
+
+Refer to Lesson 1 or 2 for definitions of words like Quest, Initial Amount, Action, and Simulate.
+Ideally you can use your own Quest to explore the many things you can get out of TimeSeries.
+
+Here is our demo Quest from Lesson 1, with adjustments to the Question we are asking: 
 
 .. parsed-literal::
+	**Evolvix Quest** { **Question**: What can we observe about hares and lynx using TimeSeries? } 
+
 	**Initial Amount** of Hares = 27000
-	**Initial Amount** of Lynx = 8500
+	**Initial Amount** of Lynx  = 8500
 
+	**Action** 1 { 1 Hares           ---[ Rate = 1.5      ]---> 2 Hares }
+	**Action** 2 { 1 Hares + 1 Lynx  ---[ Rate = 0.000225 ]---> 1 Lynx  }
+	**Action** 3 { 1 Lynx  + 1 Hares ---[ Rate = 0.000045 ]---> 2 Lynx  }
+	**Action** 4 { 1 Lynx            ---[ Rate = 0.225    ]---> 0 Lynx  }
 
-3. Define the Actions
----------------------
-
-We want to use this exact same system as in Lesson 1. So we need to include the same
-Actions; same stoichiometry and same rates. Nothing is changed here.
-
-.. parsed-literal::
-	**Action** Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---> 2 Hares }
-	**Action** Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
-	**Action** Lynx_Breeding { 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---> 2 Lynx }
-	**Action** Lynx_Dying { 1 Lynx ---[ Rate = 0.225]---> 0 Lynx }
-
-4. Define the Simulation
-------------------------
-
-We're using the same system as lesson 1... and the same simulation. Nothing is changed
-here.
-
-.. parsed-literal::
 	**Simulate** deterministically until 10
 	
-Our Quest is identical to the Quest in Lesson One, except we changed our Question to
-reflect that we are only interested in Hares. Now we can move on to defining the 
-TimeSeries. 
+So what can we do with TimeSeries?
 
-5. Define the TimeSeries
-------------------------
 
-As stated in the introduction, defining a **TimeSeries** allows us to
-obtain time series only for the Part stated in the TimeSeries. In this
-lesson, we have two Parts. If we ran our Quest without stating a
+
+2. Define a simple TimeSeries
+------------------------------------------
+
+Why defining a TimeSeries? Defining a **TimeSeries** allows us to focus our attention on 
+those Parts that are stated in the TimeSeries. For Example, here we have the Parts Lynx and Hares 
+in our model. If we ran our Quest without stating a
 TimeSeries, we would obtain three plots; one for each Part and an Overview.
-However, our Question is only concerned with the Part Hares.
+However, here we first want to focus on Hares.
 
 By defining a TimeSeries for Hares, Evolvix will output a plot only for Hares!
-The TimeSeries feature is useful because they
-can serve as filters for the plethora of information generated in
-Evolvix; they allow us to isolate the information we want to see.
+The TimeSeries feature is useful because it
+can serve as filter for the plethora of information generated in
+Evolvix; it allows us to isolate the information we want to see.
 
 Defining a TimeSeries involves the following steps:
 
 1. Naming the TimeSeries
 2. Stating which Part will be plotted
 3. Stating the time interval
-4. Stating the sensitivity
-5. Stating any additional features we want to include
+4. Stating the sensitivity that defines how many values will be reported
+5. Additional features we want to include
 
-Let's execute these steps by defining a TimeSeries for Hares:
+Let's execute steps 1-4 by defining a TimeSeries for Hares without additional tricks:
 
 .. parsed-literal::
-	**TimeSeries** HaresTS { Does {
-		Record Separately the Amount of Part Hares
-		From	0
-		Until	10
+	**TimeSeries** HaresTS { 
+		Report Separately the Amount of Part Hares
+		From	0   ["years"]
+		Until	10  ["years"]
 		Report whenever values change by 0.01 [ % Relative Difference ]
 	}
 
-We followed the first four steps for this TimeSeries; we didn't include any additional
-features. 
+We followed the first four steps for this TimeSeries and to state the obvious:
 
 1. The name of the TimeSeries is "HaresTS"
-2. This TimeSeries will plot only Hares
+2. This TimeSeries will record only Hares
 3. The TimeSeries is from 0-10 years
 4. The sensitivity of the TimeSeries is 1%
 
@@ -134,9 +101,9 @@ Let's talk a little bit about TimeSeries sensitivity.
 	
 By including this sensitivity line, a new point will be plotted only when it differs
 from the previous point by the value defined. A new point will be plotted only when it
-differs from the previous point by 1% or more. Replacing the '0.01'
+differs from the previous point by 0.01% or more. Replacing the '0.01'
 with another number, such as 0.02, will cause the TimeSeries to plot the next point when
-it differs from the previous point by 2% or more. 
+it differs from the previous point by 0.02% or more. 
 
 The sensitivity feature is pretty flexible. There are actually four different modes of 
 sensitivity we can use:
@@ -217,7 +184,7 @@ TimeSeries HaresTS by adding some of them!
 
 .. parsed-literal::
 	**TimeSeries** HaresTS { Does {
-		Record Separately the Amount of Part Hares
+		Report Separately the Amount of Part Hares
 		From	0
 		Until	6
 		Ignore values below 50
@@ -249,38 +216,28 @@ later versions.
 Summary
 -------
 
-In this third lesson, we used the exact Quest from lesson 1 with one key difference: we
-included a user-defined TimeSeries. This TimeSeries allows us to isolate specific piece
-of information we want from the Quest, ignoring all the extraneous information (such as
-Lynx data) that we do not need to answer our Question.
+Here we used the simple model of Lesson 1 to introduce user-defined TimeSeries. 
+This TimeSeries allows us to isolate a specific piece
+of information we want from the Quest, excluding all other irrelevant information (such as
+Lynx data). This allows us to focus on the data we need to answer our Question.
 
-Our Question was "how many Hares are there after 5 years". We defined a TimeSeries that
-would give us exactly that information.
-
-1.	Define the Quest and Question
-2.	Define the Initial Amounts of the Parts
-3.	Define the Actions
-4.	Define the Simulation 
-5.	Define the TimeSeries
-
-Step one asks what we want to know about our biological system. Steps
-two and three convert that system into a usable format. Step four
-simulates the system to get us the information we want to know. Step five isolates that 
-information from the plethora of data that is generated from the simulation.
-
-Let's look at the complete **Quest**:
+Here is the complete **Quest**:
 
 .. parsed-literal::
-	**Evolvix Quest** { **Question**: How many hares and lynx will there be in five years? }
+	**Evolvix Quest** { **Question**: What can we observe about hares and lynx using TimeSeries? } 
+
 	**Initial Amount** of Hares = 27000
-	**Initial Amount** of Lynx = 8500
-	**Action** Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---> 2 Hares }
-	**Action** Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
-	**Action** Lynx_Breeding { 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---> 2 Lynx }
-	**Action** Lynx_Dying { 1 Lynx ---[ Rate = 0.225]---> 0 Lynx }
+	**Initial Amount** of Lynx  = 8500
+
+	**Action** 1 { 1 Hares           ---[ Rate = 1.5      ]---> 2 Hares }
+	**Action** 2 { 1 Hares + 1 Lynx  ---[ Rate = 0.000225 ]---> 1 Lynx  }
+	**Action** 3 { 1 Lynx  + 1 Hares ---[ Rate = 0.000045 ]---> 2 Lynx  }
+	**Action** 4 { 1 Lynx            ---[ Rate = 0.225    ]---> 0 Lynx  }
+
 	**Simulate** deterministically until 10
-	**TimeSeries** HaresTS { Does {
-		Record Separately the Amount of Part Hares
+	
+	**TimeSeries** HaresTS {  
+		Report Separately the Amount of Part Hares
 		From	0
 		Until	6
 		Ignore values below 50
@@ -304,7 +261,8 @@ What's actually going on here?
 
 For **[ % Relative Difference ]**, a new point is plotted when it differs from the old 
 point by the defined percent. If we used a 0.01 [ % Relative Difference ] sensitivity,
-a new point would be plotted when it is 1% greater than the old point. Hence, only when
+a new point would be plotted when it is 1% greater or smaller than the old point. 
+Hence, only when
 
 .. math::
 	NewAmount \geq 1.01 * OldAmount
@@ -312,8 +270,8 @@ a new point would be plotted when it is 1% greater than the old point. Hence, on
 will a new point be plotted. 
 
 For **[ Absolute Difference ]**, a new point is plotted when it differs from the old point
-by an absolute amount. If we used a 5 [ Absolute Difference] sensitivity, a new point 
-would be plotted when it is 5 or more greater than the old point. Hence, only when
+by an absolute amount. If we used a sensitivity of 5 [ Absolute Difference], a new point 
+would be plotted when it is 5 or more greater or smaller than the old point. Hence, only when
 
 .. math::
 	NewAmount \geq 5 + OldAmount
