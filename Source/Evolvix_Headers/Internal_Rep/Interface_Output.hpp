@@ -113,12 +113,15 @@ namespace Evolvix {
             ///
             virtual std::string    Get_EIR__Part__User_Index(Evolvix::Part_ID) const;
             virtual std::string    Get_EIR__Part__User_Name(Evolvix::Part_ID) const;
+            virtual double         Get_EIR__Part__Lazy_Update(Evolvix::Part_ID) const;
             virtual Evolvix::Item_ID Get_EIR__Part__ID_Maximal ( ) const;
             virtual bool           Get_EIR__Part__Exists( Evolvix::Part_ID ) const;
             virtual std::string    Get_EIR__Part__Memo_ID ( Evolvix::Part_ID ) const;  // throws an exception if access out of bounds.
             
             //returns true if successful, false otherwise
             virtual bool          Set_EIR__Part__Amount_Initial (std::string Part_Name_vpar, double);
+            virtual bool           Set_EIR__Part__Lazy_Update_Tol(std::string Part_Name_vpar,
+                                                                  double Tol_vpar);
             virtual double         Get_EIR__Part__Amount_Initial ( Evolvix::Part_ID ) const;  // throws an exception if access out of bounds.
             virtual std::vector<Evolvix::Action_ID> Get_EIR__Part__Actions_Causing_Change(Evolvix::Part_ID) const;
             ////////////////////////////////////////////////////////////////////////////////

@@ -48,7 +48,7 @@ EMA::Action::Action() {
     throw E::Worker_Exception("Attempted to create an Action with the default constructor.");
 }
 
-EMA::Action::Action(const Evolvix::Action_ID ID_vpar) {
+EMA::Action::Action(const E::Action_ID ID_vpar) {
     ID = ID_vpar;
     Propensity_Function.DefineFun("nCr", nCr, false);
     Propensity_Function.SetExpr("");
@@ -61,7 +61,7 @@ double EMA::Action::Get_Propensity() const {
     return Propensity;
 }
 
-Evolvix::Action_ID EMA::Action::Get_ID() const {
+E::Action_ID EMA::Action::Get_ID() const {
     return ID;
 }
 
@@ -111,8 +111,8 @@ void EMA::Action::Add_Affected_Part(const std::pair<Part*, double>&  Affected_Pa
     Affected_Parts.push_back(Affected_Part_Info_rpar);
 }
 
-std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
-    std::vector<Evolvix::Part_ID> IDs_Of_Affected_Parts;
+std::vector<E::Part_ID> EMA::Action::Get_Affected_Parts() const {
+    std::vector<E::Part_ID> IDs_Of_Affected_Parts;
     std::vector<std::pair<Part*, double>>::const_iterator Pair_it = Affected_Parts.begin();
     for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
         IDs_Of_Affected_Parts.push_back(Pair_it->first->Get_ID());

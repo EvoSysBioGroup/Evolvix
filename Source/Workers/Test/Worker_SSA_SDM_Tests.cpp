@@ -36,7 +36,35 @@
 #include "gtest/gtest.h"
 #include "boost/filesystem.hpp"
 
-TEST(SimpleTest, MyTest) {
-    EXPECT_EQ(3,3);
+namespace BFS = boost::filesystem;
+
+class Worker_SSA_SDM_Option_Tests : public ::testing::Test {
+protected:
+    //SetUp puts the Evolvix Quest file path into Quest_Path
+    //the name of the current test dictates which Quest file is chosen
+    virtual void SetUp() {
+        BFS::copy("./Quest_Files/Default_Quest.Evolvix.epb",
+                  "./Default_Quest.Evolvix.epb");
+    }
+    
+    virtual void TearDown() {
+        BFS::remove("./Default_Quest.Evolvix.epb");
+    }
+};
+
+TEST_F(Worker_SSA_SDM_Option_Tests, Lazy_Update_Valid_Settings) {
+    EXPECT_EQ(0, std::system("./Worker_SSA_SDM --Lazy_Update mRNA=0.1")/256);
+    EXPECT_EQ(0, std::system("./Worker_SSA_SDM -l mRNA=0.1")/256);
+    EXPECT_EQ(0, std::system("./Worker_SSA_SDM -l mRNA=0.1 Protein=0.2")/256);
+    EXPECT_EQ(0, std::system("./Worker_SSA_SDM -l mRNA=0")/256);
 }
 
+TEST_F(Worker_SSA_SDM_Option_Tests, Lazy_Update_Invalid_Settings) {
+    EXPECT_EQ(1, std::system("./Worker_SSA_SDM -l mRNA= 0.1")/256);
+    EXPECT_EQ(1, std::system("./Worker_SSA_SDM -l mRNA=0.1Protein=0.2")/256);
+    EXPECT_EQ(1, std::system("./Worker_SSA_SDM -l mRNA=-0.1")/256);
+}
+
+TEST_F(Worker_SSA_SDM_Option_Tests, Lazy_Update_Duplicate_Warning) {
+    EXPECT_EQ(0, std::system("./Worker_SSA_SDM -l mRNA=0.1 mRNA=0.2")/256);
+}

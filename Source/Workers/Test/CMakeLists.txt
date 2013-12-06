@@ -121,8 +121,7 @@ add_executable(Worker_SSA_SDM_Tests
 
 add_dependencies(Worker_SSA_SDM_Tests
 	Worker_Lib
-	Worker_Tests
-	SSA_SDM_Lib
+	Worker_SSA_SDM
 	gmock
 	gtest
 	boost
@@ -137,70 +136,25 @@ add_test(Worker_SSA_SDM_Tests
 	Worker_SSA_SDM_Tests
 )
 
-# #######################
-# ##
-# #  CFD
-# ##
-# 
-# project(Worker_CFD_Tests) 
-# 
-# add_executable(Worker_CFD_Tests
-# 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
-# )
-# 
-# add_dependencies(Worker_CFD_Tests
-# 	Worker_Lib
-# 	Worker_Tests
-# 	Worker_CFD
-# 	CFD_Lib
-# 	gmock
-# 	gtest
-# 	boost
-# )
-# 
-# target_link_libraries(Worker_CFD_Tests
-# 	${Common_Worker_Test_Libs}
-# 	CFD_Lib
-# )
-# 
-# #CMAKE_CFG_INTDIR doesn't expand when it is in add_test, so it needs to be set like this
-# set(CFD_Test_Working_Dir "${EVOLVIX_BUILD_WORKERS_DIR}/Test/Debug")
-# message(WARNING "Worker_CFD_Tests fails in anything other than debug mode.")
-# 
-# add_test(NAME Worker_CFD_Tests
-#     WORKING_DIRECTORY "${CFD_Test_Working_Dir}"
-# 	COMMAND Worker_CFD_Tests
-# )
-# 
-# #copy Worker_CFD to the test directory
-# add_custom_command(
-#         TARGET Worker_CFD_Tests
-#         POST_BUILD
-# 
-#         COMMAND ${CMAKE_COMMAND} -E copy
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/${CMAKE_CFG_INTDIR}/Worker_CFD"
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Worker_CFD"
-# )
-# 
-# #move Info_For_CFD.txt next to the Worker_CFD executable
-# add_custom_command(
-#         TARGET Worker_CFD_Tests
-#         POST_BUILD
-# 
-#         COMMAND ${CMAKE_COMMAND} -E copy
-#             "${CMAKE_CURRENT_SOURCE_DIR}/Info_For_CFD.txt"
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Info_For_CFD.txt"
-# )
-# 
-# #move Data.txt next to the Worker_CFD executable
-# add_custom_command(
-#         TARGET Worker_CFD_Tests
-#         POST_BUILD
-# 
-#         COMMAND ${CMAKE_COMMAND} -E copy
-#             "${CMAKE_CURRENT_SOURCE_DIR}/Data.txt"
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Data.txt"
-# )
+#copy Worker_CFD to the test directory
+add_custom_command(
+        TARGET Worker_SSA_SDM_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy
+            "${EVOLVIX_BUILD_WORKERS_DIR}/${CMAKE_CFG_INTDIR}/Worker_SSA_SDM"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Worker_SSA_SDM"
+)
+
+#copy the example Quests to the test directory
+add_custom_command(
+        TARGET Worker_SSA_SDM_Tests
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
+)
 
 #######################
 ##

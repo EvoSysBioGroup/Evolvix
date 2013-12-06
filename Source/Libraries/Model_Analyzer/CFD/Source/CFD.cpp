@@ -52,7 +52,7 @@ EMA::CFD::CFD()
 
 EMA::CFD::~CFD() {}
 
-void EMA::CFD::Initialize(const EIR::Interface_Output& Interface_rpar) {
+void EMA::CFD::Initialize(const EIR::Interface_Output& IntRep_rpar) {
     /// \todo Set the RNG from outside the CFD simulator
     
     #if defined(__linux__) || defined(__APPLE__)
@@ -73,19 +73,19 @@ void EMA::CFD::Initialize(const EIR::Interface_Output& Interface_rpar) {
                          "seed is defaulting to zero.";
     #endif
     
-    Current_Time = Interface_rpar.Get_EIR__Time__Simulation_Start();
+    Current_Time = IntRep_rpar.Get_EIR__Time__Simulation_Start();
     
-    Initialize_Parts(Interface_rpar);
-    Initialize_Actions(Interface_rpar);
+    Initialize_Parts(IntRep_rpar);
+    Initialize_Actions(IntRep_rpar);
 }
 
-void EMA::CFD::Initialize_Parts(const EIR::Interface_Output& Interface_rpar) {
+void EMA::CFD::Initialize_Parts(const EIR::Interface_Output& IntRep_rpar) {
     Parts.clear();
-    for(Part_ID ID = 0; ID < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
+    for(Part_ID ID = 0; ID < IntRep_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
         Parts.push_back(std::make_pair<>(CFD_Part(ID), CFD_Part(ID)));
 
         //check that the part amount exists in the internal representation
-        double Initial_Amount = Interface_rpar.Get_EIR__Part__Amount_Initial(ID);
+        double Initial_Amount = IntRep_rpar.Get_EIR__Part__Amount_Initial(ID);
         
         if(Initial_Amount < 0) {
             throw Worker_Exception("Initial amount of Parts must be positive.");
@@ -104,8 +104,8 @@ void EMA::CFD::Initialize_Parts(const EIR::Interface_Output& Interface_rpar) {
     //assert(Parts.size() > 0)
 }
 
-void EMA::CFD::Initialize_Actions(const EIR::Interface_Output& Interface_rpar) {
-    for(Action_ID ID = 0; ID < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
+void EMA::CFD::Initialize_Actions(const EIR::Interface_Output& IntRep_rpar) {
+    for(Action_ID ID = 0; ID < IntRep_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
         Actions.push_back(CFD_Action(ID, RNG_ptr));
     }
     
@@ -114,13 +114,13 @@ void EMA::CFD::Initialize_Actions(const EIR::Interface_Output& Interface_rpar) {
     }
     //assert(Actions.size() > 0)
 
-    Initialize_Affected_Parts(Interface_rpar);
+    Initialize_Affected_Parts(IntRep_rpar);
 }
 
-void EMA::CFD::Initialize_Affected_Parts(const EIR::Interface_Output& Interface_rpar) {
+void EMA::CFD::Initialize_Affected_Parts(const EIR::Interface_Output& IntRep_rpar) {
     for(auto& Current_Action : Actions) {
         std::vector<Part_ID> Affected_Parts_Internal_Rep =
-            Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(Current_Action.Get_ID());
+            IntRep_rpar.Get_EIR__Action__AffectedBy_Part__ID(Current_Action.Get_ID());
         
         std::vector<Part_ID> Current_Parts_Added;
         
@@ -138,7 +138,7 @@ void EMA::CFD::Initialize_Affected_Parts(const EIR::Interface_Output& Interface_
                 CFD_Part* Affected_Part_2_ptr = &(Parts[Current_Part_ID].second);
                 
                 //get the net change (i.e. net stoichiometry)
-                double Net_Change = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction
+                double Net_Change = IntRep_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction
                                         (
                                             Current_Action.Get_ID(), Current_Part_ID
                                         );
@@ -270,15 +270,15 @@ bool EMA::CFD::Check_For_Shared_Part_ID(const std::vector<Evolvix::Part_ID>& Par
     return false;
 }
 
-void EMA::CFD::Reset(const EIR::Interface_Output& Interface_rpar) {
-    Current_Time = Interface_rpar.Get_EIR__Time__Simulation_Start();
+void EMA::CFD::Reset(const EIR::Interface_Output& IntRep_rpar) {
+    Current_Time = IntRep_rpar.Get_EIR__Time__Simulation_Start();
     Current_Action_ptr = nullptr;
     Time_Of_Next_Event = std::numeric_limits<double>::signaling_NaN();
     
     for(auto& Part_Pair : Parts) {
         assert(Part_Pair.first.Get_ID() == Part_Pair.second.Get_ID());
         double Initial_Amount =
-            Interface_rpar.Get_EIR__Part__Amount_Initial(Part_Pair.first.Get_ID());
+            IntRep_rpar.Get_EIR__Part__Amount_Initial(Part_Pair.first.Get_ID());
     
         if(Initial_Amount < 0) {
             throw Worker_Exception("Initial amount of Parts must be positive.");

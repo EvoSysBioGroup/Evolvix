@@ -44,6 +44,7 @@
 
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 #include <Evolvix_Headers/Evolvix.hpp>
+#include <cmath>
 
 namespace Evolvix {
 namespace Model_Analyzer {
@@ -60,8 +61,10 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Nondefault constructor
         ///  @param     Part_ID parameter is used to set the Part's ID
+        ///  @param     Set to true if Lazy Updating should be enabled.
         ///
-        Part(const Evolvix::Part_ID);
+        Part(const Evolvix::Part_ID ID_vpar,
+             const double Lazy_Update_Tol_vpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Destructor
@@ -100,10 +103,27 @@ namespace Model_Analyzer {
         ///
         Evolvix::Part_ID Get_ID() const;
         
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    true if Lazy Update is enabled.
+        ///
+        bool Lazy_Update_Enabled() const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    true if it is time to update dependent propensities.
+        ///
+        bool Should_Update_Propensities();
+        
     private:
         double Amount; ///< The current amount of the Part
+        
         double Previous_Amount; ///< Amount of the Part at the previous time step.
+        
         Evolvix::Part_ID ID; ///< The Part's unique ID
+        
+        double Lazy_Update_Tol;
+        
+        double Amount_At_Last_Propensity_Update;
     };
 }}
 

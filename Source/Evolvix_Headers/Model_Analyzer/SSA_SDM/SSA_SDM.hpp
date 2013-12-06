@@ -150,7 +150,11 @@ namespace Model_Analyzer {
         
         std::vector<Part> Parts; ///< Stores all of the Parts in the model.
         
-        boost::unordered_map<Action_ID, std::vector<Action*>> Propensity_Dependencies; ///< Use an Action ID to look up which propensities are dependent on the Action.
+        ///< Use an Action ID to look up which propensities are dependent on the Action.
+        boost::unordered_map<Action_ID, std::vector<Action*>> Action_Dependencies;
+        
+        ///< Use a Part ID to look up which propensities are dependent on the Part.
+        boost::unordered_map<Part_ID, std::vector<Action*>> Lazy_Update_Part_Dependencies;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief    Sets the current simulation time.
@@ -195,11 +199,30 @@ namespace Model_Analyzer {
         void Update_Propensities(const Action_ID);
         
         ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Updates an Action's propensity.
+        ///  @param     Action_ID tells the function which Action's propensity to update.
+        void Update_Propensity(const Action_ID);
+        
+        ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the Parts.
         ///  @details   Sets Parts' Amount and ID member variables.
         ///  @param     Interface which provides access to the Internal_Rep.
         ///
         void Initialize_Parts(const Internal_Rep::Interface_Output&);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Initializes the dependencies for the Lazy Update Parts.
+        ///  @details   Does not set any dependencies for non-Lazy Update parts.
+        ///  @param     Evolvix internal representation.
+        ///
+        void Initialize_Lazy_Update_Part_Dependencies(const std::vector<std::string>& Memo_IDs_rpar);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @param     Part_ID of the Part whose dependent propensities will be returned.
+        ///  @param     vector of all Part Memo_IDs.
+        ///  @return    std::vector<Action*> whose elements point to the Actions with dependent propensities.
+        ///
+        std::vector<Action*> Get_Part_Dependent_Propensities(const std::string& Memo_ID_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the Actions.
@@ -221,16 +244,17 @@ namespace Model_Analyzer {
         void Initialize_Propensities(const Internal_Rep::Interface_Output&);
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Initializes Propensity_Dependencies.
+        ///  @brief     Initializes Action_Dependencies.
         ///
-        void Initialize_Propensity_Dependencies(const std::vector<std::string>&);
+        void Initialize_Action_Dependencies(const std::vector<std::string>& Memo_IDs_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @param     Action_ID of the Action whose dependent propensities will be returned.
+        ///  @param     vector of all Part Memo_IDs.
         ///  @return    std::vector<Action*> whose elements point to the Actions with dependent propensities.
         ///
-        std::vector<Action*> Get_Dependent_Propensities(const Action_ID,
-                                                        const std::vector<std::string>&);
+        std::vector<Action*> Get_Action_Dependent_Propensities(const Action_ID,
+                                                               const std::vector<std::string>&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Checks to see if there is a Part within both of the parameters.

@@ -45,6 +45,7 @@
 #include "Evolvix_Headers/Workers/Worker.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
+#include <Evolvix_Headers/Workers/Lazy_Update_Opt.hpp>
  
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -59,6 +60,12 @@ namespace Evolvix {
 		virtual ~Worker_SSA_SDM();
 
 		virtual void Run();
+        
+        virtual void Define_Extra_Opts(int argc, char* argv[]);
+    private:
+        void Apply_Lazy_Update_Opts();
+        
+        void Warn_If_Duplicates(const std::vector<Lazy_Update_Opt>& Opts_rpar);
     };
 }
 #endif	/* WORKER_SSA_SDM_H */

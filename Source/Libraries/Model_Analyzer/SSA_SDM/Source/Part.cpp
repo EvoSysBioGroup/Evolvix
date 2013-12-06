@@ -48,10 +48,13 @@ EMA::Part::Part() {
     throw E::Worker_Exception("Attempted to create a Part with the default constructor.");
 }
 
-EMA::Part::Part(const E::Part_ID ID_vpar) {
+EMA::Part::Part(const E::Part_ID ID_vpar,
+                const double Lazy_Update_Tol_vpar) {
     Amount = 0;
     Previous_Amount = 0;
     ID = ID_vpar;
+    Lazy_Update_Tol = Lazy_Update_Tol_vpar;
+    Amount_At_Last_Propensity_Update = 0;
 }
 
 EMA::Part::~Part() {}
@@ -76,6 +79,20 @@ double EMA::Part::Get_Previous_Amount() const {
     return Previous_Amount;
 }
 
-Evolvix::Part_ID EMA::Part::Get_ID() const {
+E::Part_ID EMA::Part::Get_ID() const {
     return ID;
+}
+
+bool EMA::Part::Lazy_Update_Enabled() const {
+    if(Lazy_Update_Tol > 0) return true;
+    return false;
+}
+
+bool EMA::Part::Should_Update_Propensities() {
+    if(! Lazy_Update_Enabled()) return false;
+    if(fabs(1 - Amount_At_Last_Propensity_Update / Amount) > Lazy_Update_Tol) {
+        Amount_At_Last_Propensity_Update = Amount;
+        return true;
+    }
+    return false;
 }

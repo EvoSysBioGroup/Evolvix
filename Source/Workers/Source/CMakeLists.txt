@@ -115,7 +115,9 @@ add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source"
 
 add_executable(Worker_SSA_SDM
     "${EVOLVIX_HEADER_DIR}/Workers/Worker_SSA_SDM.hpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/Lazy_Update_Opt.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Lazy_Update_Opt.cpp"   
 )
 
 target_link_libraries(Worker_SSA_SDM

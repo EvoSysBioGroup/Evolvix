@@ -147,8 +147,7 @@ std::string E::Worker::Get_Quest_Path() {
 void E::Worker::Apply_Model_Changes() {
     if(Var_Map.count("Change_Model") == 0) return;
     
-    std::vector<Model_Change> Changes
-        = Var_Map["Change_Model"].as<std::vector<Model_Change>>();
+    auto Changes = Var_Map["Change_Model"].as<std::vector<Model_Change>>();
     
     Warn_If_Duplicates(Changes);
     
@@ -167,7 +166,7 @@ void E::Worker::Apply_Model_Changes() {
         if(!Success) {
             std::stringstream ss;
             ss << "Could not change model. Invalid option. "
-            << "Field: " << Change.Get_Field() << "\t"
+            << "Field: " << Change.Get_Field() << "  "
             << "Value: " << Change.Get_Value();
             throw Worker_Exception(ss.str());
         }

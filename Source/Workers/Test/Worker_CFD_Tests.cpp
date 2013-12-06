@@ -94,7 +94,7 @@ protected:
     std::string Start_Worker_Command;
 };
 
-class Worker_CFD_Tests : public ::testing::Test {
+class Worker_CFD_Option_Tests : public ::testing::Test {
 protected:
     //SetUp puts the Evolvix Quest file path into Quest_Path
     //the name of the current test dictates which Quest file is chosen
@@ -125,29 +125,28 @@ TEST_F(Worker_CFD_Quest_Tests, Transcription_Translation) {
 //    EXPECT_EQ(0, std::system(Deriv_cmd.c_str())/256);
 }
 
-
-TEST_F(Worker_CFD_Tests, Desired_Output_Underspecified) {
+TEST_F(Worker_CFD_Option_Tests, Desired_Output_Underspecified) {
     EXPECT_EQ(1, std::system("./Worker_CFD --Rel_Eps 0.1")/256);
     EXPECT_EQ(1, std::system("./Worker_CFD -m --Rel_Eps 0.1")/256);
 }
 
-TEST_F(Worker_CFD_Tests, Desired_Output_Overspecified) {
+TEST_F(Worker_CFD_Option_Tests, Desired_Output_Overspecified) {
     EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 -m 0.2 --Rel_Eps 0.1")/256);
     EXPECT_EQ(1, std::system("./Worker_CFD -d 0.1 -d 0.2 --Rel_Eps 0.1")/256);
 }
 
-TEST_F(Worker_CFD_Tests, Invalid_Rel_Tol) {
+TEST_F(Worker_CFD_Option_Tests, Invalid_Rel_Tol) {
     EXPECT_EQ(1, std::system("./Worker_CFD -m -0.25")/256);
     EXPECT_EQ(1, std::system("./Worker_CFD -m 0")/256);
 }
 
-TEST_F(Worker_CFD_Tests, Invalid_Rel_Eps) {
+TEST_F(Worker_CFD_Option_Tests, Invalid_Rel_Eps) {
     EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --Rel_Eps -0.25")/256);
     EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --Rel_Eps 0")/256);
     EXPECT_EQ(1, std::system("./Worker_CFD -m 0.1 --Rel_Eps 1.1")/256);
 }
 
-TEST_F(Worker_CFD_Tests, Multiple_Opts_Errors) {
+TEST_F(Worker_CFD_Option_Tests, Multiple_Opts_Errors) {
     EXPECT_EQ(1, std::system("./Worker_CFD -m 0 --Rel_Eps 0")/256);
 }
 
