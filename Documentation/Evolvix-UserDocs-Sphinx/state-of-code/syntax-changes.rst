@@ -7,12 +7,14 @@ Changes in Syntax
 TimeSeries 
 ------------------------------------------------------------------------------------------
 
-If have old Evolvix code and you get syntax errors in TimeSeries make sure you only use::
+Consolidation: Only use "Report" in TimeSeries
 
-    "Report" 
+Before Release 0.1.6 of Evolvix, TimeSeries had a mix of "Report" and "Record" key-words
+in the TimeSeries syntax. If you run old Evolvix code (before release 0.1.6) 
+and you get syntax errors in TimeSeries make sure you change:
     
     "Record" ==> "Report"
     
-as in some previous versions. 
+The new syntax is easier to remember (more consistent). 
 
 
