@@ -3,9 +3,7 @@ Operating System specific notes on Evolvix
 ****************************************************************************************** 
 
 
-
-
-Evolvix does currently not run on Windows 7 unless...
+Currently Evolvix does not run on Windows 7 without VisualStudio installed
 ------------------------------------------------------------------------------------------
 
 ... unless you install Microsoft Visual Studio as available for for free (see below).

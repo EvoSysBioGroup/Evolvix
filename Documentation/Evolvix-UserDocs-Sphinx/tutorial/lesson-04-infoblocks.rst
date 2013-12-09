@@ -1,6 +1,6 @@
-***************************************************
+****************************************************************************************** 
 Lesson 4: Documentation within a Quest 
-***************************************************
+****************************************************************************************** 
 
 Biological systems usually consist of many Parts and even more Actions.
 The third lesson (lac operon) demonstrated how seemingly simple systems
@@ -19,7 +19,7 @@ In this fourth lesson, we will cover:
 - How to use comments in Evolvix
 
 1. Documenting the Reason for a Quest
--------------------------------------
+------------------------------------------------------------------------------------------
 
 When creating any model, it is very important to keep the reason for its
 creation in mind. Creating mathematical models always involves making
@@ -69,7 +69,7 @@ complicated pieces of their Quests. Evolvix was designed with these
 phenomena in mind: keep your code and notes in the same place! 
 
 2. Components of an InfoBlock
------------------------------
+------------------------------------------------------------------------------------------
 
 We have already discussed the most simple InfoBlock which consists
 solely of an InfoType and SummaryText. This is (might be) sufficient
@@ -281,7 +281,7 @@ information could have just been included in the DetailsText; we
 included it in its own InfoBlock to illustrate the concept of nesting.
 
 3. How to Use InfoBlocks
-------------------------
+------------------------------------------------------------------------------------------
 
 The philosophy of InfoBlocks came from Donald Knuth's article "Literate
 Programming". Knuth's goal is to have programmers design their programs
@@ -363,7 +363,7 @@ Now that we have a good understanding of how to use InfoBlocks, let's
 elaborate on the InfoTypes.
 
 4. InfoTypes
-------------
+------------------------------------------------------------------------------------------
 
 Every InfoBlock needs an InfoType. The InfoType describes the type of
 information that is contained within the InfoBlock. InfoBlocks serve as
@@ -399,7 +399,7 @@ InfoBlock 		Same as Info
 ============	==============================
 
 5. Applying Markup Languages to InfoBlocks
-------------------------------------------
+------------------------------------------------------------------------------------------
 
 Markup languages allow the user to annotate documents within the text
 using features like *italics* and **bold**. The highly-visual nature of
@@ -441,7 +441,7 @@ look at this same InfoBlock opened with a program that can read reStructuredText
 	}
 
 6. How to Use Comments in Evolvix
----------------------------------
+------------------------------------------------------------------------------------------
 
 Commenting is a programming language construct that allows for
 "annotations" within a program. Comments are "invisible" by applications
@@ -533,7 +533,7 @@ individually, so we can nest block comments when working with groups of
 Actions we want to remove. 
 
 Summary
--------
+------------------------------------------------------------------------------------------
 
 InfoBlocks allow us to include documentation pretty much anywhere within
 our Quest. When we begin an Evolvix Quest, we are defining the main

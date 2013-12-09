@@ -1,6 +1,6 @@
-***********************************************
+****************************************************************************************** 
 Lesson 3: Changing the Time Series 
-***********************************************
+****************************************************************************************** 
 
 In this third lesson, we will cover how to obtain a specific time series 
 of one or more parts from a Quest that tracks many parts.
@@ -28,7 +28,7 @@ defined will be plotted.
 
 
 1. Starting point: Your Quest
-------------------------------------------
+------------------------------------------------------------------------------------------
 
 Creating a Quest with user-defined TimeSeries is easy! Here we use the Hare-Lynx 
 model that we defined in Lesson 1, but with one additional step: define the TimeSeries.
@@ -56,7 +56,7 @@ So what can we do with TimeSeries?
 
 
 2. Define a simple TimeSeries
-------------------------------------------
+------------------------------------------------------------------------------------------
 
 Why defining a TimeSeries? Defining a **TimeSeries** allows us to focus our attention on 
 those Parts that are stated in the TimeSeries. For Example, here we have the Parts Lynx and Hares 
@@ -214,7 +214,7 @@ shown above. Some combinations and orderings might not work. This will be resolv
 later versions. 
 
 Summary
--------
+------------------------------------------------------------------------------------------
 
 Here we used the simple model of Lesson 1 to introduce user-defined TimeSeries. 
 This TimeSeries allows us to isolate a specific piece
@@ -248,7 +248,7 @@ Here is the complete **Quest**:
 	}
 
 Supplementary Info
-------------------
+------------------------------------------------------------------------------------------
 
 There are four sensitivity types that can be defined for TimeSeries:
 

@@ -1,6 +1,6 @@
-*****************************************************
+****************************************************************************************** 
 Lesson 2: Michaelis-Menten using Mass Action
-*****************************************************
+****************************************************************************************** 
 
 In this second lesson, we will cover:
 
@@ -19,7 +19,7 @@ lesson one:
 	**Action** HaresBreeding { 1 Hares ---[ Rate = 1.5 ]---> 2 Hares }
 
 The rate of this Action is based solely on the rate constant (1.5) and
-the concentration (population size) of Hares. No other aspect of the
+the amount (population size) of Hares in the system. No other aspect of the
 predator-prey system factors into this Action's rate.
 
 Humans metabolize ethanol through a series of enzyme-catalyzed
@@ -50,7 +50,7 @@ lesson 1:
 4.	Define the Simulation 
 
 1. Define the Quest and Question
---------------------------------
+------------------------------------------------------------------------------------------
 
 The first step is always to define our Quest and Question.
 In this Quest, we will be interested in how long it takes the system to
@@ -72,7 +72,7 @@ line; you will see how this makes the code much easier to read.
 
 
 2. Define the Initial Amounts of the Parts
-------------------------------------------
+------------------------------------------------------------------------------------------
 
 This system has seven Parts:
 
@@ -95,7 +95,7 @@ initialized our Hares and Lynx in lesson one:
 Now that we have initialized our Parts we can move on to adding the Actions.
 	
 3. Define the Actions
----------------------
+------------------------------------------------------------------------------------------
 
 The biological system we are converting to Evolvix has two oxidation
 reactions which each consist of two steps. This gives us a total of four
@@ -119,7 +119,7 @@ We have now coded all of our Actions! All we have left is to set up a
 sufficient Simulation to answer our Question.
 
 4. Define the Simulation
-------------------------
+------------------------------------------------------------------------------------------
 
 The final step in this Quest is to define the Simulation. Our Question
 in Step One was "when will all of the ethanol and acetaldehyde be
@@ -133,7 +133,7 @@ up. Let's run the system for 1000 minutes:
 We have completed our second Quest!
 
 Summary
--------
+------------------------------------------------------------------------------------------
 
 In this second lesson we reviewed the steps in creating a Quest. These are:
 
@@ -172,7 +172,7 @@ Shown below is the complete Quest for this lesson with all four steps present:
 
 
 Supplementary Info
-------------------
+------------------------------------------------------------------------------------------
 
 The Michaelis-Menten equation for reaction rate with an enzyme is a
 commonly used model for enzyme kinetics. This equation has been defined

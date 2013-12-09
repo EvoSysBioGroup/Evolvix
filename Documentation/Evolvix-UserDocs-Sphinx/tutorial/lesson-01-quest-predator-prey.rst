@@ -1,27 +1,46 @@
-************************************
-Lesson 1: Predator-Prey Mass-Action
-************************************
+****************************************************************************************** 
+Lesson 1: A very simple model of predator-prey mass-action
+****************************************************************************************** 
 
 In this first lesson, we will cover:
 
- - An introduction to Evolvix and mathematical modeling
- - How to convert your biological systems into Evolvix code
- - How to use Evolvix to obtain information about your system
+- A very brief introduction to Evolvix and mathematical modeling
+- How to convert a simple biological model into Evolvix code
+- How to use Evolvix to obtain information about this system
  
-A quest is a pursuit made in order to obtain something. Creating an
-Evolvix Quest allows us to obtain information about a biological system
-by simulating it to answer a Question.
+ 
+Quests, question and mathematical models
+------------------------------------------------------------------------------------------
 
-Mathematical modeling is a description of a system using mathematical
-language. Evolvix allows you to easily convert your own systems into
-mathematical models. An important practice in mathematical modeling is
-to keep your Question in mind when constructing a model, otherwise we
-risk creating a model that will not show realistic results. Our Question
-is what we seek to know about your system.
+A Quest is a pursuit made in order to obtain something. Creating an
+Evolvix Quest allows us to obtain information about the model of a biological system
+by simulating it with the goal to answer a question.
 
-In this tutorial, we create an Evolvix Quest to answer a Question about
-a predator-prey system. Our system consists of Snowshoe Hares (the prey)
-and Canada Lynx (the predators).
+A mathematical model describes a system in a particular mathematical
+form that builds on well defined assumptions and facilitates the computation of
+various properties of interest. There are various mathematical forms
+that are frequently used for building models of biological (and other) systems.
+Some of them are easier to compose than others. 
+
+Evolvix provides a form that makes it relatively simple to describe a broad range of models.
+Once described in Evolvix, a particular model can be converted automatically into 
+various mathematical forms that facilitate particular 
+specific analyses or simulation techniques.
+
+It is important when building and analyzing mathematical models
+to keep the question in mind that motivated the construction of the model, 
+otherwise we risk creating a model that answers a question that nobody asked. 
+Our question is what we seek to know about a system and if we build a good model,
+this question will profoundly affect what we include into our model and what we abstract away 
+or ignore. Because of this importance, Evolvix provides 
+a way to make such motivating questions first-class citizens in the Evolvix code that
+describes models and simulation tasks.
+
+In this first lesson we will use a very simple biological model that 
+consists of Snowshoe Hares (the prey) and Canada Lynx (the predators).
+We will create an Evolvix Quest to answer the Question of
+how many hares and lynx can we expect in five years if we start with specific
+population counts and defined rates of birth and death.
 
 The steps we will follow to create our Quest will be:
 
@@ -33,78 +52,146 @@ The steps we will follow to create our Quest will be:
 Let's make a Quest!
 
 1. Define the Quest and Question
---------------------------------
+------------------------------------------------------------------------------------------
 
-The first step is to define our Quest and Question. In this example, we
-want to know how many hares and lynx there will be after five years of
-running the system. Let's begin by defining an **Evolvix Quest** and
+The first step is to define our Question. This Question motivates our Quest for answers,
+which we will obtain in the form of simulation results after a defined simulation Tasks 
+have been completed. 
+
+In this example, we want to know how many hares and lynx there will be 
+after five years if we start with 27000 hares and 8500 lynx.
+
+Let's begin by defining an **Evolvix Quest** and
 documenting our **Question**: 
 
 .. parsed-literal::
-	**Evolvix Quest** { **Question**: How many hares and lynx will there be in five years? } 
+	**Evolvix Quest** { 
+	      **Question**: "How many hares and lynx will there be in five years?"
+	      """
+	      We assume a starting point of 
+	         27000 Snowshoe Hares (have always enough to eat) and  
+	         8500 Canada Lynx (only eat Hares)
+	      in the study area, which we assume to be closed 
+	      (no migration in our out of that part of Canada). 
+	      We also assume that no other species interact with either and
+	      that the environment is constant enough and that
+	      our birth and death rates are correct and don't change over the 
+	      time horizon we are interested in. 
+	      """
+    } 
 
 
-Now that we have begun our Quest and asked our Question, we are ready to
-describe our system.
+Here we have declared that our Quest is devoted to answering the question specified.
+A one-line-summary of the Question is provided first (in single-double quotes) and
+additional details are provided later (in triple-double quotes). Later we will 
+learn that this structure here is called an "InfoBlock" and that the amount of details that 
+can be added here is virtually unlimited (more about that
+in Lesson 4).
+
+Now that we have begun our Quest by defining our Question, we are ready to
+describe those aspects of our system that we think are important for answering our Question.
+
+
+
+
 
 2. Define the Initial Amounts of the Parts
-------------------------------------------
+------------------------------------------------------------------------------------------
 
-A model in Evolvix consists of Parts and Actions. **Parts** are the
-elements of your system. In our system there are two Parts: Hares and
-Lynx. **Actions** are the events within the system that change the
-Amounts of your Parts. We will discuss Actions in the next section.
+A model in Evolvix consists of Parts and Actions. 
 
-Our Question is asking about the Amount of Hares and Lynx that there
-will be in five years. To obtain this information, we first need to
-state how many Hares and Lynx there are now. Let’s progress our Quest by
-defining the **Initial Amount** of the **Parts**. This is the number of
+   - **Parts** are the basic elements of a system. In our system there are two Parts: 
+     Hares and Lynx. 
+   - **Actions** are the events within the system that change the
+     Amounts of our Parts. We will discuss Actions in the next section.
+
+Our Question is asking about the Amount of Hares and Lynx that 
+will be there in five years. To compute this, we  need to define somewhere in our Quest
+how many Hares and Lynx there are now. 
+
+In Evolvix we can do this with the "**Initial Amount**" phrase. It specifies
+
+   - a Part identifier and
+   - an Amount, which is assigned to the Part at the start of a simulation.
+
+Formally::
+
+   Initial Amount of *PartName* = *AmountNumber*  
+ 
+where the *PartName* and *AmountNumber* are substituted appropriately. Let's define
+the Initial Amount for the Parts in our Quest, which is the number of
 Hares and Lynx there are right now (year 0):
 
 .. parsed-literal::
 	**Initial Amount** of Hares = 27000
-	**Initial Amount** of Lynx = 8500
+	**Initial Amount** of Lynx  =  8500
 	
-These lines state that the system (at year 0) consists of 27000 Hares
-and 8500 Lynx. It's important to note that Hares and Lynx are
+To state the obvious, these lines describe a system that consists of 27000 Hares
+and 8500 Lynx initially. 
+
+Please note that Hares and Lynx are
 capitalized. Evolvix is case-sensitive: if we capitalize a Part name
-when setting its Initial Amount, we must always capitalize it.
+anywhere, we must capitalize it always.
 
 Now that we've defined the Initial Amounts, we can move on to describe
 the events that change these Amounts: the Actions. 
 
+
+
 3. Define the Actions
----------------------
+------------------------------------------------------------------------------------------
 
 The Amounts of Hares and Lynx present in the system are constantly
 changing. In Evolvix, we use **Actions** to represent these changes.
-Every Action has a Rate: the speed at which these changes occur.  Our
+Every Action has a Rate that describes how often these changes occur (more often =
+higher Rate = higher Frequency = lower waiting time between events).  Our
 system consists of four Actions and we will cover each of them in detail.
 
-To define an Action you need to include:
+To define an Action we need to specify:
 
-- The name of the Action
-- The input Part(s)
-- The output Part(s)
-- The rate of the Action within an arrow
+- The consumed Part(s)  ("Input")
+- The produced Part(s)  ("Output")
+- The Rate at which the Action occurs
 
-This information translates into the following syntax:
+All of this is very similar to a the concept of chemical reactions, where:
+
+    Input_Molecule_A  + B    ----[react to produce]----->   Output_Molecule_C
+
+Indeed, Evolvix is using a syntax that mimics this way of writing chemical reactions.
+The reaction above would be written as the following Action in Evolvix:: 
+
+	**Action**  { Input_Molecule_A  + B  ------>   Output_Molecule_C }
+
+Note that neither of the Actions above had specified a Rate. In Evolvix this would mean that
+we can automatically assume a standard rate of 1. 
+
+If we are working in a big system and want to make it easy to specify which Action
+we are discussing, then we can also specify a:
+
+- ``UserName`` like for example: ``MyFirst_Action`` and a
+- ``UserIndex`` which can just number all actions in the model in a sequence.
+
+This translates into the following syntax example, where we made the standard rate explicit:
 
 .. parsed-literal::
-	**Action** Name { Input + Input ---[ Rate = 1 ]---> Output }
+	**Action** UserIndex UserName { Input_Consumed_1 + Input_Consumed_2 ---[ Rate = 1 ]---> Output_Produced }
 
-Before we code our Actions, it is important that we figure out the
-assumptions of our system. We defined the two Parts of our system to be
-Hares and Lynx. This means we are assuming that our system consists
-solely of Snowshoe Hares and Canada Lynx. No other animals are present
-(or their presence has absolutely zero effect on the Hares-Lynx system).
-Another assumption we will make for this simple example is that there
-is unlimited food available for the Hares to eat. 
+Now back to hares and lynx. Before we code our Actions, it is important to 
+think about the Question we are asking and the assumptions we make.
+We listed the most important assumptions as part of the details of the Question we 
+specified when defining our Quest. 
 
-These two assumptions lead us to create four Actions for our Quest which
-are based on the Lotka-Volterra model of predator-prey dynamics (see the
-supplementary info at the end of this chapter for more information on
-this model).
+These assumptions mean that our system consists
+solely of Snowshoe Hares and Canada Lynx. While other animals are certainly 
+present in the real system, we assume that their presence has no effect 
+on the Hares-Lynx system and can thus be ignored in our model.
+Another assumption we make is an unlimited supply of food for Hares, so we do not 
+need to model vegetation either. 
+
+These assumptions lead us to create four Actions for our Quest which
+implements what is known as the "Lotka-Volterra model of predator-prey dynamics" 
+(see the more info on this model at the end of this lesson).
+
 
 In qualitative terms, these Actions are:
 
@@ -113,25 +200,24 @@ In qualitative terms, these Actions are:
 3.  The Lynx population increases due to Lynx breeding (to do so, they must consume enough Hares)
 4.  The Lynx population decreases due to some Lynx dying of starvation
 
-Earlier in this section we learned about the general map for an Action.
-Let's convert our qualitative Actions into valid Evolvix Actions by
-using the Action map. For further information on how we obtained the
-coefficients and rates, see the supplementary info.
+Let's convert these qualitative descriptions into valid Evolvix Actions by
+using the Action blue-print presented above. Details on how we obtained the
+the following rates are discussed at the end of this lesson.
 
 **Action 1**: The Hares population increases due to the Hares breeding
 
 .. parsed-literal::
-	 **Action** Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---> 2 Hares }
+	 **Action** 1 Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---> 2 Hares }
 
-This Action states that on average at a rate of 1.5 times a year, one
-Hares produces another Hares.
+This Action states that on average Hares reproduce into two Hares at an 
+effective rate of 1.5 times per year.
 
 **Action 2**: The Hares population decreases due to Lynx killing Hares
 
 .. parsed-literal::
-	**Action** Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
+	**Action** 2 Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
 
-This Action states that on average at a rate of 0.00022 times a year,
+This Action states that on average at a rate of 0.000225 times a year,
 one of the Lynx kills one of the Hares.
 
 **Action 3**: The Lynx population increases due to Lynx eating Hares
@@ -156,7 +242,7 @@ Now that we have defined all of our Actions, we only have one step
 remaining: to define our simulation!
 
 4. Define the Simulation
-------------------------
+------------------------------------------------------------------------------------------
 
 The purpose of a Quest is to answer a Question about a biological
 system. We asked the Question in step one. We converted our system into
@@ -181,7 +267,7 @@ And that's it! The Simulation we have defined is sufficient to answer
 our Question. We have now completed our Quest!
 
 Summary
--------
+------------------------------------------------------------------------------------------
 
 We began this lesson with a discussion of Evolvix and mathematical
 modeling. We then discussed Quests and the procedure to construct one.
@@ -210,7 +296,7 @@ Let's look at the complete **Quest**:
 
 
 Supplementary Info
-------------------
+------------------------------------------------------------------------------------------
 
 We used the Lotka-Volterra equations for predator-prey dynamics to create the Actions in this lesson. 
 
@@ -222,9 +308,16 @@ We used the Lotka-Volterra equations for predator-prey dynamics to create the Ac
 
 These equations were verified in the following paper:
 
+**********
+
+LL: This paper does not verify ANY equations. Also, it's about YEAST not Hare/Lynx!
+
 Gause, G.F. 1935. *Experimental demonstration of Volterra's periodic
 oscillations in the numbers of animals.* Journal of Experimental Biology
 12: 44-48.
+
+**********
+
 
 This is a pretty old model that was verified by a pretty old paper.
 Hence these are relatively simple equations. We wanted to keep things

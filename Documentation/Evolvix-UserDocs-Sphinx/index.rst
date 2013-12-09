@@ -21,12 +21,11 @@ quote the following info that specifies which version of Evolvix is installed in
     
 The Evolvix Team at the Wisconsin Institute for Discovery, University of Wisconsin-Madison.
 
-* Laurence Loewe, Lead Developer
-* Seth Keel, System integrator 
-* Kurt Ehlert, Simulator builder 
-* Iratxo Flores-Lorca, Tool builder
-* Jacob Goldfinger, Documentator
-
+* Laurence Loewe, Creator of Evolvix, Project leader
+* Seth Keel, Lead Developer, Systems Integration
+* Kurt Ehlert, Core Developer, Algorithms and Simulators
+* Iratxo Flores-Lorca, Core Developer, Tools and Visualization
+* Jacob Goldfinger, Technical Writer, Usability Testing
 
 
 
@@ -44,25 +43,19 @@ Getting started
 
 Tutorial 
 ------------------------------------------------------------------------------------------ 
-.. toctree::
-   :maxdepth: 2
-   
-   tutorial/lesson-01-quest-predator-prey.rst
-   tutorial/lesson-02-simple-enzyme.rst
-   tutorial/lesson-03-timeseries.rst
-   tutorial/lesson-04-infoblocks.rst
 
 
-| For another overview representation with Hares and Lynx from Lesson 1, 
-| please see the following printable Evolvix Poster PDF on getting started:
+
+A simple tutorial using an assumed model of Hares and Lynx to demonstrate how to define
+a simple Evolvix model in principle. 
 
 
-.. image:: ./images/Evolvix_GettingStarted_v0r8c6-ScreenShot-Small.png
+.. image:: ./images/Evolvix_GettingStarted_v0r9c1-ScreenShot-Big.png
    :alt:    Image descripion
    :align:  center
-   :target: `Evolvix_GettingStarted_v0r8c6.pdf`_
+   :target: `Evolvix_GettingStarted_v0r9c1.pdf`_
 
-.. _Evolvix_GettingStarted_v0r8c6.pdf: ./_images/Evolvix_GettingStarted_v0r8c6-BigPoster.pdf
+.. _Evolvix_GettingStarted_v0r9c1.pdf: ./_images/Evolvix_GettingStarted_v0r9c1-BigPoster.pdf
 
 
 
@@ -85,10 +78,9 @@ Legal
    
    legal/licenses.rst
 
-Indices and tables
+
+Search
 ------------------------------------------------------------------------------------------ 
 
-* :ref:`genindex`
-* :ref:`modindex`
 * :ref:`search`
 

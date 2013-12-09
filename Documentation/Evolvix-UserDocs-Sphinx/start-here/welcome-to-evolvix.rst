@@ -17,7 +17,10 @@ This will cause Evolvix to parse the default Quest file,
 run the simulations, write the raw data to the results folder
 and call the statistical programming language R (if installed) to plot the results.
 
+Important note for Windows Users
 
+`Currently Evolvix does not run on Windows 7 without VisualStudio installed`_. 
+More details in that section.
 
 
 How to use the online help 
