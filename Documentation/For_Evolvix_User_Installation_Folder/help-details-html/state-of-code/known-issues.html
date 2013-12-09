@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Known issues and bugs &mdash; Evolvix Tutorial 0.1 documentation</title>
+    
+    <link rel="stylesheet" href="../_static/default.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../',
+        VERSION:     '0.1',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="../_static/jquery.js"></script>
+    <script type="text/javascript" src="../_static/underscore.js"></script>
+    <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <link rel="top" title="Evolvix Tutorial 0.1 documentation" href="../index.html" />
+    <link rel="next" title="Issues resolved in this release of Evolvix" href="resolved-issues.html" />
+    <link rel="prev" title="How to get started with Evolvix" href="../start-here/how-to-get-started-with-evolvix.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="resolved-issues.html" title="Issues resolved in this release of Evolvix"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
+             accesskey="P">previous</a> |</li>
+        <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="known-issues-and-bugs">
+<h1>Known issues and bugs<a class="headerlink" href="#known-issues-and-bugs" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="known-issues">
+<h2>Known issues<a class="headerlink" href="#known-issues" title="Permalink to this headline">¶</a></h2>
+<ol class="arabic simple">
+<li>The sequence of statements in the TimeSeries statement is fixed.
+You can omit statements, but not yet move them around. For now you will need to know
+the sequence for these conditional filters.
+Like with all other Evolvix code, the best way to write this at the moment is to
+use some example code that you can copy, paste and modify.</li>
+<li>Updating the &#8220;Most Recent Results&#8221; on Windows does work if Folder is open.
+If you have the &#8220;Most Recent Results&#8221; folder open and then run a simulation
+then it will not be repopulated with the most recent results.
+The scripts that move/delete/replace the files are not given the permission to do so,
+as long as a high level Windows File Explorer view is open.</li>
+<li>Unintentional very large simulations.
+If you specify a model that produces unbounded amounts of some Part, then it is
+possible that the simulation will take a very long amount of time and produces a very
+large file.
+This can happen, if you change a parameter in your model so that your model becomes
+a model with this behavior.
+While a proper solution for this is in the works (allow you to limit CPU-time etc),
+we have integrated in this release
+a maximal amount limit of 1e+20 for all Amounts in the deterministic Simulator (IDAS).</li>
+<li>When simulations occur &lt;1 second apart, data is overwritten
+Reason: the script that manages all files and moves them into the archive uses
+a timestamp with a 1 sec resolution.
+A more systematic solution is in the works.</li>
+<li>Actions with a very large stoichiometry and large Part amounts break the simulation.
+Reason: the equation used to compute the instantaneous rates / propensities for such functions
+produces numbers that are too big for the current double precision floating point numbers.
+This is a hard problem to fix and we are looking into solutions.
+In the mean time, consider breaking down the processes that are modeled by such large
+stoichiometries into several processes with smaller stoichiometries.
+Maybe you can package many of the small parts into a &#8220;chunk&#8221; that bundles many of them
+together and scales this throughout the simulation appropriately.
+Maybe you can (slowly!) build up these parts as more elementary parts appear and
+thus avoid the need to have any action with a huge stoichiometry at any point in time.</li>
+</ol>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">Known issues and bugs</a><ul>
+<li><a class="reference internal" href="#known-issues">Known issues</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="../start-here/how-to-get-started-with-evolvix.html"
+                        title="previous chapter">How to get started with Evolvix</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="resolved-issues.html"
+                        title="next chapter">Issues resolved in this release of Evolvix</a></p>
+  <h3>This Page</h3>
+  <ul class="this-page-menu">
+    <li><a href="../_sources/state-of-code/known-issues.txt"
+           rel="nofollow">Show Source</a></li>
+  </ul>
+<div id="searchbox" style="display: none">
+  <h3>Quick search</h3>
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="resolved-issues.html" title="Issues resolved in this release of Evolvix"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
+             >previous</a> |</li>
+        <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+        &copy; Copyright 2013, Jacob Goldfinger &amp; Laurence Loewe.
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2b3.
+    </div>
+  </body>
+</html>

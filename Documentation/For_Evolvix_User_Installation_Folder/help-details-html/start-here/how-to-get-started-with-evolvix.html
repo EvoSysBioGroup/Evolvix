@@ -1,0 +1,308 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>How to get started with Evolvix &mdash; Evolvix Tutorial 0.1 documentation</title>
+    
+    <link rel="stylesheet" href="../_static/default.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../',
+        VERSION:     '0.1',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="../_static/jquery.js"></script>
+    <script type="text/javascript" src="../_static/underscore.js"></script>
+    <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <link rel="top" title="Evolvix Tutorial 0.1 documentation" href="../index.html" />
+    <link rel="next" title="Known issues and bugs" href="../state-of-code/known-issues.html" />
+    <link rel="prev" title="Operating System specific notes on Evolvix" href="operation-system-specific-notes.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../state-of-code/known-issues.html" title="Known issues and bugs"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="operation-system-specific-notes.html" title="Operating System specific notes on Evolvix"
+             accesskey="P">previous</a> |</li>
+        <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="how-to-get-started-with-evolvix">
+<h1>How to get started with Evolvix<a class="headerlink" href="#how-to-get-started-with-evolvix" title="Permalink to this headline">¶</a></h1>
+<p>This document will cover:</p>
+<ul class="simple">
+<li>Installing Evolvix</li>
+<li>Running Evolvix</li>
+<li>Navigating Evolvix Results</li>
+</ul>
+<div class="section" id="installing-evolvix">
+<h2>Installing Evolvix<a class="headerlink" href="#installing-evolvix" title="Permalink to this headline">¶</a></h2>
+<p>Installing Evolvix is really easy!
+All we need to do is download the Evolvix.zip package.
+Unzipping the package will create a directory named <strong>Evolvix</strong>,
+which contains everything needed for Evolvix.
+Evolvix does not  access  anything outside of this folder,
+so we put here all the Quest files you want Evolvix to access.</p>
+</div>
+<div class="section" id="running-evolvix">
+<h2>Running Evolvix<a class="headerlink" href="#running-evolvix" title="Permalink to this headline">¶</a></h2>
+<p>To run Evolvix, we need to execute the following steps, which are explained below:</p>
+<ol class="arabic simple">
+<li>Open a command line interface (CLI)</li>
+<li>Change the working directory to <strong>Evolvix home folder</strong></li>
+<li>Shortcut to <strong>Evolvix home folder</strong></li>
+<li>Check for a Quest file</li>
+<li>Run Evolvix</li>
+</ol>
+<div class="section" id="open-a-command-line-interface-cli">
+<h3>1. Open a command line interface (CLI)<a class="headerlink" href="#open-a-command-line-interface-cli" title="Permalink to this headline">¶</a></h3>
+<p>The first step is to open a CLI application on your computer.
+These are called by different names depending on the operating system you are using:
+&#8220;Terminal&#8221; on OS X, &#8220;shell&#8221; on linux, and &#8220;command prompt&#8221; on Windows.
+Regardless of the name, they all do the same thing.
+A CLI allows for text-based communication between the user and the computer.</p>
+<ul class="simple">
+<li>On Mac OS X, the application <em>Terminal</em> is included in the Applications/Utilities folder.</li>
+<li>On Windows, the command prompt can be opened by typing <em>cmd</em>
+into the Start Menu search box and pressing enter.
+You can also open it from Start Menu-&gt;Accessories-&gt;Command Prompt.</li>
+<li>On a Unix like OS, there are many shells,
+and we will assume if you are using Unix that you know how to access the CLI or open your
+favorite shell.  (If not, google it)</li>
+</ul>
+</div>
+<div class="section" id="change-the-working-directory-to-evolvix-home-folder">
+<h3>2. Change the working directory to <strong>Evolvix home folder</strong><a class="headerlink" href="#change-the-working-directory-to-evolvix-home-folder" title="Permalink to this headline">¶</a></h3>
+<p>After opening a CLI, we need to  make sure we&#8217;re working within the <strong>Evolvix home folder</strong>.
+This directory was created when we installed Evolvix and contains everything needed for
+Evolvix to run inside.
+It is very important and is referred to throughout the documentation by names such as
+* <strong>Evolvix home folder</strong>
+* <strong>Evolvix directory</strong>
+* <strong>Evolvix home directory</strong>
+* <strong>Evolvix home</strong>
+* <strong>Evolvix folder</strong>
+* <strong>Evolvix main folder</strong>
+* <strong>Evolvix main directory</strong></p>
+<p>To change to this directory,
+we type a &#8216;change of directory&#8217; command into the terminal:</p>
+<p>MacOSX and Unix:</p>
+<div class="highlight-python"><pre>cd {file path}/Evolvix</pre>
+</div>
+<p>Windows:</p>
+<div class="highlight-python"><pre>cd {file path}\Evolvix</pre>
+</div>
+<p>Where <cite>cd</cite> is the &#8220;change of directory command&#8221; and <cite>{file path}</cite>
+is the file path of your <strong>Evolvix home folder</strong>.
+Depending on where you installed Evolvix, this path can be pretty long.</p>
+<ul class="simple">
+<li><em>OS X Hint</em> A useful shortcut is to drag the <strong>Evolvix home folder</strong> directly
+into the terminal window after typing &#8220;cd &#8221;.
+Make sure to type the &#8216;space&#8217; after cd.
+In <em>Terminal</em>, this will fill in the file path for you.</li>
+<li><em>Windows hint</em> You can right-click the <strong>Evolvix home folder</strong> that
+you unzipped and select properties.
+The Location identifies the file path to the <strong>Evolvix home folder</strong></li>
+</ul>
+</div>
+<div class="section" id="shortcut-to-evolvix-home-folder">
+<h3>3. Shortcut to <strong>Evolvix home folder</strong><a class="headerlink" href="#shortcut-to-evolvix-home-folder" title="Permalink to this headline">¶</a></h3>
+<p>If you find yourself traveling to the <strong>Evolvix home folder</strong> a lot, you may appreciate
+the following shortcuts:</p>
+<p>MacOSX:</p>
+<p>The program &#8220;Go2Shell&#8221; can be installed on your Mac and then a link to it can be added to
+the tool-bar that you see in all Finder windows. Download it for free from:
+<a class="reference external" href="https://itunes.apple.com/us/app/go2shell/id445770608">https://itunes.apple.com/us/app/go2shell/id445770608</a></p>
+<p>Windows:</p>
+<p>As described by <a class="reference external" href="http://www.howtogeek.com/howto/windows-vista/stupid-geek-tricks-open-a-command-prompt-from-the-desktop-right-click-menu/">http://www.howtogeek.com/howto/windows-vista/stupid-geek-tricks-open-a-command-prompt-from-the-desktop-right-click-menu/</a>
+the following steps are quick on Windows:</p>
+<div class="highlight-python"><pre>1. Using the Windows GUI, go to the **Evolvix home folder**
+   with the Evolvix binary file and have it as an open window.
+
+2. With the **Evolvix home folder** window in the foreground:
+   Press shift and bring up the context menu on your mouse.
+
+3. Select the entry saying "Open Command Window Here".
+
+4. This will open a command line window which has already changed to the right folder.</pre>
+</div>
+</div>
+<div class="section" id="check-for-a-quest-file">
+<h3>4.  Check for a Quest File<a class="headerlink" href="#check-for-a-quest-file" title="Permalink to this headline">¶</a></h3>
+<p>For Evolvix to run, we need to have a Quest file in the working directory.
+This means that we need a Quest in the <strong>Evolvix home folder</strong> that we just cd&#8217;d into.
+If you just installed Evolvix, there should be a default Quest file
+named <strong>Default_Quest.Evolvix.txt</strong> already there.
+If we want to run a different Quest file, we need to drag or copy it
+into the <strong>Evolvix home folder</strong>.</p>
+</div>
+<div class="section" id="run-evolvix">
+<h3>5. Run Evolvix<a class="headerlink" href="#run-evolvix" title="Permalink to this headline">¶</a></h3>
+<p>The CLI is working in the <strong>Evolvix home folder</strong> and we have a Quest file:
+now we&#8217;re ready to run Evolvix! To simulate the model in the default
+Quest file, we simply type:</p>
+<p>OS X and Unix variants:</p>
+<div class="highlight-python"><pre>./Evolvix</pre>
+</div>
+<p>Windows:</p>
+<div class="highlight-python"><div class="highlight"><pre><span class="n">Evolvix</span>
+</pre></div>
+</div>
+<p>Typing the command above runs <strong>Default_Quest.Evolvix.txt</strong> within the <strong>Evolvix home folder</strong>.
+If we want to run a different Quest within the <strong>Evolvix home folder</strong>, we use the
+following command:</p>
+<div class="highlight-python"><pre>./Evolvix YourQuestFileName.txt</pre>
+</div>
+<p>Windows:</p>
+<div class="highlight-python"><pre>Evolvix  YourQuestFileName.txt</pre>
+</div>
+<p>Where <cite>YourQuestFileName.txt</cite> is the Quest file that we added to the <strong>Evolvix home folder</strong>.</p>
+</div>
+</div>
+<div class="section" id="navigating-evolvix">
+<h2>Navigating Evolvix<a class="headerlink" href="#navigating-evolvix" title="Permalink to this headline">¶</a></h2>
+<p>Running a Quest will automatically produce and open the file <strong>TS_Overview</strong>,
+which contains the following (TS stands for TimeSeries):</p>
+<ul class="simple">
+<li>A TimeSeries with every Part together</li>
+<li>A TimeSeries for each Part individually</li>
+</ul>
+<p>But this is just the overview of the results. The actual results are stored in the
+<strong>Results</strong> directory, which has three subdirectories:</p>
+<ul class="simple">
+<li>Most_Recent</li>
+<li>Temporary</li>
+<li>Saved</li>
+</ul>
+<div class="section" id="most-recent">
+<h3>1. Most_Recent<a class="headerlink" href="#most-recent" title="Permalink to this headline">¶</a></h3>
+<p>The <strong>Most_Recent</strong> directory contains all of the results of the most recent Quest run.
+The <strong>PDFs</strong> subdirectory contains the <strong>TS_Overview</strong> as well as all plots of individual
+TimeSeries that were defined within the Quest. The <strong>Quest</strong> subdirectory contains
+a copy of the Quest file. The <strong>Raw_Time_Series</strong> subdirectory contains .txt files
+of each of the defined TimeSeries. These .txt files are used to create the defined
+TimeSeries plots.</p>
+</div>
+<div class="section" id="temporary">
+<h3>2. Temporary<a class="headerlink" href="#temporary" title="Permalink to this headline">¶</a></h3>
+<p>The <strong>Temporary</strong> directory contains a separate subdirectory for all Quest runs.
+Like <strong>Most_Recent</strong>, each of these subdirectories contain <strong>PDFs</strong>, <strong>Quest</strong>,
+and <strong>Raw_Time_Series</strong> folders. Each subdirectory has a timestamp in
+its name to indicate when the Quest ran that created this directory.</p>
+</div>
+<div class="section" id="saved-and-deleted-quests">
+<h3>3. Saved and deleted Quests<a class="headerlink" href="#saved-and-deleted-quests" title="Permalink to this headline">¶</a></h3>
+<p>Move any Quest folders that you want to keep to the folder &#8220;Saved&#8221; or some equivalent
+of your choice.</p>
+<p>This makes it very easy to throw away many uninteresting Quests: just select
+them all in the Temporary directory and delete them. Nothing else is needed
+if you made sure that all important Quests have been moved to your &#8220;Saved&#8221; folder before.</p>
+<p>When using a git repository, results within the <strong>Temporary</strong> directory
+will not be included in any commits. Thus, we have the <strong>Saved</strong> directory.
+Files within the <strong>Saved</strong> directory will be included in git repository commits.
+However, the user must manually drag desired results from the <strong>Temporary</strong> directory
+to the <strong>Saved</strong> directory. Running Evolvix will never produce results in <strong>Saved</strong>.</p>
+</div>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">How to get started with Evolvix</a><ul>
+<li><a class="reference internal" href="#installing-evolvix">Installing Evolvix</a></li>
+<li><a class="reference internal" href="#running-evolvix">Running Evolvix</a><ul>
+<li><a class="reference internal" href="#open-a-command-line-interface-cli">1. Open a command line interface (CLI)</a></li>
+<li><a class="reference internal" href="#change-the-working-directory-to-evolvix-home-folder">2. Change the working directory to <strong>Evolvix home folder</strong></a></li>
+<li><a class="reference internal" href="#shortcut-to-evolvix-home-folder">3. Shortcut to <strong>Evolvix home folder</strong></a></li>
+<li><a class="reference internal" href="#check-for-a-quest-file">4.  Check for a Quest File</a></li>
+<li><a class="reference internal" href="#run-evolvix">5. Run Evolvix</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#navigating-evolvix">Navigating Evolvix</a><ul>
+<li><a class="reference internal" href="#most-recent">1. Most_Recent</a></li>
+<li><a class="reference internal" href="#temporary">2. Temporary</a></li>
+<li><a class="reference internal" href="#saved-and-deleted-quests">3. Saved and deleted Quests</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="operation-system-specific-notes.html"
+                        title="previous chapter">Operating System specific notes on Evolvix</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="../state-of-code/known-issues.html"
+                        title="next chapter">Known issues and bugs</a></p>
+  <h3>This Page</h3>
+  <ul class="this-page-menu">
+    <li><a href="../_sources/start-here/how-to-get-started-with-evolvix.txt"
+           rel="nofollow">Show Source</a></li>
+  </ul>
+<div id="searchbox" style="display: none">
+  <h3>Quick search</h3>
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../state-of-code/known-issues.html" title="Known issues and bugs"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="operation-system-specific-notes.html" title="Operating System specific notes on Evolvix"
+             >previous</a> |</li>
+        <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+        &copy; Copyright 2013, Jacob Goldfinger &amp; Laurence Loewe.
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2b3.
+    </div>
+  </body>
+</html>
