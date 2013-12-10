@@ -2,7 +2,10 @@
 Hello and welcome to Evolvix
 ******************************************************************************************
 
-For the impatient:
+
+
+Quick-start for the impatient
+------------------------------------------------------------------------------------------
 
 A quick quide on basic use of Evolvix is in section 
 `How to get started with Evolvix <how-to-get-started-with-evolvix.html>`_.

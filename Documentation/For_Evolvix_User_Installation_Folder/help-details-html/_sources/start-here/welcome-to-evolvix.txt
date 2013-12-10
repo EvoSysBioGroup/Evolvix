@@ -2,9 +2,13 @@
 Hello and welcome to Evolvix
 ******************************************************************************************
 
-For the impatient:
 
-A quick quide on basic use of Evolvix is in section "How to get started with Evolvix".
+
+Quick-start for the impatient
+------------------------------------------------------------------------------------------
+
+A quick quide on basic use of Evolvix is in section 
+`How to get started with Evolvix <how-to-get-started-with-evolvix.html>`_.
 
 In a new Evolvix installation the file "Default_Quest.Evolvix.txt" should be in the
 main Evolvix folder. It contains a simple demo simulation. 
@@ -19,8 +23,12 @@ and call the statistical programming language R (if installed) to plot the resul
 
 Important note for Windows Users
 
-`Currently Evolvix does not run on Windows 7 without VisualStudio installed`_. 
+`Windows 7: Must have VisualStudio installed or else it will not run <operation-system-specific-notes.html>`_. 
 More details in that section.
+
+From time to time updates and new tutorials will be published at
+
+    http://evolvix.org/tutorial
 
 
 How to use the online help 
@@ -46,6 +54,7 @@ we don't use a lot.
 
 However, that is not a real problem, as we all usually have a computer with a browser 
 around when coding. In principle we can:  
+
     * easily look up documentation that is readily available and 
     * copy and paste example code from there, as 
     * adjusting example code is very easy after all.
@@ -62,6 +71,7 @@ you can enter any term and start a local search of all documentation files direc
 
 After packaging this release of Evolvix, 
 additional information may have become available on http://evolvix.org 
+
   * more example models
   * hot updates on quirks or known bugs of this release, while it is maintained
   * new general tricks on how one can use Evolvix in general

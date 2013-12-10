@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
-    <title>Issues resolved in this release of Evolvix &mdash; Evolvix Tutorial 0.1 documentation</title>
+    <title>Changes in Syntax &mdash; Evolvix Tutorial 0.1 documentation</title>
     
     <link rel="stylesheet" href="../_static/default.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -24,9 +24,7 @@
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    <link rel="top" title="Evolvix Tutorial 0.1 documentation" href="../index.html" />
-    <link rel="next" title="Changes in Syntax" href="syntax-changes.html" />
-    <link rel="prev" title="Known issues and bugs" href="known-issues.html" /> 
+    <link rel="top" title="Evolvix Tutorial 0.1 documentation" href="../index.html" /> 
   </head>
   <body>
     <div class="related">
@@ -35,12 +33,6 @@
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="syntax-changes.html" title="Changes in Syntax"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="known-issues.html" title="Known issues and bugs"
-             accesskey="P">previous</a> |</li>
         <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
       </ul>
     </div>  
@@ -50,24 +42,17 @@
         <div class="bodywrapper">
           <div class="body">
             
-  <div class="section" id="issues-resolved-in-this-release-of-evolvix">
-<h1>Issues resolved in this release of Evolvix<a class="headerlink" href="#issues-resolved-in-this-release-of-evolvix" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="issues-resolved-in-this-release">
-<h2>Issues resolved in this release<a class="headerlink" href="#issues-resolved-in-this-release" title="Permalink to this headline">¶</a></h2>
-<ol class="arabic simple">
-<li>Resolved: TimeSeries can now use the  &#8220;Ignore above...&#8221; or &#8220;Ignore below...&#8221; syntax.
-Problem: The TimeSeries &#8220;Ignore&#8221; clause can lead to early stops.
-At the moment you cannot yet use the &#8220;Ignore above...&#8221; or &#8220;Ignore below...&#8221; clauses in
-the TimeSeries statement with the deterministic simulator. This combination will lead
-to an early stop of the whole simulation, whenever any of the parts actually would be
-crossing that boundary.
-Internally, this is caused by a function analyzing
-roots that is not yet implemented properly.</li>
-<li>Resolved: The parser for TimeSeries can now handle comments inside of the TimeSeries syntax.
-Problem: Do not use comments of any type inside of the TimeSeries statement.
-A known deficiency in the parser will handle some of these comments in the wrong way.
-Thus, no convenient commenting out of single lines of the TimeSeries statement.</li>
-</ol>
+  <div class="section" id="changes-in-syntax">
+<h1>Changes in Syntax<a class="headerlink" href="#changes-in-syntax" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="timeseries">
+<h2>TimeSeries<a class="headerlink" href="#timeseries" title="Permalink to this headline">¶</a></h2>
+<p>Consolidation: Only use &#8220;Report&#8221; in TimeSeries</p>
+<p>Before Release 0.1.6 of Evolvix, TimeSeries had a mix of &#8220;Report&#8221; and &#8220;Record&#8221; key-words
+in the TimeSeries syntax. If you run old Evolvix code (before release 0.1.6)
+and you get syntax errors in TimeSeries make sure you change:</p>
+<blockquote>
+<div>&#8220;Record&#8221; ==&gt; &#8220;Report&#8221;</div></blockquote>
+<p>The new syntax is easier to remember (more consistent).</p>
 </div>
 </div>
 
@@ -79,21 +64,15 @@ Thus, no convenient commenting out of single lines of the TimeSeries statement.<
         <div class="sphinxsidebarwrapper">
   <h3><a href="../index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">Issues resolved in this release of Evolvix</a><ul>
-<li><a class="reference internal" href="#issues-resolved-in-this-release">Issues resolved in this release</a></li>
+<li><a class="reference internal" href="#">Changes in Syntax</a><ul>
+<li><a class="reference internal" href="#timeseries">TimeSeries</a></li>
 </ul>
 </li>
 </ul>
 
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="known-issues.html"
-                        title="previous chapter">Known issues and bugs</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="syntax-changes.html"
-                        title="next chapter">Changes in Syntax</a></p>
   <h3>This Page</h3>
   <ul class="this-page-menu">
-    <li><a href="../_sources/state-of-code/resolved-issues.txt"
+    <li><a href="../_sources/release-notes/syntax-changes.txt"
            rel="nofollow">Show Source</a></li>
   </ul>
 <div id="searchbox" style="display: none">
@@ -119,12 +98,6 @@ Thus, no convenient commenting out of single lines of the TimeSeries statement.<
         <li class="right" style="margin-right: 10px">
           <a href="../genindex.html" title="General Index"
              >index</a></li>
-        <li class="right" >
-          <a href="syntax-changes.html" title="Changes in Syntax"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="known-issues.html" title="Known issues and bugs"
-             >previous</a> |</li>
         <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
       </ul>
     </div>

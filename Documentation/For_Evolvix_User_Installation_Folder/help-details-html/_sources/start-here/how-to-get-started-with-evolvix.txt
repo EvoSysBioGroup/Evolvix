@@ -101,7 +101,8 @@ MacOSX:
 
 The program "Go2Shell" can be installed on your Mac and then a link to it can be added to 
 the tool-bar that you see in all Finder windows. Download it for free from:
-https://itunes.apple.com/us/app/go2shell/id445770608
+
+    https://itunes.apple.com/us/app/go2shell/id445770608
 
 
 
