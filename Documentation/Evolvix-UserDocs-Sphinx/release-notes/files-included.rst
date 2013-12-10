@@ -7,7 +7,7 @@ Description of Files and Folders
 ------------------------------------------------------------------------------------------ 
 
 When downloaded, the Evolvix installation package is a zipped copy  
-of the standard **Evolvix home folder** for the selected operating system and release,
+of the standard **Evolvix Home Folder** for the selected operating system and release,
 only with all Quest Results removed.
 The Evolvix Home Folder Content Table below describes all the files that should be there.
 
@@ -35,7 +35,7 @@ Evolvix Home Folder Content Table
 |                            | or ``start``(Win) commands.               |               | 
 |                            |                                           |               | 
 +----------------------------+-------------------------------------------+---------------+ 
-| help-details-html          | All documentation is in this folder:      | No,           | 
+| online-documentation-html  | All documentation is in this folder:      | No,           | 
 |                            | quickstart, tutorials, manuals,           | but it is all | 
 |                            | known bugs, examples, license info, ...   | searchable.   | 
 |                            |                                           |               | 

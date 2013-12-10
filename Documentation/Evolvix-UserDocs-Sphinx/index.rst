@@ -65,10 +65,11 @@ Release Notes
 .. toctree::
    :maxdepth: 2
    
+   start-here/operation-system-specific-notes.rst
    release-notes/known-issues.rst
    release-notes/resolved-issues.rst
    release-notes/syntax-changes.rst
-   release-notes/code-included.rst
+   release-notes/files-included.rst
 
 
 Legal  

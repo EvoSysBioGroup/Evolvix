@@ -89,14 +89,14 @@ you can always find it here:
       
   MacOSX command-line:: 
    
-          type "open help"
-          hit the "tab" key to auto-complete
+          type "open help.html"
+          (or only "open help" or less and hit the "tab" key to auto-complete)
           hit "enter" to start your default browser
 
   Windows command-line::
           
-          type "start help"
-          hit the "tab" key to auto-complete
+          type "start help.html"
+          (or only "open help" or less and hit the "tab" key to auto-complete)
           hit "enter" to start your default browser
           
 
