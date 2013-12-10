@@ -60,7 +60,7 @@ void EQ::TimeSeries_Amounts_Manager::Initialize(const Evolvix::Internal_Rep::Int
                 } else {
                 TS_Files[TSR_ID] = TS_container(new std::ofstream(Name_File(Current_TimeSeries, TS_rpar.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TimeSeries), TS_rpar.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TimeSeries), TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) + "_&_" + TS_rpar.Get_EIR__Part__Memo_ID (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part+1)))));
                     
-                    *TS_container(TS_Files[TSR_ID]).get() <<  TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part+1)) << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << std::endl;
+                    *TS_container(TS_Files[TSR_ID]).get() <<  TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part)) << "\t" << TS_rpar.Get_EIR__Part__User_Name (TS_rpar.Get_EIR__TimeSeriesAmountsManager__Observed_Part_ID(Current_TimeSeries, Observed_Part+1)) << std::endl;
                     
                     TSR_PhaseDiagrams.push_back(std::make_pair(Current_TimeSeries, std::make_pair(TSR_ID, TSR_ID+1)));
                     PD_val.push_back(0);
