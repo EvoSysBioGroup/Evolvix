@@ -15,12 +15,6 @@ FIXED_LOG_PATH=${APPLICATION_DIR}/${LOG_NAME}
 # Start a log file
 echo -e "Run_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n\n" > "${FIXED_LOG_PATH}"
 
-# To run in the project build directory
-WORKER_PATH=${APPLICATION_DIR}/../../Workers/Debug
-
-# To run in local dir
-#WORKER_PATH=${APPLICATION_DIR}/Workers
-
 echo -e "\n\n\n*****************\n" | tee -a "${FIXED_LOG_PATH}"
 
 rm -rf "Results/Most_Recent/" | tee -a "${FIXED_LOG_PATH}"
@@ -52,17 +46,30 @@ cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
 pushd Results/Most_Recent/Raw_Time_Series >> "${FIXED_LOG_PATH}"
 
 
-# Set the appropriate binary to use
+# Set the two different paths for where the worker might be, either in the build environment or as part of a distibution package
+WORKER_BUILD_PATH=${APPLICATION_DIR}/../../Workers/Debug
+WORKER_PACKAGE_PATH=${APPLICATION_DIR}/Workers
+
+# Set the appropriate worker binary to use
 if [ ${SIMULATION_TYPE} == "stochastic" ]; then
-WORKER_BIN=${WORKER_PATH}/Worker_SSA_SDM
+  WORKER_BIN=Worker_SSA_SDM
 elif [ ${SIMULATION_TYPE} == "deterministic" ]; then
-WORKER_BIN=${WORKER_PATH}/Worker_DAE_IDAS_Dense
+  WORKER_BIN=Worker_DAE_IDAS_Dense
 fi
 
+# Now detect which location the binary is in.  If no binary is found, exit the script.
+if [ -f "${WORKER_PACKAGE_PATH}/${WORKER_BIN}" ]; then
+  WORKER_FULL_PATH=${WORKER_PACKAGE_PATH}/${WORKER_BIN}
+elif [ -f "${WORKER_BUILD_PATH}/${WORKER_BIN}" ]; then
+  WORKER_FULL_PATH=${WORKER_BUILD_PATH}/${WORKER_BIN}
+else
+  echo -e "Worker binary file can not be found.  Exiting run and plot script." | tee -a "${FIXED_LOG_PATH}"
+  exit -1
+fi
 
 # Call the worker
 echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> "${FIXED_LOG_PATH}"
-"${WORKER_BIN}" ../Quest/${QUEST_EPB_FILE_NAME} | tee -a "${FIXED_LOG_PATH}"
+"${WORKER_FULL_PATH}" ../Quest/${QUEST_EPB_FILE_NAME} | tee -a "${FIXED_LOG_PATH}"
 
 # Get back to the original directory
 popd >> "${FIXED_LOG_PATH}"
