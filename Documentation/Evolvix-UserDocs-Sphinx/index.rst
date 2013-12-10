@@ -17,7 +17,7 @@ When reporting bugs, please state clearly the specific problem, include the Ques
 quote the following info that specifies which version of Evolvix is installed in this folder:
 
      | Evolvix 0.1.6   
-     | Release date 2013-12-07 
+     | Release date 2013-12-09 
     
 The Evolvix Team at the Wisconsin Institute for Discovery, University of Wisconsin-Madison.
 
@@ -47,7 +47,8 @@ Tutorial
 
 
 A simple tutorial using an assumed model of Hares and Lynx to demonstrate how to define
-a simple Evolvix model in principle. 
+a simple Evolvix model in principle. Before the next release of Evolvix, 
+more tutorials are likely to become available online at http://evolvix.org/tutorial
 
 
 .. image:: ./images/Evolvix_GettingStarted_v0r9c1-ScreenShot-Big.png
@@ -59,15 +60,15 @@ a simple Evolvix model in principle.
 
 
 
-On the state of the code
+Release Notes
 ------------------------------------------------------------------------------------------ 
 .. toctree::
    :maxdepth: 2
    
-   state-of-code/known-issues.rst
-   state-of-code/resolved-issues.rst
-   state-of-code/syntax-changes.rst
-   state-of-code/code-included.rst
+   release-notes/known-issues.rst
+   release-notes/resolved-issues.rst
+   release-notes/syntax-changes.rst
+   release-notes/code-included.rst
 
 
 Legal  

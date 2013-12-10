@@ -3,7 +3,7 @@ Operating System specific notes on Evolvix
 ****************************************************************************************** 
 
 
-Currently Evolvix does not run on Windows 7 without VisualStudio installed
+Windows 7: Must have VisualStudio installed or else it will not run
 ------------------------------------------------------------------------------------------
 
 ... unless you install Microsoft Visual Studio as available for for free (see below).
@@ -34,7 +34,7 @@ have access to Evolvix.
 
 
 
-Important notice on how to run this on Mac OSX
+MacOSX: Compatibility notice
 ------------------------------------------------------------------------------------------
 
 This version is currently available in compiled form for
