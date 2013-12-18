@@ -39,6 +39,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include <Evolvix_Headers/Workers/Worker.hpp>
+#include "Evolvix_Headers/Version.hpp"
 
 namespace E = ::Evolvix;
 
@@ -52,14 +53,25 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
         Set_Opts(argc, argv);
         
         if(Help_Opt_Used()) {
-            std::cout << "Worker [Quest_File] [options]"
+            std::stringstream Detailed_Version_String;
+            Detailed_Version_String << std::endl << "This is the Evolvix Worker version " << EVOLVIX_VERSION_DISPLAY;
+            if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
+                Detailed_Version_String << std::endl << std::endl;
+                Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
+                Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
+                Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
+            }
+
+            std::cout << Detailed_Version_String.str() << std::endl << std::endl;
+            
+            std::cout << "Usage:  Worker_Name [Quest_File] [options]"
                       << std::endl << std::endl
                       << Opts_Desc << std::endl;
             return 0;
         }
         
         /// \todo add ELOG way to communicate with user
-        std::cout << "Evolvix Worker Version 0.1.6 is starting." << std::endl;
+        std::cout << "Evolvix Worker Version " << EVOLVIX_VERSION_DISPLAY << " is starting." << std::endl;
         Load_Quest();
         Apply_Model_Changes();
         Run();

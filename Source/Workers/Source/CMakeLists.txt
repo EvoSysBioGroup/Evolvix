@@ -48,7 +48,8 @@ Set_Up_External_Project_boost()
 project(Workers)
 
 #Construct the library
-add_library(Worker_Lib STATIC 
+add_library(Worker_Lib STATIC
+    "${EVOLVIX_VERSION_FILE}" 
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker.hpp"
 	"${EVOLVIX_HEADER_DIR}/Workers/Worker_Exception.hpp"
 	"${EVOLVIX_HEADER_DIR}/Workers/Model_Change.hpp"
@@ -59,6 +60,7 @@ add_library(Worker_Lib STATIC
 add_dependencies(Worker_Lib
 	boost
 	Internal_Rep_Lib
+	EVOLVIX_VERSION_HEADER
 )
 
 target_link_libraries(Worker_Lib

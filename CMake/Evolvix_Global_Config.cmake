@@ -54,15 +54,6 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
 #  Set Evolvix specific global variables
 ##
 
-set(APPLICATION_VERSION_MAJOR   "0")     # Signifies incompatabilities between version
-set(APPLICATION_VERSION_MINOR   "0")     # Signficant changes, enough for production release, but compatability is guaranteed
-set(APPLICATION_VERSION_PATCH   "3")     # Bug fixes and minor modifications to existing features
-set(APPLICATION_VERSION_RELEASE "0")     # 0=ALPHA, 1=BETA, 2=RC1, 3=RC2, 4=final production release
-set(APPLICATION_VERSION_MERGE   "0")     # Every time an issue branch is merged into a dev- branch this should be incremented
-
-# Build the base version string
-set(APPLICATION_VERSION "${APPLICATION_VERSION_MAJOR}.${EVOLVIX_VERSION_MINOR}.${APPLICATION_VERSION_PATCH}.${APPLICATION_VERSION_RELEASE}.${APPLICATION_VERSION_MERGE}")
-
 # Set the root Evolvix project directory
 # It is the parent dir of the current file's parent dir.  I guess that means its the grandparent dir...
 set(EVOLVIX_ROOT_DIR        ${CMAKE_CURRENT_LIST_DIR}/..                CACHE INTERNAL "")
@@ -120,9 +111,9 @@ set(EVOLVIX_SOURCE_WORKERS_DIR ${EVOLVIX_SOURCE_DIR}/Workers            CACHE IN
 set(EVOLVIX_BUILD_WORKERS_DIR  ${EVOLVIX_BUILD_DIR}/Workers             CACHE INTERNAL "")
 
 # Coordinator
-set(EVOLVIX_SOURCE_COORDINATOR_DIR ${EVOLVIX_SOURCE_DIR}/Coordinator/Source	CACHE INTERNAL "")
-set(EVOLVIX_TEST_COORDINATOR_DIR   ${EVOLVIX_SOURCE_DIR}/Coordinator/Test 	CACHE INTERNAL "")
-set(EVOLVIX_BUILD_COORDINATOR_DIR  ${EVOLVIX_BUILD_DIR}/Coordinator    		CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_COORDINATOR_DIR ${EVOLVIX_SOURCE_DIR}/Coordinator/Source CACHE INTERNAL "")
+set(EVOLVIX_TEST_COORDINATOR_DIR   ${EVOLVIX_SOURCE_DIR}/Coordinator/Test   CACHE INTERNAL "")
+set(EVOLVIX_BUILD_COORDINATOR_DIR  ${EVOLVIX_BUILD_DIR}/Coordinator         CACHE INTERNAL "")
 
 # Internal Representation
 set(EVOLVIX_HEADER_QUEST_LIB_DIR   ${EVOLVIX_HEADER_INTREP_DIR}/Quest_Messages                CACHE INTERNAL "")
@@ -135,8 +126,8 @@ set(EVOLVIX_SOURCE_LOGGER_DIR ${EVOLVIX_SOURCE_DIR}/Logger           CACHE INTER
 set(EVOLVIX_BUILD_LOGGER_DIR  ${EVOLVIX_BUILD_DIR}/Logger            CACHE INTERNAL "")
 
 #Model analyzers
-set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM            CACHE INTERNAL "")
-set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD            CACHE INTERNAL "")
+set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM  CACHE INTERNAL "")
+set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD          CACHE INTERNAL "")
 
 #########
 #########
@@ -145,7 +136,7 @@ set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD          
 #
 #########
 
-# The universal dependency include dirs
+# The universal dependency include dirs (This makes calling this cmake file from a cmake script impossible...)
 include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 
 #########
@@ -155,12 +146,29 @@ include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 #
 #########
 
-set(EVOLVIX_DOXYFILE_MAIN_IN  ${EVOLVIX_SOURCE_DIR}/doxyfile.in)
-set(EVOLVIX_DOXYFILE_MAIN_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/evolvix_doxyfile)
+set(EVOLVIX_DOXYFILE_MAIN_IN  ${EVOLVIX_SOURCE_DIR}/doxyfile.in                                   CACHE INTERNAL "")
+set(EVOLVIX_DOXYFILE_MAIN_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/evolvix_doxyfile                CACHE INTERNAL "")
 
-set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN  ${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/doxyfile.in)
-set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest_message_doxyfile)
+set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN  ${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/doxyfile.in              CACHE INTERNAL "")
+set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest_message_doxyfile CACHE INTERNAL "")
 
+
+set(EVOLVIX_VERSION_HEADER_TEMPLATE ${EVOLVIX_HEADER_DIR}/Version.hpp.in  CACHE INTERNAL "")
+set(EVOLVIX_VERSION_HEADER          ${EVOLVIX_HEADER_DIR}/Version.hpp     CACHE INTERNAL "")
+
+set(EVOLVIX_VERSION_CMAKE_TEMPLATE  ${CMAKE_CURRENT_LIST_DIR}/Version.cmake.in CACHE INTERNAL "")
+set(EVOLVIX_VERSION_CMAKE           ${CMAKE_CURRENT_LIST_DIR}/Version.cmake    CACHE INTERNAL "")
+
+configure_file(
+  ${EVOLVIX_VERSION_CMAKE_TEMPLATE}
+  ${EVOLVIX_VERSION_CMAKE}
+  @ONLY
+)
+
+if(NOT EVOLVIX_VERSION_HEADER_TARGET_EXISTS)
+    add_custom_target(EVOLVIX_VERSION_HEADER COMMAND ${CMAKE_COMMAND} -P "${CMAKE_MODULE_PATH}/SetVersionInfo.cmake")
+    set(EVOLVIX_VERSION_HEADER_TARGET_EXISTS TRUE CACHE INTERNAL "")
+endif()
 
 # Example Quest files can go here
 set(EVOLVIX_EXAMPLE_QUEST_FILES
@@ -170,17 +178,19 @@ set(EVOLVIX_EXAMPLE_QUEST_FILES
     CACHE INTERNAL ""
 )
 
+
+
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
 
-	# Set warnings high so we tend towards better coding practices
-	set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} /Wall /Wp64"     CACHE INTERNAL "")
-	set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS "${CMAKE_CXX_FLAGS} /Wp64"           CACHE INTERNAL "")
+    # Set warnings high so we tend towards better coding practices
+    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} /Wall /Wp64"     CACHE INTERNAL "")
+    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS "${CMAKE_CXX_FLAGS} /Wp64"           CACHE INTERNAL "")
 
 else()
 
-	# Set warnings high so we tend towards better coding practices
-	set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -Wall -pedantic" CACHE INTERNAL "")
-	set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS  ${CMAKE_CXX_FLAGS}                  CACHE INTERNAL "")
+    # Set warnings high so we tend towards better coding practices
+    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -Wall -pedantic" CACHE INTERNAL "")
+    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS  ${CMAKE_CXX_FLAGS}                  CACHE INTERNAL "")
 
 endif()
 

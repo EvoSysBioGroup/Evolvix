@@ -55,7 +55,10 @@ include_directories (${EVOLVIX_BUILD_PARSER_DIR})
 
 ## add headers below to make CMake add headers to projects.
 # define set of sources
-set(Evolvix_Coordinator_Sources             ${EVOLVIX_SOURCE_COORDINATOR_DIR}/Main.cpp)
+set(Evolvix_Coordinator_Sources
+    ${EVOLVIX_SOURCE_COORDINATOR_DIR}/Main.cpp
+    ${EVOLVIX_VERSION_FILE}
+)
 
 set(Evolvix_Coordinator_Run_and_Plot                ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Run_and_Plot)
 set(Evolvix_Coordinator_Plotting_R_Script           ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Plot_Time_Series_Data.R)
@@ -139,7 +142,7 @@ add_executable(Coordinator
     ${temp_quest_output_file}
 )
 
-add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib Worker_SSA_SDM Worker_DAE_IDAS_Dense)
+add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib Worker_SSA_SDM Worker_DAE_IDAS_Dense EVOLVIX_VERSION_HEADER)
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (
