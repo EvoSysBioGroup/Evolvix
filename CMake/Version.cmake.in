@@ -40,12 +40,13 @@
 #////////////////////////////////////////////////////////////////////////////////
 
 
-
+#!!!! These should only be changed in Version.cmake.in
+#!!!! If you change them in Version.cmake, they will not be committed
 set(EVOLVIX_VERSION_MAJOR   "0") # Signifies incompatabilities between version
 set(EVOLVIX_VERSION_MINOR   "2") # Signficant changes, enough for production release, but compatability is guaranteed
 set(EVOLVIX_VERSION_PATCH   "0") # Bug fixes and minor modifications to existing features
-set(EVOLVIX_VERSION_RELEASE "0") # 0=ALPHA, 1=BETA, 2=RC1, 3=RC2, ... , 8=RC7, 9=final production release
-set(EVOLVIX_VERSION_MERGE   "0") # Every time an issue branch is merged into a dev- branch this should be incremented or set to "999" for a public release
+set(EVOLVIX_VERSION_RELEASE "2") # 0=DEV, 1=ALPHA, 2=BETA, 3=RC1, 4=RC2, ... , 8=RC6, 9=final production release
+set(EVOLVIX_VERSION_MERGE   "0") # Every time an issue branch is merged into a dev- branch this should be incremented or set to "999" for a public release (this value can be changed below)
 
 
 set(EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE "999") # This is the value to set EVOLVIX_VERSION_MERGE to when releasing publicly
@@ -58,11 +59,13 @@ if("${EVOLVIX_VERSION_RELEASE}" STREQUAL "9")
     set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC}")
 else()
     if ("${EVOLVIX_VERSION_RELEASE}" STREQUAL "0")
-        set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (ALPHA")
+        set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (DEV")
     elseif ("${EVOLVIX_VERSION_RELEASE}" STREQUAL "1")
+        set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (ALPHA")
+    elseif ("${EVOLVIX_VERSION_RELEASE}" STREQUAL "2")
         set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (BETA")
     else ()
-        math(EXPR rc_version ${EVOLVIX_VERSION_RELEASE}-1)
+        math(EXPR rc_version ${EVOLVIX_VERSION_RELEASE}-2)
         set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (RC${rc_version}")
     endif()
 
