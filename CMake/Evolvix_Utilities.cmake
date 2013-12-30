@@ -196,8 +196,8 @@ macro(Find_System_Installed_External_Dependencies)
 
     if(EVOLVIX_FIND_PYTHON)
         find_package(PythonInterp)
-    endif() 
-
+    endif()
+    
 endmacro()
 #/////////////////////////////////////////////////////////////////////////////
 

@@ -89,6 +89,7 @@
 #include <fstream>
 #include <string>
 
+#include "Evolvix_Headers/Version.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Parser.hpp"
 #include "boost/filesystem.hpp"
@@ -128,7 +129,7 @@ int main(int argc, char* argv[]) {
 ////
 //   Coordinator Initialization
 ////
-    std::cout << std::endl << std::endl << "Welcome to Evolvix!" << std::endl << std::endl << "Version 0.1.6 will now process your Quest file." << std::endl << std::endl << std::endl ;
+    std::cout << std::endl << std::endl << "Welcome to Evolvix!" << std::endl << std::endl << "Version " << EVOLVIX_VERSION_DISPLAY << " will now process your Quest file." << std::endl << std::endl << std::endl ;
     
 ////
 //   Determine which file to parse from command line (or use default), and verify it's existence.
