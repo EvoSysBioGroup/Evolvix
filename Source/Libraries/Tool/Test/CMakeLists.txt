@@ -43,7 +43,6 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_gmock()
-Set_Up_External_Project_gtest()
 Set_Up_External_Project_boost()
 
 file(GLOB Tool_Tests_CPP_Files

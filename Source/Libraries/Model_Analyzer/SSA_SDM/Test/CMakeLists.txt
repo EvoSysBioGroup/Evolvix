@@ -43,8 +43,6 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_gmock()
-Set_Up_External_Project_gtest()
-
 
 file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
