@@ -56,8 +56,8 @@
 #include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 
-#include <IDAS/idas.h>             /* prototypes for IDASfcts. and consts. */
-#include <IDAS/IDAS_dense.h>       /* prototype for IDADense */
+#include <idas/idas.h>             /* prototypes for IDASfcts. and consts. */
+#include <idas/idas_dense.h>       /* prototype for IDADense */
 
 #include <nvector/nvector_serial.h>  /* serial N_Vector types, functions, and macros */
 #include <sundials/sundials_dense.h> /* definitions DlsMat and DENSE_ELEM */

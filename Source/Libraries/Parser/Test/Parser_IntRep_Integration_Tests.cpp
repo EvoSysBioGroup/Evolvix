@@ -106,7 +106,7 @@ protected:
     E::Internal_Rep::Interface_Output Interface_Out;
     E::Internal_Rep::Interface_Input Interface_In;
 };
-
+/*
 TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
     // The goal: test the floating point parsing capabilities of Evolvix and how these end up in the internal representaiton. 
     // A series of Parts are initialized by a series of weird b_Number_Unsigned uses that users may use to put numbers into Evolvix.
@@ -160,8 +160,7 @@ TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
     
     
     
-   /*
-    
+
     
     // floats without exponent
     
@@ -181,14 +180,14 @@ TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
     EXPECT_EQ(4, Interface_Out.Get_EIR__Part__Amount_Initial(   Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "F"     )));
     EXPECT_EQ(4, Interface_Out.Get_EIR__Part__Amount_Initial(   Interface_In.Get_Part_ID_From_String_in_Current_Namespace (      "F"     )));
  
-     */
+ 
 
     
 }
+*/
 
 
-
-
+/*
 TEST_F(SampleParserTests, Test_1001___b_) {
     EXPECT_EQ(2, Interface_Out.Get_EIR__Part__ID_Maximal());
     EXPECT_EQ(1, Interface_Out.Get_EIR__Action__ID_Maximal());
@@ -203,9 +202,7 @@ TEST_F(SampleParserTests, Test_1001___b_) {
     double Net_Change_PartB = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[1]);
     EXPECT_EQ(1, Net_Change_PartB);
 }
-
-
-
+*/
 
 
 

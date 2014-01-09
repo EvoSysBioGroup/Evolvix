@@ -48,11 +48,11 @@ add_executable(Logger_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Logger_Tests.cpp")
 
 add_dependencies(Logger_Tests gmock)
 
-add_test(Logger_Tests Logger_Tests)
+add_test(Logger_Tests Logger_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_LOGGER_DIR}/Test")
 
 target_link_libraries(Logger_Tests
-                        Logger_Lib
-                        ${GMOCK_LIB}
-                        ${GMOCK_MAIN_LIB}
-                        ${GTEST_LIB}
+                      Logger_Lib
+                      ${GMOCK_LIB}
+                      ${GMOCK_MAIN_LIB}
+                      ${GTEST_LIB}
 )

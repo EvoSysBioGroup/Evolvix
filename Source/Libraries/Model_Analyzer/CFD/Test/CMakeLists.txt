@@ -57,9 +57,10 @@ target_link_libraries(CFD_Tests
                       "${GMOCK_LIB}"
                       "${GMOCK_MAIN_LIB}"
                       "${GTEST_LIB}"
+                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 
-add_test(CFD_Tests CFD_Tests)
+add_test(CFD_Tests CFD_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_CFD_DIR}/Test")
 
 add_custom_command(
         TARGET CFD_Tests

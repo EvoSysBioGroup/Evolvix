@@ -45,11 +45,6 @@ cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
 #change directory so the Evolvix time series data output goes into the right spot
 pushd Results/Most_Recent/Raw_Time_Series >> "${FIXED_LOG_PATH}"
 
-
-# Set the two different paths for where the worker might be, either in the build environment or as part of a distibution package
-WORKER_BUILD_PATH=${APPLICATION_DIR}/../../Workers/Debug
-WORKER_PACKAGE_PATH=${APPLICATION_DIR}/Workers
-
 # Set the appropriate worker binary to use
 if [ ${SIMULATION_TYPE} == "stochastic" ]; then
   WORKER_BIN=Worker_SSA_SDM
@@ -57,15 +52,24 @@ elif [ ${SIMULATION_TYPE} == "deterministic" ]; then
   WORKER_BIN=Worker_DAE_IDAS_Dense
 fi
 
-# Now detect which location the binary is in.  If no binary is found, exit the script.
-if [ -f "${WORKER_PACKAGE_PATH}/${WORKER_BIN}" ]; then
-  WORKER_FULL_PATH=${WORKER_PACKAGE_PATH}/${WORKER_BIN}
-elif [ -f "${WORKER_BUILD_PATH}/${WORKER_BIN}" ]; then
-  WORKER_FULL_PATH=${WORKER_BUILD_PATH}/${WORKER_BIN}
-else
+#go up the directory tree until we either leave the Evolvix directory or the Worker is found
+pushd $(pwd) >> "${FIXED_LOG_PATH}"
+Possbile_Path=""
+while [[ $(grep "Evolvix" <<< "$(pwd)") ]]; do
+    Possible_Path=$(find . -name $WORKER_BIN)
+    if [[ $Possible_Path ]]; then
+        break
+    fi    
+    cd .. 
+done
+
+if [[ "$Possible_Path" == "" ]]; then
   echo -e "Worker binary file can not be found.  Exiting run and plot script." | tee -a "${FIXED_LOG_PATH}"
-  exit -1
+  exit 1
 fi
+
+WORKER_FULL_PATH=$(pwd)$(sed 's/.//' <<< "$Possible_Path")
+popd >> "${FIXED_LOG_PATH}"
 
 # Call the worker
 echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> "${FIXED_LOG_PATH}"
@@ -74,26 +78,21 @@ echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> "${FIXED_LOG_PATH}"
 # Get back to the original directory
 popd >> "${FIXED_LOG_PATH}"
 
-
-
 # copy the Quest.Plot.Configuration.R script
 cp -r "Quest.Plot.Configuration.R" "Results/Most_Recent/Quest/"  | tee -a "${FIXED_LOG_PATH}"
 echo "Copied Quest.Plot.Configuration.R for documenting the latest Quest. "  >> "${FIXED_LOG_PATH}"
 
-
 #run the R script to generate the PDFs
 echo -e "Plotting data produced by the worker\n" | tee -a "${FIXED_LOG_PATH}"
-Rscript "${APPLICATION_DIR}/scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/Quest/Quest.Plot.Configuration.R ./Results/Most_Recent/PDFs DATE_AND_TIME >> "${FIXED_LOG_PATH}"
+Rscript "${APPLICATION_DIR}/Scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/Quest/Quest.Plot.Configuration.R ./Results/Most_Recent/PDFs DATE_AND_TIME >> "${FIXED_LOG_PATH}"
 echo -e "Plotting complete\n" | tee -a "${FIXED_LOG_PATH}"
 
 #make the archive folder
 mkdir -p "Results/Temporary"  >> "${FIXED_LOG_PATH}"
 
-
 #create a copy the most recently generated data and place it in the Evolvix directory
 cp -r "Results/Most_Recent" "Results/Temporary/" | tee -a "${FIXED_LOG_PATH}"
 mv "Results/Temporary/Most_Recent" "Results/Temporary/eData_${DATE_AND_TIME}" | tee -a "${FIXED_LOG_PATH}"
-
 
 echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Temporary/eData_${DATE_AND_TIME}\n\n\n" | tee -a "${FIXED_LOG_PATH}"
 
@@ -106,9 +105,16 @@ echo -e "*****************\n\nA copy of the new PDFs and raw time series data is
 # open -a "Adobe Reader" "Results/Most_Recent/PDFs/TS_Overview.pdf" Problem: Reader V11 does not open pdf 2 if pdf 1 is still open...
 # 
 # On MacOSX it is not necessary to specify the program, just use "open ..."
-# 
-open  "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a "${FIXED_LOG_PATH}"
-
+#
+if [[ $(uname) == "Linux" ]]; then
+    open_pdf_cmd="xdg-open"
+elif [[ $(uname) == "Darwin" ]]; then
+    open_pdf_cmd="open"
+else
+    echo -e "Fatal error: Could not detect the OS.\n"
+    exit 1
+fi
+$open_pdf_cmd "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a "${FIXED_LOG_PATH}"
 
 
 # only at the very end and without leaving a trace in the files:

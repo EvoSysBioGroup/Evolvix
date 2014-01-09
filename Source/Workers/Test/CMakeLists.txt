@@ -33,6 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include("${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake")
     include(Evolvix_External_Dependencies)
@@ -51,7 +52,9 @@ set(Common_Worker_Test_Libs
     ${GMOCK_LIB}
     ${GTEST_MAIN_LIB}
     ${GTEST_LIB}
+    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
+
 
 #######################
 ##
@@ -74,10 +77,11 @@ add_dependencies(Worker_Tests
 target_link_libraries(Worker_Tests
 	${Common_Worker_Test_Libs}
 	Worker_Lib
+    ${BOOST_REGEX_LIB}
 )
 
-add_test(Worker_Tests
-	Worker_Tests
+add_test(Worker_Tests Worker_Tests
+    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
 )
 
 #copy the example Quests to the test directory
@@ -89,6 +93,7 @@ add_custom_command(
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
 )
+
 
 #######################
 ##
@@ -106,6 +111,7 @@ add_dependencies(Worker_Mock
 target_link_libraries(Worker_Mock Worker_Lib)
 
 set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
+
 
 #######################
 ##
@@ -132,74 +138,10 @@ target_link_libraries(Worker_SSA_SDM_Tests
 	SSA_SDM_Lib
 )
 
-add_test(Worker_SSA_SDM_Tests
-	Worker_SSA_SDM_Tests
+add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
+    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
 )
 
-# #######################
-# ##
-# #  CFD
-# ##
-# 
-# project(Worker_CFD_Tests) 
-# 
-# add_executable(Worker_CFD_Tests
-# 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
-# )
-# 
-# add_dependencies(Worker_CFD_Tests
-# 	Worker_Lib
-# 	Worker_Tests
-# 	Worker_CFD
-# 	CFD_Lib
-# 	gmock
-# 	gtest
-# 	boost
-# )
-# 
-# target_link_libraries(Worker_CFD_Tests
-# 	${Common_Worker_Test_Libs}
-# 	CFD_Lib
-# )
-# 
-# #CMAKE_CFG_INTDIR doesn't expand when it is in add_test, so it needs to be set like this
-# set(CFD_Test_Working_Dir "${EVOLVIX_BUILD_WORKERS_DIR}/Test/Debug")
-# message(WARNING "Worker_CFD_Tests fails in anything other than debug mode.")
-# 
-# add_test(NAME Worker_CFD_Tests
-#     WORKING_DIRECTORY "${CFD_Test_Working_Dir}"
-# 	COMMAND Worker_CFD_Tests
-# )
-# 
-# #copy Worker_CFD to the test directory
-# add_custom_command(
-#         TARGET Worker_CFD_Tests
-#         POST_BUILD
-# 
-#         COMMAND ${CMAKE_COMMAND} -E copy
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/${CMAKE_CFG_INTDIR}/Worker_CFD"
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Worker_CFD"
-# )
-# 
-# #move Info_For_CFD.txt next to the Worker_CFD executable
-# add_custom_command(
-#         TARGET Worker_CFD_Tests
-#         POST_BUILD
-# 
-#         COMMAND ${CMAKE_COMMAND} -E copy
-#             "${CMAKE_CURRENT_SOURCE_DIR}/Info_For_CFD.txt"
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Info_For_CFD.txt"
-# )
-# 
-# #move Data.txt next to the Worker_CFD executable
-# add_custom_command(
-#         TARGET Worker_CFD_Tests
-#         POST_BUILD
-# 
-#         COMMAND ${CMAKE_COMMAND} -E copy
-#             "${CMAKE_CURRENT_SOURCE_DIR}/Data.txt"
-#             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Data.txt"
-# )
 
 #######################
 ##
@@ -226,13 +168,8 @@ target_link_libraries(Worker_CFD_Tests
 	CFD_Lib
 )
 
-#CMAKE_CFG_INTDIR doesn't expand when it is in add_test, so it needs to be set like this
-set(CFD_Test_Working_Dir "${EVOLVIX_BUILD_WORKERS_DIR}/Test/Debug")
-message(WARNING "Worker_CFD_Tests fails in anything other than debug mode.")
-
-add_test(NAME Worker_CFD_Tests
-    WORKING_DIRECTORY "${CFD_Test_Working_Dir}"
-	COMMAND Worker_CFD_Tests
+add_test(Worker_CFD_Tests Worker_CFD_Tests
+     WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
 )
 
 #copy Worker_CFD to the test directory
@@ -277,7 +214,6 @@ add_custom_command(
 
 
 
-
 #######################
 ##
 #  DAE_IDAS
@@ -303,6 +239,6 @@ target_link_libraries(Worker_DAE_IDAS_Tests
     DAE_IDAS_Dense_Lib
 )
 
-add_test(Worker_DAE_IDAS_Tests
-	Worker_DAE_IDAS_Tests
+add_test(Worker_DAE_IDAS_Tests Worker_DAE_IDAS_Tests
+    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
 )

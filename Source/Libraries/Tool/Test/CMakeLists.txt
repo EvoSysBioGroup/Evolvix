@@ -57,6 +57,7 @@ target_link_libraries(Tool_Tests
                       "${GMOCK_LIB}"
                       "${GMOCK_MAIN_LIB}"
                       "${GTEST_LIB}"
+                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 
-add_test(Tool_Tests Tool_Tests)
+add_test(Tool_Tests Tool_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_TOOL_DIR}/Test")

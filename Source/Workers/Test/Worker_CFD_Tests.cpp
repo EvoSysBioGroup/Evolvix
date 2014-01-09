@@ -61,7 +61,7 @@ int main(int argc, char **argv) {
     std::string Dir =
     boost::filesystem::path(argv[0]).parent_path().string();
     ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Dir));
-    
+    BFS::current_path(Dir); //not thread safe
     return RUN_ALL_TESTS();
 }
 
@@ -84,9 +84,8 @@ protected:
         
         std::stringstream Start_Worker_Command_Stream;
         Start_Worker_Command_Stream
-        << Worker_CFD_Path_Stream.str()
-        << " "
-        << Quest_Path_Stream.str();
+        << Worker_CFD_Path_Stream.str() << " "
+        << Quest_Path_Stream.str() << " ";
         
         Start_Worker_Command = Start_Worker_Command_Stream.str();
     }
@@ -118,11 +117,12 @@ protected:
 TEST_F(Worker_CFD_Quest_Tests, Transcription_Translation) {
     std::string Basic_Command = Start_Worker_Command;
     
-    std::string Mean_cmd(Basic_Command + " -m 0.3 --Rel_Eps 0.05");
+    std::string Mean_cmd(Basic_Command + "-m 0.5 --Rel_Eps 0.05");
+    std::cout << "cmd: " << Mean_cmd;
     EXPECT_EQ(0, std::system(Mean_cmd.c_str())/256);
-//    
-//    std::string Deriv_cmd(Basic_Command + "-d 0.4 --Rel_Eps 0.05");
-//    EXPECT_EQ(0, std::system(Deriv_cmd.c_str())/256);
+    
+    std::string Deriv_cmd(Basic_Command + "-d 0.5 --Rel_Eps 0.05");
+    EXPECT_EQ(0, std::system(Deriv_cmd.c_str())/256);
 }
 
 

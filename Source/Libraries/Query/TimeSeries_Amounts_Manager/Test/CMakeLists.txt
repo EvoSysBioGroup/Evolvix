@@ -51,4 +51,4 @@ add_dependencies(TSM_Test TSM_Lib)
 target_link_libraries(TSM_Test TSM_Lib)
 
 
-ADD_TEST(TSM_Test               TSM_Test)
+ADD_TEST(TSM_Test TSM_Test WORKING_DIRECTORY "${EVOLVIX_BUILD_TSM_DIR}/Test")

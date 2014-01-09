@@ -48,12 +48,13 @@ add_executable(DAE_IDAS_Dense_Tests "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_
 
 add_dependencies(DAE_IDAS_Dense_Tests gmock)
 
-add_test(DAE_IDAS_Dense_Tests DAE_IDAS_Dense_Tests)
+add_test(DAE_IDAS_Dense_Tests DAE_IDAS_Dense_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_DAE_IDAS_DIR}/Test")
 
 target_link_libraries(DAE_IDAS_Dense_Tests
                       DAE_IDAS_Dense_Lib
                       "${GMOCK_LIB}"
                       "${GMOCK_MAIN_LIB}"
                       "${GTEST_LIB}"
+                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 

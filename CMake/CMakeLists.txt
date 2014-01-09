@@ -42,7 +42,6 @@ include(Evolvix_Utilities)
 include(CMakeDependentOption)
 include(CMakeParseArguments)
 
-
 # Check for consistency and sanity with command line parameters and prep for next steps.
 Process_Command_Line_Args()
 
@@ -55,114 +54,136 @@ Find_System_Installed_External_Dependencies()
 Process_Build_Independent_Command_Line_Args()
 
 # There are valid conditions where we want to exit before actually producing generator files.  Test for that before continuing.
-if(NOT EVOLVIX_EXIT_BEFORE_META_BUILD)
+if(EVOLVIX_EXIT_BEFORE_META_BUILD)
+    return()
+endif()
 
-	# Set the project name.
-    project(Evolvix)
-    set(APPLICATION_NAME ${PROJECT_NAME})
-    
-    include(CTest)
-    include(Evolvix_External_Dependencies)
+# Set the project name.
+project(Evolvix)
 
+#I think CMAKE_CXX_COMPILER_ID is not set until after the project is declared
+if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+set(COMPILER "msvc")
+elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
+    set(COMPILER "gcc")
+elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+    set(COMPILER "clang")
+else()
+    message(FATAL_ERROR "Unsupported compiler. Supported compilers: msvc, gcc, clang.")
+endif()
 
-	# Do whatever needs to be done specifically for Visual Studio
-	if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+if(${COMPILER} STREQUAL "msvc")
+    # Set warnings high so we tend towards better coding practices
+    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} /Wall /Wp64"     CACHE INTERNAL "")
+    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS "${CMAKE_CXX_FLAGS} /Wp64"           CACHE INTERNAL "")
+else()
+    # Set warnings high so we tend towards better coding practices
+    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -O0 -Wall -pedantic" CACHE INTERNAL "")
+    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS  ${CMAKE_CXX_FLAGS}                  CACHE INTERNAL "")
+endif()
 
-		# Workaround for gtest and gmock with C++11 on Windows
-		add_definitions(-D_VARIADIC_MAX=10)
-	
-	endif()
+set(APPLICATION_NAME ${PROJECT_NAME})
 
-	#  Do whatever needs to be done specifically for Xcode
-    if(CMAKE_GENERATOR STREQUAL Xcode)
-    
-    	# Hack to get Xcode to recognize this is a C++11 project.
-    	set(CMAKE_XCODE_ATTRIBUTE_GCC_VERSION "com.apple.compilers.llvm.clang.1_0")
-    	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LANGUAGE_STANDARD "c++11")
-    	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LIBRARY "libc++")
-    	
-    endif()
+include(CTest)
+include(Evolvix_External_Dependencies)
 
-	# Set warnings high so we tend towards better coding practices
-	# set(CMAKE_CXX_FLAGS ${EVOLVIX_CMAKE_CXX_FLAGS})
+# Do whatever needs to be done specifically for Visual Studio
+if("${COMPILER}" STREQUAL "msvc")
+	# Workaround for gtest and gmock with C++11 on Windows
+	add_definitions(-D_VARIADIC_MAX=10)
+elseif(CMAKE_GENERATOR STREQUAL Xcode AND "${COMPILER}" STREQUAL "clang")
+	# Hack to get Xcode to recognize this is a C++11 project.
+	set(CMAKE_XCODE_ATTRIBUTE_GCC_VERSION "com.apple.compilers.llvm.clang.1_0")
+	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LANGUAGE_STANDARD "c++11")
+	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LIBRARY "libc++")
+elseif("${COMPILER}" STREQUAL "gcc")
+    set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -std=c++11)
+else()
+    message(FATAL_ERROR "Should not reach this line")
+endif()
 
-	add_definitions(-DBOOST_CHRONO_HEADER_ONLY)
-
-    # Include the most commonly used header directories
-    # ToDo : This should be removed. Evolvix headers should be moved to build
-    include_directories("${EVOLVIX_SOURCE_DIR}")
-    
-    
-    # Set up all the external projects included in the Evolvix repository
-    Build_All_Evolvix_External_Dependencies()
-    
-    #######################
-    ##
-    #  Add Evolvix shared libraries to the build system
-    ##
-    
-    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
-    add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
-    add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}"            "${EVOLVIX_BUILD_PARSER_DIR}/lib")
-    add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGGER_DIR}/lib")
-    
-    
-    #######################
-    ##
-    #  Add executables of the Evolvix project to the build system
-    ##
-    
-    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	"${EVOLVIX_BUILD_WORKERS_DIR}")
-    add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}"   	"${EVOLVIX_BUILD_COORDINATOR_DIR}")
-    
-
-    #######################
-    ##
-    #  Add additional targets
-    ##
-    
-    Add_Evolvix_Clean_CMake_Target()
-    Add_Evolvix_Clean_All_Target()
-
-
-    #######################
-    ##
-    #  Add test executables unless directed not to by the user
-    ##
-    
-    if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
-    
-        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
-        #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Test" )
-        
-        #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
-        
-        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 
-            "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
-        
-        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
-            "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
-            
-        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
-            "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
-            
-        add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Test"
-            "${EVOLVIX_BUILD_LIB_DIR}/Tool/Test")
-        
-        add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
-            "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
-            
-        add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Test"
-            "${EVOLVIX_BUILD_LOGGER_DIR}/Test")
-    
+if(UNIX AND NOT APPLE) #if Linux
+    find_package(Threads REQUIRED) #need to link this to anything that uses BOOST_LOG_LIB
+    check_library_exists(rt clock_gettime "time.h" HAVE_CLOCK_GETTIME)
+    if(NOT HAVE_CLOCK_GETTIME)
+        message(FATAL_ERROR "Could not find clock_gettime in the library rt.")
     endif()
 endif()
 
+# Set warnings high so we tend towards better coding practices
+# set(CMAKE_CXX_FLAGS ${EVOLVIX_CMAKE_CXX_FLAGS})
+
+add_definitions(-DBOOST_CHRONO_HEADER_ONLY)
+
+# Include the most commonly used header directories
+# ToDo : This should be removed. Evolvix headers should be moved to build
+include_directories("${EVOLVIX_SOURCE_DIR}")
 
 
+# Set up all the external projects included in the Evolvix repository
+Build_All_Evolvix_External_Dependencies()
+
+#######################
+##
+#  Add Evolvix shared libraries to the build system
+##
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL_DIR}/Lex_Cast")
+add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep")
+add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}"            "${EVOLVIX_BUILD_PARSER_DIR}/lib")
+add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGGER_DIR}/lib")
 
 
+#######################
+##
+#  Add executables of the Evolvix project to the build system
+##
+
+add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	"${EVOLVIX_BUILD_WORKERS_DIR}")
+add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}"   	"${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
 
+#######################
+##
+#  Add additional targets
+##
+
+Add_Evolvix_Clean_CMake_Target()
+Add_Evolvix_Clean_All_Target()
 
 
+#######################
+##
+#  Add test executables unless directed not to by the user
+##
+
+if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
+    if(UNIX AND NOT APPLE)
+        find_package(Threads) #need this for gtest
+    endif()
+
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
+    #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Test" )
+    
+    #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
+    
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 
+        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
+    
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
+        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
+        
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
+        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
+        
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Test"
+        "${EVOLVIX_BUILD_LIB_DIR}/Tool/Test")
+
+    add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Test"
+        "${EVOLVIX_BUILD_LOGGER_DIR}/Test")
+    
+    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
+        "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
+        
+
+endif()

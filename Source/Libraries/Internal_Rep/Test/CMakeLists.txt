@@ -54,7 +54,8 @@ target_link_libraries(Internal_Rep_Tests
     ${GMOCK_LIB}
     ${GTEST_MAIN_LIB}
     ${GTEST_LIB}
+    "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 
-add_test(Internal_Rep_Tests     Internal_Rep_Tests)
+add_test(Internal_Rep_Tests     Internal_Rep_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_INTREP_DIR}/Test")
 

@@ -83,17 +83,6 @@ set(EVOLVIX_SOURCE_GTEST_DIR ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest                  
 set(EVOLVIX_BUILD_GTEST_DIR  ${EVOLVIX_BUILD_GMOCK_DIR}/gtest                         CACHE INTERNAL "")
 
 
-if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-	set(COMPILER "msvc")
-elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-	set(COMPILER "gcc")
-elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-	set(COMPILER "clang")
-else()
-	message(FATAL_ERROR "Unsupported compiler. Supported compilers: msvc, gcc, clang.")
-endif()
-
-
 function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
@@ -171,6 +160,7 @@ function(Set_Up_External_Project_boost)
 	set(BOOST_CHRONO_LIB      "${boost_Lib_Prefix}boost_chrono${CMAKE_STATIC_LIBRARY_SUFFIX}"          CACHE INTERNAL "")
 	set(BOOST_DATE_TIME_LIB   "${boost_Lib_Prefix}boost_date_time${CMAKE_STATIC_LIBRARY_SUFFIX}"       CACHE INTERNAL "")
 	set(BOOST_PROG_OPTS_LIB   "${boost_Lib_Prefix}boost_program_options${CMAKE_STATIC_LIBRARY_SUFFIX}" CACHE INTERNAL "")
+    set(BOOST_REGEX_LIB       "${boost_Lib_Prefix}boost_regex${CMAKE_STATIC_LIBRARY_SUFFIX}"           CACHE INTERNAL "")
 
 	set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
  	add_custom_command(
@@ -296,7 +286,7 @@ function(Set_Up_External_Project_muparser)
 	elseif("${COMPILER}" STREQUAL "gcc")
 		set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=g++ "CXXFLAGS=-std=c++11")
     elseif("${COMPILER}" STREQUAL "clang")
-        set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=clang++ CXXFLAGS=-std=c++11 -stdlib=libc++)
+        set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=clang++ "CXXFLAGS=-std=c++11 -stdlib=libc++")
 	else()
 		message(FATAL_ERROR "Should not reach this line")
 	endif()

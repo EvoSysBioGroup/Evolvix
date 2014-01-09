@@ -75,6 +75,10 @@ target_link_libraries(Worker_Lib
                       ${BOOST_DATE_TIME_LIB}
                       ${BOOST_PROG_OPTS_LIB}
 )
+
+if(UNIX AND NOT APPLE) #if Linux
+   target_link_libraries(Worker_Lib rt) #already checked that rt exists
+endif()
         
 #######################
 ##

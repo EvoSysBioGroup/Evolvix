@@ -1,35 +1,35 @@
-/// 
+///
 ///  @file  Main.cpp
-///  
-///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
-/// 
-///  The license chosen for this file is the BSD-3-Clause 
+///
+///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
-///  
-///  Copyright (c) 6/26/13  Authors and contributors as listed in the corresponding 
+///
+///  Copyright (c) 6/26/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
-///  Redistribution and use in source and binary forms, with or without modification, 
+///  Redistribution and use in source and binary forms, with or without modification,
 ///  are permitted provided that the following conditions are met:
-///   - Redistributions of source code must retain the above copyright notice, 
+///   - Redistributions of source code must retain the above copyright notice,
 ///     this list of conditions and the following disclaimer.
-///   - Redistributions in binary form must reproduce the above copyright notice, 
-///     this list of conditions and the following disclaimer in the documentation 
+///   - Redistributions in binary form must reproduce the above copyright notice,
+///     this list of conditions and the following disclaimer in the documentation
 ///     and/or other materials provided with the distribution.
-///   - Neither the names of authors nor the names of their organizations nor 
-///     the names of other contributors to the project may be used to endorse or promote 
+///   - Neither the names of authors nor the names of their organizations nor
+///     the names of other contributors to the project may be used to endorse or promote
 ///     products derived from this software without specific prior written permission.
-///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
-///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
-///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
-///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
-///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
-///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
-///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
-///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 ///  @todo      <#ToDo_here#>
@@ -41,7 +41,7 @@
 
 
 //////////////////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Prototype Workflow steps:
 
 // Coordinator
@@ -112,7 +112,7 @@ int main(int argc, char* argv[]) {
 
 // For system specific details on how to get the bin path:
 // http://stackoverflow.com/questions/1023306/finding-current-executables-path-without-proc-self-exe
-    
+
 #ifdef _WIN32
     char *pathbuff = new char[_MAX_PATH];
 
@@ -130,13 +130,13 @@ int main(int argc, char* argv[]) {
 //   Coordinator Initialization
 ////
     std::cout << std::endl << std::endl << "Welcome to Evolvix!" << std::endl << std::endl << "Version " << EVOLVIX_VERSION_DISPLAY << " will now process your Quest file." << std::endl << std::endl << std::endl ;
-    
+
 ////
 //   Determine which file to parse from command line (or use default), and verify it's existence.
 ////
     BFS::path Quest_File_Path;
     bool default_file = false;
-    
+
     if (argc > 2) {
         std::cerr << std::endl << "You entered too many arguments on the command line." << std::endl << std::endl << std::endl;
         Print_Usage(argv[0]);
@@ -150,7 +150,7 @@ int main(int argc, char* argv[]) {
     }
 
     //std::cout << "Quest File: " << Quest_File_Path << std::endl << std::endl;
-    
+
     if (! BFS::exists(Quest_File_Path)) {
         if (default_file){
             std::cerr << std::endl << "No default file " << Quest_File_Path << " was found in the current working directory." << std::endl << std::endl << std::endl;
@@ -158,18 +158,18 @@ int main(int argc, char* argv[]) {
             std::cerr << std::endl << "The input argument: " << Quest_File_Path << " was not found." << std::endl;
             std::cerr << "Please check that the name is correct and that the file exists." << std::endl << std::endl;
         }
-        
+
         Print_Usage(argv[0]);
         return -1;
 
     }
-    
+
     std::cout << "Processing quest file: " << Quest_File_Path << std::endl << std::endl;
-    
+
 
 ///  @todo      Determine if the file is text or a pre-parsed proto file
 
-    
+
 ////
 //   Create a parser object to parse the Quest file
 ////
@@ -177,14 +177,14 @@ int main(int argc, char* argv[]) {
 
     // Parses the actual file input
 	EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.string().c_str());
-    
+
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;
         return -1;
     }
 
 
-    
+
 ////
 //   Here is where transformers will go
 ////
@@ -199,13 +199,13 @@ int main(int argc, char* argv[]) {
     struct tm * timeinfo;
     time (&Right_Now);
     timeinfo = localtime (&Right_Now);
-    
+
     char Time_Stamp[80];
     strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
-    
+
     std::stringstream Formatted_Protobuf_Filename;
     Formatted_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb";
-    
+
     // std::cout << "Formatted EPB file: "  << Formatted_Protobuf_Filename.str() << std::endl << std::endl;
 
     std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
@@ -218,12 +218,12 @@ int main(int argc, char* argv[]) {
     output.close();
 
 	std::stringstream run_cmd;
-    
+
 
 #ifdef _WIN32
-    run_cmd << "\"\"" << Application_File_Path.string() << "\\scripts\\Run_and_Plot.bat\" \"";
+    run_cmd << "\"\"" << Application_File_Path.string() << "\\Scripts\\Run_and_Plot.bat\" \"";
 #else
-    run_cmd << "\"" << Application_File_Path.string() << "/scripts/Run_and_Plot.sh\" \"";
+    run_cmd << "\"" << Application_File_Path.string() << "/Scripts/Run_and_Plot.sh\" \"";
 #endif
 
 	run_cmd << Quest_File_Path.string() << "\" \"" << Formatted_Protobuf_Filename.str() << "\" ";
@@ -240,7 +240,7 @@ int main(int argc, char* argv[]) {
         {
             Quest_Read.Set_EIR__Task__Task_ID(Current_Task_ID); // This currently does nothing, maybe some day it will...
             switch(Quest_Read.Get_EIR__Simulation__Type(Current_Simulation_ID)){
-            
+
                 case 0:
                     if(!Quest_Read.Get_EIR__Simulation__DAE_IDAS_Dense__Exists()){}//{throw exception}
                     //  if condor, write submit code
@@ -282,7 +282,7 @@ int main(int argc, char* argv[]) {
 
 
 
-    
+
   return 0;
 }
 

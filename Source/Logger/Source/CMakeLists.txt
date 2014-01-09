@@ -54,10 +54,16 @@ add_library(Logger_Lib
 add_dependencies(Logger_Lib boost)
 
 target_link_libraries(Logger_Lib
-                        ${BOOST_FILESYSTEM_LIB}
                         ${BOOST_SYSTEM_LIB}
                         ${BOOST_LOG_LIB}
-                        ${BOOST_THREAD_LIB}
+                        ${BOOST_FILESYSTEM_LIB} #need to go after BOOST_LOG_LIB
+                        ${BOOST_THREAD_LIB} #need to go after BOOST_LOG_LIB
                         ${BOOST_DATE_TIME_LIB}
                         ${BOOST_LOG_SETUP_LIB}
 )
+
+if(UNIX AND NOT APPLE) #if Linux
+    target_link_libraries(Logger_Lib ${CMAKE_THREAD_LIBS_INIT} rt)
+endif()
+
+

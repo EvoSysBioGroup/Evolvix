@@ -55,9 +55,10 @@ target_link_libraries(SSA_SDM_Tests
                       "${GMOCK_LIB}"
                       "${GMOCK_MAIN_LIB}"
                       "${GTEST_LIB}"
+                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 
-add_test(SSA_SDM_Tests SSA_SDM_Tests)
+add_test(SSA_SDM_Tests SSA_SDM_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_SSA_SDM_DIR}/Test")
 
 add_custom_command(
         TARGET SSA_SDM_Tests

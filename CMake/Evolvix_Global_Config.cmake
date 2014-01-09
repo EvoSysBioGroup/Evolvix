@@ -126,8 +126,13 @@ set(EVOLVIX_SOURCE_LOGGER_DIR ${EVOLVIX_SOURCE_DIR}/Logger           CACHE INTER
 set(EVOLVIX_BUILD_LOGGER_DIR  ${EVOLVIX_BUILD_DIR}/Logger            CACHE INTERNAL "")
 
 #Model analyzers
-set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM  CACHE INTERNAL "")
-set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD          CACHE INTERNAL "")
+set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM         CACHE INTERNAL "")
+set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD                 CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DAE_IDAS_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense CACHE INTERNAL "")
+set(EVOLVIX_BUILD_TSM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/ CACHE INTERNAL "")
+
+#Tools
+set(EVOLVIX_BUILD_TOOL_DIR ${EVOLVIX_BUILD_LIB_DIR}/Tool CACHE INTERNAL "")
 
 #########
 #########
@@ -177,23 +182,3 @@ set(EVOLVIX_EXAMPLE_QUEST_FILES
     ${EVOLVIX_ROOT_DIR}/Examples/Models/Start_Here/2_PredatorPrey_SimpleToy.Evolvix.txt
     CACHE INTERNAL ""
 )
-
-
-
-if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-
-    # Set warnings high so we tend towards better coding practices
-    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} /Wall /Wp64"     CACHE INTERNAL "")
-    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS "${CMAKE_CXX_FLAGS} /Wp64"           CACHE INTERNAL "")
-
-else()
-
-    # Set warnings high so we tend towards better coding practices
-    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -Wall -pedantic" CACHE INTERNAL "")
-    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS  ${CMAKE_CXX_FLAGS}                  CACHE INTERNAL "")
-
-endif()
-
-
-
-

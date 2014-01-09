@@ -81,7 +81,7 @@ set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Model
 
 # Demo Quest File
 # Build the output file path to use in the custom command OUTPUT option and the copy function
-set(temp_quest_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Default_Quest.Evolvix.txt)
+set(temp_quest_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Default_Quest.Evolvix.txt)
 add_custom_command(
     OUTPUT ${temp_quest_output_file}
     COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Source_Demo_Quest} ${temp_quest_output_file}
@@ -91,7 +91,7 @@ add_custom_command(
 
 # Copy the Run and Plot script that actually calls the worker and then runs R to build the plots into the build dir so running from the IDE works correctly
 get_filename_component(temp_file_name ${Evolvix_Coordinator_Run_and_Plot} NAME)
-set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Scripts/${temp_file_name})
+set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Scripts/${temp_file_name})
 set(Evolvix_Coordinator_Build_Scripts
 	${temp_script_output_file}.sh
 	${temp_script_output_file}.bat
@@ -106,8 +106,8 @@ add_custom_command(
 
 # Copy the plotting script over to the build directory
 get_filename_component(temp_file_name ${Evolvix_Coordinator_Plotting_R_Script} NAME)
-set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Scripts/${temp_file_name})
-set(temp_script_config_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/Debug/Quest.Plot.Configuration.R)
+set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Scripts/${temp_file_name})
+set(temp_script_config_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Quest.Plot.Configuration.R)
 set(Evolvix_Coordinator_Build_Scripts ${Evolvix_Coordinator_Build_Scripts} ${temp_script_output_file})
 add_custom_command(
     OUTPUT ${temp_script_output_file} ${temp_script_config_output_file} 

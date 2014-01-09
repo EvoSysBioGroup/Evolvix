@@ -53,7 +53,7 @@ include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 
 file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(Parser_Tests ${Parser_Test_CPP_Files})
-add_test(Parser_Tests Parser_Tests)
+add_test(Parser_Tests Parser_Tests WORKING_DIRECTORY "${EVOLVIX_TEST_PARSER_DIR}/Test")
 
 add_dependencies(Parser_Tests gmock boost Evolvix_Parser_Lib Internal_Rep_Lib)
 
@@ -62,6 +62,7 @@ target_link_libraries(Parser_Tests
         Internal_Rep_Lib
         "${GMOCK_LIB}"
         "${GTEST_LIB}"
+        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
         "${BOOST_FILESYSTEM_LIB}"
         "${BOOST_SYSTEM_LIB}"
 )
