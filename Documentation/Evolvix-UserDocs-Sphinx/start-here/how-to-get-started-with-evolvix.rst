@@ -44,8 +44,9 @@ A CLI allows for text-based communication between the user and the computer.
 * On Windows, the command prompt can be opened by typing "*cmd*" (without quotes) 
   into the Start Menu search box and pressing enter.  
   You can also open it from Start Menu->Accessories->Command Prompt.
-* On a Unix like OS, there are many shells, 
-  and we will assume if you are using Unix that you know how to access the CLI or open your 
+* On many Linux distribution this is called "Terminal" and you can search for it. 
+* On other Unix like systems, there are many shells, 
+  and we will assume if you are using them that you know how to access the CLI or open your 
   favorite shell.  (If not, google it)
 
 
@@ -69,7 +70,7 @@ It is very important and is referred to throughout the documentation by names su
 To change to this directory, 
 we type a 'change of directory' command into the terminal:
 
-MacOSX and Unix::
+MacOSX, Linux and other Unix systems::
   
   cd "file path"/Evolvix
 
@@ -90,6 +91,7 @@ Depending on where you installed Evolvix, this path can be pretty long.
 * *Windows hint* You can right-click the *Evolvix Home Folder* that 
   you unzipped and select properties.  
   The Location identifies the file path to the *Evolvix Home Folder*
+* Linux: Let us know your favorite hint and we will put it here.
 
 
 3. Shortcut to *Evolvix Home Folder*
@@ -106,7 +108,6 @@ the tool-bar that you see in all Finder windows. Download it for free from:
     https://itunes.apple.com/us/app/go2shell/id445770608
 
 
-
 Windows: 
  
 As described by http://www.howtogeek.com/howto/windows-vista/stupid-geek-tricks-open-a-command-prompt-from-the-desktop-right-click-menu/
@@ -121,6 +122,12 @@ the following steps are quick on Windows::
   3. Select the entry saying "Open Command Window Here".
 
   4. This will open a command line window which has already changed to the right folder. 
+
+
+Linux: 
+
+Let us know your favorite hint and we will put it here.
+
 
     
 
@@ -143,7 +150,7 @@ now we're ready to run Evolvix! To simulate the model in the default
 Quest file, we simply type:
 
 
-OS X and Unix variants::
+MacOSX, Linux and other Unix systems::
  
   ./Evolvix
 
@@ -155,7 +162,7 @@ Windows::
 
 Typing the command above runs *Default_Quest.Evolvix.txt* within the *Evolvix Home Folder*. 
 If we want to run a different Quest within the *Evolvix Home Folder*, we use the 
-following command::
+following command on Unix systems::
 
   ./Evolvix YourQuestFileName.txt
 

@@ -96,7 +96,13 @@ you can always find it here:
   Windows command-line::
           
           type "start help.html"
-          (or only "open help" or less and hit the "tab" key to auto-complete)
+          (or only "start help" or less and hit the "tab" key to auto-complete)
+          hit "enter" to start your default browser
+          
+  Linux command-line::
+          
+          type "xdg-open help.html"
+          (or only "xdg-open help" or less and hit the "tab" key to auto-complete)
           hit "enter" to start your default browser
           
 

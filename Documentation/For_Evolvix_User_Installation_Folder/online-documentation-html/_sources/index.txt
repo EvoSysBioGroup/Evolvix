@@ -16,8 +16,8 @@ inconveniences that come with prototypes. We believe it will be worth the wait a
 When reporting bugs, please state clearly the specific problem, include the Quest file and
 quote the following info that specifies which version of Evolvix is installed in this folder:
 
-     | Evolvix 0.1.6   
-     | Release date 2013-12-09 
+     | Evolvix 0.2.0 (Beta-1)   
+     | Release date 2014-01-13 
     
 The Evolvix Team at the Wisconsin Institute for Discovery, University of Wisconsin-Madison.
 
