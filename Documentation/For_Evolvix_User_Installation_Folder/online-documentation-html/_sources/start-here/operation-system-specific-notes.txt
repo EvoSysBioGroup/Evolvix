@@ -39,7 +39,7 @@ MacOSX: Compatibility notice
 
 This version is currently available in compiled form for
 
-    - Mac OSX 10.9 ("Maverik")
+    - Mac OSX 10.9 ("Mavericks")
     - Mac OSX 10.8 ("Mountain Lion")
     - Mac OSX 10.7 ("Lion")
     
@@ -50,4 +50,19 @@ There might be a chance that we will compile this for
     
 If this could be very helpful to you, please contact
 the developers and we will see what we can do.
+
+
+
+
+
+Linux: Compatibility notice
+------------------------------------------------------------------------------------------
+
+This version is currently available in compiled form for
+
+    - Ubuntu 12.04 LTS ("Precise Pangolin")
+
+We have not yet tested other distributions.
+We are interested in making Evolvix compatible with other 
+Linux distributions in the future. 
 
