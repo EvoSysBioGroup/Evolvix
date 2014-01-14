@@ -61,64 +61,12 @@ endif()
 # Set the project name.
 project(Evolvix)
 
-#I think CMAKE_CXX_COMPILER_ID is not set until after the project is declared
-if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-set(COMPILER "msvc")
-elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-    set(COMPILER "gcc")
-elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-    set(COMPILER "clang")
-else()
-    message(FATAL_ERROR "Unsupported compiler. Supported compilers: msvc, gcc, clang.")
-endif()
-
-if(${COMPILER} STREQUAL "msvc")
-    # Set warnings high so we tend towards better coding practices
-    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} /Wall /Wp64"     CACHE INTERNAL "")
-    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS "${CMAKE_CXX_FLAGS} /Wp64"           CACHE INTERNAL "")
-else()
-    # Set warnings high so we tend towards better coding practices
-    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -O0 -Wall -pedantic" CACHE INTERNAL "")
-    set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS  ${CMAKE_CXX_FLAGS}                  CACHE INTERNAL "")
-endif()
-
 set(APPLICATION_NAME ${PROJECT_NAME})
 
+include(${CMAKE_MODULE_PATH}/Evolvix_Global_Config_Post_Cmake_Init.cmake)
+
 include(CTest)
-include(Evolvix_External_Dependencies)
-
-# Do whatever needs to be done specifically for Visual Studio
-if("${COMPILER}" STREQUAL "msvc")
-	# Workaround for gtest and gmock with C++11 on Windows
-	add_definitions(-D_VARIADIC_MAX=10)
-elseif(CMAKE_GENERATOR STREQUAL Xcode AND "${COMPILER}" STREQUAL "clang")
-	# Hack to get Xcode to recognize this is a C++11 project.
-	set(CMAKE_XCODE_ATTRIBUTE_GCC_VERSION "com.apple.compilers.llvm.clang.1_0")
-	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LANGUAGE_STANDARD "c++11")
-	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LIBRARY "libc++")
-elseif("${COMPILER}" STREQUAL "gcc")
-    set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -std=c++11)
-else()
-    message(FATAL_ERROR "Should not reach this line")
-endif()
-
-if(UNIX AND NOT APPLE) #if Linux
-    find_package(Threads REQUIRED) #need to link this to anything that uses BOOST_LOG_LIB
-    check_library_exists(rt clock_gettime "time.h" HAVE_CLOCK_GETTIME)
-    if(NOT HAVE_CLOCK_GETTIME)
-        message(FATAL_ERROR "Could not find clock_gettime in the library rt.")
-    endif()
-endif()
-
-# Set warnings high so we tend towards better coding practices
-# set(CMAKE_CXX_FLAGS ${EVOLVIX_CMAKE_CXX_FLAGS})
-
-add_definitions(-DBOOST_CHRONO_HEADER_ONLY)
-
-# Include the most commonly used header directories
-# ToDo : This should be removed. Evolvix headers should be moved to build
-include_directories("${EVOLVIX_SOURCE_DIR}")
-
+include(${CMAKE_MODULE_PATH}/Evolvix_External_Dependencies.cmake)
 
 # Set up all the external projects included in the Evolvix repository
 Build_All_Evolvix_External_Dependencies()
