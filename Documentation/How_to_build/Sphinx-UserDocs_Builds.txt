@@ -1,0 +1,43 @@
+
+
+How to call Sphinx to build the User Documentation in html
+============================================================
+
+2014-01-15 Laurence Loewe
+
+After installing Sphinx, go to the corresponding folder with the ReST templates 
+
+    cd Documentation/Evolvix-UserDocs-Sphinx
+    
+that have a make file in there and call "make html" :
+
+    Evolvix-UserDocs-Sphinx$   make html
+    
+This will run everything, including Sphinx with a call like this:    
+    
+    sphinx-build -b html -d _build/doctrees   . _build/html
+
+which will produce the final html-product under in
+
+    Documentation/Evolvix-UserDocs-Sphinx/_build/html
+
+Since inserting the right files into the final docs is not yet CMake automated,
+we currently have the latest best copy of the final docs also in this folder:
+
+    For_Evolvix_User_Installation_Folder
+
+and commit them to the repository.
+
+
+How to package User Documentation for final package of binaries.
+============================================================
+
+2014-01-15 Laurence Loewe
+
+1. Move the content of the _build/html folder into the 
+   For_Evolvix_User_Installation_Folder 
+   
+2. Delete from there anything that has not yet been included 
+   in the final documentation (html + ReST source files)
+   
+3. Commit for now.
