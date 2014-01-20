@@ -83,6 +83,11 @@ namespace Model_Analyzer {
         void Update_Previous_Amount();
         
         ////////////////////////////////////////////////////////////////////////////////
+        ///  @param    amount of the Part
+        ///
+        void Set_Amount(double Amount_vpar);
+        
+        ////////////////////////////////////////////////////////////////////////////////
         ///  @return    The amount of the Part.
         ///
         double Get_Amount() const;

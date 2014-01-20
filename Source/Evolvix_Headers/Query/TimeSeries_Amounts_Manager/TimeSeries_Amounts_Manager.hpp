@@ -118,7 +118,7 @@ namespace Evolvix {
         /**
          * Constructor.
          */
-        TimeSeries_Amounts_Manager();
+        TimeSeries_Amounts_Manager(const std::string& myprefix_rpar);
         
         /**
          * Destructor.
@@ -238,6 +238,8 @@ namespace Evolvix {
         std::vector<std::pair<size_t, std::pair< size_t, size_t > > >TSR_PhaseDiagrams;
         std::vector<std::pair<bool, int> > WaitforNext;
         std::vector<double> PD_val;
+        
+        std::string myprefix;
     };
 }}
 #endif	/* TimeSeries_AmountS_MANAGER_H */

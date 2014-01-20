@@ -111,7 +111,7 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Part_ID for each of the parts affected by the action.
         ///
-        std::vector<Part_ID> Get_Affected_Parts() const;
+        std::vector<std::pair<Part*, double>>& Get_Affected_Parts();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @param     mu::Parser object that serves as the propensity function

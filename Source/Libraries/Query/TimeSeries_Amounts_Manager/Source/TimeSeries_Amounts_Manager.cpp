@@ -10,7 +10,8 @@
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 namespace EQ = Evolvix::Query;
 
-EQ::TimeSeries_Amounts_Manager::TimeSeries_Amounts_Manager() {
+EQ::TimeSeries_Amounts_Manager::TimeSeries_Amounts_Manager(const std::string& myprefix_rpar) {
+    myprefix = myprefix_rpar;
 }
 
 EQ::TimeSeries_Amounts_Manager::~TimeSeries_Amounts_Manager() {
@@ -108,7 +109,8 @@ void EQ::TimeSeries_Amounts_Manager::Report_Requested_Amounts(const double& Time
 std::string EQ::TimeSeries_Amounts_Manager::Name_File(size_t TS_ID_vpar, bool Flux, bool PhaseDiagram,  std::string Part_UserName_vpar) {
     
     std::stringstream TS_Name;
-    TS_Name << "TS_";
+    TS_Name << myprefix;
+    TS_Name << "/TS_";
     TS_Name << TS_ID_vpar;
     if(Flux){
         TS_Name << "_Flux_";

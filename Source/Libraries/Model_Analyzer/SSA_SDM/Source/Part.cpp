@@ -67,6 +67,12 @@ void EMA::Part::Update_Previous_Amount() {
     Previous_Amount = Amount;
 }
 
+void EMA::Part::Set_Amount(double Amount_vpar) {
+    Amount = Amount_vpar;
+    Amount_At_Last_Propensity_Update = Amount;
+
+}
+
 double EMA::Part::Get_Amount() const {
     return Amount;
 }

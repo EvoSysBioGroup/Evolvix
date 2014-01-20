@@ -111,13 +111,8 @@ void EMA::Action::Add_Affected_Part(const std::pair<Part*, double>&  Affected_Pa
     Affected_Parts.push_back(Affected_Part_Info_rpar);
 }
 
-std::vector<E::Part_ID> EMA::Action::Get_Affected_Parts() const {
-    std::vector<E::Part_ID> IDs_Of_Affected_Parts;
-    std::vector<std::pair<Part*, double>>::const_iterator Pair_it = Affected_Parts.begin();
-    for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
-        IDs_Of_Affected_Parts.push_back(Pair_it->first->Get_ID());
-    }
-    return IDs_Of_Affected_Parts;
+std::vector<std::pair<EMA::Part*, double>>& EMA::Action::Get_Affected_Parts() {
+    return Affected_Parts;
 }
 
 void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,

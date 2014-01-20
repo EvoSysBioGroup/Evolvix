@@ -43,6 +43,7 @@
 
 namespace E = ::Evolvix;
 namespace EMA = ::Evolvix::Model_Analyzer;
+namespace EIR = ::Evolvix::Internal_Rep;
 
 EMA::SSA_SDM::SSA_SDM() {}
 
@@ -50,7 +51,6 @@ EMA::SSA_SDM::~SSA_SDM() {}
 
 void EMA::SSA_SDM::Initialize(const E::Internal_Rep::Interface_Output& IntRep_rpar) {
     /// \todo create the RNG from outside the SSA_SDM simulator
-    
     #if defined(__linux__) || defined(__APPLE__)
         std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
         assert(!Dev_Random.fail());
@@ -185,14 +185,18 @@ void EMA::SSA_SDM::Initialize_Action_Dependencies(const std::vector<std::string>
 std::vector<EMA::Action*> EMA::SSA_SDM::Get_Action_Dependent_Propensities(const E::Action_ID ID_vpar,
                                                                           const std::vector<std::string>& Memo_IDs_rpar) {
     std::vector<Action*> Dependent_Propensities;
-    const std::vector<Part_ID> Parts_Affected = Actions[ID_vpar].Get_Affected_Parts();
+    const std::vector<std::pair<Part*, double>>& Parts_Affected = Actions[ID_vpar].Get_Affected_Parts();
+    std::vector<Part_ID> Parts_Affected_IDs;
+    for(const auto& Part_Pair : Parts_Affected) {
+        Parts_Affected_IDs.push_back(Part_Pair.first->Get_ID());
+    }
     
     //for each action, look to see if its propensity function uses any of the parts affected
     std::vector<Action>::iterator Action_it = Actions.begin();
     for(; Action_it != Actions.end(); ++Action_it) {
         mu::Parser Propensity_Function = Action_it->Get_Propensity_Function();
         mu::varmap_type Variables = Propensity_Function.GetUsedVar();
-        if(Check_For_Shared_Part_ID(Parts_Affected, Variables, Memo_IDs_rpar)) {
+        if(Check_For_Shared_Part_ID(Parts_Affected_IDs, Variables, Memo_IDs_rpar)) {
             Dependent_Propensities.push_back(&(*Action_it));
         }
     }
@@ -211,6 +215,22 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<E::Part_ID>& Part_
            && ! Parts[*Part_ID_it].Lazy_Update_Enabled()) return true;
     }
     return false;
+}
+
+void EMA::SSA_SDM::Reset(const EIR::Interface_Output& IntRep_rpar) {
+    Set_Current_Time(IntRep_rpar.Get_EIR__Time__Simulation_Start());
+    
+    for(auto& Part : Parts) {
+        Part.Set_Amount(IntRep_rpar.Get_EIR__Part__Amount_Initial(Part.Get_ID()));
+        Part.Update_Previous_Amount();
+    }
+    
+    Total_Propensity = 0;
+    
+    for(auto& Action : Actions) {
+        Action.Update_Propensity();
+        Update_Total_Propensity(Action.Get_Propensity(), 0);
+    }
 }
 
 void EMA::SSA_SDM::Start(E::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
@@ -293,14 +313,25 @@ void EMA::SSA_SDM::Advance_Time(const double Increment_vpar) {
 
 E::Action_ID EMA::SSA_SDM::Get_Next_Action() {
     boost::random::uniform_real_distribution<> U01_Dist;
-    double Random_Num = Total_Propensity * U01_Dist(RNG);
-    double Partial_Sum = 0;
-    
+
     //When we exit the loop, Action_it tells us the next Action
-    std::vector<Action*>::iterator Action_it = Sorted_Actions.begin();
-    for(; Action_it != Sorted_Actions.end(); ++Action_it) {
-        Partial_Sum += (*Action_it)->Get_Propensity();
-        if(Partial_Sum > Random_Num) break;
+    std::vector<Action*>::iterator Action_it = Sorted_Actions.end();
+    while(true) {
+        double Random_Num = Total_Propensity * U01_Dist(RNG);
+        double Partial_Sum = 0;
+        Action_it = Sorted_Actions.begin();
+        for(; Action_it != Sorted_Actions.end(); ++Action_it) {
+            Partial_Sum += (*Action_it)->Get_Propensity();
+            if(Partial_Sum > Random_Num) break;
+        }
+        if(Action_it != Sorted_Actions.end()) {
+            break;
+        } else {
+            Total_Propensity = 0;
+            for(auto& Action : Actions) {
+                Update_Total_Propensity(Action.Get_Propensity(), 0);
+            }
+        }
     }
     Action_ID Next_Action = (*Action_it)->Get_ID();
     Move_Action_Forward(Action_it);
@@ -320,10 +351,10 @@ void EMA::SSA_SDM::Update_Propensities(const E::Action_ID ID_vpar) {
     }
     
     //update propensities for the lazy update parts
-    for(auto Part_ID : Actions[ID_vpar].Get_Affected_Parts()) {
-        if(! Parts[Part_ID].Should_Update_Propensities()) continue;
+    for(auto& Affected_Part_Pair : Actions[ID_vpar].Get_Affected_Parts()) {
+        if(! Affected_Part_Pair.first->Should_Update_Propensities()) continue;
         
-        for(auto Action_ptr : Lazy_Update_Part_Dependencies[Part_ID]) {
+        for(auto Action_ptr : Lazy_Update_Part_Dependencies[Affected_Part_Pair.first->Get_ID()]) {
             Update_Propensity(Action_ptr->Get_ID());
         }
     }

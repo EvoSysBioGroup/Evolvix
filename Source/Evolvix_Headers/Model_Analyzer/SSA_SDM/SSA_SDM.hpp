@@ -91,7 +91,13 @@ namespace Model_Analyzer {
         ///  @details   Uses the interface to get information about the Evolvix model, and uses that information to initialize the simulator.
         ///  @param     Interface to the Evolvix internal representation.
         ///
-        virtual void Initialize(const Internal_Rep::Interface_Output&);
+        virtual void Initialize(const Internal_Rep::Interface_Output& Int_Rep_rpar);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Resets the simulator
+        ///  @param     Interface to the Evolvix internal representation.
+        ///
+        virtual void Reset(const Internal_Rep::Interface_Output& Int_Rep_rpar);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Starts the simulation.
