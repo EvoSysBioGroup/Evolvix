@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
-    <title>Operating System specific notes on Evolvix &mdash; Evolvix Tutorial 0.1 documentation</title>
+    <title>Operating System specific notes on Evolvix &mdash; Evolvix Tutorial 0.2 documentation</title>
     
     <link rel="stylesheet" href="../_static/default.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -14,7 +14,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '0.1',
+        VERSION:     '0.2',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  true
@@ -24,9 +24,9 @@
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    <link rel="top" title="Evolvix Tutorial 0.1 documentation" href="../index.html" />
-    <link rel="next" title="Known issues and bugs" href="../release-notes/known-issues.html" />
-    <link rel="prev" title="How to get started with Evolvix" href="how-to-get-started-with-evolvix.html" /> 
+    <link rel="top" title="Evolvix Tutorial 0.2 documentation" href="../index.html" />
+    <link rel="next" title="Known issues and bugs" href="known-issues.html" />
+    <link rel="prev" title="How to get started with Evolvix" href="../start-here/how-to-get-started-with-evolvix.html" /> 
   </head>
   <body>
     <div class="related">
@@ -36,12 +36,12 @@
           <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="../release-notes/known-issues.html" title="Known issues and bugs"
+          <a href="known-issues.html" title="Known issues and bugs"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
+          <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
+        <li><a href="../index.html">Evolvix Tutorial 0.2 documentation</a> &raquo;</li> 
       </ul>
     </div>  
 
@@ -54,15 +54,15 @@
 <h1>Operating System specific notes on Evolvix<a class="headerlink" href="#operating-system-specific-notes-on-evolvix" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="windows-7-must-have-visualstudio-installed-or-else-it-will-not-run">
 <h2>Windows 7: Must have VisualStudio installed or else it will not run<a class="headerlink" href="#windows-7-must-have-visualstudio-installed-or-else-it-will-not-run" title="Permalink to this headline">¶</a></h2>
-<p>... unless you install Microsoft Visual Studio as available for for free (see below).</p>
+<p>... unless you install Microsoft VisualStudio, which is available for free (see below).</p>
 <p>Currently Evolvix is only available in a so called &#8220;Debug&#8221; version that requires
 the installation of some additional software in order to run.</p>
 <p>You do not need to run this additional software, however, it will install some code
 that is currently used by Evolvix, whenever Evolvix is started. So all that is needed
 is for this software to be on your machine.</p>
-<p>Details: You need</p>
+<p>Details: You need a 64 bit version of Windows 7 with an existing installation of</p>
 <blockquote>
-<div>&#8220;Microsoft Visual Studio Express 2012 for Windows Desktop&#8221;</div></blockquote>
+<div>&#8220;Microsoft VisualStudio Express 2012 for Windows Desktop&#8221;</div></blockquote>
 <p>which you can get for free from Microsoft at:</p>
 <blockquote>
 <div><a class="reference external" href="http://www.microsoft.com/en-us/download/details.aspx?id=34673">http://www.microsoft.com/en-us/download/details.aspx?id=34673</a></div></blockquote>
@@ -84,7 +84,7 @@ have access to Evolvix.</p>
 <li>Mac OSX 10.7 (&#8220;Lion&#8221;)</li>
 </ul>
 </div></blockquote>
-<p>Please use the correspondingly compiled version.
+<p>Please use the correspondingly compiled version. All are 64 bit versions.
 There might be a chance that we will compile this for</p>
 <blockquote>
 <div><ul class="simple">
@@ -99,12 +99,28 @@ the developers and we will see what we can do.</p>
 <p>This version is currently available in compiled form for</p>
 <blockquote>
 <div><ul class="simple">
-<li>Ubuntu 12.04 LTS (&#8220;Precise Pangolin&#8221;)</li>
+<li>Ubuntu 12.04 LTS (&#8220;Precise Pangolin&#8221;), 64 bit</li>
 </ul>
 </div></blockquote>
-<p>We have not yet tested other distributions.
-We are interested in making Evolvix compatible with other
-Linux distributions in the future.</p>
+<p>We have not yet tested other distributions, but have been told that it runs on</p>
+<blockquote>
+<div><ul class="simple">
+<li>Fedora 19, 64 bit</li>
+</ul>
+</div></blockquote>
+<p>We are interested in making Evolvix compatible with other
+Linux distributions in the future. Eventually we aim to provide 32 bit versions as well,
+but for now our code will run on 64 bit computers only.</p>
+<p><em>32 bit CPUs:</em></p>
+<p>If you want to run Evolvix on a 32 bit computer, then
+a virtual machine like <a class="reference external" href="https://www.virtualbox.org">VirtualBox</a> <em>may</em> be able to help you. This will work only for certain 32 bit CPUs with special features that support hardware virtualization. More details are on the web, including:</p>
+<blockquote>
+<div><ul class="simple">
+<li><a class="reference external" href="https://www.virtualbox.org/manual/ch03.html">VirtualBox Manual</a></li>
+<li><a class="reference external" href="https://forums.virtualbox.org/viewtopic.php?f=1&amp;t=46904">Discussions when it didn&#8217;t work</a></li>
+</ul>
+</div></blockquote>
+<p>However, don&#8217;t expect any computing speed. Even if your CPU supports this and you can configure your computer to run a 64 bit Linux that can run the 64 bit Evolvix binaries, you still have a 32 bit CPU, which now carries extra weight. This should not be a problem if you do not need much RAM and the simulations end quick enough for you.</p>
 </div>
 </div>
 
@@ -125,14 +141,14 @@ Linux distributions in the future.</p>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="how-to-get-started-with-evolvix.html"
+  <p class="topless"><a href="../start-here/how-to-get-started-with-evolvix.html"
                         title="previous chapter">How to get started with Evolvix</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="../release-notes/known-issues.html"
+  <p class="topless"><a href="known-issues.html"
                         title="next chapter">Known issues and bugs</a></p>
   <h3>This Page</h3>
   <ul class="this-page-menu">
-    <li><a href="../_sources/start-here/operation-system-specific-notes.txt"
+    <li><a href="../_sources/release-notes/operation-systems-details.txt"
            rel="nofollow">Show Source</a></li>
   </ul>
 <div id="searchbox" style="display: none">
@@ -159,16 +175,16 @@ Linux distributions in the future.</p>
           <a href="../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="../release-notes/known-issues.html" title="Known issues and bugs"
+          <a href="known-issues.html" title="Known issues and bugs"
              >next</a> |</li>
         <li class="right" >
-          <a href="how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
+          <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
              >previous</a> |</li>
-        <li><a href="../index.html">Evolvix Tutorial 0.1 documentation</a> &raquo;</li> 
+        <li><a href="../index.html">Evolvix Tutorial 0.2 documentation</a> &raquo;</li> 
       </ul>
     </div>
     <div class="footer">
-        &copy; Copyright 2013, Jacob Goldfinger &amp; Laurence Loewe.
+        &copy; Copyright 2013-2014, Jacob Goldfinger &amp; Laurence Loewe.
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2b3.
     </div>
   </body>

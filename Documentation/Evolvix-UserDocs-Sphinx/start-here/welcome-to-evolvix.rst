@@ -23,7 +23,8 @@ and call the statistical programming language R (if installed) to plot the resul
 
 Important note for Windows Users
 
-`Windows 7: Must have VisualStudio installed or else it will not run <operation-system-specific-notes.html>`_. 
+     `Windows 7: Must have VisualStudio installed or else it will not run <../release-notes/operation-systems-details.html>`_. 
+
 More details in that section.
 
 From time to time updates and new tutorials will be published at

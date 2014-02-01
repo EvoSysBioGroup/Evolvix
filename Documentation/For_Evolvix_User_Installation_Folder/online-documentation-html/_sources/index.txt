@@ -2,7 +2,7 @@
    Adapt this file to your liking, but you will want to leave the root `toctree` directive.
 
 
-Welcome to the Evolvix prototype online help!
+Welcome to the `Evolvix <http://evolvix.org>`_ prototype online help!
 ==========================================================================================
 
 We started these pages to test simple ideas about how a good documentation system for
@@ -16,8 +16,8 @@ inconveniences that come with prototypes. We believe it will be worth the wait a
 When reporting bugs, please state clearly the specific problem, include the Quest file and
 quote the following info that specifies which version of Evolvix is installed in this folder:
 
-     | Evolvix 0.2.0 (Beta-1)   
-     | Release date 2014-01-13 
+     | Evolvix 0.2.0 (Beta)   
+     | Release date 2014-01-31
     
 The Evolvix Team at the Wisconsin Institute for Discovery, University of Wisconsin-Madison.
 
@@ -37,14 +37,12 @@ Getting started
    :maxdepth: 2
 
    start-here/welcome-to-evolvix.rst
-   start-here/operation-system-specific-notes.rst
+   start-here/operation-systems-important-note.rst
    start-here/how-to-get-started-with-evolvix.rst
 
 
 Tutorial 
 ------------------------------------------------------------------------------------------ 
-
-
 
 A simple tutorial using an assumed model of Hares and Lynx to demonstrate how to define
 a simple Evolvix model in principle. Before the next release of Evolvix, 
@@ -65,7 +63,7 @@ Release Notes
 .. toctree::
    :maxdepth: 2
    
-   start-here/operation-system-specific-notes.rst
+   release-notes/operation-systems-details.rst
    release-notes/known-issues.rst
    release-notes/resolved-issues.rst
    release-notes/syntax-changes.rst
