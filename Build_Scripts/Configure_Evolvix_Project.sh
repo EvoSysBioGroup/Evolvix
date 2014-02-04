@@ -7,7 +7,7 @@ if [[ $unamestr == "Linux" ]]; then
 elif [[ $unamestr == "Darwin" ]]; then
 	plaftorm="mac"
 else
-	echo "ERROR: Unsupported platform. Supported platforms: Linux, Mac" >&2
+	echo "ERROR: Unsupported platform: ${unamestr}. Platforms supported by Evolvix: Linux, Mac, and Windows" >&2
 	exit 1
 fi
 

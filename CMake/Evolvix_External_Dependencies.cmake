@@ -238,6 +238,17 @@ function(Set_Up_External_Project_gmock)
 		    COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock ${EVOLVIX_BUILD_DEPS_DIR}/include/gmock
 		    COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest ${EVOLVIX_BUILD_DEPS_DIR}/include/gtest
 	    )
+    else()
+        # If building using include_external_msproject
+        # VC++ Project Type GUID: {8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}
+        # Example Project GUID:   {34681F0D-CE45-415D-B5F2-5C662DFE3BD5} (gmock)
+        # Example PLATFORM strings: "Debug|Win32", "Debug|x64", "Release|Win32", "Release|x64"
+        #
+        #
+
+        # If writing batch file of custom script
+        # msbuild myproject.sln /p:Configuration=Debug;RuntimeLibrary=MultiThreadedDebugDLL
+
     endif()
 
 	# Tell the rest of the project where to find the libs
