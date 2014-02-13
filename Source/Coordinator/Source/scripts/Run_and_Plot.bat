@@ -76,7 +76,7 @@ IF EXIST "%RSCRIPT_PATH%\bin\x64\Rscript.exe" (
 
 
 REM For using the worker in the standard development path
-SET WORKER_RELATIVE_BUILD_PATH=%COORD_ROOT_PATH%\..\..\Workers\Debug
+SET WORKER_RELATIVE_BUILD_PATH=%COORD_ROOT_PATH%\..\..\Workers\Release
 
 REM For using the workers in a local dir, like for a user install
 SET WORKER_LOCAL_PATH=%COORD_ROOT_PATH%\Workers

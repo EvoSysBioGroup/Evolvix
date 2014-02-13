@@ -49,14 +49,20 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
 
+set(CMAKE_DEBUG_POSTFIX _d)
+set(CMAKE_RELWITHDEBINFO_POSTFIX _rd)
+set(CMAKE_MINSIZEREL_POSTFIX _rm)
+
+
 ######################################
 ##
 #  Set Evolvix specific global variables
 ##
 
 # Set the root Evolvix project directory
-# It is the parent dir of the current file's parent dir.  I guess that means its the grandparent dir...
-set(EVOLVIX_ROOT_DIR        ${CMAKE_CURRENT_LIST_DIR}/..                CACHE INTERNAL "")
+# It is the parent dir of the current file's parent dir.
+get_filename_component( EVOLVIX_ROOT_DIR   ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE)
+set(EVOLVIX_ROOT_DIR        ${EVOLVIX_ROOT_DIR}                         CACHE INTERNAL "")
 
 # Tell CMake where to find the CMake files like the find modules
 set(CMAKE_MODULE_PATH       ${EVOLVIX_ROOT_DIR}/CMake                   CACHE INTERNAL "")
@@ -95,9 +101,9 @@ set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR ${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Develope
 #########
 
 # Internal Representation
-set(EVOLVIX_HEADER_INTREP_DIR ${EVOLVIX_HEADER_DIR}/Internal_Rep        CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_INTREP_DIR ${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep    CACHE INTERNAL "")
-set(EVOLVIX_BUILD_INTREP_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep     CACHE INTERNAL "")
+set(EVOLVIX_HEADER_INTREP_DIR ${EVOLVIX_HEADER_DIR}/Internal_Rep                              CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_INTREP_DIR ${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep                          CACHE INTERNAL "")
+set(EVOLVIX_BUILD_INTREP_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep                           CACHE INTERNAL "")
 
 # Parser Library
 set(EVOLVIX_HEADER_PARSER_DIR  ${EVOLVIX_HEADER_DIR}/Parser                                   CACHE INTERNAL "")
@@ -108,13 +114,13 @@ set(EVOLVIX_BUILD_PARSER_DIR   ${EVOLVIX_BUILD_LIB_DIR}/Parser                  
 
     
 # Worker
-set(EVOLVIX_SOURCE_WORKERS_DIR ${EVOLVIX_SOURCE_DIR}/Workers            CACHE INTERNAL "")
-set(EVOLVIX_BUILD_WORKERS_DIR  ${EVOLVIX_BUILD_DIR}/Workers             CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_WORKERS_DIR ${EVOLVIX_SOURCE_DIR}/Workers                                  CACHE INTERNAL "")
+set(EVOLVIX_BUILD_WORKERS_DIR  ${EVOLVIX_BUILD_DIR}/Workers                                   CACHE INTERNAL "")
 
 # Coordinator
-set(EVOLVIX_SOURCE_COORDINATOR_DIR ${EVOLVIX_SOURCE_DIR}/Coordinator/Source CACHE INTERNAL "")
-set(EVOLVIX_TEST_COORDINATOR_DIR   ${EVOLVIX_SOURCE_DIR}/Coordinator/Test   CACHE INTERNAL "")
-set(EVOLVIX_BUILD_COORDINATOR_DIR  ${EVOLVIX_BUILD_DIR}/Coordinator         CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_COORDINATOR_DIR ${EVOLVIX_SOURCE_DIR}/Coordinator/Source                   CACHE INTERNAL "")
+set(EVOLVIX_TEST_COORDINATOR_DIR   ${EVOLVIX_SOURCE_DIR}/Coordinator/Test                     CACHE INTERNAL "")
+set(EVOLVIX_BUILD_COORDINATOR_DIR  ${EVOLVIX_BUILD_DIR}/Coordinator                           CACHE INTERNAL "")
 
 # Internal Representation
 set(EVOLVIX_HEADER_QUEST_LIB_DIR   ${EVOLVIX_HEADER_INTREP_DIR}/Quest_Messages                CACHE INTERNAL "")
@@ -123,17 +129,17 @@ set(EVOLVIX_SOURCE_QUEST_PROTO_DIR ${EVOLVIX_SOURCE_INTREP_DIR}/Source/Quest_Mes
 set(EVOLVIX_BUILD_QUEST_DIR        ${EVOLVIX_BUILD_INTREP_DIR}/Quest                          CACHE INTERNAL "")
 
 #Logging
-set(EVOLVIX_SOURCE_LOGGER_DIR ${EVOLVIX_SOURCE_DIR}/Logger           CACHE INTERNAL "")
-set(EVOLVIX_BUILD_LOGGER_DIR  ${EVOLVIX_BUILD_DIR}/Logger            CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_LOGGER_DIR ${EVOLVIX_SOURCE_DIR}/Logger                                    CACHE INTERNAL "")
+set(EVOLVIX_BUILD_LOGGER_DIR  ${EVOLVIX_BUILD_DIR}/Logger                                     CACHE INTERNAL "")
 
 #Model analyzers
-set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM         CACHE INTERNAL "")
-set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD                 CACHE INTERNAL "")
-set(EVOLVIX_BUILD_DAE_IDAS_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense CACHE INTERNAL "")
-set(EVOLVIX_BUILD_TSM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/ CACHE INTERNAL "")
+set(EVOLVIX_BUILD_SSA_SDM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM                CACHE INTERNAL "")
+set(EVOLVIX_BUILD_CFD_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD                        CACHE INTERNAL "")
+set(EVOLVIX_BUILD_DAE_IDAS_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense        CACHE INTERNAL "")
+set(EVOLVIX_BUILD_TSM_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager          CACHE INTERNAL "")
 
 #Tools
-set(EVOLVIX_BUILD_TOOL_DIR ${EVOLVIX_BUILD_LIB_DIR}/Tool CACHE INTERNAL "")
+set(EVOLVIX_BUILD_TOOL_DIR ${EVOLVIX_BUILD_LIB_DIR}/Tool                                      CACHE INTERNAL "")
 
 #########
 #########
@@ -152,18 +158,18 @@ include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 #
 #########
 
-set(EVOLVIX_DOXYFILE_MAIN_IN  ${EVOLVIX_SOURCE_DIR}/doxyfile.in                                   CACHE INTERNAL "")
-set(EVOLVIX_DOXYFILE_MAIN_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/evolvix_doxyfile                CACHE INTERNAL "")
+set(EVOLVIX_DOXYFILE_MAIN_IN  ${EVOLVIX_SOURCE_DIR}/doxyfile.in                               CACHE INTERNAL "")
+set(EVOLVIX_DOXYFILE_MAIN_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/evolvix_doxyfile            CACHE INTERNAL "")
 
 set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN  ${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/doxyfile.in              CACHE INTERNAL "")
 set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest_message_doxyfile CACHE INTERNAL "")
 
 
-set(EVOLVIX_VERSION_HEADER_TEMPLATE ${EVOLVIX_HEADER_DIR}/Version.hpp.in  CACHE INTERNAL "")
-set(EVOLVIX_VERSION_HEADER          ${EVOLVIX_HEADER_DIR}/Version.hpp     CACHE INTERNAL "")
+set(EVOLVIX_VERSION_HEADER_TEMPLATE ${EVOLVIX_HEADER_DIR}/Version.hpp.in                      CACHE INTERNAL "")
+set(EVOLVIX_VERSION_HEADER          ${EVOLVIX_HEADER_DIR}/Version.hpp                         CACHE INTERNAL "")
 
-set(EVOLVIX_VERSION_CMAKE_TEMPLATE  ${CMAKE_CURRENT_LIST_DIR}/Version.cmake.in CACHE INTERNAL "")
-set(EVOLVIX_VERSION_CMAKE           ${CMAKE_CURRENT_LIST_DIR}/Version.cmake    CACHE INTERNAL "")
+set(EVOLVIX_VERSION_CMAKE_TEMPLATE  ${CMAKE_CURRENT_LIST_DIR}/Version.cmake.in                CACHE INTERNAL "")
+set(EVOLVIX_VERSION_CMAKE           ${CMAKE_CURRENT_LIST_DIR}/Version.cmake                   CACHE INTERNAL "")
 
 configure_file(
   ${EVOLVIX_VERSION_CMAKE_TEMPLATE}

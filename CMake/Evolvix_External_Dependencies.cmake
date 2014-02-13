@@ -129,13 +129,13 @@ function(Set_Up_External_Project_boost)
         --prefix=${EVOLVIX_BUILD_DEPS_DIR}
         --build-dir=${EVOLVIX_BUILD_BOOST_DIR}
         link=static
-        variant=debug
+        variant=release
     )
                   
     if("${COMPILER}" STREQUAL "msvc")
     	set(Visual_Studio TRUE)
         set(boost_Bootstrap_Cmd bootstrap.bat )   
-        set(boost_b2_Cmd  ${boost_b2_Cmd} toolset=msvc)
+        set(boost_b2_Cmd  ${boost_b2_Cmd} toolset=msvc runtime-link=static)
     elseif("${COMPILER}" STREQUAL "gcc")
         set(boost_Bootstrap_Cmd ./bootstrap.sh )   
         set(boost_b2_Cmd  ./${boost_b2_Cmd} toolset=gcc cxxflags=-std=c++11)
@@ -168,12 +168,13 @@ function(Set_Up_External_Project_boost)
 	)
     
     if(Visual_Studio)
-	    set(boost_Lib_Prefix      "${EVOLVIX_BUILD_DEPS_DIR}/lib/lib")
+	    set(boost_Lib_Prefix  "${EVOLVIX_BUILD_DEPS_DIR}/lib/lib")
+		set(boost_Lib_Suffix  "-vc110-mt-s-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}${CMAKE_STATIC_LIBRARY_SUFFIX}") 
     else()
-	    set(boost_Lib_Prefix      "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}")
+	    set(boost_Lib_Prefix  "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}")
+		set(boost_Lib_Suffix  "") 
     endif()
 
-    set(boost_Lib_Suffix      "-vc110-mt-gd-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}${CMAKE_STATIC_LIBRARY_SUFFIX}") 
 
 	set(BOOST_FILESYSTEM_LIB  "${boost_Lib_Prefix}boost_filesystem${boost_Lib_Suffix}"      CACHE INTERNAL "")
 	set(BOOST_SYSTEM_LIB      "${boost_Lib_Prefix}boost_system${boost_Lib_Suffix}"          CACHE INTERNAL "")
@@ -311,7 +312,7 @@ function(Set_Up_External_Project_muparser)
         return()
     endif()  
    
-    set(muParser_Config_Cmd ${EVOLVIX_SOURCE_MUPARSER_DIR}/configure --enable-debug=yes --enable-shared=no --enable-samples=no)
+    set(muParser_Config_Cmd ${EVOLVIX_SOURCE_MUPARSER_DIR}/configure --enable-debug=no --enable-shared=no --enable-samples=no)
     if("${COMPILER}" STREQUAL "msvc")
 		message(STATUS "Building muparser from source is not currently supported for MSVC")
 		message(STATUS "Put the muparser libs and header files into Evolvix/Build/Dependencies prior to building the project. Contact the Evolvix team for support if necessary.")
@@ -326,7 +327,7 @@ function(Set_Up_External_Project_muparser)
         message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that muparser builds correctly using your build tool of choice.")
 	endif()
 
-	set(MUPARSER_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparserd${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(MUPARSER_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
 	set(MUPARSER_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_LIB_NAME} CACHE INTERNAL "")
     set(MUPARSER_TARGET_EXISTS TRUE CACHE INTERNAL "")
 
@@ -345,7 +346,7 @@ function(Set_Up_External_Project_muparser)
 		    TARGET muparser
 		    POST_BUILD
 
-		    COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/inclusade
+		    COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/include
 		    COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/lib
 
 		    COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser/include ${EVOLVIX_BUILD_DEPS_DIR}/include/muParser
@@ -382,8 +383,8 @@ function(Set_Up_External_Project_IDAS)
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector   ${EVOLVIX_BUILD_DEPS_DIR}/include/nvector
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials  ${EVOLVIX_BUILD_DEPS_DIR}/include/sundials
 
-        COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/src/idas/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}           ${EVOLVIX_BUILD_DEPS_DIR}/lib/
-        COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/src/nvec_ser/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX} ${EVOLVIX_BUILD_DEPS_DIR}/lib/
+        #COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/src/idas/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}           ${EVOLVIX_BUILD_DEPS_DIR}/lib/
+        #COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/src/nvec_ser/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX} ${EVOLVIX_BUILD_DEPS_DIR}/lib/
         COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h ${EVOLVIX_BUILD_DEPS_DIR}/include/sundials/
     )
 

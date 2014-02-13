@@ -78,13 +78,7 @@ protected:
     virtual void SetUp() {
         Run_Regex = boost::regex("Test run.");
 
-        #if defined(__linux__) || defined(__APPLE__)
-                chdir(Build_Dir.c_str());
-        #elif _WIN32
-                SetCurrentDirectory(Build_Dir.c_str());
-        #else
-                ELOG(CRITICAL) << "Can't detect the OS.";
-        #endif
+        BFS::current_path(Build_Dir);
     }
 
     static std::pair<int, std::string> Get_Ret_Code_And_Output(std::string Command) {

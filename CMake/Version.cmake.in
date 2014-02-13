@@ -45,8 +45,8 @@
 set(EVOLVIX_VERSION_MAJOR   "0") # Signifies incompatabilities between version
 set(EVOLVIX_VERSION_MINOR   "2") # Signficant changes, enough for production release, but compatability is guaranteed
 set(EVOLVIX_VERSION_PATCH   "0") # Bug fixes and minor modifications to existing features
-set(EVOLVIX_VERSION_RELEASE "2") # 0=DEV, 1=ALPHA, 2=BETA, 3=RC1, 4=RC2, ... , 8=RC6, 9=final production release
-set(EVOLVIX_VERSION_MERGE   "0") # Every time an issue branch is merged into a dev- branch this should be incremented or set to "999" for a public release (this value can be changed below)
+set(EVOLVIX_VERSION_RELEASE "3") # 0=DEV, 1=ALPHA, 2=BETA, 3=RC1, 4=RC2, ... , 8=RC6, 9=final production release
+set(EVOLVIX_VERSION_MERGE   "999") # Every time an issue branch is merged into a dev- branch this should be incremented or set to "999" for a public release (this value can be changed below)
 
 
 set(EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE "999") # This is the value to set EVOLVIX_VERSION_MERGE to when releasing publicly

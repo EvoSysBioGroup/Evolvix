@@ -42,7 +42,8 @@
 
 #CMAKE_CXX_COMPILER_ID is not set until after the project is declared
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-set(COMPILER "msvc")
+	set(COMPILER "msvc")
+	configure_msvc_runtime_static()
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     set(COMPILER "gcc")
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")

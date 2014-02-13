@@ -1,8 +1,11 @@
-gmock-*/msvc/2010/gmock*.suo
-gmock-*/msvc/2010/gmock.sdf
-gmock-*/msvc/2010/gmock.opensdf
-gmock-*/msvc/2010/Debug/*
-gmock-*/msvc/2010/Release/*
-gmock-*/msvc/2010/x64/*
-gmock-*/msvc/2010/Win32/*
+*.suo
+*.sdf
+*.opensdf
+*.lastbuildstate
+*.tlog
+*.unsuccessfulbuild
+*/msvc/2010/Debug/*
+*/msvc/2010/Release/*
+*/msvc/2010/x64/*
+*/msvc/2010/Win32/*
 
