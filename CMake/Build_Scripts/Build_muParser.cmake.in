@@ -1,0 +1,78 @@
+
+
+include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+
+set(muParser_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/muParser/install_successful.flag)
+
+if(${BUILD_TYPE} STREQUAL Debug)
+    set(MUPARSER_LIB_NAME   @MUPARSER_D_LIB_NAME@)
+    set(MUPARSER_LIB        @MUPARSER_D_LIB@)
+    set(Current_Build_Variant debug)
+    set(Enable_Debug yes)
+    set(RTL_Debug Debug)
+elseif(${BUILD_TYPE} STREQUAL Release)
+    set(MUPARSER_LIB_NAME   @MUPARSER_LIB_NAME@)
+    set(MUPARSER_LIB        @MUPARSER_LIB@)
+    set(Current_Build_Variant release)
+    set(Enable_Debug no)
+    set(RTL_Debug)
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_muParser.cmake.in")
+endif()
+
+Find_Files(MUPARSER_LIB_NAME @EVOLVIX_BUILD_DEPS_DIR@/lib muParser_Libs_Found)
+
+if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
+
+    # Make the destination directories
+    execute_process(
+	    COMMAND ${CMAKE_COMMAND} -E make_directory @EVOLVIX_BUILD_DEPS_DIR@/include
+	    COMMAND ${CMAKE_COMMAND} -E make_directory @EVOLVIX_BUILD_DEPS_DIR@/lib
+    )	
+
+    if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
+
+        execute_process(
+            WORKING_DIRECTORY "@EVOLVIX_SOURCE_MUPARSER_MSVC_DIR@"
+            COMMAND msbuild muparser.sln /p:Configuration=${BUILD_TYPE}\ Static /p:Platform=x64 /target:muParser
+        )
+
+	    # Copy the libs into the dependencies lib dir
+	    execute_process(
+	        COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_MUPARSER_DIR@/lib/${MUPARSER_LIB_NAME}" "@EVOLVIX_BUILD_DEPS_DIR@/lib"
+	    )	
+
+
+    else()
+        set(muParser_Config_Cmd "@EVOLVIX_SOURCE_MUPARSER_DIR@/configure" --prefix="@EVOLVIX_BUILD_DEPS_DIR@" --enable-debug=${Enable_Debug} --enable-shared=no --enable-samples=no)
+
+        if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
+    	    set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=g++ "CXXFLAGS=-std=c++11")
+        elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+            set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=clang++ "CXXFLAGS=-std=c++11 -stdlib=libc++")
+        else()
+            message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Build_Scripts/Build_muParser.cmake.in script so that muparser builds correctly using your build tool of choice.")
+        endif()
+	        
+	    execute_process(
+		    WORKING_DIRECTORY  "@EVOLVIX_SOURCE_MUPARSER_DIR@"
+		    COMMAND ${muParser_Config_Cmd}
+            COMMAND make install
+	    )
+			
+	    # Copy the libs into the dependencies lib dir
+	    execute_process(
+    #		COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_MUPARSER_DIR@/lib/${MUPARSER_LIB_NAME}" "@EVOLVIX_BUILD_DEPS_DIR@/lib"
+	    )	
+    endif()
+endif()
+
+if(NOT EXISTS "${muParser_Successful_Install_Flag}")
+    execute_process(
+	    COMMAND ${CMAKE_COMMAND} -E copy_directory "@EVOLVIX_SOURCE_MUPARSER_DIR@/include" "@EVOLVIX_BUILD_DEPS_DIR@/include/muParser"
+        COMMAND ${CMAKE_COMMAND} -E touch "${muParser_Successful_Install_Flag}"
+    )
+)
+
+
+

@@ -16,17 +16,17 @@ IF EXIST ..\Build (
 	IF EXIST %Build_Dir%  (move %Build_Dir% %Save_Dir%\ )
 
 	rmdir /S /Q ..\Build
-    PING 127.0.0.1 -n 2 -w 5000 >NUL
+    PING 127.0.0.1 -n 3 -w 5000 >NUL
 
     mkdir ..\Build
-    PING 127.0.0.1 -n 2 -w 5000 >NUL
+    PING 127.0.0.1 -n 3 -w 5000 >NUL
 
     move %Save_Dir%\Dependencies ..\Build\
     move %Save_Dir%\Build ..\Build\
-    PING 127.0.0.1 -n 2 -w 5000 >NUL
+    PING 127.0.0.1 -n 3 -w 5000 >NUL
 
 	rmdir /S /Q %Save_Dir%
-    PING 127.0.0.1 -n 2 -w 5000 >NUL
+    PING 127.0.0.1 -n 3 -w 5000 >NUL
 
 )
 

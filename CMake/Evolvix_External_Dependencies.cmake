@@ -45,29 +45,32 @@ set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_DIR}/cmake/Build_Script
 #########
 
 # ANTLR (ToDo : At some point the files here should get copied into Build/Dependencies/include
-set(Evolvix_Source_ANTLR_Dir        ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR)
-set(Evolvix_Header_ANTLR_Dir        ${Evolvix_Source_ANTLR_Dir}/ANTLR_Cpp_Library/include)
-set(ANTLR_Jar_File                  ${Evolvix_Source_ANTLR_Dir}/antlr3-latest-version.jar)
-set(Evolvix_Build_ANTLR_In_Script   ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ANTLR.cmake.in)
-set(Evolvix_Build_ANTLR_Out_Script  ${Evolvix_Build_Scripts_Path}/Build_ANTLR.cmake)
+set(Evolvix_Source_ANTLR_Dir            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR)
+set(Evolvix_Header_ANTLR_Dir            ${Evolvix_Source_ANTLR_Dir}/ANTLR_Cpp_Library/include)
+set(ANTLR_Jar_File                      ${Evolvix_Source_ANTLR_Dir}/antlr3-latest-version.jar)
+set(Evolvix_Build_ANTLR_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ANTLR.cmake.in)
+set(Evolvix_Build_ANTLR_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_ANTLR.cmake)
 
 # boost
 set(EVOLVIX_BOOST_MAJOR_VERSION "1")
 set(EVOLVIX_BOOST_MINOR_VERSION "55")
 set(EVOLVIX_BOOST_PATCH_VERSION "0")
 
-set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost)
-set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MAJOR_VERSION})
-set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MINOR_VERSION})
-set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_PATCH_VERSION})
-set(Evolvix_Build_boost_In_Script   ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Boost.cmake.in)
-set(Evolvix_Build_boost_Out_Script  ${Evolvix_Build_Scripts_Path}/Build_Boost.cmake)
-set(EVOLVIX_BUILD_BOOST_DIR         ${EVOLVIX_BUILD_DEPS_BUILD_DIR})
+set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost)
+set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MAJOR_VERSION})
+set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MINOR_VERSION})
+set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_PATCH_VERSION})
+set(Evolvix_Build_boost_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Boost.cmake.in)
+set(Evolvix_Build_boost_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_Boost.cmake)
+set(EVOLVIX_BUILD_BOOST_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR})
 
 # muparser 
-set(EVOLVIX_SOURCE_MUPARSER_DIR     ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3)
-set(EVOLVIX_BUILD_MUPARSER_SCRIPT   ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
-set(EVOLVIX_BUILD_MUPARSER_DIR      ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser)
+set(EVOLVIX_SOURCE_MUPARSER_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3)
+set(EVOLVIX_SOURCE_MUPARSER_MSVC_DIR    ${EVOLVIX_SOURCE_MUPARSER_DIR}/build/msvc2010)
+set(EVOLVIX_BUILD_MUPARSER_SCRIPT       ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
+set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser)
+set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_muParser.cmake.in)
+set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
 
 # Protocol Buffers
 set(EVOLVIX_SOURCE_PROTOBUF_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
@@ -313,47 +316,22 @@ function(Set_Up_External_Project_muparser)
         return()
     endif()  
    
-    set(muParser_Config_Cmd ${EVOLVIX_SOURCE_MUPARSER_DIR}/configure --enable-debug=no --enable-shared=no --enable-samples=no)
-    if(${EVOLVIX_COMPILER} STREQUAL "msvc")
-		message(STATUS "Building muparser from source is not currently supported for MSVC")
-		message(STATUS "Put the muparser libs and header files into Evolvix/Build/Dependencies prior to building the project. Contact the Evolvix team for support if necessary.")
+    set(MUPARSER_D_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparserd${CMAKE_STATIC_LIBRARY_SUFFIX})
+    set(MUPARSER_LIB_NAME   ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
+    set(MUPARSER_D_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_D_LIB_NAME} CACHE INTERNAL "")
+    set(MUPARSER_LIB        ${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_LIB_NAME} CACHE INTERNAL "")
 
-    	set(Visual_Studio TRUE)
-        add_custom_target(muparser) 
-	elseif(${EVOLVIX_COMPILER} STREQUAL "gcc")
-		set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=g++ "CXXFLAGS=-std=c++11")
-    elseif(${EVOLVIX_COMPILER} STREQUAL "clang")
-        set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=clang++ "CXXFLAGS=-std=c++11 -stdlib=libc++")
-	else()
-        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that muparser builds correctly using your build tool of choice.")
-	endif()
+    configure_file(
+        ${Evolvix_Build_muParser_In_Script}
+        ${Evolvix_Build_muParser_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(muparser
+        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_muParser_Out_Script}"
+    )
 
-	set(MUPARSER_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(MUPARSER_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_LIB_NAME} CACHE INTERNAL "")
     set(MUPARSER_TARGET_EXISTS TRUE CACHE INTERNAL "")
-
-    if(NOT Visual_Studio)
-        set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_MUPARSER_DIR}) 
-        set(muParser_Config_Cmd ${muParser_Config_Cmd} --prefix=${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser --enable-shared=no --enable-samples=no)
-	        
-	    ExternalProject_Add(muparser
-		    SOURCE_DIR ${EVOLVIX_SOURCE_MUPARSER_DIR}
-		    BINARY_DIR ${EVOLVIX_BUILD_MUPARSER_DIR}
-		    CONFIGURE_COMMAND ${muParser_Config_Cmd}
-	    )
-			
-	    # Copy the libs into the dependencies lib dir
-	    ADD_CUSTOM_COMMAND(
-		    TARGET muparser
-		    POST_BUILD
-
-		    COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/include
-		    COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/lib
-
-		    COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser/include ${EVOLVIX_BUILD_DEPS_DIR}/include/muParser
-		    COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muParser/lib/${MUPARSER_LIB_NAME} ${EVOLVIX_BUILD_DEPS_DIR}/lib
-	    )	
-    endif()
 
 endfunction()
 
