@@ -2,43 +2,34 @@
 REM @ECHO OFF
 
 set Deps_Dir=..\Build\Dependencies
-set Save_Dir=%Deps_Dir%\save_from_deletion
+set Build_Dir=..\Build\Build
+set Save_Dir=..\save_from_deletion
 set Cmake_Dir=%Deps_Dir%\cmake
-set Boost_Dir=%Cmake_Dir%\boost
 
 IF EXIST ..\Build (
-	IF NOT EXIST %Save_Dir% (
-		mkdir %Save_Dir%
-		IF EXIST %Cmake_Dir% (
-			IF EXIST %Boost_Dir% (
-				set Moved_Boost=1
-				move %Boost_Dir% %Save_Dir%\
-			)
-
-			rmdir /S /Q %Cmake_Dir%
-
-			IF DEFINED Moved_Boost (
-				IF NOT EXIST %Cmake_Dir% (mkdir %Cmake_Dir%)
-				move %Save_Dir%\boost %Cmake_Dir%\
-			)
-		)
-		rmdir %Save_Dir%
-	)
+	mkdir %Save_Dir%
 
 	IF EXIST %Deps_Dir% (
-		set Moved_Deps=1
-		mkdir temp\Build
-		move %Deps_Dir% temp\Build\
-	)
-	
-	rmdir /S /Q ..\Build
+	    IF EXIST %Cmake_Dir% ( rmdir /S /Q %Cmake_Dir% )
+        move %Deps_Dir% %Save_Dir%\
+    )
+	IF EXIST %Build_Dir%  (move %Build_Dir% %Save_Dir%\ )
 
-	IF DEFINED Moved_Deps (
-		move temp\Build ../
-		rmdir temp
-	)
+	rmdir /S /Q ..\Build
+    PING 127.0.0.1 -n 2 -w 5000 >NUL
+
+    mkdir ..\Build
+    PING 127.0.0.1 -n 2 -w 5000 >NUL
+
+    move %Save_Dir%\Dependencies ..\Build\
+    move %Save_Dir%\Build ..\Build\
+    PING 127.0.0.1 -n 2 -w 5000 >NUL
+
+	rmdir /S /Q %Save_Dir%
+    PING 127.0.0.1 -n 2 -w 5000 >NUL
+
 )
 
 
-Configure_Evolvix_Project.bat
+Configure_Evolvix_Project_VS.bat
 

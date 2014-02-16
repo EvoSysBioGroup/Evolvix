@@ -76,7 +76,7 @@ set(EVOLVIX_BUILD_PROTOBUF_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf)
 # sundials
 set(EVOLVIX_SOURCE_SUNDIALS_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
 set(EVOLVIX_BUILD_SUNDIALS_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/sundials)
-    # IDAS
+# IDAS
 set(EVOLVIX_SOURCE_IDAS_DIR ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0)
 set(EVOLVIX_BUILD_IDAS_DIR  ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
 
@@ -363,15 +363,8 @@ function(Set_Up_External_Project_IDAS)
         return()
     endif()
 
-    set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_IDAS_DIR})
-        
-    ExternalProject_Add(sundials_IDAS
-        SOURCE_DIR ${EVOLVIX_SOURCE_IDAS_DIR}
-        BINARY_DIR ${EVOLVIX_BUILD_IDAS_DIR}
-        LOG_BUILD 1    
-        INSTALL_COMMAND ""
-    )
-    
+    add_subdirectory(${EVOLVIX_SOURCE_IDAS_DIR} ${EVOLVIX_BUILD_IDAS_DIR})
+
     # Copy the libs into the dependencies lib dir
     ADD_CUSTOM_COMMAND(
         TARGET sundials_IDAS
@@ -384,14 +377,13 @@ function(Set_Up_External_Project_IDAS)
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector   ${EVOLVIX_BUILD_DEPS_DIR}/include/nvector
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials  ${EVOLVIX_BUILD_DEPS_DIR}/include/sundials
 
-        #COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/src/idas/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}           ${EVOLVIX_BUILD_DEPS_DIR}/lib/
-        #COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/src/nvec_ser/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX} ${EVOLVIX_BUILD_DEPS_DIR}/lib/
         COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h ${EVOLVIX_BUILD_DEPS_DIR}/include/sundials/
+
     )
 
-    # Tell the rest of the project where to find the libs
-    set(SUNDIALS_IDAS_LIB    ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX}       CACHE INTERNAL "")
-    set(SUNDIALS_NVECSER_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX} CACHE INTERNAL "")
+    # Use sundials_idas_static sundials_nvecserial_shared
+
     set(IDAS_TARGET_EXISTS TRUE CACHE INTERNAL "")
+
 endfunction()
 

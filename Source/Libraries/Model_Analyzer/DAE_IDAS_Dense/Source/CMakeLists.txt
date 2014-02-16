@@ -61,8 +61,8 @@ add_library(DAE_IDAS_Dense_Lib STATIC
 add_dependencies(DAE_IDAS_Dense_Lib sundials_IDAS muparser)
 	
 target_link_libraries(DAE_IDAS_Dense_Lib
-	"${SUNDIALS_IDAS_LIB}"
-	"${SUNDIALS_NVECSER_LIB}"
+	sundials_idas_static
+    sundials_nvecserial_static
 	TSM_Lib
 	${MUPARSER_LIB}
     Logger_Lib
