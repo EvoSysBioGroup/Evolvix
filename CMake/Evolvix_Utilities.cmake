@@ -201,6 +201,39 @@ macro(Find_System_Installed_External_Dependencies)
 endmacro()
 #/////////////////////////////////////////////////////////////////////////////
 
+
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   Takes list of files to find in a given path and returns true if they are all found
+##
+#/////////////////////////////////////////////////////////////////////////////
+function(Find_Files File_List File_Path Result_Var)
+    
+    foreach(item ${${File_List}})
+        get_filename_component(File_Name ${item} NAME)
+        find_file(File_Found
+            ${File_Name}
+            PATHS ${File_Path}
+            NO_DEFAULT_PATH
+            NO_CMAKE_ENVIRONMENT_PATH
+            NO_CMAKE_PATH
+            NO_SYSTEM_ENVIRONMENT_PATH
+            NO_CMAKE_SYSTEM_PATH
+        )
+        if(NOT File_Found)
+            set(${Result_Var} FALSE PARENT_SCOPE)
+            return()
+        endif()
+    endforeach()
+
+    set(${Result_Var} TRUE PARENT_SCOPE)
+
+endfunction()
+#/////////////////////////////////////////////////////////////////////////////
+
+
+
 #/////////////////////////////////////////////////////////////////////////////
 ##
 #   This sets the runtime-link type for MSVC

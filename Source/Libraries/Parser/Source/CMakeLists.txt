@@ -43,25 +43,21 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_boost()
+Set_Up_External_Project_ANTLR()
 
 # Set the project name
 project(Evolvix_Parser_Lib)
 
-# ToDo : Copy the ANTLR source headers into the deps include dir and remove this line
-include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
-
 # ANTLR assumes the cpp and hpp files are in the same directory, so we need to include the header dir explicitly
 include_directories("${EVOLVIX_HEADER_PARSER_DIR}")
-
-
-# Grab all the grammar files
-file(GLOB_RECURSE Evolvix_Language_Grammar_Files ${EVOLVIX_SOURCE_GRAMMAR_DIR}/*.g)
-
 
 # Put any headers here
 set(Evolvix_Parser_Header_Files
     "${EVOLVIX_HEADER_DIR}/Parser.hpp"
 )
+
+# Grab all the grammar files
+file(GLOB_RECURSE Evolvix_Language_Grammar_Files "${EVOLVIX_SOURCE_GRAMMAR_DIR}/*.g")
 
 # And any non-generated source files here
 set(Evolvix_Parser_Source_Files
@@ -69,66 +65,10 @@ set(Evolvix_Parser_Source_Files
     "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_File_Parsing.cpp"
 )
 
-# Grab all the headers from the ANTLR CPP target header library
-file(GLOB ANTLR_Cpp_Headers
-    "${EVOLVIX_HEADER_ANTLR_DIR}/*.hpp"
-    "${EVOLVIX_HEADER_ANTLR_DIR}/*.inl"
-)
-
-
-
-
-find_package(Java)
-set(ANTLR_OPTIONS "-report" "-verbose")
-set(ANTLR_COMMAND "${Java_JAVA_EXECUTABLE}" -jar "${ANTLR_JAR_FILE}" -o "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated" ${ANTLR_OPTIONS})
-
-set(Evolvix_Generated_Parser_Headers)
-set(Evolvix_Generated_Parser_Sources)
-set(Evolvix_Generated_Grammar_Token_Files)
-
-# Loop through each grammar file to build the file list to build the Parser library
-foreach(file ${Evolvix_Language_Grammar_Files})
-    get_filename_component(temp_base_name ${file} NAME_WE)
-    set(temp_Lexer_name             "${temp_base_name}Lexer")
-    set(temp_Parser_name            "${temp_base_name}Parser")
-
-    # Set the locations of the lexer generated files
-    set(temp_Lexer_cpp_file         "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/${temp_Lexer_name}.cpp")
-    set(temp_Lexer_header_src       "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/${temp_Lexer_name}.hpp")
-    set(temp_Lexer_header_dest      "${EVOLVIX_HEADER_PARSER_DIR}/${temp_Lexer_name}.hpp")
-
-    # Add the final cpp and hpp files to the list of files for the entire Parser project
-    set(Evolvix_Generated_Parser_Headers   ${Evolvix_Generated_Parser_Headers} ${temp_Lexer_header_dest})
-    set(Evolvix_Generated_Parser_Sources   ${Evolvix_Generated_Parser_Sources} ${temp_Lexer_cpp_file})
-    
-    # Set the locations of the parser generated files
-    set(temp_Parser_cpp_file        "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/${temp_Parser_name}.cpp")
-    set(temp_Parser_header_src      "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/${temp_Parser_name}.hpp")
-    set(temp_Parser_header_dest     "${EVOLVIX_HEADER_PARSER_DIR}/${temp_Parser_name}.hpp")
-    
-    set(Evolvix_Generated_Parser_Headers  ${Evolvix_Generated_Parser_Headers} ${temp_Parser_header_dest})
-    set(Evolvix_Generated_Parser_Sources  ${Evolvix_Generated_Parser_Sources} ${temp_Parser_cpp_file})
-
-    set(temp_token_file             "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/${temp_base_name}.tokens")
-    set(Evolvix_Generated_Grammar_Token_Files ${Evolvix_Generated_Grammar_Token_Files} "${temp_token_file}")
-    
-    if(Java_JAVA_EXECUTABLE)
-
-        add_custom_command(
-            OUTPUT ${temp_Lexer_cpp_file}
-            OUTPUT ${temp_Lexer_header_dest}
-            OUTPUT ${temp_Parser_cpp_file}
-            OUTPUT ${temp_Parser_header_dest}
-            OUTPUT ${temp_token_file}
-            COMMAND ${ANTLR_COMMAND} ${file}
-            COMMAND ${CMAKE_COMMAND} -E rename   ${temp_Parser_header_src} ${temp_Parser_header_dest}
-            COMMAND ${CMAKE_COMMAND} -E rename   ${temp_Lexer_header_src}  ${temp_Lexer_header_dest}
-            DEPENDS ${file}
-        )
-    endif()
-endforeach()
-
-
+# And any generated files here
+file(GLOB_RECURSE Evolvix_Generated_Parser_Headers      "${EVOLVIX_HEADER_PARSER_DIR}/*.hpp")
+file(GLOB_RECURSE Evolvix_Generated_Parser_Sources      "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.cpp")
+file(GLOB_RECURSE Evolvix_Generated_Grammar_Token_Files "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.tokens")
 
 
 # Loop through each example Quest file to move to the Parser build dir
@@ -151,7 +91,6 @@ foreach(file ${EVOLVIX_EXAMPLE_QUEST_FILES})
     break()
 endforeach()
 
-source_group(ANTLR_Headers           FILES ${ANTLR_Cpp_Headers})
 source_group(Quest_Examples\\Working FILES ${Evolvix_Parser_Example_Quest_Files})    
 source_group(Quest_Examples\\Source  FILES ${EVOLVIX_EXAMPLE_QUEST_FILES})
 source_group(Grammar_Files           FILES ${Evolvix_Language_Grammar_Files})
@@ -162,7 +101,6 @@ add_library(Evolvix_Parser_Lib STATIC
     ${Evolvix_Parser_Header_Files}
     ${Evolvix_Parser_Source_Files}
     
-    ${ANTLR_Cpp_Headers}
     ${Evolvix_Generated_Parser_Sources}
     ${Evolvix_Generated_Parser_Headers}
     ${Evolvix_Generated_Grammar_Token_Files}
@@ -173,10 +111,5 @@ add_library(Evolvix_Parser_Lib STATIC
     ${EVOLVIX_EXAMPLE_QUEST_FILES}    
 )
 
-#target_link_Libraries(Evolvix_Parser_Lib
-#    ${BOOST_FILESYSTEM_LIB}
-#    ${BOOST_SYSTEM_LIB}
-#)
-
-add_dependencies(Evolvix_Parser_Lib boost Internal_Rep_Lib)
+add_dependencies(Evolvix_Parser_Lib ANTLR Internal_Rep_Lib)
 

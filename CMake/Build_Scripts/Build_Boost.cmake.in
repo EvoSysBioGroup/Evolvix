@@ -1,0 +1,82 @@
+
+
+include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+
+set(BOOST_DEBUG_LIBS   @BOOST_DEBUG_LIBS@)
+set(BOOST_RELEASE_LIBS @BOOST_RELEASE_LIBS@)
+set(Boost_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/boost/install_successful.flag)
+
+if(${BUILD_TYPE} STREQUAL Debug)
+    set(Current_Build_Variant debug)
+    Find_Files(BOOST_DEBUG_LIBS @EVOLVIX_BUILD_DEPS_DIR@/lib Boost_Libs_Found)
+elseif(${BUILD_TYPE} STREQUAL Release)
+    set(Current_Build_Variant release)
+    Find_Files(BOOST_RELEASE_LIBS @EVOLVIX_BUILD_DEPS_DIR@/lib Boost_Libs_Found)
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_boost.cmake.in")
+endif()
+
+if(EXISTS "${Boost_Successful_Install_Flag}" AND ${Boost_Libs_Found} STREQUAL "TRUE")
+    return()
+endif()
+                  
+if(@EVOLVIX_TARGET_SYSTEM_ARCHITECTURE@ MATCHES "x86")
+    set(boost_architecture "x86")
+elseif(@EVOLVIX_TARGET_SYSTEM_ARCHITECTURE@ MATCHES "AMD64")
+    set(boost_architecture "x86")
+elseif(@EVOLVIX_TARGET_SYSTEM_ARCHITECTURE@ MATCHES "ia64")
+    set(boost_architecture "ia64")
+else()
+    message("Architecture not recognized. EVOLVIX_TARGET_SYSTEM_ARCHITECTURE: ${EVOLVIX_TARGET_SYSTEM_ARCHITECTURE}")
+    message(FATAL_ERROR "Configure the Evolvix build system to handle your processor architecture and then configure the boost section in /Cmake/Evolvix_External_Dependencies.cmake to use it.")
+endif()
+
+if(NOT(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 32 OR @EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 64))
+    message(FATAL_ERROR "Non-standard address model detected in Cmake/Evolvix_External_Dependencies.cmake setup_external_project_boost function.  Address size: ${EVOLVIX_TARGET_ADDRESS_MODEL}. If this is supposed to work then, configure the aforementioned function to use it.")
+endif()
+
+set(boost_b2_Cmd b2
+    architecture=${boost_architecture}
+    address-model=@EVOLVIX_TARGET_ADDRESS_MODEL@
+    --prefix=@EVOLVIX_BUILD_DEPS_DIR@
+    --build-dir=@EVOLVIX_BUILD_BOOST_DIR@
+    link=static
+    variant=${Current_Build_Variant}
+)
+
+set(Boost_Binary @EVOLVIX_SOURCE_BOOST_DIR@/b2)
+
+if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
+    set(Boost_Binary ${Boost_Binary}.exe)
+    set(boost_Bootstrap_Cmd bootstrap.bat )
+    set(ENV{VS_UNICODE_OUTPUT})
+    set(boost_b2_Cmd  ${boost_b2_Cmd} --abbreviate-paths toolset=msvc runtime-link=static)
+elseif(@EVOLVIX_COMPILER@ STREQUAL "gcc")
+    set(boost_Bootstrap_Cmd ./bootstrap.sh )   
+    set(boost_b2_Cmd  ./@boost_b2_Cmd} toolset=gcc cxxflags=-std=c++11)
+elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+    set(boost_Bootstrap_Cmd ./bootstrap.sh )
+    set(boost_b2_Cmd  ./${boost_b2_Cmd} toolset=clang -std=c++11\\\ -stdlib=libc++ linkflags=-stdlib=libc++)
+	set(boost_b2_Cmd  ${boost_b2_Cmd} cxxflags=-arch\ x86_64\ -fvisibility=hidden\ -fvisibility-inlines-hidden\ -ftemplate-depth=256) 
+else()
+    message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Build_Scripts/Build_boost.cmake.in script so that boost's b2 executable builds correctly using your build tool of choice.")
+endif()
+
+if(NOT EXISTS ${Boost_Binary})
+    execute_process(
+        WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
+        COMMAND ${boost_Bootstrap_Cmd} > boost_build.log
+    )
+endif()
+
+execute_process(
+    WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
+    COMMAND ${boost_b2_Cmd} install
+)
+	
+execute_process(
+	COMMAND ${CMAKE_COMMAND} -E copy_directory @EVOLVIX_BUILD_DEPS_DIR@/include/boost-@boost_Version@/boost @EVOLVIX_BUILD_DEPS_DIR@/include/boost
+#	COMMAND ${CMAKE_COMMAND} -E remove_directory @EVOLVIX_BUILD_DEPS_DIR@/include/boost-@boost_Version@
+    COMMAND ${CMAKE_COMMAND} -E touch "${Boost_Successful_Install_Flag}"
+)
+    

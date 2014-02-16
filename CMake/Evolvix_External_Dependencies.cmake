@@ -35,6 +35,7 @@
 
 include(ExternalProject)
 
+set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_DIR}/cmake/Build_Scripts)
 
 #########
 #########
@@ -44,46 +45,52 @@ include(ExternalProject)
 #########
 
 # ANTLR (ToDo : At some point the files here should get copied into Build/Dependencies/include
-set(EVOLVIX_SOURCE_ANTLR_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR                    CACHE INTERNAL "")
-set(EVOLVIX_HEADER_ANTLR_DIR ${EVOLVIX_SOURCE_ANTLR_DIR}/ANTLR_Cpp_Library/include    CACHE INTERNAL "")
-set(ANTLR_JAR_FILE           ${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar    CACHE INTERNAL "")
+set(Evolvix_Source_ANTLR_Dir        ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR)
+set(Evolvix_Header_ANTLR_Dir        ${Evolvix_Source_ANTLR_Dir}/ANTLR_Cpp_Library/include)
+set(ANTLR_Jar_File                  ${Evolvix_Source_ANTLR_Dir}/antlr3-latest-version.jar)
+set(Evolvix_Build_ANTLR_In_Script   ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ANTLR.cmake.in)
+set(Evolvix_Build_ANTLR_Out_Script  ${Evolvix_Build_Scripts_Path}/Build_ANTLR.cmake)
 
 # boost
-set(EVOLVIX_BOOST_MAJOR_VERSION "1"                                                     CACHE INTERNAL "")
-set(EVOLVIX_BOOST_MINOR_VERSION "54"                                                    CACHE INTERNAL "")
-set(EVOLVIX_BOOST_PATCH_VERSION "0"                                                     CACHE INTERNAL "")
+set(EVOLVIX_BOOST_MAJOR_VERSION "1")
+set(EVOLVIX_BOOST_MINOR_VERSION "55")
+set(EVOLVIX_BOOST_PATCH_VERSION "0")
 
-set(EVOLVIX_SOURCE_BOOST_DIR      ${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost           CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_BOOST_DIR      ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MAJOR_VERSION} CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_BOOST_DIR      ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MINOR_VERSION} CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_BOOST_DIR      ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_PATCH_VERSION} CACHE INTERNAL "")
-set(EVOLVIX_BUILD_BOOST_DIR       ${EVOLVIX_BUILD_DEPS_DIR}/cmake/boost                 CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost)
+set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MAJOR_VERSION})
+set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MINOR_VERSION})
+set(EVOLVIX_SOURCE_BOOST_DIR        ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_PATCH_VERSION})
+set(Evolvix_Build_boost_In_Script   ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Boost.cmake.in)
+set(Evolvix_Build_boost_Out_Script  ${Evolvix_Build_Scripts_Path}/Build_Boost.cmake)
+set(EVOLVIX_BUILD_BOOST_DIR         ${EVOLVIX_BUILD_DEPS_BUILD_DIR})
 
 # muparser 
-set(EVOLVIX_SOURCE_MUPARSER_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3  CACHE INTERNAL "")
-set(EVOLVIX_BUILD_MUPARSER_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser                  CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_MUPARSER_DIR     ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3)
+set(EVOLVIX_BUILD_MUPARSER_SCRIPT   ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
+set(EVOLVIX_BUILD_MUPARSER_DIR      ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser)
 
 # Protocol Buffers
-set(EVOLVIX_SOURCE_PROTOBUF_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0 CACHE INTERNAL "")
-set(EVOLVIX_BUILD_PROTOBUF_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf              CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_PROTOBUF_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
+set(EVOLVIX_BUILD_PROTOBUF_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf)
 
 # sundials
-set(EVOLVIX_SOURCE_SUNDIALS_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials              CACHE INTERNAL "")
-set(EVOLVIX_BUILD_SUNDIALS_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/sundials              CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_SUNDIALS_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
+set(EVOLVIX_BUILD_SUNDIALS_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/sundials)
     # IDAS
-set(EVOLVIX_SOURCE_IDAS_DIR ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0                 CACHE INTERNAL "")
-set(EVOLVIX_BUILD_IDAS_DIR  ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas                        CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_IDAS_DIR ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0)
+set(EVOLVIX_BUILD_IDAS_DIR  ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
 
 # gmock
-set(EVOLVIX_SOURCE_GMOCK_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0       CACHE INTERNAL "")
-set(EVOLVIX_BUILD_GMOCK_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock                    CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_GMOCK_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0)
+set(EVOLVIX_BUILD_GMOCK_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock)
 
 # gtest
-set(EVOLVIX_SOURCE_GTEST_DIR ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest                        CACHE INTERNAL "")
-set(EVOLVIX_BUILD_GTEST_DIR  ${EVOLVIX_BUILD_GMOCK_DIR}/gtest                         CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_GTEST_DIR ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
+set(EVOLVIX_BUILD_GTEST_DIR  ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
 
 
 function(Build_All_Evolvix_External_Dependencies)
+    Set_Up_External_Project_ANTLR()
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
     Set_Up_External_Project_protocol_buffers()
@@ -93,6 +100,26 @@ function(Build_All_Evolvix_External_Dependencies)
 endfunction()
 
 
+function(Set_Up_External_Project_ANTLR)
+
+    if(ANTLR_TARGET_EXISTS)    
+		return()	
+    endif()
+
+    configure_file(
+        ${Evolvix_Build_ANTLR_In_Script}
+        ${Evolvix_Build_ANTLR_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(ANTLR
+        COMMAND ${CMAKE_COMMAND} -P "${Evolvix_Build_ANTLR_Out_Script}"
+    )
+
+	set(ANTLR_TARGET_EXISTS TRUE CACHE INTERNAL "")
+
+endfunction()
+
 function(Set_Up_External_Project_boost)
 #TODO add logic for switching between debug and release versions of boost
     if(BOOST_TARGET_EXISTS)    
@@ -101,92 +128,66 @@ function(Set_Up_External_Project_boost)
  
 	set(Visual_Studio FALSE)
     # ToDo: Change boost lib names so 32 and 64 it lib names don't conflict
-    # ToDo: Make this work with different build configuration settings (e.g. debug, release) settings in IDE's such that the debug libs are used during debug config and release libs are used during release build.
-    #       This is non-trivial and may not be worth the effort.  See http://www.cmake.org/pipermail/cmake/2011-February/042824.html
-    #       This may help: http://www.cmake.org/Wiki/CMake_FAQ#How_can_I_build_multiple_modes_without_switching_.3F
-    #       We should probably just make two Build sub-folders, debug and release.  Otherwise, we should deal with it and not use debug built dependencies.
     
-    if(${EVOLVIX_TARGET_SYSTEM_ARCHITECTURE} MATCHES "x86")
-        set(boost_architecture "x86")
-    elseif(${EVOLVIX_TARGET_SYSTEM_ARCHITECTURE} MATCHES "AMD64")
-        set(boost_architecture "x86")
-    elseif(${EVOLVIX_TARGET_SYSTEM_ARCHITECTURE} MATCHES "ia64")
-        set(boost_architecture "ia64")
-    else()
-        message("Architecture not recognized. EVOLVIX_TARGET_SYSTEM_ARCHITECTURE: ${EVOLVIX_TARGET_SYSTEM_ARCHITECTURE}")
-        message(FATAL_ERROR "Configure the Evolvix build system to handle your processor architecture and then configure the boost section in /Cmake/Evolvix_External_Dependencies.cmake to use it.")
-    endif()
-
-    if(NOT(${EVOLVIX_TARGET_ADDRESS_MODEL} EQUAL 32 OR ${EVOLVIX_TARGET_ADDRESS_MODEL} EQUAL 64))
-        message(FATAL_ERROR "Non-standard address model detected in Cmake/Evolvix_External_Dependencies.cmake setup_external_project_boost function.  Address size: ${EVOLVIX_TARGET_ADDRESS_MODEL}. If this is supposed to work then, configure the aforementioned function to use it.")
-    endif()
-
-    set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_BOOST_DIR})
-    
-    set(boost_b2_Cmd b2
-        architecture=${boost_architecture}
-        address-model=${EVOLVIX_TARGET_ADDRESS_MODEL}
-        --prefix=${EVOLVIX_BUILD_DEPS_DIR}
-        --build-dir=${EVOLVIX_BUILD_BOOST_DIR}
-        link=static
-        variant=release
+    set(Evolvix_boost_libs
+        filesystem
+        system
+        log
+        log_setup
+        thread
+        chrono
+        date_time
+        program_options
+        regex
     )
-                  
-    if("${COMPILER}" STREQUAL "msvc")
-    	set(Visual_Studio TRUE)
-        set(boost_Bootstrap_Cmd bootstrap.bat )   
-        set(boost_b2_Cmd  ${boost_b2_Cmd} toolset=msvc runtime-link=static)
-    elseif("${COMPILER}" STREQUAL "gcc")
-        set(boost_Bootstrap_Cmd ./bootstrap.sh )   
-        set(boost_b2_Cmd  ./${boost_b2_Cmd} toolset=gcc cxxflags=-std=c++11)
-    elseif("${COMPILER}" STREQUAL "clang")
-        set(boost_Bootstrap_Cmd ./bootstrap.sh )
-        set(boost_b2_Cmd  ./${boost_b2_Cmd} toolset=clang -std=c++11\\\ -stdlib=libc++ linkflags=-stdlib=libc++)
-		set(boost_b2_Cmd  ${boost_b2_Cmd} cxxflags=-arch\ x86_64\ -fvisibility=hidden\ -fvisibility-inlines-hidden\ -ftemplate-depth=256) 
+
+    set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
+
+    if(${EVOLVIX_COMPILER} STREQUAL msvc)
+	    set(boost_Lib_Prefix    "${EVOLVIX_BUILD_DEPS_DIR}/lib/lib")
+
+        if(MSVC10)
+            set(boost_msvc_version vc100)
+        elseif(MSVC11)
+            set(boost_msvc_version vc110)
+        elseif(MSVC12)
+            set(boost_msvc_version vc120)
+        endif()
+		set(boost_Lib_Suffix    ${boost_Version}${CMAKE_STATIC_LIBRARY_SUFFIX}) 
+		set(boost_Lib_Suffix_D  -${boost_msvc_version}-mt-sgd-${boost_Lib_Suffix}) 
+		set(boost_Lib_Suffix    -${boost_msvc_version}-mt-s-${boost_Lib_Suffix}) 
     else()
-        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that boost's b2 executable builds correctly using your build tool of choice.")
+	    set(boost_Lib_Prefix    "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}")
+		set(boost_Lib_Suffix_D  ${CMAKE_STATIC_LIBRARY_SUFFIX})
+		set(boost_Lib_Suffix    ${CMAKE_STATIC_LIBRARY_SUFFIX})
     endif()
 
-    ExternalProject_Add(boost
-	    SOURCE_DIR ${EVOLVIX_SOURCE_BOOST_DIR}
-	    BUILD_COMMAND ${boost_b2_Cmd}
-        CONFIGURE_COMMAND ${boost_Bootstrap_Cmd}
-	    INSTALL_COMMAND ${boost_b2_Cmd} install
-        BUILD_IN_SOURCE 1
-        LOG_CONFIGURE 1
-	    LOG_BUILD 1
-	    LOG_INSTALL 1
+    set(BOOST_DEBUG_LIBS)
+    set(BOOST_RELEASE_LIBS)
+
+    foreach(boost_lib ${Evolvix_boost_libs})
+        set(BOOST_VAR BOOST_${boost_lib}_LIB)
+        string(TOUPPER ${BOOST_VAR} BOOST_VAR)
+
+        set(${BOOST_VAR}_D "${boost_Lib_Prefix}boost_${boost_lib}${boost_Lib_Suffix_D}"     CACHE INTERNAL "")
+        set(${BOOST_VAR}   "${boost_Lib_Prefix}boost_${boost_lib}${boost_Lib_Suffix}"       CACHE INTERNAL "")
+
+        list(APPEND BOOST_DEBUG_LIBS   ${${BOOST_VAR}_D})
+        list(APPEND BOOST_RELEASE_LIBS ${${BOOST_VAR}})
+    endforeach()
+
+    configure_file(
+        ${Evolvix_Build_boost_In_Script}
+        ${Evolvix_Build_boost_Out_Script}
+        @ONLY
     )
-	
-	set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
-
- 	add_custom_command(
-		TARGET boost
-		POST_BUILD
-		COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_BUILD_DEPS_DIR}/include/boost-${boost_Version}/boost ${EVOLVIX_BUILD_DEPS_DIR}/include/boost
-		COMMAND ${CMAKE_COMMAND} -E remove_directory ${EVOLVIX_BUILD_DEPS_DIR}/include/boost-${boost_Version}
-	)
     
-    if(Visual_Studio)
-	    set(boost_Lib_Prefix  "${EVOLVIX_BUILD_DEPS_DIR}/lib/lib")
-		set(boost_Lib_Suffix  "-vc110-mt-s-${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}${CMAKE_STATIC_LIBRARY_SUFFIX}") 
-    else()
-	    set(boost_Lib_Prefix  "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}")
-		set(boost_Lib_Suffix  "") 
-    endif()
-
-
-	set(BOOST_FILESYSTEM_LIB  "${boost_Lib_Prefix}boost_filesystem${boost_Lib_Suffix}"      CACHE INTERNAL "")
-	set(BOOST_SYSTEM_LIB      "${boost_Lib_Prefix}boost_system${boost_Lib_Suffix}"          CACHE INTERNAL "")
-	set(BOOST_LOG_LIB         "${boost_Lib_Prefix}boost_log${boost_Lib_Suffix}"             CACHE INTERNAL "")
-	set(BOOST_LOG_SETUP_LIB   "${boost_Lib_Prefix}boost_log_setup${boost_Lib_Suffix}"       CACHE INTERNAL "")
-	set(BOOST_THREAD_LIB      "${boost_Lib_Prefix}boost_thread${boost_Lib_Suffix}"          CACHE INTERNAL "")
-	set(BOOST_CHRONO_LIB      "${boost_Lib_Prefix}boost_chrono${boost_Lib_Suffix}"          CACHE INTERNAL "")
-	set(BOOST_DATE_TIME_LIB   "${boost_Lib_Prefix}boost_date_time${boost_Lib_Suffix}"       CACHE INTERNAL "")
-	set(BOOST_PROG_OPTS_LIB   "${boost_Lib_Prefix}boost_program_options${boost_Lib_Suffix}" CACHE INTERNAL "")
-    set(BOOST_REGEX_LIB       "${boost_Lib_Prefix}boost_regex${boost_Lib_Suffix}"           CACHE INTERNAL "")
+    add_custom_target(boost
+        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_boost_Out_Script}"
+    )
 
 	set(BOOST_TARGET_EXISTS TRUE CACHE INTERNAL "")
+
 endfunction()
 
 
@@ -195,14 +196,14 @@ function(Set_Up_External_Project_gmock)
  		return()
 	endif()
 
-	if("${COMPILER}" STREQUAL "msvc")
+	if(${EVOLVIX_COMPILER} STREQUAL msvc)
     	set(Visual_Studio TRUE)
 		message(STATUS "Building gmock and gtest from source is not currently supported for MSVC")
 		message(STATUS "Put the gmock and gtest libs and header files into Evolvix/Build/Dependencies prior to building the project. Contact the Evolvix team for support if necessary.")
 		add_custom_target(gmock)
-	elseif("${COMPILER}" STREQUAL "gcc")
+	elseif(${EVOLVIX_COMPILER} STREQUAL gcc)
 		set(Gmock_Compiler_Flags "-DCMAKE_CXX_FLAGS=-std=c++11")
-    elseif("${COMPILER}" STREQUAL "clang")
+    elseif(${EVOLVIX_COMPILER} STREQUAL clang)
         set(Gmock_Compiler_Flags "-DCMAKE_CXX_FLAGS=-std=c++11 -stdlib=libc++" "CPPFLAGS=-DGTEST_USE_OWN_TR1_TUPLE")
 	else()
         message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that gmock builds correctly using your build tool of choice.")
@@ -269,7 +270,7 @@ function(Set_Up_External_Project_protocol_buffers)
 
     set(protobuf_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_PROTOBUF_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
 
-    if("${COMPILER}" STREQUAL "msvc")
+    if(${EVOLVIX_COMPILER} STREQUAL "msvc")
 		message(STATUS "Building protocol buffers from source is not currently supported for MSVC")
 		message(STATUS "Put the protocol buffers protoc.exe, libs, and header files into Evolvix/Build/Dependencies prior to building the project. Contact the Evolvix team for support if necessary.")
 
@@ -279,9 +280,9 @@ function(Set_Up_External_Project_protocol_buffers)
 		set(PROTOC_LIB        ${EVOLVIX_BUILD_DEPS_DIR}/lib/libprotoc${CMAKE_STATIC_LIBRARY_SUFFIX}        CACHE INTERNAL "")        
 		set(PROTOC_BIN        ${EVOLVIX_BUILD_DEPS_DIR}/bin/protoc.exe                                     CACHE INTERNAL "")        
 		add_custom_target(protobuf)
-	elseif("${COMPILER}" STREQUAL "gcc")
+	elseif(${EVOLVIX_COMPILER} STREQUAL "gcc")
 		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11")
-    elseif("${COMPILER}" STREQUAL "clang")
+    elseif(${EVOLVIX_COMPILER} STREQUAL "clang")
         set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
 	else()
         message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that protocol buffers builds correctly using your build tool of choice.")
@@ -313,15 +314,15 @@ function(Set_Up_External_Project_muparser)
     endif()  
    
     set(muParser_Config_Cmd ${EVOLVIX_SOURCE_MUPARSER_DIR}/configure --enable-debug=no --enable-shared=no --enable-samples=no)
-    if("${COMPILER}" STREQUAL "msvc")
+    if(${EVOLVIX_COMPILER} STREQUAL "msvc")
 		message(STATUS "Building muparser from source is not currently supported for MSVC")
 		message(STATUS "Put the muparser libs and header files into Evolvix/Build/Dependencies prior to building the project. Contact the Evolvix team for support if necessary.")
 
     	set(Visual_Studio TRUE)
         add_custom_target(muparser) 
-	elseif("${COMPILER}" STREQUAL "gcc")
+	elseif(${EVOLVIX_COMPILER} STREQUAL "gcc")
 		set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=g++ "CXXFLAGS=-std=c++11")
-    elseif("${COMPILER}" STREQUAL "clang")
+    elseif(${EVOLVIX_COMPILER} STREQUAL "clang")
         set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=clang++ "CXXFLAGS=-std=c++11 -stdlib=libc++")
 	else()
         message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that muparser builds correctly using your build tool of choice.")

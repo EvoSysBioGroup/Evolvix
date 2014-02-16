@@ -33,6 +33,11 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+if(WIN32)
+    set(CMAKE_CONFIGURATION_TYPES "Release;Debug" CACHE STRING "Get rid of the other build types so we don't need to deal with them." FORCE)
+endif()
+
+
 # Bring in all the global project variables
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
 # The full project root path will be handled in the following file.
@@ -121,8 +126,8 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
         
-    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
-        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
+#    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
+#        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
         
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Tool/Test")
