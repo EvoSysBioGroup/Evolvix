@@ -73,8 +73,11 @@ set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}
 set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
 
 # Protocol Buffers
-set(EVOLVIX_SOURCE_PROTOBUF_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
-set(EVOLVIX_BUILD_PROTOBUF_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf)
+set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
+set(EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR    ${EVOLVIX_SOURCE_PROTOBUF_DIR}/vsprojects)
+set(EVOLVIX_BUILD_PROTOBUF_DIR          ${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf)
+set(Evolvix_Build_Protobuf_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Protobuf.cmake.in)
+set(Evolvix_Build_Protobuf_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_Protobuf.cmake)
 
 # sundials
 set(EVOLVIX_SOURCE_SUNDIALS_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
@@ -271,39 +274,38 @@ function(Set_Up_External_Project_protocol_buffers)
         return()
     endif()
 
-    set(protobuf_CONFIGURE_COMMAND ${EVOLVIX_SOURCE_PROTOBUF_DIR}/configure --prefix=${EVOLVIX_BUILD_DEPS_DIR} --disable-shared)
-
-    if(${EVOLVIX_COMPILER} STREQUAL "msvc")
-		message(STATUS "Building protocol buffers from source is not currently supported for MSVC")
-		message(STATUS "Put the protocol buffers protoc.exe, libs, and header files into Evolvix/Build/Dependencies prior to building the project. Contact the Evolvix team for support if necessary.")
-
-    	set(Visual_Studio TRUE)
-		set(PROTOBUF_LITE_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/libprotobuf-lite${CMAKE_STATIC_LIBRARY_SUFFIX} CACHE INTERNAL "")
-		set(PROTOBUF_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/libprotobuf${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
-		set(PROTOC_LIB        ${EVOLVIX_BUILD_DEPS_DIR}/lib/libprotoc${CMAKE_STATIC_LIBRARY_SUFFIX}        CACHE INTERNAL "")        
-		set(PROTOC_BIN        ${EVOLVIX_BUILD_DEPS_DIR}/bin/protoc.exe                                     CACHE INTERNAL "")        
-		add_custom_target(protobuf)
-	elseif(${EVOLVIX_COMPILER} STREQUAL "gcc")
-		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11")
-    elseif(${EVOLVIX_COMPILER} STREQUAL "clang")
-        set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
-	else()
-        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that protocol buffers builds correctly using your build tool of choice.")
-	endif()
-
-    if(NOT Visual_Studio)
-	    set_directory_properties(PROPERTIES EP_PREFIX ${EVOLVIX_BUILD_PROTOBUF_DIR})
-
-	    ExternalProject_Add(protobuf
-		    SOURCE_DIR ${EVOLVIX_SOURCE_PROTOBUF_DIR}
-		    BINARY_DIR ${EVOLVIX_BUILD_PROTOBUF_DIR}
-		    CONFIGURE_COMMAND ${protobuf_CONFIGURE_COMMAND}
-	    )
-	    set(PROTOBUF_LITE_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}protobuf-lite${CMAKE_STATIC_LIBRARY_SUFFIX} CACHE INTERNAL "")
-	    set(PROTOBUF_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}protobuf${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
-	    set(PROTOC_LIB        ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}protoc${CMAKE_STATIC_LIBRARY_SUFFIX}        CACHE INTERNAL "")        
-	    set(PROTOC_BIN        ${EVOLVIX_BUILD_DEPS_DIR}/bin/protoc      CACHE INTERNAL "")
+    if(${EVOLVIX_COMPILER} STREQUAL     "msvc")
+        set(Protobuf_Lib_Prefix         lib)
+        set(Protobuf_protoc_Binary_Extension ".exe")
+    else()
+        set(Protobuf_Lib_Prefix         ${CMAKE_STATIC_LIBRARY_PREFIX})
+        set(Protobuf_protoc_Binary_Extension)
     endif()
+
+	set(PROTOBUF_LITE_LIB_NAME  ${Protobuf_Lib_Prefix}protobuf-lite${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(PROTOBUF_LIB_NAME       ${Protobuf_Lib_Prefix}protobuf${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(PROTOC_LIB_NAME         ${Protobuf_Lib_Prefix}protoc${CMAKE_STATIC_LIBRARY_SUFFIX})        
+
+	set(PROTOBUF_LITE_D_LIB     ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LITE_LIB_NAME}      CACHE INTERNAL "")
+	set(PROTOBUF_LITE_LIB       ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LITE_LIB_NAME}        CACHE INTERNAL "")
+
+	set(PROTOBUF_D_LIB          ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LIB_NAME}           CACHE INTERNAL "")
+	set(PROTOBUF_LIB            ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LIB_NAME}             CACHE INTERNAL "")
+
+	set(PROTOC_D_LIB            ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOC_LIB_NAME}             CACHE INTERNAL "")        
+	set(PROTOC_LIB              ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOC_LIB_NAME}               CACHE INTERNAL "")        
+
+	set(PROTOC_BIN   ${EVOLVIX_BUILD_DEPS_DIR}/bin/protoc${Protobuf_protoc_Binary_Extension}   CACHE INTERNAL "")        
+
+    configure_file(
+        ${Evolvix_Build_Protobuf_In_Script}
+        ${Evolvix_Build_Protobuf_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(protobuf
+        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_Protobuf_Out_Script}"
+    )
 
     set(PROTOBUF_TARGET_EXISTS TRUE CACHE INTERNAL "")
 
@@ -318,8 +320,9 @@ function(Set_Up_External_Project_muparser)
    
     set(MUPARSER_D_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparserd${CMAKE_STATIC_LIBRARY_SUFFIX})
     set(MUPARSER_LIB_NAME   ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
-    set(MUPARSER_D_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_D_LIB_NAME} CACHE INTERNAL "")
-    set(MUPARSER_LIB        ${EVOLVIX_BUILD_DEPS_DIR}/lib/${MUPARSER_LIB_NAME} CACHE INTERNAL "")
+
+    set(MUPARSER_D_LIB      ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${MUPARSER_D_LIB_NAME}  CACHE INTERNAL "")
+    set(MUPARSER_LIB        ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${MUPARSER_LIB_NAME}      CACHE INTERNAL "")
 
     configure_file(
         ${Evolvix_Build_muParser_In_Script}

@@ -6,28 +6,24 @@ set(muParser_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/muParser/i
 
 if(${BUILD_TYPE} STREQUAL Debug)
     set(MUPARSER_LIB_NAME   @MUPARSER_D_LIB_NAME@)
-    set(MUPARSER_LIB        @MUPARSER_D_LIB@)
-    set(Current_Build_Variant debug)
+    set(muParser_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
     set(Enable_Debug yes)
-    set(RTL_Debug Debug)
 elseif(${BUILD_TYPE} STREQUAL Release)
     set(MUPARSER_LIB_NAME   @MUPARSER_LIB_NAME@)
-    set(MUPARSER_LIB        @MUPARSER_LIB@)
-    set(Current_Build_Variant release)
+    set(muParser_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
     set(Enable_Debug no)
-    set(RTL_Debug)
 else()
     message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_muParser.cmake.in")
 endif()
 
-Find_Files(MUPARSER_LIB_NAME @EVOLVIX_BUILD_DEPS_DIR@/lib muParser_Libs_Found)
+Find_Files(MUPARSER_LIB_NAME ${muParser_Lib_Path} muParser_Libs_Found)
 
 if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 
     # Make the destination directories
     execute_process(
 	    COMMAND ${CMAKE_COMMAND} -E make_directory @EVOLVIX_BUILD_DEPS_DIR@/include
-	    COMMAND ${CMAKE_COMMAND} -E make_directory @EVOLVIX_BUILD_DEPS_DIR@/lib
+	    COMMAND ${CMAKE_COMMAND} -E make_directory ${muParser_Lib_Path}
     )	
 
     if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
@@ -39,7 +35,7 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 
 	    # Copy the libs into the dependencies lib dir
 	    execute_process(
-	        COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_MUPARSER_DIR@/lib/${MUPARSER_LIB_NAME}" "@EVOLVIX_BUILD_DEPS_DIR@/lib"
+	        COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_MUPARSER_DIR@/lib/${MUPARSER_LIB_NAME}" "${muParser_Lib_Path}"
 	    )	
 
 
@@ -61,9 +57,9 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 	    )
 			
 	    # Copy the libs into the dependencies lib dir
-	    execute_process(
-    #		COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_MUPARSER_DIR@/lib/${MUPARSER_LIB_NAME}" "@EVOLVIX_BUILD_DEPS_DIR@/lib"
-	    )	
+	#    execute_process(
+    #		COMMAND ${CMAKE_COMMAND} -E rename "@EVOLVIX_BUILD_DEPS_DIR@/lib/${MUPARSER_LIB_NAME}" "${muParser_Lib_Path}/${MUPARSER_LIB_NAME}"
+	#    )	
     endif()
 endif()
 
@@ -72,7 +68,7 @@ if(NOT EXISTS "${muParser_Successful_Install_Flag}")
 	    COMMAND ${CMAKE_COMMAND} -E copy_directory "@EVOLVIX_SOURCE_MUPARSER_DIR@/include" "@EVOLVIX_BUILD_DEPS_DIR@/include/muParser"
         COMMAND ${CMAKE_COMMAND} -E touch "${muParser_Successful_Install_Flag}"
     )
-)
+endif()
 
 
 

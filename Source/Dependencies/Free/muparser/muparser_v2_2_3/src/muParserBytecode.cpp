@@ -30,10 +30,7 @@
 #include <stack>
 #include <vector>
 #include <iostream>
-
-#ifdef   WIN32
 #include <algorithm>
-#endif //   WIN32
 
 
 #include "muParserDef.h"
