@@ -2,19 +2,23 @@
 
 include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
-set(BOOST_DEBUG_LIBS   @BOOST_DEBUG_LIBS@)
-set(BOOST_RELEASE_LIBS @BOOST_RELEASE_LIBS@)
 set(Boost_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/boost/install_successful.flag)
 
 if(${BUILD_TYPE} STREQUAL Debug)
-    set(Current_Build_Variant debug)
-    Find_Files(BOOST_DEBUG_LIBS @EVOLVIX_BUILD_DEPS_DIR@/lib Boost_Libs_Found)
+    set(Current_Build_Variant   debug)
+    set(Boost_Lib_Names         @BOOST_DEBUG_LIBS@)
+    set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
+
 elseif(${BUILD_TYPE} STREQUAL Release)
-    set(Current_Build_Variant release)
-    Find_Files(BOOST_RELEASE_LIBS @EVOLVIX_BUILD_DEPS_DIR@/lib Boost_Libs_Found)
+    set(Current_Build_Variant   release)
+    set(Boost_Lib_Names         @BOOST_RELEASE_LIBS@)
+    set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_DIR@)
+
 else()
     message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_boost.cmake.in")
 endif()
+
+Find_Files(Boost_Lib_Names "${Boost_Lib_Path}" Boost_Libs_Found)
 
 if(EXISTS "${Boost_Successful_Install_Flag}" AND ${Boost_Libs_Found} STREQUAL "TRUE")
     return()
@@ -65,7 +69,7 @@ endif()
 if(NOT EXISTS ${Boost_Binary})
     execute_process(
         WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
-        COMMAND ${boost_Bootstrap_Cmd} > boost_build.log
+        COMMAND ${boost_Bootstrap_Cmd}
     )
 endif()
 
@@ -75,8 +79,28 @@ execute_process(
 )
 	
 execute_process(
-	COMMAND ${CMAKE_COMMAND} -E copy_directory @EVOLVIX_BUILD_DEPS_DIR@/include/boost-@boost_Version@/boost @EVOLVIX_BUILD_DEPS_DIR@/include/boost
-#	COMMAND ${CMAKE_COMMAND} -E remove_directory @EVOLVIX_BUILD_DEPS_DIR@/include/boost-@boost_Version@
-    COMMAND ${CMAKE_COMMAND} -E touch "${Boost_Successful_Install_Flag}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${Boost_Lib_Path}"
 )
-    
+	
+if(NOT EXISTS "${Boost_Successful_Install_Flag}")
+    execute_process(
+	    COMMAND ${CMAKE_COMMAND} -E copy_directory "@EVOLVIX_BUILD_DEPS_DIR@/include/boost-@boost_Version@/boost" "@EVOLVIX_BUILD_DEPS_DIR@/include/boost"
+        COMMAND ${CMAKE_COMMAND} -E touch "${Boost_Successful_Install_Flag}"
+    )
+endif()
+
+file(GLOB Boost_Output_Libs "@EVOLVIX_BUILD_DEPS_DIR@/lib/" *boost_*)
+
+foreach(output_lib ${Boost_Output_Libs})
+    get_filename_component(Lib_Name ${output_lib} NAME)
+    execute_process(
+        WORKING_DIRECTORY   @EVOLVIX_BUILD_DEPS_DIR@/lib
+        COMMAND             ${CMAKE_COMMAND} -E rename  ${Lib_Name}   "${Boost_Lib_Path}/${Lib_Name}"
+    )
+endforeach()
+
+# Until the icon.h blah blah blah issue with visual studio is resolved, I'm leaving the boost-version folder in place to speed up rebuilding.
+#execute_process(
+#	COMMAND ${CMAKE_COMMAND} -E remove_directory "@EVOLVIX_BUILD_DEPS_DIR@/include/boost-@boost_Version@"
+#)
+

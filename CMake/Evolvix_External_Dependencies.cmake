@@ -89,6 +89,8 @@ set(EVOLVIX_BUILD_IDAS_DIR  ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
 # gmock
 set(EVOLVIX_SOURCE_GMOCK_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0)
 set(EVOLVIX_BUILD_GMOCK_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock)
+set(Evolvix_Build_Gmock_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Gmock.cmake.in)
+set(Evolvix_Build_Gmock_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_Gmock.cmake)
 
 # gtest
 set(EVOLVIX_SOURCE_GTEST_DIR ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
@@ -150,7 +152,7 @@ function(Set_Up_External_Project_boost)
     set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
 
     if(${EVOLVIX_COMPILER} STREQUAL msvc)
-	    set(boost_Lib_Prefix    "${EVOLVIX_BUILD_DEPS_DIR}/lib/lib")
+	    set(boost_Lib_Prefix    lib)
 
         if(MSVC10)
             set(boost_msvc_version vc100)
@@ -160,11 +162,11 @@ function(Set_Up_External_Project_boost)
             set(boost_msvc_version vc120)
         endif()
 		set(boost_Lib_Suffix    ${boost_Version}${CMAKE_STATIC_LIBRARY_SUFFIX}) 
-		set(boost_Lib_Suffix_D  -${boost_msvc_version}-mt-sgd-${boost_Lib_Suffix}) 
+		set(boost_D_Lib_Suffix  -${boost_msvc_version}-mt-sgd-${boost_Lib_Suffix}) 
 		set(boost_Lib_Suffix    -${boost_msvc_version}-mt-s-${boost_Lib_Suffix}) 
     else()
-	    set(boost_Lib_Prefix    "${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}")
-		set(boost_Lib_Suffix_D  ${CMAKE_STATIC_LIBRARY_SUFFIX})
+	    set(boost_Lib_Prefix    ${CMAKE_STATIC_LIBRARY_PREFIX})
+		set(boost_D_Lib_Suffix  ${CMAKE_STATIC_LIBRARY_SUFFIX})
 		set(boost_Lib_Suffix    ${CMAKE_STATIC_LIBRARY_SUFFIX})
     endif()
 
@@ -172,14 +174,18 @@ function(Set_Up_External_Project_boost)
     set(BOOST_RELEASE_LIBS)
 
     foreach(boost_lib ${Evolvix_boost_libs})
+        set(Boost_D_Lib_Name ${boost_Lib_Prefix}boost_${boost_lib}${boost_D_Lib_Suffix})
+        set(Boost_Lib_Name   ${boost_Lib_Prefix}boost_${boost_lib}${boost_Lib_Suffix})
+
+        list(APPEND BOOST_DEBUG_LIBS   ${Boost_D_Lib_Name})
+        list(APPEND BOOST_RELEASE_LIBS ${Boost_Lib_Name})
+
         set(BOOST_VAR BOOST_${boost_lib}_LIB)
         string(TOUPPER ${BOOST_VAR} BOOST_VAR)
 
-        set(${BOOST_VAR}_D "${boost_Lib_Prefix}boost_${boost_lib}${boost_Lib_Suffix_D}"     CACHE INTERNAL "")
-        set(${BOOST_VAR}   "${boost_Lib_Prefix}boost_${boost_lib}${boost_Lib_Suffix}"       CACHE INTERNAL "")
+        set(${BOOST_VAR}_D ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Boost_D_Lib_Name}   CACHE INTERNAL "")
+        set(${BOOST_VAR}   ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Boost_Lib_Name}       CACHE INTERNAL "")
 
-        list(APPEND BOOST_DEBUG_LIBS   ${${BOOST_VAR}_D})
-        list(APPEND BOOST_RELEASE_LIBS ${${BOOST_VAR}})
     endforeach()
 
     configure_file(
@@ -202,70 +208,24 @@ function(Set_Up_External_Project_gmock)
  		return()
 	endif()
 
-	if(${EVOLVIX_COMPILER} STREQUAL msvc)
-    	set(Visual_Studio TRUE)
-		message(STATUS "Building gmock and gtest from source is not currently supported for MSVC")
-		message(STATUS "Put the gmock and gtest libs and header files into Evolvix/Build/Dependencies prior to building the project. Contact the Evolvix team for support if necessary.")
-		add_custom_target(gmock)
-	elseif(${EVOLVIX_COMPILER} STREQUAL gcc)
-		set(Gmock_Compiler_Flags "-DCMAKE_CXX_FLAGS=-std=c++11")
-    elseif(${EVOLVIX_COMPILER} STREQUAL clang)
-        set(Gmock_Compiler_Flags "-DCMAKE_CXX_FLAGS=-std=c++11 -stdlib=libc++" "CPPFLAGS=-DGTEST_USE_OWN_TR1_TUPLE")
-	else()
-        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that gmock builds correctly using your build tool of choice.")
-	endif()
-	
-    if(NOT Visual_Studio)
-	    set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GMOCK_DIR}")
-	
-	    externalproject_add(gmock
-		    SOURCE_DIR ${EVOLVIX_SOURCE_GMOCK_DIR}
-		    BINARY_DIR ${EVOLVIX_BUILD_GMOCK_DIR}
-
-		    # CPPFLAGS overcomes the tuple errors when building C++11 with version 1.7
-		    CMAKE_ARGS "${Gmock_Compiler_Flags}"
-		    LOG_BUILD 1    
-		    INSTALL_COMMAND ""
-	    )
-
-	    #Copy the libs into the dependencies lib dir
-	    set(Gmock_Copy_Cmd_Prefix "${EVOLVIX_BUILD_GMOCK_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}")
-        set(Gtest_Copy_Cmd_Prefix "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}")
-
-	    add_custom_command(
-		    TARGET gmock
-		    POST_BUILD
-		    COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/include
-		    COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/lib
-		
-		    COMMAND ${CMAKE_COMMAND} -E copy "${Gmock_Copy_Cmd_Prefix}gmock${CMAKE_STATIC_LIBRARY_SUFFIX}"       ${EVOLVIX_BUILD_DEPS_DIR}/lib/
-		    COMMAND ${CMAKE_COMMAND} -E copy "${Gmock_Copy_Cmd_Prefix}gmock_main${CMAKE_STATIC_LIBRARY_SUFFIX}"  ${EVOLVIX_BUILD_DEPS_DIR}/lib/
-		    COMMAND ${CMAKE_COMMAND} -E copy "${Gtest_Copy_Cmd_Prefix}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}"       ${EVOLVIX_BUILD_DEPS_DIR}/lib/
-		    COMMAND ${CMAKE_COMMAND} -E copy "${Gtest_Copy_Cmd_Prefix}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" ${EVOLVIX_BUILD_DEPS_DIR}/lib/
-
-		    COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock ${EVOLVIX_BUILD_DEPS_DIR}/include/gmock
-		    COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest ${EVOLVIX_BUILD_DEPS_DIR}/include/gtest
-	    )
-    else()
-        # If building using include_external_msproject
-        # VC++ Project Type GUID: {8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}
-        # Example Project GUID:   {34681F0D-CE45-415D-B5F2-5C662DFE3BD5} (gmock)
-        # Example PLATFORM strings: "Debug|Win32", "Debug|x64", "Release|Win32", "Release|x64"
-        #
-        #
-
-        # If writing batch file of custom script
-        # msbuild myproject.sln /p:Configuration=Debug;RuntimeLibrary=MultiThreadedDebugDLL
-
-    endif()
-
 	# Tell the rest of the project where to find the libs
 	set(GMOCK_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gmock${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
 	set(GMOCK_MAIN_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gmock_main${CMAKE_STATIC_LIBRARY_SUFFIX} CACHE INTERNAL "")
 	set(GTEST_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
 	set(GTEST_MAIN_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX} CACHE INTERNAL "")
 		
+    configure_file(
+        ${Evolvix_Build_Gmock_In_Script}
+        ${Evolvix_Build_GMock_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(gmock
+        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_Gmock_Out_Script}"
+    )
+
 	set(GMOCK_TARGET_EXISTS TRUE CACHE INTERNAL "")
+
 endfunction()
 
 

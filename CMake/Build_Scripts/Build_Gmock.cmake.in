@@ -1,0 +1,75 @@
+
+
+include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+
+set(protobuf_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/google/protobuf/install_successful.flag)
+
+set(Protobuf_Lib_Names  @PROTOBUF_LITE_LIB_NAME@ @PROTOBUF_LIB_NAME@ @PROTOC_LIB_NAME@)
+
+if(${BUILD_TYPE} STREQUAL Debug)
+    set(Protobuf_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
+elseif(${BUILD_TYPE} STREQUAL Release)
+    set(Protobuf_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_muParser.cmake.in")
+endif()
+
+set(Protobuf_Address_Model @EVOLVIX_TARGET_ADDRESS_MODEL@)
+
+Find_Files(Protobuf_Lib_Names ${Protobuf_Lib_Path}  Protobuf_Libs_Found)
+
+if(${Protobuf_Libs_Found} STREQUAL "TRUE" AND EXISTS "${protobuf_Successful_Install_Flag}")
+    return()
+endif()
+
+# Make the destination directories
+execute_process(
+	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/include"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "${Protobuf_Lib_Path}"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
+)	
+
+if(${EVOLVIX_COMPILER} STREQUAL msvc)
+elseif(${EVOLVIX_COMPILER} STREQUAL gcc)
+	set(Gmock_Compiler_Flags "-DCMAKE_CXX_FLAGS=-std=c++11")
+elseif(${EVOLVIX_COMPILER} STREQUAL clang)
+    set(Gmock_Compiler_Flags "-DCMAKE_CXX_FLAGS=-std=c++11 -stdlib=libc++" "CPPFLAGS=-DGTEST_USE_OWN_TR1_TUPLE")
+else()
+    message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that gmock builds correctly using your build tool of choice.")
+endif()
+	
+if(NOT Visual_Studio)
+	set_directory_properties(PROPERTIES EP_PREFIX "${EVOLVIX_BUILD_GMOCK_DIR}")
+	
+	externalproject_add(gmock
+		SOURCE_DIR ${EVOLVIX_SOURCE_GMOCK_DIR}
+		BINARY_DIR ${EVOLVIX_BUILD_GMOCK_DIR}
+
+		# CPPFLAGS overcomes the tuple errors when building C++11 with version 1.7
+		CMAKE_ARGS "${Gmock_Compiler_Flags}"
+		LOG_BUILD 1    
+		INSTALL_COMMAND ""
+	)
+
+	#Copy the libs into the dependencies lib dir
+	set(Gmock_Copy_Cmd_Prefix "${EVOLVIX_BUILD_GMOCK_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}")
+    set(Gtest_Copy_Cmd_Prefix "${EVOLVIX_BUILD_GTEST_DIR}/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}")
+
+	add_custom_command(
+		TARGET gmock
+		POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/include
+		COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/lib
+		
+		COMMAND ${CMAKE_COMMAND} -E copy "${Gmock_Copy_Cmd_Prefix}gmock${CMAKE_STATIC_LIBRARY_SUFFIX}"       ${EVOLVIX_BUILD_DEPS_DIR}/lib/
+		COMMAND ${CMAKE_COMMAND} -E copy "${Gmock_Copy_Cmd_Prefix}gmock_main${CMAKE_STATIC_LIBRARY_SUFFIX}"  ${EVOLVIX_BUILD_DEPS_DIR}/lib/
+		COMMAND ${CMAKE_COMMAND} -E copy "${Gtest_Copy_Cmd_Prefix}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}"       ${EVOLVIX_BUILD_DEPS_DIR}/lib/
+		COMMAND ${CMAKE_COMMAND} -E copy "${Gtest_Copy_Cmd_Prefix}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX}" ${EVOLVIX_BUILD_DEPS_DIR}/lib/
+
+		COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock ${EVOLVIX_BUILD_DEPS_DIR}/include/gmock
+		COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest ${EVOLVIX_BUILD_DEPS_DIR}/include/gtest
+	)
+else()
+
+endif()
+
