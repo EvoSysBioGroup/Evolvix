@@ -52,10 +52,13 @@ add_dependencies(SSA_SDM_Tests gmock gtest)
 
 target_link_libraries(SSA_SDM_Tests
                         SSA_SDM_Lib
-                      "${GMOCK_LIB}"
-                      "${GMOCK_MAIN_LIB}"
-                      "${GTEST_LIB}"
-                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
+                        debug "${GMOCK_D_LIB}"
+                        debug "${GMOCK_MAIN_D_LIB}"
+                        debug "${GTEST_D_LIB}"
+                        optimized "${GMOCK_LIB}"
+                        optimized "${GMOCK_MAIN_LIB}"
+                        optimized "${GTEST_LIB}"
+                        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 
 add_test(SSA_SDM_Tests SSA_SDM_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_SSA_SDM_DIR}/Test")

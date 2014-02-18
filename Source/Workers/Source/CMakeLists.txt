@@ -66,14 +66,22 @@ add_dependencies(Worker_Lib
 target_link_libraries(Worker_Lib
                       Internal_Rep_Lib
                       Logger_Lib
-                      ${BOOST_FILESYSTEM_LIB}
-                      ${BOOST_SYSTEM_LIB}
-                      ${BOOST_LOG_LIB}
-                      ${BOOST_THREAD_LIB}
-                      ${BOOST_LOG_SETUP_LIB}
-                      ${BOOST_CHRONO_LIB}
-                      ${BOOST_DATE_TIME_LIB}
-                      ${BOOST_PROGRAM_OPTIONS_LIB}
+                      debug ${BOOST_FILESYSTEM_LIB_D}
+                      debug ${BOOST_SYSTEM_LIB_D}
+                      debug ${BOOST_LOG_LIB_D}
+                      debug ${BOOST_THREAD_LIB_D}
+                      debug ${BOOST_LOG_SETUP_LIB_D}
+                      debug ${BOOST_CHRONO_LIB_D}
+                      debug ${BOOST_DATE_TIME_LIB_D}
+                      debug ${BOOST_PROGRAM_OPTIONS_LIB_D}
+                      optimized ${BOOST_FILESYSTEM_LIB}
+                      optimized ${BOOST_SYSTEM_LIB}
+                      optimized ${BOOST_LOG_LIB}
+                      optimized ${BOOST_THREAD_LIB}
+                      optimized ${BOOST_LOG_SETUP_LIB}
+                      optimized ${BOOST_CHRONO_LIB}
+                      optimized ${BOOST_DATE_TIME_LIB}
+                      optimized ${BOOST_PROGRAM_OPTIONS_LIB}
 )
 
 if(UNIX AND NOT APPLE) #if Linux

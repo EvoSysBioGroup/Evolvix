@@ -33,7 +33,9 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-set(Project_Files "${CMAKE_BINARY_DIR}/Build/sundials/idas/src/idas/sundials_idas_static.vcxproj" "${CMAKE_BINARY_DIR}/Build/sundials/idas/src/nvec_ser/sundials_nvecserial_static.vcxproj")
+set(Sundials_Path "${CMAKE_BINARY_DIR}/Build/sundials/idas")
+set(Project_Files "${Sundials_Path}/src/idas/sundials_idas_static.vcxproj")
+list(APPEND Project_Files "${Sundials_Path}/src/nvec_ser/sundials_nvecserial_static.vcxproj")
 
 foreach(Project_File ${Project_Files})
     if(EXISTS ${Project_File})
@@ -41,7 +43,5 @@ foreach(Project_File ${Project_Files})
         string(REGEX REPLACE "MultiThreadedDLL"      "MultiThreaded"      Updated_Sln  "${Sln_Text}")
         string(REGEX REPLACE "MultiThreadedDebugDLL" "MultiThreadedDebug" Updated_Sln  "${Updated_Sln}")
         file(WRITE ${Project_File} "${Updated_Sln}")
-    else()
-        message(FATAL_ERROR "Cmake/Update_Sundials_Runtime.cmake says: The solution file for Sundials IDAS does not exist at: ${Project_File}")
     endif()
 endforeach()

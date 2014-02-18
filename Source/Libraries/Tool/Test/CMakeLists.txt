@@ -54,10 +54,13 @@ add_executable(Tool_Tests ${Tool_Tests_CPP_Files})
 add_dependencies(Tool_Tests gmock gtest boost)
 
 target_link_libraries(Tool_Tests
-                      "${GMOCK_LIB}"
-                      "${GMOCK_MAIN_LIB}"
-                      "${GTEST_LIB}"
                       "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
+                      debug "${GMOCK_D_LIB}"
+                      debug "${GMOCK_MAIN_D_LIB}"
+                      debug "${GTEST_D_LIB}"
+                      optimized "${GMOCK_LIB}"
+                      optimized "${GMOCK_MAIN_LIB}"
+                      optimized "${GTEST_LIB}"
 )
 
 add_test(Tool_Tests Tool_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_TOOL_DIR}/Test")

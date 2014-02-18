@@ -73,7 +73,8 @@ target_link_libraries(SSA_SDM_Lib
     Internal_Rep_Lib
     TSM_Lib
     Logger_Lib
-    ${MUPARSER_LIB}
+    debug     "${MUPARSER_D_LIB}"
+    optimized "${MUPARSER_LIB}"
 )
 
 

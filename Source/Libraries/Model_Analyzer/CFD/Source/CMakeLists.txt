@@ -73,7 +73,8 @@ target_link_libraries(CFD_Lib
     Internal_Rep_Lib
     Logger_Lib
     TSM_Lib
-    ${MUPARSER_LIB}
+    debug     "${MUPARSER_D_LIB}"
+    optimized "${MUPARSER_LIB}"
 )
 
 

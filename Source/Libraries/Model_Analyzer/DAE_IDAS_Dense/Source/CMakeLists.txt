@@ -64,7 +64,8 @@ target_link_libraries(DAE_IDAS_Dense_Lib
 	sundials_idas_static
     sundials_nvecserial_static
 	TSM_Lib
-	${MUPARSER_LIB}
     Logger_Lib
+	debug     "${MUPARSER_D_LIB}"
+	optimized "${MUPARSER_LIB}"
 )
 

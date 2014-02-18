@@ -52,7 +52,10 @@ add_test(Logger_Tests Logger_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_LOGGER_DIR
 
 target_link_libraries(Logger_Tests
                       Logger_Lib
-                      ${GMOCK_LIB}
-                      ${GMOCK_MAIN_LIB}
-                      ${GTEST_LIB}
+                      debug "${GMOCK_D_LIB}"
+                      debug "${GMOCK_MAIN_D_LIB}"
+                      debug "${GTEST_D_LIB}"
+                      optimized "${GMOCK_LIB}"
+                      optimized "${GMOCK_MAIN_LIB}"
+                      optimized "${GTEST_LIB}"
 )

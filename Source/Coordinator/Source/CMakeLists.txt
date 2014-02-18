@@ -150,9 +150,12 @@ target_link_libraries (
 		Evolvix_Parser_Lib
 		Internal_Rep_Lib
 		Lex_Cast_Lib
-		${BOOST_FILESYSTEM_LIB}
-		${BOOST_SYSTEM_LIB}
-		${BOOST_LOG_LIB}
+		debug ${BOOST_FILESYSTEM_LIB_D}
+		debug ${BOOST_SYSTEM_LIB_D}
+		debug ${BOOST_LOG_LIB_D}
+		optimized ${BOOST_FILESYSTEM_LIB}
+		optimized ${BOOST_SYSTEM_LIB}
+		optimized ${BOOST_LOG_LIB}
 )
 
 
