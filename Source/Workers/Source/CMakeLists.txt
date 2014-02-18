@@ -73,7 +73,7 @@ target_link_libraries(Worker_Lib
                       ${BOOST_LOG_SETUP_LIB}
                       ${BOOST_CHRONO_LIB}
                       ${BOOST_DATE_TIME_LIB}
-                      ${BOOST_PROG_OPTS_LIB}
+                      ${BOOST_PROGRAM_OPTIONS_LIB}
 )
 
 if(UNIX AND NOT APPLE) #if Linux

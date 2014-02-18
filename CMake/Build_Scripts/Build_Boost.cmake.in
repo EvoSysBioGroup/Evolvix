@@ -77,7 +77,6 @@ execute_process(
     WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
     COMMAND ${boost_b2_Cmd} install
 )
-	
 execute_process(
     COMMAND ${CMAKE_COMMAND} -E make_directory "${Boost_Lib_Path}"
 )
@@ -89,13 +88,10 @@ if(NOT EXISTS "${Boost_Successful_Install_Flag}")
     )
 endif()
 
-file(GLOB Boost_Output_Libs "@EVOLVIX_BUILD_DEPS_DIR@/lib/" *boost_*)
-
-foreach(output_lib ${Boost_Output_Libs})
-    get_filename_component(Lib_Name ${output_lib} NAME)
+foreach(output_lib ${Boost_Lib_Names})
     execute_process(
         WORKING_DIRECTORY   @EVOLVIX_BUILD_DEPS_DIR@/lib
-        COMMAND             ${CMAKE_COMMAND} -E rename  ${Lib_Name}   "${Boost_Lib_Path}/${Lib_Name}"
+        COMMAND             ${CMAKE_COMMAND} -E rename   ${output_lib}   "${Boost_Lib_Path}/${output_lib}"
     )
 endforeach()
 

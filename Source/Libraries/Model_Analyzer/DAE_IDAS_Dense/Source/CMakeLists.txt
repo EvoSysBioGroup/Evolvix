@@ -58,7 +58,7 @@ add_library(DAE_IDAS_Dense_Lib STATIC
 	${DAE_IDAS_Dense_CPP_FILES}
 )
 	
-add_dependencies(DAE_IDAS_Dense_Lib sundials_IDAS muparser)
+add_dependencies(DAE_IDAS_Dense_Lib sundials_idas_static muparser sundials_headers_install)
 	
 target_link_libraries(DAE_IDAS_Dense_Lib
 	sundials_idas_static

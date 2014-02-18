@@ -3,7 +3,7 @@
 
 find_package(Java)
 set(ANTLR_OPTIONS -report -verbose)
-set(ANTLR_COMMAND "${Java_JAVA_EXECUTABLE}" -jar "@ANTLR_Jar_File@" -o "@EVOLVIX_SOURCE_PARSER_DIR@/Evolvix_Parser_Generated" ${ANTLR_OPTIONS})
+set(ANTLR_COMMAND "${Java_JAVA_EXECUTABLE}" -jar "@ANTLR_JAR_FILE@" -o "@EVOLVIX_SOURCE_PARSER_DIR@/Evolvix_Parser_Generated" ${ANTLR_OPTIONS})
 
 set(Evolvix_Generated_Parser_Headers)
 set(Evolvix_Generated_Parser_Sources)
@@ -53,3 +53,8 @@ foreach(file ${Evolvix_Language_Grammar_Files})
     # Copy the header files to the build dir if they are not already there
 
 endforeach()
+
+execute_process(
+    WORKING_DIRECTORY "@EVOLVIX_SOURCE_ANTLR_DIR@/ANTLR_Cpp_Library"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory include      "@EVOLVIX_BUILD_DEPS_HEADER_DIR@/ANTLR"
+)

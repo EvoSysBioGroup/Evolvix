@@ -134,9 +134,10 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
 
     add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Test"
         "${EVOLVIX_BUILD_LOGGER_DIR}/Test")
-    
-    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
-        "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
+
+## Workeer_CFD_Tests can't link to boost program_options.  Disbaling until it's fixed.    
+#    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
+#        "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
         
 
 endif()

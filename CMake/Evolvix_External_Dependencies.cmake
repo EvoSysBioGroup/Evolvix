@@ -35,8 +35,6 @@
 
 include(ExternalProject)
 
-set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_DIR}/cmake/Build_Scripts)
-
 #########
 #########
 #
@@ -44,10 +42,11 @@ set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_DIR}/cmake/Build_Script
 #
 #########
 
-# ANTLR (ToDo : At some point the files here should get copied into Build/Dependencies/include
-set(Evolvix_Source_ANTLR_Dir            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR)
-set(Evolvix_Header_ANTLR_Dir            ${Evolvix_Source_ANTLR_Dir}/ANTLR_Cpp_Library/include)
-set(ANTLR_Jar_File                      ${Evolvix_Source_ANTLR_Dir}/antlr3-latest-version.jar)
+set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_DIR}/Build_Scripts)
+
+set(EVOLVIX_SOURCE_ANTLR_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR)
+set(EVOLVIX_HEADER_ANTLR_DIR            ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/ANTLR)
+set(ANTLR_JAR_FILE                      ${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar)
 set(Evolvix_Build_ANTLR_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ANTLR.cmake.in)
 set(Evolvix_Build_ANTLR_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_ANTLR.cmake)
 
@@ -68,33 +67,35 @@ set(EVOLVIX_BUILD_BOOST_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR})
 set(EVOLVIX_SOURCE_MUPARSER_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3)
 set(EVOLVIX_SOURCE_MUPARSER_MSVC_DIR    ${EVOLVIX_SOURCE_MUPARSER_DIR}/build/msvc2010)
 set(EVOLVIX_BUILD_MUPARSER_SCRIPT       ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
-set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_DIR}/cmake/muparser)
+set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/muparser)
 set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_muParser.cmake.in)
 set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
 
 # Protocol Buffers
 set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
 set(EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR    ${EVOLVIX_SOURCE_PROTOBUF_DIR}/vsprojects)
-set(EVOLVIX_BUILD_PROTOBUF_DIR          ${EVOLVIX_BUILD_DEPS_DIR}/cmake/protobuf)
+set(EVOLVIX_BUILD_PROTOBUF_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/protobuf)
 set(Evolvix_Build_Protobuf_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Protobuf.cmake.in)
 set(Evolvix_Build_Protobuf_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_Protobuf.cmake)
 
 # sundials
-set(EVOLVIX_SOURCE_SUNDIALS_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
-set(EVOLVIX_BUILD_SUNDIALS_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/sundials)
+set(EVOLVIX_SOURCE_SUNDIALS_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
+set(EVOLVIX_BUILD_SUNDIALS_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/sundials)
 # IDAS
-set(EVOLVIX_SOURCE_IDAS_DIR ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0)
-set(EVOLVIX_BUILD_IDAS_DIR  ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
+set(EVOLVIX_SOURCE_IDAS_DIR             ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0)
+set(EVOLVIX_BUILD_IDAS_DIR              ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
 
 # gmock
-set(EVOLVIX_SOURCE_GMOCK_DIR ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0)
-set(EVOLVIX_BUILD_GMOCK_DIR  ${EVOLVIX_BUILD_DEPS_DIR}/cmake/gmock)
-set(Evolvix_Build_Gmock_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Gmock.cmake.in)
-set(Evolvix_Build_Gmock_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_Gmock.cmake)
+set(EVOLVIX_SOURCE_GMOCK_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0)
+set(EVOLVIX_BUILD_GMOCK_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/gmock)
+set(Evolvix_Build_Gmock_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Gmock.cmake.in)
+set(Evolvix_Build_Gmock_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_Gmock.cmake)
+set(EVOLVIX_SOURCE_GMOCK_MSVC_DIR       ${EVOLVIX_SOURCE_GMOCK_DIR}/msvc/2010)
 
 # gtest
-set(EVOLVIX_SOURCE_GTEST_DIR ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
-set(EVOLVIX_BUILD_GTEST_DIR  ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
+set(EVOLVIX_SOURCE_GTEST_DIR            ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
+set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
+set(EVOLVIX_SOURCE_GTEST_MSVC_DIR       ${EVOLVIX_SOURCE_GTEST_DIR}/msvc)
 
 
 function(Build_All_Evolvix_External_Dependencies)
@@ -129,7 +130,6 @@ function(Set_Up_External_Project_ANTLR)
 endfunction()
 
 function(Set_Up_External_Project_boost)
-#TODO add logic for switching between debug and release versions of boost
     if(BOOST_TARGET_EXISTS)    
 		return()	
     endif()
@@ -138,15 +138,22 @@ function(Set_Up_External_Project_boost)
     # ToDo: Change boost lib names so 32 and 64 it lib names don't conflict
     
     set(Evolvix_boost_libs
+        atomic
+        chrono
+        context
+        date_time
+        exception
         filesystem
-        system
+        locale
         log
         log_setup
-        thread
-        chrono
-        date_time
+        prg_exec_monitor
         program_options
         regex
+        system
+        test_exec_monitor
+        thread
+        unit_test_framework
     )
 
     set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
@@ -209,14 +216,27 @@ function(Set_Up_External_Project_gmock)
 	endif()
 
 	# Tell the rest of the project where to find the libs
-	set(GMOCK_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gmock${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
-	set(GMOCK_MAIN_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gmock_main${CMAKE_STATIC_LIBRARY_SUFFIX} CACHE INTERNAL "")
-	set(GTEST_LIB      ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX}      CACHE INTERNAL "")
-	set(GTEST_MAIN_LIB ${EVOLVIX_BUILD_DEPS_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX} CACHE INTERNAL "")
+	set(Gmock_Lib_Name          ${CMAKE_STATIC_LIBRARY_PREFIX}gmock${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(Gmock_Main_Lib_Name     ${CMAKE_STATIC_LIBRARY_PREFIX}gmock_main${CMAKE_STATIC_LIBRARY_SUFFIX})
+
+	set(Gtest_D_Lib_Name        ${CMAKE_STATIC_LIBRARY_PREFIX}gtestd${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(Gtest_Lib_Name          ${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(Gtest_Main_D_Lib_Name   ${CMAKE_STATIC_LIBRARY_PREFIX}gtest_maind${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(Gtest_Main_Lib_Name     ${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX})
+
+	set(GMOCK_D_LIB         ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gmock_Lib_Name}        CACHE INTERNAL "")
+	set(GMOCK_LIB           ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gmock_Lib_Name}          CACHE INTERNAL "")
+	set(GMOCK_MAIN_D_LIB    ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gmock_Main_Lib_Name}   CACHE INTERNAL "")
+	set(GMOCK_MAIN_LIB      ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gmock_Main_Lib_Name}     CACHE INTERNAL "")
+
+	set(GTEST_D_LIB         ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gtest_D_Lib_Name}      CACHE INTERNAL "")
+	set(GTEST_LIB           ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gtest_Lib_Name}          CACHE INTERNAL "")
+	set(GTEST_MAIN_D_LIB    ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gtest_Main_D_Lib_Name} CACHE INTERNAL "")
+	set(GTEST_MAIN_LIB      ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gtest_Main_Lib_Name}     CACHE INTERNAL "")
 		
     configure_file(
         ${Evolvix_Build_Gmock_In_Script}
-        ${Evolvix_Build_GMock_Out_Script}
+        ${Evolvix_Build_Gmock_Out_Script}
         @ONLY
     )
     
@@ -305,24 +325,27 @@ function(Set_Up_External_Project_IDAS)
     endif()
 
     add_subdirectory(${EVOLVIX_SOURCE_IDAS_DIR} ${EVOLVIX_BUILD_IDAS_DIR})
+    
+    # TODO : Fix this hack.  Make sundials use statically linked runtime libs.
+    if(${EVOLVIX_COMPILER} STREQUAL msvc)
+        set_target_properties(sundials_idas_static PROPERTIES COMPILE_FLAGS "/MT")
+        set_target_properties(sundials_nvecserial_static PROPERTIES COMPILE_FLAGS "/MT")
+    endif()
 
     # Copy the libs into the dependencies lib dir
-    ADD_CUSTOM_COMMAND(
-        TARGET sundials_IDAS
-        POST_BUILD
+    add_custom_target(sundials_headers_install
 
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/include
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_DIR}/lib
+        COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_HEADER_DIR}
 
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/idas      ${EVOLVIX_BUILD_DEPS_DIR}/include/idas
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector   ${EVOLVIX_BUILD_DEPS_DIR}/include/nvector
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials  ${EVOLVIX_BUILD_DEPS_DIR}/include/sundials
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/idas      ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/idas
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector   ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/nvector
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials  ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/sundials
 
-        COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h ${EVOLVIX_BUILD_DEPS_DIR}/include/sundials/
+        COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/sundials/
 
     )
 
-    # Use sundials_idas_static sundials_nvecserial_shared
+    # Use sundials_idas_static sundials_nvecserial_static targets
 
     set(IDAS_TARGET_EXISTS TRUE CACHE INTERNAL "")
 

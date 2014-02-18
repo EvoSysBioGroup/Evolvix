@@ -49,6 +49,7 @@ Set_Up_External_Project_ANTLR()
 project(Evolvix_Parser_Lib)
 
 # ANTLR assumes the cpp and hpp files are in the same directory, so we need to include the header dir explicitly
+include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 include_directories("${EVOLVIX_HEADER_PARSER_DIR}")
 
 # Put any headers here

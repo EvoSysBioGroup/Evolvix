@@ -2,7 +2,7 @@
 
 include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
-set(protobuf_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/google/protobuf/install_successful.flag)
+set(Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/google/protobuf/install_successful.flag)
 
 set(Protobuf_Lib_Names  @PROTOBUF_LITE_LIB_NAME@ @PROTOBUF_LIB_NAME@ @PROTOC_LIB_NAME@)
 
@@ -11,14 +11,14 @@ if(${BUILD_TYPE} STREQUAL Debug)
 elseif(${BUILD_TYPE} STREQUAL Release)
     set(Protobuf_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
 else()
-    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_muParser.cmake.in")
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_Protobuf.cmake.in")
 endif()
 
 set(Protobuf_Address_Model @EVOLVIX_TARGET_ADDRESS_MODEL@)
 
 Find_Files(Protobuf_Lib_Names ${Protobuf_Lib_Path}  Protobuf_Libs_Found)
 
-if(${Protobuf_Libs_Found} STREQUAL "TRUE" AND EXISTS "${protobuf_Successful_Install_Flag}")
+if(${Protobuf_Libs_Found} STREQUAL "TRUE" AND EXISTS "${Successful_Install_Flag}")
     return()
 endif()
 
@@ -53,7 +53,7 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
     )
     execute_process(
         WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
-	    COMMAND ${CMAKE_COMMAND} -E copy_directory include/google "@EVOLVIX_BUILD_DEPS_DIR@/include/google"
+	    COMMAND ${CMAKE_COMMAND} -E copy_directory include/google "@EVOLVIX_BUILD_DEPS_HEADER_DIR@/google"
     )
 
     set(Protobuf_Build_Path @EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@/${Protobuf_Platform}/${BUILD_TYPE})
@@ -83,7 +83,7 @@ else()
 endif()
 
 execute_process(
-    COMMAND ${CMAKE_COMMAND} -E touch "${muParser_Successful_Install_Flag}"
+    COMMAND ${CMAKE_COMMAND} -E touch "${Successful_Install_Flag}"
 )
 
 
