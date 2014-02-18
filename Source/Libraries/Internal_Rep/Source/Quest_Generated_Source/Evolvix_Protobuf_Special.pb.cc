@@ -1185,17 +1185,17 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "zyUpdate_Source\030\001 \001(\01324.Evolvix.Internal"
     "_Rep.Protobuf.ErrorTolerance_Source\022\?\n\010A"
     "ccuracy\030\002 \001(\0132-.Evolvix.Internal_Rep.Pro"
-    "tobuf.ErrorTolerance\"\201\003\n\'Field_Simulatio"
+    "tobuf.ErrorTolerance\"\202\003\n\'Field_Simulatio"
     "n_Details_DAE_IDAS_dense\022L\n\026InitialSteps"
     "ize_Source\030\001 \001(\0132,.Evolvix.Internal_Rep."
     "Protobuf.Number_Source\022\027\n\017InitialStepsiz"
     "e\030\002 \001(\001\022N\n\030RelativeTolerance_Source\030\003 \001("
     "\0132,.Evolvix.Internal_Rep.Protobuf.Number"
-    "_Source\022 \n\021RelativeTolerance\030\005 \001(\001:\0051e-1"
-    "0\022X\n\"DAE_Equation_MuParserString_Source\030"
-    "\010 \003(\0132,.Evolvix.Internal_Rep.Protobuf.St"
-    "ring_Source\022#\n\033DAE_Equation_MuParserStri"
-    "ng\030\t \003(\t", 12088);
+    "_Source\022!\n\021RelativeTolerance\030\005 \001(\001:\0061e-0"
+    "10\022X\n\"DAE_Equation_MuParserString_Source"
+    "\030\010 \003(\0132,.Evolvix.Internal_Rep.Protobuf.S"
+    "tring_Source\022#\n\033DAE_Equation_MuParserStr"
+    "ing\030\t \003(\t", 12089);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Special.proto", &protobuf_RegisterTypes);
   Model_Sections::default_instance_ = new Model_Sections();
@@ -13636,7 +13636,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SharedCtor() {
   initialstepsize_source_ = NULL;
   initialstepsize_ = 0;
   relativetolerance_source_ = NULL;
-  relativetolerance_ = 1e-10;
+  relativetolerance_ = 1e-010;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -13681,7 +13681,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::Clear() {
     if (has_relativetolerance_source()) {
       if (relativetolerance_source_ != NULL) relativetolerance_source_->::Evolvix::Internal_Rep::Protobuf::Number_Source::Clear();
     }
-    relativetolerance_ = 1e-10;
+    relativetolerance_ = 1e-010;
   }
   dae_equation_muparserstring_source_.Clear();
   dae_equation_muparserstring_.Clear();
@@ -13738,7 +13738,7 @@ bool Field_Simulation_Details_DAE_IDAS_dense::MergePartialFromCodedStream(
         break;
       }
 
-      // optional double RelativeTolerance = 5 [default = 1e-10];
+      // optional double RelativeTolerance = 5 [default = 1e-010];
       case 5: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
@@ -13823,7 +13823,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
       3, this->relativetolerance_source(), output);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-10];
+  // optional double RelativeTolerance = 5 [default = 1e-010];
   if (has_relativetolerance()) {
     ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relativetolerance(), output);
   }
@@ -13870,7 +13870,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
         3, this->relativetolerance_source(), target);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-10];
+  // optional double RelativeTolerance = 5 [default = 1e-010];
   if (has_relativetolerance()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relativetolerance(), target);
   }
@@ -13921,7 +13921,7 @@ int Field_Simulation_Details_DAE_IDAS_dense::ByteSize() const {
           this->relativetolerance_source());
     }
 
-    // optional double RelativeTolerance = 5 [default = 1e-10];
+    // optional double RelativeTolerance = 5 [default = 1e-010];
     if (has_relativetolerance()) {
       total_size += 1 + 8;
     }

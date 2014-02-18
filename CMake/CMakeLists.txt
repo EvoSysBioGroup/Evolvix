@@ -1,5 +1,5 @@
 #
-#  @file  CMakeLists.txt
+#  @file  Evolvix.cmake
 #
 #  Licensing of this file is governed by the Evolvix Contributors License Agreement
 #  as described at http://evolvix.org/intro/legal

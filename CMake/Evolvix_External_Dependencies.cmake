@@ -81,6 +81,10 @@ set(Evolvix_Build_Protobuf_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_Prot
 # sundials
 set(EVOLVIX_SOURCE_SUNDIALS_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
 set(EVOLVIX_BUILD_SUNDIALS_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/sundials)
+set(EVOLVIX_SOURCE_SUNDIALS_MSVC_DIR    ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
+set(EVOLVIX_SOURCE_IDAS_MSVC_DIR        ${EVOLVIX_SOURCE_SUNDIALS_MSVC_DIR}/src/idas)
+set(EVOLVIX_SOURCE_NVEC_SER_MSVC_DIR    ${EVOLVIX_SOURCE_SUNDIALS_MSVC_DIR}/src/nvec_ser)
+
 # IDAS
 set(EVOLVIX_SOURCE_IDAS_DIR             ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0)
 set(EVOLVIX_BUILD_IDAS_DIR              ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
@@ -326,14 +330,13 @@ function(Set_Up_External_Project_IDAS)
 
     add_subdirectory(${EVOLVIX_SOURCE_IDAS_DIR} ${EVOLVIX_BUILD_IDAS_DIR})
     
-    # TODO : Fix this hack.  Make sundials use statically linked runtime libs.
-    if(${EVOLVIX_COMPILER} STREQUAL msvc)
-        set_target_properties(sundials_idas_static PROPERTIES COMPILE_FLAGS "/MT")
-        set_target_properties(sundials_nvecserial_static PROPERTIES COMPILE_FLAGS "/MT")
-    endif()
+#    if(${EVOLVIX_COMPILER} STREQUAL msvc)
+#        set_target_properties(sundials_idas_static PROPERTIES COMPILE_FLAGS "/MT")
+#        set_target_properties(sundials_nvecserial_static PROPERTIES COMPILE_FLAGS "/MT")
+#    endif()
 
     # Copy the libs into the dependencies lib dir
-    add_custom_target(sundials_headers_install
+    execute_process(
 
         COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_HEADER_DIR}
 
