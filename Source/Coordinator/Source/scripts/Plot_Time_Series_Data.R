@@ -29,7 +29,7 @@ PlotType <- "b"
 LabelSize <- .8
 TitleSize <- .9
 AxisSize <- .7
-Symbol <- 4
+Symbol <- 2
 SymbolSize <- .4
 cat("    Printing Independent Files..\n")
 #Printing the Plots with independent Axis

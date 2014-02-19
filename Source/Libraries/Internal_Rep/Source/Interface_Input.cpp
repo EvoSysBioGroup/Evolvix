@@ -437,6 +437,9 @@ void EIR::Interface_Input::tokenize_string(const std::string& str, EPB::Field_Ti
                 if(is_ID(Observed_value)) {
                     TS_ProtoBuf->mutable_observed_part(val_num)->mutable_item_id()->set_current_id(to_Part_ID(Observed_value));
                 } else {
+                    if(Part_Name_To_ID_Map.find(Observed_value) == Part_Name_To_ID_Map.end()){
+                        Get_Part_ID(0,Observed_value, "","",0);
+                    }
                     TS_ProtoBuf->mutable_observed_part(val_num)->mutable_item_id()->set_current_id(Part_Name_To_ID_Map[Observed_value]);
                 }
                 break;
