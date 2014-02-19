@@ -38,18 +38,18 @@ include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
 set(Boost_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/boost/install_successful.flag)
 
-if(${BUILD_TYPE} STREQUAL Debug)
+if("${BUILD_TYPE}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Debug)
     set(Current_Build_Variant   debug)
     set(Boost_Lib_Names         @BOOST_DEBUG_LIBS@)
     set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
 
-elseif(${BUILD_TYPE} STREQUAL Release)
+elseif(${BUILD_TYPE} STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
     set(Current_Build_Variant   release)
     set(Boost_Lib_Names         @BOOST_RELEASE_LIBS@)
     set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_DIR@)
 
 else()
-    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_boost.cmake.in")
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} and CFG_INTDIR: ${CFG_INTDIR} not recognized in script Cmake/Build_Scripts/Build_boost.cmake.in")
 endif()
 
 Find_Files(Boost_Lib_Names "${Boost_Lib_Path}" Boost_Libs_Found)

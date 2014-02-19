@@ -174,11 +174,13 @@ function(Set_Up_External_Project_boost)
         endif()
 		set(boost_Lib_Suffix    ${boost_Version}${CMAKE_STATIC_LIBRARY_SUFFIX}) 
 		set(boost_D_Lib_Suffix  -${boost_msvc_version}-mt-sgd-${boost_Lib_Suffix}) 
-		set(boost_Lib_Suffix    -${boost_msvc_version}-mt-s-${boost_Lib_Suffix}) 
+		set(boost_Lib_Suffix    -${boost_msvc_version}-mt-s-${boost_Lib_Suffix})
+
     else()
 	    set(boost_Lib_Prefix    ${CMAKE_STATIC_LIBRARY_PREFIX})
 		set(boost_D_Lib_Suffix  ${CMAKE_STATIC_LIBRARY_SUFFIX})
 		set(boost_Lib_Suffix    ${CMAKE_STATIC_LIBRARY_SUFFIX})
+
     endif()
 
     set(BOOST_DEBUG_LIBS)
@@ -206,7 +208,7 @@ function(Set_Up_External_Project_boost)
     )
     
     add_custom_target(boost
-        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_boost_Out_Script}"
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_boost_Out_Script}"
     )
 
 	set(BOOST_TARGET_EXISTS TRUE CACHE INTERNAL "")
@@ -245,7 +247,7 @@ function(Set_Up_External_Project_gmock)
     )
     
     add_custom_target(gmock
-        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_Gmock_Out_Script}"
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR} -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_Gmock_Out_Script}"
     )
 
 	set(GMOCK_TARGET_EXISTS TRUE CACHE INTERNAL "")
