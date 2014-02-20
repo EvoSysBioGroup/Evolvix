@@ -317,7 +317,7 @@ function(Set_Up_External_Project_muparser)
     )
     
     add_custom_target(muparser
-        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_muParser_Out_Script}"
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_muParser_Out_Script}"
     )
 
     set(MUPARSER_TARGET_EXISTS TRUE CACHE INTERNAL "")

@@ -38,11 +38,11 @@ include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
 set(muParser_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/muParser/install_successful.flag)
 
-if(${BUILD_TYPE} STREQUAL Debug)
+if("${BUILD_TYPE}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Debug)
     set(MUPARSER_LIB_NAME   @MUPARSER_D_LIB_NAME@)
     set(muParser_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
     set(Enable_Debug yes)
-elseif(${BUILD_TYPE} STREQUAL Release)
+elseif(${BUILD_TYPE} STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
     set(MUPARSER_LIB_NAME   @MUPARSER_LIB_NAME@)
     set(muParser_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
     set(Enable_Debug no)
@@ -74,7 +74,7 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 
 
     else()
-        set(muParser_Config_Cmd "@EVOLVIX_SOURCE_MUPARSER_DIR@/configure" --prefix="@EVOLVIX_BUILD_DEPS_DIR@" --enable-debug=${Enable_Debug} --enable-shared=no --enable-samples=no)
+        set(muParser_Config_Cmd "@EVOLVIX_SOURCE_MUPARSER_DIR@/configure" --prefix="@EVOLVIX_BUILD_DEPS_DIR@" --libdir=${muParser_Lib_Path} --enable-debug=${Enable_Debug} --enable-shared=no --enable-samples=no)
 
         if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
     	    set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=g++ "CXXFLAGS=-std=c++11")
@@ -87,13 +87,13 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 	    execute_process(
 		    WORKING_DIRECTORY  "@EVOLVIX_SOURCE_MUPARSER_DIR@"
 		    COMMAND ${muParser_Config_Cmd}
+	    )
+			
+	    execute_process(
+		    WORKING_DIRECTORY  "@EVOLVIX_BUILD_MUPARSER_DIR@"
             COMMAND make install
 	    )
 			
-	    # Copy the libs into the dependencies lib dir
-	#    execute_process(
-    #		COMMAND ${CMAKE_COMMAND} -E rename "@EVOLVIX_BUILD_DEPS_DIR@/lib/${MUPARSER_LIB_NAME}" "${muParser_Lib_Path}/${MUPARSER_LIB_NAME}"
-	#    )	
     endif()
 endif()
 
