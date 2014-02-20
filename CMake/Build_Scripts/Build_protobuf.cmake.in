@@ -100,20 +100,32 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
         )
     endforeach()
 else()
+
     set(protobuf_CONFIGURE_COMMAND "@EVOLVIX_SOURCE_PROTOBUF_DIR@/configure" --prefix=@EVOLVIX_BUILD_DEPS_DIR@ --libdir=${Protobuf_Lib_Path} --disable-shared)
 
     if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
-		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11")
+		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11 ${Debug_Flag}")
     elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
-        set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++")
+        set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++ ${Debug_Flag}")
 	else()
         message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that protocol buffers builds correctly using your build tool of choice.")
 	endif()
 
     execute_process(
+		COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_PROTOBUF_DIR@"
+	)
+    
+    execute_process(
+	    WORKING_DIRECTORY "@EVOLVIX_BUILD_PROTOBUF_DIR@"
+	    COMMAND make distclean
+	)
+    execute_process(
 	    WORKING_DIRECTORY "@EVOLVIX_BUILD_PROTOBUF_DIR@"
 		COMMAND ${protobuf_CONFIGURE_COMMAND}
-        COMMAND make ${Debug_Flag} install
+	)
+    execute_process(
+	    WORKING_DIRECTORY "@EVOLVIX_BUILD_PROTOBUF_DIR@"
+        COMMAND make install
 	)
 endif()
 
