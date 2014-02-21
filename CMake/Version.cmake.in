@@ -45,7 +45,7 @@
 set(EVOLVIX_VERSION_MAJOR   "0") # Signifies incompatabilities between version
 set(EVOLVIX_VERSION_MINOR   "2") # Signficant changes, enough for production release, but compatability is guaranteed
 set(EVOLVIX_VERSION_PATCH   "0") # Bug fixes and minor modifications to existing features
-set(EVOLVIX_VERSION_RELEASE "3") # 0=DEV, 1=ALPHA, 2=BETA, 3=RC1, 4=RC2, ... , 8=RC6, 9=final production release
+set(EVOLVIX_VERSION_RELEASE "3") # 0=DEV, 1-3=ALPHA1-3, 4-6=BETA1-3, 7=RC1, 8=RC2, 9=final production release
 set(EVOLVIX_VERSION_MERGE   "999") # Every time an issue branch is merged into a dev- branch this should be incremented or set to "999" for a public release (this value can be changed below)
 
 
@@ -60,13 +60,16 @@ if("${EVOLVIX_VERSION_RELEASE}" STREQUAL "9")
 else()
     if ("${EVOLVIX_VERSION_RELEASE}" STREQUAL "0")
         set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (DEV")
-    elseif ("${EVOLVIX_VERSION_RELEASE}" STREQUAL "1")
-        set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (ALPHA")
-    elseif ("${EVOLVIX_VERSION_RELEASE}" STREQUAL "2")
-        set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (BETA")
-    else ()
-        math(EXPR rc_version ${EVOLVIX_VERSION_RELEASE}-2)
+    elseif (${EVOLVIX_VERSION_RELEASE} LESS 4)
+        set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (ALPHA${EVOLVIX_VERSION_RELEASE}")
+    elseif (${EVOLVIX_VERSION_RELEASE} LESS 7)
+        math(EXPR beta_version ${EVOLVIX_VERSION_RELEASE}-3)
+        set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (BETA${beta_version}")
+    elseif (${EVOLVIX_VERSION_RELEASE} LESS 9)
+        math(EXPR rc_version ${EVOLVIX_VERSION_RELEASE}-6)
         set(EVOLVIX_VERSION_DISPLAY "${EVOLVIX_VERSION_PUBLIC} (RC${rc_version}")
+	else()
+		message(FATAL_ERROR "Version release: \"${EVOLVIX_VERSION_RELEASE}\" is not recognized.  This value must be a single, numeric digit.")
     endif()
 
     # Check to see if this is the final public release (999).  If not, then put the MERGE version so we know exactly which commit this came from
