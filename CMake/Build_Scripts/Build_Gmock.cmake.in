@@ -35,14 +35,16 @@
 
 include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
-if(${BUILD_TYPE} STREQUAL Debug)
+if("${BUILD_TYPE}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Debug)
     set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
     set(Gmock_Lib_Names  @Gmock_Lib_Name@ @Gmock_Main_Lib_Name@)
     set(Gtest_Lib_Names  @Gtest_D_Lib_Name@ @Gtest_Main_D_Lib_Name@)
-elseif(${BUILD_TYPE} STREQUAL Release)
+    set(Debug_Flag -g)
+elseif("${BUILD_TYPE}" STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
     set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
     set(Gmock_Lib_Names  @Gmock_Lib_Name@ @Gmock_Main_Lib_Name@)
     set(Gtest_Lib_Names  @Gtest_Lib_Name@ @Gtest_Main_Lib_Name@)
+    set(Debug_Flag)
 else()
     message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_Gmock.cmake.in")
 endif()
@@ -77,44 +79,49 @@ if(@EVOLVIX_COMPILER@ STREQUAL msvc)
     endif()
 
 # Gmock
-    execute_process(
-        WORKING_DIRECTORY "@EVOLVIX_SOURCE_GMOCK_MSVC_DIR@"
-        COMMAND msbuild gmock.sln /p:Configuration=${BUILD_TYPE} /p:Platform=${My_Platform} /target:gmock /target:gmock_main
-    )
-    execute_process(
-        WORKING_DIRECTORY "@EVOLVIX_SOURCE_GMOCK_DIR@"
-	    COMMAND ${CMAKE_COMMAND} -E copy_directory include/gmock "@EVOLVIX_BUILD_DEPS_DIR@/include/gmock"
-        COMMAND ${CMAKE_COMMAND} -E touch "${Gmock_Successful_Install_Flag}"
-    )
+	if(NOT ${Gmock_Libs_Found} STREQUAL "TRUE")
+		execute_process(
+			WORKING_DIRECTORY "@EVOLVIX_SOURCE_GMOCK_MSVC_DIR@"
+			COMMAND msbuild gmock.sln /p:Configuration=${BUILD_TYPE} /p:Platform=${My_Platform} /target:gmock /target:gmock_main
+		)
+		execute_process(
+			WORKING_DIRECTORY "@EVOLVIX_SOURCE_GMOCK_DIR@"
+			COMMAND ${CMAKE_COMMAND} -E copy_directory include/gmock "@EVOLVIX_BUILD_DEPS_DIR@/include/gmock"
+			COMMAND ${CMAKE_COMMAND} -E touch "${Gmock_Successful_Install_Flag}"
+		)
 
-    set(Gmock_Build_Path @EVOLVIX_SOURCE_GMOCK_MSVC_DIR@/${My_Platform}/${BUILD_TYPE})
+		set(Gmock_Build_Path @EVOLVIX_SOURCE_GMOCK_MSVC_DIR@/${My_Platform}/${BUILD_TYPE})
 
-    foreach(output_lib ${Gmock_Lib_Names})
-        execute_process(
-	        COMMAND ${CMAKE_COMMAND} -E copy "${Gmock_Build_Path}/${output_lib}" "${My_Lib_Path}/"
-        )
-    endforeach()
+		foreach(output_lib ${Gmock_Lib_Names})
+			execute_process(
+				COMMAND ${CMAKE_COMMAND} -E copy "${Gmock_Build_Path}/${output_lib}" "${My_Lib_Path}/"
+			)
+		endforeach()
+	endif()
 
 # Gtest
-    execute_process(
-        WORKING_DIRECTORY "@EVOLVIX_SOURCE_GTEST_MSVC_DIR@"
-        COMMAND msbuild gtest.sln /p:Configuration=${BUILD_TYPE} /p:Platform=${My_Platform} /target:gtest /target:gtest_main
-    )
-    execute_process(
-        WORKING_DIRECTORY "@EVOLVIX_SOURCE_GTEST_DIR@"
-	    COMMAND ${CMAKE_COMMAND} -E copy_directory include/gtest "@EVOLVIX_BUILD_DEPS_DIR@/include/gtest"
-    )
+    if(NOT ${Gtest_Libs_Found} STREQUAL "TRUE")
+		execute_process(
+			WORKING_DIRECTORY "@EVOLVIX_SOURCE_GTEST_MSVC_DIR@"
+			COMMAND msbuild gtest.sln /p:Configuration=${BUILD_TYPE} /p:Platform=${My_Platform} /target:gtest /target:gtest_main
+		)
+		execute_process(
+			WORKING_DIRECTORY "@EVOLVIX_SOURCE_GTEST_DIR@"
+			COMMAND ${CMAKE_COMMAND} -E copy_directory include/gtest "@EVOLVIX_BUILD_DEPS_DIR@/include/gtest"
+		)
 
-    set(Gtest_Build_Path @EVOLVIX_SOURCE_GTEST_MSVC_DIR@/${My_Platform}/${BUILD_TYPE})
+		set(Gtest_Build_Path @EVOLVIX_SOURCE_GTEST_MSVC_DIR@/${My_Platform}/${BUILD_TYPE})
 
-    foreach(output_lib ${Gtest_Lib_Names})
-        execute_process(
-	        COMMAND ${CMAKE_COMMAND} -E copy "${Gtest_Build_Path}/${output_lib}" "${My_Lib_Path}/"
-            COMMAND ${CMAKE_COMMAND} -E touch "${Gtest_Successful_Install_Flag}"
-        )
-    endforeach()
+		foreach(output_lib ${Gtest_Lib_Names})
+			execute_process(
+				COMMAND ${CMAKE_COMMAND} -E copy "${Gtest_Build_Path}/${output_lib}" "${My_Lib_Path}/"
+				COMMAND ${CMAKE_COMMAND} -E touch "${Gtest_Successful_Install_Flag}"
+			)
+		endforeach()
+	endif()
 
 else()
+
     if(@EVOLVIX_COMPILER@ STREQUAL gcc)
 	    set(Gmock_Compiler_Flags "-DCMAKE_CXX_FLAGS=-std=c++11")
     elseif(@EVOLVIX_COMPILER@ STREQUAL clang)
