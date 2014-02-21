@@ -49,9 +49,9 @@ Set_Up_External_Project_boost()
 set(Common_Worker_Test_Libs
     ${BOOST_FILESYSTEM_LIB}
     ${BOOST_SYSTEM_LIB}
-    ${GMOCK_LIB}
-    ${GTEST_MAIN_LIB}
-    ${GTEST_LIB}
+    gmock
+    gtest_main
+    gtest
     ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 

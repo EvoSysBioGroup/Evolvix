@@ -60,14 +60,12 @@ target_link_libraries(Parser_Tests
         Evolvix_Parser_Lib
         Internal_Rep_Lib
         "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
-        debug "${GMOCK_D_LIB}"
-        debug "${GTEST_D_LIB}"
+        gmock
+        gtest
         debug "${BOOST_FILESYSTEM_LIB_D}"
         debug "${BOOST_SYSTEM_LIB_D}"
         optimized "${BOOST_FILESYSTEM_LIB}"
         optimized "${BOOST_SYSTEM_LIB}"
-        optimized "${GMOCK_LIB}"
-        optimized "${GTEST_LIB}"
 )
 
 add_custom_command(

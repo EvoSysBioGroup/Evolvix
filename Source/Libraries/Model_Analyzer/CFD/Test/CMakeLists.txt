@@ -54,9 +54,9 @@ add_dependencies(CFD_Tests gmock gtest)
 
 target_link_libraries(CFD_Tests
                       CFD_Lib
-                      "${GMOCK_LIB}"
-                      "${GMOCK_MAIN_LIB}"
-                      "${GTEST_LIB}"
+                      gmock
+                      gmock_main
+                      gtest
                       "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 

@@ -51,9 +51,9 @@ add_dependencies(Internal_Rep_Tests gtest gmock Internal_Rep_Lib)
 
 target_link_libraries(Internal_Rep_Tests
     Internal_Rep_Lib
-    ${GMOCK_LIB}
-    ${GTEST_MAIN_LIB}
-    ${GTEST_LIB}
+    gmock
+    gtest_main
+    gtest
     "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 

@@ -53,11 +53,8 @@ add_test(DAE_IDAS_Dense_Tests DAE_IDAS_Dense_Tests WORKING_DIRECTORY "${EVOLVIX_
 target_link_libraries(DAE_IDAS_Dense_Tests
                       DAE_IDAS_Dense_Lib
                       "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
-                      debug "${GMOCK_D_LIB}"
-                      debug "${GMOCK_MAIN_D_LIB}"
-                      debug "${GTEST_D_LIB}"
-                      optimized "${GMOCK_LIB}"
-                      optimized "${GMOCK_MAIN_LIB}"
-                      optimized "${GTEST_LIB}"
+                      gmock
+                      gmock_main
+                      gtest
 )
 

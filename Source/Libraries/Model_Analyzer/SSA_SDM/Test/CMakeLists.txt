@@ -52,12 +52,9 @@ add_dependencies(SSA_SDM_Tests gmock gtest)
 
 target_link_libraries(SSA_SDM_Tests
                         SSA_SDM_Lib
-                        debug "${GMOCK_D_LIB}"
-                        debug "${GMOCK_MAIN_D_LIB}"
-                        debug "${GTEST_D_LIB}"
-                        optimized "${GMOCK_LIB}"
-                        optimized "${GMOCK_MAIN_LIB}"
-                        optimized "${GTEST_LIB}"
+                        gmock
+                        gmock_main
+                        gtest
                         "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 

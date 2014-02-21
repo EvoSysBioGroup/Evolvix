@@ -220,36 +220,13 @@ function(Set_Up_External_Project_gmock)
     if(GMOCK_TARGET_EXISTS)
  		return()
 	endif()
-
-	# Tell the rest of the project where to find the libs
-	set(Gmock_Lib_Name          ${CMAKE_STATIC_LIBRARY_PREFIX}gmock${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(Gmock_Main_Lib_Name     ${CMAKE_STATIC_LIBRARY_PREFIX}gmock_main${CMAKE_STATIC_LIBRARY_SUFFIX})
-
-	set(Gtest_D_Lib_Name        ${CMAKE_STATIC_LIBRARY_PREFIX}gtestd${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(Gtest_Lib_Name          ${CMAKE_STATIC_LIBRARY_PREFIX}gtest${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(Gtest_Main_D_Lib_Name   ${CMAKE_STATIC_LIBRARY_PREFIX}gtest_maind${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(Gtest_Main_Lib_Name     ${CMAKE_STATIC_LIBRARY_PREFIX}gtest_main${CMAKE_STATIC_LIBRARY_SUFFIX})
-
-	set(GMOCK_D_LIB         ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gmock_Lib_Name}        CACHE INTERNAL "")
-	set(GMOCK_LIB           ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gmock_Lib_Name}          CACHE INTERNAL "")
-	set(GMOCK_MAIN_D_LIB    ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gmock_Main_Lib_Name}   CACHE INTERNAL "")
-	set(GMOCK_MAIN_LIB      ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gmock_Main_Lib_Name}     CACHE INTERNAL "")
-
-	set(GTEST_D_LIB         ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gtest_D_Lib_Name}      CACHE INTERNAL "")
-	set(GTEST_LIB           ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gtest_Lib_Name}          CACHE INTERNAL "")
-	set(GTEST_MAIN_D_LIB    ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Gtest_Main_D_Lib_Name} CACHE INTERNAL "")
-	set(GTEST_MAIN_LIB      ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Gtest_Main_Lib_Name}     CACHE INTERNAL "")
-		
-    configure_file(
-        ${Evolvix_Build_Gmock_In_Script}
-        ${Evolvix_Build_Gmock_Out_Script}
-        @ONLY
-    )
     
-    add_custom_target(gmock
-        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR} -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_Gmock_Out_Script}"
-    )
+    add_subdirectory("${EVOLVIX_SOURCE_GMOCK_DIR}" "${EVOLVIX_BUILD_GMOCK_DIR}")
 
+	execute_process(
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_DIR}/include/gmock"
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/gtest"
+	)
 	set(GMOCK_TARGET_EXISTS TRUE CACHE INTERNAL "")
 
 endfunction()
@@ -332,11 +309,6 @@ function(Set_Up_External_Project_IDAS)
 
     add_subdirectory(${EVOLVIX_SOURCE_IDAS_DIR} ${EVOLVIX_BUILD_IDAS_DIR})
     
-#    if(${EVOLVIX_COMPILER} STREQUAL msvc)
-#        set_target_properties(sundials_idas_static PROPERTIES COMPILE_FLAGS "/MT")
-#        set_target_properties(sundials_nvecserial_static PROPERTIES COMPILE_FLAGS "/MT")
-#    endif()
-
     # Copy the libs into the dependencies lib dir
     execute_process(
 

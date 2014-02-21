@@ -43,7 +43,7 @@ if("${BUILD_TYPE}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Debug)
     set(Boost_Lib_Names         @BOOST_DEBUG_LIBS@)
     set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
 
-elseif(${BUILD_TYPE} STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
+elseif("${BUILD_TYPE}" STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
     set(Current_Build_Variant   release)
     set(Boost_Lib_Names         @BOOST_RELEASE_LIBS@)
     set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_DIR@)

@@ -79,7 +79,7 @@ echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> "${FIXED_LOG_PATH}"
 popd >> "${FIXED_LOG_PATH}"
 
 # copy the Quest.Plot.Configuration.R script
-cp -r "Quest.Plot.Configuration.R" "Results/Most_Recent/Quest/"  | tee -a "${FIXED_LOG_PATH}"
+cp -r "${APPLICATION_DIR}/Quest.Plot.Configuration.R" "Results/Most_Recent/Quest/"  | tee -a "${FIXED_LOG_PATH}"
 echo "Copied Quest.Plot.Configuration.R for documenting the latest Quest. "  >> "${FIXED_LOG_PATH}"
 
 #run the R script to generate the PDFs
