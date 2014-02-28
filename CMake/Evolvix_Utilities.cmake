@@ -185,7 +185,7 @@ endfunction()
 
 #/////////////////////////////////////////////////////////////////////////////
 ##
-#
+#   Look for any tools that we need but that are not included in the Evolvix project
 ##
 #/////////////////////////////////////////////////////////////////////////////
 macro(Find_System_Installed_External_Dependencies)
@@ -206,6 +206,10 @@ endmacro()
 #/////////////////////////////////////////////////////////////////////////////
 ##
 #   Takes list of files to find in a given path and returns true if they are all found
+##
+##  File_List -  the *variable name* of the variable containing the list of file names
+##  File_Path -  the base path to search in as a string
+##  Result_Var - the *name* of the variable to store the result in
 ##
 #/////////////////////////////////////////////////////////////////////////////
 function(Find_Files File_List File_Path Result_Var)
@@ -251,6 +255,10 @@ macro(configure_msvc_runtime_static)
 endmacro()
 
 
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   This function processes peripheral tasks, like producing documentation
+##
 #/////////////////////////////////////////////////////////////////////////////
 macro(Process_Build_Independent_Command_Line_Args)
 

@@ -1,0 +1,44 @@
+
+
+Building Evolvix
+=========================================================
+
+We have provided several scripts in the Build_Scripts/ directory to help make this as easy as possible.
+There are two main scripts:
+
+1) Configure_Evolvix_Project.sh
+2) Configure_Evolvix_Project_VS.bat
+
+Script 1) is used for OS X and linux distributions.  Script 2) is for building on Windows using Visual Studio.  Both should be run from a command prompt.
+
+
+OS X
+=========================================================
+
+The easiest way to build Evolvix on OS X is to:
+
+1) use run the Build_Scripts/Configure_Evolvix_Project.sh shell script.  It will configure an Xcode project in the Build/ directory.
+2) Double-click Evolvix.xcodeproj in the Finder and Xcode should open.
+3) Click the "play" button (triangle pointing to the right in the upper left corner of Xcode) to build in Debug mode
+4) To build in Release, select Product -> Build For -> Profiling   or use the shift-command-i shortcut
+
+To run Evolvix in Debug, switch from ALL_BUILD in Xcode to Coordinator and press play
+To run the release version, navigate to Build/Evolvix/Coordinator/Release and run Coordinator
+
+
+
+
+Windows
+=========================================================
+
+Evolvix can only be built on Windows using Visual Studio 2012 or 2013.
+
+The easiest way to build Evolvix on Windows is to:
+
+1) Open a command prompt and run the Build_Scripts/Configure_Evolvix_Project_VS.bat batch file.  It will configure a Visual Studio project in the Build/ directory.
+2) Double-click Evolvix.sln in Explorer and Visual Studio should open.
+3) You can select either Debug or Release configurations
+4) To build, either select Build -> Build Solution or press F7
+5) There is a distinct chance that boost will give errors.  It doesn’t like being run in Visual Studio.  Just build the project again and there won’t be any errors.
+
+Evolvix can *NOT* be run inside of Visual Studio.  Navigate to either Build/Evolvix/Coordinator/Release or Build/Evolvix/Coordinator/Debug and run the Coordinator.exe binary.

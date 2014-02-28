@@ -47,8 +47,12 @@ Set_Up_External_Project_gmock()
 Set_Up_External_Project_boost()
 
 set(Common_Worker_Test_Libs
-    ${BOOST_FILESYSTEM_LIB}
-    ${BOOST_SYSTEM_LIB}
+    debug ${BOOST_FILESYSTEM_LIB_D}
+    debug ${BOOST_SYSTEM_LIB_D}
+    debug ${BOOST_PROGRAM_OPTIONS_LIB_D}
+    optimized ${BOOST_FILESYSTEM_LIB}
+    optimized ${BOOST_SYSTEM_LIB}
+    optimized ${BOOST_PROGRAM_OPTIONS_LIB}
     gmock
     gtest_main
     gtest
@@ -77,7 +81,8 @@ add_dependencies(Worker_Tests
 target_link_libraries(Worker_Tests
 	${Common_Worker_Test_Libs}
 	Worker_Lib
-    ${BOOST_REGEX_LIB}
+    debug     ${BOOST_REGEX_LIB_D}
+    optimized ${BOOST_REGEX_LIB}
 )
 
 add_test(Worker_Tests Worker_Tests

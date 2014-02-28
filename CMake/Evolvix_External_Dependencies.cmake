@@ -81,9 +81,6 @@ set(Evolvix_Build_Protobuf_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_Prot
 # sundials
 set(EVOLVIX_SOURCE_SUNDIALS_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
 set(EVOLVIX_BUILD_SUNDIALS_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/sundials)
-set(EVOLVIX_SOURCE_SUNDIALS_MSVC_DIR    ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
-set(EVOLVIX_SOURCE_IDAS_MSVC_DIR        ${EVOLVIX_SOURCE_SUNDIALS_MSVC_DIR}/src/idas)
-set(EVOLVIX_SOURCE_NVEC_SER_MSVC_DIR    ${EVOLVIX_SOURCE_SUNDIALS_MSVC_DIR}/src/nvec_ser)
 
 # IDAS
 set(EVOLVIX_SOURCE_IDAS_DIR             ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0)
@@ -92,14 +89,10 @@ set(EVOLVIX_BUILD_IDAS_DIR              ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
 # gmock
 set(EVOLVIX_SOURCE_GMOCK_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0)
 set(EVOLVIX_BUILD_GMOCK_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/gmock)
-set(Evolvix_Build_Gmock_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Gmock.cmake.in)
-set(Evolvix_Build_Gmock_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_Gmock.cmake)
-set(EVOLVIX_SOURCE_GMOCK_MSVC_DIR       ${EVOLVIX_SOURCE_GMOCK_DIR}/msvc/2010)
 
 # gtest
 set(EVOLVIX_SOURCE_GTEST_DIR            ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
 set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
-set(EVOLVIX_SOURCE_GTEST_MSVC_DIR       ${EVOLVIX_SOURCE_GTEST_DIR}/msvc)
 
 
 function(Build_All_Evolvix_External_Dependencies)
@@ -109,13 +102,12 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_IDAS()
-#    Set_Up_External_Project_graphviz()
 endfunction()
 
 
 function(Set_Up_External_Project_ANTLR)
 
-    if(ANTLR_TARGET_EXISTS)    
+    if(TARGET ANTLR)    
 		return()	
     endif()
 
@@ -129,12 +121,10 @@ function(Set_Up_External_Project_ANTLR)
         COMMAND ${CMAKE_COMMAND} -P "${Evolvix_Build_ANTLR_Out_Script}"
     )
 
-	set(ANTLR_TARGET_EXISTS TRUE CACHE INTERNAL "")
-
 endfunction()
 
 function(Set_Up_External_Project_boost)
-    if(BOOST_TARGET_EXISTS)    
+    if(TARGET boost)    
 		return()	
     endif()
  
@@ -210,14 +200,11 @@ function(Set_Up_External_Project_boost)
     add_custom_target(boost
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_boost_Out_Script}"
     )
-
-	set(BOOST_TARGET_EXISTS TRUE CACHE INTERNAL "")
-
 endfunction()
 
 
 function(Set_Up_External_Project_gmock)
-    if(GMOCK_TARGET_EXISTS)
+    if(TARGET gmock AND TARGET gtest)
  		return()
 	endif()
     
@@ -227,13 +214,11 @@ function(Set_Up_External_Project_gmock)
 		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_DIR}/include/gmock"
 		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/gtest"
 	)
-	set(GMOCK_TARGET_EXISTS TRUE CACHE INTERNAL "")
-
 endfunction()
 
 
 function(Set_Up_External_Project_protocol_buffers)
-    if(PROTOBUF_TARGET_EXISTS)
+    if(TARGET protobuf)
         return()
     endif()
 
@@ -269,15 +254,12 @@ function(Set_Up_External_Project_protocol_buffers)
     add_custom_target(protobuf
         COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -P "${Evolvix_Build_Protobuf_Out_Script}"
     )
-
-    set(PROTOBUF_TARGET_EXISTS TRUE CACHE INTERNAL "")
-
 endfunction()
 
 
 
 function(Set_Up_External_Project_muparser)
-    if(MUPARSER_TARGET_EXISTS)
+    if(TARGET muparser)
         return()
     endif()  
    
@@ -296,20 +278,16 @@ function(Set_Up_External_Project_muparser)
     add_custom_target(muparser
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_muParser_Out_Script}"
     )
-
-    set(MUPARSER_TARGET_EXISTS TRUE CACHE INTERNAL "")
-
 endfunction()
 
 
 function(Set_Up_External_Project_IDAS)
-    if(IDAS_TARGET_EXISTS)
+    if(TARGET sundials_idas_static AND TARGET sundials_nvecserial_static)
         return()
     endif()
 
     add_subdirectory(${EVOLVIX_SOURCE_IDAS_DIR} ${EVOLVIX_BUILD_IDAS_DIR})
     
-    # Copy the libs into the dependencies lib dir
     execute_process(
 
         COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_HEADER_DIR}
@@ -323,8 +301,6 @@ function(Set_Up_External_Project_IDAS)
     )
 
     # Use sundials_idas_static sundials_nvecserial_static targets
-
-    set(IDAS_TARGET_EXISTS TRUE CACHE INTERNAL "")
 
 endfunction()
 

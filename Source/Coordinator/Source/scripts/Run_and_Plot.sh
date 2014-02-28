@@ -5,7 +5,7 @@ set -e
 
 #Store the full path to the Evolvix-working directory
 #need to add code to make sure that the script is running from the right spot
-APPLICATION_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )/.."
+APPLICATION_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
 
 # Fix a position for the run and plot log.
@@ -52,24 +52,34 @@ elif [ ${SIMULATION_TYPE} == "deterministic" ]; then
   WORKER_BIN=Worker_DAE_IDAS_Dense
 fi
 
-#go up the directory tree until we either leave the Evolvix directory or the Worker is found
-pushd $(pwd) >> "${FIXED_LOG_PATH}"
-Possbile_Path=""
-while [[ $(grep "Evolvix" <<< "$(pwd)") ]]; do
-    Possible_Path=$(find . -name $WORKER_BIN)
-    if [[ $Possible_Path ]]; then
-        break
-    fi    
-    cd .. 
-done
+echo -e "app_dir=${APPLICATION_DIR}"
+echo -e "basename=$(basename "${APPLICATION_DIR}")"
 
-if [[ "$Possible_Path" == "" ]]; then
+Build_IntDir=""
+if [[ "$( basename "${APPLICATION_DIR}")" == "Debug" ]] ; then
+  Build_IntDir=Debug
+elif [[ "$( basename "${APPLICATION_DIR}")" == "Release" ]] ; then
+  Build_IntDir=Release
+else
+  Build_IntDir=.
+fi
+
+# Set the two different paths for where the worker might be, either in the build environment or as part of a distibution package
+WORKER_BUILD_PATH=${APPLICATION_DIR}/../../Workers/${Build_IntDir}
+WORKER_PACKAGE_PATH=${APPLICATION_DIR}/Workers
+
+echo -e "WORKER_BUILD_PATH=${WORKER_BUILD_PATH}"
+echo -e "Build_IntDir=${Build_IntDir}"
+
+# Now detect which location the binary is in.  If no binary is found, exit the script.
+if [ -f "${WORKER_PACKAGE_PATH}/${WORKER_BIN}" ]; then
+  WORKER_FULL_PATH=${WORKER_PACKAGE_PATH}/${WORKER_BIN}
+elif [ -f "${WORKER_BUILD_PATH}/${WORKER_BIN}" ]; then
+  WORKER_FULL_PATH=${WORKER_BUILD_PATH}/${WORKER_BIN}
+else
   echo -e "Worker binary file can not be found.  Exiting run and plot script." | tee -a "${FIXED_LOG_PATH}"
   exit 1
 fi
-
-WORKER_FULL_PATH=$(pwd)$(sed 's/.//' <<< "$Possible_Path")
-popd >> "${FIXED_LOG_PATH}"
 
 # Call the worker
 echo -e "Running Evolvix Worker:\n${WORKER_BIN}" >> "${FIXED_LOG_PATH}"
