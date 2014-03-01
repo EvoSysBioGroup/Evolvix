@@ -35,6 +35,13 @@
 
 include(ExternalProject)
 
+# This file is used to setup the external dependencies of the Evolvix project that are
+# included within our code repository.  Each dependencies gets at least one target,
+# sometimes more.  Projects that use Cmake are relatively easy to set up.  There are some
+# caveats, but usually it's seamless.  Otherwise, scripts are used to build the dependencies
+# during build time, which can be more involved, depending on the project.  Look at the other
+# existing dependencies for reference.
+
 #########
 #########
 #
@@ -105,6 +112,7 @@ function(Build_All_Evolvix_External_Dependencies)
 endfunction()
 
 
+# Generates the parser code based on the grammar files.  Calls a cmake script during build time that takes care of the details
 function(Set_Up_External_Project_ANTLR)
 
     if(TARGET ANTLR)    
@@ -123,6 +131,14 @@ function(Set_Up_External_Project_ANTLR)
 
 endfunction()
 
+
+
+#
+# If you need to add a boost library, you need to add it to the source folder and then add the name below to the list of lib names
+#
+# Details on how to add a lib to the source can be found here:
+# https://evosysbio.atlassian.net/wiki/display/EDOCS/Including+Boost+Libraries
+#
 function(Set_Up_External_Project_boost)
     if(TARGET boost)    
 		return()	
@@ -203,6 +219,8 @@ function(Set_Up_External_Project_boost)
 endfunction()
 
 
+# This builds both gmock and gtest using their project cmake configuration, but added as a sub-directory, as though it was part of our project
+# I did this because it only build as debug when it was added as an external project.  Maybe that was my fault or not, but this was an easy fix.
 function(Set_Up_External_Project_gmock)
     if(TARGET gmock AND TARGET gtest)
  		return()
@@ -217,6 +235,8 @@ function(Set_Up_External_Project_gmock)
 endfunction()
 
 
+
+# Built using a script
 function(Set_Up_External_Project_protocol_buffers)
     if(TARGET protobuf)
         return()
@@ -258,6 +278,8 @@ endfunction()
 
 
 
+
+# Built using a script
 function(Set_Up_External_Project_muparser)
     if(TARGET muparser)
         return()
@@ -280,6 +302,10 @@ function(Set_Up_External_Project_muparser)
     )
 endfunction()
 
+
+# IDAS is an interesting dependency.  It comes with it's own cmake setup, but it wouldn't take the settings to statically link to
+# to the C++ runtime libs on Windows.  It's added as a sub-directory here, but then the Build_Scripts/Configure_Evolvix_Project_VS.bat
+# edits the Visual studio solution file to force it to link statically. Not ideal, but it works until there is a better solution.
 
 function(Set_Up_External_Project_IDAS)
     if(TARGET sundials_idas_static AND TARGET sundials_nvecserial_static)
