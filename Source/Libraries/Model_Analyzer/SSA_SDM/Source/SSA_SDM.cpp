@@ -45,7 +45,7 @@ namespace E = ::Evolvix;
 namespace EMA = ::Evolvix::Model_Analyzer;
 namespace EIR = ::Evolvix::Internal_Rep;
 
-EMA::SSA_SDM::SSA_SDM() {}
+EMA::SSA_SDM::SSA_SDM() : AbsErrUpperBound(0) {}
 
 EMA::SSA_SDM::~SSA_SDM() {}
 
@@ -88,7 +88,7 @@ void EMA::SSA_SDM::Initialize_Parts(const E::Internal_Rep::Interface_Output& Int
         Parts.push_back(Part(ID, IntRep_rpar.Get_EIR__Part__Lazy_Update(ID)));
         
         //check that the part amount exists in the internal representation
-        Parts.back().Change_Amount(IntRep_rpar.Get_EIR__Part__Amount_Initial(ID));
+        Parts.back().Set_Amount(IntRep_rpar.Get_EIR__Part__Amount_Initial(ID));
         Parts.back().Update_Previous_Amount();
     }
     
@@ -170,6 +170,9 @@ void EMA::SSA_SDM::Initialize_Propensities(const E::Internal_Rep::Interface_Outp
             = IntRep_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
         Action_it->Set_Propensity_Function(Propensity_Expression, Parts, Memo_IDs);
         Update_Total_Propensity(Action_it->Get_Propensity(), 0);
+        
+        //todo uncomment this is using
+        //Action_it->Set_Rate(IntRep_rpar.Get_EIR__Rate(Action_it->Get_ID()));
     }
 }
 
@@ -226,10 +229,11 @@ void EMA::SSA_SDM::Reset(const EIR::Interface_Output& IntRep_rpar) {
     }
     
     Total_Propensity = 0;
+    AbsErrUpperBound = 0;
     
-    for(auto& Action : Actions) {
-        Action.Update_Propensity();
-        Update_Total_Propensity(Action.Get_Propensity(), 0);
+    for(auto& Act : Actions) {
+        Act.Update_Propensity();
+        Update_Total_Propensity(Act.Get_Propensity(), 0);
     }
 }
 
@@ -361,6 +365,7 @@ void EMA::SSA_SDM::Update_Propensities(const E::Action_ID ID_vpar) {
 }
 
 void EMA::SSA_SDM::Update_Propensity(const E::Action_ID ID_vpar) {
+    
     double Old_Propensity = Actions[ID_vpar].Get_Propensity();
     Actions[ID_vpar].Update_Propensity();
     double New_Propensity = Actions[ID_vpar].Get_Propensity();
@@ -379,12 +384,7 @@ void EMA::SSA_SDM::Update_Propensity(const E::Action_ID ID_vpar) {
     }
 }
 
-void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double& sub_vpar) {
-    //this function assumes that AbsErrUpperBound is accurate, but it may not
-    //matter, because it seems to drastically overestimates the actual error
-    //nevertheless, it would be good to double-check that with some analysis
-    static double AbsErrUpperBound = 0;
-    
+void EMA::SSA_SDM::Update_Total_Propensity(const double add_vpar, const double sub_vpar) {
     //evaluates to 2^-32 for a 32 bit random number generator
     const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max()) * CHAR_BIT);
     

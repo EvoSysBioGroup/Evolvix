@@ -75,6 +75,12 @@ void EMA::Action::Execute() {
 }
 
 void EMA::Action::Update_Propensity() {
+//    Propensity = Rate;
+//    for(const auto& Pair : Affected_Parts) {
+//        if(Pair.second < 0) Propensity *= nCr(Pair.first->Get_Amount(), -1*Pair.second);
+//    }
+    
+    
     try {
         Propensity = Propensity_Function.Eval();
     } catch(mu::Parser::exception_type &Exception) {
@@ -167,4 +173,8 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
 
 mu::Parser EMA::Action::Get_Propensity_Function() {
     return Propensity_Function;
+}
+
+void EMA::Action::Set_Rate(double Rate_vpar) {
+    Rate = Rate_vpar;
 }

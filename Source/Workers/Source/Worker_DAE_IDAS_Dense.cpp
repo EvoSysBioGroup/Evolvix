@@ -59,7 +59,7 @@ void E::Worker_DAE_IDAS_Dense::Run() {
     std::cout << "Initializing the DAE_IDAS_Dense Worker" << std::endl << std::endl;
     DAE_Solver.Initialize(Int_Rep);
     
-    E::Query::TimeSeries_Amounts_Manager TSM;
+    E::Query::TimeSeries_Amounts_Manager TSM("/Users/kurt/repos/Evolvix/Build/Evolvix/Coordinator/Debug/Results/Most_Recent/Raw_Time_Series");
     TSM.Initialize(Int_Rep);
     
     std::cout << "Starting the DAE_IDAS_Dense Worker" << std::endl << std::endl;

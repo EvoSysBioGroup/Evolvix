@@ -136,6 +136,8 @@ namespace Model_Analyzer {
         ///
         mu::Parser Get_Propensity_Function();
         
+        void Set_Rate(double Rate_vpar);
+        
     private:
         Action_ID ID; ///< Unique identifier of the action
         
@@ -145,6 +147,8 @@ namespace Model_Analyzer {
         double Propensity; ///< The current propensity of the action.
         
         mu::Parser Propensity_Function; ///< Evaluating the function gives the current propensity of the action.
+        
+        double Rate;
     };
 }}
 

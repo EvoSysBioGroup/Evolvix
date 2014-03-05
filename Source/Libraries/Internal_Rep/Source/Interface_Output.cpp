@@ -61,6 +61,11 @@ void EIR::Interface_Output::Set_Internal_Rep(Protobuf::Quest* const Internal_Rep
     Internal_Rep_ptr = Internal_Rep_ptr_vpar;
 }
 
+double EIR::Interface_Output::Get_EIR__Rate(::Evolvix::Action_ID ID_vpar) const {
+    std::string Rate = Internal_Rep_ptr->action(ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().rate_equation_input(0).content_source().value_current();
+    return boost::lexical_cast<double>(Rate);
+}
+
 void EIR::Interface_Output::Set_EIR__Task__Task_ID(const Evolvix::Task_ID New_Task) {
     Current_Task = New_Task;
 }

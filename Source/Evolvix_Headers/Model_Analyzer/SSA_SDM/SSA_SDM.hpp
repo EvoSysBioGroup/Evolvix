@@ -156,6 +156,11 @@ namespace Model_Analyzer {
         
         std::vector<Part> Parts; ///< Stores all of the Parts in the model.
         
+        //we assume that AbsErrUpperBound is accurate, but it may not
+        //matter, because it seems to drastically overestimates the actual error
+        //nevertheless, it would be good to double-check that with some analysis
+        double AbsErrUpperBound = 0;
+        
         ///< Use an Action ID to look up which propensities are dependent on the Action.
         boost::unordered_map<Action_ID, std::vector<Action*>> Action_Dependencies;
         
@@ -279,7 +284,7 @@ namespace Model_Analyzer {
         ///  @param     double which is added to the Total_Propensity
         ///  @param     double which is subtracted from the Total_Propensity
         ///
-        void Update_Total_Propensity(const double& add_rpar, const double& sub_rpar);
+        void Update_Total_Propensity(const double add_rpar, const double sub_rpar);
     };
 }}
 

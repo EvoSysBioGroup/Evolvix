@@ -85,6 +85,8 @@ namespace Evolvix {
             virtual ~Interface_Output();
             
             virtual void Set_Internal_Rep(Protobuf::Quest* const);
+            
+            virtual double Get_EIR__Rate(::Evolvix::Action_ID ID_vpar) const;
                 
             ///////// Maybe the following commentaries should only be put in the implementation file...???
             

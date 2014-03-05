@@ -163,6 +163,30 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
             Expression << "*" << Memo_ID;
         }
     }
+    
+    //todo remove code till the comment saying "remove up to here"
+    size_t Num_Consumed = Internal_Rep_ptr->
+        action((int)Action_ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().part_consumed_size();
+
+    switch(Num_Consumed) {
+        case 0: Expression << "*6.022*10^23*Part_92"; //Part_92 is Volume
+            break;
+        case 1: //do nothing
+            break;
+        case 2: Expression << "/(Part_92*6.022*10^23)"; //Part_92 is Volume
+            break;
+    }
+    
+    //if this action is the action that increases the volume
+    if(Action_ID_vpar == 94) {
+        Expression.str("");
+        Expression << Rate;
+    }
+    //remove up to here
+    
     Internal_Rep_ptr->
     mutable_action((int)Action_ID_vpar)->
     mutable_specific()->
