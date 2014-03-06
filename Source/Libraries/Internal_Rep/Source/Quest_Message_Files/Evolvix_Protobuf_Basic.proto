@@ -61,6 +61,10 @@ message Item_ID_Core {
 
     // Memo_ID use philosophy:
     //
+    // Now:  ********
+    // Set to same as UserName if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
+    //
+    // Future: *******
     // Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
     // The Memo_ID is an internal Item name as derived from UserNameShort or similar, the Item's Namespace and automated modifications thereof. 
     // This is preserved throughout Quest processing and ends up in the HDF5 results files for uniquely identifying reported data. 

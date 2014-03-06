@@ -219,13 +219,17 @@ message Field_Part_Population {
     optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_ODE        = 16 ;    // produced by a Transformer that compiles instantiated Rate equations
     optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_DAE        = 17 ;    // produced by a Transformer that compiles instantiated Rate equations
 
-
+	
+	
+	
+	////    ****  Do not do this before the EIR is reorganized 
     // TODO: Define a format for that in the most compact Evolvix style reflecting BioPEPA conciseness:
     // e.g.: Part X is dec by Act1, inc by Act2, mod by Act3, stim by Act 4, inhib by Act5
     //  or : X = +(Act1) -(Act2) M%+-(Act3) S++(Act4)  I--(Act5) 
     //  or : X = +(Act1) -(Act2) +-(Act3) ++(Act4)  --(Act5) 
     //  or : X = +Act1 -Act2 +-Act3 ++Act4 --Act5   <<<===== Best??
     //  or : X=+Act1-Act2+-Act3++Act4--Act5         <<<===== Too Short??
+	////    ****  Do not do this before the EIR is reorganized 
     optional string     Part_Amount_Change_MicroOverview        = 18 ;    // produced by a Transformer that compiles instantiated Rate equations
 
 
@@ -296,18 +300,37 @@ message Field_Part_Population {
 
 
 
-
-
-
-
+//////////////////////////////////////////////////////////////////////////////////////////
+// 
+//   The new Action Fields store the information for equations too in the
+//   MassActionAlgebra format
+//
+////////////////////
+//   
+//   Implementation strategy for the current system:
+//   1. Leave all other data structures as they are, I do not know who depends on them.
+//   2. Create an additional Protobuff message inside of the Action Field below,
+//      that stores for each Part/factor/parameter/constant/etc what it does for the 
+//      rate equation.
+//   3. Make the Parser Parse all this into the structures below.
+//   4. While parsing, make the parser simultaneously put together the equation for this Action.
+//      (and store into Action_Specific_Rate_Equation_Instantiated_MuParser)
+//   5. Adjust Simulators 
+//   6. Coordinator produces Debug files that print the equations for easy debugging of models.
+//   
+//   
+//   
 //////////////////////////////////////////////////////////////////////////////////////////
 // the following details are only valid for actions in Continuous Time Markov Chains
 // which means they are characterized by exponential waiting times between instances 
 // at which this action occurs. Other types of actions require different fields to store data.
 message Field_Action_PartTransformation_ExponentialWaitingTime {
 
+
+	////    ****  Do not do this before the EIR is reorganized 
     optional String_Source                      Rate_Equation_Name_Source   = 1;    //  
     optional Item_ID_Core                       Rate_Equation_ID            = 2;    //
+	////    ****  Do not do this before the EIR is reorganized 
 
     
     message Action_Rate_Equation_Input {
@@ -317,12 +340,29 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
                                                                             //  If empty in Action def, search namespace for definition of input.
     }
 
-    repeated Action_Rate_Equation_Input         Rate_Equation_Input = 5;   //  define all Rate input parameters, including roles of enzymes
+    repeated Action_Rate_Equation_Input         Rate_Equation_Input = 5;   
+    	//  define all Rate input parameters, including roles of enzymes
+    
     
     // Equations: both allow inclusion as terms into bigger systems (e.g. to compile ODEs etc).
-    optional string        Action_Specific_Rate_Equation_Instantiated_MuParser          = 6; // Fully usable MuParser expression computing the instantaneous rate of the current action.
+    optional string        Action_Specific_Rate_Equation_Instantiated_MuParser          = 6; 
+    					   // Fully usable MuParser expression computing the instantaneous rate of the current action.
+    						
     optional string        Action_Specific_Rate_Equation_Instantiated_LatexSpeaking     = 7; // Latex ready term
     optional string        Action_Specific_Rate_Equation_Instantiated_LatexShort        = 8; // Latex ready term
+
+
+
+
+	////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////////////
+	//  
+	//  
+	//  The old system of storing equations info.  (do not disturb for now)
+	//  
+	//  
+	////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////////////
 
     // List of all Parts that participate in the Action
     // Design choice:
@@ -338,6 +378,7 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     repeated Action_Part_Modifying              Part_RateDecreasing  = 13;   //  
     
     
+	////    ****  Do not do this before the EIR is reorganized 
     // TODO: Define a format reporting the action in the most compact Evolvix style only using MemoIDs (comparable to the counterpart for Parts):
     // e.g.: Action X is dec by Prt1, inc by Prt2, mod by Prt3, stim by Prt4, inhib by Prt5
     //  or : X = +(Prt1) -(Prt2) M%+-(Prt3) S++(Prt4)  I--(Prt5) 
@@ -345,7 +386,8 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     //  or : X = +Prt1 -Prt2 +-Prt3 ++Prt4 --Prt5   <<<===== Best??
     //  or : Action X {Prt1 --[+-Prt3++Prt4--Prt5]--> Prt2 }     <<<===== Weirdmix: not really more readable, and longer...
     optional string     Action_MicroOverview        = 14 ;    // produced by a Transformer that compiles instantiated Rate equations
-    
+	////    ****  Do not do this before the EIR is reorganized 
+
     
     message Action_Part_Modifying {
     
@@ -450,6 +492,202 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     } // end Part_Amount_Change_Rate_CausedBy_Action
 
 
+
+
+
+
+
+
+
+
+
+
+	////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////////////
+	//  
+	//  
+	//  The New MassActionAlgebra system of storing equations info.
+	//  
+	//  Is simulatneously parsed into 
+	//  
+	//      Action_Rate_MAA_Equation
+	//  
+	//  for now (development) and when working switched over to
+	//  
+	//      Action_Specific_Rate_Equation_Instantiated_MuParser
+	//  
+	//  which is the same as used by the old system.
+	//  The switch should be trivial (unless unexpected connections exist...)
+	//  
+	//  
+	////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////////////
+
+
+    
+    // Equations: both allow inclusion as terms into bigger systems (e.g. to compile ODEs etc).
+    optional string        Action_Specific_Rate_Equation_Instantiated_MuParser          = 6; 
+    					   // Fully usable MuParser expression computing the instantaneous rate of the current action.
+    						
+
+    repeated MassActionAlgebra_Element              Action_Element  = 20;   //  
+
+     
+
+	// list of all possible types of MassActionAlgebra_Elements 
+    enum MassActionAlgebra_Element_Type_Enum {        // Hardcoded complete list 
+            DNE                         =   0 ;      //??? DNE == Does Not Exist or what? // This is the default condition
+            Invalid                     =   1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility)
+            Unknown                     =   2 ;       // Some ambiguity is present about the type
+            
+            NoPopulation                =   3 ;
+            NoPopulation                =   3 ;
+            NoPopulation                =   3 ;
+            NoPopulation                =   3 ;
+            NoPopulation                =   3 ;
+            NoPopulation                =   3 ;
+            NoPopulation                =   3 ;
+            NoPopulation                =   3 ;
+            
+            
+            
+        
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    message MassActionAlgebra_Element {
+    
+        // Some of these details are filled in while parsing  events contained in Action.Does.Transform {}
+
+        optional String_Source                      Element_Name_Source    = 1;    //  
+        optional Item_ID_Core                       Element_ID             = 2;    // Local to each equation not each of them is a Part!  
+        
+        
+        
+        optional String_Source      Part_Amount_for_Propensity_Source = 5 ;   
+        
+        
+        // Propensity relevant Amounts
+        // While the Amount of these parts does not change, their Amount is of big importance to computing propensity. 
+        // for mass action and for other types of actions. Listing more than one part here means that for the action 
+        cannot happen if too few parts are available.
+        optional String_Source      Part_Amount_for_Propensity_Source = 5 ;   
+        // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
+        optional double             Part_Amount_for_Propensity_Static = 6 ;   
+        
+        // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
+        
+
+        // TODO Future expansions for dealing with uncertainty (e.g. is this enzyme really doing what we think it does...)
+            // Event probability               // can be computed at time of action
+            // Event pseudo_observations       // can be computed at time of action
+            // Event pseudo_nononservations    // can be computed at time of action     
+        
+        // Not needed here:
+        
+            // No Info on whether rate is Modified, Increased or Decreased; this is stored in the variable name that belongs to the type Action_Part_Modifying.
+        
+            // No Timing of Modifying Parts 
+            // Timing of Modifying Parts is by definition simultaneous with the occurrence of the action
+            // All events that are part of this action may have different timings and may get their timing dynamically changed,
+            // but all modifications to factors determining the occurrence of the action itself have to present at the instant of when the action occurs.
+            // Other solutions do not make sense. Hence:
+            // No      Event_time           // not needed here, since Rate modification is by definition only instantaneous (no delays)
+
+            
+            // No Changes in Part_Amount
+            // Since these Parts are listed inside of the arrow like enzymes and are not modified by the action,
+            // by definition their Amounts do not change. Hence no need to store the details required by consumed and produced parts.
+        
+           
+    }
+    
+    message Action_Event_Part_Affected {
+        
+        // Some of these details are filled in while parsing all events contained in Action.Does.Transform {}
+        
+        // Purpose: provide reference to part ID and for size and sign of change (stoichimetry) + 
+        // type of change (sign) + timing of the event relative to time at which the action occurs.
+        
+        optional String_Source                      Part_Name_Source    = 1;    //  
+        optional Item_ID_Core                       Part_ID             = 2;    //  
+
+        
+        // Direction of Amount change from position of parsing (which side of action arrow): 
+        // -1 = consuming; +1 = producing; all others are invalid.    
+        // TODO could be bool or int or better enum; 
+        optional double                             Change_Sign = 5 ;                           
+
+
+        // Size of change in part Amount when the event occurs; equivalent to stoichiometry, 
+        // but is not bound to integers in case of DAEs and ODEs (could be floats or even equations); 
+        // In fact, this could be computed live from an expression put in here by using the "Compute()" keyword.
+        // WARNING: Introducing dynamic equations here can make this equation dependent on many more external factors. 
+        //          Transformers will have to catch this to compile right dependency lists.
+        // In any case, the sign is determined by Change_Sign;
+        optional String_Source      Part_Amount_Change_Size_Source = 6 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
+        optional double             Part_Amount_Change_Size_Static = 7 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
+        
+        
+        // Part Amount used to determine the Rate of Action. Could be dynamic in the future...
+        // Usually this is equal to the number of consumed parts.
+        // It is not bound to integers in case of DAEs and ODEs (could be floats or even equations); 
+        // In fact, this could be computed live from an expression put in here by using the "Compute()" keyword.
+        // WARNING: Introducing dynamic equations here can make this equation dependent on many more external factors. 
+        //          Transformers will have to catch this to compile right dependency lists.
+        optional String_Source      Part_Amount_for_Propensity_Source = 8 ;   // ideally compute at runtime, e.g. by putting this into a DAE/ODE.
+        optional double             Part_Amount_for_Propensity_Static = 9 ;   // precomputed by a Transformer for solvers that do not support dynamic stoichiometry
+        
+        
+        // Justification for separating     Part_Amount_for_Propensity_Source  from   Part_Amount_Change_Size_Source:
+            // 
+            // Shall we allow for differences between:
+            //   a. PartAmount relevant for Change of Amounts when action occurs (== the net change)
+            //   b. PartAmount relevant for determining Propensity and rate of an action
+            //      
+            //   Cases and work arounds:
+            //   a.  Part_Amount_for_Propensity = Part_Amount_for_ConsumedParts   == the standard setting.
+            //   b1. Part_Amount_for_Propensity > Part_Amount_for_ConsumedParts   == Option 1: Consume as many as needed for Propensity computation; later add them again as Produced...
+            //   b2. Part_Amount_for_Propensity > Part_Amount_for_ConsumedParts   == Option 2: Consume only what is needed; add the rest as Stimulating Catalysts to increase Propensity.
+            //   The following options are only possibly by crafting corresponding special Rate laws; they do not work with default mass action. 
+            //   c1. Part_Amount_for_Propensity < Part_Amount_for_ConsumedParts   == Not really possible with simple modifications of std setting. 
+            //   c1. Part_Amount_for_Propensity==0 << Part_Amount_for_ConsumedParts   == Do not give this part a role (or make the role unused in the actual equation computing the rate)
+            //   Best: specify separately: 
+            //   d.  Example:    { 3 A {Role: 1 enzyme} --[Rate: MM]-> X } or for default mass action:  { 3 A {Role: 1} --> X } 
+            //                   Here the first number after Role ("1") specifies how many parts should be passed on to the Rate computing equations.
+            // ====> Separate the two quantities to allow user maximal freedom in Evolvix. The syntax looks explicit enough to make sense.
+
+
+        // TODO Future expansions for dealing with delay:
+            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
+            // Event probability               // can be computed at time of action
+            // Event pseudo_observations       // can be computed at time of action
+            // Event pseudo_nononservations    // can be computed at time of action
+
+    } // end Part_Amount_Change_Rate_CausedBy_Action
+
+
+
+
+
+
+
+
+
+
+
+
 } // end message Field_Action_PartTransformation_ExponentialWaitingTime
 
 
@@ -457,10 +695,11 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
 
 
 
-
+////    ****  Do not do this before the EIR is reorganized 
 //////////////////////////////////////////////////////////////////////////////////////////
 // All Category specific details for Rate equations. 
 message Field_Rate_Equation_ExponentialWaitingTime {
+////    ****  Do not do this before the EIR is reorganized 
 
     // parts that affect the rate computation
     message Rate_Equation_Parameter  {
@@ -471,9 +710,9 @@ message Field_Rate_Equation_ExponentialWaitingTime {
         // TODO: for the default limits pick better numbers...  Default strings are all empty (i.e. user specified nothing); Thus (almost) the maximal range is used. 
         // TODO: implement these checks on static (and possibly later also on dynamic) values for these parameters...
         optional Number_Source          Limit_Upper_Source      = 3 ;
-        optional double                 Limit_Upper             = 4  [ default = 1e300  ];  // TODO: Pick better representation for  infinity (make independent from bits in float.
+        optional double                 Limit_Upper             = 4  [ default = 1e300  ];  // TODO: Pick better representation for  infinity (make independent from bits in float).
         optional Number_Source          Limit_Lower_Source      = 5 ; 
-        optional double                 Limit_Lower             = 6  [ default = -1e300  ];   // TODO: Pick better representation for -infinity (make independent from bits in float.
+        optional double                 Limit_Lower             = 6  [ default = -1e300  ];   // TODO: Pick better representation for -infinity (make independent from bits in float).
         optional Number_Source          Value_Missing_Source    = 7 ; 
         optional double                 Value_Missing           = 8  [ default = -1e301  ];   // TODO: Pick better representation, see standard.
         optional Number_Source          Value_Invalid_Source    = 9 ; 
@@ -515,7 +754,7 @@ message Field_Rate_Equation_ExponentialWaitingTime {
     optional   String_Source            Equation_Template_LatexShort        = 12;   //   As many short    names as possible.
     optional   String_Source            Equation_Template_LatexSpeaking     = 13;   //   As many speaking names as possible.
     
-
+////    ****  Do not do this before the EIR is reorganized 
 } // end message Field_Rate_Equation_ExponentialWaitingTime
 
 
