@@ -171,13 +171,17 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         does().
         parttransformation_exponentialwaitingtime_forward().part_consumed_size();
 
+    //Part_92 is Volume
     switch(Num_Consumed) {
-        case 0: Expression << "*6.022*10^23*Part_92"; //Part_92 is Volume
+        case 0: Expression << "*6.022*10^23*Part_92";
             break;
         case 1: //do nothing
             break;
-        case 2: Expression << "/(Part_92*6.022*10^23)"; //Part_92 is Volume
+        case 2: Expression << "/(Part_92*6.022*10^23)";
             break;
+        case 3: Expression << "/(Part_92*Part_92*6.022*10^23*6.022*10^23)";
+            break;
+        default: EXIT_FAILURE;
     }
     
     //if this action is the action that increases the volume

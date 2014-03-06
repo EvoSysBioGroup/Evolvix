@@ -70,16 +70,16 @@ void E::Worker_SSA_SDM::Run() {
     SDM_Simulator.Initialize(Int_Rep);
     
     ELOG(INFO) << "Starting the SSA_SDM_Worker.";
-   for(int i = 0; i <  100; ++i) {
-        std::stringstream dir_stream;
-        dir_stream << getpid() << "/" << "Evolvix_Results_" << i;
-        std::stringstream cmd_stream;
-        cmd_stream << "mkdir -p " << dir_stream.str();
-        std::system(cmd_stream.str().c_str());
+   for(int i = 0; i <  5; ++i) {
+//        std::stringstream dir_stream;
+//        dir_stream << getpid() << "/" << "Evolvix_Results_" << i;
+//        std::stringstream cmd_stream;
+//        cmd_stream << "mkdir -p " << dir_stream.str();
+//        std::system(cmd_stream.str().c_str());
 
-        E::Query::TimeSeries_Amounts_Manager TSM(dir_stream.str());
-        //E::Query::TimeSeries_Amounts_Manager TSM(".");
-        TSM.Initialize(Int_Rep);
+//        E::Query::TimeSeries_Amounts_Manager TSM(dir_stream.str());
+        E::Query::TimeSeries_Amounts_Manager TSM(".");
+        //TSM.Initialize(Int_Rep);
         SDM_Simulator.Start(TSM);
         SDM_Simulator.Reset(Int_Rep);
     }

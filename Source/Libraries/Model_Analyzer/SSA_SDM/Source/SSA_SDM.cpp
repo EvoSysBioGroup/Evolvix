@@ -238,11 +238,11 @@ void EMA::SSA_SDM::Reset(const EIR::Interface_Output& IntRep_rpar) {
 }
 
 void EMA::SSA_SDM::Start(E::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
-    TSM_rpar.Model_ref = this;
+    //TSM_rpar.Model_ref = this;
     
     if(Total_Propensity == 0) {
         Set_Current_Time(Time_Stop);
-        TSM_rpar.Report_Requested_Amounts(Get_Current_Time());
+        //TSM_rpar.Report_Requested_Amounts(Get_Current_Time());
         ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;
     }
@@ -251,19 +251,19 @@ void EMA::SSA_SDM::Start(E::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
         Step_Forward_In_Time();
         if(Get_Current_Time() > Time_Stop) {
             Set_Current_Time(Time_Stop);
-            TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
+            //TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
             break;
         }
         
         Action_ID Next_Action = Get_Next_Action();
         Actions[Next_Action].Execute();
         Update_Propensities(Next_Action);
-        TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
+        //TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
         Actions[Next_Action].Update_Previous_Time_Step_Part_Amounts();
         
         if(Total_Propensity == 0) {
             Set_Current_Time(Time_Stop);
-            TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
+            //TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
             break;
         }
     }
