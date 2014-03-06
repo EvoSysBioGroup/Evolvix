@@ -225,10 +225,19 @@ class Quest : public ::google::protobuf::Message {
   inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >*
       mutable_simulation();
 
+  // optional bool Debug = 11;
+  inline bool has_debug() const;
+  inline void clear_debug();
+  static const int kDebugFieldNumber = 11;
+  inline bool debug() const;
+  inline void set_debug(bool value);
+
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Quest)
  private:
   inline void set_has_info();
   inline void clear_has_info();
+  inline void set_has_debug();
+  inline void clear_has_debug();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
@@ -242,9 +251,10 @@ class Quest : public ::google::protobuf::Message {
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Rate_Category > rate_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::TimeSeries_Category > timeseries_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category > simulation_;
+  bool debug_;
 
   mutable int _cached_size_;
-  ::google::protobuf::uint32 _has_bits_[(10 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(11 + 31) / 32];
 
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -1308,6 +1318,28 @@ Quest::simulation() const {
 inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >*
 Quest::mutable_simulation() {
   return &simulation_;
+}
+
+// optional bool Debug = 11;
+inline bool Quest::has_debug() const {
+  return (_has_bits_[0] & 0x00000400u) != 0;
+}
+inline void Quest::set_has_debug() {
+  _has_bits_[0] |= 0x00000400u;
+}
+inline void Quest::clear_has_debug() {
+  _has_bits_[0] &= ~0x00000400u;
+}
+inline void Quest::clear_debug() {
+  debug_ = false;
+  clear_has_debug();
+}
+inline bool Quest::debug() const {
+  return debug_;
+}
+inline void Quest::set_debug(bool value) {
+  set_has_debug();
+  debug_ = value;
 }
 
 // -------------------------------------------------------------------

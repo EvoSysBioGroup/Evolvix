@@ -206,7 +206,7 @@ int main(int argc, char* argv[]) {
     std::stringstream Formatted_Protobuf_Filename;
     Formatted_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb";
 
-    // std::cout << "Formatted EPB file: "  << Formatted_Protobuf_Filename.str() << std::endl << std::endl;
+    std::cout << "Quest compiled into an EPB file: "  << Formatted_Protobuf_Filename.str() << std::endl << std::endl;
 
     std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
 
@@ -216,6 +216,34 @@ int main(int argc, char* argv[]) {
     }
 
     output.close();
+    
+    
+    
+    
+    std::stringstream HumanReadable_Protobuf_Filename;
+    HumanReadable_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb.txt";
+    
+    std::cout << "Quest as HumanReadable EPB file: "  << HumanReadable_Protobuf_Filename.str() << std::endl << std::endl;
+    
+    std::fstream output_HumanReadable(HumanReadable_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc);     //  | std::ios::binary
+    
+    
+    
+    output_HumanReadable   <<   Internal_Rep_ptr->DebugString();
+    
+    
+    output_HumanReadable.close();
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
 	std::stringstream run_cmd;
 
@@ -273,6 +301,13 @@ int main(int argc, char* argv[]) {
 ////
 
 //    std::cout << Internal_Rep_ptr->DebugString();
+    
+    
+    
+    
+    
+    
+    
 
 
 

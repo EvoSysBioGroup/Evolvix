@@ -53,6 +53,8 @@ message Quest {
     repeated TimeSeries_Category            TimeSeries         = 9;    // 
      
     repeated Simulation_Category            Simulation         = 10;   //  
+    
+    optional bool                           Debug         		= 11;   //  If this is true, then write a human readable Protobuf file as well.
 }
 
 message Model_Category {  

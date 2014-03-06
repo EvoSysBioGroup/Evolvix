@@ -60,7 +60,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       "Evolvix_Protobuf_Full.proto");
   GOOGLE_CHECK(file != NULL);
   Quest_descriptor_ = file->message_type(0);
-  static const int Quest_offsets_[10] = {
+  static const int Quest_offsets_[11] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, sourcefile_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, info_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, model_),
@@ -71,6 +71,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, rate_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, timeseries_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, simulation_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, debug_),
   };
   Quest_reflection_ =
     new ::google::protobuf::internal::GeneratedMessageReflection(
@@ -279,7 +280,7 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
     "\n\033Evolvix_Protobuf_Full.proto\022\035Evolvix.I"
     "nternal_Rep.Protobuf\032\034Evolvix_Protobuf_B"
     "asic.proto\032\036Evolvix_Protobuf_General.pro"
-    "to\032\036Evolvix_Protobuf_Special.proto\"\332\004\n\005Q"
+    "to\032\036Evolvix_Protobuf_Special.proto\"\351\004\n\005Q"
     "uest\022\022\n\nSourceFile\030\001 \003(\t\022=\n\004Info\030\002 \001(\0132/"
     ".Evolvix.Internal_Rep.Protobuf.InfoBlock"
     "_Source\022<\n\005Model\030\003 \003(\0132-.Evolvix.Interna"
@@ -294,37 +295,38 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
     "f.Rate_Category\022F\n\nTimeSeries\030\t \003(\01322.Ev"
     "olvix.Internal_Rep.Protobuf.TimeSeries_C"
     "ategory\022F\n\nSimulation\030\n \003(\01322.Evolvix.In"
-    "ternal_Rep.Protobuf.Simulation_Category\""
-    "\220\001\n\016Model_Category\022=\n\007General\030\001 \001(\0132,.Ev"
-    "olvix.Internal_Rep.Protobuf.Item_Section"
-    "s\022\?\n\010Specific\030\002 \001(\0132-.Evolvix.Internal_R"
-    "ep.Protobuf.Model_Sections\"\220\001\n\016Query_Cat"
-    "egory\022=\n\007General\030\001 \001(\0132,.Evolvix.Interna"
-    "l_Rep.Protobuf.Item_Sections\022\?\n\010Specific"
-    "\030\002 \001(\0132-.Evolvix.Internal_Rep.Protobuf.Q"
-    "uery_Sections\"\216\001\n\rTask_Category\022=\n\007Gener"
+    "ternal_Rep.Protobuf.Simulation_Category\022"
+    "\r\n\005Debug\030\013 \001(\010\"\220\001\n\016Model_Category\022=\n\007Gen"
+    "eral\030\001 \001(\0132,.Evolvix.Internal_Rep.Protob"
+    "uf.Item_Sections\022\?\n\010Specific\030\002 \001(\0132-.Evo"
+    "lvix.Internal_Rep.Protobuf.Model_Section"
+    "s\"\220\001\n\016Query_Category\022=\n\007General\030\001 \001(\0132,."
+    "Evolvix.Internal_Rep.Protobuf.Item_Secti"
+    "ons\022\?\n\010Specific\030\002 \001(\0132-.Evolvix.Internal"
+    "_Rep.Protobuf.Query_Sections\"\216\001\n\rTask_Ca"
+    "tegory\022=\n\007General\030\001 \001(\0132,.Evolvix.Intern"
+    "al_Rep.Protobuf.Item_Sections\022>\n\010Specifi"
+    "c\030\002 \001(\0132,.Evolvix.Internal_Rep.Protobuf."
+    "Task_Sections\"\216\001\n\rPart_Category\022=\n\007Gener"
     "al\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf"
     ".Item_Sections\022>\n\010Specific\030\002 \001(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.Task_Sections\"\216"
-    "\001\n\rPart_Category\022=\n\007General\030\001 \001(\0132,.Evol"
-    "vix.Internal_Rep.Protobuf.Item_Sections\022"
-    ">\n\010Specific\030\002 \001(\0132,.Evolvix.Internal_Rep"
-    ".Protobuf.Part_Sections\"\222\001\n\017Action_Categ"
-    "ory\022=\n\007General\030\001 \001(\0132,.Evolvix.Internal_"
-    "Rep.Protobuf.Item_Sections\022@\n\010Specific\030\002"
-    " \001(\0132..Evolvix.Internal_Rep.Protobuf.Act"
-    "ion_Sections\"\216\001\n\rRate_Category\022=\n\007Genera"
-    "l\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf."
-    "Item_Sections\022>\n\010Specific\030\002 \001(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.Rate_Sections\"\232\001"
-    "\n\023TimeSeries_Category\022=\n\007General\030\001 \001(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.Item_Sect"
-    "ions\022D\n\010Specific\030\002 \001(\01322.Evolvix.Interna"
-    "l_Rep.Protobuf.TimeSeries_Sections\"\232\001\n\023S"
-    "imulation_Category\022=\n\007General\030\001 \001(\0132,.Ev"
+    "ix.Internal_Rep.Protobuf.Part_Sections\"\222"
+    "\001\n\017Action_Category\022=\n\007General\030\001 \001(\0132,.Ev"
     "olvix.Internal_Rep.Protobuf.Item_Section"
-    "s\022D\n\010Specific\030\002 \001(\01322.Evolvix.Internal_R"
-    "ep.Protobuf.Simulation_Sections", 1951);
+    "s\022@\n\010Specific\030\002 \001(\0132..Evolvix.Internal_R"
+    "ep.Protobuf.Action_Sections\"\216\001\n\rRate_Cat"
+    "egory\022=\n\007General\030\001 \001(\0132,.Evolvix.Interna"
+    "l_Rep.Protobuf.Item_Sections\022>\n\010Specific"
+    "\030\002 \001(\0132,.Evolvix.Internal_Rep.Protobuf.R"
+    "ate_Sections\"\232\001\n\023TimeSeries_Category\022=\n\007"
+    "General\030\001 \001(\0132,.Evolvix.Internal_Rep.Pro"
+    "tobuf.Item_Sections\022D\n\010Specific\030\002 \001(\01322."
+    "Evolvix.Internal_Rep.Protobuf.TimeSeries"
+    "_Sections\"\232\001\n\023Simulation_Category\022=\n\007Gen"
+    "eral\030\001 \001(\0132,.Evolvix.Internal_Rep.Protob"
+    "uf.Item_Sections\022D\n\010Specific\030\002 \001(\01322.Evo"
+    "lvix.Internal_Rep.Protobuf.Simulation_Se"
+    "ctions", 1966);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Full.proto", &protobuf_RegisterTypes);
   Quest::default_instance_ = new Quest();
@@ -368,6 +370,7 @@ const int Quest::kActionFieldNumber;
 const int Quest::kRateFieldNumber;
 const int Quest::kTimeSeriesFieldNumber;
 const int Quest::kSimulationFieldNumber;
+const int Quest::kDebugFieldNumber;
 #endif  // !_MSC_VER
 
 Quest::Quest()
@@ -388,6 +391,7 @@ Quest::Quest(const Quest& from)
 void Quest::SharedCtor() {
   _cached_size_ = 0;
   info_ = NULL;
+  debug_ = false;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -427,6 +431,9 @@ void Quest::Clear() {
     if (has_info()) {
       if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
     }
+  }
+  if (_has_bits_[10 / 32] & (0xffu << (10 % 32))) {
+    debug_ = false;
   }
   sourcefile_.Clear();
   model_.Clear();
@@ -596,6 +603,22 @@ bool Quest::MergePartialFromCodedStream(
           goto handle_uninterpreted;
         }
         if (input->ExpectTag(82)) goto parse_Simulation;
+        if (input->ExpectTag(88)) goto parse_Debug;
+        break;
+      }
+
+      // optional bool Debug = 11;
+      case 11: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+         parse_Debug:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
+                 input, &debug_)));
+          set_has_debug();
+        } else {
+          goto handle_uninterpreted;
+        }
         if (input->ExpectAtEnd()) return true;
         break;
       }
@@ -681,6 +704,11 @@ void Quest::SerializeWithCachedSizes(
       10, this->simulation(i), output);
   }
 
+  // optional bool Debug = 11;
+  if (has_debug()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(11, this->debug(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -761,6 +789,11 @@ void Quest::SerializeWithCachedSizes(
         10, this->simulation(i), target);
   }
 
+  // optional bool Debug = 11;
+  if (has_debug()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(11, this->debug(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -777,6 +810,13 @@ int Quest::ByteSize() const {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
           this->info());
+    }
+
+  }
+  if (_has_bits_[10 / 32] & (0xffu << (10 % 32))) {
+    // optional bool Debug = 11;
+    if (has_debug()) {
+      total_size += 1 + 1;
     }
 
   }
@@ -890,6 +930,11 @@ void Quest::MergeFrom(const Quest& from) {
       mutable_info()->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::MergeFrom(from.info());
     }
   }
+  if (from._has_bits_[10 / 32] & (0xffu << (10 % 32))) {
+    if (from.has_debug()) {
+      set_debug(from.debug());
+    }
+  }
   mutable_unknown_fields()->MergeFrom(from.unknown_fields());
 }
 
@@ -922,6 +967,7 @@ void Quest::Swap(Quest* other) {
     rate_.Swap(&other->rate_);
     timeseries_.Swap(&other->timeseries_);
     simulation_.Swap(&other->simulation_);
+    std::swap(debug_, other->debug_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
     _unknown_fields_.Swap(&other->_unknown_fields_);
     std::swap(_cached_size_, other->_cached_size_);
