@@ -192,7 +192,7 @@ int main(int argc, char* argv[]) {
 
 
 ////
-//   Dump to disk
+//   Dump Evolvix protobuf to disk
 ////
 
     time_t Right_Now;
@@ -203,10 +203,10 @@ int main(int argc, char* argv[]) {
     char Time_Stamp[80];
     strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
 
+    std::stringstream Formatted_Protobuf_Base_Filename;
     std::stringstream Formatted_Protobuf_Filename;
-    Formatted_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb";
-
-    // std::cout << "Formatted EPB file: "  << Formatted_Protobuf_Filename.str() << std::endl << std::endl;
+    Formatted_Protobuf_Base_Filename << Quest_File_Path.filename().string() << Time_Stamp;
+    Formatted_Protobuf_Filename << Formatted_Protobuf_Base_Filename.str() << ".epb";
 
     std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
 
@@ -214,10 +214,28 @@ int main(int argc, char* argv[]) {
         std::cerr << "Error in the coordinator: Failed to write protobuf file to disk" << std::endl;
         return -1;
     }
-
     output.close();
 
-	std::stringstream run_cmd;
+////
+//   Print debug file if necessary
+////
+    
+    if (1 == 1) {
+        std::stringstream Debug_Protobuf_Filename;
+        Debug_Protobuf_Filename << Formatted_Protobuf_Base_Filename.str() << ".debug.txt";
+        
+        output.open(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+        output << Internal_Rep_ptr->DebugString();
+        output.close();
+    }
+    
+
+
+////
+//   Set up run command and execute simulator
+////
+	
+    std::stringstream run_cmd;
 
 
 #ifdef _WIN32
@@ -226,7 +244,7 @@ int main(int argc, char* argv[]) {
     run_cmd << "\"" << Application_File_Path.string() << "/Scripts/Run_and_Plot.sh\" \"";
 #endif
 
-	run_cmd << Quest_File_Path.string() << "\" \"" << Formatted_Protobuf_Filename.str() << "\" ";
+	run_cmd << Quest_File_Path.string() << "\" \"" << Formatted_Protobuf_Base_Filename.str() << "\" ";
 
 	//std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
 
