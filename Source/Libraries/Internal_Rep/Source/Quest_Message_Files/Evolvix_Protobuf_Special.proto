@@ -571,20 +571,25 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
         
     }
     
-    //  Anatomy of an Action: with alternatives
+    
+    ////////////////////////////////////////////////////////////////////////////
+    //  Anatomy of an Action: Draft with alternatives follows
+    
+    //   *** Decision: Drop "Main" and use "Forward". this is so much clearer...
+    
     //  Zone_Main_Forward_Change     Front == Main forward action  Front	== Main == implicit if nothing said...
     //  Back  == Backward action 		== Back == must be specified
     // 
     //  Action # ID { 
     //		Zone_Forward_Change  
-	//			Zone_Main_Forward_Change  
-	//			Zone_Front_Change  
-	//			Zone_Main_Change  
+	//						Zone_Main_Forward_Change  
+	//						Zone_Front_Change  
+	//						Zone_Main_Change  
     //      -----------------[    
     //      	  Zone_Forward_Neural       
-    //      	  Zone_Front_Neural       
-    //      	  Zone_Main_Neural       
-    //      	  Zone_Main_Forward_Neural       
+    //      				  Zone_Front_Neural       
+    //      				  Zone_Main_Neural       
+    //      				  Zone_Main_Forward_Neural       
     //            ------------    
     //      	 ('Main' | 'Main forward' | 'Front' )?  
     //      	 ('Front' | 'Forward' | 'Main' )?  
@@ -594,8 +599,6 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     //		Zone_Backward_Change  
 	//			Zone_Back_Change  
 	//			Zone_Main_Backward_Change  
-    
-    
     
     // 	Select "Zone_Forward_Change   +   Zone_Backward_Change"  
     //  All internal rate sections will always be in the same sequence:
@@ -624,23 +627,177 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     ////   =======>  Backwards is hard due to ambiguities:
     //     e.g.      - if fwd rate is defined and back not, will back be =1?
     //     e.g.      - if product is ..Inhibiting, is it so for foward, backward or both?
-    //     ========> Separate forward and backward annotation.....????   
-    //     ========> Main + Back annotation for each type of interaction....  ==> I do need short words == 
+    //     ========> Separate forward and backward annotation.....????   ===> done by now
+    //     ========> Main + Back annotation for each type of interaction....  
+    //					==> I do need short words ==, but only if it goes against the default.
     
-    //     ..Role_Next_Part_Stimulates_Main_Action   == ..>Stimul  		== ..++>  
+    //     ..Role_Next_Part_Stimulates_Main_Action   == ..>Stimul  		 == ..++>  
     //     ..Role_Next_Part_Stimulates_Back_Action   == ..>Stimul_back   == ..++<   
     //  Or in Postfix notation
     //     ..Role_Previous_Part_Stimulates_Main_Action   		== ..<Stimul  		== ..<++>   as postfix)
     //     ..Role of Previous Part is Stimulating Back Action   == ..<Stimul_back   == ..<++<   as postfix)
     
+    //  Anatomy of an Action: Draft with alternatives above
+    ////////////////////////////////////////////////////////////////////////////
     
     
 
     
-	// MassActionAlgebra_Action_Consequence_Type_enum:  
+    
+    
+    // Design decisions for Evolvix 0.3.0    ( 2014-03-07 ) follow:
+    ////////////////////////////////////////////////////////////////////////////
+    //  Anatomy of an Action: Finalized core (see above for automatic conversions generating backward default rates...)
+    //  
+    //      ActionDefaultZone_enum 
+    //  
+    //  		ActionDefaultZone_Forward_MAA_Change      // contributes to MassActionAlgebra
+    //  		ActionDefaultZone_Forward_MAA_Constant    // contributes to MassActionAlgebra
+    //  		ActionDefaultZone_Forward_FunctionCall    // overrides MassActionAlgebra if the function is specified
+    //
+    //          // If these are not specified, then the backward equations are a mirror of the forwards equations
+    //  		ActionDefaultZone_Backward_FunctionCall    // overrides MassActionAlgebra if the function is specified
+    //  		ActionDefaultZone_Backward_MAA_Constant    // contributes to MassActionAlgebra
+    //  		ActionDefaultZone_Backward_MAA_Change      // contributes to MassActionAlgebra
+	//
+	//      The following MUST always be specified for each action (unless they go to "empty"):
+    //  		ActionDefaultZone_Forward_MAA_Change      // contributes to MassActionAlgebra
+    //  		--->
+    //  		ActionDefaultZone_Backward_MAA_Change      // contributes to MassActionAlgebra
+	//
+	// 		All others are in strict order, i.e. to define the latter ones, we MUST give the former ones as empty. 
+	//          E.g.:     A + B ---[ ---  .EnzymeFreeMichaelisMenten, ..Km = 5, ..Vmax = 7 --- --- ]--->
+	//          		  and since we know to expect identifiers we can simplify to
+	//							---[ ---   EnzymeFreeMichaelisMenten    Km = 5    Vmax = 7         ]--->
+	//                    note that we could drop the last "---" but not the first one in the bracket.
+	//                    maybe we can further simplify this to (shortening the first dashes into the bracket): 
+	//							---[-      EnzymeFreeMichaelisMenten    Km = 5    Vmax = 7         ]--->
+	//                    since we know that the first will be a function and the following ones Roles,
+	//					  we could keep the conciseness, even if we start to specify Type information:
+	//							---[-      EnzymeFreeMichaelisMenten:Dist   Km:f64 = 5   Vmax:f32 = 7   ]--->
+	// 
+	//			==> No complicated key words are needed that could interfere with named variables etc.
+	//			==> No need for  stuff like ('Main' | 'Forward' | 'Front' )?  
+    //      	  		('Rate'|'Halflife'|'Doublingtime‘| ... )  // NO LONGER obligatory to distinguish from neutral zone!
+    //          ==> If any of that stuff needs to be specified: it is easy to use a Type:
+    //          
+		//          Type Syntax idea:  1.   allow both:       :Type    and :Type,
+		//                             2.   where :Type is the default rule that wins if no spaces are around.
+		//                             3.   if an identifier is isolated by spaces, then it is easy to see (with lookahead)
+		//									that    :Type    and   Type:   are both Types (since ':' is reserved for Types)
+		//				This allows something cool like    "   Rate:  "   and does not force the slightly awkward  "   :Rate  5 "  
+		//			Similar for     ..Role   and Role..    and     Identifier.   and   .Identifier  ??? (think more about this!)
+	//
+	//
+    // 		Conclusion: This seems robust enough as syntax to serve as first draft to test implement
+	//
+	// 		If additional ActionDefaultZones are needed at some point in the future, these can be appended in 
+	//      a second set of brackets:   Action { A ---> B} {zone x --- Zone y} {>Z  zone R ...}
+	//      They would get names following the scheme of
+    //  		ActionDefaultZone_Forward_Change
+    //  		ActionDefaultZone_xxxxx
+    //  
+    ////////////////////////////////////////////////////////////////////////////
+	//
+    //      Individual default settings for each ActionDefaultZone  
+    //      ==>  Set for each field whether specified or not. Specifications override defaults
+    //      
+    //      In each zone there are different Symbols that need different treatment.
+    //      Symbols allowed:
+    //       	- Identifier:  		starts with Letter, assumed to be of Type :Part with :Amount:f64
+    //      	- Stoichiometry:	starts with digit, Type :i64 or :f64, 
+    //									separated by space a Part MUST follow (else Constant)
+    //									before next  Element separator '+' or ',' 
+    //      	- ConstantNumber:	starts with digit, Type :i64 or :f64, 
+    //									Part MUST NOT follow (else Stoichiometry) 
+    //									before next  Element separator '+' or ',' 
+    //      	- ExpressionBrackets: must be round brackets as {} and [] are already used elsewhere in Actions
+    //      	- OpeningBracket:	'(' preceed by Prefix Roles if needed
+    //      	- ClosingBracket:	')' succeed by all ..Roles needed
+    //      
+    //      
+    //  	ActionDefaultZone_Forward_MAA_Change       
+    //			Forward Action 		(for Identifier)
+    //				*** Property										*** ZoneDefaultValue
+    //				MassActionAlgebra_RatesAffectedBy_Element_enum		=	ForwardRate
+    //				MassActionAlgebra_ElementEffectType_enum			=	Stimulates___Effect_Multiply
+    //				MassActionAlgebra_ActionConsequenceFor_Element_enum	=	ElementIsConsumed
+    //				MassActionAlgebra_Element_RoleSyntaxPosition_enum	=	RoleIsPostfix
+    
+    
+    
+    TODO continue here...
+    
+    
+    //			Forward Action 		(for Stoichiometry )
+    //				*** Property										*** ZoneDefaultValue
+    //				MassActionAlgebra_RatesAffectedBy_Element_enum		=	ForwardRate
+    //				MassActionAlgebra_ElementEffectType_enum			=	NumberOfElements_NeededForAction___Effect_NchooseR
+    //				MassActionAlgebra_ActionConsequenceFor_Element_enum	=	ElementIsConstant
+    //				MassActionAlgebra_Element_RoleSyntaxPosition_enum	=	RoleIsPostfix
+    //			Forward Action 		(for OpeningBracket)
+    //				*** Property										*** ZoneDefaultValue
+    //				MassActionAlgebra_RatesAffectedBy_Element_enum		=	ForwardRate
+    //				MassActionAlgebra_ElementEffectType_enum			=	NumberOfElements_NeededForAction___Effect_NchooseR
+    //				MassActionAlgebra_ActionConsequenceFor_Element_enum	=	ElementIsConstant
+    //				MassActionAlgebra_Element_RoleSyntaxPosition_enum	=	RoleIsPostfix
+    //			Forward Action 		(for ClosingBracket)
+    //				*** Property										*** ZoneDefaultValue
+    //				MassActionAlgebra_RatesAffectedBy_Element_enum		=	ForwardRate
+    //				MassActionAlgebra_ElementEffectType_enum			=	NumberOfElements_NeededForAction___Effect_NchooseR
+    //				MassActionAlgebra_ActionConsequenceFor_Element_enum	=	ElementIsConstant
+    //				MassActionAlgebra_Element_RoleSyntaxPosition_enum	=	RoleIsPostfix
+    //			Forward Action 		(for ConstantNumber)
+    //					
+    //  	ActionDefaultZone_Forward_MAA_Constant     
+    //  	ActionDefaultZone_Forward_FunctionCall   
+    //
+    //      // backward equations are a mirror of the forwards equations
+    //  	ActionDefaultZone_Backward_FunctionCall    
+    //  	ActionDefaultZone_Backward_MAA_Constant    
+    //  	ActionDefaultZone_Backward_MAA_Change      
+	//
+    
+    
+    
+    
+    
+	
+    
+	// MassActionAlgebra_RatesAffectedBy_Element_enum:  
+	//    ..r>  (last symbol is r>)    ..fw   ..forw		..ForwardRate	// ..AffectsForwardRate			Main_Forward_Action_Affected
+	//    ..r<  (last symbol is r<)    ..bw   ..back  		..BackwardRate  // ..AffectsBackwardRate   		Backward_Action_Affected 
+	//    ..r=  (last symbol is r=)    ..fb   ..both  		..BothRates 	// ..AffectsBothRates 				MainAndBack_Action_Affected 
+	//    ..r=0 (last symbol is r0)    ..no   ..none  		..AffectsNoRate // ..AffectsNoRate  				No_Action_Affected 
+	// 
+	//    X  may or may not be there.
+	//   
+	
+	// MassActionAlgebra_ElementEffectType_enum   
+	// 		ALL elements only apply to the Affected_Action as selected by the simultaneously stored enum:
+	// 			MassActionAlgebra_RatesAffectedBy_Element_enum
+	//		==> Take "Affected_Action" out of the name of enum items.
+	//
+	//    ..++   ..stim  		Stimulates___Effect_Multiply
+	//    ..**   ..need  		NumberOfElements_NeededForAction___Effect_NchooseR 
+	//    ..--   ..slow  		Slows_Action___Effect_Division 
+	//    ..+    ..inc   		IncreasesAlternativesSum_Action___Effect_Addition  
+	//    ..-    ..dec   		DecreasesAlternativesSum_Action___Effect_Subtraction
+	//    ..^    ..power        Is_Needed_for_Action___Effect_Power
+	//    ..0    ..noeff        No_Effect_on_Action_needed___Effect_Neutral. == ..X=0 
+	//    (      ..exprstart    Start_Expression_Highest____Effect_Precedence 
+	//    )      ..exprstop     Stop_Expression_Highest___Effect_Pecedence 
+	//    
+	//    No need for a neutral element, as ..c0=0 does that already. 
+	//    No need for separating simple numbers and parameters (or later function calls) since
+	//    everything is an expression, things get evaluated automatically as needed.
+
+
+    
+	// MassActionAlgebra_ActionConsequenceFor_Element_enum:  
 	//    ..make  		make this part as it is a Product	..c+ = default change increase = change+23 = change by (expression)
 	//    ..use  		use part as it is Consumed          ..c-  = default decrease ( change-1 (other expressions work) 
-	//    ..keep  		make this part as a Product         ..c0  = no change
+	//    ..keep  		keep this part Constant         ..c0  = no change = Constant
 	//    
 	//    start with a "c" for "change" and add +0- to get stoichiometry change; add (expression) for everything else!
 	//
@@ -649,61 +806,26 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
 	//    ElementIsConstant   ..c0  ..keep
 
 	
-	
-    
+
+
+
+	//////// How to do the Pre/Postfix syntax
+    //
 	// MassActionAlgebra_Element_RoleSyntaxPosition_enum:  
-	//    ..>X A  		Prefix  (now)  == Is this the default??  
-	//                  (say first what it does before you say what it is?)
-	//    B ..<X     	Postfix may be in future 
+	//
+	//    Here:  Parse the whole structure (and only AFTER postfixes are done (IF THEY EXIST), set Element type.
+	//           ==> reduce clutter by having default postfix... (=> line leads with key info on Part....)
+	//    Pre/Postfix indicators must be general. Avoid where possible.
+	//
+	//    ..>X A  	(first symbol is ..>)	Prefix  (now)  == Is this the default??  
+	//                  					(say first what it does before you say what it is?)
+	//    B ..<X    (first symbol is ..<) 	Postfix may be in future 
 	//   
-	//    RoleIsPrefix
-	//    RoleIsPostfix
-	// 
-	
-	
-    
-	// MassActionAlgebra_Element_Action_Rate_Affected_enum:  
-	//    ..X>   ..main			Main_Forward_Action_Affected
-	//    ..X<   ..back  		Backward_Action_Affected 
-	//    ..X=   ..both  		MainAndBack_Action_Affected 
-	//    ..X=0  ..none  		No_Action_Affected 
-	// 
-	//    X  may or may not be there.
-	//   
-	
-	
-	
-	
-	// MassActionAlgebra_Rate_Effect_Type_enum
-	//    ..++   ..stim  		Stimulates_Action__Multiply
-	//    ..**   ..need  		Is_Needed_for_Action_Affected__N_choose_R 
-	//    ..--   ..slow  		Slows_Action_Affected__Division 
-	//    ..+    ..inc   		IncreasesAlternativesSum_Action_Affected__Addition  
-	//    ..-    ..dec   		DecreasesAlternativesSum_Action_Affected__Subtraction
-	//    ..^    ..power        Is_Needed_for_Action_Affected__Power
-	//    ..0    ..noeff        No_Effect_on_Action_needed. == ..X=0 
-	//    (      ..exprstart    Start_Expression_Highest_Precedence 
-	//    )      ..exprstop     Stop_Expression_Highest_Precedence 
+	//    B ..<X    ..pre       ..RoleIsPrefix
+	//    B ..>X    ..post       ..RoleIsPostfix
 	//    
-	//    No need for a neutral element, as ..c0=0 does that already. 
-
-
-
-
-
-
-
-
-
-	// MassActionAlgebra_Action_Consequence_Type_enum
-	//  ..Consume == Default if missing in Zone_1 for Fwd or for Back in Zone 6
-	///
-	/// spell out defaults...
+	// 
 	
-
-
-
-
 
 
     
