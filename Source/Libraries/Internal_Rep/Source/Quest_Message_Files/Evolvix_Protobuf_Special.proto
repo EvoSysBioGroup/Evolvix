@@ -523,10 +523,21 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
 	////////////////////////////////////////////////////////////////////////////////////
 	////////////////////////////////////////////////////////////////////////////////////
 
+	//   Implementation strategy for the current system:
+	//   1. Leave all other data structures as they are, I do not know who depends on them.
+	//   2. Create an additional Protobuff message inside of the Action Field below,
+	//      that stores for each Part/factor/parameter/constant/etc what it does for the 
+	//      rate equation.
+	//   3. Make the Parser Parse all this into the structures below.
+	//   4. While parsing, make the parser simultaneously put together the equation for this Action.
+	//      (and store into Action_Specific_Rate_Equation_Instantiated_MuParser)
+	//   5. Adjust Simulators 
+	//   6. Coordinator produces Debug files that print the equations for easy debugging of models.
+	//   
 
     
     // Equations: both allow inclusion as terms into bigger systems (e.g. to compile ODEs etc).
-    optional string        Action_Specific_Rate_Equation_Instantiated_MuParser          = 6; 
+    // defined above : optional string        Action_Specific_Rate_Equation_Instantiated_MuParser          = 6; 
     					   // Fully usable MuParser expression computing the instantaneous rate of the current action.
     						
 
@@ -539,6 +550,12 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
             DNE                         =   0 ;      //??? DNE == Does Not Exist or what? // This is the default condition
             Invalid                     =   1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility)
             Unknown                     =   2 ;       // Some ambiguity is present about the type
+            
+            
+            // Diverse types:
+            // - Action_Consequence_Type ( ... stoiciometry for chaning sums of parts...)
+            
+            
             
             NoPopulation                =   3 ;
             NoPopulation                =   3 ;
@@ -553,12 +570,136 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
             
         
     }
+    
+    //  Anatomy of an Action: with alternatives
+    //  Zone_Main_Forward_Change     Front == Main forward action  Front	== Main == implicit if nothing said...
+    //  Back  == Backward action 		== Back == must be specified
+    // 
+    //  Action # ID { 
+    //		Zone_Forward_Change  
+	//			Zone_Main_Forward_Change  
+	//			Zone_Front_Change  
+	//			Zone_Main_Change  
+    //      -----------------[    
+    //      	  Zone_Forward_Neural       
+    //      	  Zone_Front_Neural       
+    //      	  Zone_Main_Neural       
+    //      	  Zone_Main_Forward_Neural       
+    //            ------------    
+    //      	 ('Main' | 'Main forward' | 'Front' )?  
+    //      	 ('Front' | 'Forward' | 'Main' )?  
+    //           ('Rate'|'Halflife'|'Doublingtime‘| ... )  // obligatory to distinguish from neutral zone
+    //           Zone_Main_Distribution_Extern  (externally specified) of the type given
+    //      ]----------------->  
+    //		Zone_Backward_Change  
+	//			Zone_Back_Change  
+	//			Zone_Main_Backward_Change  
+    
+    
+    
+    // 	Select "Zone_Forward_Change   +   Zone_Backward_Change"  
+    //  All internal rate sections will always be in the same sequence:
+    //  where the later ones can be omitted if they are not needed,
+    //  where as the first ones need to be defined as empty by just containing whitespace, e.g.
+    //   			<---[ Zone_Forward_Neural ---  --- --- ]--->
+    //        ====  <---[ Zone_Forward_Neural ---  --- --- Zone_Forward_Neural ]--->   
+    //              implicit conversion   ===   Zone_Forward_Neural == Zone_Backward_Neural
+    // 
+    //   			<---[  --- Zone_Forward_Extern_Call --- --- ]--->
+    //        ====  <---[  --- Zone_Forward_Extern_Call --- Zone_Forward_Extern_Call ---  ]--->   
+    //              implicit conversion   ===   Zone_Forward_Extern_Call == Zone_Backward_Extern_Call
+    // 
+    // 
+    //   			<---[ Zone_Forward_Neural --- Zone_Forward_Extern_Call --- --- ]--->
+    //        ====  <---[ Zone_Forward_Neural --- Zone_Forward_Extern_Call --- Zone_Forward_Extern_Call --- Zone_Forward_Neural ]--->   
+    //              implicit conversion   ===   Zone_Forward_Neural == Zone_Backward_Neural
+    //              implicit conversion   ===   Zone_Forward_Extern_Call == Zone_Backward_Extern_Call
+    // 
+    //   <---[ Zone_Forward_Neural ---  --- --- ]--->
+    //   <---[ Zone_Forward_Neural --- Zone_Forward_Extern_Call --- --- ]--->
+    //   <---[ Zone_Forward_Neural --- Zone_Forward_Extern_Call --- --- ]--->
+    //   <---[ Zone_Forward_Neural --- Zone_Forward_Extern_Call --- --- Zone_Back_Neural ]--->
+    
+    
+    ////   =======>  Backwards is hard due to ambiguities:
+    //     e.g.      - if fwd rate is defined and back not, will back be =1?
+    //     e.g.      - if product is ..Inhibiting, is it so for foward, backward or both?
+    //     ========> Separate forward and backward annotation.....????   
+    //     ========> Main + Back annotation for each type of interaction....  ==> I do need short words == 
+    
+    //     ..Role_Next_Part_Stimulates_Main_Action   == ..>Stimul  		== ..++>  
+    //     ..Role_Next_Part_Stimulates_Back_Action   == ..>Stimul_back   == ..++<   
+    //  Or in Postfix notation
+    //     ..Role_Previous_Part_Stimulates_Main_Action   		== ..<Stimul  		== ..<++>   as postfix)
+    //     ..Role of Previous Part is Stimulating Back Action   == ..<Stimul_back   == ..<++<   as postfix)
+    
+    
+    
+
+    
+	// MassActionAlgebra_Action_Consequence_Type_enum:  
+	//    ..make  		make this part as it is a Product	..c+ = default change increase = change+23 = change by (expression)
+	//    ..use  		use part as it is Consumed          ..c-  = default decrease ( change-1 (other expressions work) 
+	//    ..keep  		make this part as a Product         ..c0  = no change
+	//    
+	//    start with a "c" for "change" and add +0- to get stoichiometry change; add (expression) for everything else!
+	//
+	//    ElementIsProduced   ..c+  ..make
+	//    ElementIsConsumed   ..c-  ..use
+	//    ElementIsConstant   ..c0  ..keep
+
+	
+	
+    
+	// MassActionAlgebra_Element_RoleSyntaxPosition_enum:  
+	//    ..>X A  		Prefix  (now)  == Is this the default??  
+	//                  (say first what it does before you say what it is?)
+	//    B ..<X     	Postfix may be in future 
+	//   
+	//    RoleIsPrefix
+	//    RoleIsPostfix
+	// 
+	
+	
+    
+	// MassActionAlgebra_Element_Action_Rate_Affected_enum:  
+	//    ..X>   ..main			Main_Forward_Action_Affected
+	//    ..X<   ..back  		Backward_Action_Affected 
+	//    ..X=   ..both  		MainAndBack_Action_Affected 
+	//    ..X=0  ..none  		No_Action_Affected 
+	// 
+	//    X  may or may not be there.
+	//   
+	
+	
+	
+	
+	// MassActionAlgebra_Rate_Effect_Type_enum
+	//    ..++   ..stim  		Stimulates_Action__Multiply
+	//    ..**   ..need  		Is_Needed_for_Action_Affected__N_choose_R 
+	//    ..--   ..slow  		Slows_Action_Affected__Division 
+	//    ..+    ..inc   		IncreasesAlternativesSum_Action_Affected__Addition  
+	//    ..-    ..dec   		DecreasesAlternativesSum_Action_Affected__Subtraction
+	//    ..^    ..power        Is_Needed_for_Action_Affected__Power
+	//    ..0    ..noeff        No_Effect_on_Action_needed. == ..X=0 
+	//    (      ..exprstart    Start_Expression_Highest_Precedence 
+	//    )      ..exprstop     Stop_Expression_Highest_Precedence 
+	//    
+	//    No need for a neutral element, as ..c0=0 does that already. 
 
 
 
 
 
 
+
+
+
+	// MassActionAlgebra_Action_Consequence_Type_enum
+	//  ..Consume == Default if missing in Zone_1 for Fwd or for Back in Zone 6
+	///
+	/// spell out defaults...
+	
 
 
 
