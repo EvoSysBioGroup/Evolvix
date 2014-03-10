@@ -122,9 +122,18 @@ void E::Worker::Load_Quest() {
     
     ELOG(INFO) << "Using Quest file at " << Quest_Path;
     
-    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
+    EIR::Interface_Transformer* Quest_Transform_ptr = nullptr;
+    if(Var_Map.count("VolumeCorrection_On") && Var_Map["VolumeCorrection_On"].as<bool>()) {
+        Quest_Transform_ptr = new EIR::Interface_Transformer(Internal_Rep_ptr, true);
+    } else {
+        Quest_Transform_ptr = new EIR::Interface_Transformer(Internal_Rep_ptr, false);
+    }
+    assert(Quest_Transform_ptr != nullptr);
+
+    
     Int_Rep = EIR::Interface_Output(Internal_Rep_ptr);
-    Quest_Transform.Expand_Representation();
+    Quest_Transform_ptr->Expand_Representation();
+    delete Quest_Transform_ptr;
     Int_Rep.Set_EIR__Simulation__Simulation_ID(0);
 }
     

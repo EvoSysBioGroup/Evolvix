@@ -96,6 +96,25 @@ namespace Model_Analyzer {
         ///
         virtual void Initialize(const Internal_Rep::Interface_Output& Int_Rep_rpar);
         
+        
+        
+        
+        
+        
+        
+        
+        
+        // part of hack to get  parameters from Worker side ommandline options going...
+        // we need a proper way of doing this.
+        //bool   Initialize_Default_TimeSeries_On  (  bool TimeSeries_On  ) ;
+        //bool   Initialize_Default_VolumeCorrection_On (  bool VolumeCorrection_On  ) ;
+
+        
+
+        
+        
+        
+        
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Resets the simulator
         ///  @param     Interface to the Evolvix internal representation.
@@ -143,6 +162,15 @@ namespace Model_Analyzer {
         virtual double Get_Interpolated_Time(const Part_ID, const double) const;
         
     private:
+
+        // part of hack to get  parameters from Worker side ommandline options going...
+        // we need a proper way of doing this.
+        bool   TimeSeries_On ;
+        bool   VolumeCorrection_On ;
+
+        
+        
+        
         ::Evolvix::Random_Number_Generator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
         
         double Total_Propensity; ///< The total propensity at the current time within the simulation.

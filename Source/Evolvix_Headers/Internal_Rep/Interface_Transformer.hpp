@@ -66,10 +66,13 @@ namespace Internal_Rep {
         ///
         Interface_Transformer(Protobuf::Quest* const);
 
+        Interface_Transformer(Protobuf::Quest* const, const bool VolumeCorrection_On_vpar);
         
         void Expand_Representation();
     private:
         Protobuf::Quest* const Internal_Rep_ptr;
+        
+        const bool VolumeCorrection_On;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Constructs the expressions for muParser in a format for stochastic simulation algorithms.

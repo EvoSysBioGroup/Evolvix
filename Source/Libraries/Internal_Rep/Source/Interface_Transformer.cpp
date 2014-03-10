@@ -44,10 +44,18 @@
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
-EIR::Interface_Transformer::Interface_Transformer() : Internal_Rep_ptr(NULL) {}
+EIR::Interface_Transformer::Interface_Transformer()
+: Internal_Rep_ptr(NULL),
+  VolumeCorrection_On(false) {}
 
-EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar) :
-    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar)
+: Internal_Rep_ptr(Internal_Rep_ptr_vpar),
+  VolumeCorrection_On(false) {}
+
+EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar,
+                                                  const bool VolumeCorrection_On_vpar)
+: Internal_Rep_ptr(Internal_Rep_ptr_vpar),
+  VolumeCorrection_On(VolumeCorrection_On_vpar) {}
 
 void EIR::Interface_Transformer::Expand_Representation() {
     Construct_TimeSeries();

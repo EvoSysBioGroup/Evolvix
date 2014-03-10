@@ -46,14 +46,14 @@ namespace EMA = ::Evolvix::Model_Analyzer;
 namespace EIR = ::Evolvix::Internal_Rep;
 
 EMA::SSA_SDM::SSA_SDM() : 
-        AbsErrUpperBound(0) , 
-        this->TimeSeries_On ( true ) 
+        TimeSeries_On ( true ),
+        AbsErrUpperBound(0)
         {}
 
 
 EMA::SSA_SDM::SSA_SDM( const bool  TimeSeries_On) : 
-        AbsErrUpperBound(0) , 
-        this->TimeSeries_On ( TimeSeries_On ) 
+        TimeSeries_On ( TimeSeries_On ),
+        AbsErrUpperBound(0)
         {}
 
 
@@ -93,6 +93,8 @@ void EMA::SSA_SDM::Initialize(const E::Internal_Rep::Interface_Output& IntRep_rp
     //must call this after initialize_actions
     Initialize_Lazy_Update_Part_Dependencies(IntRep_rpar.Get_EIR__Part_Memo_IDs());
 }
+
+
 
 void EMA::SSA_SDM::Initialize_Parts(const E::Internal_Rep::Interface_Output& IntRep_rpar) {
     for(Part_ID ID = 0; ID < IntRep_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
