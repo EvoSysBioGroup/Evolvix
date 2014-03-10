@@ -78,7 +78,7 @@ Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namesp
         std::string MemoID = "Part_" + int_to_string(PT_ID);
         
         Item_ProtoBuf->set_current_id(PT_ID);
-        Item_ProtoBuf->set_memo_id(MemoID);
+        Item_ProtoBuf->set_memo_id(Part_Name_rpar);
         
         Internal_Rep_ptr->
         mutable_part((int)PT_ID)->
@@ -147,7 +147,7 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(const std::string& T
     mutable_username()->set_value_current(TS_Name_rpar);
     
     Item_ProtoBuf->set_current_id(TS_ID);
-    Item_ProtoBuf->set_memo_id(MemoID);
+    Item_ProtoBuf->set_memo_id(TS_Name_rpar);
     
     Internal_Rep_ptr->mutable_timeseries((int)TS_ID)->
     mutable_general()->mutable_is()->mutable_identity()->

@@ -171,15 +171,17 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         does().
         parttransformation_exponentialwaitingtime_forward().part_consumed_size();
 
-    //Part_92 is Volume
+    //Part_92 is Volume     was (Part_92*6.022*10^23)   in older codes
+    // This hack is specific for SDM and will destroy any DAE simulations...
+    // also, higher stoichiometries are not handled....
     switch(Num_Consumed) {
-        case 0: Expression << "*6.022*10^23*Part_92";
+        case 0: Expression << "*Volume";
             break;
         case 1: //do nothing
             break;
-        case 2: Expression << "/(Part_92*6.022*10^23)";
+        case 2: Expression << "/Volume";  
             break;
-        case 3: Expression << "/(Part_92*Part_92*6.022*10^23*6.022*10^23)";
+        case 3: Expression << "/(Volume*Volume)";
             break;
         default: EXIT_FAILURE;
     }
