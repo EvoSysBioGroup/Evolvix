@@ -63,6 +63,11 @@ namespace Evolvix {
         
         virtual void Define_Extra_Opts(int argc, char* argv[]);
     private:
+        
+        size_t Repeats ;
+        bool   TimeSeries_On ;
+        bool   VolumeCorrection_On ;
+        
         void Apply_Lazy_Update_Opts();
         
         void Warn_If_Duplicates(const std::vector<Lazy_Update_Opt>& Opts_rpar);

@@ -50,7 +50,12 @@ int main(int argc, char* argv[]) {
     return myWorker.Initialize_And_Run(argc, argv);
 }
 
-E::Worker_SSA_SDM::Worker_SSA_SDM() {}
+E::Worker_SSA_SDM::Worker_SSA_SDM()
+: Repeats(1),
+  TimeSeries_On(true),
+  VolumeCorrection_On(true) 
+  {
+}
 
 E::Worker_SSA_SDM::~Worker_SSA_SDM() {}
 
@@ -58,7 +63,18 @@ void E::Worker_SSA_SDM::Define_Extra_Opts(int argc, char* argv[]) {
     namespace PO = ::boost::program_options;
     Opts_Desc.add_options()
     ("Lazy_Update,l", PO::value<std::vector<Lazy_Update_Opt>>()->composing()->multitoken(),
-     "Set a part's Lazy Update tolerance.");
+     "Set a part's Lazy Update tolerance. Syntax:  -l ATP=0.05 ...or more") 
+     
+        ("Repeats", PO::value<size_t>(&Repeats)->default_value(1, "1")
+                       , "Repeat the given run as often as set here.") 
+     
+        ("TimeSeries_Reporting_On", PO::value<bool>(&TimeSeries_On)->default_value(true, "true")
+                       , "Can switch off the reporting of TimeSeries, which can take a lot of CPU-time.") 
+     
+        ("VolumeCorrection_On", PO::value<bool>(&VolumeCorrection_On)->default_value(false, "false")
+                       , "Switches on the correction of all rates for Volume changes (0, 1, 2, 3rd order reactions are treated differently and 4th and more order are not implemented .") 
+     
+        ;  // boost magic must end with semicolon
 }
 
 void E::Worker_SSA_SDM::Run() {
@@ -70,18 +86,28 @@ void E::Worker_SSA_SDM::Run() {
     SDM_Simulator.Initialize(Int_Rep);
     
     ELOG(INFO) << "Starting the SSA_SDM_Worker.";
-   for(int i = 0; i <  5; ++i) {
-//        std::stringstream dir_stream;
-//        dir_stream << getpid() << "/" << "Evolvix_Results_" << i;
-//        std::stringstream cmd_stream;
-//        cmd_stream << "mkdir -p " << dir_stream.str();
-//        std::system(cmd_stream.str().c_str());
+   for(int i = 0; i <  Repeats ; ++i) {
+   
+   E::Query::TimeSeries_Amounts_Manager TSM(".");  // directory where files will be put
 
-//        E::Query::TimeSeries_Amounts_Manager TSM(dir_stream.str());
-        E::Query::TimeSeries_Amounts_Manager TSM(".");
-        //TSM.Initialize(Int_Rep);
-        SDM_Simulator.Start(TSM);
-        SDM_Simulator.Reset(Int_Rep);
+           
+           if (TimeSeries_On == true) {
+           
+                std::stringstream dir_stream;
+                dir_stream << getpid() << "/" << "Evolvix_Results_" << i;
+                std::stringstream cmd_stream;
+                cmd_stream << "mkdir -p " << dir_stream.str();
+                std::system(cmd_stream.str().c_str());
+                TSM(E::Query::TimeSeries_Amounts_Manager(dir_stream.str());
+                TSM.Initialize(Int_Rep);
+        
+           }  
+           
+            SDM_Simulator.Start(TSM);
+            SDM_Simulator.Reset(Int_Rep);
+
+   
+   
     }
     
     ELOG(INFO) << "SSA_SDM_Worker finished.";

@@ -80,6 +80,9 @@ namespace Model_Analyzer {
         ///  @details   Actual initialization is done by Initialize()
         ///
         SSA_SDM();
+
+        SSA_SDM(  const bool  TimeSeries_On );
+
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Destructor.

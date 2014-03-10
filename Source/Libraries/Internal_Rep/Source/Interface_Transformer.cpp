@@ -186,12 +186,13 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         default: EXIT_FAILURE;
     }
     
-    //if this action is the action that increases the volume
-    if(Action_ID_vpar == 94) {
-        Expression.str("");
-        Expression << Rate;
-    }
-    //remove up to here
+     //  if this action is the action that increases the volume
+     if(Action_ID_vpar == 94) {
+         Expression.str("");
+         Expression << Rate;
+     }
+     
+    //remove up to here   --- end of volume hack....
     
     Internal_Rep_ptr->
     mutable_action((int)Action_ID_vpar)->
