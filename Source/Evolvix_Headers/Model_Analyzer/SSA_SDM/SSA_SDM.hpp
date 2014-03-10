@@ -170,6 +170,8 @@ namespace Model_Analyzer {
         ///< Use a Part ID to look up which propensities are dependent on the Part.
         boost::unordered_map<Part_ID, std::vector<Action*>> Lazy_Update_Part_Dependencies;
         
+        bool TimeSeries_On = true;
+        
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief    Sets the current simulation time.
         ///  @param    double that the current time will be set to.

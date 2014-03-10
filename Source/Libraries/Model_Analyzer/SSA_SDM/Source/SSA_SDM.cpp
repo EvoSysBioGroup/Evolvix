@@ -47,13 +47,13 @@ namespace EIR = ::Evolvix::Internal_Rep;
 
 EMA::SSA_SDM::SSA_SDM() : 
         AbsErrUpperBound(0) , 
-        this->TimeSeries_On ( true ) 
+        TimeSeries_On ( true )
         {}
 
 
 EMA::SSA_SDM::SSA_SDM( const bool  TimeSeries_On) : 
         AbsErrUpperBound(0) , 
-        this->TimeSeries_On ( TimeSeries_On ) 
+        TimeSeries_On ( TimeSeries_On )
         {}
 
 
@@ -254,7 +254,7 @@ void EMA::SSA_SDM::Start(E::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
     if(Total_Propensity == 0) {
         Set_Current_Time(Time_Stop);
         
-        if( TimeSeries_On ) {
+        if( this->TimeSeries_On ) {
             TSM_rpar.Report_Requested_Amounts(Get_Current_Time());
         }
         
@@ -267,7 +267,7 @@ void EMA::SSA_SDM::Start(E::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
         if(Get_Current_Time() > Time_Stop) {
             Set_Current_Time(Time_Stop);
             
-            if( TimeSeries_On ) {
+            if( this->TimeSeries_On ) {
                 TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
             }
             

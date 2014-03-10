@@ -98,7 +98,7 @@ void E::Worker_SSA_SDM::Run() {
                 std::stringstream cmd_stream;
                 cmd_stream << "mkdir -p " << dir_stream.str();
                 std::system(cmd_stream.str().c_str());
-                TSM(E::Query::TimeSeries_Amounts_Manager(dir_stream.str());
+                TSM(E::Query::TimeSeries_Amounts_Manager(dir_stream.str())) ;
                 TSM.Initialize(Int_Rep);
         
            }  
