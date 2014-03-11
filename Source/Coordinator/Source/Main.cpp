@@ -123,32 +123,43 @@ int main(int argc, char* argv[]) {
     BFS::path Application_File_Path(argv[0]);
 #endif
     Application_File_Path.remove_filename();
-    //std::cout << "Bin Path: " << Application_File_Path << std::endl << std::endl;
+    std::cout << "Bin Path: " << Application_File_Path << std::endl << std::endl;
 
 ////
 //   Coordinator Initialization
 ////
-    std::cout << std::endl << std::endl << "Welcome to Evolvix!" << std::endl << std::endl << "Version 0.1.6 will now process your Quest file." << std::endl << std::endl << std::endl ;
+    std::cout << std::endl << std::endl << "Welcome to Evolvix!" << std::endl << std::endl << "Version 0.1.6 -- Lazy-Modified 2014-03-10 will now process your Quest file." << std::endl << std::endl << std::endl ;
     
 ////
 //   Determine which file to parse from command line (or use default), and verify it's existence.
 ////
     BFS::path Quest_File_Path;
+    BFS::path ProtoBuff_EPB_File_Path = "";
     bool default_file = false;
     
-    if (argc > 2) {
+    if (argc > 3) {
         std::cerr << std::endl << "You entered too many arguments on the command line." << std::endl << std::endl << std::endl;
         Print_Usage(argv[0]);
         return -1;
-    }else if (argc == 2){
-        Quest_File_Path = argv[1];
-    }else{
-
-        Quest_File_Path = BFS::current_path() / "Default_Quest.Evolvix.txt";
-        default_file = true;
+    }else {
+        if (argc == 2){
+            Quest_File_Path = argv[1];
+        }
+       
+        if (argc == 3){
+            Quest_File_Path = argv[1];
+            ProtoBuff_EPB_File_Path = argv[2];
+        }
+        
+        
+        if (argc == 1){
+            Quest_File_Path = BFS::current_path() / "Default_Quest.Evolvix.txt";
+            default_file = true;
+            ProtoBuff_EPB_File_Path = "" ;  // Default;
+        }
+        
     }
-
-    //std::cout << "Quest File: " << Quest_File_Path << std::endl << std::endl;
+    std::cout << "Quest File: " << Quest_File_Path << std::endl << std::endl;
     
     if (! BFS::exists(Quest_File_Path)) {
         if (default_file){
@@ -203,9 +214,19 @@ int main(int argc, char* argv[]) {
     strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
     
     std::stringstream Formatted_Protobuf_Filename;
-    Formatted_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb";
     
-    // std::cout << "Formatted EPB file: "  << Formatted_Protobuf_Filename.str() << std::endl << std::endl;
+    if (ProtoBuff_EPB_File_Path == ""){
+    
+        Formatted_Protobuf_Filename << Quest_File_Path.filename().string() << Time_Stamp << ".epb";
+
+    } else {
+        Formatted_Protobuf_Filename <<  ProtoBuff_EPB_File_Path ;
+    
+    }
+    
+    
+    
+    std::cout << "Formatted EPB file: "  << Formatted_Protobuf_Filename.str() << std::endl << std::endl;
 
     std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
 
@@ -225,7 +246,7 @@ int main(int argc, char* argv[]) {
     run_cmd << "\"" << Application_File_Path.string() << "/scripts/Run_and_Plot.sh\" \"";
 #endif
 
-	run_cmd << Quest_File_Path.string() << "\" \"" << Formatted_Protobuf_Filename.str() << "\" ";
+	run_cmd << Quest_File_Path.string() << "\" " << Formatted_Protobuf_Filename.str() << " ";
 
 	//std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
 
