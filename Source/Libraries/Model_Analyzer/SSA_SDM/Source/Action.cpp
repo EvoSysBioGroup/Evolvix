@@ -75,12 +75,16 @@ void EMA::Action::Execute() {
 }
 
 void EMA::Action::Update_Propensity() {
+    
+//////// This is how we can make all this faster....  for simple products... Brackets need a Tree
 //    Propensity = Rate;
 //    for(const auto& Pair : Affected_Parts) {
 //        if(Pair.second < 0) Propensity *= nCr(Pair.first->Get_Amount(), -1*Pair.second);
 //    }
     
     
+    // Try finding a way without the "try" may speed up  (no local context needed!)
+    // We could pre-test all expressions before actually using them.
     try {
         Propensity = Propensity_Function.Eval();
     } catch(mu::Parser::exception_type &Exception) {

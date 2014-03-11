@@ -130,7 +130,11 @@ namespace Internal_Rep {
                                      const std::string& Sign,
                                      const std::string& Amount,
                                      const std::string& Amount_For_Propensity,
-                                     const std::string& Interaction);
+                                     const std::string& Interaction ,
+                                     const std::string& MassActionAlgebra_Effect_Type_Role = ""
+                                     
+                                     
+                                     );
         
         void Add_Rate(const std::string& Rate,
                       const Evolvix::Action_ID ID,

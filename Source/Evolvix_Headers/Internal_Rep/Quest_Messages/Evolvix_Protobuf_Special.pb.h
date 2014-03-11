@@ -2856,6 +2856,18 @@ class Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyi
   inline double part_amount_for_propensity_static() const;
   inline void set_part_amount_for_propensity_static(double value);
 
+  // optional string MassActionAlgebra_Effect_Type = 10;
+  inline bool has_massactionalgebra_effect_type() const;
+  inline void clear_massactionalgebra_effect_type();
+  static const int kMassActionAlgebraEffectTypeFieldNumber = 10;
+  inline const ::std::string& massactionalgebra_effect_type() const;
+  inline void set_massactionalgebra_effect_type(const ::std::string& value);
+  inline void set_massactionalgebra_effect_type(const char* value);
+  inline void set_massactionalgebra_effect_type(const char* value, size_t size);
+  inline ::std::string* mutable_massactionalgebra_effect_type();
+  inline ::std::string* release_massactionalgebra_effect_type();
+  inline void set_allocated_massactionalgebra_effect_type(::std::string* massactionalgebra_effect_type);
+
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Field_Action_PartTransformation_ExponentialWaitingTime.Action_Part_Modifying)
  private:
   inline void set_has_part_name_source();
@@ -2866,6 +2878,8 @@ class Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyi
   inline void clear_has_part_amount_for_propensity_source();
   inline void set_has_part_amount_for_propensity_static();
   inline void clear_has_part_amount_for_propensity_static();
+  inline void set_has_massactionalgebra_effect_type();
+  inline void clear_has_massactionalgebra_effect_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
@@ -2873,9 +2887,10 @@ class Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyi
   ::Evolvix::Internal_Rep::Protobuf::Item_ID_Core* part_id_;
   ::Evolvix::Internal_Rep::Protobuf::String_Source* part_amount_for_propensity_source_;
   double part_amount_for_propensity_static_;
+  ::std::string* massactionalgebra_effect_type_;
 
   mutable int _cached_size_;
-  ::google::protobuf::uint32 _has_bits_[(4 + 31) / 32];
+  ::google::protobuf::uint32 _has_bits_[(5 + 31) / 32];
 
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
@@ -8217,6 +8232,76 @@ inline double Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part
 inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::set_part_amount_for_propensity_static(double value) {
   set_has_part_amount_for_propensity_static();
   part_amount_for_propensity_static_ = value;
+}
+
+// optional string MassActionAlgebra_Effect_Type = 10;
+inline bool Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::has_massactionalgebra_effect_type() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::set_has_massactionalgebra_effect_type() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::clear_has_massactionalgebra_effect_type() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::clear_massactionalgebra_effect_type() {
+  if (massactionalgebra_effect_type_ != &::google::protobuf::internal::kEmptyString) {
+    massactionalgebra_effect_type_->clear();
+  }
+  clear_has_massactionalgebra_effect_type();
+}
+inline const ::std::string& Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::massactionalgebra_effect_type() const {
+  return *massactionalgebra_effect_type_;
+}
+inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::set_massactionalgebra_effect_type(const ::std::string& value) {
+  set_has_massactionalgebra_effect_type();
+  if (massactionalgebra_effect_type_ == &::google::protobuf::internal::kEmptyString) {
+    massactionalgebra_effect_type_ = new ::std::string;
+  }
+  massactionalgebra_effect_type_->assign(value);
+}
+inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::set_massactionalgebra_effect_type(const char* value) {
+  set_has_massactionalgebra_effect_type();
+  if (massactionalgebra_effect_type_ == &::google::protobuf::internal::kEmptyString) {
+    massactionalgebra_effect_type_ = new ::std::string;
+  }
+  massactionalgebra_effect_type_->assign(value);
+}
+inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::set_massactionalgebra_effect_type(const char* value, size_t size) {
+  set_has_massactionalgebra_effect_type();
+  if (massactionalgebra_effect_type_ == &::google::protobuf::internal::kEmptyString) {
+    massactionalgebra_effect_type_ = new ::std::string;
+  }
+  massactionalgebra_effect_type_->assign(reinterpret_cast<const char*>(value), size);
+}
+inline ::std::string* Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::mutable_massactionalgebra_effect_type() {
+  set_has_massactionalgebra_effect_type();
+  if (massactionalgebra_effect_type_ == &::google::protobuf::internal::kEmptyString) {
+    massactionalgebra_effect_type_ = new ::std::string;
+  }
+  return massactionalgebra_effect_type_;
+}
+inline ::std::string* Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::release_massactionalgebra_effect_type() {
+  clear_has_massactionalgebra_effect_type();
+  if (massactionalgebra_effect_type_ == &::google::protobuf::internal::kEmptyString) {
+    return NULL;
+  } else {
+    ::std::string* temp = massactionalgebra_effect_type_;
+    massactionalgebra_effect_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+    return temp;
+  }
+}
+inline void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::set_allocated_massactionalgebra_effect_type(::std::string* massactionalgebra_effect_type) {
+  if (massactionalgebra_effect_type_ != &::google::protobuf::internal::kEmptyString) {
+    delete massactionalgebra_effect_type_;
+  }
+  if (massactionalgebra_effect_type) {
+    set_has_massactionalgebra_effect_type();
+    massactionalgebra_effect_type_ = massactionalgebra_effect_type;
+  } else {
+    clear_has_massactionalgebra_effect_type();
+    massactionalgebra_effect_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  }
 }
 
 // -------------------------------------------------------------------

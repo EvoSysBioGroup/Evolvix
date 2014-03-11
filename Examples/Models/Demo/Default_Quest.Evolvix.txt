@@ -20,8 +20,8 @@ Evolvix Quest DoubleOscillation_Dynamics  {
 }
 
     
-//  Simulate stochastically until 100
-Simulate deterministically until 100
+  Simulate stochastically until 100
+// Simulate deterministically until 100
  
 
 Initial Amount of Lynx          = 8500    

@@ -554,11 +554,12 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Field_Action_PartTransformation_ExponentialWaitingTime_Action_Rate_Equation_Input));
   Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying_descriptor_ = Field_Action_PartTransformation_ExponentialWaitingTime_descriptor_->nested_type(1);
-  static const int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying_offsets_[4] = {
+  static const int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying_offsets_[5] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying, part_name_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying, part_id_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying, part_amount_for_propensity_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying, part_amount_for_propensity_static_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying, massactionalgebra_effect_type_),
   };
   Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying_reflection_ =
     new ::google::protobuf::internal::GeneratedMessageReflection(
@@ -1035,7 +1036,7 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "\023\n\017Macro_AmountODE\020\005\022\023\n\017Meso_AmountFlex\020"
     "\006\022\025\n\021Meso_AmountNormal\020\007\022\026\n\022Meso_AmountP"
     "oisson\020\010\022\024\n\020Meso_AmountExact\020\t\022\031\n\025Micro_"
-    "IndividualBased\020\n\"\370\020\n6Field_Action_PartT"
+    "IndividualBased\020\n\"\237\021\n6Field_Action_PartT"
     "ransformation_ExponentialWaitingTime\022O\n\031"
     "Rate_Equation_Name_Source\030\001 \001(\0132,.Evolvi"
     "x.Internal_Rep.Protobuf.String_Source\022E\n"
@@ -1071,131 +1072,132 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "ype_Source\030\001 \001(\0132,.Evolvix.Internal_Rep."
     "Protobuf.String_Source\022D\n\016Content_Source"
     "\030\002 \001(\0132,.Evolvix.Internal_Rep.Protobuf.S"
-    "tring_Source\032\241\002\n\025Action_Part_Modifying\022F"
+    "tring_Source\032\310\002\n\025Action_Part_Modifying\022F"
     "\n\020Part_Name_Source\030\001 \001(\0132,.Evolvix.Inter"
     "nal_Rep.Protobuf.String_Source\022<\n\007Part_I"
     "D\030\002 \001(\0132+.Evolvix.Internal_Rep.Protobuf."
     "Item_ID_Core\022W\n!Part_Amount_for_Propensi"
     "ty_Source\030\005 \001(\0132,.Evolvix.Internal_Rep.P"
     "rotobuf.String_Source\022)\n!Part_Amount_for"
-    "_Propensity_Static\030\006 \001(\001\032\271\003\n\032Action_Even"
-    "t_Part_Affected\022F\n\020Part_Name_Source\030\001 \001("
-    "\0132,.Evolvix.Internal_Rep.Protobuf.String"
-    "_Source\022<\n\007Part_ID\030\002 \001(\0132+.Evolvix.Inter"
-    "nal_Rep.Protobuf.Item_ID_Core\022\023\n\013Change_"
-    "Sign\030\005 \001(\001\022T\n\036Part_Amount_Change_Size_So"
-    "urce\030\006 \001(\0132,.Evolvix.Internal_Rep.Protob"
-    "uf.String_Source\022&\n\036Part_Amount_Change_S"
-    "ize_Static\030\007 \001(\001\022W\n!Part_Amount_for_Prop"
-    "ensity_Source\030\010 \001(\0132,.Evolvix.Internal_R"
-    "ep.Protobuf.String_Source\022)\n!Part_Amount"
-    "_for_Propensity_Static\030\t \001(\001\"\237\014\n*Field_R"
-    "ate_Equation_ExponentialWaitingTime\022\177\n\024I"
-    "nput_Part_Modifying\030\001 \003(\0132a.Evolvix.Inte"
-    "rnal_Rep.Protobuf.Field_Rate_Equation_Ex"
-    "ponentialWaitingTime.Rate_Equation_Param"
-    "eter\022\200\001\n\025Input_Part_Inhibiting\030\002 \003(\0132a.E"
-    "volvix.Internal_Rep.Protobuf.Field_Rate_"
-    "Equation_ExponentialWaitingTime.Rate_Equ"
-    "ation_Parameter\022\201\001\n\026Input_Part_Stimulati"
-    "ng\030\003 \003(\0132a.Evolvix.Internal_Rep.Protobuf"
-    ".Field_Rate_Equation_ExponentialWaitingT"
-    "ime.Rate_Equation_Parameter\022z\n\017Input_Par"
-    "ameter\030\004 \003(\0132a.Evolvix.Internal_Rep.Prot"
-    "obuf.Field_Rate_Equation_ExponentialWait"
-    "ingTime.Rate_Equation_Parameter\022v\n\013Outpu"
-    "t_Rate\030\005 \003(\0132a.Evolvix.Internal_Rep.Prot"
-    "obuf.Field_Rate_Equation_ExponentialWait"
-    "ingTime.Rate_Equation_Parameter\022T\n\036Compu"
-    "tation_SubEquation_Source\030\n \003(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.String_Source\022\"\n"
-    "\032Equation_Template_MuParser\030\013 \001(\t\022R\n\034Equ"
-    "ation_Template_LatexShort\030\014 \001(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.String_Source\022U\n"
-    "\037Equation_Template_LatexSpeaking\030\r \001(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.String_So"
-    "urce\032\317\004\n\027Rate_Equation_Parameter\022G\n\rName"
-    "_Speaking\030\001 \001(\01320.Evolvix.Internal_Rep.P"
-    "rotobuf.Identifier_Source\022D\n\nName_Short\030"
-    "\002 \001(\01320.Evolvix.Internal_Rep.Protobuf.Id"
-    "entifier_Source\022H\n\022Limit_Upper_Source\030\003 "
-    "\001(\0132,.Evolvix.Internal_Rep.Protobuf.Numb"
-    "er_Source\022\033\n\013Limit_Upper\030\004 \001(\001:\0061e+300\022H"
-    "\n\022Limit_Lower_Source\030\005 \001(\0132,.Evolvix.Int"
-    "ernal_Rep.Protobuf.Number_Source\022\034\n\013Limi"
-    "t_Lower\030\006 \001(\001:\007-1e+300\022J\n\024Value_Missing_"
-    "Source\030\007 \001(\0132,.Evolvix.Internal_Rep.Prot"
-    "obuf.Number_Source\022\036\n\rValue_Missing\030\010 \001("
-    "\001:\007-1e+301\022J\n\024Value_Invalid_Source\030\t \001(\013"
-    "2,.Evolvix.Internal_Rep.Protobuf.Number_"
-    "Source\022\036\n\rValue_Invalid\030\n \001(\001:\007-1e+302\"\234"
-    "\020\n\037Field_TimeSeries_Amount_Details\0221\n\"Ti"
-    "meSeries_Is_Flux_Through_Actions\030\001 \001(\010:\005"
-    "false\022*\n\"TimeSeries_Is_PhaseDiagram_Not_"
-    "Sum\030\002 \001(\010\022c\n\rObserved_Part\030\003 \003(\0132L.Evolv"
-    "ix.Internal_Rep.Protobuf.Field_TimeSerie"
-    "s_Amount_Details.Observed_Item\022d\n\016Observ"
-    "ed_Group\030\004 \001(\0132L.Evolvix.Internal_Rep.Pr"
-    "otobuf.Field_TimeSeries_Amount_Details.O"
-    "bserved_Item\022e\n\017Observed_Action\030\005 \001(\0132L."
-    "Evolvix.Internal_Rep.Protobuf.Field_Time"
-    "Series_Amount_Details.Observed_Item\022r\n\034O"
-    "bserved_UnknownCategoryItem\030\006 \001(\0132L.Evol"
-    "vix.Internal_Rep.Protobuf.Field_TimeSeri"
-    "es_Amount_Details.Observed_Item\022F\n\020Start"
-    "Time_Source\030\007 \003(\0132,.Evolvix.Internal_Rep"
-    ".Protobuf.Number_Source\022\021\n\tStartTime\030\010 \001"
-    "(\001\022E\n\017StopTime_Source\030\t \003(\0132,.Evolvix.In"
-    "ternal_Rep.Protobuf.Number_Source\022\020\n\010Sto"
-    "pTime\030\n \001(\001\022F\n\020Unit_Time_Source\030\013 \001(\0132,."
+    "_Propensity_Static\030\006 \001(\001\022%\n\035MassActionAl"
+    "gebra_Effect_Type\030\n \001(\t\032\271\003\n\032Action_Event"
+    "_Part_Affected\022F\n\020Part_Name_Source\030\001 \001(\013"
+    "2,.Evolvix.Internal_Rep.Protobuf.String_"
+    "Source\022<\n\007Part_ID\030\002 \001(\0132+.Evolvix.Intern"
+    "al_Rep.Protobuf.Item_ID_Core\022\023\n\013Change_S"
+    "ign\030\005 \001(\001\022T\n\036Part_Amount_Change_Size_Sou"
+    "rce\030\006 \001(\0132,.Evolvix.Internal_Rep.Protobu"
+    "f.String_Source\022&\n\036Part_Amount_Change_Si"
+    "ze_Static\030\007 \001(\001\022W\n!Part_Amount_for_Prope"
+    "nsity_Source\030\010 \001(\0132,.Evolvix.Internal_Re"
+    "p.Protobuf.String_Source\022)\n!Part_Amount_"
+    "for_Propensity_Static\030\t \001(\001\"\237\014\n*Field_Ra"
+    "te_Equation_ExponentialWaitingTime\022\177\n\024In"
+    "put_Part_Modifying\030\001 \003(\0132a.Evolvix.Inter"
+    "nal_Rep.Protobuf.Field_Rate_Equation_Exp"
+    "onentialWaitingTime.Rate_Equation_Parame"
+    "ter\022\200\001\n\025Input_Part_Inhibiting\030\002 \003(\0132a.Ev"
+    "olvix.Internal_Rep.Protobuf.Field_Rate_E"
+    "quation_ExponentialWaitingTime.Rate_Equa"
+    "tion_Parameter\022\201\001\n\026Input_Part_Stimulatin"
+    "g\030\003 \003(\0132a.Evolvix.Internal_Rep.Protobuf."
+    "Field_Rate_Equation_ExponentialWaitingTi"
+    "me.Rate_Equation_Parameter\022z\n\017Input_Para"
+    "meter\030\004 \003(\0132a.Evolvix.Internal_Rep.Proto"
+    "buf.Field_Rate_Equation_ExponentialWaiti"
+    "ngTime.Rate_Equation_Parameter\022v\n\013Output"
+    "_Rate\030\005 \003(\0132a.Evolvix.Internal_Rep.Proto"
+    "buf.Field_Rate_Equation_ExponentialWaiti"
+    "ngTime.Rate_Equation_Parameter\022T\n\036Comput"
+    "ation_SubEquation_Source\030\n \003(\0132,.Evolvix"
+    ".Internal_Rep.Protobuf.String_Source\022\"\n\032"
+    "Equation_Template_MuParser\030\013 \001(\t\022R\n\034Equa"
+    "tion_Template_LatexShort\030\014 \001(\0132,.Evolvix"
+    ".Internal_Rep.Protobuf.String_Source\022U\n\037"
+    "Equation_Template_LatexSpeaking\030\r \001(\0132,."
     "Evolvix.Internal_Rep.Protobuf.String_Sou"
-    "rce\022K\n\025StartCondition_Source\030\014 \003(\0132,.Evo"
-    "lvix.Internal_Rep.Protobuf.String_Source"
-    "\022(\n StartCondition_Equation_MuParser\030\r \001"
-    "(\t\022J\n\024StopCondition_Source\030\016 \003(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.String_Source\022\'"
-    "\n\037StopCondition_Equation_MuParser\030\017 \001(\t\022"
-    "G\n\021LowerLimit_Source\030\020 \003(\0132,.Evolvix.Int"
-    "ernal_Rep.Protobuf.Number_Source\022\032\n\nLowe"
-    "rLimit\030\021 \001(\001:\0060.1234\022G\n\021UpperLimit_Sourc"
-    "e\030\022 \003(\0132,.Evolvix.Internal_Rep.Protobuf."
-    "Number_Source\022\032\n\nUpperLimit\030\023 \001(\001:\0060.123"
-    "4\022K\n\025Unit_of_Limits_Source\030\024 \001(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.String_Source\022d"
-    "\n.ContinuouslyMonitored_ExclusionCriteri"
-    "a_Source\030\025 \003(\0132,.Evolvix.Internal_Rep.Pr"
-    "otobuf.String_Source\022A\n9ContinuouslyMoni"
-    "tored_ExclusionCriteria_Equation_MuParse"
-    "r\030\026 \001(\t\022M\n\017Accuracy_Source\030\027 \001(\01324.Evolv"
-    "ix.Internal_Rep.Protobuf.ErrorTolerance_"
-    "Source\022\031\n\016AccuracyMethod\030\030 \001(\005:\0010\022\023\n\010Acc"
-    "uracy\030\031 \001(\001:\0010\022\025\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n"
-    "\026ReportingTime_Interval\030\033 \001(\001:\0010\022(\n Reco"
-    "rd_Value_When_Crossing_Times\030\034 \003(\001\022)\n!Re"
-    "cord_Time_When_Crossing_Amounts\030\035 \003(\001\022\021\n"
-    "\tFile_Name\030\036 \001(\t\032\252\002\n\rObserved_Item\022F\n\020It"
-    "em_Name_Source\030\001 \001(\0132,.Evolvix.Internal_"
-    "Rep.Protobuf.String_Source\022<\n\007Item_ID\030\002 "
-    "\001(\0132+.Evolvix.Internal_Rep.Protobuf.Item"
-    "_ID_Core\022J\n\024Item_Category_Source\030\003 \001(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.String_So"
-    "urce\022G\n\rItem_Category\030\004 \001(\01620.Evolvix.In"
-    "ternal_Rep.Protobuf.ItemCategory_Enum\"\264\001"
-    "\n Field_Simulation_Details_SSA_SDM\022O\n\021La"
-    "zyUpdate_Source\030\001 \001(\01324.Evolvix.Internal"
-    "_Rep.Protobuf.ErrorTolerance_Source\022\?\n\010A"
-    "ccuracy\030\002 \001(\0132-.Evolvix.Internal_Rep.Pro"
-    "tobuf.ErrorTolerance\"\201\003\n\'Field_Simulatio"
-    "n_Details_DAE_IDAS_dense\022L\n\026InitialSteps"
-    "ize_Source\030\001 \001(\0132,.Evolvix.Internal_Rep."
-    "Protobuf.Number_Source\022\027\n\017InitialStepsiz"
-    "e\030\002 \001(\001\022N\n\030RelativeTolerance_Source\030\003 \001("
-    "\0132,.Evolvix.Internal_Rep.Protobuf.Number"
-    "_Source\022 \n\021RelativeTolerance\030\005 \001(\001:\0051e-1"
-    "0\022X\n\"DAE_Equation_MuParserString_Source\030"
-    "\010 \003(\0132,.Evolvix.Internal_Rep.Protobuf.St"
-    "ring_Source\022#\n\033DAE_Equation_MuParserStri"
-    "ng\030\t \003(\t", 12088);
+    "rce\032\317\004\n\027Rate_Equation_Parameter\022G\n\rName_"
+    "Speaking\030\001 \001(\01320.Evolvix.Internal_Rep.Pr"
+    "otobuf.Identifier_Source\022D\n\nName_Short\030\002"
+    " \001(\01320.Evolvix.Internal_Rep.Protobuf.Ide"
+    "ntifier_Source\022H\n\022Limit_Upper_Source\030\003 \001"
+    "(\0132,.Evolvix.Internal_Rep.Protobuf.Numbe"
+    "r_Source\022\033\n\013Limit_Upper\030\004 \001(\001:\0061e+300\022H\n"
+    "\022Limit_Lower_Source\030\005 \001(\0132,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.Number_Source\022\034\n\013Limit"
+    "_Lower\030\006 \001(\001:\007-1e+300\022J\n\024Value_Missing_S"
+    "ource\030\007 \001(\0132,.Evolvix.Internal_Rep.Proto"
+    "buf.Number_Source\022\036\n\rValue_Missing\030\010 \001(\001"
+    ":\007-1e+301\022J\n\024Value_Invalid_Source\030\t \001(\0132"
+    ",.Evolvix.Internal_Rep.Protobuf.Number_S"
+    "ource\022\036\n\rValue_Invalid\030\n \001(\001:\007-1e+302\"\234\020"
+    "\n\037Field_TimeSeries_Amount_Details\0221\n\"Tim"
+    "eSeries_Is_Flux_Through_Actions\030\001 \001(\010:\005f"
+    "alse\022*\n\"TimeSeries_Is_PhaseDiagram_Not_S"
+    "um\030\002 \001(\010\022c\n\rObserved_Part\030\003 \003(\0132L.Evolvi"
+    "x.Internal_Rep.Protobuf.Field_TimeSeries"
+    "_Amount_Details.Observed_Item\022d\n\016Observe"
+    "d_Group\030\004 \001(\0132L.Evolvix.Internal_Rep.Pro"
+    "tobuf.Field_TimeSeries_Amount_Details.Ob"
+    "served_Item\022e\n\017Observed_Action\030\005 \001(\0132L.E"
+    "volvix.Internal_Rep.Protobuf.Field_TimeS"
+    "eries_Amount_Details.Observed_Item\022r\n\034Ob"
+    "served_UnknownCategoryItem\030\006 \001(\0132L.Evolv"
+    "ix.Internal_Rep.Protobuf.Field_TimeSerie"
+    "s_Amount_Details.Observed_Item\022F\n\020StartT"
+    "ime_Source\030\007 \003(\0132,.Evolvix.Internal_Rep."
+    "Protobuf.Number_Source\022\021\n\tStartTime\030\010 \001("
+    "\001\022E\n\017StopTime_Source\030\t \003(\0132,.Evolvix.Int"
+    "ernal_Rep.Protobuf.Number_Source\022\020\n\010Stop"
+    "Time\030\n \001(\001\022F\n\020Unit_Time_Source\030\013 \001(\0132,.E"
+    "volvix.Internal_Rep.Protobuf.String_Sour"
+    "ce\022K\n\025StartCondition_Source\030\014 \003(\0132,.Evol"
+    "vix.Internal_Rep.Protobuf.String_Source\022"
+    "(\n StartCondition_Equation_MuParser\030\r \001("
+    "\t\022J\n\024StopCondition_Source\030\016 \003(\0132,.Evolvi"
+    "x.Internal_Rep.Protobuf.String_Source\022\'\n"
+    "\037StopCondition_Equation_MuParser\030\017 \001(\t\022G"
+    "\n\021LowerLimit_Source\030\020 \003(\0132,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.Number_Source\022\032\n\nLower"
+    "Limit\030\021 \001(\001:\0060.1234\022G\n\021UpperLimit_Source"
+    "\030\022 \003(\0132,.Evolvix.Internal_Rep.Protobuf.N"
+    "umber_Source\022\032\n\nUpperLimit\030\023 \001(\001:\0060.1234"
+    "\022K\n\025Unit_of_Limits_Source\030\024 \001(\0132,.Evolvi"
+    "x.Internal_Rep.Protobuf.String_Source\022d\n"
+    ".ContinuouslyMonitored_ExclusionCriteria"
+    "_Source\030\025 \003(\0132,.Evolvix.Internal_Rep.Pro"
+    "tobuf.String_Source\022A\n9ContinuouslyMonit"
+    "ored_ExclusionCriteria_Equation_MuParser"
+    "\030\026 \001(\t\022M\n\017Accuracy_Source\030\027 \001(\01324.Evolvi"
+    "x.Internal_Rep.Protobuf.ErrorTolerance_S"
+    "ource\022\031\n\016AccuracyMethod\030\030 \001(\005:\0010\022\023\n\010Accu"
+    "racy\030\031 \001(\001:\0010\022\025\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n\026"
+    "ReportingTime_Interval\030\033 \001(\001:\0010\022(\n Recor"
+    "d_Value_When_Crossing_Times\030\034 \003(\001\022)\n!Rec"
+    "ord_Time_When_Crossing_Amounts\030\035 \003(\001\022\021\n\t"
+    "File_Name\030\036 \001(\t\032\252\002\n\rObserved_Item\022F\n\020Ite"
+    "m_Name_Source\030\001 \001(\0132,.Evolvix.Internal_R"
+    "ep.Protobuf.String_Source\022<\n\007Item_ID\030\002 \001"
+    "(\0132+.Evolvix.Internal_Rep.Protobuf.Item_"
+    "ID_Core\022J\n\024Item_Category_Source\030\003 \001(\0132,."
+    "Evolvix.Internal_Rep.Protobuf.String_Sou"
+    "rce\022G\n\rItem_Category\030\004 \001(\01620.Evolvix.Int"
+    "ernal_Rep.Protobuf.ItemCategory_Enum\"\264\001\n"
+    " Field_Simulation_Details_SSA_SDM\022O\n\021Laz"
+    "yUpdate_Source\030\001 \001(\01324.Evolvix.Internal_"
+    "Rep.Protobuf.ErrorTolerance_Source\022\?\n\010Ac"
+    "curacy\030\002 \001(\0132-.Evolvix.Internal_Rep.Prot"
+    "obuf.ErrorTolerance\"\201\003\n\'Field_Simulation"
+    "_Details_DAE_IDAS_dense\022L\n\026InitialStepsi"
+    "ze_Source\030\001 \001(\0132,.Evolvix.Internal_Rep.P"
+    "rotobuf.Number_Source\022\027\n\017InitialStepsize"
+    "\030\002 \001(\001\022N\n\030RelativeTolerance_Source\030\003 \001(\013"
+    "2,.Evolvix.Internal_Rep.Protobuf.Number_"
+    "Source\022 \n\021RelativeTolerance\030\005 \001(\001:\0051e-10"
+    "\022X\n\"DAE_Equation_MuParserString_Source\030\010"
+    " \003(\0132,.Evolvix.Internal_Rep.Protobuf.Str"
+    "ing_Source\022#\n\033DAE_Equation_MuParserStrin"
+    "g\030\t \003(\t", 12127);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Special.proto", &protobuf_RegisterTypes);
   Model_Sections::default_instance_ = new Model_Sections();
@@ -8835,6 +8837,7 @@ const int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Mod
 const int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::kPartIDFieldNumber;
 const int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::kPartAmountForPropensitySourceFieldNumber;
 const int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::kPartAmountForPropensityStaticFieldNumber;
+const int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::kMassActionAlgebraEffectTypeFieldNumber;
 #endif  // !_MSC_VER
 
 Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying()
@@ -8860,6 +8863,7 @@ void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyin
   part_id_ = NULL;
   part_amount_for_propensity_source_ = NULL;
   part_amount_for_propensity_static_ = 0;
+  massactionalgebra_effect_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -8868,6 +8872,9 @@ Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::~F
 }
 
 void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying::SharedDtor() {
+  if (massactionalgebra_effect_type_ != &::google::protobuf::internal::kEmptyString) {
+    delete massactionalgebra_effect_type_;
+  }
   if (this != default_instance_) {
     delete part_name_source_;
     delete part_id_;
@@ -8908,6 +8915,11 @@ void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyin
       if (part_amount_for_propensity_source_ != NULL) part_amount_for_propensity_source_->::Evolvix::Internal_Rep::Protobuf::String_Source::Clear();
     }
     part_amount_for_propensity_static_ = 0;
+    if (has_massactionalgebra_effect_type()) {
+      if (massactionalgebra_effect_type_ != &::google::protobuf::internal::kEmptyString) {
+        massactionalgebra_effect_type_->clear();
+      }
+    }
   }
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
@@ -8972,6 +8984,23 @@ bool Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyin
         } else {
           goto handle_uninterpreted;
         }
+        if (input->ExpectTag(82)) goto parse_MassActionAlgebra_Effect_Type;
+        break;
+      }
+
+      // optional string MassActionAlgebra_Effect_Type = 10;
+      case 10: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+         parse_MassActionAlgebra_Effect_Type:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_massactionalgebra_effect_type()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+            this->massactionalgebra_effect_type().data(), this->massactionalgebra_effect_type().length(),
+            ::google::protobuf::internal::WireFormat::PARSE);
+        } else {
+          goto handle_uninterpreted;
+        }
         if (input->ExpectAtEnd()) return true;
         break;
       }
@@ -9017,6 +9046,15 @@ void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyin
     ::google::protobuf::internal::WireFormatLite::WriteDouble(6, this->part_amount_for_propensity_static(), output);
   }
 
+  // optional string MassActionAlgebra_Effect_Type = 10;
+  if (has_massactionalgebra_effect_type()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->massactionalgebra_effect_type().data(), this->massactionalgebra_effect_type().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      10, this->massactionalgebra_effect_type(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -9049,6 +9087,16 @@ void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyin
   // optional double Part_Amount_for_Propensity_Static = 6;
   if (has_part_amount_for_propensity_static()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(6, this->part_amount_for_propensity_static(), target);
+  }
+
+  // optional string MassActionAlgebra_Effect_Type = 10;
+  if (has_massactionalgebra_effect_type()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->massactionalgebra_effect_type().data(), this->massactionalgebra_effect_type().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        10, this->massactionalgebra_effect_type(), target);
   }
 
   if (!unknown_fields().empty()) {
@@ -9086,6 +9134,13 @@ int Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying
     // optional double Part_Amount_for_Propensity_Static = 6;
     if (has_part_amount_for_propensity_static()) {
       total_size += 1 + 8;
+    }
+
+    // optional string MassActionAlgebra_Effect_Type = 10;
+    if (has_massactionalgebra_effect_type()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->massactionalgebra_effect_type());
     }
 
   }
@@ -9127,6 +9182,9 @@ void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyin
     if (from.has_part_amount_for_propensity_static()) {
       set_part_amount_for_propensity_static(from.part_amount_for_propensity_static());
     }
+    if (from.has_massactionalgebra_effect_type()) {
+      set_massactionalgebra_effect_type(from.massactionalgebra_effect_type());
+    }
   }
   mutable_unknown_fields()->MergeFrom(from.unknown_fields());
 }
@@ -9154,6 +9212,7 @@ void Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifyin
     std::swap(part_id_, other->part_id_);
     std::swap(part_amount_for_propensity_source_, other->part_amount_for_propensity_source_);
     std::swap(part_amount_for_propensity_static_, other->part_amount_for_propensity_static_);
+    std::swap(massactionalgebra_effect_type_, other->massactionalgebra_effect_type_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
     _unknown_fields_.Swap(&other->_unknown_fields_);
     std::swap(_cached_size_, other->_cached_size_);
