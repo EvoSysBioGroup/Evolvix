@@ -379,6 +379,9 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
     
     
     
+    // DEBUG Print to screen to demonstrate what was done
+    std::cout << " Action " << Action_ID_vpar  << "\t\t" <<  Expression.str() <<  "\n" ;
+    
     
     
     
