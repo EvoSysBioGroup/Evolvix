@@ -697,14 +697,14 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 	:	
 
 		(          i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )? 
-		( '+'  ws* i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )*
+		( (('+'|',')  ws* )?  i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )*
 		
 		( '<' { $i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
 		'-'+  // ------------------------------------------------------ 
 		 	'['  ws* 
 				(
 					(          i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
-					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+					( (('+'|',')  ws* )?   ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
 //					(     i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
 //					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
 					'-'+   ws*  // ------------------------------------------ 
@@ -730,7 +730,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 //		(     i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
 //		( '+' i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
 		(   i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
-		(   '+'  ws*  i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
+		(   (('+'|',')  ws* )?    ws*  i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
 		
 
 

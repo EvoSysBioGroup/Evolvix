@@ -209,7 +209,7 @@ void EIR::Interface_Input::Add_Part_Transformation(
                                                    const std::string& MassActionAlgebra_Effect_Type_Role_rpar
 )
 {
-    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
+    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attempted to add invalid part to an action's events.";
     
     
     EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
