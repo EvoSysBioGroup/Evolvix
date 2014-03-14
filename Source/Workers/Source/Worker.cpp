@@ -89,6 +89,7 @@ void E::Worker::Set_Opts(int argc, char* argv[]) {
               .options(Opts_Desc).positional(Pos_Opts_Desc).run(),
               Var_Map);
     PO::notify(Var_Map);
+    std::cout << "Repeats: " << Var_Map["Repeats"].as<size_t>();
 }
 
 void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {

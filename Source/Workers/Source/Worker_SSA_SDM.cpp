@@ -46,6 +46,7 @@ namespace EIR = ::Evolvix::Internal_Rep;
 namespace EMA = ::Evolvix::Model_Analyzer;
 
 int main(int argc, char* argv[]) {
+    E::Logger::Log_With_Debug_Settings();
     E::Worker_SSA_SDM myWorker;
     return myWorker.Initialize_And_Run(argc, argv);
 }
@@ -82,15 +83,21 @@ void E::Worker_SSA_SDM::Run() {
     
     E::Model_Analyzer::SSA_SDM SDM_Simulator  ( TimeSeries_On ) ;
     
-    ELOG(INFO) << "Initializing the SSA_SDM_Worker.";
+    ELOG(INFO) << "Initializing the SSA_SDM_Worker: Setting up reaction network.";
+    ELOG(INFO) << "Setting up reaction network: Start";
     SDM_Simulator.Initialize(Int_Rep);
+    ELOG(INFO) << "Setting up reaction network: Done";
+    
+    
     
     ELOG(INFO) << "Starting the SSA_SDM_Worker.";
     for(int i = 0; i <  Repeats ; ++i) {
    
        E::Query::TimeSeries_Amounts_Manager* TSM_ptr
        = new E::Query::TimeSeries_Amounts_Manager(".");  // directory where files will be put
-  
+        
+        ELOG(INFO) << "Computing Repeat "  <<  i   ;
+
        if (TimeSeries_On == true) {
             std::stringstream dir_stream;
             dir_stream << getpid() << "/" << "Evolvix_Results_" << i;
