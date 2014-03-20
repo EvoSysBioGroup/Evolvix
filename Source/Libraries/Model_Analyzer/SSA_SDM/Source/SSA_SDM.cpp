@@ -159,7 +159,9 @@ void EMA::SSA_SDM::Initialize_Actions(const E::Internal_Rep::Interface_Output& I
 
 void EMA::SSA_SDM::Initialize_Affected_Parts(const E::Internal_Rep::Interface_Output& IntRep_rpar) {
     for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
-        std::vector<Part_ID> Affected_Parts_Internal_Rep = IntRep_rpar.Get_EIR__Action__AffectedBy_Part__ID(Action_it->Get_ID());
+        std::vector<Part_ID>
+                Affected_Parts_Internal_Rep =
+                IntRep_rpar.Get_EIR__Action__AffectedBy_Part__ID(   Action_it->Get_ID() );
         std::vector<Part_ID> Current_Parts_Added;
         
         std::vector<Part_ID>::const_iterator Part_ID_it = Affected_Parts_Internal_Rep.begin();
@@ -204,6 +206,10 @@ void EMA::SSA_SDM::Initialize_Action_Dependencies(const std::vector<std::string>
 
 std::vector<EMA::Action*> EMA::SSA_SDM::Get_Action_Dependent_Propensities(const E::Action_ID ID_vpar,
                                                                           const std::vector<std::string>& Memo_IDs_rpar) {
+    
+    
+    ////////  OLD CODE Unclear algorithm.... will be deprecated  ////////////
+    
     std::vector<Action*> Dependent_Propensities;
     const std::vector<std::pair<Part*, double>>& Parts_Affected = Actions[ID_vpar].Get_Affected_Parts();
     std::vector<Part_ID> Parts_Affected_IDs;
@@ -221,14 +227,120 @@ std::vector<EMA::Action*> EMA::SSA_SDM::Get_Action_Dependent_Propensities(const 
         }
     }
     return Dependent_Propensities;
+    
+    
+    ////////  NEW CODE Unclear algorithm.... ////////////
+
+    
+    
+    // The two vectors that parts will be sorted into depending on whether they need immediate updating
+    
+    Actions[ID_vpar].Actions_Dependent_Requiring_Immediate_Update
+    Actions[ID_vpar].Parts_Linking_To_Lazily_Updated_Dependent_Actions
+    
+    
+    
+    
+
+    
+    
+                std::vector<Action*> Dependent_Propensities;
+    
+    
+    
+    const std::vector<std::pair<Part*, double>>& Parts_Affected = Actions[ID_vpar].Get_Affected_Parts();
+    
+                // no need to copy, is all inside of parts...?
+                std::vector<Part_ID> Parts_Affected_IDs;
+    
+    
+    for(const auto& Part_Pair : Parts_Affected) {
+        
+        Parts_Affected_IDs.push_back(Part_Pair.first->Get_ID());
+    }
+    
+    //for each action, look to see if its propensity function uses any of the parts affected
+    
+    std::vector<Action>::iterator Action_it = Actions.begin();
+    
+    for(; Action_it != Actions.end(); ++Action_it) {
+        
+        mu::Parser Propensity_Function = Action_it->Get_Propensity_Function();
+        
+        mu::varmap_type Variables = Propensity_Function.GetUsedVar();
+        
+        
+        // Need to distinnguish different cases:
+        // 1. This action affects the other one (i.e. input or output from this action
+        //    affects anything that serves as input to the other action (but not the output...)
+        //    remember: Input can be Conumed or Modifying parts (and sometimes even products, but not always...)
+        // OR The parts do not affect the action ...
+        //
+        // 2. Lazy parts vs Immediate update parts.
+        //
+        
+        
+        
+        //
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        ///// old code....
+        if(Check_For_Shared_Part_ID(Parts_Affected_IDs, Variables, Memo_IDs_rpar)) {
+            
+            Dependent_Propensities.push_back(&(*Action_it));
+            
+        }
+    }
+    return Dependent_Propensities;
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }
 
-bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<E::Part_ID>& Part_IDs_rpar,
+bool EMA::SSA_SDM::Check_For_Shared_Part_ID(
+                                            
+                                            /// Need to add directionality:
+                                            
+                                            // who influecnes whom...
+                                            
+                                            const std::vector<E::Part_ID>& Part_IDs_rpar,
+                                        
                                             const mu::varmap_type& Variables_rpar,
-                                            const std::vector<std::string>& Memo_IDs_rpar) const {
+                                            
+                                            const std::vector<std::string>& Memo_IDs_rpar)
+const
+{
     
     // TODO (LL>Kurt): Only in a lazy updating context or also in other contexts???
     //
+    
+    /// TODO:  This must return an enum: NatureOfSharedPart...
+    ///        Also, there is directionality in this: cannt assume that this is the same for both actions...
+    ///
+    
+    
+    
+    
     
     mu::varmap_type::const_iterator Var_it = Variables_rpar.begin();
     
@@ -245,6 +357,17 @@ bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<E::Part_ID>& Part_
         }
     }
     return false;
+    
+    // TODO: Fix this: must return an enum:
+    //  options for enum:
+    //          -
+    
+    
+    
+    
+    
+    
+    
 }
 
 void EMA::SSA_SDM::Reset(const EIR::Interface_Output& IntRep_rpar) {

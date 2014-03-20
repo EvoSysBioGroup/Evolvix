@@ -192,8 +192,33 @@ namespace Model_Analyzer {
         //nevertheless, it would be good to double-check that with some analysis
         double AbsErrUpperBound = 0;
         
+        
+        
+        ///////OLD   DEPRECATING CODE below ////////
+        
         ///< Use an Action ID to look up which propensities are dependent on the Action.
         boost::unordered_map<Action_ID, std::vector<Action*>> Action_Dependencies;
+        
+        
+        /////// NEW    REPLACEMENT CODE below  /////// Under development.
+        
+        
+        /// Replacement data structure for the rather ill-defined Action Dependencies above
+        /// ( not clear if this Immediately Update required actions or lazy updates as well...
+        /// So now I will separate the two....
+        /// also, there is no reason why we cannot use a vector of Action IDs with the index
+        /// in the vector of actions.  (faster than map)
+        std::vector<size_t> Actions_Dependent_Requiring_Immediate_Update ;
+        
+        /// I will not produce another vector for the Actions Requiring lazy update.
+        /// these should rather all be stored where the parts are, to avoid duplication.
+        
+        
+        /////// NEW    REPLACEMENT CODE above  /////// Under development.
+        
+        
+        
+        
         
         ///< Use a Part ID to look up which propensities are dependent on the Part.
         boost::unordered_map<Part_ID, std::vector<Action*>> Lazy_Update_Part_Dependencies;
