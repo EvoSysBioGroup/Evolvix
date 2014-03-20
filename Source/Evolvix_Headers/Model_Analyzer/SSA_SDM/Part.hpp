@@ -119,6 +119,10 @@ namespace Model_Analyzer {
         ///
         bool Must_Update_Propensities_Immediately();
         
+        size_t Num_Skipped_Updates;
+        
+        size_t Num_Lazy_Updates;
+        
     private:
         double Amount; ///< The current amount of the Part
         

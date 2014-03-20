@@ -47,5 +47,6 @@
 #include "Internal_Rep/Interface_Input.hpp"
 #include "Internal_Rep/Interface_Output.hpp"
 #include "Internal_Rep/Interface_Transformer.hpp"
+#include <iostream>
 
 #endif

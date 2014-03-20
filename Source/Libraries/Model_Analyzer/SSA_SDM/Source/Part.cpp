@@ -55,6 +55,8 @@ EMA::Part::Part(const E::Part_ID ID_vpar,
     ID = ID_vpar;
     Lazy_Update_Tol = Lazy_Update_Tol_vpar;
     Amount_At_Last_Propensity_Update = 0;
+    Num_Skipped_Updates = 0;
+    Num_Lazy_Updates = 0;
 }
 
 EMA::Part::~Part() {}
@@ -96,6 +98,7 @@ bool EMA::Part::Lazy_Update_Is_Enabled() const {
 bool EMA::Part::Must_Update_Propensities_Immediately() {
     if( Lazy_Update_Is_Enabled()   == false ) {
         // No Lazy updating => must update propensities immedately
+        ++Num_Skipped_Updates;
         return true;
     
         // Hot Bugfix:
@@ -105,7 +108,9 @@ bool EMA::Part::Must_Update_Propensities_Immediately() {
     }
     if(fabs(1 - Amount_At_Last_Propensity_Update / Amount) > Lazy_Update_Tol) {
         Amount_At_Last_Propensity_Update = Amount;
+        ++Num_Lazy_Updates;
         return true;
     }
+    ++Num_Skipped_Updates;
     return false;
 }
