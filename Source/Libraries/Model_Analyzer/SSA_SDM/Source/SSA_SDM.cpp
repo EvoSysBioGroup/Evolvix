@@ -311,26 +311,28 @@ void EMA::SSA_SDM::Start(E::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
             break;
         }
     }
+                                    /*
+                                        std::stringstream Lazy_Stream;
+                                        std::stringstream Non_Lazy_Stream;
+                                        for(const auto& Part : Parts) {
+                                            if(Part.Lazy_Update_Is_Enabled()) {
+                                                Lazy_Stream << "ID: " << Part.Get_ID() << std::endl;
+                                                Lazy_Stream << "Number of Lazy updates: " << Part.Num_Lazy_Updates << std::endl;
+                                                Lazy_Stream << "Number of skipped updates: " << Part.Num_Skipped_Updates << std::endl << std::endl;
+                                            } else {
+                                                Non_Lazy_Stream << "ID: " << Part.Get_ID() << std::endl;
+                                                Non_Lazy_Stream << "Number of Lazy updates: " << Part.Num_Lazy_Updates << std::endl;
+                                                Non_Lazy_Stream << "Number of skipped updates: " << Part.Num_Skipped_Updates << std::endl << std::endl;
+                                            }
+                                        }
+                                        std::cout << "------- Non_Lazy_Parts -------" << std::endl << Non_Lazy_Stream.str()
+                                                  << std::endl;
+                                        
+                                        std::cout << "------- Lazy_Parts -------" << std::endl << Lazy_Stream.str()
+                                                  << std::endl;
+                                        std::cout << std::flush;
+                                     */
     
-    std::stringstream Lazy_Stream;
-    std::stringstream Non_Lazy_Stream;
-    for(const auto& Part : Parts) {
-        if(Part.Lazy_Update_Is_Enabled()) {
-            Lazy_Stream << "ID: " << Part.Get_ID() << std::endl;
-            Lazy_Stream << "Number of Lazy updates: " << Part.Num_Lazy_Updates << std::endl;
-            Lazy_Stream << "Number of skipped updates: " << Part.Num_Skipped_Updates << std::endl << std::endl;
-        } else {
-            Non_Lazy_Stream << "ID: " << Part.Get_ID() << std::endl;
-            Non_Lazy_Stream << "Number of Lazy updates: " << Part.Num_Lazy_Updates << std::endl;
-            Non_Lazy_Stream << "Number of skipped updates: " << Part.Num_Skipped_Updates << std::endl << std::endl;
-        }
-    }
-    std::cout << "------- Non_Lazy_Parts -------" << std::endl << Non_Lazy_Stream.str()
-              << std::endl;
-    
-    std::cout << "------- Lazy_Parts -------" << std::endl << Lazy_Stream.str()
-              << std::endl;
-    std::cout << std::flush;
 }
 
 void EMA::SSA_SDM::Set_Current_Time(const double Time_vpar) {
@@ -419,12 +421,6 @@ void EMA::SSA_SDM::Update_Propensities(const E::Action_ID ID_vpar) {
     }
     
     for(auto& Affected_Part_Pair : Actions[ID_vpar].Get_Affected_Parts()) {
-        if(Affected_Part_Pair.first->Get_ID() == 92) {
-            double a = 4;
-        }
-        
-        
-        
         if(Affected_Part_Pair.first->Lazy_Update_Is_Enabled()) {
            if(Affected_Part_Pair.first->Must_Update_Propensities_Immediately()) {
                for(auto Action_ptr : Lazy_Update_Part_Dependencies[Affected_Part_Pair.first->Get_ID()]) {

@@ -134,7 +134,7 @@ int main(int argc, char* argv[]) {
 //   Determine which file to parse from command line (or use default), and verify it's existence.
 ////
     BFS::path Quest_File_Path;
-    BFS::path ProtoBuff_EPB_File_Path = "";
+    std::string ProtoBuff_EPB_File_Path = "";
     bool default_file = false;
     
     if (argc > 3) {

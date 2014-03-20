@@ -303,7 +303,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         std::string Algebra_Operator ="*" ;
         
         if ( MassActionAlgebra_Effect_Type  == "..stim" ) {
-            std::string Algebra_Operator ="*" ;
+            Algebra_Operator ="*" ;
         }
 
         if ( MassActionAlgebra_Effect_Type  == "..slow" ) {
@@ -379,9 +379,9 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
     
     
     
-    // DEBUG Print to screen to demonstrate what was done
-    std::cout << " Action " << Action_ID_vpar  << "\t\t" <<  Expression.str() <<  "\n" ;
-    
+                                    // DEBUG Print to screen to demonstrate what was done
+                                    //std::cout << " Action " << Action_ID_vpar  << "\t\t" <<  Expression.str() <<  "\n" ;
+                                    
     
     
     
