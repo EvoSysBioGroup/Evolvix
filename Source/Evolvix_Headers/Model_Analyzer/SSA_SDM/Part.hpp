@@ -112,12 +112,12 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    true if Lazy Update is enabled.
         ///
-        bool Lazy_Update_Enabled() const;
+        bool Lazy_Update_Is_Enabled() const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    true if it is time to update dependent propensities.
         ///
-        bool Should_Update_Propensities();
+        bool Must_Update_Propensities_Immediately();
         
     private:
         double Amount; ///< The current amount of the Part

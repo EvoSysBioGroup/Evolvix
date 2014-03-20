@@ -88,13 +88,21 @@ E::Part_ID EMA::Part::Get_ID() const {
     return ID;
 }
 
-bool EMA::Part::Lazy_Update_Enabled() const {
+bool EMA::Part::Lazy_Update_Is_Enabled() const {
     if(Lazy_Update_Tol > 0) return true;
     return false;
 }
 
-bool EMA::Part::Should_Update_Propensities() {
-    if(! Lazy_Update_Enabled()) return false;
+bool EMA::Part::Must_Update_Propensities_Immediately() {
+    if( Lazy_Update_Is_Enabled()   == false ) {
+        // No Lazy updating => must update propensities immedately
+        return true;
+    
+        // Hot Bugfix:
+        // This did "return false;" before ... which led to really strange Lazy Updating speedups...
+        // as it triggered massive propensity updates in parts that should be lazy....
+        // ... well maybe that was the cause. IÄm not sure this change has fixed it...
+    }
     if(fabs(1 - Amount_At_Last_Propensity_Update / Amount) > Lazy_Update_Tol) {
         Amount_At_Last_Propensity_Update = Amount;
         return true;

@@ -113,7 +113,11 @@ void EMA::SSA_SDM::Initialize_Parts(const E::Internal_Rep::Interface_Output& Int
 
 void EMA::SSA_SDM::Initialize_Lazy_Update_Part_Dependencies(const std::vector<std::string>& Memo_IDs_rpar) {
     for(auto Part : Parts) {
-        if(! Part.Lazy_Update_Enabled()) continue;
+        if( Part.Lazy_Update_Is_Enabled() == false ) {
+            // ==> part must be updated immediately
+            continue;
+            // no need to add to the Dependencies for Lazy Updating...
+        }
         Lazy_Update_Part_Dependencies[Part.Get_ID()]
             = Get_Part_Dependent_Propensities(Memo_IDs_rpar[Part.Get_ID()]);
     }
@@ -222,13 +226,23 @@ std::vector<EMA::Action*> EMA::SSA_SDM::Get_Action_Dependent_Propensities(const 
 bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<E::Part_ID>& Part_IDs_rpar,
                                             const mu::varmap_type& Variables_rpar,
                                             const std::vector<std::string>& Memo_IDs_rpar) const {
+    
+    // TODO (LL>Kurt): Only in a lazy updating context or also in other contexts???
+    //
+    
     mu::varmap_type::const_iterator Var_it = Variables_rpar.begin();
+    
     for(; Var_it != Variables_rpar.end(); ++Var_it) {
         std::string Memo_ID = Var_it->first;
-        Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
-        auto Part_ID_it = std::find(Part_IDs_rpar.begin(), Part_IDs_rpar.end(), ID);
-        if(Part_ID_it != Part_IDs_rpar.end()
-           && ! Parts[*Part_ID_it].Lazy_Update_Enabled()) return true;
+        Part_ID ID          = EMA::Translate_Memo_ID( Memo_ID, Memo_IDs_rpar);
+        auto Part_ID_it     = std::find( Part_IDs_rpar.begin(), Part_IDs_rpar.end(), ID);
+        
+        if(     ( Part_ID_it     !=            Part_IDs_rpar.end()     )  &&
+                ( Parts[*Part_ID_it].Lazy_Update_Is_Enabled() == false )
+        )
+        {
+            return true;
+        }
     }
     return false;
 }
@@ -386,10 +400,10 @@ void EMA::SSA_SDM::Update_Propensities(const E::Action_ID ID_vpar) {
     
     //update propensities for the lazy update parts
     for(auto& Affected_Part_Pair : Actions[ID_vpar].Get_Affected_Parts()) {
-        if(! Affected_Part_Pair.first->Should_Update_Propensities()) continue;
-        
-        for(auto Action_ptr : Lazy_Update_Part_Dependencies[Affected_Part_Pair.first->Get_ID()]) {
-            Update_Propensity(Action_ptr->Get_ID());
+        if(Affected_Part_Pair.first->Must_Update_Propensities_Immediately()) {
+            for(auto Action_ptr : Lazy_Update_Part_Dependencies[Affected_Part_Pair.first->Get_ID()]) {
+                Update_Propensity(Action_ptr->Get_ID());
+            }
         }
     }
 }

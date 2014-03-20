@@ -137,6 +137,8 @@ void E::Logger::Initialize_File_Sink() {
         boost::make_shared<Sinks::text_file_backend>
         (
             Logging::keywords::file_name = "Evolvix_Log.txt"
+         //  TODO (LL>Kurt) please add timestamp to log file name... Expr::attr<boost::posix_time::ptime>("TimeStamp")
+         // or else find a way to append Logs instead of overwriting them....
         );
                                                         
     Sink_File_ptr = boost::make_shared<Sink_File_t>(Backend_ptr);
