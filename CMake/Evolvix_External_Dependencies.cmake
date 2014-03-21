@@ -109,6 +109,7 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_IDAS()
+    Set_Up_External_Project_HDF5()
 endfunction()
 
 
