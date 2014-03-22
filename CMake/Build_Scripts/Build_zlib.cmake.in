@@ -1,0 +1,172 @@
+#
+#  @file  Build_zlib.cmake.in
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 3/21/14  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#/////////////////////////////////////////////////////////////////////////////
+
+
+include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+
+set(Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/zlib/zlib.h)
+
+set(My_Lib_Names  @ZLIB_LIB_NAME@)
+
+if("${BUILD_TYPE}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Debug)
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
+    set(Debug_Flag -g)
+elseif("${BUILD_TYPE}" STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
+    set(Debug_Flag)
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_zlib.cmake.in")
+endif()
+
+set(My_Address_Model @EVOLVIX_TARGET_ADDRESS_MODEL@)
+
+Find_Files(My_Lib_Names ${My_Lib_Path}  My_Libs_Found)
+
+if(${My_Libs_Found} STREQUAL "TRUE" AND EXISTS "${Successful_Install_Flag}")
+    return()
+endif()
+
+# Make the destination directories
+execute_process(
+	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/include"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "${My_Lib_Path}"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
+)	
+
+if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
+        
+    if(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 32)
+        set(My_Platform Win32)
+    elseif(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 64)
+        set(My_Platform x64)
+    else()
+        message(FATAL_ERROR "Address size: @EVOLVIX_TARGET_ADDRESS_MODEL@ not recognized in Cmake/Build_Scripts/Build_zlib.cmake.in")
+    endif()
+
+else()
+
+
+    if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
+        add_compile_options(-std=c++11)
+        add_compile_options(${Debug_Flag})
+
+    elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+        add_compile_options(${Debug_Flag})
+        add_compile_options(-std=c++11)
+        add_compile_options(-stdlib=libc++)
+
+	else()
+        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that protocol buffers builds correctly using your build tool of choice.")
+	endif()
+
+    execute_process(
+        WORKING_DIRECTORY "@EVOLVIX_BUILD_ZLIB_DIR@"
+        COMMAND ${CMAKE_COMMAND} "@EVOLVIX_SOURCE_ZLIB_DIR@"
+    )
+
+    execute_process(
+        WORKING_DIRECTORY "@EVOLVIX_BUILD_ZLIB_DIR@"
+        COMMAND make ${Debug_Flag}
+    )
+
+endif()
+
+
+
+
+
+
+
+
+
+
+if(TRUE)
+    execute_process(
+        WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
+        COMMAND msbuild protobuf.sln /p:Configuration=${BUILD_TYPE} /p:Platform=${Protobuf_Platform} /target:libprotobuf /target:libprotobuf-lite /target:libprotoc
+    )
+    execute_process(
+        WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
+	    COMMAND ${CMAKE_COMMAND} -E copy protoc.exe "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
+    )
+    execute_process(
+        WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
+        COMMAND extract_includes.bat
+    )
+    execute_process(
+        WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
+	    COMMAND ${CMAKE_COMMAND} -E copy_directory include/google "@EVOLVIX_BUILD_DEPS_HEADER_DIR@/google"
+    )
+
+    set(Protobuf_Build_Path @EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@/${Protobuf_Platform}/${BUILD_TYPE})
+
+    foreach(output_lib ${Protobuf_Lib_Names})
+        execute_process(
+	        COMMAND ${CMAKE_COMMAND} -E copy "${Protobuf_Build_Path}/${output_lib}" "${Protobuf_Lib_Path}/"
+        )
+    endforeach()
+else()
+
+    set(protobuf_CONFIGURE_COMMAND "@EVOLVIX_SOURCE_PROTOBUF_DIR@/configure" --prefix=@EVOLVIX_BUILD_DEPS_DIR@ --libdir=${Protobuf_Lib_Path} --disable-shared)
+
+    if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
+		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11 ${Debug_Flag}")
+    elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+        set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++ ${Debug_Flag}")
+	else()
+        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that protocol buffers builds correctly using your build tool of choice.")
+	endif()
+
+    execute_process(
+		COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_PROTOBUF_DIR@"
+	)
+    
+    execute_process(
+	    WORKING_DIRECTORY "@EVOLVIX_BUILD_PROTOBUF_DIR@"
+	    COMMAND make distclean
+	)
+    execute_process(
+	    WORKING_DIRECTORY "@EVOLVIX_BUILD_PROTOBUF_DIR@"
+		COMMAND ${protobuf_CONFIGURE_COMMAND}
+	)
+    execute_process(
+	    WORKING_DIRECTORY "@EVOLVIX_BUILD_PROTOBUF_DIR@"
+        COMMAND make install
+	)
+endif()
+
+
+
+

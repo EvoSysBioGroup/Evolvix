@@ -49,6 +49,9 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
 
+# Make sure static libs are the default
+SET(BUILD_SHARED_LIBS OFF)
+
 
 ######################################
 ##

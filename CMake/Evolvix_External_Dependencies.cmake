@@ -101,6 +101,19 @@ set(EVOLVIX_BUILD_GMOCK_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/gmock)
 set(EVOLVIX_SOURCE_GTEST_DIR            ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
 set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
 
+# HDF5
+set(EVOLVIX_SOURCE_HDF5_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/hdf5/hdf5-1.8.12)
+set(EVOLVIX_BUILD_HDF5_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/hdf5)
+
+# Szip
+set(EVOLVIX_SOURCE_SZIP_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/szip/szip_2_1)
+set(EVOLVIX_BUILD_SZIP_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/szip)
+
+# zlib
+set(EVOLVIX_SOURCE_HDF5_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/zlib/zlib_1_2_8)
+set(EVOLVIX_BUILD_HDF5_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
+
+
 
 function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_ANTLR()
@@ -109,7 +122,7 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_IDAS()
-    Set_Up_External_Project_HDF5()
+#    Set_Up_External_Project_HDF5()
 endfunction()
 
 
@@ -330,4 +343,64 @@ function(Set_Up_External_Project_IDAS)
     # Use sundials_idas_static sundials_nvecserial_static targets
 
 endfunction()
+
+
+# Build HDF5 using a script.  HDF5 has a really nice CMake setup, and it seems easier to configure it externally to Evolvix.
+# HDF5 also doesn't seem to play nice with Xcode, so building it using make seems to be more straightforward.
+function(Set_Up_External_Project_HDF5)
+    if(TARGET hdf5)
+ 		return()
+	endif()
+
+# Some possible flags
+
+    ### If installing szip and zlib from compressed sources
+    # set(HDF5_ALLOW_EXTERNAL_SUPPORT   "TGZ")
+    # set(ZLIB_TGZ_NAME                 "zlib_src.ext")
+    # set(SZIP_TGZ_NAME                 "szip_src.ext")
+    # set(TGZPATH                       "some_location")
+    
+    ### For building with Xcode
+    # set(ENV{CC}           clang)
+    # set(ENV{CXX}          clang++)
+    # set(BUILD_SHARED_LIBS OFF)
+ 
+    ### If szip and zlib are already built
+    # set(SZIP_INCLUDE_DIR      <path to szip includes directory>)
+    # set(SZIP_LIBRARY          <path to szip/library file>)
+    # set(ZLIB_INCLUDE_DIR      <path to zlib includes directory>)
+    # set(ZLIB_LIBRARY:FILEPATH <path to zlib/library file>)
+    
+    set(HDF5_BUILD_CPP_LIB ON)
+
+    add_subdirectory("${EVOLVIX_SOURCE_HDF5_DIR}" "${EVOLVIX_BUILD_HDF5_DIR}")
+
+endfunction()
+
+
+# Build szip using CMake
+function(Set_Up_External_Project_Szip)
+    if(TARGET szip)
+ 		return()
+	endif()
+    
+    add_subdirectory("${EVOLVIX_SOURCE_SZIP_DIR}" "${EVOLVIX_BUILD_SZIP_DIR}")
+
+	execute_process(
+	)
+endfunction()
+
+
+# Build HDF5 using CMake
+function(Set_Up_External_Project_HDF5)
+    if(TARGET zlib)
+ 		return()
+	endif()
+    
+    add_subdirectory("${EVOLVIX_SOURCE_ZLIB_DIR}" "${EVOLVIX_BUILD_ZLIB_DIR}")
+
+	execute_process(
+	)
+endfunction()
+
 
