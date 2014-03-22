@@ -104,14 +104,16 @@ set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
 # HDF5
 set(EVOLVIX_SOURCE_HDF5_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/hdf5/hdf5-1.8.12)
 set(EVOLVIX_BUILD_HDF5_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/hdf5)
+set(Evolvix_Build_HDF5_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_hdf5.cmake.in)
+set(Evolvix_Build_HDF5_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_hdf5.cmake)
 
 # Szip
 set(EVOLVIX_SOURCE_SZIP_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/szip/szip_2_1)
 set(EVOLVIX_BUILD_SZIP_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/szip)
 
 # zlib
-set(EVOLVIX_SOURCE_HDF5_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/zlib/zlib_1_2_8)
-set(EVOLVIX_BUILD_HDF5_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
+set(EVOLVIX_SOURCE_ZLIB_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/zlib/zlib_1_2_8)
+set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
 
@@ -122,7 +124,9 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_IDAS()
-#    Set_Up_External_Project_HDF5()
+    Set_Up_External_Project_HDF5()
+#    Set_Up_External_Project_szip()
+#    Set_Up_External_Project_zlib()
 endfunction()
 
 
@@ -351,56 +355,113 @@ function(Set_Up_External_Project_HDF5)
     if(TARGET hdf5)
  		return()
 	endif()
+	
+    if(NOT TARGET szip)
+        Set_Up_External_Project_szip()
+    endif()
 
-# Some possible flags
+    if(NOT TARGET zlib)
+        Set_Up_External_Project_zlib()
+    endif()
 
-    ### If installing szip and zlib from compressed sources
-    # set(HDF5_ALLOW_EXTERNAL_SUPPORT   "TGZ")
-    # set(ZLIB_TGZ_NAME                 "zlib_src.ext")
-    # set(SZIP_TGZ_NAME                 "szip_src.ext")
-    # set(TGZPATH                       "some_location")
+    set(HDF5_Lib_Prefix ${CMAKE_STATIC_LIBRARY_PREFIX}hdf5)
+
+	set(HDF5_LIB_NAME           ${HDF5_Lib_Prefix}${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_CPP_LIB_NAME       ${HDF5_Lib_Prefix}_cpp${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_HL_LIB_NAME        ${HDF5_Lib_Prefix}_hl${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_HL_CPP_LIB_NAME    ${HDF5_Lib_Prefix}_hl_cpp${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_TOOLS_LIB_NAME     ${HDF5_Lib_Prefix}_tools${CMAKE_STATIC_LIBRARY_SUFFIX})
+	
+	set(HDF5_LIB_NAMES ${HDF5_LIB_NAME} ${HDF5_CPP_LIB_NAME} ${HDF5_HL_LIB_NAME} ${HDF5_HL_CPP_LIB_NAME} ${HDF5_TOOLS_LIB_NAME})
+
+	set(HDF5_D_LIB              ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_LIB_NAME}            CACHE INTERNAL "")
+	set(HDF5_LIB                ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_LIB_NAME}              CACHE INTERNAL "")
+
+	set(HDF5_CPP_D_LIB          ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_CPP_LIB_NAME}        CACHE INTERNAL "")
+	set(HDF5_CPP_LIB            ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_CPP_LIB_NAME}          CACHE INTERNAL "")
+
+	set(HDF5_HL_D_LIB           ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_LIB_NAME}         CACHE INTERNAL "")
+	set(HDF5_HL_LIB             ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_LIB_NAME}           CACHE INTERNAL "")
+
+	set(HDF5_HL_CPP_D_LIB       ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_CPP_LIB_NAME}     CACHE INTERNAL "")
+	set(HDF5_HL_CPP_LIB         ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_CPP_LIB_NAME}       CACHE INTERNAL "")
+
+	set(HDF5_TOOLS_D_LIB        ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_TOOLS_LIB_NAME}      CACHE INTERNAL "")
+	set(HDF5_TOOLS_LIB          ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_TOOLS_LIB_NAME}        CACHE INTERNAL "")
+
+    get_property(SZIP_D_LIB     TARGET szip PROPERTY LOCATION_DEBUG)
+    get_property(SZIP_LIB       TARGET szip PROPERTY LOCATION_RELEASE)
     
-    ### For building with Xcode
-    # set(ENV{CC}           clang)
-    # set(ENV{CXX}          clang++)
-    # set(BUILD_SHARED_LIBS OFF)
- 
-    ### If szip and zlib are already built
-    # set(SZIP_INCLUDE_DIR      <path to szip includes directory>)
-    # set(SZIP_LIBRARY          <path to szip/library file>)
-    # set(ZLIB_INCLUDE_DIR      <path to zlib includes directory>)
-    # set(ZLIB_LIBRARY:FILEPATH <path to zlib/library file>)
+    get_property(ZLIB_D_LIB     TARGET zlib PROPERTY LOCATION_DEBUG)
+    get_property(ZLIB_LIB       TARGET zlib PROPERTY LOCATION_RELEASE)
+
+    configure_file(
+        ${Evolvix_Build_HDF5_In_Script}
+        ${Evolvix_Build_HDF5_Out_Script}
+        @ONLY
+    )
+     
+    add_custom_target(hdf5
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_HDF5_Out_Script}"
+    )
     
-    set(HDF5_BUILD_CPP_LIB ON)
-
-    add_subdirectory("${EVOLVIX_SOURCE_HDF5_DIR}" "${EVOLVIX_BUILD_HDF5_DIR}")
-
+    add_dependencies(hdf5 szip zlib)
+    
 endfunction()
 
 
 # Build szip using CMake
-function(Set_Up_External_Project_Szip)
+function(Set_Up_External_Project_szip)
     if(TARGET szip)
  		return()
 	endif()
     
+    set(SZIP_EXTERNALLY_CONFIGURED 1)
+    
     add_subdirectory("${EVOLVIX_SOURCE_SZIP_DIR}" "${EVOLVIX_BUILD_SZIP_DIR}")
 
-	execute_process(
-	)
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+        )
+    endif()
+
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip/szlib.h")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/szlib.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/szip_adpt.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/ricehdf.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/rice.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+        )
+    endif()
+    
 endfunction()
 
 
-# Build HDF5 using CMake
-function(Set_Up_External_Project_HDF5)
+# Build zlib using CMake
+function(Set_Up_External_Project_zlib)
+
     if(TARGET zlib)
  		return()
 	endif()
-    
+        
+    set(ZLIB_EXTERNALLY_CONFIGURED 1)
+
     add_subdirectory("${EVOLVIX_SOURCE_ZLIB_DIR}" "${EVOLVIX_BUILD_ZLIB_DIR}")
 
-	execute_process(
-	)
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib"
+        )
+    endif()
+    
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib/zlib.h")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_ZLIB_DIR}/zlib.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib"
+        )
+    endif()
+
 endfunction()
+
 
 

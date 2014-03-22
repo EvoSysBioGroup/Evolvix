@@ -209,26 +209,6 @@ INCLUDE_DIRECTORIES (${SZIP_BINARY_DIR} ${SZIP_SOURCE_DIR}/src)
 ADD_SUBDIRECTORY (${SZIP_SOURCE_DIR}/src ${PROJECT_BINARY_DIR}/src)
 
 #-----------------------------------------------------------------------------
-# Dashboard and Testing Settings
-#-----------------------------------------------------------------------------
-OPTION (BUILD_TESTING "Build SZIP Unit Testing" OFF)
-IF (BUILD_TESTING)
-  SET (DART_TESTING_TIMEOUT 1200 CACHE INTEGER
-       "Timeout in seconds for each test (default 1200=20minutes)")
-  ENABLE_TESTING ()
-  INCLUDE (CTest)
-  ADD_SUBDIRECTORY (${SZIP_SOURCE_DIR}/test ${PROJECT_BINARY_DIR}/test)
-
-#-----------------------------------------------------------------------------
-# Option to build examples
-#-----------------------------------------------------------------------------
-  OPTION (SZIP_BUILD_EXAMPLES  "Build SZIP Library Examples" OFF)
-  IF (SZIP_BUILD_EXAMPLES)
-    ADD_SUBDIRECTORY (${SZIP_SOURCE_DIR}/examples ${PROJECT_BINARY_DIR}/examples)
-  ENDIF (SZIP_BUILD_EXAMPLES)
-ENDIF (BUILD_TESTING)
-
-#-----------------------------------------------------------------------------
 # Generate the SZconfig.h file containing user settings needed by compilation
 #-----------------------------------------------------------------------------
 CONFIGURE_FILE (${HDF_RESOURCES_DIR}/SZconfig.h.in ${SZIP_BINARY_DIR}/SZconfig.h @ONLY)
