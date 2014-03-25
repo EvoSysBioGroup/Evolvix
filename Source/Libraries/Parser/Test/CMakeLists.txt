@@ -48,8 +48,6 @@ Set_Up_External_Project_boost()
 # Set the project name.
 project(Parser_Tests)
 
-include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
-
 file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 add_executable(Parser_Tests ${Parser_Test_CPP_Files})
 add_test(Parser_Tests Parser_Tests WORKING_DIRECTORY "${EVOLVIX_TEST_PARSER_DIR}/Test")

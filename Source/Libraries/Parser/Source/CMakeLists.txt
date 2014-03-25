@@ -43,34 +43,18 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_boost()
-Set_Up_External_Project_ANTLR()
 
 # Set the project name
 project(Evolvix_Parser_Lib)
-
-# ANTLR assumes the cpp and hpp files are in the same directory, so we need to include the header dir explicitly
-include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
-include_directories("${EVOLVIX_HEADER_PARSER_DIR}")
 
 # Put any headers here
 set(Evolvix_Parser_Header_Files
     "${EVOLVIX_HEADER_DIR}/Parser.hpp"
 )
 
-# Grab all the grammar files
-file(GLOB_RECURSE Evolvix_Language_Grammar_Files "${EVOLVIX_SOURCE_GRAMMAR_DIR}/*.g")
-
-# And any non-generated source files here
 set(Evolvix_Parser_Source_Files
     "${EVOLVIX_SOURCE_PARSER_DIR}/Parser.cpp"
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_File_Parsing.cpp"
 )
-
-# And any generated files here
-file(GLOB_RECURSE Evolvix_Generated_Parser_Headers      "${EVOLVIX_HEADER_PARSER_DIR}/*.hpp")
-file(GLOB_RECURSE Evolvix_Generated_Parser_Sources      "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.cpp")
-file(GLOB_RECURSE Evolvix_Generated_Grammar_Token_Files "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.tokens")
-
 
 # Loop through each example Quest file to move to the Parser build dir
 set(Evolvix_Parser_Example_Quest_Files)
@@ -94,23 +78,15 @@ endforeach()
 
 source_group(Quest_Examples\\Working FILES ${Evolvix_Parser_Example_Quest_Files})    
 source_group(Quest_Examples\\Source  FILES ${EVOLVIX_EXAMPLE_QUEST_FILES})
-source_group(Grammar_Files           FILES ${Evolvix_Language_Grammar_Files})
-source_group(Generated_Parser_Files  FILES ${Evolvix_Generated_Parser_Sources} ${Evolvix_Generated_Parser_Headers} ${Evolvix_Generated_Grammar_Token_Files} )
 
 #Construct the library
 add_library(Evolvix_Parser_Lib STATIC 
     ${Evolvix_Parser_Header_Files}
     ${Evolvix_Parser_Source_Files}
-    
-    ${Evolvix_Generated_Parser_Sources}
-    ${Evolvix_Generated_Parser_Headers}
-    ${Evolvix_Generated_Grammar_Token_Files}
-    
-    ${Evolvix_Language_Grammar_Files}
-    
+        
     ${Evolvix_Parser_Example_Quest_Files}
     ${EVOLVIX_EXAMPLE_QUEST_FILES}    
 )
 
-add_dependencies(Evolvix_Parser_Lib ANTLR Internal_Rep_Lib)
+add_dependencies(Evolvix_Parser_Lib Internal_Rep_Lib)
 

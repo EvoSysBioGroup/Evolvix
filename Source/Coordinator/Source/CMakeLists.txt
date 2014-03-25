@@ -46,13 +46,6 @@ Set_Up_External_Project_boost()
 
 project(Coordinator)
 
-#####
-#Include all the dependency packages
-include_directories(${EVOLVIX_HEADER_ANTLR_DIR})
-
-# include ANTLR output
-include_directories (${EVOLVIX_BUILD_PARSER_DIR}) 
-
 ## add headers below to make CMake add headers to projects.
 # define set of sources
 set(Evolvix_Coordinator_Sources
