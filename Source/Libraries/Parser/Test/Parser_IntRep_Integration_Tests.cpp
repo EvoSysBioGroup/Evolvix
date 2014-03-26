@@ -91,7 +91,7 @@ protected:
         
         E::Parser myParser;
         EPB::Quest* Internal_Rep_ptr =
-            myParser.Evolvix_File_Parsing_glob(Quest_Path_Stream.str().c_str());
+        myParser.Parse(new boost::filesystem::path(Quest_Path_Stream.str()));
         
         if (Internal_Rep_ptr == NULL){
             std::cerr

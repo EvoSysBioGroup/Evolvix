@@ -43,6 +43,7 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_boost()
+Set_Up_External_Project_LLVM()
 
 # Set the project name
 project(Evolvix_Parser_Lib)
@@ -79,6 +80,9 @@ endforeach()
 source_group(Quest_Examples\\Working FILES ${Evolvix_Parser_Example_Quest_Files})    
 source_group(Quest_Examples\\Source  FILES ${EVOLVIX_EXAMPLE_QUEST_FILES})
 
+# LLVM details
+add_definitions(${EVOLVIX_LLVM_COMPILE_FLAGS} ${EVOLVIX_LLVM_LINKER_FLAGS})
+
 #Construct the library
 add_library(Evolvix_Parser_Lib STATIC 
     ${Evolvix_Parser_Header_Files}
@@ -88,5 +92,12 @@ add_library(Evolvix_Parser_Lib STATIC
     ${EVOLVIX_EXAMPLE_QUEST_FILES}    
 )
 
-add_dependencies(Evolvix_Parser_Lib Internal_Rep_Lib)
+target_link_libraries(Evolvix_Parser_Lib
+    ${EVOLVIX_LLVM_D_LINK_LIBRARIES}
+    ${EVOLVIX_LLVM_LINK_LIBRARIES}
+    debug       ${NCURSES_D_LIB}
+    optimized   ${NCURSES_LIB}
+)
+
+add_dependencies(Evolvix_Parser_Lib Internal_Rep_Lib ncurses LLVM)
 

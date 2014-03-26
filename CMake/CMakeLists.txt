@@ -37,7 +37,6 @@ if(WIN32)
     set(CMAKE_CONFIGURATION_TYPES "Release;Debug" CACHE STRING "Get rid of the other build types so we don't need to deal with them." FORCE)
 endif()
 
-
 # Bring in all the global project variables
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
 # The full project root path will be handled in the following file.
@@ -95,14 +94,14 @@ add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGG
 add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	"${EVOLVIX_BUILD_WORKERS_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}"   	"${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
+#echo_targets(Coordinator;Evolvix_Parser_Lib)
 
 #######################
 ##
 #  Add additional targets
 ##
 
-Add_Evolvix_Clean_CMake_Target()
-Add_Evolvix_Clean_All_Target()
+# Add top level custom targets here
 
 
 #######################

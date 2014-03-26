@@ -43,6 +43,7 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_boost()
+Set_Up_External_Project_LLVM()
 
 project(Coordinator)
 
@@ -121,7 +122,7 @@ source_group(Quest_Examples\\Working FILES ${temp_quest_output_file})
 source_group(Scripts\\Source  FILES ${Evolvix_Coordinator_Source_Scripts})    
 source_group(Scripts\\Working FILES ${Evolvix_Coordinator_Build_Scripts})    
 
-
+add_definitions(${EVOLVIX_LLVM_COMPILE_FLAGS} ${EVOLVIX_LLVM_LINKER_FLAGS})
 
 # Construct executables
 add_executable(Coordinator
@@ -150,7 +151,6 @@ target_link_libraries (
 		optimized ${BOOST_SYSTEM_LIB}
 		optimized ${BOOST_LOG_LIB}
 )
-
 
 
 

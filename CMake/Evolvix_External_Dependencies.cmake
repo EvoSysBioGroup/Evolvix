@@ -49,7 +49,13 @@ include(ExternalProject)
 #
 #########
 
-set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_DIR}/Build_Scripts)
+set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_Scripts)
+
+# llvm
+set(EVOLVIX_SOURCE_LLVM_DIR             ${EVOLVIX_SOURCE_DEPS_DIR}/Free/llvm/llvm-3.4)
+set(EVOLVIX_BUILD_LLVM_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/llvm)
+set(Evolvix_Build_LLVM_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_LLVM.cmake.in)
+set(Evolvix_Build_LLVM_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_LLVM.cmake)
 
 # boost
 set(EVOLVIX_BOOST_MAJOR_VERSION "1")
@@ -71,6 +77,13 @@ set(EVOLVIX_BUILD_MUPARSER_SCRIPT       ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_mu
 set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/muparser)
 set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_muParser.cmake.in)
 set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
+
+# ncurses
+set(EVOLVIX_SOURCE_NCURSES_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ncurses/ncurses-5.9)
+set(EVOLVIX_BUILD_NCURSES_SCRIPT       ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
+set(EVOLVIX_BUILD_NCURSES_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/ncurses)
+set(Evolvix_Build_ncurses_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ncurses.cmake.in)
+set(Evolvix_Build_ncurses_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_ncurses.cmake)
 
 # Protocol Buffers
 set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
@@ -112,15 +125,92 @@ set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
 function(Build_All_Evolvix_External_Dependencies)
+    Set_Up_External_Project_LLVM()
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_IDAS()
-#    Set_Up_External_Project_HDF5()
-#    Set_Up_External_Project_szip()
-#    Set_Up_External_Project_zlib()
+    Set_Up_External_Project_HDF5()
+    Set_Up_External_Project_szip()
+    Set_Up_External_Project_zlib()
+    Set_Up_External_Project_ncurses()
 endfunction()
+
+
+
+# Build llvm using CMake
+function(Set_Up_External_Project_LLVM)
+
+    if(TARGET LLVM)
+ 		return()
+	endif()
+	
+    configure_file(
+        ${Evolvix_Build_LLVM_In_Script}
+        ${Evolvix_Build_LLVM_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(LLVM ALL
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR} -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}"
+    )
+    
+    # A bit of a hack, but we want LLVM to be built at cmake meta-build time
+    execute_process(
+        COMMAND ${CMAKE_COMMAND} -DLLVM_BUILD_ONLY_TARGETS:STRING=llvm-config -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}" 
+    )
+    
+	set(LLVM_CONFIG_TOOL "${EVOLVIX_BUILD_LLVM_DIR}/${CMAKE_BUILD_TYPE}/bin/llvm-config")
+	if(NOT EXISTS ${LLVM_CONFIG_TOOL})
+	    message(FATAL_ERROR "LLVM does not appear to have built.  Unable to find the config tool in CMake/Evolvix_External_Dependencies.cmake. Exiting.")
+	endif()
+
+	
+    # Use the LLVM configuration binary to get lib names
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --libs
+        OUTPUT_VARIABLE configured_llvm_libs
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+    string(REGEX REPLACE "-l" "" configured_llvm_libs ${configured_llvm_libs})
+    string(REGEX REPLACE " " ";" configured_llvm_libs ${configured_llvm_libs})
+    
+    set(EVOLVIX_LLVM_D_LINK_LIBRARIES)
+    set(EVOLVIX_LLVM_LINK_LIBRARIES)
+    set(EVOLVIX_LLVM_LIBRARIES)
+    foreach(llvm_lib ${configured_llvm_libs})
+        set(llvm_lib_name ${CMAKE_STATIC_LIBRARY_PREFIX}${llvm_lib}${CMAKE_STATIC_LIBRARY_SUFFIX})
+        list(APPEND EVOLVIX_LLVM_LIBRARIES                      ${llvm_lib_name})
+        list(APPEND EVOLVIX_LLVM_D_LINK_LIBRARIES   debug       "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${llvm_lib_name}")
+        list(APPEND EVOLVIX_LLVM_LINK_LIBRARIES     optimized   "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${llvm_lib_name}")
+    endforeach()
+    
+    # Use the LLVM configuration binary to get LLVM configuration details
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --cxxflags
+        OUTPUT_VARIABLE EVOLVIX_LLVM_COMPILE_FLAGS
+    )
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --ldflags
+        OUTPUT_VARIABLE EVOLVIX_LLVM_LINKER_FLAGS
+    )
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --cppflags
+        OUTPUT_VARIABLE EVOLVIX_LLVM_PREPROCESSOR_FLAGS
+    )
+
+    set(EVOLVIX_LLVM_COMPILE_FLAGS      "${EVOLVIX_LLVM_COMPILE_FLAGS}"         CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_LINKER_FLAGS       "${EVOLVIX_LLVM_LINKER_FLAGS}"          CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_PREPROCESSOR_FLAGS "${EVOLVIX_LLVM_PREPROCESSOR_FLAGS}"    CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_LIBRARIES          "${EVOLVIX_LLVM_LIBRARIES}"             CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_LINK_LIBRARIES     "${EVOLVIX_LLVM_LINK_LIBRARIES}"        CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_D_LINK_LIBRARIES   "${EVOLVIX_LLVM_D_LINK_LIBRARIES}"      CACHE INTERNAL "")
+    
+    Set_Up_External_Project_ncurses()
+
+endfunction()
+
 
 
 #
@@ -219,8 +309,8 @@ function(Set_Up_External_Project_gmock)
     add_subdirectory("${EVOLVIX_SOURCE_GMOCK_DIR}" "${EVOLVIX_BUILD_GMOCK_DIR}")
 
 	execute_process(
-		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_DIR}/include/gmock"
-		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/gtest"
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/gmock"
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/gtest"
 	)
 endfunction()
 
@@ -435,5 +525,27 @@ function(Set_Up_External_Project_zlib)
 
 endfunction()
 
+
+# Built using a script
+function(Set_Up_External_Project_ncurses)
+    if(TARGET ncurses)
+        return()
+    endif()  
+   
+    set(NCURSES_LIB_NAME  ${CMAKE_STATIC_LIBRARY_PREFIX}ncursesw${CMAKE_STATIC_LIBRARY_SUFFIX})
+
+    set(NCURSES_D_LIB      ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${NCURSES_LIB_NAME}  CACHE INTERNAL "")
+    set(NCURSES_LIB        ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${NCURSES_LIB_NAME}    CACHE INTERNAL "")
+
+    configure_file(
+        ${Evolvix_Build_ncurses_In_Script}
+        ${Evolvix_Build_ncurses_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(ncurses
+        COMMAND ${CMAKE_COMMAND} --trace -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_ncurses_Out_Script}"
+    )
+endfunction()
 
 
