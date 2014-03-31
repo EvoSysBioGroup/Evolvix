@@ -35,7 +35,7 @@
 
 include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
-set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/ncurses/ncurses.h")
+set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/ncursesw/ncurses.h")
 set(My_Build_Path "@EVOLVIX_BUILD_NCURSES_DIR@")
 
 set(My_Lib_Names  @NCURSES_LIB_NAME@)
