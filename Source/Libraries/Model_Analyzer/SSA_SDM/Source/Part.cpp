@@ -57,6 +57,8 @@ EMA::Part::Part(const E::Part_ID ID_vpar,
     Amount_At_Last_Propensity_Update = 0;
     Num_Skipped_Updates = 0;
     Num_Lazy_Updates = 0;
+    Num_Immediate_Updates = 0;
+    Num_Immediate_ExtraLoop_Updates = 0;
 }
 
 EMA::Part::~Part() {}
@@ -98,7 +100,7 @@ bool EMA::Part::Lazy_Update_Is_Enabled() const {
 bool EMA::Part::Must_Update_Propensities_Immediately() {
     if( Lazy_Update_Is_Enabled()   == false ) {
         // No Lazy updating => must update propensities immedately
-        ++Num_Skipped_Updates;
+        ++Num_Immediate_Updates;
         return true;
     
         // Hot Bugfix:
@@ -106,7 +108,7 @@ bool EMA::Part::Must_Update_Propensities_Immediately() {
         // as it triggered massive propensity updates in parts that should be lazy....
         // ... well maybe that was the cause. IÄm not sure this change has fixed it...
     }
-    if(fabs(1 - Amount_At_Last_Propensity_Update / Amount) > Lazy_Update_Tol) {
+    if(fabs(1.0 - Amount_At_Last_Propensity_Update / Amount) > Lazy_Update_Tol) {
         Amount_At_Last_Propensity_Update = Amount;
         ++Num_Lazy_Updates;
         return true;

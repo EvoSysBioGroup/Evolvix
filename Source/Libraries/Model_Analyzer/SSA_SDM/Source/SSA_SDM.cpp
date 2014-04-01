@@ -311,27 +311,36 @@ void EMA::SSA_SDM::Start(E::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
             break;
         }
     }
-                                    /*
-                                        std::stringstream Lazy_Stream;
-                                        std::stringstream Non_Lazy_Stream;
-                                        for(const auto& Part : Parts) {
-                                            if(Part.Lazy_Update_Is_Enabled()) {
-                                                Lazy_Stream << "ID: " << Part.Get_ID() << std::endl;
-                                                Lazy_Stream << "Number of Lazy updates: " << Part.Num_Lazy_Updates << std::endl;
-                                                Lazy_Stream << "Number of skipped updates: " << Part.Num_Skipped_Updates << std::endl << std::endl;
-                                            } else {
-                                                Non_Lazy_Stream << "ID: " << Part.Get_ID() << std::endl;
-                                                Non_Lazy_Stream << "Number of Lazy updates: " << Part.Num_Lazy_Updates << std::endl;
-                                                Non_Lazy_Stream << "Number of skipped updates: " << Part.Num_Skipped_Updates << std::endl << std::endl;
-                                            }
-                                        }
-                                        std::cout << "------- Non_Lazy_Parts -------" << std::endl << Non_Lazy_Stream.str()
-                                                  << std::endl;
-                                        
-                                        std::cout << "------- Lazy_Parts -------" << std::endl << Lazy_Stream.str()
-                                                  << std::endl;
-                                        std::cout << std::flush;
-                                     */
+ 
+            std::stringstream Lazy_Stream;
+            std::stringstream Non_Lazy_Stream;
+            for(const auto& Part : Parts) {
+                if(Part.Lazy_Update_Is_Enabled()) {
+                    Lazy_Stream << "ID: \t" << Part.Get_ID() <<  " \t " ;
+                    Lazy_Stream << "Update Count: \t Immediate: \t " << Part.Num_Immediate_Updates  ;
+                    Lazy_Stream << " \t Skipped: \t " << Part.Num_Skipped_Updates  ;
+                    Lazy_Stream << " \t Lazy: \t " << Part.Num_Lazy_Updates   << std::endl;
+
+                } else {
+
+                    Non_Lazy_Stream << "ID: \t" << Part.Get_ID() <<  " \t " ;
+                    Non_Lazy_Stream << "Update Count: \t Immediate: \t " << Part.Num_Immediate_Updates  ;
+                    Non_Lazy_Stream << " \t Skipped: \t " << Part.Num_Skipped_Updates  ;
+                    Non_Lazy_Stream << " \t Lazy: \t " << Part.Num_Lazy_Updates   << std::endl;
+               
+   /*               Non_Lazy_Stream << "Number of Immediate updates: " << Part.Num_Immediate_Updates << std::endl;
+                    Non_Lazy_Stream << "Number of Lazy updates: " << Part.Num_Lazy_Updates << std::endl;
+                    Non_Lazy_Stream << "Number of Skipped updates: " << Part.Num_Skipped_Updates << std::endl << std::endl;
+   */
+                }
+            }
+            std::cout << "------- Non_Lazy_Parts -------" << std::endl << Non_Lazy_Stream.str()
+                      << std::endl;
+            
+            std::cout << "------- Lazy_Parts -------" << std::endl << Lazy_Stream.str()
+                      << std::endl;
+            std::cout << std::flush;
+                              /*     Keep this block here for Debugging !!!     */
     
 }
 

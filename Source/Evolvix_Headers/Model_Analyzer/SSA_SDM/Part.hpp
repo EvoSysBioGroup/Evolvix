@@ -123,6 +123,12 @@ namespace Model_Analyzer {
         
         size_t Num_Lazy_Updates;
         
+        size_t Num_Immediate_ExtraLoop_Updates;
+
+        size_t Num_Immediate_Updates;
+
+        
+        
     private:
         double Amount; ///< The current amount of the Part
         
