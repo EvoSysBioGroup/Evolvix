@@ -108,6 +108,10 @@ set(EVOLVIX_HEADER_INTREP_DIR   ${EVOLVIX_HEADER_DIR}/Internal_Rep              
 set(EVOLVIX_SOURCE_INTREP_DIR   ${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep                        CACHE INTERNAL "")
 set(EVOLVIX_BUILD_INTREP_DIR    ${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep                         CACHE INTERNAL "")
 
+set(EVOLVIX_SOURCE_INTREPNEW_DIR    ${EVOLVIX_SOURCE_LIB_DIR}/Internal_Representation         CACHE INTERNAL "")
+set(EVOLVIX_BUILD_INTREPNEW_DIR     ${EVOLVIX_BUILD_LIB_DIR}/Internal_Representation          CACHE INTERNAL "")
+
+
 # Parser Library
 set(EVOLVIX_HEADER_PARSER_DIR   ${EVOLVIX_HEADER_DIR}/Parser                                  CACHE INTERNAL "")
 set(EVOLVIX_SOURCE_PARSER_DIR   ${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source                       CACHE INTERNAL "")

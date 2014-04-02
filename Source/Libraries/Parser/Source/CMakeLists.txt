@@ -93,11 +93,13 @@ add_library(Evolvix_Parser_Lib STATIC
 )
 
 target_link_libraries(Evolvix_Parser_Lib
+    Internal_Rep_Lib
+    evolvix_int_rep
     ${EVOLVIX_LLVM_D_LINK_LIBRARIES}
     ${EVOLVIX_LLVM_LINK_LIBRARIES}
     debug       ${NCURSES_D_LIB}
     optimized   ${NCURSES_LIB}
 )
 
-add_dependencies(Evolvix_Parser_Lib Internal_Rep_Lib ncurses LLVM)
+add_dependencies(Evolvix_Parser_Lib ncurses LLVM)
 

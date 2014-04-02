@@ -46,6 +46,7 @@
 #include <iostream>
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix_Headers/Internal_Representation.hpp"
 
 #include "boost/filesystem.hpp"
 namespace BFS = boost::filesystem;

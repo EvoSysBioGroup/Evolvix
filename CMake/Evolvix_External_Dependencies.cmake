@@ -475,7 +475,7 @@ function(Set_Up_External_Project_HDF5)
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_HDF5_Out_Script}"
     )
     
-    add_dependencies(hdf5 szip zlib)
+    target_link_libraries(hdf5 szip zlib)
     
 endfunction()
 
