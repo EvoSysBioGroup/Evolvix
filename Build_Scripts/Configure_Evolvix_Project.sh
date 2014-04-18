@@ -19,7 +19,7 @@ rm -f ./CMakeCache.txt
 if [[ $platform == "linux" ]]; then
 	cmake -G "CodeBlocks - Unix Makefiles" -D CMAKE_BUILD_TYPE=Debug ../CMake
 elif [[ $plaftorm == "mac" ]]; then
-	cmake -G "Xcode" ../Cmake
+	cmake -GXcode ../Cmake
 else
 	echo "ERROR: Should not reach this line." >&2
 fi

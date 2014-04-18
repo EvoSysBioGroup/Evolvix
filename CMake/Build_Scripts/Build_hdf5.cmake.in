@@ -33,27 +33,29 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
-set(Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/hdf5/hdf5.h)
+set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/hdf5/hdf5.h")
 set(My_Build_Path "@EVOLVIX_BUILD_HDF5_DIR@")
 
 set(My_Lib_Names  @HDF5_LIB_NAMES@)
 
-if("${BUILD_TYPE}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Debug)
+if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
+    set(BUILD_TYPE "${CFG_INTDIR}")
+endif()
+
+if("${BUILD_TYPE}" STREQUAL Debug)
     set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
     set(Debug_Flag -g)
-    set(BUILD_TYPE Debug)
     set(SZIP_PATH "@SZIP_D_LIB@")
     set(ZLIB_PATH "@ZLIB_D_LIB@")
-elseif("${BUILD_TYPE}" STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
+elseif("${BUILD_TYPE}" STREQUAL Release)
     set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
     set(Debug_Flag)
-    set(BUILD_TYPE Release)
     set(SZIP_PATH "@SZIP_LIB@")
     set(ZLIB_PATH "@ZLIB_LIB@")
 else()
-    message(FATAL_ERROR "Build type: ${BUILD_TYPE} and Config Intdir: ${CFG_INTDIR} are not recognized in script Cmake/Build_Scripts/Build_hdf5.cmake.in")
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} and CFG_INTDIR: ${CFG_INTDIR} are not recognized in script Cmake/Build_Scripts/Build_hdf5.cmake.in")
 endif()
 
 Find_Files(My_Lib_Names ${My_Lib_Path}  My_Libs_Found)
@@ -123,8 +125,7 @@ execute_process(
 # Perform meta-build
 execute_process(
     WORKING_DIRECTORY "${My_Build_Path}"
-    COMMAND ${CMAKE_COMMAND} --trace ${My_CMake_Cmd_String} "@EVOLVIX_SOURCE_HDF5_DIR@"
-    OUTPUT_FILE "${My_Build_Path}/meta_build_out.log"
+    COMMAND ${CMAKE_COMMAND} ${My_CMake_Cmd_String} "@EVOLVIX_SOURCE_HDF5_DIR@"
     ERROR_FILE "${My_Build_Path}/meta_build_err.log"
 )
 
@@ -132,7 +133,6 @@ execute_process(
 execute_process(
     WORKING_DIRECTORY "${My_Build_Path}"
     COMMAND ${CMAKE_COMMAND} --build . --config ${BUILD_TYPE} -- install
-    OUTPUT_FILE "${My_Build_Path}/build_and_install_out.log"
     ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
 )
 

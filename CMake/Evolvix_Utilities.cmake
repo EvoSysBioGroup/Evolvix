@@ -35,80 +35,6 @@
 
 
 
-#/////////////////////////////////////////////////////////////////////////////
-##
-#   Build Targets - Non-code related build targets
-##
-#/////////////////////////////////////////////////////////////////////////////
-
-macro(Add_Evolvix_Clean_CMake_Target)
-    if(NOT TARGET Evolvix_Clean_CMake)
-        add_custom_target(Evolvix_Clean_CMake
-            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/cmake_install.cmake"
-            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/CMakeCache.txt"
-            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/CTestTestfile.cmake"
-            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/DartConfiguration.tcl"
-            COMMAND ${CMAKE_COMMAND} -E remove -f        "${EVOLVIX_BUILD_ROOT_DIR}/Makefile"
-            COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}/CMakeFiles"
-            COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}/CMakeScripts"
-        )
-    endif()
-endmacro()
-
-macro(Add_Evolvix_Clean_All_Target)
-    if(NOT TARGET Evolvix_Clean_All)
-        add_custom_target(Evolvix_Clean_All
-            COMMAND ${CMAKE_COMMAND} -E remove_directory "${EVOLVIX_BUILD_ROOT_DIR}"
-        )
-    endif()
-endmacro()
-
-#/////////////////////////////////////////////////////////////////////////////
-
-
-#/////////////////////////////////////////////////////////////////////////////
-##
-#   Function to remove Evolvix related build files prior to meta-building the project
-#   
-#   Files and directories are added manually as necessary
-##
-#/////////////////////////////////////////////////////////////////////////////
-function(Clean_Evolvix_Build_Components)
-    message("Cleaning the Evolvix Build directory and CMake files")
-    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/cmake_install.cmake")
-    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/CTestTestfile.cmake")
-    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/DartConfiguration.tcl")
-    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/Makefile")
-
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DIR}")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/Testing")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/Evolvix.xcodeproj")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeFiles")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeScripts")
-
-    file(REMOVE "${EVOLVIX_BUILD_ROOT_DIR}/CMakeCache.txt")
-    
-    # We just blew out the cache, so we need to set our global variables again
-    include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
-    
-endfunction()
-#/////////////////////////////////////////////////////////////////////////////
-
-
-#/////////////////////////////////////////////////////////////////////////////
-##
-#   Function to delete all of the external dependency related build files
-#
-#   All of the external dependency build files should be in the Evolvix/Build/Dependencies folder
-##
-#/////////////////////////////////////////////////////////////////////////////
-function(Clean_Evolvix_Dependencies_Dir)
-    message("Cleaning the Evolvix Dependencies directory")
-    file(REMOVE_RECURSE "${EVOLVIX_BUILD_DEPS_DIR}")
-endfunction()
-#/////////////////////////////////////////////////////////////////////////////
-
 
 #/////////////////////////////////////////////////////////////////////////////
 ##
@@ -149,23 +75,26 @@ endfunction()
 #/////////////////////////////////////////////////////////////////////////////
 function(Process_Command_Line_Args)
 
+    # Sort out the build type. Limit the choices to Debug or Release until other types are implemented.
+    if(DEFINED CMAKE_BUILD_TYPE)
+        string(TOUPPER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_UPPERCASE)
+        if("${CMAKE_BUILD_TYPE_UPPERCASE}" STREQUAL "DEBUG")
+            set(CMAKE_BUILD_TYPE "Debug" CACHE STRING "Choose the build type: Debug, or Release")
+        elseif("${CMAKE_BUILD_TYPE_UPPERCASE}" STREQUAL "RELEASE")
+            set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the build type: Debug, or Release")
+        else()
+            set(CMAKE_BUILD_TYPE "Debug" CACHE STRING "Choose the build type: Debug, or Release")
+            message(WARNING "The value passed to CMAKE_BUILD_TYPE: ${CMAKE_BUILD_TYPE} was not recognized.  Debug used as default.")
+        endif()
+    else()
+       set(CMAKE_BUILD_TYPE Debug CACHE STRING "Choose the build type: Debug, or Release")
+    endif()
+
     # Set user configurable options from the command line or GUI
     option(WithDocs     "Produce generated Devloper Documents"                                              OFF)
     option(DocsOnly     "Only produce developer documentation, then exit"                                   OFF)
-    option(CleanEvolvix "Clean the Evolvix build directory before meta-building the project"                ON)
-    option(CleanDeps    "Clean the external dependencies build folder before meta-building the project"     OFF)
     option(NoTests      "Turn off the unit and integration tests targets"                                   OFF)
-    
-    # Handle cleaning requests here since it wipes out the cache files
-    # We need to do this so we can save variables again to the cache
-    if(CleanEvolvix AND NOT WIN32)
-        Clean_Evolvix_Build_Components()
-    endif()
-
-    if(CleanDeps)
-        Clean_Evolvix_Dependencies_Dir()
-    endif()
-    
+        
     # Translate the shorter command line args into more readable variable names and save to cache
     set(PRODUCE_EVOLVIX_DOCUMENTATION      ${WithDocs}     CACHE INTERNAL "")
     set(PRODUCE_ONLY_EVOLVIX_DOCUMENTATION ${DocsOnly}     CACHE INTERNAL "")
@@ -176,7 +105,6 @@ function(Process_Command_Line_Args)
         set(EVOLVIX_FIND_DOXYGEN TRUE CACHE INTERNAL "")
         set(EVOLVIX_FIND_PYTHON TRUE  CACHE INTERNAL "")        
     endif()
-    
 
 endfunction()
 #/////////////////////////////////////////////////////////////////////////////
@@ -279,5 +207,207 @@ macro(Process_Build_Independent_Command_Line_Args)
 
 endmacro()
 
+
+
+
+
+
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   The following set of functions prints most of the properties for a given target.
+#   It's useful for troubleshooting targets.
+#
+#   Usage: echo_targets( ${List_of_Targets_or_Single_Target_Name} )
+#
+#   Source: http://www.kitware.com/blog/home/post/390
+##
+#/////////////////////////////////////////////////////////////////////////////
+
+function(echo_target_property tgt prop)
+
+  # v for value, d for defined, s for set
+  get_property(v TARGET ${tgt} PROPERTY ${prop})
+  get_property(d TARGET ${tgt} PROPERTY ${prop} DEFINED)
+  get_property(s TARGET ${tgt} PROPERTY ${prop} SET)
+
+  # only produce output for values that are set
+
+  if(s)
+    message("tgt='${tgt}' prop='${prop}'")
+    message("  value='${v}'")
+    message("  defined='${d}'")
+    message("  set='${s}'")
+    message("")
+  endif()
+
+endfunction()
+
+ 
+
+function(echo_target tgt)
+
+  if(NOT TARGET ${tgt})
+    message("There is no target named '${tgt}'")
+    return()
+  endif()
+
+  set(props
+DEBUG_OUTPUT_NAME
+DEBUG_POSTFIX
+RELEASE_OUTPUT_NAME
+RELEASE_POSTFIX
+ARCHIVE_OUTPUT_DIRECTORY
+ARCHIVE_OUTPUT_DIRECTORY_DEBUG
+ARCHIVE_OUTPUT_DIRECTORY_RELEASE
+ARCHIVE_OUTPUT_NAME
+ARCHIVE_OUTPUT_NAME_DEBUG
+ARCHIVE_OUTPUT_NAME_RELEASE
+AUTOMOC
+AUTOMOC_MOC_OPTIONS
+BUILD_WITH_INSTALL_RPATH
+BUNDLE
+BUNDLE_EXTENSION
+COMPILE_DEFINITIONS
+COMPILE_DEFINITIONS_DEBUG
+COMPILE_DEFINITIONS_RELEASE
+COMPILE_FLAGS
+DEBUG_POSTFIX
+RELEASE_POSTFIX
+DEFINE_SYMBOL
+ENABLE_EXPORTS
+EXCLUDE_FROM_ALL
+EchoString
+FOLDER
+FRAMEWORK
+Fortran_FORMAT
+Fortran_MODULE_DIRECTORY
+GENERATOR_FILE_NAME
+GNUtoMS
+HAS_CXX
+IMPLICIT_DEPENDS_INCLUDE_TRANSFORM
+IMPORTED
+IMPORTED_CONFIGURATIONS
+IMPORTED_IMPLIB
+IMPORTED_IMPLIB_DEBUG
+IMPORTED_IMPLIB_RELEASE
+IMPORTED_LINK_DEPENDENT_LIBRARIES
+IMPORTED_LINK_DEPENDENT_LIBRARIES_DEBUG
+IMPORTED_LINK_DEPENDENT_LIBRARIES_RELEASE
+IMPORTED_LINK_INTERFACE_LANGUAGES
+IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG
+IMPORTED_LINK_INTERFACE_LANGUAGES_RELEASE
+IMPORTED_LINK_INTERFACE_LIBRARIES
+IMPORTED_LINK_INTERFACE_LIBRARIES_DEBUG
+IMPORTED_LINK_INTERFACE_LIBRARIES_RELEASE
+IMPORTED_LINK_INTERFACE_MULTIPLICITY
+IMPORTED_LINK_INTERFACE_MULTIPLICITY_DEBUG
+IMPORTED_LINK_INTERFACE_MULTIPLICITY_RELEASE
+IMPORTED_LOCATION
+IMPORTED_LOCATION_DEBUG
+IMPORTED_LOCATION_RELEASE
+IMPORTED_NO_SONAME
+IMPORTED_NO_SONAME_DEBUG
+IMPORTED_NO_SONAME_RELEASE
+IMPORTED_SONAME
+IMPORTED_SONAME_DEBUG
+IMPORTED_SONAME_RELEASE
+IMPORT_PREFIX
+IMPORT_SUFFIX
+INCLUDE_DIRECTORIES
+INSTALL_NAME_DIR
+INSTALL_RPATH
+INSTALL_RPATH_USE_LINK_PATH
+INTERPROCEDURAL_OPTIMIZATION
+INTERPROCEDURAL_OPTIMIZATION_DEBUG
+INTERPROCEDURAL_OPTIMIZATION_RELEASE
+LABELS
+LIBRARY_OUTPUT_DIRECTORY
+LIBRARY_OUTPUT_DIRECTORY_DEBUG
+LIBRARY_OUTPUT_DIRECTORY_RELEASE
+LIBRARY_OUTPUT_NAME
+LIBRARY_OUTPUT_NAME_DEBUG
+LIBRARY_OUTPUT_NAME_RELEASE
+LINKER_LANGUAGE
+LINK_DEPENDS
+LINK_FLAGS
+LINK_FLAGS_DEBUG
+LINK_FLAGS_RELEASE
+LINK_INTERFACE_LIBRARIES
+LINK_INTERFACE_LIBRARIES_DEBUG
+LINK_INTERFACE_LIBRARIES_RELEASE
+LINK_INTERFACE_MULTIPLICITY
+LINK_INTERFACE_MULTIPLICITY_DEBUG
+LINK_INTERFACE_MULTIPLICITY_RELEASE
+LINK_SEARCH_END_STATIC
+LINK_SEARCH_START_STATIC
+LOCATION
+LOCATION_DEBUG
+LOCATION_RELEASE
+MACOSX_BUNDLE
+MACOSX_BUNDLE_INFO_PLIST
+MACOSX_FRAMEWORK_INFO_PLIST
+MAP_IMPORTED_CONFIG_DEBUG
+MAP_IMPORTED_CONFIG_RELEASE
+OSX_ARCHITECTURES
+OSX_ARCHITECTURES_DEBUG
+OSX_ARCHITECTURES_RELEASE
+OUTPUT_NAME
+OUTPUT_NAME_DEBUG
+OUTPUT_NAME_RELEASE
+POST_INSTALL_SCRIPT
+PREFIX
+PRE_INSTALL_SCRIPT
+PRIVATE_HEADER
+PROJECT_LABEL
+PUBLIC_HEADER
+RESOURCE
+RULE_LAUNCH_COMPILE
+RULE_LAUNCH_CUSTOM
+RULE_LAUNCH_LINK
+RUNTIME_OUTPUT_DIRECTORY
+RUNTIME_OUTPUT_DIRECTORY_DEBUG
+RUNTIME_OUTPUT_DIRECTORY_RELEASE
+RUNTIME_OUTPUT_NAME
+RUNTIME_OUTPUT_NAME_DEBUG
+RUNTIME_OUTPUT_NAME_RELEASE
+SKIP_BUILD_RPATH
+SOURCES
+SOVERSION
+STATIC_LIBRARY_FLAGS
+STATIC_LIBRARY_FLAGS_DEBUG
+STATIC_LIBRARY_FLAGS_RELEASE
+SUFFIX
+TYPE
+VERSION
+VS_DOTNET_REFERENCES
+VS_GLOBAL_WHATEVER
+VS_GLOBAL_KEYWORD
+VS_GLOBAL_PROJECT_TYPES
+VS_KEYWORD
+VS_SCC_AUXPATH
+VS_SCC_LOCALPATH
+VS_SCC_PROJECTNAME
+VS_SCC_PROVIDER
+VS_WINRT_EXTENSIONS
+VS_WINRT_REFERENCES
+WIN32_EXECUTABLE
+XCODE_ATTRIBUTE_WHATEVER
+)
+
+  message("======================== ${tgt} ========================")
+  foreach(p ${props})
+    echo_target_property("${t}" "${p}")
+  endforeach()
+  message("")
+endfunction()
+
+
+function(echo_targets)
+  set(tgts ${ARGV})
+  foreach(t ${tgts})
+    echo_target("${t}")
+  endforeach()
+endfunction()
 
 

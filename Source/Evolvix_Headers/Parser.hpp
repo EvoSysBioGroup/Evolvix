@@ -43,6 +43,11 @@
 #define Parser_hpp
 
 #include <string>
+#include <iostream>
+
+#include    "boost/filesystem.hpp"
+namespace BFS = boost::filesystem;
+
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
@@ -164,7 +169,28 @@ namespace Evolvix {
             ///
             EPB::Quest* Create_Predator_Prey_Internal_Rep();
 
-            
+
+        
+        
+        
+        
+            ////////////////////////////////////////////////////////////////////////////////
+            ///  @brief     Parse the stream using the given lens
+            ///
+            EPB::Quest* Parse(const std::istream*, const std::istream*);
+        
+        
+            ////////////////////////////////////////////////////////////////////////////////
+            ///  @brief     Parse the file at the given boost path
+            ///  @details   This should not be used.  It is a demo.  Use the stream based parse method instead.
+            ///
+            EPB::Quest* Parse(const BFS::path*);
+
+            ////////////////////////////////////////////////////////////////////////////////
+            ///  @brief     A demo of the LLVM code
+            ///
+            EPB::Quest* LLVM_Demo(std::istream* Quest_Stream);
+
         private:
             EIR::Interface_Input Interface_In;
 

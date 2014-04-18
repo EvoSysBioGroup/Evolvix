@@ -55,7 +55,7 @@
 //  +   Test file existence/access
 //  +   Create quest message object
 //  /   Determine if the file is a pb message stored to disk or ascii text Quest file
-//  +   Parse the file by calling the Evolvix_Parser library that uses ANTLR
+//  +   Parse the file by calling the Evolvix_Parser library
 //  +   After parsing everything should be stored in the internal representation.
 
 // Coordinator
@@ -177,6 +177,14 @@ int main(int argc, char* argv[]) {
 
     // Parses the actual file input
 	EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.string().c_str());
+
+
+    /*
+    // CODE TO USE THE LLVM DEMO
+    EPB::Quest* Internal_Rep_ptr_demo = myParser.Parse(&Quest_File_Path);
+    delete Internal_Rep_ptr_demo;
+    */
+
 
     if (Internal_Rep_ptr == NULL){
         std::cerr << "Unhandled error in parser.  NULL was returned from processing: " << Quest_File_Path.string() << std::endl;

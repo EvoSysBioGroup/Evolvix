@@ -64,12 +64,13 @@ get_filename_component( EVOLVIX_ROOT_DIR   ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE
 set(EVOLVIX_ROOT_DIR            ${EVOLVIX_ROOT_DIR}                     CACHE INTERNAL "")
 
 # Tell CMake where to find the CMake files like the find modules
-set(CMAKE_MODULE_PATH           ${EVOLVIX_ROOT_DIR}/CMake               CACHE INTERNAL "")
+set(EVOLVIX_CMAKE_MODULE_PATH   ${EVOLVIX_ROOT_DIR}/CMake               CACHE INTERNAL "")
+set(CMAKE_MODULE_PATH           ${EVOLVIX_CMAKE_MODULE_PATH}            CACHE INTERNAL "")
 
 # Set project header dir paths
 set(EVOLVIX_HEADER_DIR          ${EVOLVIX_ROOT_DIR}/Source/Evolvix_Headers  CACHE INTERNAL "")
 
-# Set project wide source Paths
+# Set project-wide source Paths
 set(EVOLVIX_SOURCE_EXAMPLES_DIR ${EVOLVIX_ROOT_DIR}/Examples            CACHE INTERNAL "")
 set(EVOLVIX_SOURCE_DIR          ${EVOLVIX_ROOT_DIR}/Source              CACHE INTERNAL "")
 set(EVOLVIX_SOURCE_LIB_DIR      ${EVOLVIX_SOURCE_DIR}/Libraries         CACHE INTERNAL "")
@@ -90,6 +91,9 @@ set(EVOLVIX_BUILD_DEPS_BUILD_DIR ${EVOLVIX_BUILD_DEPS_DIR}/Build        CACHE IN
 set(EVOLVIX_BUILD_DOCUMENTATION_DIR  ${EVOLVIX_BUILD_DIR}/Documentation             CACHE INTERNAL "")
 set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR ${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Developer   CACHE INTERNAL "")
 
+# Install details
+set(EVOLVIX_INSTALL_PREFIX      "${EVOLVIX_BUILD_DEPS_DIR}"             CACHE INTERNAL "")
+set(CMAKE_INSTALL_PREFIX        "${EVOLVIX_INSTALL_PREFIX}"             CACHE INTERNAL "")
 
 
 #########
@@ -111,7 +115,6 @@ set(EVOLVIX_TEST_PARSER_DIR     ${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test           
 set(EVOLVIX_SOURCE_GRAMMAR_DIR  ${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Grammar_Files            CACHE INTERNAL "")
 set(EVOLVIX_BUILD_PARSER_DIR    ${EVOLVIX_BUILD_LIB_DIR}/Parser                               CACHE INTERNAL "")
 
-    
 # Worker
 set(EVOLVIX_SOURCE_WORKERS_DIR  ${EVOLVIX_SOURCE_DIR}/Workers                                 CACHE INTERNAL "")
 set(EVOLVIX_BUILD_WORKERS_DIR   ${EVOLVIX_BUILD_DIR}/Workers                                  CACHE INTERNAL "")

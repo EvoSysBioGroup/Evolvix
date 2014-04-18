@@ -42,10 +42,10 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_boost()
+Set_Up_External_Project_hdf5()
 
 # Set the project name
-PROJECT(Internal_Representation)
+PROJECT(Internal_Rep)
 
 add_subdirectory("${EVOLVIX_SOURCE_QUEST_LIB_DIR}" "${EVOLVIX_BUILD_QUEST_DIR}")
 
@@ -59,7 +59,14 @@ add_library(Internal_Rep_Lib STATIC
 
 target_link_libraries(Internal_Rep_Lib
     Evolvix_Quest_Lib
+    zlib
+    szip
+    debug ${HDF5_D_LIB}
+    debug ${HDF5_HL_D_LIB}
+    debug ${HDF5_TOOLS_D_LIB}
+    optimized ${HDF5_LIB}
+    optimized ${HDF5_HL_LIB}
+    optimized ${HDF5_TOOLS_LIB}
 )
 
-add_dependencies(Internal_Rep_Lib boost)
-
+add_dependencies(Internal_Rep_Lib hdf5)

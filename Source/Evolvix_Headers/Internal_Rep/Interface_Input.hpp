@@ -42,6 +42,10 @@
 #ifndef Interface_Tests_Interface_Input_hpp
 #define Interface_Tests_Interface_Input_hpp
 
+extern "C" {
+#include "hdf5/hdf5.h"
+}
+
 #include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
@@ -200,6 +204,11 @@ namespace Internal_Rep {
             return Internal_Rep_ptr; 
         }
 
+        
+        // HDF5 Demo stuff
+        void HDF5_Read_Demo();
+        void HDF5_Write_Demo();
+        
     
     private:
         Protobuf::Quest*  Internal_Rep_ptr;  // not const to allow setting this later, as e.g. needed for testing...
