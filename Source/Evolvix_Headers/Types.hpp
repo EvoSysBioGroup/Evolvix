@@ -68,7 +68,11 @@
 #ifndef _Evolvix_Types_hpp
 #define _Evolvix_Types_hpp
 
-#include "boost/cstdint.hpp"
+// #include <boost/cstdint.hpp>
+// error: #include "boost/cstdint.hpp"
+// Std cstint may be enough: http://stackoverflow.com/questions/2709083/boosts-cstdint-usage
+
+
 #include <cstdint>
 #include <climits>
 ///< @todo Either remove this after upgrading boost or make this portable as described above
@@ -80,43 +84,50 @@ namespace Evolvix
     
     ////////////////////////////////////////////////
     //
-    // Evolvix Category Types
+    // Evolvix Basic Types
+    //
+    // Tried to commit to 64 bits, but that did not work as some code assumed size_t...
+    //
+    // TODO : Review all these basic types to make sure they are used consistently. Clean up this file to new ID System.
+    //        Need to remove the old Categories from here.
     //
     ////////////////////////////////////////////////
     
-    // Item_ID - size_t, uint64_t, or uint_fast32_t?  I'm going to use size_t for now, since it's really an index.
+    // Item_ID - size_t, uint64_t, or uint_fast32_t?
+    // uint_fast64_t  is the preferred choice for what goes into HDF5 long-term.
+    // TODO => need to review this when HDF5 infrastructure is there.  until then : use size_t
     
     ///  @brief     The generic ID type that is used with Evolvix Categories
     ///  @details   Evolvix Categories are fundamental enough to Evolvix that we are going to use special types to represent them.
     ///             This allows us to overload functions.  Item_ID should probably not be used.  Instead, use the specific Category_ID types that follow.
-    typedef std::size_t Item_ID;
+    typedef std::uintptr_t  Item_ID;   // was std::size_t
     ///  @brief     The maximum size that the Item_ID type can possibly be
-    const   std::size_t Item_ID_Max_Size = SIZE_MAX;
+    const   std::uintptr_t Item_ID_Max_Size = 2^64 ; // SIZE_MAX;
     
     // The actual implementation of the Item_ID for each Category.
     typedef Item_ID Action_ID;                               ///< ID for Action items
-    const   std::size_t Action_ID_Max_Size = SIZE_MAX;      ///< Maximum possible size for Action_ID
+    const   std::uintptr_t Action_ID_Max_Size =  2^64 ; // SIZE _MAX;      ///< Maximum possible size for Action_ID
 
     typedef Item_ID Part_ID;                                 ///< ID for Part items
-    const   std::size_t Part_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Part_ID
+    const   std::uintptr_t Part_ID_Max_Size =  2^64 ; // SIZE_MAX;        ///< Maximum possible size for Part_ID
 
     typedef Item_ID Model_ID;                                ///< ID for Model items
-    const   std::size_t Model_ID_Max_Size = SIZE_MAX;       ///< Maximum possible size for Model_ID
+    const   std::uintptr_t Model_ID_Max_Size =  2^64 ; // SIZE_MAX;       ///< Maximum possible size for Model_ID
 
     typedef Item_ID Query_ID;                                ///< ID for Query items
-    const   std::size_t Query_ID_Max_Size = SIZE_MAX;       ///< Maximum possible size for Query_ID
+    const   std::uintptr_t Query_ID_Max_Size =  2^64 ; // SIZE_MAX;       ///< Maximum possible size for Query_ID
 
     typedef Item_ID Task_ID;                                 ///< ID for Task items
-    const   std::size_t Task_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Task_ID
+    const   std::uintptr_t Task_ID_Max_Size =  2^64 ; // SIZE_MAX;        ///< Maximum possible size for Task_ID
 
     typedef Item_ID Rule_ID;                                 ///< ID for Rule items
-    const   std::size_t Rule_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Rule_ID
+    const   std::uintptr_t Rule_ID_Max_Size =  2^64 ; // SIZE_MAX;        ///< Maximum possible size for Rule_ID
     
     typedef Item_ID TimeSeries_ID;                           ///< ID for TimeSeries items
-    const   std::size_t TimeSeries_ID_Max_Size = SIZE_MAX;  ///< Maximum possible size for TimeSeries_ID
+    const   std::uintptr_t TimeSeries_ID_Max_Size =  2^64 ; // SIZE_MAX;  ///< Maximum possible size for TimeSeries_ID
     
     typedef Item_ID Simulation_ID;                           ///< ID for Simulation items
-    const   std::size_t Simulation_ID_Max_Size = SIZE_MAX;  ///< Maximum possible size for Simulation_ID
+    const   std::uintptr_t Simulation_ID_Max_Size =  2^64 ; // SIZE_MAX;  ///< Maximum possible size for Simulation_ID
     
     
     //  These might also be useful, depending on implementation.  Uncomment as necessary.
@@ -135,36 +146,40 @@ namespace Evolvix
     // <cstdint> type redefinitions using boost/cstdint.hpp for cross-platform compatibility
     //
     // See http://www.cplusplus.com/reference/cstdint/ for details
+    // Standard cstint may be enough: http://stackoverflow.com/questions/2709083/boosts-cstdint-usage
     //
     ////////////////////////////////////////////////
     
-    typedef boost::int8_t         int8;
-    typedef boost::int16_t        int16;
-    typedef boost::int32_t        int32;            ///< Protocol Buffer compatible
-    typedef boost::int64_t        int64;            ///< Protocol Buffer compatible
-    typedef boost::int_fast8_t    int_fast8;
-    typedef boost::int_fast16_t   int_fast16;
-    typedef boost::int_fast32_t   int_fast32;
-    typedef boost::int_fast64_t   int_fast64;
-    typedef boost::int_least8_t   int_least8;
-    typedef boost::int_least16_t  int_least16;
-    typedef boost::int_least32_t  int_least32;
-    typedef boost::int_least64_t  int_least64;
-    typedef boost::intmax_t       intmax;
+    // removed boost:: from all these (e.g. was: typedef boost::int8_t int8;
 
-    typedef boost::uint8_t        uint8;
-    typedef boost::uint16_t       uint16;
-    typedef boost::uint32_t       uint32;           ///< Protocol Buffer compatible
-    typedef boost::uint64_t       uint64;           ///< Protocol Buffer Compatible
-    typedef boost::uint_fast8_t   uint_fast8;
-    typedef boost::uint_fast16_t  uint_fast16;
-    typedef boost::uint_fast32_t  uint_fast32;
-    typedef boost::uint_fast64_t  uint_fast64;
-    typedef boost::uint_least8_t  uint_least8;
-    typedef boost::uint_least16_t uint_least16;
-    typedef boost::uint_least32_t uint_least32;
-    typedef boost::uint_least64_t uint_least64;
-    typedef boost::uintmax_t      uintmax;
+    
+    typedef std::int8_t         int8;
+    typedef std::int16_t        int16;
+    typedef std::int32_t        int32;            ///< Protocol Buffer compatible
+    typedef std::int64_t        int64;            ///< Protocol Buffer compatible
+    typedef std::int_fast8_t    int_fast8;
+    typedef std::int_fast16_t   int_fast16;
+    typedef std::int_fast32_t   int_fast32;
+    typedef std::int_fast64_t   int_fast64;
+    typedef std::int_least8_t   int_least8;
+    typedef std::int_least16_t  int_least16;
+    typedef std::int_least32_t  int_least32;
+    typedef std::int_least64_t  int_least64;
+    typedef std::intmax_t       intmax;
+
+    typedef std::uint8_t        uint8;
+    typedef std::uint16_t       uint16;
+    typedef std::uint32_t       uint32;           ///< Protocol Buffer compatible
+    typedef std::uint64_t       uint64;           ///< Protocol Buffer Compatible
+    typedef std::uint_fast8_t   uint_fast8;
+    typedef std::uint_fast16_t  uint_fast16;
+    typedef std::uint_fast32_t  uint_fast32;
+    typedef std::uint_fast64_t  uint_fast64;
+    typedef std::uint_least8_t  uint_least8;
+    typedef std::uint_least16_t uint_least16;
+    typedef std::uint_least32_t uint_least32;
+    typedef std::uint_least64_t uint_least64;
+    typedef std::uintmax_t      uintmax;
 
     
     
