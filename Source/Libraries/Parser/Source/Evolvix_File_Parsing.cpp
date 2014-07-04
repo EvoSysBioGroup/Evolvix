@@ -255,7 +255,8 @@ EPB::Quest* Evolvix::Parser::LLVM_Demo(std::istream* Quest_Stream)
         exit(-1);
     }
     
-    std::cout << "IT WORKS!!!!!" << std::endl << std::endl << Quest_Stream->rdbuf() << std::endl << std::endl << "And now it's done..." << std::endl << std::endl;
+    // std::cout << "IT WORKS!!!!!" << std::endl << std::endl << Quest_Stream->rdbuf() << std::endl << std::endl << "And now it's done..." << std::endl << std::endl;
+    std::cout << "LLVM Demo start... Create Function + add something!" << std::endl << std::endl ;
     
     llvm::InitializeNativeTarget();
     

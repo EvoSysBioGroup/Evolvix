@@ -99,6 +99,11 @@ namespace BFS = boost::filesystem;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
 
+// forward declaration for HDF5 test:
+uint64_t	Create_CompactTypeID(void) ;
+
+
+
 void Print_Usage(char*);
 
 void Print_Usage(char* Executable_Name){
@@ -178,12 +183,7 @@ int main(int argc, char* argv[]) {
     // Parses the actual file input
 	EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(Quest_File_Path.string().c_str());
 
-
-    /*
-    // CODE TO USE THE LLVM DEMO
-    EPB::Quest* Internal_Rep_ptr_demo = myParser.Parse(&Quest_File_Path);
-    delete Internal_Rep_ptr_demo;
-    */
+    
 
 
     if (Internal_Rep_ptr == NULL){
@@ -194,8 +194,53 @@ int main(int argc, char* argv[]) {
 
 
 ////
-//   Here is where transformers will go
+//   Here is where transformers will go    ===> for now do LLVM + HDF5 tests.
 ////
+
+
+
+
+bool TestHDF5_ModeOn = true; 
+
+////////////////////////////////////////////////////////////////////////////
+// CODE TO USE THE LLVM DEMO
+
+if (TestHDF5_ModeOn == true){  
+	std::cout << "Starting  LLVM  Tests  "  << std::endl;
+	
+	
+		
+	EPB::Quest* Internal_Rep_ptr_demo = myParser.Parse(&Quest_File_Path);
+	delete Internal_Rep_ptr_demo;
+
+	
+}	
+	
+	
+if (TestHDF5_ModeOn == true){  
+	std::cout << std::endl<< std::endl<< "Starting HDF5 Tests  "  << std::endl;
+	
+
+	
+	
+	std::cout << std::endl<< " HDF5 returned :  "  << Create_CompactTypeID()  << std::endl;
+
+	 
+	
+	
+	
+	
+	
+	
+	
+		
+	return -1;
+}
+
+
+
+
+
 
 
 
@@ -312,3 +357,261 @@ int main(int argc, char* argv[]) {
   return 0;
 }
 
+
+////////////////////////////////////////////////////////////////////////////////
+//
+//	HDF5 docu intro example 4
+//
+/// This example shows how to create a compound datatype,
+/// write an array which has the compound datatype to the file,
+/// and read back fields' subsets.
+////////////////////////////////////////////////////////////////////////////////
+
+
+ 
+
+//#include "hdf5.h"
+#include "/Users/LL/LLRepositories/Evolvix-working-EIR-2014/Source/Dependencies/Free/hdf5/hdf5-1.8.12/src/hdf5.h"
+
+#define H5FILE_NAME          "SDScompound.h5"
+#define DATASETNAME   "ArrayOfStructures"
+#define LENGTH        10
+#define RANK          1
+
+
+uint64_t	
+Create_CompactTypeID(void)
+{   // // returns compact type ID
+
+
+////////////////////////////////////////////////////////////////////////////////
+//    
+
+////////////////////////////////////////////////////////////////////////////////
+//    Define Types somehow in C++
+
+
+
+    /* First structure  and dataset*/
+    typedef struct s1_t {
+	int    a;
+	float  b;
+	double c;
+    } s1_t;
+    s1_t       s1[LENGTH];
+    hid_t      s1_tid;     /* File datatype identifier */
+
+    /* Second structure (subset of s1_t)  and dataset*/
+    typedef struct s2_t {
+	double c;
+	int    a;
+    } s2_t;
+    s2_t       s2[LENGTH];
+    hid_t      s2_tid;    /* Memory datatype handle */
+
+    /* Third "structure" ( will be used to read float field of s1) */
+    hid_t      s3_tid;   /* Memory datatype handle */
+    float      s3[LENGTH];
+
+    int        i;
+    hid_t      file, dataset, space; /* Handles */
+    herr_t     status;
+    hsize_t    dim[] = {LENGTH};   /* Dataspace dimensions */
+
+
+    /*
+     * Initialize the data
+     */
+    for (i = 0; i< LENGTH; i++) {
+        s1[i].a = i;
+        s1[i].b = i*i;
+        s1[i].c = 1./(i+1);
+    }
+
+
+////////////////////////////////////////////////////////////////////////////////
+//    Create data space
+
+
+    /*
+     * Create the data space.
+     */
+    space = H5Screate_simple(RANK, dim, NULL);
+
+////////////////////////////////////////////////////////////////////////////////
+//    create File
+
+
+    /*
+     * Create the file.
+     */
+    file = H5Fcreate(H5FILE_NAME, H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+
+////////////////////////////////////////////////////////////////////////////////
+//    Create Memory data type
+
+
+    /*
+     * Create the memory data type.
+     */
+    s1_tid = H5Tcreate (H5T_COMPOUND, sizeof(s1_t));
+    H5Tinsert(s1_tid, "a_name", HOFFSET(s1_t, a), H5T_NATIVE_INT);
+    H5Tinsert(s1_tid, "c_name", HOFFSET(s1_t, c), H5T_NATIVE_DOUBLE);
+    H5Tinsert(s1_tid, "b_name", HOFFSET(s1_t, b), H5T_NATIVE_FLOAT);
+	
+	
+////////////////////////////////////////////////////////////////////////////////
+//     
+
+
+    /*
+     * Create the dataset.
+     */
+    dataset = H5Dcreate2(
+	// ParameterContent    Type  Name	 In/Out/Ch   	Meaning
+		file,			// hid_t loc_id		IN: Location identifier
+		DATASETNAME, 	// const char *name	IN: Dataset name
+		s1_tid,			// hid_t dtype_id	IN: Datatype identifier
+		space,			// hid_t space_id	IN: Dataspace identifier
+		H5P_DEFAULT,	// hid_t lcpl_id	IN: Link creation property list
+		H5P_DEFAULT, 	// hid_t dcpl_id	IN: Dataset creation property list
+		H5P_DEFAULT		// hid_t dapl_id	IN: Dataset access property list
+	);
+////////////////////////////////////////////////////////////////////////////////
+//     
+
+
+    /*
+     * Wtite data to the dataset;
+     */
+    status = H5Dwrite(dataset, s1_tid, H5S_ALL, H5S_ALL, H5P_DEFAULT, s1);
+////////////////////////////////////////////////////////////////////////////////
+//     
+
+
+    /*
+     * Release resources
+     */
+    H5Tclose(s1_tid);
+    H5Sclose(space);
+    H5Dclose(dataset);
+    H5Fclose(file);
+
+////////////////////////////////////////////////////////////////////////////////
+//     
+
+
+    /*
+     * Open the file and the dataset.
+     */
+    file = H5Fopen(H5FILE_NAME, H5F_ACC_RDONLY, H5P_DEFAULT);
+
+    dataset = H5Dopen2(file, DATASETNAME, H5P_DEFAULT);
+////////////////////////////////////////////////////////////////////////////////
+//     
+
+
+    /*
+     * Create a data type for s2
+     */
+    s2_tid = H5Tcreate(H5T_COMPOUND, sizeof(s2_t));
+
+    H5Tinsert(s2_tid, "c_name", HOFFSET(s2_t, c), H5T_NATIVE_DOUBLE);
+    H5Tinsert(s2_tid, "a_name", HOFFSET(s2_t, a), H5T_NATIVE_INT);
+
+////////////////////////////////////////////////////////////////////////////////
+//     
+
+    /*
+     * Read two fields c and a from s1 dataset. Fields in the file
+     * are found by their names "c_name" and "a_name".
+     */
+    status = H5Dread(dataset, s2_tid, H5S_ALL, H5S_ALL, H5P_DEFAULT, s2);
+
+
+////////////////////////////////////////////////////////////////////////////////
+//    Same Read as below
+
+
+    /*
+     * Display the fields
+     */
+    printf("\n");
+    printf("Field c : \n");
+    for( i = 0; i < LENGTH; i++) printf("%.4f ", s2[i].c);
+    printf("\n");
+
+    printf("\n");
+    printf("Field a : \n");
+    for( i = 0; i < LENGTH; i++) printf("%d ", s2[i].a);
+    printf("\n");
+
+
+
+////////////////////////////////////////////////////////////////////////////////
+//    Create type 
+
+
+    /*
+     * Create a data type for s3.
+     */
+    s3_tid = H5Tcreate(H5T_COMPOUND, sizeof(float));
+
+    status = H5Tinsert(s3_tid, "b_name", 0, H5T_NATIVE_FLOAT);
+
+
+////////////////////////////////////////////////////////////////////////////////
+//   Read_CompactType_Field
+
+//////////// C++ Call:  EVMC.MemoryManager.Read_CompactType_Field     
+//////////// Type:		MemoryManager_HDF5proto       
+//////////// Purpose:	Load into Memory (== local Access) 
+// the Local C++ Variable					 
+
+
+
+    /*
+     * Read field b from s1 dataset. Field in the file is found by its name.
+     */
+    status = H5Dread(dataset, s3_tid, H5S_ALL, H5S_ALL, H5P_DEFAULT, s3);
+
+
+////////////////////////////////////////////////////////////////////////////////
+//////////// Purpose:	Access the Local C++ Variable: no difference to non-HDF5					 
+
+			/*
+			 * Display the field
+			 */
+			printf("\n");
+			printf("Field b : \n");
+			for( i = 0; i < LENGTH; i++) printf("%.4f ", s3[i]);
+			printf("\n");
+//////////// End  ///////////
+ 
+
+////////////////////////////////////////////////////////////////////////////////
+//////////// C++ Call:  EVMC.MemoryManager.Close      
+//////////// Type:		MemoryManager_HDF5proto       
+//////////// Purpose:	Release resources					 
+
+	// Comments:
+	//		- Type with HDF5 is only used once => hide behind Object call.
+	// TODO: Questions:
+	//		- (all open or close indivdually?? ) 
+	
+    /*
+     * Release resources
+     */
+    H5Tclose(s2_tid);
+    H5Tclose(s3_tid);
+    H5Dclose(dataset);
+    H5Fclose(file);
+	
+//////////// End  ///////////
+
+
+
+    return 0;
+	
+}
+ 
