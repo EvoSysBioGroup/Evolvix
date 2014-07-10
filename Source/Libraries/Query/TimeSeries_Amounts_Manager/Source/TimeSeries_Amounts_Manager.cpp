@@ -8,6 +8,8 @@
 
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
+#include <iomanip>
+
 namespace EQ = Evolvix::Query;
 
 EQ::TimeSeries_Amounts_Manager::TimeSeries_Amounts_Manager() {
@@ -136,16 +138,16 @@ void EQ::TimeSeries_Amounts_Manager::Print_Result(size_t TS_ID_vpar, size_t TSR_
                     } else {
                         WaitforNext[i].first = false;
                         if( TSR_ID_vpar < WaitforNext[i].second ){
-                            *TS_container(TS_Files[TSR_ID_vpar]).get() << ReportAmount_rpar << "\t" << PD_val[i] << std::endl;
+                            *TS_container(TS_Files[TSR_ID_vpar]).get() << std::fixed << std::setprecision(15) << ReportAmount_rpar << "\t" << PD_val[i] << std::endl;
                         } else {
-                            *TS_container(TS_Files[WaitforNext[i].second]).get() << PD_val[i] << "\t" << ReportAmount_rpar << std::endl;
+                            *TS_container(TS_Files[WaitforNext[i].second]).get() << std::fixed << std::setprecision(15) << PD_val[i] << "\t" << ReportAmount_rpar << std::endl;
                         }
                     }
                 }
             }
         }
     }
-    if(!its_a_PD)*TS_container(TS_Files[TSR_ID_vpar]).get() << ReportTime_rpar << "\t" << ReportAmount_rpar << std::endl;
+    if(!its_a_PD)*TS_container(TS_Files[TSR_ID_vpar]).get() << std::fixed << std::setprecision(15) << ReportTime_rpar << "\t" << ReportAmount_rpar << std::endl;
 }
 
 
