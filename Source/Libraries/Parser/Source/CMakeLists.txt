@@ -62,7 +62,6 @@ file(GLOB_RECURSE Evolvix_Language_Grammar_Files "${EVOLVIX_SOURCE_GRAMMAR_DIR}/
 
 # And any non-generated source files here
 set(Evolvix_Parser_Source_Files
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Parser.cpp"
     "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_File_Parsing.cpp"
 )
 
@@ -97,6 +96,9 @@ source_group(Quest_Examples\\Source  FILES ${EVOLVIX_EXAMPLE_QUEST_FILES})
 source_group(Grammar_Files           FILES ${Evolvix_Language_Grammar_Files})
 source_group(Generated_Parser_Files  FILES ${Evolvix_Generated_Parser_Sources} ${Evolvix_Generated_Parser_Headers} ${Evolvix_Generated_Grammar_Token_Files} )
 
+# LLVM details
+add_definitions(${EVOLVIX_LLVM_COMPILE_FLAGS} ${EVOLVIX_LLVM_LINKER_FLAGS})
+
 #Construct the library
 add_library(Evolvix_Parser_Lib STATIC 
     ${Evolvix_Parser_Header_Files}
@@ -112,5 +114,11 @@ add_library(Evolvix_Parser_Lib STATIC
     ${EVOLVIX_EXAMPLE_QUEST_FILES}    
 )
 
-add_dependencies(Evolvix_Parser_Lib ANTLR Internal_Rep_Lib)
+target_link_libraries(Evolvix_Parser_Lib
+    Internal_Rep_Lib
+    debug ${BOOST_FILESYSTEM_LIB_D}
+    optimized ${BOOST_FILESYSTEM_LIB}
+)
+
+add_dependencies(Evolvix_Parser_Lib ANTLR boost)
 

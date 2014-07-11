@@ -14,8 +14,8 @@ IF NOT EXIST %1% (
 
 REM Check for an input Protobuf Quest filename
 IF [%2]==[] ECHO Not enough parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
-IF NOT EXIST %2% (
-    ECHO Processed Quest filename %2 passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
+IF NOT EXIST %2%.epb (
+    ECHO Processed Quest filename %2%.epb passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
     EXIT /b
 )
 
@@ -89,10 +89,12 @@ MKDIR "%MOST_RECENT_PATH%\PDFs"
 MKDIR "%MOST_RECENT_PATH%\Quest"
 
 SET QUEST_TEXT_FILE_NAME=%1%
-SET QUEST_EPB_FILE_NAME=%2%
+SET QUEST_EPB_FILE_NAME=%2%.epb
+SET QUEST_EPB_DEBUG_FILE_NAME=%2%.debug.txt
 ECHO. && ECHO Using epb file: %QUEST_EPB_FILE_NAME%.
 
 MOVE "%QUEST_EPB_FILE_NAME%"  "%MOST_RECENT_PATH%\Quest\" >> "%FIXED_LOG_PATH%"
+MOVE "%QUEST_EPB_DEBUG_FILE_NAME%"  "%MOST_RECENT_PATH%\Quest\" >> "%FIXED_LOG_PATH%"
 COPY "%QUEST_TEXT_FILE_NAME%" "%MOST_RECENT_PATH%\Quest\" >> "%FIXED_LOG_PATH%"
 COPY "%COORD_ROOT_PATH%\Quest.Plot.Configuration.R" "%MOST_RECENT_PATH%\Quest\" >> "%FIXED_LOG_PATH%"
 

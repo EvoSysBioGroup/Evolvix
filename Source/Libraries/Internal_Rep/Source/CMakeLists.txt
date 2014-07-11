@@ -42,10 +42,8 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_boost()
-
 # Set the project name
-PROJECT(Internal_Representation)
+PROJECT(Internal_Rep)
 
 add_subdirectory("${EVOLVIX_SOURCE_QUEST_LIB_DIR}" "${EVOLVIX_BUILD_QUEST_DIR}")
 

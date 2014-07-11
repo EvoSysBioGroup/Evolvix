@@ -49,8 +49,9 @@ include(ExternalProject)
 #
 #########
 
-set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_DIR}/Build_Scripts)
+set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_Scripts)
 
+#ANTLR
 set(EVOLVIX_SOURCE_ANTLR_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR)
 set(EVOLVIX_HEADER_ANTLR_DIR            ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/ANTLR)
 set(ANTLR_JAR_FILE                      ${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar)
@@ -92,6 +93,8 @@ set(EVOLVIX_BUILD_SUNDIALS_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/sundials
 # IDAS
 set(EVOLVIX_SOURCE_IDAS_DIR             ${EVOLVIX_SOURCE_SUNDIALS_DIR}/idas-1.1.0)
 set(EVOLVIX_BUILD_IDAS_DIR              ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
+set(Evolvix_Build_IDAS_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_IDAS.cmake.in)
+set(Evolvix_Build_IDAS_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_IDAS.cmake)
 
 # gmock
 set(EVOLVIX_SOURCE_GMOCK_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0)
@@ -100,6 +103,7 @@ set(EVOLVIX_BUILD_GMOCK_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/gmock)
 # gtest
 set(EVOLVIX_SOURCE_GTEST_DIR            ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
 set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
+
 
 
 function(Build_All_Evolvix_External_Dependencies)
@@ -124,7 +128,7 @@ function(Set_Up_External_Project_ANTLR)
         ${Evolvix_Build_ANTLR_Out_Script}
         @ONLY
     )
-    
+
     add_custom_target(ANTLR
         COMMAND ${CMAKE_COMMAND} -P "${Evolvix_Build_ANTLR_Out_Script}"
     )
@@ -229,8 +233,8 @@ function(Set_Up_External_Project_gmock)
     add_subdirectory("${EVOLVIX_SOURCE_GMOCK_DIR}" "${EVOLVIX_BUILD_GMOCK_DIR}")
 
 	execute_process(
-		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_DIR}/include/gmock"
-		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_DIR}/include/gtest"
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/gmock"
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/gtest"
 	)
 endfunction()
 
@@ -272,7 +276,7 @@ function(Set_Up_External_Project_protocol_buffers)
     )
     
     add_custom_target(protobuf
-        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR} -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_Protobuf_Out_Script}"
+        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -DCFG_INTDIR:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_Protobuf_Out_Script}"
     )
 endfunction()
 
@@ -304,29 +308,39 @@ endfunction()
 
 
 # IDAS is an interesting dependency.  It comes with it's own cmake setup, but it wouldn't take the settings to statically link to
-# to the C++ runtime libs on Windows.  It's added as a sub-directory here, but then the Build_Scripts/Configure_Evolvix_Project_VS.bat
-# edits the Visual studio solution file to force it to link statically. Not ideal, but it works until there is a better solution.
+# to the C++ runtime libs on Windows.  It also would build every time, regardless of changes or not.  Pretty annoying since it triggered
+# a cascade of rebuilding. It had been included as a sub-directory, but I decided to script it instead.  Seems better this way, especially since
+# the config header wasn't always copied correctly.  This way it's always configured correctly and installed where it should be.
 
 function(Set_Up_External_Project_IDAS)
-    if(TARGET sundials_idas_static AND TARGET sundials_nvecserial_static)
+    if(TARGET idas)
         return()
     endif()
 
-    add_subdirectory(${EVOLVIX_SOURCE_IDAS_DIR} ${EVOLVIX_BUILD_IDAS_DIR})
-    
-    execute_process(
+	set(SUNDIALS_IDAS_LIB_NAME      ${CMAKE_STATIC_LIBRARY_PREFIX}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(SUNDIALS_NVECSER_LIB_NAME   ${CMAKE_STATIC_LIBRARY_PREFIX}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX})
 
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_HEADER_DIR}
+	set(SUNDIALS_IDAS_D_LIB         ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${SUNDIALS_IDAS_LIB_NAME}      CACHE INTERNAL "")
+	set(SUNDIALS_IDAS_LIB           ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${SUNDIALS_IDAS_LIB_NAME}        CACHE INTERNAL "")
 
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/idas      ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/idas
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector   ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/nvector
-        COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials  ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/sundials
+	set(SUNDIALS_NVECSER_D_LIB      ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${SUNDIALS_NVECSER_LIB_NAME}   CACHE INTERNAL "")
+	set(SUNDIALS_NVECSER_LIB        ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${SUNDIALS_NVECSER_LIB_NAME}     CACHE INTERNAL "")
 
-        COMMAND ${CMAKE_COMMAND} -E copy ${EVOLVIX_BUILD_IDAS_DIR}/include/sundials/sundials_config.h ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/sundials/
+    set(IDAS_LIB_NAMES ${SUNDIALS_IDAS_LIB_NAME} ${SUNDIALS_NVECSER_LIB_NAME})
 
+    configure_file(
+        ${Evolvix_Build_IDAS_In_Script}
+        ${Evolvix_Build_IDAS_Out_Script}
+        @ONLY
     )
-
-    # Use sundials_idas_static sundials_nvecserial_static targets
-
+     
+    add_custom_target(idas
+        COMMAND ${CMAKE_COMMAND} --trace -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_IDAS_Out_Script}"
+    )
+    
 endfunction()
+
+
+
+
 

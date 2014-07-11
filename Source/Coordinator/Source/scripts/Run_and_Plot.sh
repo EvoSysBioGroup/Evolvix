@@ -67,18 +67,22 @@ mkdir -p "Results/Most_Recent/Quest" | tee -a "${FIXED_LOG_PATH}"
 #Get command line parameters
 [ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." | tee -a "${FIXED_LOG_PATH}" && exit -1
 [[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a "${FIXED_LOG_PATH}" && exit -1
-[[ ! (-a $2) ]] && echo -e "Processed Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a "${FIXED_LOG_PATH}" && exit -1
+[[ ! (-a ${2}.epb ) ]] && echo -e "Processed Quest file parameter ${2} is not a valid file.  Exiting Run and Plot script." | tee -a "${FIXED_LOG_PATH}" && exit -1
 if [[ ! (($3 == "stochastic") || ($3 == "deterministic"))]]; then
 echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script." | tee -a "${FIXED_LOG_PATH}"
 exit -1
 fi
 
-QUEST_TXT_FILE_NAME=$1
-QUEST_EPB_FILE_NAME=$2
-SIMULATION_TYPE=$3
+QUEST_TXT_FILE_NAME=${1}
+QUEST_EPB_FILE_NAME=${2}.epb
+QUEST_EPB_DEBUG_FILE_NAME=${2}.debug.txt
+SIMULATION_TYPE=${3}
 
 echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n" | tee -a "${FIXED_LOG_PATH}"
 mv "${QUEST_EPB_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
+if [ -f "${QUEST_EPB_DEBUG_FILE_NAME}" ]; then
+    mv "${QUEST_EPB_DEBUG_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
+fi
 cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
 
 

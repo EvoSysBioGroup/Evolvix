@@ -75,10 +75,12 @@ elseif(CMAKE_GENERATOR STREQUAL Xcode AND ${EVOLVIX_COMPILER} STREQUAL clang)
 	set(CMAKE_XCODE_ATTRIBUTE_GCC_VERSION "com.apple.compilers.llvm.clang.1_0")
 	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LANGUAGE_STANDARD "c++11")
 	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LIBRARY "libc++")
+elseif(${EVOLVIX_COMPILER} STREQUAL clang)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -stdlib=libc++")
 elseif(${EVOLVIX_COMPILER} STREQUAL gcc)
     set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -std=c++11)
 else()
-    message(FATAL_ERROR "Should not reach this line")
+    message(FATAL_ERROR "Unknown generator detected: ${CMAKE_GENERATOR} or bad compiler: ${EVOLVIX_COMPILER}")
 endif()
 
 if(UNIX AND NOT APPLE) #if Linux

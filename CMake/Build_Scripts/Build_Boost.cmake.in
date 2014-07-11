@@ -34,16 +34,20 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 
-include("@CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
 
-set(Boost_Successful_Install_Flag @EVOLVIX_BUILD_DEPS_DIR@/include/boost/install_successful.flag)
+set(Boost_Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/boost/install_successful.flag")
 
-if("${BUILD_TYPE}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Debug)
+if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
+    set(BUILD_TYPE ${CFG_INTDIR})
+endif()
+
+if("${BUILD_TYPE}" STREQUAL Debug)
     set(Current_Build_Variant   debug)
     set(Boost_Lib_Names         @BOOST_DEBUG_LIBS@)
     set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
 
-elseif("${BUILD_TYPE}" STREQUAL Release OR "${CFG_INTDIR}" STREQUAL Release)
+elseif("${BUILD_TYPE}" STREQUAL Release)
     set(Current_Build_Variant   release)
     set(Boost_Lib_Names         @BOOST_RELEASE_LIBS@)
     set(Boost_Lib_Path          @EVOLVIX_BUILD_DEPS_LIB_DIR@)
