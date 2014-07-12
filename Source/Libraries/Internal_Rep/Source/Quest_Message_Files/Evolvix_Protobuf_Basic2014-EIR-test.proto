@@ -30,6 +30,30 @@
 //      Put any function there that needs protobuff...
 //      and maybe HDF5 too...
 
+// this is what else Seth said..
+            //      #ifndef Internal_Rep_hpp
+            //      #define Internal_Rep_hpp
+            //      
+            //      #include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Full.pb.h"
+            
+            
+            // change that line to the new header file
+            // #include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Full.pb.h"
+            // Rest is all automated to compile this into     the library    "Evolvix_Quest_Lib"   will get auto generated and Internal Rep Lib will link to it. 
+            
+            ///=> call protofuf msg from the Interal Rep LIb   ??
+            ///     ///===>  put new functions into Interface_Input.hpp or such, then I will have access to the new Proto file. 
+            
+            /// these messages can be called from the Main coordinator.... (which access some protofiles anyway.....)
+
+
+
+
+
+
+
+
+
 
 /////////////////////////////////////////////////////////////////////////
 //
