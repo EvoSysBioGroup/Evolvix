@@ -44,6 +44,19 @@
 
 #include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Full.pb.h"
 
+
+// change that line to the new header file
+// #include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Full.pb.h"
+// Rest is all automated to compile this into     the library    "Evolvix_Quest_Lib"   will get auto generated and Internal Rep Lib will link to it. 
+
+///=> call protofuf msg from the Interal Rep LIb   ??
+///     ///===>  put new functions into Interface_Input.hpp or such, then I will have access to the new Proto file. 
+
+/// these messages can be called from the Main coordinator.... (which access some protofiles anyway.....)
+
+
+
+
 #include "Internal_Rep/Interface_Input.hpp"
 #include "Internal_Rep/Interface_Output.hpp"
 #include "Internal_Rep/Interface_Transformer.hpp"

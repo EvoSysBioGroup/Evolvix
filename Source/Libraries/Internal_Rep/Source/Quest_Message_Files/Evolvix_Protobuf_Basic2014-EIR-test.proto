@@ -1,0 +1,167 @@
+
+// This is the 2014-07-11 EIR implementation drive 
+// file for protobuf definitions
+
+// Seths instructions for hacking some prototype:
+// 1. Put all Proto Messages in this file : 
+//          Evolvix_Protobuf_Basic2014-EIR-test.proto
+//           in  Quest_Message_Files
+//           in  Source
+//           in  Internal_Rep
+//           in  Libraries
+//           in  Source
+//           in  Evolvix-working-home
+// 2.  Edit them until you think they are compilable.
+// 3.  Use Protoc to make sure they are actually compilable by calling in :
+//     ... Repositories/Evolvix-working-EIR-2014/Build/Dependencies/bin/ 
+//            protoc -h   get help (... can decode proto messages!)
+//              --proto_path=PATH    sourcefilepath (searches folders)
+//              --cpp_out=OUT_DIR    where to write the C++ output...
+//      Fn calls: 
+//
+// 4.   Rebuild the whole CMake project to ensure all compilers know about
+//      the new messages too. (CMake auto discovers)
+//
+// 5.   Then I should be able to call the proto files from 
+//      the old Internal_Rep_Lib.
+
+// this is where it gets fuzzy. . Seth said I should use existing interfaces. 
+// ==> try to get it to work, if it doesn't work, discuss with Seth on Tue. 
+//      Put any function there that needs protobuff...
+//      and maybe HDF5 too...
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the 
+//  Evolvix Internal Representation
+//  
+//  Protobuf documentation has many details and an excellent intro 
+//  with many relavent examples: 
+//  
+//  General Docs                :   
+//      https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   
+//      https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   
+//      https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
+//  The following line determines the namespace.  
+package Evolvix.Evolvix_Internal_Representation.Protobuf;
+
+//  No imports needed for the Basics file, which will be imported by all other files.
+
+
+
+//////////////////////////  Most elementary types that are not enumerations  ///////////// 
+
+
+message ParseLocationX {  
+    optional int64      File_ID             = 1;    //  
+    optional int64      LineNumber          = 2;    //   
+    optional int64      StartPosition       = 3;    //   
+}
+ 
+ 
+// Item_ID is renamed to Item_ID_Core
+message Item_ID_CoreX {
+
+    optional uint64         Current_ID          = 1;    //  Always valid current ID in *this* file
+    optional uint64         Final_ID            = 2;    //  Valid in Quest_Full file, else 0.
+    optional string         Memo_ID             = 3;    //  Default "" if not yet known.  
+
+
+    // Current_ID use philosophy:
+    //
+    // This ID is always valid for access in the current protobuf file ("this file"). 
+    // Old-new transitions can occur as follows
+    //  -- Old ID is in Current_ID of OLD file. New ID is in Current_ID of NEW file.
+    //  -- Old ID is in Current_ID (valid), New ID is constructed into Final_ID; 
+    //     once complete Copy Final_ID to Current_ID and set Final_ID = 0;
+    //     delete all unnecessary Items. (All this is easier to do while constructing new File...)
+    
+    // Final_ID use philosophy:
+    //
+    // Set to zero if not yet known or to something closer to Final if that helps. 
+    // The ID is needed to access this (or the related ancestral) item in the Quest_Full protobuf file.
+    // It may not be valid in current file. 
+
+
+    // Memo_ID use philosophy:
+    //
+    // Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
+    // The Memo_ID is an internal Item name as derived from UserNameShort or similar, the Item's Namespace and automated modifications thereof. 
+    // This is preserved throughout Quest processing and ends up in the HDF5 results files for uniquely identifying reported data. 
+    // Each Memo_ID is unique within a Quest. To facilitate this, the Item category, namespace, auto-expansions etc 
+    // all modify the shortest available Item name according to preset rules.
+    // This facilitates one global namespace for input and output parameters of
+    // a single run result as reported in the SRR_Table in HDF5 files. The uniqueness of Memo_ID in a Quest allows 
+    // construction of such a table for easy access of results in the end (plot any vs any parameter). 
+    // It also makes it easy to report meaningful Item IDs at runtime if errors occur. 
+    // Linking Memo_ID back to where it comes from can be done by using the details stored in Quest_Full. 
+    // If requested such relevant info could be send along with a Workunit. 
+    // 
+    // Keep the Memo_ID as short as possible, but still use as much memorable symbols as possible, as these names will be
+    // everywhere but may also be read by humans. Use external info for explaining more. 
+    // Maintain a Quest wide index on Memo_IDs to find
+    // related info quickly.
+    
+}
+
+
+ 
+message Number_SourceX {
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+    
+    // optional double         Value_Preview       = 4; //  No preview needed; Current is preview; convert as needed.
+}
+
+
+
+message ErrorTolerance_SourceX {
+
+    optional String_Source                      CopyMode_Source                 = 1 ; 
+    optional CopyMode_Enum                      CopyMode                        = 2 ; 
+    
+    optional String_Source                      Error_ComputationMethod_Source  = 3 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ; 
+    
+    optional String_Source                      Error_Tolerance_Source          = 5 ; 
+    optional double                             Error_Tolerance                 = 6 ; 
+    optional String_Source                      Error_Tolerance_2_Source        = 7 ; 
+    optional double                             Error_Tolerance_2               = 8 ; 
+
+}
+
+message ErrorToleranceX {
+    optional CopyMode_Enum                      CopyMode                        = 2 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ;
+    optional double                             Error_Tolerance                 = 6 ;
+    optional double                             Error_Tolerance_2               = 8 ; 
+
+}
+
+
+////////////////////////////////////////////////////////////////////////
+// Future TODO:
+
+ 
+message Expression_SourceX {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+
+
+

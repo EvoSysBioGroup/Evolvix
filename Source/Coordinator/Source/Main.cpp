@@ -374,7 +374,7 @@ if (TestHDF5_ModeOn == true){
 #include "/Users/LL/LLRepositories/Evolvix-working-EIR-2014/Source/Dependencies/Free/hdf5/hdf5-1.8.12/src/hdf5.h"
 
 #define H5FILE_NAME          "SDScompound.h5"
-#define DATASETNAME   "ArrayOfStructures"
+#define DATASETNAME   "ArrayOfStructures"  // turn into CTIDs
 #define LENGTH        10
 #define RANK          1
 
@@ -614,4 +614,82 @@ Create_CompactTypeID(void)
     return 0;
 	
 }
+
+
+
+
+/*    
+
+
+TODO:  
+
+Enums:
+ TODO Draft - - Evolvix_Punctuation_Enum
+ TODO Draft - - Symbol_Header_Structure_BitMap_Enum
+ TODO Draft - MemoryTypes_Enum
+
  
+ 
+ Done Draft - Command_Fragment_ContentType_Enumeration
+ Done Draft - Command_Fragment_Permissions_Enumeration   //  In Out Change roles, Immutability, Purity... Constants
+ Done Draft - Command_Fragment_LinkType_Enumeration
+
+ TODO Draft - Command_Fragment_Punctuation_Enumeration
+				- SinglePoint
+				- CombinationSequences
+				- Bracket environments (ordered or not, ...)
+				
+				
+CTID Constants for ID info access. 
+Network API
+Dictionary API
+
+Class SymbolID
+
+Symbol
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+// Define CTID for Symbol Types
+//
+class CompactType_Symbol_Type {
+
+	// Data is private
+	Text_CCID             NameExplicit       = "Any";
+	Dictionary_Symbol_ID  SynonymsDictionary = 
+
+
+
+  // not stored inside and notCTID_const = 100 // or whatever is assigned 
+	
+  instance variables
+
+public:
+  <#member functions#>
+};
+
+
+
+
+*/
+
+
+
+
