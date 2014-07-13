@@ -84,6 +84,7 @@ set(boost_b2_Cmd b2
     --build-dir=@EVOLVIX_BUILD_BOOST_DIR@
     link=static
     variant=${Current_Build_Variant}
+    -j32
 )
 
 set(Boost_Binary @EVOLVIX_SOURCE_BOOST_DIR@/b2)

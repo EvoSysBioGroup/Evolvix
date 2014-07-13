@@ -58,6 +58,18 @@ if(${My_Libs_Found} STREQUAL "TRUE" AND EXISTS "${Successful_Install_Flag}")
     return()
 endif()
 
+set(My_CMake_Cmd_String
+    "-DCMAKE_INSTALL_PREFIX:PATH=@EVOLVIX_BUILD_DEPS_DIR@"
+     -DCMAKE_BUILD_TYPE:STRING=${BUILD_TYPE}
+)
+
+# Make the destination directories
+execute_process(
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${My_Build_Path}"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "${My_Lib_Path}"
+)	
+
+
 if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
         
     if(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 32)
@@ -68,39 +80,51 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
         message(FATAL_ERROR "Address size: @EVOLVIX_TARGET_ADDRESS_MODEL@ not recognized in Cmake/Build_Scripts/Build_IDAS.cmake.in")
     endif()
 
-    set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -GNMake\ Makefiles)
+    set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-GVisual Studio 12 Win64")
+    set(My_Visual_Studio_Commands  -- /p:Configuration=${BUILD_TYPE} /p:Platform=x${My_Platform})
     
-endif()
+    # Move the libs to the BUILD_TYPE dir
+    foreach(my_lib ${My_Lib_Names})
+        if(EXISTS "@EVOLVIX_BUILD_IDAS_DIR@/src/idas/${BUILD_TYPE}/${my_lib}")
+            execute_process(
+                COMMAND ${CMAKE_COMMAND} -E rename "@EVOLVIX_BUILD_IDAS_DIR@/src/idas/${BUILD_TYPE}/${my_lib}" "${My_Lib_Path}/${my_lib}"
+            )
+        elseif(EXISTS "@EVOLVIX_BUILD_IDAS_DIR@/src/nvec_ser/${BUILD_TYPE}/${my_lib}")
+            execute_process(
+                COMMAND ${CMAKE_COMMAND} -E rename "@EVOLVIX_BUILD_IDAS_DIR@/src/nvec_ser/${BUILD_TYPE}/${my_lib}" "${My_Lib_Path}/${my_lib}"
+            )
+        endif()
+    endforeach()
 
-# Make sure necessary directories exist
-execute_process(
-    COMMAND ${CMAKE_COMMAND} -E make_directory "${My_Build_Path}"
-)
+    if(EXISTS "@EVOLVIX_BUILD_IDAS_DIR@/include/sundials/sundials_config.h")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E rename "@EVOLVIX_BUILD_IDAS_DIR@/include/sundials/sundials_config.h"  "@EVOLVIX_BUILD_DEPS_HEADER_DIR@/sundials/sundials_config.h"
+        )
+    endif()
 
-set(My_CMake_Cmd_String
-    "-DCMAKE_INSTALL_PREFIX:PATH=@EVOLVIX_BUILD_DEPS_DIR@"
-     -DCMAKE_BUILD_TYPE:STRING=${BUILD_TYPE}
-)
+else()
 
-# Perform meta-build
-execute_process(
-    WORKING_DIRECTORY "${My_Build_Path}"
-    COMMAND ${CMAKE_COMMAND} ${My_CMake_Cmd_String} "@EVOLVIX_SOURCE_IDAS_DIR@"
-    ERROR_FILE "${My_Build_Path}/meta_build_err.log"
-)
-
-# Now build and install
-execute_process(
-    WORKING_DIRECTORY "${My_Build_Path}"
-    COMMAND ${CMAKE_COMMAND} --build . -- install
-    ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
-)
-
-# Move the libs to the BUILD_TYPE dir
-foreach(my_lib ${My_Lib_Names})
+    # Perform meta-build
     execute_process(
-        COMMAND ${CMAKE_COMMAND} -E rename "@EVOLVIX_BUILD_DEPS_DIR@/lib/${my_lib}" "${My_Lib_Path}/${my_lib}"
+        WORKING_DIRECTORY "${My_Build_Path}"
+        COMMAND ${CMAKE_COMMAND} ${My_CMake_Cmd_String} "@EVOLVIX_SOURCE_IDAS_DIR@"
+        ERROR_FILE "${My_Build_Path}/meta_build_err.log"
     )
-endforeach()
+
+    # Now build and install
+    execute_process(
+        WORKING_DIRECTORY "${My_Build_Path}"
+        COMMAND ${CMAKE_COMMAND} --build . --target install
+        ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
+    )
+
+    # Move the libs to the BUILD_TYPE dir
+    foreach(my_lib ${My_Lib_Names})
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E rename "@EVOLVIX_BUILD_DEPS_DIR@/lib/${my_lib}" "${My_Lib_Path}/${my_lib}"
+        )
+    endforeach()
+
+endif()
 
 
