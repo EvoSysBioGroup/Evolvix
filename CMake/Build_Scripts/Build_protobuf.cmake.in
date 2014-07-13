@@ -125,7 +125,7 @@ else()
 	)
     execute_process(
 	    WORKING_DIRECTORY "${My_Build_Dir}"
-        COMMAND make install
+        COMMAND make -j32 install
 	)
 endif()
 

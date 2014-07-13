@@ -114,7 +114,7 @@ else()
     # Now build and install
     execute_process(
         WORKING_DIRECTORY "${My_Build_Path}"
-        COMMAND ${CMAKE_COMMAND} --build . --target install
+        COMMAND ${CMAKE_COMMAND} --build . --target install -- -j32
         ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
     )
 

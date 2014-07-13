@@ -101,7 +101,7 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 			
 	    execute_process(
 		    WORKING_DIRECTORY  "@EVOLVIX_BUILD_MUPARSER_DIR@"
-            COMMAND make install
+            COMMAND make -j32 install
 	    )
 			
     endif()
