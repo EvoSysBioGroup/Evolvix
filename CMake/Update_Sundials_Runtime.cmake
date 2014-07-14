@@ -33,7 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-set(Sundials_Path "${CMAKE_BINARY_DIR}/Build/sundials/idas")
+set(Sundials_Path "${CMAKE_BINARY_DIR}/Dependencies/Build/sundials/idas")
 set(Project_Files "${Sundials_Path}/src/idas/sundials_idas_static.vcxproj")
 list(APPEND Project_Files "${Sundials_Path}/src/nvec_ser/sundials_nvecserial_static.vcxproj")
 

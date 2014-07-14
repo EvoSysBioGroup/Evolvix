@@ -76,7 +76,11 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
     endif()
 
     set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -GNMake\ Makefiles)
-    
+
+    set(llvm_make_cmd /m)    
+
+else()
+    set(llvm_make_cmd -j32)    
 endif()
 
 # Make sure necessary directories exist
@@ -92,9 +96,9 @@ execute_process(
 )
 
 if(DEFINED LLVM_BUILD_ONLY_TARGETS)
-    set(llvm_make_cmd ${LLVM_BUILD_ONLY_TARGETS})
+    set(llvm_make_cmd ${llvm_make_cmd} ${LLVM_BUILD_ONLY_TARGETS})
 else()
-    set(llvm_make_cmd install)
+    set(llvm_make_cmd ${llvm_make_cmd} install)
 endif()
 
 # Now build and install (use LLVMConfig target to initialize the project)

@@ -70,7 +70,7 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 
         execute_process(
             WORKING_DIRECTORY "@EVOLVIX_SOURCE_MUPARSER_MSVC_DIR@"
-            COMMAND msbuild muparser.sln /p:Configuration=${CFG_INTDIR}\ Static /p:Platform=x64 /target:muParser
+            COMMAND msbuild muparser.sln /p:Configuration=${CFG_INTDIR}\ Static /m /p:Platform=x64 /target:muParser
         )
 
 	    # Copy the libs into the dependencies lib dir
@@ -101,7 +101,7 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 			
 	    execute_process(
 		    WORKING_DIRECTORY  "@EVOLVIX_BUILD_MUPARSER_DIR@"
-            COMMAND make install
+            COMMAND make -j32 install
 	    )
 			
     endif()

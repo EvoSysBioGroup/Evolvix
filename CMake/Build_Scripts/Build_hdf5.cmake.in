@@ -100,10 +100,14 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
     else()
         message(FATAL_ERROR "Address size: @EVOLVIX_TARGET_ADDRESS_MODEL@ not recognized in Cmake/Build_Scripts/Build_hdf5.cmake.in")
     endif()
+    
+    set(My_Parallel_Compilation_Flag /m)
 
     set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -GNMake\ Makefiles)
     
 else()
+
+    set(My_Parallel_Compilation_Flag -j32)
 
     if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
         set(CMAKE_CXX_FLAGS -std=c++11\ ${Debug_Flag})
@@ -132,7 +136,7 @@ execute_process(
 # Now build and install
 execute_process(
     WORKING_DIRECTORY "${My_Build_Path}"
-    COMMAND ${CMAKE_COMMAND} --build . --config ${BUILD_TYPE} -- install
+    COMMAND ${CMAKE_COMMAND} --build . --config ${BUILD_TYPE} -- ${My_Parallel_Compilation_Flag} install
     ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
 )
 

@@ -109,7 +109,7 @@ execute_process(
 # Now build and install
 execute_process(
     WORKING_DIRECTORY "${My_Build_Path}"
-    COMMAND make install
+    COMMAND make -j32 install
     ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
 )
 

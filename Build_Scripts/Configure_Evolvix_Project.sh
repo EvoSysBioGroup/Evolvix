@@ -17,7 +17,7 @@ rm -f ./CMakeCache.txt
 
 #platform is guaranteed to be valid by this point
 if [[ $platform == "linux" ]]; then
-	cmake -G "CodeBlocks - Unix Makefiles" -D CMAKE_BUILD_TYPE=Debug ../CMake
+	cmake -D CMAKE_BUILD_TYPE=Debug ../CMake
 elif [[ $plaftorm == "mac" ]]; then
 	cmake -GXcode ../Cmake
 else
@@ -25,5 +25,5 @@ else
 fi
 
 
-#cmake -G "Xcode" ../CMake/ --trace
+#cmake -G "Xcode" --trace ../CMake/
 #cmake -G "Xcode" -DDocsOnly=ON ../CMake/

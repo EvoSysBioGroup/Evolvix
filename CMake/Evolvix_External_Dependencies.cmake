@@ -133,6 +133,7 @@ set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
 
+
 function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_ANTLR()
     Set_Up_External_Project_LLVM()
@@ -433,15 +434,43 @@ function(Set_Up_External_Project_IDAS)
 
     set(IDAS_LIB_NAMES ${SUNDIALS_IDAS_LIB_NAME} ${SUNDIALS_NVECSER_LIB_NAME})
 
+    # The following if statement is a hack to get this to build on Windows until I can get the building in the script sorted.
+    if("${EVOLVIX_COMPILER}" STREQUAL "msvc")
+
+        add_subdirectory(${EVOLVIX_SOURCE_IDAS_DIR} ${EVOLVIX_BUILD_IDAS_DIR})
+    
+        execute_process(
+
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${EVOLVIX_BUILD_DEPS_HEADER_DIR}
+
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/idas      ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/idas
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/nvector   ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/nvector
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${EVOLVIX_SOURCE_IDAS_DIR}/include/sundials  ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/sundials
+        )
+
+    endif()
+
     configure_file(
         ${Evolvix_Build_IDAS_In_Script}
         ${Evolvix_Build_IDAS_Out_Script}
         @ONLY
     )
      
-    add_custom_target(idas
-        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_IDAS_Out_Script}"
-    )
+    # The following if statement is a hack to get this to build on Windows until I can get the building in the script sorted.
+    if("${EVOLVIX_COMPILER}" STREQUAL "msvc")
+
+        add_custom_target(idas
+            COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_IDAS_Out_Script}"
+            DEPENDS sundials_idas_static sundials_nvecserial_static
+        )
+
+    else()
+
+        add_custom_target(idas
+            COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_IDAS_Out_Script}"
+        )
+
+    endif()
     
 endfunction()
 
