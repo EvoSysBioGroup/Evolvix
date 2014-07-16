@@ -164,12 +164,17 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
         }
     }
     
+    
+    
+    
+    
     //todo remove code till the comment saying "remove up to here"
     size_t Num_Consumed = Internal_Rep_ptr->
         action((int)Action_ID_vpar).
         specific().
         does().
-        parttransformation_exponentialwaitingtime_forward().part_consumed_size();
+        parttransformation_exponentialwaitingtime_forward().
+        part_consumed_size();
 
     //Part_92 is Volume     was (Part_92*6.022*10^23)   in older codes
     // This hack is specific for SDM and will destroy any DAE simulations...
@@ -185,6 +190,32 @@ void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(
             break;
         default: EXIT_FAILURE;
     }
+    
+    std::string Rate
+    =
+    Internal_Rep_ptr->
+    action((int)Action_ID_vpar).
+    specific().
+    does().
+    parttransformation_exponentialwaitingtime_forward().
+    rate_equation_input(0).
+    content_source().
+    value_current();
+    
+    
+    for (   size_t  Action_ID_Current = 0; 
+            Action_ID_Current++   ; 
+            Action_ID_Current <= Internal_Rep_ptr->action_size();  ) {
+            
+            
+            
+    }
+    
+    Evolvix::Action_ID EIR::Interface_Output::Get_EIR__Action__ID_Maximal ( ) const{
+bool EIR::Interface_Output::Get_EIR__Action__Exists(Evolvix::Action_ID Action_ID_vpar) const{
+
+std::string EIR::Interface_Output::Get_EIR__Action_Name(Evolvix::Action_ID ID_vpar) const {
+
     
      //  if this action is the action that increases the volume
      if(Action_ID_vpar == 94) {
