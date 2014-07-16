@@ -49,8 +49,9 @@ namespace EMA = Evolvix::Model_Analyzer;
 ///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
 ///  @return    Part_ID contains the Part_ID corresponding to the Memo_ID.
 ///
-Evolvix::Part_ID EMA::Translate_Memo_ID(const std::string& Memo_ID_rpar,
-                                    const std::vector<std::string>& Memo_IDs_rpar) {
+Evolvix::Part_ID EMA::Translate_Memo_ID(
+                                        const std::string& Memo_ID_rpar,
+                                        const std::vector<std::string>& Memo_IDs_rpar) {
     std::vector<std::string>::const_iterator Memo_ID_it =
         std::find(Memo_IDs_rpar.begin(), Memo_IDs_rpar.end(), Memo_ID_rpar);
     

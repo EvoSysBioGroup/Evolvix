@@ -333,6 +333,10 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     repeated Action_Event_Part_Affected         Part_Consumed        = 9;    //
     repeated Action_Event_Part_Affected         Part_Produced        = 10;    //
     repeated Action_Part_Modifying              Part_RateModifying   = 11;    //
+    
+    
+    // are these being used?  Should they be?? LL: I think no after we can define Roles... Don t start using them now.
+    //DEPRECATED!
     repeated Action_Part_Modifying              Part_RateIncreasing  = 12;    //
     repeated Action_Part_Modifying              Part_RateDecreasing  = 13;   //  
     
@@ -381,6 +385,11 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
             // Since these Parts are listed inside of the arrow like enzymes and are not modified by the action,
             // by definition their Amounts do not change. Hence no need to store the details required by consumed and produced parts.
         
+           
+        optional string                      		MassActionAlgebra_Effect_Type    = 10;    //  
+        	// At this point only for "..slow..keep"  or "..--..c0"  (2014-03 test hack LL) Proper solution will come later
+        	//Default                 "..stim..keep"  or "..++..c0"  (2014-03 test hack LL) Proper solution will come later
+           
            
     }
     

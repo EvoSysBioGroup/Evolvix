@@ -96,6 +96,25 @@ namespace Model_Analyzer {
         ///
         virtual void Initialize(const Internal_Rep::Interface_Output& Int_Rep_rpar);
         
+        
+        
+        
+        
+        
+        
+        
+        
+        // part of hack to get  parameters from Worker side ommandline options going...
+        // we need a proper way of doing this.
+        //bool   Initialize_Default_TimeSeries_On  (  bool TimeSeries_On  ) ;
+        //bool   Initialize_Default_VolumeCorrection_On (  bool VolumeCorrection_On  ) ;
+
+        
+
+        
+        
+        
+        
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Resets the simulator
         ///  @param     Interface to the Evolvix internal representation.
@@ -143,6 +162,15 @@ namespace Model_Analyzer {
         virtual double Get_Interpolated_Time(const Part_ID, const double) const;
         
     private:
+
+        // part of hack to get  parameters from Worker side ommandline options going...
+        // we need a proper way of doing this.
+        bool   TimeSeries_On ;
+        bool   VolumeCorrection_On ;
+
+        
+        
+        
         ::Evolvix::Random_Number_Generator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
         
         double Total_Propensity; ///< The total propensity at the current time within the simulation.
@@ -164,8 +192,33 @@ namespace Model_Analyzer {
         //nevertheless, it would be good to double-check that with some analysis
         double AbsErrUpperBound = 0;
         
+        
+        
+        ///////OLD   DEPRECATING CODE below ////////
+        
         ///< Use an Action ID to look up which propensities are dependent on the Action.
         boost::unordered_map<Action_ID, std::vector<Action*>> Action_Dependencies;
+        
+        
+        /////// NEW    REPLACEMENT CODE below  /////// Under development.
+        
+        
+        /// Replacement data structure for the rather ill-defined Action Dependencies above
+        /// ( not clear if this Immediately Update required actions or lazy updates as well...
+        /// So now I will separate the two....
+        /// also, there is no reason why we cannot use a vector of Action IDs with the index
+        /// in the vector of actions.  (faster than map)
+        std::vector<size_t> Actions_Dependent_Requiring_Immediate_Update ;
+        
+        /// I will not produce another vector for the Actions Requiring lazy update.
+        /// these should rather all be stored where the parts are, to avoid duplication.
+        
+        
+        /////// NEW    REPLACEMENT CODE above  /////// Under development.
+        
+        
+        
+        
         
         ///< Use a Part ID to look up which propensities are dependent on the Part.
         boost::unordered_map<Part_ID, std::vector<Action*>> Lazy_Update_Part_Dependencies;

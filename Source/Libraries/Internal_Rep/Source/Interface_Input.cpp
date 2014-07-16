@@ -107,7 +107,8 @@ Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namesp
 // TODO:  BUG: The following function does not necessarily give a valid Part_ID back
 //        BUG: PROBLEM: In Parser tests after parsing is complete, the following code doesn't work any more...
 
-Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID_From_String_in_Current_Namespace(                                                   const std::string& Part_Name_rpar )
+Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID_From_String_in_Current_Namespace(
+                                                                                    const std::string& Part_Name_rpar )
 {
     
     return Part_Name_To_ID_Map[Part_Name_rpar];
@@ -177,10 +178,10 @@ Evolvix::Simulation_ID EIR::Interface_Input::Add_Simulation(){
 
 
 Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespace_ID_vpar,
-           const std::string& Action_Name_rpar,
-           const std::string&User_Index_vpar,
-           const std::string& SubCat_Name_rpar,
-           Evolvix::Item_ID SubCat_ID_vpar)
+                                                       const std::string& Action_Name_rpar,
+                                                       const std::string&User_Index_vpar,
+                                                       const std::string& SubCat_Name_rpar,
+                                                       Evolvix::Item_ID SubCat_ID_vpar)
 {
     Evolvix::Action_ID ID = Next_Action_ID++;
     
@@ -198,16 +199,17 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
 }
 
 void EIR::Interface_Input::Add_Part_Transformation(
-
-       const Evolvix::      Item_ID Namespace_ID_vpar,
-       const Evolvix::      Action_ID Action_ID_vpar,
-       const std::string&   Part_Name_rpar,
-       const std::string&   Sign_vpar,
-       const std::string&   Amount_vpar,
-       const std::string&   Amount_For_Propensity_vpar,
-       const std::string&   Interaction_rpar)
+                                                   const Evolvix::Item_ID Namespace_ID_vpar,
+                                                   const Evolvix::Action_ID Action_ID_vpar,
+                                                   const std::string& Part_Name_rpar,
+                                                   const std::string& Sign_vpar,
+                                                   const std::string& Amount_vpar,
+                                                   const std::string& Amount_For_Propensity_vpar,
+                                                   const std::string& Interaction_rpar  ,
+                                                   const std::string& MassActionAlgebra_Effect_Type_Role_rpar
+)
 {
-    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
+    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attempted to add invalid part to an action's events.";
     
     
     EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
@@ -236,6 +238,14 @@ void EIR::Interface_Input::Add_Part_Transformation(
         EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Part_Modifying* Part_Modifying_ptr;
         Part_Modifying_ptr = Transformation_ptr->add_part_ratemodifying();
         Part_Modifying_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+        
+        
+        
+        // new mass action algegra tests...
+        Part_Modifying_ptr->set_massactionalgebra_effect_type( MassActionAlgebra_Effect_Type_Role_rpar ) ;
+        
+        
+        
     }
     else {
        throw "Added an invalid type of part transformation"; 

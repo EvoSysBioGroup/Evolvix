@@ -50,10 +50,21 @@
 
 namespace Evolvix {
 namespace Model_Analyzer {
-
+    
+    
+    // defined for 0 as well if that
+    // and we can use more efficient ways for bigger numbers
+    // deserves a better name...
+    // binomialCoefficient  or better
+    // ChooseFrom (n_NumberOfPossibilities, k_Options)
+    
     static double nCr(double n_vpar, double r_vpar) {
-        assert(r_vpar > 0);
+        
+        // both should really not be here, if Amounts are positive
+        // and stoichiometries are converted correctly
         assert(n_vpar >= 0);
+        assert(r_vpar >= 0);
+
         
         double Answer = 1;
         

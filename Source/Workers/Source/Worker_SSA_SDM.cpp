@@ -46,6 +46,7 @@ namespace EIR = ::Evolvix::Internal_Rep;
 namespace EMA = ::Evolvix::Model_Analyzer;
 
 int main(int argc, char* argv[]) {
+    E::Logger::Log_With_Debug_Settings();
     E::Worker_SSA_SDM myWorker;
     return myWorker.Initialize_And_Run(argc, argv);
 }
@@ -80,34 +81,36 @@ void E::Worker_SSA_SDM::Define_Extra_Opts(int argc, char* argv[]) {
 void E::Worker_SSA_SDM::Run() {
     Apply_Lazy_Update_Opts();
     
-    E::Model_Analyzer::SSA_SDM SDM_Simulator;
+    E::Model_Analyzer::SSA_SDM SDM_Simulator  ( TimeSeries_On ) ;
     
-    ELOG(INFO) << "Initializing the SSA_SDM_Worker.";
+    ELOG(INFO) << "Initializing the SSA_SDM_Worker: Setting up reaction network.";
+    ELOG(INFO) << "Setting up reaction network: Start";
     SDM_Simulator.Initialize(Int_Rep);
+    ELOG(INFO) << "Setting up reaction network: Done";
+    
+    
     
     ELOG(INFO) << "Starting the SSA_SDM_Worker.";
-   for(int i = 0; i <  Repeats ; ++i) {
+    for(int i = 0; i <  Repeats ; ++i) {
    
-   E::Query::TimeSeries_Amounts_Manager TSM(".");  // directory where files will be put
-
-           
-           if (TimeSeries_On == true) {
-           
-                std::stringstream dir_stream;
-                dir_stream << getpid() << "/" << "Evolvix_Results_" << i;
-                std::stringstream cmd_stream;
-                cmd_stream << "mkdir -p " << dir_stream.str();
-                std::system(cmd_stream.str().c_str());
-                TSM(E::Query::TimeSeries_Amounts_Manager(dir_stream.str());
-                TSM.Initialize(Int_Rep);
+       E::Query::TimeSeries_Amounts_Manager* TSM_ptr
+       = new E::Query::TimeSeries_Amounts_Manager(".");  // directory where files will be put
         
-           }  
-           
-            SDM_Simulator.Start(TSM);
-            SDM_Simulator.Reset(Int_Rep);
+        ELOG(INFO) << "Computing Repeat "  <<  i   ;
 
-   
-   
+       if (TimeSeries_On == true) {
+            std::stringstream dir_stream;
+            dir_stream << getpid() << "/" << "Evolvix_Results_" << i;
+            std::stringstream cmd_stream;
+            cmd_stream << "mkdir -p " << dir_stream.str();
+            std::system(cmd_stream.str().c_str());
+            TSM_ptr = new E::Query::TimeSeries_Amounts_Manager(dir_stream.str());
+            TSM_ptr->Initialize(Int_Rep);
+       }  
+           
+        SDM_Simulator.Start(*TSM_ptr);
+        SDM_Simulator.Reset(Int_Rep);
+        delete TSM_ptr;
     }
     
     ELOG(INFO) << "SSA_SDM_Worker finished.";

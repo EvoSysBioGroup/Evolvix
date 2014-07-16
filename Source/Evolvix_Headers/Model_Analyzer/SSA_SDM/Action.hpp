@@ -142,6 +142,11 @@ namespace Model_Analyzer {
         Action_ID ID; ///< Unique identifier of the action
         
         ///  @brief     Indicates which Parts are produced/consumed by the Action and the stoichiometry
+        /// TODO (LL>Kurt) Is this a vector of all parts or only of the non-lazy parts?
+        ///      THere should be a clear distinction between the lazy and non-lazy parts...
+        ///      for performance reasons; else the few actions that constantly get updated will result in
+        ///      maybe not updates but in massive vector/map/etc stl operations that are hugely expensive....
+        ///      Please check...
         std::vector<std::pair<Part*, double>> Affected_Parts;
         
         double Propensity; ///< The current propensity of the action.
@@ -149,6 +154,30 @@ namespace Model_Analyzer {
         mu::Parser Propensity_Function; ///< Evaluating the function gives the current propensity of the action.
         
         double Rate;
+        
+        
+        
+        /////// NEW    CODE below  /////// Under development.
+        
+        
+        /// Replacement data structure for the rather ill-defined "Action Dependencies" in SSA_SDM_Lib
+        /// ( not clear if these actions need Immediate Updates or can be lazy  ...)
+        /// It is best to separate the two....
+        
+        /// Also the Dependent actions are best stored inside of the actions.
+        /// Likewise the dependent parts (and vectors are faster than maps...).
+        
+        //  All actions in this vector *always* require immediate updates.
+        std::vector<size_t> 	Actions_Dependent_Requiring_Immediate_Update	 ;
+        
+        //  All Parts in this vector are lazy update parts and the actions they link to
+        //  are all updated lazily from the view point of this action.
+        std::vector<size_t> 	Parts_Linking_To_Lazily_Updated_Dependent_Actions	 ;
+        
+        
+        
+        
+        
     };
 }}
 

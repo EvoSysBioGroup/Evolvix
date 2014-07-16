@@ -612,7 +612,7 @@ c_Action_Statement
 			// TODO: The following code will need a lot of left-factoring....
 			
 			// Does.Transform {...}
-			 KS_Does ws* DOT_OPERATOR ws* KF_Transform ws* S_Curly_Bracket_Open ws* i_Action_Does_Transform_Parts  ws* S_Curly_Bracket_Close ws*
+			 KS_Does ws* '.' ws* KF_Transform ws* S_Curly_Bracket_Open ws* i_Action_Does_Transform_Parts  ws* S_Curly_Bracket_Close ws*
 		) 
 		|
 		(  // Curly bracket notation			
@@ -696,21 +696,21 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 	}
 	:	
 
-		(     i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )? 
-		( '+'  ws* i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )*
+		(          i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )? 
+		( (('+'|',')  ws* )?  i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )*
 		
 		( '<' { $i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
 		'-'+  // ------------------------------------------------------ 
 		 	'['  ws* 
 				(
-					(    i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
-					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+					(          i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
+					( (('+'|',')  ws* )?   ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
 //					(     i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
 //					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
 					'-'+   ws*  // ------------------------------------------ 
 				)?
 				( 	(   'Forward' ws* )? KC_Rate  ws* 
-					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
+					( ':'  ws* 	          i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
 							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*    )*
 					)?
 					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
@@ -730,7 +730,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 //		(     i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
 //		( '+' i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
 		(   i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
-		(   '+'  ws*  i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
+		(   (('+'|',')  ws* )?    ws*  i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
 		
 
 
@@ -766,6 +766,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
       	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
       	std::string Part_Role; 
       	std::string Part_Interaction_Type; 
+      	std::string MassActionAlgebra_Effect_Type_Role; 
 
         // TODO Future expansions for dealing with delay:
             // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
@@ -782,13 +783,35 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = "";
 		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type = "Modifying";
+		$i_Action_Does_Transform_Parts___Modifying_Interaction::MassActionAlgebra_Effect_Type_Role = "";
 		// DEBUG:   
 		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Modifying_Interaction \n";
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
+		( b_Number_Unsigned   ws* )? 
+		IDENTIFIER ws*  
+		(  b_Role_Identifier ws*    
+				{
+				    if ($b_Role_Identifier.text != "" ) {  // Only append if the user set something
+				    
+				    	// also, highlight errors early. ==> complain here. I know ideally this should be in the right place...
+				    	// but better here than much later down the processing chain.
+				    	
+				    	if   (  ($b_Role_Identifier.text != "..slow" ) || ($b_Role_Identifier.text != "..stim" ) || ($b_Role_Identifier.text != "..keep" )  ){  // Only append if the user set something				    
+						$i_Action_Does_Transform_Parts___Modifying_Interaction::MassActionAlgebra_Effect_Type_Role.append( $b_Role_Identifier.text );  
+					} else {
+					
+						// How can I complain??
+						//if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+						std::cout << "**********  Error:  Currently only these Roles are allowed:   ..keep    |  ..slow  \n";
+						//}
+						
+					}
+				    }				
+				}     
+		)*
 //		('{' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')// ?
 	 		
 	 		
@@ -805,7 +828,12 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 //	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $b_String.text; 
 
 
-					
+				// check if Role was set, else set default
+				    if ($i_Action_Does_Transform_Parts___Modifying_Interaction::MassActionAlgebra_Effect_Type_Role == "" ) 
+				    {  // Only append if the user has not set anything yet
+					$i_Action_Does_Transform_Parts___Modifying_Interaction::MassActionAlgebra_Effect_Type_Role = "..stim..keep";
+				    }				
+
 					
 					
 					
@@ -836,7 +864,13 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  ,			//  	"0.0" , 	  // TODO string				change of Amount; TODO: resolve if this includes the sign or not?
 						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  	,		//  	"1.0" , 		  // TODO string		For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  ,
-						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type,    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+						
+						
+					 	$i_Action_Does_Transform_Parts___Modifying_Interaction::MassActionAlgebra_Effect_Type_Role    	// Hack to get started on mass action algebra...
+				
+				
+				
 				) ;	
 				
 				
@@ -855,6 +889,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 							  << "   Propensity = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  
 							  << "   Role = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  
 							  << "   Interact = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type  
+							  << "   MassActionAlgebra_Effect_Type_Role = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::MassActionAlgebra_Effect_Type_Role  
 							  << std::endl; 
 				}
 			} 
@@ -1084,6 +1119,9 @@ i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
 	}
 	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  (ws* b_Units )? 
 	 		{   // Do we need this C++ block??
+	 		    // YES, if we want to pass on the rates... (which currently is not implemented yet!
+	 		     // ==> this needs to be implemented in the Interface_Transformer::Construct_muParser_Expression_rates_For_Action as well!
+	 		
 	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
 	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
 				// DEBUG:
@@ -1393,6 +1431,7 @@ b_Parameter_Name_Short  	:	IDENTIFIER		;
 b_Parameter_Name_Speaking  	:	IDENTIFIER		;
 b_Equation  				:	b_String		;
 	
+b_Role_Identifier  			:	ROLE_Identifier		;
 
 
 	
@@ -3066,13 +3105,16 @@ K_INFOTYPE
 	 	| 'Todo' |'ChangeLog' |'Error'  |'Bug' |'Warning' 
 	;
 	
+	
+	
+ROLE_Identifier 
+	: ROLE_PREFIX   (LETTER)+
+ 	;
 
- 
- 
- 
- 
- 
- 
+ fragment ROLE_PREFIX
+	:  '..'
+	;
+
  
 
 IDENTIFIER  
@@ -3101,19 +3143,25 @@ UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
 
 UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
 	:	( DIGIT+ DOT DIGIT+ )   // 1.2 can be UserIndex or Float without exponent
+	
+	
 	|	(        DOT DIGIT+ )	// .05 is short for 0.05  // leading dot is allowed in UserIndex
-	|	( DIGIT+ DOT        )	// 1.   is short for 1.0 and should not be a syntax error for float or UserIndex, even if unusual
+	// Future E: the one above may clash with ".Identifier", but only if Identifiers are allowed to start with Digits (unlikely)
+	
+	//   This function clashes with the ".." Roles as it would allow UserIndices to contain two dots.
+	//   |	( DIGIT+ DOT        )	// 1.   is short for 1.0 and should not be a syntax error for float or UserIndex, even if unusual
 	;
 
 UNSIGNED_FLOAT_WITH_EXPONENT
 	:	
 			( UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT  )  // .2e5 etc
-		| 	( UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL  				EXPONENT  )	 // 1e5  is a valid float too
+		| 	( UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL  		EXPONENT  )	 // 1e5  is a valid float too
+	// Do we need this??	| 	( DIGIT+  DOT  		EXPONENT  )	 // 1e5  is a valid float too
 	;
 
 
 USERINDEX_3LEVEL_OR_MORE
-	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL DOT ( DOT | DIGIT )*   // allow dot at the end.
+	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL  (    DOT  DIGIT+  )  |   DOT      // allow dot at the end.
 	;
 
 DATE
@@ -3126,7 +3174,7 @@ fragment EXPONENT	 	: ('e'|'E') ('+'|'-')? DIGIT+ ;
 fragment LETTER	 		: ('a'..'z') | ('A'..'Z')  ;
 
 
-DOT_OPERATOR	:	 DOT ;
+// DOT_OPERATOR	:	 DOT ;
 
 
 /*

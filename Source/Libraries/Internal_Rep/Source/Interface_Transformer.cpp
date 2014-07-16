@@ -44,10 +44,18 @@
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
-EIR::Interface_Transformer::Interface_Transformer() : Internal_Rep_ptr(NULL) {}
+EIR::Interface_Transformer::Interface_Transformer()
+: Internal_Rep_ptr(NULL),
+  VolumeCorrection_On(false) {}
 
-EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar) :
-    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {}
+EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar)
+: Internal_Rep_ptr(Internal_Rep_ptr_vpar),
+  VolumeCorrection_On(false) {}
+
+EIR::Interface_Transformer::Interface_Transformer(EPB::Quest* const Internal_Rep_ptr_vpar,
+                                                  const bool VolumeCorrection_On_vpar)
+: Internal_Rep_ptr(Internal_Rep_ptr_vpar),
+  VolumeCorrection_On(VolumeCorrection_On_vpar) {}
 
 void EIR::Interface_Transformer::Expand_Representation() {
     Construct_TimeSeries();
@@ -103,127 +111,264 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
 
 void EIR::Interface_Transformer::Construct_muParser_Expression_rates_For_Action(Evolvix::Action_ID Action_ID_vpar) {
     
-    size_t Max_Index
-    =
-    Internal_Rep_ptr->
-    action((int)Action_ID_vpar).
-    specific().
-    does().
-    parttransformation_exponentialwaitingtime_forward().
-    part_consumed_size();
+    // TODO:
+    // 1. loop over and all Consumed parts
+    // 2. loop over and all Modifying parts
+    
+    // 3. For all: construct the muparser expression for ..stim and ..slow Parts
+    
+    // * loop over all Rates   ((Not now: ANTLR code needs to pass on rates first
+    //       the parsing already works,
+    //       but the Call to the InternalRep is missing in parser)
+
+    
+    ///  just set the one "Rate" that is being used:
     
     std::string Rate
-    =
-    Internal_Rep_ptr->
-    action((int)Action_ID_vpar).
-    specific().
-    does().
-    parttransformation_exponentialwaitingtime_forward().
-    rate_equation_input(0).
-    content_source().
-    value_current();
+        =
+        Internal_Rep_ptr->
+        action(   (int)  Action_ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        rate_equation_input( 0 ).
+        content_source().
+        value_current();
     
+    
+    // Start the Expression to be Built for MuParser
     std::stringstream Expression;
     Expression << Rate;
-    for(size_t i = 0; i < Max_Index; i++) {
-        const Part_ID ID
+    
+    
+    
+    // 1. Loop over all consumed parts
+    
+    size_t Consumed_Part_Index_Max
         =
         Internal_Rep_ptr->
-        action((int)Action_ID_vpar).
-        specific().
-        does().
-        parttransformation_exponentialwaitingtime_forward().
-        part_consumed((int)i).
-        part_id().
-        current_id();
-        
-        const std::string Memo_ID
-        =
-        Internal_Rep_ptr->
-        part((int)ID).
-        general().
-        is().
-        identity().
-        item_id().
-        memo_id();
-        
-        const double Amount_Used
-        =
-        Internal_Rep_ptr->
-        action((int)Action_ID_vpar).
-        specific().
-        does().
-        parttransformation_exponentialwaitingtime_forward().
-        part_consumed((int)i).
-        part_amount_change_size_static();
-        
-        if(Amount_Used > 1) {
-            Expression << "*nCr(" << Memo_ID << "," << Amount_Used << ")";
-        } else {
-            Expression << "*" << Memo_ID;
-        }
-    }
-    
-    
-    
-    
-    
-    //todo remove code till the comment saying "remove up to here"
-    size_t Num_Consumed = Internal_Rep_ptr->
-        action((int)Action_ID_vpar).
+        action(  (int)  Action_ID_vpar).
         specific().
         does().
         parttransformation_exponentialwaitingtime_forward().
         part_consumed_size();
+    
+    
+    for(size_t i = 0; i < Consumed_Part_Index_Max; i++) {
+        
+        // get PartID from ActionElement
+        const Part_ID Current_Part_ID
+        =
+            Internal_Rep_ptr->
+            action( (int) Action_ID_vpar ).
+            specific().
+            does().
+            parttransformation_exponentialwaitingtime_forward().
+            part_consumed(    (int)    i    ).  // index is here!
+            part_id().
+            current_id();
+        
+        // get recognizable Memo_ID for debuggable MuParser expressions
+        const std::string Memo_ID
+            =
+            Internal_Rep_ptr->
+            part(  (int)  Current_Part_ID ).
+            general().
+            is().
+            identity().
+            item_id().
+            memo_id();
+        
+        // Get the Stoichiometry, which effectively
+        // turns this factor into N_Choose_R (= nCr) for any r above 1
+        const double Stoichiometry // Amount_Needed  or Amount_Used
+            =
+            Internal_Rep_ptr->
+            action((int)Action_ID_vpar).
+            specific().
+            does().
+            parttransformation_exponentialwaitingtime_forward().
+            part_consumed(   (int)  i   ).      // index is here!
+            part_amount_change_size_static();
+        
+        std::string Algebra_Operator ="*" ;
+        
+//        // Get the MassActionAlgebra_Effect_Type, which effectively
+//        // turns this factor into N_Choose_R (= nCr)
+//        const std::string MassActionAlgebra_Effect_Type
+//            =
+//            Internal_Rep_ptr->
+//            action((int)Action_ID_vpar).
+//            specific().
+//            does().
+//            parttransformation_exponentialwaitingtime_forward().
+//            part_ratemodifying(   (int)  i   ).      // index is here!
+//            massactionalgebra_effect_type();
+//        
+//        
+//        if ( MassActionAlgebra_Effect_Type  == "..stim" ) {
+//            std::string Algebra_Operator ="*" ;
+//        }
+//
+//        if ( MassActionAlgebra_Effect_Type  == "..slow" ) {
+//            std::string Algebra_Operator ="/" ;
+//        }
+        
+        // append this element to the Expression
+        // and use N_Choose_K (or nCr) only if needed.
+        if(Stoichiometry > 1) {
+            Expression
+                    << Algebra_Operator
+                    <<  "nCr("  << Memo_ID << "," << Stoichiometry << ")";
+        } else {
+            Expression    << Algebra_Operator   << Memo_ID;
+        }
+        
+        
+        
+    } // end loop 1 consumed
+    
+    
+    
+    
+    
+    
+    // 2. loop over and all Modifying parts
+    //    Part_RateModifying
+    
+    size_t Modifying_Part_Index_Max
+        =
+        Internal_Rep_ptr->
+        action(  (int)  Action_ID_vpar).
+        specific().
+        does().
+        parttransformation_exponentialwaitingtime_forward().
+        part_ratemodifying_size();
+    
+    
+    for(size_t i = 0; i < Modifying_Part_Index_Max; i++) {
+        
+        // get PartID from ActionElement
+        const Part_ID Current_Part_ID
+        =
+            Internal_Rep_ptr->
+            action( (int) Action_ID_vpar ).
+            specific().
+            does().
+            parttransformation_exponentialwaitingtime_forward().
+            part_ratemodifying(    (int)    i    ).  // index is here!
+            part_id().
+            current_id();
+        
+        // get recognizable Memo_ID for debuggable MuParser expressions
+        const std::string Memo_ID
+            =
+            Internal_Rep_ptr->
+            part(  (int)  Current_Part_ID ).
+            general().
+            is().
+            identity().
+            item_id().
+            memo_id();
+        
+        // Get the Stoichiometry, which effectively
+        // turns this factor into N_Choose_R (= nCr) for any r above 1
+        const double Stoichiometry  = 1  ;
+        
+        // no other Stoichiometries are possible at the moment (( lack of upstream code))
+        // Amount_Needed  or Amount_Used
+//            =
+//            Internal_Rep_ptr->
+//            action((int)Action_ID_vpar).
+//            specific().
+//            does().
+//            parttransformation_exponentialwaitingtime_forward().
+//            part_ratemodifying(   (int)  i   ).      // index is here!
+//            part_amount_change_size_static();    /// currently not in Protobuff...
+        
+        
+        
+        // Get the MassActionAlgebra_Effect_Type, which effectively
+        // turns this factor into N_Choose_R (= nCr)
+        const std::string MassActionAlgebra_Effect_Type
+            =
+            Internal_Rep_ptr->
+            action((int)Action_ID_vpar).
+            specific().
+            does().
+            parttransformation_exponentialwaitingtime_forward().
+            part_ratemodifying(   (int)  i   ).      // index is here!
+            massactionalgebra_effect_type();
+        
+        std::string Algebra_Operator ="*" ;
+        
+        if ( MassActionAlgebra_Effect_Type  == "..stim" ) {
+            std::string Algebra_Operator ="*" ;
+        }
 
-    //Part_92 is Volume     was (Part_92*6.022*10^23)   in older codes
-    // This hack is specific for SDM and will destroy any DAE simulations...
-    // also, higher stoichiometries are not handled....
-    switch(Num_Consumed) {
-        case 0: Expression << "*Volume";
-            break;
-        case 1: //do nothing
-            break;
-        case 2: Expression << "/Volume";  
-            break;
-        case 3: Expression << "/(Volume*Volume)";
-            break;
-        default: EXIT_FAILURE;
-    }
+        if ( MassActionAlgebra_Effect_Type  == "..slow" ) {
+            std::string Algebra_Operator ="/" ;
+        }
+        
+        // append this element to the Expression
+        // and use N_Choose_K (or nCr) only if needed.
+        if(Stoichiometry > 1) {
+            Expression
+                    << Algebra_Operator
+                    <<  "nCr("  << Memo_ID << "," << Stoichiometry << ")";
+        } else {
+            Expression    << Algebra_Operator   << Memo_ID;
+        }
+        
+        
     
-    std::string Rate
-    =
-    Internal_Rep_ptr->
-    action((int)Action_ID_vpar).
-    specific().
-    does().
-    parttransformation_exponentialwaitingtime_forward().
-    rate_equation_input(0).
-    content_source().
-    value_current();
+        
+        
+    } // end loop 2   modifying parts
     
     
-    for (   size_t  Action_ID_Current = 0; 
-            Action_ID_Current++   ; 
-            Action_ID_Current <= Internal_Rep_ptr->action_size();  ) {
-            
-            
-            
-    }
     
-    Evolvix::Action_ID EIR::Interface_Output::Get_EIR__Action__ID_Maximal ( ) const{
-bool EIR::Interface_Output::Get_EIR__Action__Exists(Evolvix::Action_ID Action_ID_vpar) const{
-
-std::string EIR::Interface_Output::Get_EIR__Action_Name(Evolvix::Action_ID ID_vpar) const {
-
     
-     //  if this action is the action that increases the volume
-     if(Action_ID_vpar == 94) {
-         Expression.str("");
-         Expression << Rate;
-     }
-     
-    //remove up to here   --- end of volume hack....
+    
+    
+    
+                                    // The following code descends from Kurts hack to get Volume to work.
+                                    //        //todo remove code till the comment saying "remove up to here"
+                                    //        size_t Num_Consumed = Internal_Rep_ptr->
+                                    //            action((int)Action_ID_vpar).
+                                    //            specific().
+                                    //            does().
+                                    //            parttransformation_exponentialwaitingtime_forward().part_consumed_size();
+                                    //
+                                    //        //Part_92 is Volume     was (Part_92*6.022*10^23)   in older codes
+                                    //        // This hack is specific for SDM and will destroy any DAE simulations...
+                                    //        // also, higher stoichiometries are not handled....
+                                    //        switch(Num_Consumed) {
+                                    //            case 0: Expression << "*Volume";
+                                    //                break;
+                                    //            case 1: //do nothing
+                                    //                break;
+                                    //            case 2: Expression << "/Volume";  
+                                    //                break;
+                                    //            case 3: Expression << "/(Volume*Volume)";
+                                    //                break;
+                                    //            default: EXIT_FAILURE;
+                                    //        }
+                                    //        
+                                    //         //  if this action is the action that increases the volume
+                                    //         if(Action_ID_vpar == 94) {
+                                    //             Expression.str("");
+                                    //             Expression << Rate;
+                                    //         }
+                                    //         
+                                    //        //remove up to here   --- end of volume hack....
+    
+    
+    
+    
+    
+    
+    // Store results
     
     Internal_Rep_ptr->
     mutable_action((int)Action_ID_vpar)->
@@ -231,6 +376,15 @@ std::string EIR::Interface_Output::Get_EIR__Action_Name(Evolvix::Action_ID ID_vp
     mutable_does()->
     mutable_parttransformation_exponentialwaitingtime_forward()->
     set_action_specific_rate_equation_instantiated_muparser(Expression.str());
+    
+    
+    
+    // DEBUG Print to screen to demonstrate what was done
+    std::cout << " Action " << Action_ID_vpar  << "\t\t" <<  Expression.str() <<  "\n" ;
+    
+    
+    
+    
 }
 
 
