@@ -177,10 +177,10 @@ Evolvix::Simulation_ID EIR::Interface_Input::Add_Simulation(){
 
 
 Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespace_ID_vpar,
-                                                       const std::string& Action_Name_rpar,
-                                                       const std::string&User_Index_vpar,
-                                                       const std::string& SubCat_Name_rpar,
-                                                       Evolvix::Item_ID SubCat_ID_vpar)
+           const std::string& Action_Name_rpar,
+           const std::string&User_Index_vpar,
+           const std::string& SubCat_Name_rpar,
+           Evolvix::Item_ID SubCat_ID_vpar)
 {
     Evolvix::Action_ID ID = Next_Action_ID++;
     
@@ -197,13 +197,15 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
     return ID;
 }
 
-void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namespace_ID_vpar,
-                                                   const Evolvix::Action_ID Action_ID_vpar,
-                                                   const std::string& Part_Name_rpar,
-                                                   const std::string& Sign_vpar,
-                                                   const std::string& Amount_vpar,
-                                                   const std::string& Amount_For_Propensity_vpar,
-                                                   const std::string& Interaction_rpar)
+void EIR::Interface_Input::Add_Part_Transformation(
+
+       const Evolvix::      Item_ID Namespace_ID_vpar,
+       const Evolvix::      Action_ID Action_ID_vpar,
+       const std::string&   Part_Name_rpar,
+       const std::string&   Sign_vpar,
+       const std::string&   Amount_vpar,
+       const std::string&   Amount_For_Propensity_vpar,
+       const std::string&   Interaction_rpar)
 {
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
     
