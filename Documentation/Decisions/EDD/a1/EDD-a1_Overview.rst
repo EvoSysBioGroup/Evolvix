@@ -1,173 +1,47 @@
 ================================================================================
-Evolvix Documentation Writing ReStructuredText Quickstart Template
+Evolvix Decision Documents Overview
 ================================================================================
 
-Coped and adopted from what LLVM recommends as Template.
+Laurence Loewe
 
 
-Introduction and Quickstart
-===========================
-
-This document is meant to get you writing documentation as fast as possible
-even if you have no previous experience with ReStructuredText. 
-
-The goal is to take you from the state of "I want to write documentation" 
-to actually getting started and then have everything committed 
-as quickly as possible.
-
-TODO: Adjust Links + commit address!
-You can find this document in ``docs/reStructuredText_QuickstartTemplate.rst``.
-You should copy it, open the new file in your text editor, write your docs, and
-then send the new document to Evolvix-commits for review.
-
-Focus on *content*. It is easy to fix the reStructuredText syntax
-later if necessary, although reStructuredText tries to imitate common
-plain-text conventions so it should be quite natural. A basic knowledge of
-reStructuredText syntax is useful when writing the document, so the last
-~half of this document (starting with `Example Section`_) gives examples
-which should cover most of your use cases.
-
-Let me say that again: focus on *content*. But if you really need to verify 
-the output of the reStructuredText processor "Sphinx" that we use, 
-see ``docs/README.txt`` for information.
-
-Once you have finished with the content, please send the ``.rst`` file to
-Evolvix-commits for review.
-
-TODO: Adjust Links + commit address!
+Filename : EDD-a1_Overview             
+Version  : v0r2c0
+Date     : 2014-07-16
+Superseded by : None Supersedes: none  
+Updated by: none Updates: none..... (see RFC)
 
 
-Guidelines
-==========
+Why Evolvix Decision Documents?
+===============================
 
-Try to answer the following questions in your first section:
+This page gives you a very brief overview over how to use an "Evolvix Decision Document" (or "EDD"). An EDD is a document that explains in writing some decision that is of relevance for the development of the evolvix language or the simulation system behind it.
+EDDs are our way of avoiding collective amnesia while developing evolvix!
 
-#. Why would I want to read this document?
+The development of a system as complex as evolvix requires answers to a large number of questions that often need to be looked at from many different angles by many different people. While the corresponding discussions are vital for developing a good design of the overall system, at some point decisions need to be made to be able to move forward. We want to document these decisions in order to:
 
-#. What should I know to be able to follow along with this document?
+*    Document where the decision process is at the moment for questions that are currently being discussed.
+*    Allow everybody to contribute input to decision processes. While final decisions rest with the lead developer Laurence Loewe, it is important to get input from a broad range of people. You may provide that critical insight that improves a certain aspect of evolvix!
+*   Have a central place where everybody can easily look up what decisions have been made up to now.
+*   Have a place where additional comments can be made about decisions that have already been made. This could be anything from further evidence that helps solidify the point to new aspects that would question the wisdom of the decision that was made at the time. Such "after decision" documentation can be very helpful in cases, where decisions may need to be revisited. While anyone can suggest revisiting a decision, it is up to the lead developer whether any decision will actually be revisited.
+*    Help new developers to understand why things are how they are and what they need to understand to move forward.
 
-#. What will I have learned by the end of this document?
+Each EDD has a lifecycle that
 
-Common names for the first section are ``Introduction``, ``Overview``, or
-``Background``.
+*    starts with an idea,
+*    gets a number assigned from the EDD repository (contact Laurence Loewe if you need one),
+*    goes through several iterations of drafts and discussions,
+*    finally gets decided and
+*    can continue to be discussed, corrected, decided again as necessary, but is never withdrawn from this EDD collection (even if rendered irrelevant by some later decisions). The current status of each EDD is always documented on the latest document.
 
-If possible, make your document a "how to". Give it a name ``HowTo*.rst``
-like the other "how to" documents. This format is usually the easiest
-for another person to understand and also the most useful.
+Each EDD has a person that is responsible for its current maintainence, i.e. an "owner". Ideally, all EDD content resides in these Confluence pages. However, sometimes additional files are necessary (e.g. OmniGraffle diagrams, Latex files, et). These are then stored in the EDD source code repository and independently backed up by Git.
 
-You generally should not be writing documentation other than a "how to"
-unless there is already a "how to" about your topic. The reason for this
-is that without a "how to" document to read first, it is difficult for a
-person to understand a more advanced document.
+More details about EDDs and how they work is explained in EDD-001.
 
-Focus on content (yes, I had to say it again).
-
-The rest of this document shows example reStructuredText markup constructs
-that are meant to be read by you in your text editor after you have copied
-this file into a new file for the documentation you are about to write.
-
-Example Section
-===============
-
-Your text can be *emphasized*, **bold**, or ``monospace``.
-
-Use blank lines to separate paragraphs.
-
-Headings (like ``Example Section`` just above) give your document its
-structure. Use the same kind of adornments (e.g. ``======`` vs. ``------``)
-as are used in this document. The adornment must be the same length as the
-text above it. For Vim users, variations of ``yypVr=`` might be handy.
-
-Example Subsection
-------------------
-
-Make a link `like this <http://evolvix.org/>`_. There is also a more
-sophisticated syntax which `can be more readable`_ for longer links since
-it disrupts the flow less. You can put the ``.. _`link text`: <URL>`` block
-pretty much anywhere later in the document.
-
-.. _`can be more readable`: http://en.wikipedia.org/wiki/LLVM
-
-Lists can be made like this:
-
-#. A list starting with ``#.`` will be automatically numbered.
-
-#. This is a second list element.
-
-   #. Use indentation to create nested lists.
-
-You can also use unordered lists.
-
-* Stuff.
-
-  + Deeper stuff.
-
-* More stuff.
-
-Example Subsubsection
-^^^^^^^^^^^^^^^^^^^^^
-
-You can make blocks of code like this:
-
-.. code-block:: c++
-
-   int main() {
-     return 0;
-   }
-
-For a shell session, use a ``console`` code block (some existing docs use
-``bash``):
-
-.. code-block:: console
-
-   $ echo "Goodbye cruel world!"
-   $ rm -rf /
-
-If you need to show LLVM IR use the ``llvm`` code block.
-
-.. code-block:: llvm
-
-   define i32 @test1() {
-   entry:
-     ret i32 0
-   }
-
-
-TODO: We need to define an Evolvix code-block:
-.. code-block:: Evolvix
+An overview page that indexes the various EDDs and their accession numbers can be found in EDD-002.
 
 
 
-Some other common code blocks you might need are ``c``, ``objc``, ``make``,
-and ``cmake``. If you need something beyond that, you can look at the `full
-list`_ of supported code blocks.
-
-.. _`full list`: http://pygments.org/docs/lexers/
-
-However, don't waste time fiddling with syntax highlighting when you could
-be adding meaningful content. When in doubt, show preformatted text
-without any syntax highlighting like this:
-
-::
-
-                          .
-                           +:.
-                       ..:: ::
-                    .++:+:: ::+:.:.
-                   .:+           :
-            ::.::..::            .+.
-          ..:+    ::              :
-    ......+:.                    ..
-          :++.    ..              :
-            .+:::+::              :
-            ..   . .+            ::
-                     +.:      .::+.
-                      ...+. .: .
-                         .++:..
-                          ...
-
-Hopefully you won't need to be this deep
-""""""""""""""""""""""""""""""""""""""""
 
 If you need to do fancier things than what has been shown in this document,
 you can mail the list or check Sphinx's `reStructuredText Primer`_.
