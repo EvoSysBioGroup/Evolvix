@@ -1,6 +1,8 @@
 ******************************************************************************************
-Changes in Syntax
+Changes from Past Syntax 
 ******************************************************************************************
+
+The following changes to the syntax from past versions were made.
 
 
 
