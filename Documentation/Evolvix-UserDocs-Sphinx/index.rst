@@ -68,7 +68,8 @@ Release Notes
    start-here/operation-system-specific-notes.rst
    release-notes/known-issues.rst
    release-notes/resolved-issues.rst
-   release-notes/syntax-changes.rst
+   release-notes/syntax-changes-future.rst
+   release-notes/syntax-changes-past.rst
    release-notes/files-included.rst
 
 
