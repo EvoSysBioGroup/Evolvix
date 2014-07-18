@@ -44,7 +44,7 @@ source_suffix = '.rst'
 master_doc = 'index'
 
 # General information about the project.
-project = u'Evolvix 0.2.0 Tutorial'
+project = u'Evolvix'
 copyright = u'2014, Jacob Goldfinger & Laurence Loewe'
 
 # The version info for the project you're documenting, acts as replacement for
