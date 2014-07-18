@@ -1,0 +1,24 @@
+************
+Syntax Guide 
+************
+
+Evolvix Quest
+
+
+
+
+Initial Amounts
+---------------
+
+Initial Amount of PART_NAME = VALUE
+
+This "sentence" is case-senstive except for PART_NAME and VALUE
+
+PART_NAME must be a valid C++ identifier, meaning:
+-only letters, digits, and underscore
+-can not begin with a digit or underscore
+-can not be a keyword 
+
+VALUE is any number greater than 0. No negative Part Amounts. 
+
+

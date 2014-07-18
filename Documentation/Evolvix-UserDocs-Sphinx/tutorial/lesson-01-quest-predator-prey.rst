@@ -161,8 +161,9 @@ All of this is very similar to a the concept of chemical reactions, where:
    Input_Molecule_A  + B    ----[react to produce]----->   Output_Molecule_C
 
 Indeed, Evolvix is using a syntax that mimics this way of writing chemical reactions.
-The reaction above would be written as the following Action in Evolvix:: 
+The reaction above would be written as the following Action in Evolvix:
 
+.. parsed-literal::
 	**Action**  { Input_Molecule_A  + B  ------>   Output_Molecule_C }
 
 Note that neither of the Actions above had specified a Rate. In Evolvix this would mean that
