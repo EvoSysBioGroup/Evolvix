@@ -1,0 +1,66 @@
+************
+Syntax Guide 
+************
+
+
+
+Evolvix Quest
+-------------
+
+The most basic Quest-Defining InfoBlock. Must be present in every Quest:
+
+Evolvix Quest { INFOTYPE: "This is the one-line SummaryText" 
+
+"""
+This is the completely optional DetailsText. 
+You can write whatever you want here, using any characters you want. (*$(*Q#$&(*2434
+Use triple quotes to encapsulate the DetailsText.
+"""
+
+}
+
+Valid choices for INFOTYPE are:
+Question, Motivation, Hypothesis, Purpose
+
+The SummaryText can be anything except quotes themselves ("). It must only be one line.
+
+The DetailsText is optional. DetailsText is encapsulated by triple quotes (""") 
+and can be as long as you want. It can contain any combination of characters except for 
+triple quotes.
+
+
+
+Initial Amount
+---------------
+
+Initial Amount of PART_NAME = VALUE
+
+This "sentence" is case-senstive except for PART_NAME and VALUE
+
+PART_NAME must be a valid C++ identifier, meaning:
+-only letters, digits, and underscore
+-can not begin with a digit or underscore
+-can not be a keyword 
+
+VALUE is any number greater than 0. No negative Part Amounts. 
+
+
+Simulate
+--------
+
+Simulate SIMULATION_METHOD until TIME
+
+SIMULATION can be:
+	deterministically
+	stochastically
+	
+TIME must be a positive number. 
+
+
+Action
+------
+
+Action ACTION_NAME { SCALAR1 Part1 ---[ Rate = VALUE ]---> SCALAR2 Part2 }
+
+SCALAR1 must be a value >= 1. It is optional, and if omitted 
+
