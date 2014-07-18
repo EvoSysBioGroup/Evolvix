@@ -114,8 +114,9 @@ In Evolvix we can do this with the "**Initial Amount**" phrase. It specifies
    - a Part identifier and
    - an Amount, which is assigned to the Part at the start of a simulation.
 
-Formally::
+Formally:
 
+.. parsed-literal::
    Initial Amount of *PartName* = *AmountNumber*  
  
 where the *PartName* and *AmountNumber* are substituted appropriately. Let's define
@@ -155,7 +156,9 @@ To define an Action we need to specify:
 
 All of this is very similar to a the concept of chemical reactions, where:
 
-    Input_Molecule_A  + B    ----[react to produce]----->   Output_Molecule_C
+
+.. parsed-literal::
+   Input_Molecule_A  + B    ----[react to produce]----->   Output_Molecule_C
 
 Indeed, Evolvix is using a syntax that mimics this way of writing chemical reactions.
 The reaction above would be written as the following Action in Evolvix:: 
@@ -286,12 +289,15 @@ Let's look at the complete **Quest**:
 
 .. parsed-literal::
 	**Evolvix Quest** { **Question**: How many hares and lynx will there be in five years? }
+	
 	**Initial Amount** of Hares = 27000
 	**Initial Amount** of Lynx = 8500
-	**Action** Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---> 2 Hares }
-	**Action** Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
-	**Action** Lynx_Breeding { 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---> 2 Lynx }
-	**Action** Lynx_Dying { 1 Lynx ---[ Rate = 0.225]---> 0 Lynx }
+	
+	**Action** Hares_Breeding { 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares}
+	**Action** Lynx_Eating    { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
+	**Action** Lynx_Breeding  { 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx }
+	**Action** Lynx_Dying     {           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx }
+	
 	**Simulate** deterministically until 5
 
 
@@ -306,24 +312,7 @@ We used the Lotka-Volterra equations for predator-prey dynamics to create the Ac
 
 	\frac{dLynx}{dt} = (0.000045 * Hares * Lynx) - (0.225 * Lynx)
 
-These equations were verified in the following paper:
 
-**********
-
-LL: This paper does not verify ANY equations. Also, it's about YEAST not Hare/Lynx!
-
-Gause, G.F. 1935. *Experimental demonstration of Volterra's periodic
-oscillations in the numbers of animals.* Journal of Experimental Biology
-12: 44-48.
-
-**********
-
-
-This is a pretty old model that was verified by a pretty old paper.
-Hence these are relatively simple equations. We wanted to keep things
-easy for this first lesson to greater facilitate your learning of
-Evolvix. All of the other lessons in the documentation will use much
-more recent models from much more recent papers.
 
 Because the Lotka-Volterra model is so old, we were unable to find a
 specific paper that describes the interaction between the Snowshoe Hare
