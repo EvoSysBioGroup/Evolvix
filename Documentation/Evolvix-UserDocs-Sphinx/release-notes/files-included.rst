@@ -19,7 +19,7 @@ Evolvix Home Folder Content Table below, along with the expertise needed to do s
 
 
 
-Evolvix Home Folder Content Table 
+Evolvix Home Folder Content Relevant for Beginners 
 ------------------------------------------------------------------------------------------ 
 
 +----------------------------+-------------------------------------------+---------------+ 
@@ -74,6 +74,17 @@ Evolvix Home Folder Content Table
 |                            | if there are syntax errors in here.       | R Syntax.     | 
 |                            |                                           |               | 
 +----------------------------+-------------------------------------------+---------------+ 
+
+
+
+
+Evolvix Home Folder Content Relevant for Programmers
+------------------------------------------------------------------------------------------ 
+
++----------------------------+-------------------------------------------+---------------+ 
+| File/Folder                | Description                               | Changeable    | 
+| in Evolvix Home Folder     | of what it does                           | by user?      | 
++============================+===========================================+===============+ 
 | Scripts/                   | Any non-compiled scripts needed for       | Usually, No.  | 
 |                            | Evolvix to execute normally               | Experts: Yes. | 
 |                            |                                           |               | 

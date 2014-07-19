@@ -90,7 +90,7 @@ more tutorials may become available online at http://evolvix.org/tutorial
 
 
 
-Evolvix-0.2.0 Mini Syntax Manual
+Mini Syntax Manual
 ------------------------------------------------------------------------------------------ 
 .. toctree::
    :maxdepth: 2

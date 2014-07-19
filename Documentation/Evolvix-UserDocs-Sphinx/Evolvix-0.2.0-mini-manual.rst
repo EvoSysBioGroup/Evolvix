@@ -1,9 +1,9 @@
 
 
-Evolvix 0.2.0 Mini-Syntax-Manual  
+Evolvix-0.2.0 Mini-Syntax-Manual  
 ================================================================================ 
 
-by Laurence Loewe, Iratxo Flores-Lorca and Jacob Goldfinger
+by Laurence Loewe, Jacob Goldfinger and Iratxo Flores-Lorca 
  | Laboratory of Genetics
  | Wisconsin Institute for Discovery
  | University of Wisconsin-Madison
