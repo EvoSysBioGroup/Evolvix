@@ -229,6 +229,119 @@ Windows::
 Where `YourQuestFileName.txt` is the Quest file that we added to the *Evolvix Home Folder*.
 
 
+6. Removing Errors
+__________________________________________________________________________________________
+
+Successful modeling is essentially an exercise in removing errors at different levels:
+
+    - Syntax Errors
+    - Modeling Errors
+    - Visualization Problems
+    
+Visualization Problems. 
+
+Unless you are an R expert and are happy to write your own scripts, 
+there is little you can configure out of the box 
+in Evolvix 0.2.0; the exceptions are simple plot axes labels etc, see this
+file in the Evolvix Home Folder, which should be pretty self-explanatory::
+
+    Quest.Plot.Configuration.R
+    
+It is copied along with the Quest Source Code to the Archive that holds the 
+information on a QuestRun.
+
+
+Modeling Errors.
+
+These are the hardest to catch, as they require a solid understanding of 
+complex dynamic biological networks if that is being modeled. 
+Often small parameter combination changes can have huge effects in terms of
+population sizes and computing times. 
+
+If your simulation does not end as expected, try a smaller simulation, i.e. 
+one where there are smaller Part Amounts.  
+
+Also, watch out for parts that are unintended. For example::
+
+    Rabbit, Rabbits
+    
+are two Parts that are as different to the computer as Rabbit and Fox. However,
+chances are, the real difference is just a typo. Future versions of 
+Evolvix will have facilities to catch such problems automatically. 
+But for now it is up to the modeler to ensure that all spellings are correct.
+
+
+Parser Errors.
+
+If there are any typos or wrong syntax statements in the Quest, the parser
+will spit out Error Messages. 
+
+Do pay attention to these. Sometimes a simulation can run seemingly OK despite 
+wrong input, generating results that could keep many biologists puzzled
+for a long time if it weren't clear that they are essentially caused by a bug. 
+
+Were there any parser errors? 
+
+Check this before you puzzle about weird biology.
+If you see this pattern::
+    
+        ========== Parse Start ==========
+        ========== Parse End   ==========
+ 
+With nothing in between as above, the parser was happy and did not report any errors.
+    
+An error looks like this::
+    
+        ``          ========== Parse Start ==========
+        
+        *** Oops! The Evolvix Parser had problems understanding your code near the following position: 
+            Filename    :   /Users/.../Default_Quest.Evolvix.txt
+            Linenumber  :   28            Position in line :   13   
+            Error reason is probably    : syntax error...
+                For Experts : 
+                Error Type:   0   Meaning:   Unexpected token
+                Problem may be near:
+                [Index: 167 (Start: -377477821-Stop: -377477818) ='Info', type<16> Line: 28 LinePos:12]
+        
+                     ========== Parse End   ==========
+        ``
+
+The currently employed parsing technology sometimes produces a long list of errors 
+that are really only caused by one or a few real errors.
+We are looking into ways for how to produce better error messages. 
+
+Above, the useful information is mostly the Linenumber / Position, and a few strings that
+indicate what might cause the parser to fail. 
+
+
+
+7. Output of a successful QuestRun
+__________________________________________________________________________________________
+
+Evolvix produces the following sample output on the command line (with a bit more whitespace)::
+
+  ``Welcome to Evolvix!
+    Version 0.2.0 will now process your Quest file.
+    Processing quest file: "/Users/..../Evolvix_0.2.0_OS_X_10.9_Release/Default_Quest.Evolvix.txt"
+    ========== Parse Start ==========
+    ========== Parse End   ==========
+    *****************
+    Using processed Quest file Default_Quest.Evolvix.txt.20140719_012351.epb.
+    Evolvix Worker Version 0.2.0 is starting.
+    Initializing the DAE_IDAS_Dense Worker
+    Starting the DAE_IDAS_Dense Worker
+    Plotting data produced by the worker
+    Plotting complete
+    *****************
+    A copy of the new PDFs and raw time series data is in Results/Most_Recent.
+    The new data is archived in Results/Temporary/eData_2014-07-19__01h23m51s
+    Run_and_Plot.sh script completed.  Exiting. ``
+
+It shows the various phases of a run and can be helpful for determining, 
+where something went wrong. 
+
+
+
 
 Navigating Evolvix
 ------------------------------------------------------------------------------------------

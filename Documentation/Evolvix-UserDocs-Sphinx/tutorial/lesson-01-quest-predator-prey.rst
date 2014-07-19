@@ -2,7 +2,7 @@
 Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action
 ****************************************************************************************** 
 
-by Jacob GoldFinger & Laurence Loewe
+by Jacob GoldFinger 
 
 Here we will cover:
 
