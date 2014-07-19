@@ -1,8 +1,10 @@
 ****************************************************************************************** 
-Lesson 1: A very simple model of predator-prey mass-action
+Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action
 ****************************************************************************************** 
 
-In this first lesson, we will cover:
+by Jacob GoldFinger & Laurence Loewe
+
+Here we will cover:
 
 - A very brief introduction to Evolvix and mathematical modeling
 - How to convert a simple biological model into Evolvix code
@@ -84,9 +86,8 @@ documenting our **Question**:
 Here we have declared that our Quest is devoted to answering the question specified.
 A one-line-summary of the Question is provided first (in single-double quotes) and
 additional details are provided later (in triple-double quotes). Later we will 
-learn that this structure here is called an "InfoBlock" and that the amount of details that 
-can be added here is virtually unlimited (more about that
-in Lesson 4).
+learn that this structure here is called an "InfoBlock" and that it 
+can carry a great amount of details.
 
 Now that we have begun our Quest by defining our Question, we are ready to
 describe those aspects of our system that we think are important for answering our Question.

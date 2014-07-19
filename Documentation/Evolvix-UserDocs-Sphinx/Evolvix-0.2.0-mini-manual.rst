@@ -19,9 +19,8 @@ start only with Evolvix Version 1, as we use semantic versioning (http://semver.
 
 To enable a simpler and more regular grammar some of the syntax documented here
 will be replaced in future versions of Evolvix. For more details, please see 
-http://evolvix.org/ and these notes:
-
-.. :target:    `release-notes/syntax-changes-future.rst`
+http://evolvix.org/ and these `notes on changes to be expected in the next releases of Evolvix 
+<release-notes/syntax-changes-future.html#future-changes-after-evolvix-0-2-0>`_.
 
 The rest of this document will give in a brief overview of various syntax 
 constructs that are used to tell Evolvix 0.2.0 what model to analyze and what 
@@ -39,8 +38,8 @@ Evolvix Quest { INFOTYPE: "This is the one-line SummaryText"
 
 """
 This is the completely optional DetailsText. 
-You can write whatever you want here, using any characters you want. (*$(*Q#$&(*2434
-Use triple quotes to encapsulate the DetailsText.
+You can write whatever you want here, using any characters you want. *$*Q#$&*2434 () {}
+Use triple quotes to encapsulate the DetailsText, including "Quotes".
 """
 
 }

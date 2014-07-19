@@ -10,8 +10,11 @@ Quick-start for the impatient
 A quick quide on basic use of Evolvix is in section 
 `How to get started with Evolvix <how-to-get-started-with-evolvix.html>`_.
 
-In a new Evolvix installation the file "Default_Quest.Evolvix.txt" should be in the
-main Evolvix folder. It contains a simple demo simulation. 
+In a new Evolvix installation the file:: 
+    
+    Default_Quest.Evolvix.txt 
+    
+should be in the main Evolvix folder. It contains a simple demo simulation. 
 To start this, go to the command line, navigate to the main Evolvix folder and type::
     
     ./Evolvix
@@ -20,11 +23,6 @@ To call your own Quest-file, add its name on the same line.
 This will cause Evolvix to parse the default Quest file, 
 run the simulations, write the raw data to the results folder
 and call the statistical programming language R (if installed) to plot the results.
-
-Important note for Windows Users
-
-`Windows 7: Must have VisualStudio installed or else it will not run <operation-system-specific-notes.html>`_. 
-More details in that section.
 
 From time to time updates and new tutorials will be published at
 
@@ -117,7 +115,7 @@ you can always find it here:
 This software is an early prototype 
 ------------------------------------------------------------------------------------------
 
-Like all very early alpha stage software you will find that this code will have all 
+Like all very early stage software you will find that this code will have all 
 sorts of rough edges and issues associated with it that we did not yet 
 have the time to work out. Please bear with us; we will do what we can to make this 
 more user friendly.

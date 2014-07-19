@@ -14,7 +14,7 @@ The list below is an advance notice for your information.
 
 
 
-After Evolvix 0.2.0 
+Future Changes After Evolvix 0.2.0 
 ********************************************************************************
 
 

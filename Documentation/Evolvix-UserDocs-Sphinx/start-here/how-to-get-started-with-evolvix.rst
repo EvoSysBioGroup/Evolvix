@@ -11,24 +11,64 @@ This document will cover:
 Installing Evolvix  
 ------------------------------------------------------------------------------------------ 
 
-Installing Evolvix is really easy! 
-All we need to do is download the Evolvix.zip package.  
-Unzipping the package will create a directory named *Evolvix*, 
-which contains everything needed for Evolvix. 
+Installing Evolvix is really easy! All you need to do is: 
+
+1. Download the Evolvix.zip package.  
+
+2. Unzip the package. This will create a directory named *Evolvix*, 
+   which contains everything needed for Evolvix. 
+   
 Evolvix does not  access  anything outside of this folder, 
-so we put here all the Quest files you want Evolvix to access.
+so put in there all the Quest files you want Evolvix to access.
 
 
-Running Evolvix
+Installing a good source code Editor   
+------------------------------------------------------------------------------------------ 
+
+If you never edited what professionals call "source code", then spare 
+yourself the pain and do not use Word or some other text editor that allows formatting etc.
+There are many free editors that are good enough for starting. 
+Some worth trying (in addition to LightTable):
+
+   - MacOSX:  TextWrangler from http://www.barebones.com/products/textwrangler/
+   - Windows: NotePad++    from http://notepad-plus-plus.org
+   - Linux:   You probably know an appropriate editor; other good ones are:
+   - Try Sublime (runs anywhere): http://www.sublimetext.com/3  
+   - LightTable runs anywhere and is "downloaded from the future": http://www.lighttable.com     
+
+
+Installing R for plotting   
+------------------------------------------------------------------------------------------ 
+
+To have Evolvix automatically produce plots whenever a QuestRun has finished,
+you need a recent R install on your computer. Download it from http://www.r-project.org/ 
+
+If a Quest completes computation, but plotting either crashes or takes too long
+(e.g. too much data), then you may want to make sure:
+ 
+   - You have the latest version of R
+   - You didn't send too much data to R for plotting, 
+     eg. by demanding too much precision in TimeSeries.
+   - You didn't adjust the axes for your plot to demand non-existent logs of negative values.
+   
+Our plotting code works with the latest R intall (3.1.1), but not with the one before (3.1.0)
+whereas older ones where OK mostly. Of couse you can write your own R scripts as all the raw
+time series data is accessible in the files of a QuestRun.
+
+
+Running Evolvix Efficiently
 ------------------------------------------------------------------------------------------
 
-To run Evolvix, we need to execute the following steps, which are explained below:
+The following steps explain how to run Evolvix without wasting much time on 
+navigation and other irrelevant complexities:
 
 1. Open a command line interface (CLI)
 2. Change the working directory to *Evolvix Home Folder*
 3. Shortcut to *Evolvix Home Folder*
 4. Check for a Quest file
 5. Run Evolvix
+
+We know, it would be easier to just press a button for this. We are working on it.
 
 
 1. Open a command line interface (CLI)
@@ -66,6 +106,9 @@ It is very important and is referred to throughout the documentation by names su
     * Evolvix folder
     * Evolvix main folder
     * Evolvix main directory
+
+If you know how to use the command line, that is all you need to know.
+For all others, here is how that works: 
 
 To change to this directory, 
 we type a 'change of directory' command into the terminal:
@@ -133,11 +176,23 @@ Let us know your favorite hint and we will put it here.
 
 4.  Check for a Quest File 
 __________________________________________________________________________________________
+
 For Evolvix to run, we need to have a Quest file in the working directory. 
-This means that we need a Quest in the *Evolvix Home Folder* that we just cd'd into. 
-If you just installed Evolvix, there should be a default Quest file 
-named *Default_Quest.Evolvix.txt* already there. 
-If we want to run a different Quest file, we need to drag or copy it 
+
+A Quest file contains a description of the Model (Actions, Part) you want to 
+compute and the TimeSeries you want to observe, along with the simulation Task
+you want performed.
+
+This means that we need a Quest in the *Evolvix Home Folder* that we just 
+cd'd into above.
+ 
+If you just installed Evolvix, there should be a default demo Quest file 
+named:: 
+
+    Default_Quest.Evolvix.txt
+
+already there. 
+If you want to run a different Quest file, you need to drag or copy it 
 into the *Evolvix Home Folder*. 
 
 
@@ -214,17 +269,29 @@ its name to indicate when the Quest ran that created this directory.
 3. Saved and deleted Quests
 __________________________________________________________________________________________
 
-Move any Quest folders that you want to keep to the folder "Saved" or some equivalent
-of your choice.
+Move any Quest folders that you want to keep to the folder 
 
-This makes it very easy to throw away many uninteresting Quests: just select
-them all in the Temporary directory and delete them. Nothing else is needed
-if you made sure that all important Quests have been moved to your "Saved" folder before.
+    Saved_(=moved_here_by_you)
+    
+or some equivalent folder of your choice.
+
+This makes it very easy to throw away many uninteresting QuestRuns, something 
+you will be doing a lot when you work with Evolvix.
+To do this just select all Runs to be deleted in the 
+    
+        Temporary 
+
+folder and delete them by moving them to your Trash. That's it. 
+
+Just make sure your important QuestRun Results have been moved to your "Saved" folder before.
 
 
-When using a git repository, results within the *Temporary* directory 
-will not be included in any commits. Thus, we have the *Saved* directory. 
-Files within the *Saved* directory will be included in git repository commits. 
-However, the user must manually drag desired results from the *Temporary* directory 
-to the *Saved* directory. Running Evolvix will never produce results in *Saved*. 
+When using a git repository, results in the *Temporary* and *Most_Recent* directory 
+will not be included in any commits (see the ".gitignore" file in the Evolvix Home Folder). 
+
+We set up the *Saved_(=moved_here_by_you)* directory so that files 
+in it will be included in git commits. 
+
+However, you must manually drag desired results from *Temporary*  
+to *Saved*. Running Evolvix will never produce results in *Saved*. 
 

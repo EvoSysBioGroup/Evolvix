@@ -31,8 +31,8 @@ Evolvix Home Folder Content Table
 |                            |                                           |               | 
 +----------------------------+-------------------------------------------+---------------+ 
 | help.html                  | Entry page for all documentation.         | No            | 
-|                            | Open on command-line using ``open``(Mac)  |               | 
-|                            | or ``start``(Win) commands.               |               | 
+|                            | Open on command-line using ``open`` (Mac) |               | 
+|                            | or ``start`` (Win) commands.              |               | 
 |                            |                                           |               | 
 +----------------------------+-------------------------------------------+---------------+ 
 | online-documentation-html  | All documentation is in this folder:      | No,           | 
@@ -62,8 +62,8 @@ Evolvix Home Folder Content Table
 |                            |                                           |               | 
 +----------------------------+-------------------------------------------+---------------+ 
 | Results/.../Quest          | Original Quest that was run and some      | Deletable.    | 
-|                            | transformations. Allows reproducing runs. |               | 
-|                            |                                           |               | 
+|                            | transformations. Allows reproducing runs  |               | 
+|                            | using the corresponding "Worker".         |               | 
 +----------------------------+-------------------------------------------+---------------+ 
 | Results/.../Raw_Time_Series| Raw data of results from this Quest.      | Deletable.    | 
 |                            |                                           |               | 
@@ -89,8 +89,22 @@ Evolvix Home Folder Content Table
 +----------------------------+-------------------------------------------+---------------+ 
 | Workers/                   | Compiled executables that do the work.    | No.           | 
 |                            | Each type of Task needs its executable.   |               | 
+|                            | They expect the "QuestName.epb" file in   | But you can   | 
+|                            | their folder to run. You can specify an   | easily re-run | 
+|                            | ".epb" file and even change the model by  | Quests and    | 
+|                            | giving the Name of the Part you want to   | even change   | 
+|                            | change and its new initial value.         | parameters.   | 
+|                            |                                           |               | 
+|                            | Call the workers with -h for help on      |               | 
+|                            | the command-line options for Workers:     |               | 
+|                            |                                           |               | 
+|                            |    Worker_SSA_SDM -h                      |               | 
+|                            |                                           |               | 
+|   Worker_DAE_IDAS_Dense    | Deterministic Simulator                   |               | 
+|   Worker_SSA_SDM           | Stochastic Simulator                      |               | 
 |                            |                                           |               | 
 +----------------------------+-------------------------------------------+---------------+ 
+
 
 
 Updates 

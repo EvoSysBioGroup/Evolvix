@@ -13,6 +13,10 @@ We have tons of ideas and a great lineup of features that we are working to
 implement, but that shouldn't overshadow your input. To make Evolvix usable,
 we need *your* input as well.
 
+
+`Quick-start instructions for the impatient are here 
+<start-here/welcome-to-evolvix.html#quick-start-for-the-impatient>`_.
+
 If you have feedback or suggestions for improvement, please contact us here:
 
     http://evolvix.org/contact/ 
@@ -23,34 +27,30 @@ If you have feedback or suggestions for improvement, please contact us here:
 We appreciate your help and patience while we work through the many issues and 
 inconveniences that come with prototypes. We believe it will be worth the wait and the effort.
 
-The version of Evolvix installed in this folder is:
+The version of Evolvix installed in this folder is::
 
+ 
  | Evolvix 0.2.0    
  | Release date 2014-07-18
  | 
- | brought to you by 
+ | Brought to you by 
  | 
  | The Evolvix Team 
- |  
  | Laboratory of Genetics
  | Wisconsin Institute for Discovery
  | University of Wisconsin-Madison
- | 
- |  * Laurence Loewe, Creator of Evolvix, Project leader
- |  * Seth Keel, Lead Developer, Systems Integration
- |  * Kurt Ehlert, Core Developer, Diverse Algorithms and Stochastic Simulator
- |  * Iratxo Flores-Lorca, Core Developer, Deterministic Simulator, TimeSeries, R-Plots
- |  * Jacob Goldfinger, Documentation writing and generation setup, Usability Testing
+ | + Laurence Loewe, Creator of Evolvix, Project leader
+ | + Seth Keel, Lead Developer, Systems Integration
+ | + Kurt Ehlert, Core Developer, Diverse Algorithms and Stochastic Simulator
+ | + Iratxo Flores-Lorca, Core Developer, Deterministic Simulator, TimeSeries, R-Plots
+ | + Jacob Goldfinger, Documentation writing and generation setup, Usability Testing
 
 More details and updates can be found here:
 
-    Background      http://evolvix.org/about
-
-    Tutorials       http://evolvix.org/tutorial
-    
-    Downloads       http://evolvix.org/download
-    
-    Contacts        http://evolvix.org/contact/ 
+|    Background      http://evolvix.org/about
+|    Tutorials       http://evolvix.org/tutorial
+|    Downloads       http://evolvix.org/download
+|    Contacts        http://evolvix.org/contact/ 
     
 
 Getting started 
@@ -74,9 +74,11 @@ Tutorial
 	tutorial/lesson-01-quest-predator-prey.rst
 
 
-A simple tutorial using an assumed model of Hares and Lynx to demonstrate how to define
-a simple Evolvix model in principle. Before the next release of Evolvix, 
-more tutorials are likely to become available online at http://evolvix.org/tutorial
+A similar tutorial on a one page poster, 
+also using an assumed model of Hares and Lynx to demonstrate how to 
+define a simple Evolvix model in principle. 
+Before the next release of Evolvix, 
+more tutorials may become available online at http://evolvix.org/tutorial
 
 
 .. image:: ./images/Evolvix_GettingStarted_v0r9c1-ScreenShot-Big.png
@@ -85,6 +87,16 @@ more tutorials are likely to become available online at http://evolvix.org/tutor
    :target: `Evolvix_GettingStarted_v0r9c1.pdf`_
 
 .. _Evolvix_GettingStarted_v0r9c1.pdf: ./_images/Evolvix_GettingStarted_v0r9c1-BigPoster.pdf
+
+
+
+Evolvix-0.2.0 Mini Syntax Manual
+------------------------------------------------------------------------------------------ 
+.. toctree::
+   :maxdepth: 2
+   
+   Evolvix-0.2.0-mini-manual.rst
+
 
 
 
