@@ -1,0 +1,434 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action &mdash; Evolvix 0.2.0 documentation</title>
+    
+    <link rel="stylesheet" href="../_static/default.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../',
+        VERSION:     '0.2.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="../_static/jquery.js"></script>
+    <script type="text/javascript" src="../_static/underscore.js"></script>
+    <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <link rel="top" title="Evolvix 0.2.0 documentation" href="../index.html" />
+    <link rel="next" title="Evolvix-0.2.0 Mini-Syntax-Manual" href="../Evolvix-0.2.0-mini-manual.html" />
+    <link rel="prev" title="How to get started with Evolvix" href="../start-here/how-to-get-started-with-evolvix.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../Evolvix-0.2.0-mini-manual.html" title="Evolvix-0.2.0 Mini-Syntax-Manual"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
+             accesskey="P">previous</a> |</li>
+        <li><a href="../index.html">Evolvix 0.2.0 documentation</a> &raquo;</li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="tutorial-start-modeling-with-evolvix-a-very-simple-model-of-predator-prey-mass-action">
+<h1>Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action<a class="headerlink" href="#tutorial-start-modeling-with-evolvix-a-very-simple-model-of-predator-prey-mass-action" title="Permalink to this headline">¶</a></h1>
+<p>by Jacob GoldFinger</p>
+<p>Here we will cover:</p>
+<ul class="simple">
+<li>A very brief introduction to Evolvix and mathematical modeling</li>
+<li>How to convert a simple biological model into Evolvix code</li>
+<li>How to use Evolvix to obtain information about this system</li>
+</ul>
+<div class="section" id="quests-question-and-mathematical-models">
+<h2>Quests, question and mathematical models<a class="headerlink" href="#quests-question-and-mathematical-models" title="Permalink to this headline">¶</a></h2>
+<p>A Quest is a pursuit made in order to obtain something. Creating an
+Evolvix Quest allows us to obtain information about the model of a biological system
+by simulating it with the goal to answer a question.</p>
+<p>A mathematical model describes a system in a particular mathematical
+form that builds on well defined assumptions and facilitates the computation of
+various properties of interest. There are various mathematical forms
+that are frequently used for building models of biological (and other) systems.
+Some of them are easier to compose than others.</p>
+<p>Evolvix provides a form that makes it relatively simple to describe a broad range of models.
+Once described in Evolvix, a particular model can be converted automatically into
+various mathematical forms that facilitate particular
+specific analyses or simulation techniques.</p>
+<p>It is important when building and analyzing mathematical models
+to keep the question in mind that motivated the construction of the model,
+otherwise we risk creating a model that answers a question that nobody asked.
+Our question is what we seek to know about a system and if we build a good model,
+this question will profoundly affect what we include into our model and what we abstract away
+or ignore. Because of this importance, Evolvix provides
+a way to make such motivating questions first-class citizens in the Evolvix code that
+describes models and simulation tasks.</p>
+<p>In this first lesson we will use a very simple biological model that
+consists of Snowshoe Hares (the prey) and Canada Lynx (the predators).
+We will create an Evolvix Quest to answer the Question of
+how many hares and lynx can we expect in five years if we start with specific
+population counts and defined rates of birth and death.</p>
+<p>The steps we will follow to create our Quest will be:</p>
+<ol class="arabic simple">
+<li>Define the Quest and Question</li>
+<li>Define the Initial Amounts of the Parts</li>
+<li>Define the Actions</li>
+<li>Define the Simulation</li>
+</ol>
+<p>Let&#8217;s make a Quest!</p>
+</div>
+<div class="section" id="define-the-quest-and-question">
+<h2>1. Define the Quest and Question<a class="headerlink" href="#define-the-quest-and-question" title="Permalink to this headline">¶</a></h2>
+<p>The first step is to define our Question. This Question motivates our Quest for answers,
+which we will obtain in the form of simulation results after a defined simulation Tasks
+have been completed.</p>
+<p>In this example, we want to know how many hares and lynx there will be
+after five years if we start with 27000 hares and 8500 lynx.</p>
+<p>Let&#8217;s begin by defining an <strong>Evolvix Quest</strong> and
+documenting our <strong>Question</strong>:</p>
+<pre class="literal-block">
+    <strong>Evolvix Quest</strong> {
+          <strong>Question</strong>: &quot;How many hares and lynx will there be in five years?&quot;
+          &quot;&quot;&quot;
+          We assume a starting point of
+             27000 Snowshoe Hares (have always enough to eat) and
+             8500 Canada Lynx (only eat Hares)
+          in the study area, which we assume to be closed
+          (no migration in our out of that part of Canada).
+          We also assume that no other species interact with either and
+          that the environment is constant enough and that
+          our birth and death rates are correct and don't change over the
+          time horizon we are interested in.
+          &quot;&quot;&quot;
+}
+</pre>
+<p>Here we have declared that our Quest is devoted to answering the question specified.
+A one-line-summary of the Question is provided first (in single-double quotes) and
+additional details are provided later (in triple-double quotes). Later we will
+learn that this structure here is called an &#8220;InfoBlock&#8221; and that it
+can carry a great amount of details.</p>
+<p>Now that we have begun our Quest by defining our Question, we are ready to
+describe those aspects of our system that we think are important for answering our Question.</p>
+</div>
+<div class="section" id="define-the-initial-amounts-of-the-parts">
+<h2>2. Define the Initial Amounts of the Parts<a class="headerlink" href="#define-the-initial-amounts-of-the-parts" title="Permalink to this headline">¶</a></h2>
+<p>A model in Evolvix consists of Parts and Actions.</p>
+<blockquote>
+<div><ul class="simple">
+<li><strong>Parts</strong> are the basic elements of a system. In our system there are two Parts:
+Hares and Lynx.</li>
+<li><strong>Actions</strong> are the events within the system that change the
+Amounts of our Parts. We will discuss Actions in the next section.</li>
+</ul>
+</div></blockquote>
+<p>Our Question is asking about the Amount of Hares and Lynx that
+will be there in five years. To compute this, we  need to define somewhere in our Quest
+how many Hares and Lynx there are now.</p>
+<p>In Evolvix we can do this with the &#8220;<strong>Initial Amount</strong>&#8221; phrase. It specifies</p>
+<blockquote>
+<div><ul class="simple">
+<li>a Part identifier and</li>
+<li>an Amount, which is assigned to the Part at the start of a simulation.</li>
+</ul>
+</div></blockquote>
+<p>Formally:</p>
+<pre class="literal-block">
+Initial Amount of <em>PartName</em> = <em>AmountNumber</em>
+</pre>
+<p>where the <em>PartName</em> and <em>AmountNumber</em> are substituted appropriately. Let&#8217;s define
+the Initial Amount for the Parts in our Quest, which is the number of
+Hares and Lynx there are right now (year 0):</p>
+<pre class="literal-block">
+<strong>Initial Amount</strong> of Hares = 27000
+<strong>Initial Amount</strong> of Lynx  =  8500
+</pre>
+<p>To state the obvious, these lines describe a system that consists of 27000 Hares
+and 8500 Lynx initially.</p>
+<p>Please note that Hares and Lynx are
+capitalized. Evolvix is case-sensitive: if we capitalize a Part name
+anywhere, we must capitalize it always.</p>
+<p>Now that we&#8217;ve defined the Initial Amounts, we can move on to describe
+the events that change these Amounts: the Actions.</p>
+</div>
+<div class="section" id="define-the-actions">
+<h2>3. Define the Actions<a class="headerlink" href="#define-the-actions" title="Permalink to this headline">¶</a></h2>
+<p>The Amounts of Hares and Lynx present in the system are constantly
+changing. In Evolvix, we use <strong>Actions</strong> to represent these changes.
+Every Action has a Rate that describes how often these changes occur (more often =
+higher Rate = higher Frequency = lower waiting time between events).  Our
+system consists of four Actions and we will cover each of them in detail.</p>
+<p>To define an Action we need to specify:</p>
+<ul class="simple">
+<li>The consumed Part(s)  (&#8220;Input&#8221;)</li>
+<li>The produced Part(s)  (&#8220;Output&#8221;)</li>
+<li>The Rate at which the Action occurs</li>
+</ul>
+<p>All of this is very similar to a the concept of chemical reactions, where:</p>
+<div class="highlight-python"><div class="highlight"><pre>Input_Molecule_A  + B    ----[react to produce]-----&gt;   Output_Molecule_C
+</pre></div>
+</div>
+<p>Indeed, Evolvix is using a syntax that mimics this way of writing chemical reactions.
+The reaction above would be written as the following Action in Evolvix:</p>
+<pre class="literal-block">
+<strong>Action</strong>  { Input_Molecule_A  + B  ------&gt;   Output_Molecule_C }
+</pre>
+<p>Note that neither of the Actions above had specified a Rate. In Evolvix this would mean that
+we can automatically assume a standard rate of 1.</p>
+<p>If we are working in a big system and want to make it easy to specify which Action
+we are discussing, then we can also specify a:</p>
+<ul class="simple">
+<li><tt class="docutils literal"><span class="pre">UserName</span></tt> like for example: <tt class="docutils literal"><span class="pre">MyFirst_Action</span></tt> and a</li>
+<li><tt class="docutils literal"><span class="pre">UserIndex</span></tt> which can just number all actions in the model in a sequence.</li>
+</ul>
+<p>This translates into the following syntax example, where we made the standard rate explicit:</p>
+<pre class="literal-block">
+<strong>Action</strong> UserIndex UserName { Input_Consumed_1 + Input_Consumed_2 ---[ Rate = 1 ]---&gt; Output_Produced }
+</pre>
+<p>Now back to hares and lynx. Before we code our Actions, it is important to
+think about the Question we are asking and the assumptions we make.
+We listed the most important assumptions as part of the details of the Question we
+specified when defining our Quest.</p>
+<p>These assumptions mean that our system consists
+solely of Snowshoe Hares and Canada Lynx. While other animals are certainly
+present in the real system, we assume that their presence has no effect
+on the Hares-Lynx system and can thus be ignored in our model.
+Another assumption we make is an unlimited supply of food for Hares, so we do not
+need to model vegetation either.</p>
+<p>These assumptions lead us to create four Actions for our Quest which
+implements what is known as the &#8220;Lotka-Volterra model of predator-prey dynamics&#8221;
+(see the more info on this model at the end of this lesson).</p>
+<p>In qualitative terms, these Actions are:</p>
+<ol class="arabic simple">
+<li>The Hares population increases due to the Hares breeding</li>
+<li>The Hares population decreases due to Lynx eating Hares</li>
+<li>The Lynx population increases due to Lynx breeding (to do so, they must consume enough Hares)</li>
+<li>The Lynx population decreases due to some Lynx dying of starvation</li>
+</ol>
+<p>Let&#8217;s convert these qualitative descriptions into valid Evolvix Actions by
+using the Action blue-print presented above. Details on how we obtained the
+the following rates are discussed at the end of this lesson.</p>
+<p><strong>Action 1</strong>: The Hares population increases due to the Hares breeding</p>
+<pre class="literal-block">
+<strong>Action</strong> 1 Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---&gt; 2 Hares }
+</pre>
+<p>This Action states that on average Hares reproduce into two Hares at an
+effective rate of 1.5 times per year.</p>
+<p><strong>Action 2</strong>: The Hares population decreases due to Lynx killing Hares</p>
+<pre class="literal-block">
+<strong>Action</strong> 2 Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---&gt; 1 Lynx }
+</pre>
+<p>This Action states that on average at a rate of 0.000225 times a year,
+one of the Lynx kills one of the Hares.</p>
+<p><strong>Action 3</strong>: The Lynx population increases due to Lynx eating Hares</p>
+<pre class="literal-block">
+<strong>Action</strong> Lynx_Breeding { 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---&gt; 2 Lynx }
+</pre>
+<p>This Action states that on average at a rate of 0.000045 times a year,
+one of the Lynx consumes one of the Hares to produces an additional
+Lynx. This may be confusing; note that this Action is very similar to
+Action 2. This will also be addressed in the supplement.</p>
+<p><strong>Action 4</strong>: The Lynx population decreases due to some Lynx dying from starvation</p>
+<pre class="literal-block">
+<strong>Action</strong> Lynx_Dying { 1 Lynx ---[ Rate = 0.225]---&gt; 0 Lynx }
+</pre>
+<p>This Action states that on average at a rate of 0.225 times year, a Lynx
+will die from starvation.</p>
+<p>Now that we have defined all of our Actions, we only have one step
+remaining: to define our simulation!</p>
+</div>
+<div class="section" id="define-the-simulation">
+<h2>4. Define the Simulation<a class="headerlink" href="#define-the-simulation" title="Permalink to this headline">¶</a></h2>
+<p>The purpose of a Quest is to answer a Question about a biological
+system. We asked the Question in step one. We converted our system into
+a series of Parts and Actions in steps two and three. To complete our
+Quest, we will <strong>Simulate</strong> our system in a manner that is sufficient to
+answer our Question.</p>
+<p>There are two broad classes of simulations in Evolvix: deterministic and
+stochastic. Stochastic simulations include randomness while
+deterministic simulations do not. This means that every time we run the
+same deterministic simulation of the same system, we will get the same
+results. For this tutorial, we will use a deterministic simulation.</p>
+<p>Our Question asked: &#8220;how many Lynx and Hares will there be in five
+years?&#8221;. We will Simulate our system deterministically for five years to
+answer this Question:</p>
+<pre class="literal-block">
+<strong>Simulate</strong> deterministically until 5
+</pre>
+<p>And that&#8217;s it! The Simulation we have defined is sufficient to answer
+our Question. We have now completed our Quest!</p>
+</div>
+<div class="section" id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Permalink to this headline">¶</a></h2>
+<p>We began this lesson with a discussion of Evolvix and mathematical
+modeling. We then discussed Quests and the procedure to construct one.
+The four steps to create a Quest are:</p>
+<ol class="arabic simple">
+<li>Define the Quest and Question</li>
+<li>Define the Initial Amounts of the Parts</li>
+<li>Define the Actions</li>
+<li>Define the Simulation</li>
+</ol>
+<p>Step one asks what we want to know about our biological system. Steps
+two and three convert that system into a usable format. Step four
+simulates the system to get us the information we want to know.</p>
+<p>Let&#8217;s look at the complete <strong>Quest</strong>:</p>
+<pre class="literal-block">
+<strong>Evolvix Quest</strong> { <strong>Question</strong>: How many hares and lynx will there be in five years? }
+
+<strong>Initial Amount</strong> of Hares = 27000
+<strong>Initial Amount</strong> of Lynx = 8500
+
+<strong>Action</strong> Hares_Breeding { 1 Hares          ---[ Rate = 1.5      ]---&gt; 2 Hares}
+<strong>Action</strong> Lynx_Eating    { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---&gt; 1 Lynx }
+<strong>Action</strong> Lynx_Breeding  { 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---&gt; 2 Lynx }
+<strong>Action</strong> Lynx_Dying     {           1 Lynx ---[ Rate = 0.225    ]---&gt; 0 Lynx }
+
+<strong>Simulate</strong> deterministically until 5
+</pre>
+</div>
+<div class="section" id="supplementary-info">
+<h2>Supplementary Info<a class="headerlink" href="#supplementary-info" title="Permalink to this headline">¶</a></h2>
+<p>We used the Lotka-Volterra equations for predator-prey dynamics to create the Actions in this lesson.</p>
+<div class="math">
+\[\frac{dHares}{dt} = (1.5 * Hares) - (0.000225* Hares * Lynx)\]\[\frac{dLynx}{dt} = (0.000045 * Hares * Lynx) - (0.225 * Lynx)\]</div>
+<p>Because the Lotka-Volterra model is so old, we were unable to find a
+specific paper that describes the interaction between the Snowshoe Hare
+and the Canada Lynx using that model. We were, however, able to find
+long-term data that suggest that both Hare <a class="footnote-reference" href="#id4" id="id1">[1]</a> and Lynx <a class="footnote-reference" href="#id5" id="id2">[2]</a> populations
+fluctuate in an 8-11 year cycle. It has also been verified that the Lynx
+population cycle follows the Hare population cycle <a class="footnote-reference" href="#id6" id="id3">[3]</a>. We created our own
+parameters for the Lotka-Volterra equations that created oscillations
+similar to these 8-11 year experimentally-proven oscillations, using the
+same population data that these papers used.</p>
+<p>The four Actions in the paper are based off the four terms of the two
+Lotka-Volterra equations.</p>
+<p>The first term in the first equation, <em>1.5 * Hares</em> , corresponds with
+the first Action: HaresBreeding. On average over the entire Hare
+population, each Hare produces another Hare at a rate of 1.5.</p>
+<p>You may have been confused by the similarity between the second and
+third Actions; LynxEating and LynxBreeding, which correspond to the
+second term of the first equation, <em>-0.000225 * Hares * Lynx</em> , and the
+first term of the second equation <em>0.000045 * Hares * Lynx</em> ,
+respectively. Whenever a Hare and a Lynx meet, the Lynx kills the Hare.
+Both of these Actions describe this interaction. However, Lynx eat
+Hares to use them as a energy source. Once they have consumed enough
+Hares, they will have gathered enough energy to reproduce. The Action
+HaresKilled states that a Lynx kills a Hare, but <em>does not</em> produce a
+Lynx from this kill, at a rate of 0.000225. The Action LynxBreeding
+states that a Lynx kills a hare, and <em>does</em> produce another Lynx from
+this kill, at a rate of 0.000045. To simplify this explanation, look at
+the ratio of the rates. 0.000225:0.000045 is the same as the ratio 5:1.
+You can think of these two Actions together as: it takes six Hares for a
+Lynx to gather enough energy to reproduce.</p>
+<p>The second term of the second equation  <em>0.225 * Lynx</em> corresponds with
+the fourth Action: LynxDying. When a Lynx fails to consume any Hares, it
+will die. On average over the entire Lynx population, a Lynx dies at a
+rate of 0.225.</p>
+<table class="docutils footnote" frame="void" id="id4" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id1">[1]</a></td><td>MacLulich DA (1957) The place of change in population processes. Journal of Wildlife Management 21: 293-299.&#8217;</td></tr>
+</tbody>
+</table>
+<table class="docutils footnote" frame="void" id="id5" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id2">[2]</a></td><td>Elton C, Nicholson M (1942) The ten-year cycle in the numbers of the lynx in Canada. Journal of Animal Ecology 11: 215-244.</td></tr>
+</tbody>
+</table>
+<table class="docutils footnote" frame="void" id="id6" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id3">[3]</a></td><td>Tyson R, Haines S, Hodges KE (2010) Modelling the Canada lynx and snowshoe hare population cycle: the role of specialist predators. Theoretical Ecology 3: 97-111.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+  <h3><a href="../index.html">Table Of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action</a><ul>
+<li><a class="reference internal" href="#quests-question-and-mathematical-models">Quests, question and mathematical models</a></li>
+<li><a class="reference internal" href="#define-the-quest-and-question">1. Define the Quest and Question</a></li>
+<li><a class="reference internal" href="#define-the-initial-amounts-of-the-parts">2. Define the Initial Amounts of the Parts</a></li>
+<li><a class="reference internal" href="#define-the-actions">3. Define the Actions</a></li>
+<li><a class="reference internal" href="#define-the-simulation">4. Define the Simulation</a></li>
+<li><a class="reference internal" href="#summary">Summary</a></li>
+<li><a class="reference internal" href="#supplementary-info">Supplementary Info</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="../start-here/how-to-get-started-with-evolvix.html"
+                        title="previous chapter">How to get started with Evolvix</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="../Evolvix-0.2.0-mini-manual.html"
+                        title="next chapter">Evolvix-0.2.0 Mini-Syntax-Manual</a></p>
+  <h3>This Page</h3>
+  <ul class="this-page-menu">
+    <li><a href="../_sources/tutorial/lesson-01-quest-predator-prey.txt"
+           rel="nofollow">Show Source</a></li>
+  </ul>
+<div id="searchbox" style="display: none">
+  <h3>Quick search</h3>
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../Evolvix-0.2.0-mini-manual.html" title="Evolvix-0.2.0 Mini-Syntax-Manual"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
+             >previous</a> |</li>
+        <li><a href="../index.html">Evolvix 0.2.0 documentation</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+        &copy; Copyright 2014 by the various contributors to Evolvix®.
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.2.2.
+    </div>
+  </body>
+</html>
