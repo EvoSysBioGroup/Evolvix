@@ -1,33 +1,57 @@
-.. sampledoc documentation master file
-   Adapt this file to your liking, but you will want to leave the root `toctree` directive.
+.. documentation master file
+   Adapt this file to your liking, but leave the root `toctree` directive.
 
 
-Welcome to the Evolvix prototype online help!
+Welcome to the Evolvix 0.2.0 Prototype Online Help!
 ==========================================================================================
 
-We started these pages to test simple ideas about how a good documentation system for
-Evolvix might look like. These texts are far from polished, in fact they are about as much
-a prototype as the main code of Evolvix at this point. So expect many rough edges. 
-If there is something you would 
-like to do in Evolvix or if something does not work as expected, please let us know. 
+The Evolvix vision is to make rigorous modeling easy.
+
+This documentation is one step in that direction. We know we have a long way to
+go, which is why this release and documentation is still in the prototype stage.
+We have tons of ideas and a great lineup of features that we are working to
+implement, but that shouldn't overshadow your input. To make Evolvix usable,
+we need *your* input as well.
+
+If you have feedback or suggestions for improvement, please contact us here:
+
+    http://evolvix.org/contact/ 
+
+| We'd like to hear about what you need to work productively in Evolvix.
+| We'd like to hear especially about what problems you have with Evolvix.
+
 We appreciate your help and patience while we work through the many issues and 
 inconveniences that come with prototypes. We believe it will be worth the wait and the effort.
 
-When reporting bugs, please state clearly the specific problem, include the Quest file and
-quote the following info that specifies which version of Evolvix is installed in this folder:
+The version of Evolvix installed in this folder is:
 
-     | Evolvix 0.2.0    
-     | Release date 2014-07-18
+ | Evolvix 0.2.0    
+ | Release date 2014-07-18
+ | 
+ | brought to you by 
+ | 
+ | The Evolvix Team 
+ |  
+ | Laboratory of Genetics
+ | Wisconsin Institute for Discovery
+ | University of Wisconsin-Madison
+ | 
+ |  * Laurence Loewe, Creator of Evolvix, Project leader
+ |  * Seth Keel, Lead Developer, Systems Integration
+ |  * Kurt Ehlert, Core Developer, Diverse Algorithms and Stochastic Simulator
+ |  * Iratxo Flores-Lorca, Core Developer, Deterministic Simulator, TimeSeries, R-Plots
+ |  * Jacob Goldfinger, Documentation writing and generation setup, Usability Testing
+
+More details and updates can be found here:
+
+    Background      http://evolvix.org/about
+
+    Tutorials       http://evolvix.org/tutorial
     
-The Evolvix Team at the Wisconsin Institute for Discovery, University of Wisconsin-Madison.
-
-* Laurence Loewe, Creator of Evolvix, Project leader
-* Seth Keel, Lead Developer, Systems Integration
-* Kurt Ehlert, Core Developer, Algorithms and Simulators
-* Iratxo Flores-Lorca, Core Developer, Tools and Visualization
-* Jacob Goldfinger, Technical Writer, Usability Testing
-
-
+    Downloads       http://evolvix.org/download
+    
+    Contacts        http://evolvix.org/contact/ 
+    
 
 Getting started 
 ------------------------------------------------------------------------------------------ 
@@ -39,7 +63,8 @@ Getting started
    start-here/welcome-to-evolvix.rst
    start-here/operation-system-specific-notes.rst
    start-here/how-to-get-started-with-evolvix.rst
-
+   
+    
 
 Tutorial 
 ------------------------------------------------------------------------------------------ 
@@ -74,7 +99,8 @@ Release Notes
    release-notes/syntax-changes-future.rst
    release-notes/syntax-changes-past.rst
    release-notes/files-included.rst
-
+   
+   
 
 Legal  
 ------------------------------------------------------------------------------------------ 

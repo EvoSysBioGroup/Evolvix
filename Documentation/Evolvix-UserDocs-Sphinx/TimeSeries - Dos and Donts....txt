@@ -5,9 +5,19 @@ Time Course of one or more amounts
 
 Need to be in this order….
 
+UserIndex ===  ....
 
 
-TimeSeries TIMESERIESNAME {  Does {
+############# Tested Example Code with Fox + rabbit below #################
+only tested code here...
+
+############# Tested Example Code with Fox + rabbit above #################
+
+
+
+
+
+TimeSeries UserIndex Name {  Does {
 Record Separately the Amount of Part         LISTOFCSP
 From                   				STARTVAL	["TIMEUNIT"] 
 Until                   				STOPVAL	[“TIMEUNIT”] 
