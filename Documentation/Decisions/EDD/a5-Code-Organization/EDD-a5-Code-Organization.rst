@@ -32,24 +32,31 @@ This is a brief overview of the folder structure presented below in more detail.
 Evolvix Main Repository/
 
     - Build/ 
+            /Documentation
+            /Build-Internals    (has still XCode Project....) 
+            /Install_Packages   (= no folder = 1 file)
+            /Evolvix_Home_Folder       // quick link to currently compiled working install
+            
     - Build_Scripts/
-    - CMake/  
+    - CMake/                
     - Documentation/
     - Examples/ 
-    - Testing/  
-    - Installation/     // working Evolvix install here? CPack?       
+    - Testing/  ?
+                    Del    - Installation/     // No:: should be in Build folder as CPack Binary installers....working Evolvix install here? CPack?       
     - License           --> Documentation/License/  
+                
+                    ? Source/           // Minimalist command line version of Core Evolvix 
+                    ? Source/Core/      // Minimalist command line version of Core Evolvix 
+                    ? Source/WebGUI/    // Put in separate package Evolvix_WebGUI...??
 
-    ? Source/           // Minimalist command line version of Core Evolvix 
-    ? Source/Core/      // Minimalist command line version of Core Evolvix 
-    ? Source/WebGUI/    // Put in separate package Evolvix_WebGUI...??
-
-    ? Package/          // ALL packages go in here OR separate by package manager
+    ? Packages          // ALL packages go in here OR separate by package manager
+        Repository/Packages/
     
-    ? PackNode/     or Package_Node/           = managed, downloaded etc by Node
-    ? PackCMakeWeb/ or Package_CMake_Download/ = downloaded and built by CMake
-    ? PackCMake/    or Package_CMake/          = built by CMake locally
-    ? PackEvolvix   or Package_Evolvix/        = Evolvix packages 
+                    
+                    ? PackNode/     or Package_Node/           = managed, downloaded etc by Node
+                    ? PackCMakeWeb/ or Package_CMake_Download/ = downloaded and built by CMake
+                    ? PackCMake/    or Package_CMake/          = built by CMake locally
+                    ? PackEvolvix   or Package_Evolvix/        = Evolvix packages 
       
         - PackageNameXYZ_GuaranteedToBe_UniqueInPackageStore/ = Package_Home_Folder
             - 1.2.4-Beta2/                                    = Package_Version_Home_Folder        
@@ -98,14 +105,15 @@ Repository/PackCMakeWeb/Package_Home_Folder/Package_Version_Home_Folder/
             - Reference_Auto                   (maybe "Autocompiled"   Doxygen ...)
             - Release_Notes
             - Tutorials
-                
-    -   Examples/
-    -   Testing/
+            - ExampleCode/
+            
     -   Source/             include dependencies here only if necessary; 
-    -   Package/            any external packages as needed; keet separate ...
+            -   Testing/    use gmock gtest and mocha ... or whatever .... 
+
+    -   Dependencies/            any external packages as needed; keet separate ...
     -   CMake/              follow Evolvix specifications/use Evolvix CMake system 
     -   Build_Scripts/
-    -   Build/ 
+    -   Build/     .... 
 
 
 Recommended Package-Structure for Independent Packages developed for Evolvix
@@ -126,7 +134,9 @@ Transition plan
 Very rough tentative roadmap with no dates attached:
 
 1. Keep version in the path of include headers as for now
+
 2. Seth hardcodes the version into CMake (=> upgrade == 1 CMake change vs many includes)
+
 3. Seth finds a dynamic way to adjust the version in CMake so the requested
    version is pulled down from the repository and compiled.
    
