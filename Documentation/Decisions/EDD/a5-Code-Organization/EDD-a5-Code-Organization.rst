@@ -5,32 +5,197 @@ Evolvix Code Organization
 Laurence Loewe
 Seth Keel
 
-Filename : EDD-a5-Code-Organization.rst             
-Version  : v0r3c0
-Date     : 2014-07-23
-Superseded by : None Supersedes: none  
-Updated by: none Updates: none..... (see RFC)
+Filename        : EDD-a5-Code-Organization.rst             
+Version         : v0r3c2 (SemanticVersion)
+Date            : 2014-07-25
+Stability       : Testing
+Superseded by   : None 
+Supersedes      : None  
+Updated by      : NextVersion
+Updates         : LastVersion
 
 ChangeLog:
 
-Modified by Laurence Loewe on 2014-07-25 version v0r3c1
-Modified by Laurence Loewe on 2014-07-24 version v0r3c0
-    "Clean up and tighten specification + add CMakeBuildPackage_FunctionDefs"
-
-Reviewed by Seth Keel on 2014-07-24 version v0r2c0
-    "Unify all packages of any language and purpose; how to make transition easy"
-        
-Created by Laurence Loewe on 2014-07-23 version v0r1c0 
-    "First draft after years of experimenting and many discussions with Seth"
+Modified by Laurence Loewe  on 2014-07-25 version v0r3c2 "More cleaning up + overview at beginning"
+Modified by Laurence Loewe  on 2014-07-25 version v0r3c1 "Details on Package structure written up"
+Modified by Laurence Loewe  on 2014-07-24 version v0r3c0 "Clean up and tighten specification + add CMakeBuildPackage_FunctionDefs"
+Reviewed by Seth Keel       on 2014-07-24 version v0r2c0 "Unify all packages of any language and purpose; how to make transition easy"     
+Created  by Laurence Loewe  on 2014-07-23 version v0r1c0 "First draft after years of experimenting and many discussions with Seth"
 
 
 
 Evolvix Project Code Folder Structure Overview
-======================================================================
+================================================================================
+
+This is a brief overview of the folder structure presented below in more detail.
+
+Evolvix Main Repository/
+
+    - Build/ 
+    - Build_Scripts/
+    - CMake/  
+    - Documentation/
+    - Examples/ 
+    - Testing/  
+    - Installation/     // working Evolvix install here? CPack?       
+    - License           --> Documentation/License/  
+
+    ? Source/           // Minimalist command line version of Core Evolvix 
+    ? Source/Core/      // Minimalist command line version of Core Evolvix 
+    ? Source/WebGUI/    // Put in separate package Evolvix_WebGUI...??
+
+    ? Package/          // ALL packages go in here OR separate by package manager
+    
+    ? PackNode/     or Package_Node/           = managed, downloaded etc by Node
+    ? PackCMakeWeb/ or Package_CMake_Download/ = downloaded and built by CMake
+    ? PackCMake/    or Package_CMake/          = built by CMake locally
+    ? PackEvolvix   or Package_Evolvix/        = Evolvix packages 
+      
+        - PackageNameXYZ_GuaranteedToBe_UniqueInPackageStore/ = Package_Home_Folder
+            - 1.2.4-Beta2/                                    = Package_Version_Home_Folder        
+              (or semantic versioning v1r2c4 or V1R2C4 or Va1Ra2Ca4 )
+              
+              
+
+Content of each Evolvix Package_Version_Home_Folder
+================================================================================
+
+Each CMake Package_Version_Home_Folder has the following files:
+
+Repository/PackCMakeWeb/Package_Home_Folder/Package_Version_Home_Folder/
+
+    -   CMakeList.txt 
+    -   CMakeFunctionBuildPackage.txt                       or: 
+        CMakeFunctionBuildPackage_UniqueNameOfPackage.txt   (TBD by Seth)
+    -   PackageInfo.txt
+ 
+            * Version       = Version name
+            * Stability     = Stability of API status as specified in EDD-a6 
+                              {Local, Experimental, ... Stable, ...Deprecated}
+            * License       = Not text, just Type for automated lookups.
+            * Dependencies  = Text specifying versions of packages needed 
+            * Info          = An Evolvix Infoblock on this PackageRelease
+            * ChangeLog     = What changed from the last version(s) 
+
+    -   Documentation/
+    
+            - _Start_Here/
+            - DesignDocs/                
+            - DesignDocs/Decision/                
+            - DesignDocs/Idea/              
+            - HowTo_Beginner/
+            - HowTo_General/
+            - HowTo_Programmer/
+            - HowTo_Administrator/
+            - index.html
+            - International/                    // Translations ... 
+            - Legal/                            // Actual License Texts
+            - Manual_Beginner
+            - Manual_General
+            - Manual_Programmer
+            - Manual_Administrator
+            - Reference_Manual                 (human written docs for each function...)
+            - Reference_Auto                   (maybe "Autocompiled"   Doxygen ...)
+            - Release_Notes
+            - Tutorials
+                
+    -   Examples/
+    -   Testing/
+    -   Source/             include dependencies here only if necessary; 
+    -   Package/            any external packages as needed; keet separate ...
+    -   CMake/              follow Evolvix specifications/use Evolvix CMake system 
+    -   Build_Scripts/
+    -   Build/ 
+
+
+Recommended Package-Structure for Independent Packages developed for Evolvix
+================================================================================
+
+Same as above if possible. 
+
+  
+  
+  
+  
+  
+  
+  
+Transition plan
+================================================================================
+
+Very rough tentative roadmap with no dates attached:
+
+1. Keep version in the path of include headers as for now
+2. Seth hardcodes the version into CMake (=> upgrade == 1 CMake change vs many includes)
+3. Seth finds a dynamic way to adjust the version in CMake so the requested
+   version is pulled down from the repository and compiled.
+   
+
+
+
+
+  
+  
+  
+  
+  
+
+
+CMake-Function-Call for each package
+================================================================================ 
+
+Eventually each package should get a CMake function that, if called with 
+the right parameters, builds everything that Evolvix needs to work.
+
+
+This function should be as regular as possible with the following Semantics:
+    
+    CMakeBuild_NameOfMyLibraryToBeBuilt (   
+        
+        Version_RequestedFor_Build_Min
+        Version_RequestedFor_Build_Max
+        
+        Stability_Requested_Min
+        Stability_Requested_Max
+        
+        BuildType                           (Debug, Release,     maybe Release-Debug (only eventually))
+        
+        Build_Folder                        (any path in a bigger folder; have default inside of Repo, if nothing given)
+        
+        License_MustBeCompatibleWith           
+        
+        Optimization_Level_Release          // ignored if no differences are offered (If that is a choice needed)
+        
+        Cores_UsableFor_ParallelBuild       (Default = 2? or 8? or 32?)   /// test for low powered ram?
+        
+        Build_Documentation                 (Default = false or not)
+        
+        Build_Static_Or_Dynamic             (default "Static") if dynamic not averrable, then error
+        
+        Build_Target                        ("TargetString"   == only build if supported, else return error message or warning)
+        
+        
+    ) 
+    
+    /// to be expanded by Seth as needed during implementation at some point in the future... 
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+Evolvix Project Code Folder Structure 
+================================================================================
 
 The Evolvix Project lives in what can be called the 
     
-    * Evolvix Main Repository   or
+    * Evolvix Main Repository        which is equivalent to  
     * Evolvix Developer Home
 
 
@@ -55,12 +220,6 @@ It has the following top level folders within:
     
 * Documentation
 
-
-
-
-
-
------- 
     - standard structure to make it easy to prepopulate docu with scraps 
       that help later to write the docs. Only have the folders that are needed.
     - see below for standard structure.
@@ -79,7 +238,7 @@ It has the following top level folders within:
     - just point to License in Documentation folder
     
   
-* Source_Core
+* ????? Seth to sort out  Source/Core   or  Core ???
 
     - all the sources needed for building a command line usable Evolvix install
     - only include code that does not belong to another package
@@ -92,7 +251,7 @@ It has the following top level folders within:
     - Think of this as the "Evolvix-Core"-package
 
 
-* Source_WebGUI
+* Source/WebGUI  ???   or separate package Evolvix_WebGUI...
 
     - all the sources needed for building WebGUI usable Evolvix install
     - only include code that does not belong to another package
@@ -108,28 +267,24 @@ It has the following top level folders within:
 
 * Package  
 
-    - one big folder wich all immutable + unique package links for download)
-
-            UniquePackageName1 == ONLY unique library name and NOT any Language in the name (multi-lang projects??) Put Lang in Package folder...
-                               === uniqueness is guaranteed by us talking for now (and in the future by some package management automatism that guarantees it..
-                    
-    
-          - UniquePackageName1/1.2.3/CMakeLists.txt         ( the reserved CMAKE MAIN starter file name.....  using one build function for downloading and building....)
-          - UniquePackageName1/1.2.3/PackageRepository ( could be git or svn or etc or unzipped file.... as long as CMake knows how to work with this.... using one build function for downloading and building....)
-                        PackageRepository  could be 
-                            - a submodule in git
-                            - a directly populated source folder that will be moved out at some point in the future
-                            - a CMake mediated download form an independent project....   === we have a Gitignore on THIS (ie. don  t commit this...)
-                                if downloaded a copy will be kept either at one folder up or in the Evolvix Developer Folder.. (Seth will test...)
-                    
-  
-          - UniquePackageName1/SemanticVersion1.2.3/RepoContentOfPackage (for downloading and building....)
-          - UniquePackageName1/SemanticVersion2.3.1/CMakeList (for downloading and building....)
-          - UniquePackageName3/SemanticVersion0.0.1/CMakeList (for downloading and building....)
-   =======
-* Examples ( example code for trying stuff out)
-* Testing  (all high level integration  test case code that is not elsewhere)
-* License  (repeat or point to License in Documentation folder)
+                                - one big folder wich all immutable + unique package links for download)
+                            
+                                        UniquePackageName1 == ONLY unique library name and NOT any Language in the name (multi-lang projects??) Put Lang in Package folder...
+                                                           === uniqueness is guaranteed by us talking for now (and in the future by some package management automatism that guarantees it..
+                                                
+                                
+                                      - UniquePackageName1/1.2.3/CMakeLists.txt         ( the reserved CMAKE MAIN starter file name.....  using one build function for downloading and building....)
+                                      - UniquePackageName1/1.2.3/PackageRepository ( could be git or svn or etc or unzipped file.... as long as CMake knows how to work with this.... using one build function for downloading and building....)
+                                                    PackageRepository  could be 
+                                                        - a submodule in git
+                                                        - a directly populated source folder that will be moved out at some point in the future
+                                                        - a CMake mediated download form an independent project....   === we have a Gitignore on THIS (ie. don  t commit this...)
+                                                            if downloaded a copy will be kept either at one folder up or in the Evolvix Developer Folder.. (Seth will test...)
+                                                
+                              
+                                      - UniquePackageName1/SemanticVersion1.2.3/RepoContentOfPackage (for downloading and building....)
+                                      - UniquePackageName1/SemanticVersion2.3.1/CMakeList (for downloading and building....)
+                                      - UniquePackageName3/SemanticVersion0.0.1/CMakeList (for downloading and building....)
 
    
   
@@ -155,7 +310,12 @@ It has the following top level folders within:
       Conclusion: Do not try to sort languages. Leave it to package names
       to specify where they belong to, if needed.
       
-    - TODO Resolve Question: Should we consider this alternative: 
+    - Name: "Packages", not "Modules". 
+      Purpose: Reserve "Modules" for LLVM-Modules, so it is easy to differentiate
+      when talking about it. Evolvix units of code are "Constructs", which could
+      be external Packages or be compiled to LLVM-Modules.
+      
+    - TODO Resolve Question: Should we consider this alternative:    ??????????
       Potentially create::
        
           one Package folder for each Package-management mechanism
@@ -185,7 +345,7 @@ It has the following top level folders within:
       At least for Packages in Package_CMake_Download and Package_CMake
       the following folder structure and paths shall be used::
       
-        Evolvix_Developer_Home/Package_CMake_Download/  = Package_Store_Folder
+        Evolvix_Developer_Home/Packages/CMake/Download/  = Package_Store_Folder
         PackageNameXYZ_GuaranteedToBe_Unique/           = Package_Home_Folder
         1.2.4-Beta2/                                    = Package_Version_Home_Folder        
     
@@ -295,43 +455,43 @@ Each package has the following files:
     Contains the following information, currently in an unstructured
     format; later this will be a structured format (TBD):
  
-    * Version   = Version name
-    * Quality   = File with status = from Local to stable in Quality grades specified in EDD-xyz
-    * License   = don't give text here, that should be in the Docu folder; Just indicate the Type for automated or quick lookups.
+    * Version       = Version name
+    * Stability     = File with status = from Local to stable in Quality grades specified in EDD-xyz
+    * License       = don't give text here, that should be in the Docu folder; Just indicate the Type for automated or quick lookups.
     * Dependencies  = Text specifying versions of other packages needed for building or using this, later replace by package manager info)
-    * Info      = An Evolvix Infoblock on this PackageRelease
-    * ChangeLog = What changed from the last version(s) made available in Evolvix
+    * Info          = An Evolvix Infoblock on this PackageRelease
+    * ChangeLog     = What changed from the last version(s) made available in Evolvix
 
 
 Each package has the following folders   (as needed for now in the E repostory , but that doesnt scale well, so we will rethink where to put this in the future. but for now lets collect this info in the E repo):
 
+                            
+                            File for Package-Info-File
+                                * Version   = File with version name + info + ... in format to be specified, right now informal
+                            
+                                * Languages   = list all language or compiler dependencies....
+                            
+                                * Stability   = File with status = from Local to stable in Quality grades specified in EDD-xyz
+                                * Dependencies-Config   ( (should just point to other packages, here this is Txt with versions, later replace by package manager info)
+                                * License
+                            
 
-File for Package-Info-File
-    * Version   = File with version name + info + ... in format to be specified, right now informal
-
-    * Languages   = list all language or compiler dependencies....
-
-    * Stability   = File with status = from Local to stable in Quality grades specified in EDD-xyz
-    * Dependencies-Config   ( (should just point to other packages, here this is Txt with versions, later replace by package manager info)
-    * License
-
-
-
-
-* Documentation = see struct below
-
-* Examples
-* Testing           (at the Evolivx CMake level...)
-
-
-* Source    ( the actua or external source code ..... or Source-Dev to distinguish from frozen versions if git is not used for that)
-
-  // probably should be in source repo.......
-    * CMake     (ideally following E principles...)
-    * Build_Scripts  (defined scripts for easy use
-
-    // *No build folder here, should all be in big build folder (unless that project wants an indpedent build folder here for other occasions) Build folder with git-ignore inside to automate integration into x...
-  =======
+                                    
+                                    
+                                    * Documentation = see struct below
+                                    
+                                    * Examples
+                                    * Testing           (at the Evolivx CMake level...)
+                                    
+                                    
+                                    * Source    ( the actua or external source code ..... or Source-Dev to distinguish from frozen versions if git is not used for that)
+                                    
+                                      // probably should be in source repo.......
+                                        * CMake     (ideally following E principles...)
+                                        * Build_Scripts  (defined scripts for easy use
+                                    
+                                        // *No build folder here, should all be in big build folder (unless that project wants an indpedent build folder here for other occasions) Build folder with git-ignore inside to automate integration into x...
+                                      =======
  
 Each package has the following folders:
 
@@ -393,23 +553,24 @@ Use consistent names across E projects to make it easier for users to navigate
 projects.
 
 * _Start_Here
-* Decisions                     EDD + EDI Logs / Journal
-* Evolvix-UserDocs-Sphinx
+* DesignDocs                subfolder Decision  and Idea     // just for E  ... EDD + EDI Logs / Journal
+
 * HowTo_Beginner
-* HowTo_Intermediate
-* HowTo_Professional
+* HowTo_General
 * HowTo_Programmer
+* HowTo_Administrator
+
 * index.html
 * International             Any translations duplicate this inside of their language folder... 
 * Legal
+
 * Manual_Beginner
-* Manual_       Intermediate
-* Manual_Introduction
-* Manual_Professional
+* Manual_General
 * Manual_Programmer
-* Manual_Reference
-* Reference                 (human written docs for each function...)
-* Reference_Autocompiled   (Doxygen ...)
+* Manual_Administrator
+
+* Reference_Manual                 (human written docs for each function...)
+* Reference_Autocompiled                (Doxygen ...)
 * Release_Notes
 * Tutorials
 
@@ -423,7 +584,7 @@ the right parameters, builds everything that Evolvix needs to work.
 
 This function should be as regular as possible with the following Semantics:
     
-    CMakeBuild_MyLibraryToBeBuilt (
+    CMakeBuild_NameOfMyLibraryToBeBuilt (   
         
         Version_RequestedFor_Build_Min
         Version_RequestedFor_Build_Max
@@ -435,22 +596,25 @@ This function should be as regular as possible with the following Semantics:
         
         Build_Folder    (any path in a bigger folder; have default inside of Repo, if nothing given)
         
-        License      
+        License_MustBeCompatibleWith           
         
-        Optimization_Level_Release   (If that is a choice needed)
+        Optimization_Level_Release   // ignored if no differences are offered (If that is a choice needed)
         
-        Cores_UsableFor_ParallelBuild    (Default = 2? or 8? or 32?)
+        Cores_UsableFor_ParallelBuild    (Default = 2? or 8? or 32?)   /// test for low powered ram?
         
         
-        Build_Documentation (Default = true or not)
+        Build_Documentation (Default = false or not)
         
-        Build_Static_Or_Dynamic    (default "Static")
+        Build_Static_Or_Dynamic    (default "Static") if dynamic not averrable, then error
         
         
         Build_Target ("TargetString"   == only build if supported, else return error message or warning)
         
         
     ) 
+    
+    /// to be expanded by Seth as needed during implementation at some point in the future... 
+    
     
 
 
