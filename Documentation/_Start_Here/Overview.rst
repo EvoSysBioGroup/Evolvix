@@ -19,6 +19,12 @@ Getting started quickly with a few examples.
  
 
 
+Installation
+------------------------
+
+Pointers to parts of the documentation that are relevant for installation.
+ 
+
 Release Notes
 ------------------------
 
@@ -35,6 +41,7 @@ Easy steps to follow for getting a certain task done, explained at different lev
  * Intermediate
  * Professional
  * Programmer
+ * Administrator
  
  
 Manuals
@@ -46,7 +53,7 @@ General introductions targeted at different levels:
  * Intermediate
  * Professional
  * Programmer
- 
+ * Administrator
  
  
 Reference
