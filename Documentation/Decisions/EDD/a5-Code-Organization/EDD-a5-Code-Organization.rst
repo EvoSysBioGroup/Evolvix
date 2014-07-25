@@ -3,7 +3,7 @@ Evolvix Code Organization
 ================================================================================
 
 Laurence Loewe
-
+Seth Keel
 
 Filename : EDD-a5-Code-Organization.rst             
 Version  : v0r3c0
@@ -11,10 +11,22 @@ Date     : 2014-07-23
 Superseded by : None Supersedes: none  
 Updated by: none Updates: none..... (see RFC)
 
+ChangeLog:
+
+Modified by Laurence Loewe on 2014-07-25 version v0r3c1
+Modified by Laurence Loewe on 2014-07-24 version v0r3c0
+    "Clean up and tighten specification + add CMakeBuildPackage_FunctionDefs"
+
+Reviewed by Seth Keel on 2014-07-24 version v0r2c0
+    "Unify all packages of any language and purpose; how to make transition easy"
+        
+Created by Laurence Loewe on 2014-07-23 version v0r1c0 
+    "First draft after years of experimenting and many discussions with Seth"
+
+
 
 Evolvix Project Code Folder Structure Overview
 ======================================================================
-
 
 The Evolvix Project lives in what can be called the 
     
@@ -43,6 +55,12 @@ It has the following top level folders within:
     
 * Documentation
 
+
+
+
+
+
+------ 
     - standard structure to make it easy to prepopulate docu with scraps 
       that help later to write the docs. Only have the folders that are needed.
     - see below for standard structure.
@@ -108,14 +126,182 @@ It has the following top level folders within:
           - UniquePackageName1/SemanticVersion1.2.3/RepoContentOfPackage (for downloading and building....)
           - UniquePackageName1/SemanticVersion2.3.1/CMakeList (for downloading and building....)
           - UniquePackageName3/SemanticVersion0.0.1/CMakeList (for downloading and building....)
+   =======
+* Examples ( example code for trying stuff out)
+* Testing  (all high level integration  test case code that is not elsewhere)
+* License  (repeat or point to License in Documentation folder)
+
+   
   
-  
 
 
 
+-----replace above by commit from Uni------
 
-Package-Structure
-===============================
+
+
+* Package
+    
+    - Goal: one big folder with all packages of any language.
+        
+        - We have a gradual mix of Languages that differentiate from
+          similar (C89, C99 (or just C?), C++98, C++11, C++14 (or just C++/C?))
+          to very different (C++ vs JavaScript): No point in trying to 
+          classify by drawing some arbitrary boundaries.
+        - Packages may become compatible to newer versions or have different
+          language bindings.
+        - Packages may genuinely use completely different languages.
+        
+      Conclusion: Do not try to sort languages. Leave it to package names
+      to specify where they belong to, if needed.
+      
+    - TODO Resolve Question: Should we consider this alternative: 
+      Potentially create::
+       
+          one Package folder for each Package-management mechanism
+          
+      This would make it easier to transition from one package manger to
+      another or help each package manager determine more easily its 
+      range of responsibilities. Potential Package Folders:
+      
+        - Package_Node              = managed, downloaded and 'built' by Node
+        - Package_CMake_Download    = downloaded and built by CMake
+        - Package_CMake             = built by CMake in main-repo as we have for all of them at the moment (do a separate one for CMake using sub-repos?) 
+        - Package_Evolvix           = Evolvix code that is actually a package (eg. Evolvix Standard Library or some other contribution)    
+      
+      More such folders if ever we need more different package managers 
+      (eg. Python PyPi, etc...) or if we write a new package manger (eg. 
+      based on Nix (http://nixos.org/nix) or other such ideas)
+      
+    - Goal: make packages as independent as possible.
+      Why:  make it easy for author to get credit for their work and facilitate its use in other projects as well. 
+      How:  each package should be its own repository, 
+      but must meet certain standards to be accepted into Evolvix 
+      at a certain stability level. GitHub now provides a citable DOI for
+      any repositories there, a big plus for any academic work.
+
+      
+    - Structure of a Package Folder:
+      At least for Packages in Package_CMake_Download and Package_CMake
+      the following folder structure and paths shall be used::
+      
+        Evolvix_Developer_Home/Package_CMake_Download/  = Package_Store_Folder
+        PackageNameXYZ_GuaranteedToBe_Unique/           = Package_Home_Folder
+        1.2.4-Beta2/                                    = Package_Version_Home_Folder        
+    
+    - Notes on Versioning:
+      
+        - Package_Version_Home_Folder may use non-semantic Versioning for 
+          experimental and other non-stable packages and allows for gaps to match  
+          external versioning schemes used by a given project. 
+          Treat versioning info as a string to enable the inclusion of 
+          HotFix, beta and other fine-grained versioning information.
+        - Goal for Non-Stable packages: 
+          Recommended: Should use Semantic Versioning (see http://semver.org) 
+          for all packages at the Evolvix Level.
+          Allowed: This can lead to diverging version-numbers for 
+          external projects that do not use semantic versioning.
+          Allowed: Skip an externally published version if that is not needed
+          in Evolvix.
+          Allowed: Use only parts of an external API for Evolvix.
+          If only parts of an API are used, then this should be repackaged as a 
+          new API in a new library that depends on the external one and that
+          uses semantic versioning for the new API. Such libraries MUST choose
+          a name that is similar but different from the original library to
+          indicate this (eg. by appending _EvolvixAPI or _BasicAPI or other...).
+        - Goal for Stable packages: 
+          Requirements: 
+            
+            - MUST use Semantic Versioning (see http://semver.org) 
+              for all packages at the Evolvix Level.
+            - MUST use a name that name that indicates any external
+              package that this is derived from (if any; but see trademarks) and 
+              MUST indicate differences from the external package to avoid
+              confusion with the external package itself.
+            - Allowed: This can lead to diverging version-numbers for 
+              external projects that do not use semantic versioning,
+              but confusion is low, as the Evolvix package has a different name.
+            - Allowed: Skip an externally published version if that 
+              is not needed in Evolvix. Not a problem, since these are 
+              two different packages that can evolve independently. 
+        
+        - MUST differentiate each version made available in Evolvix.
+          Purpose: allow different versions to live next to each other without 
+          conflicting names and forcing upgrades on unrelated code.
+          The different paths make it easy to include version specific headers;
+          but this can lead to link problems, if different versions are used
+          in the *same* executable. 
+          Future: we will develop automated mechanisms for addressing link 
+          conflicts more systematically; for now there are not that many potential conflicts.
+          In no case is there a reason to force the same version upgrades 
+          on different *independent* executables if upgrading only a single
+          executable.
+          
+        - MUST differentiate Semantic and non-semantic Versions in Format
+          of the version number. 
+          
+            - Non-semantic Versions: String of any format except for one
+              that looks like the SemanticVersionFormat described next.
+              If a project is to be referenced that uses the 
+              SemanticVersionFormat below, then prefix the name by
+              "External_" to enable easy automatic differentiation between
+              the Evolvix managed Semantic versions and other versioning schemes.
+            - Semantic Versions MUST all use the following 
+              SemanticVersionFormat. Example::
+              
+                Va0Ra0Ca1
+                
+              where::
+              
+                V = Version
+                R = Release
+                C = Change
+              
+              and:: 
+              
+                a0, a1, a2, ... a9, b10, b11, ... b99, c100, c101, ...
+              
+              are Sorted Counting Numbers (See TODO EDD-??), which ensure that
+              any alphabetical sorting based on any of these counts produces
+              a sequence that is identical with the numerical meaning
+              (without having to have many silly leading zeros).
+              
+              
+
+Content of each Evolvix Package_Version_Home_Folder
+================================================================================
+At least for Packages in Package_CMake_Download and Package_CMake
+the following folder structure and content shall be used *inside* of each
+Package_Version_Home_Folder::
+
+Each package has the following files:
+
+-   "CMakeList.txt" 
+    This filename is fixed and required as such by CMake, so that cannot 
+    be changed.
+    Open Question:
+    Does this define the big comprehensive 
+    CMakeFunctionBuildingPackage_NameOfPackage
+    (see below) or does this Actually build the project as a stand a lone?
+    
+-   "CMakeFunctionBuildingPackage_NameOfPackage.txt" 
+    TODO: Decide if this is in an dedicated file, maybe to make it easier
+    to swap these functions or have different ones for different uses....
+    If the package already uses CMake, then simply call the corresponding
+    CMake script. Mandatory: CMake of Evolvix must be able to find this
+    automatically without having to adapt code inside of CMake.
+    
+-   "PackageInfo.txt"
+    Contains the following information, currently in an unstructured
+    format; later this will be a structured format (TBD):
+ 
+    * Version   = Version name
+    * Quality   = File with status = from Local to stable in Quality grades specified in EDD-xyz
+    * License   = don't give text here, that should be in the Docu folder; Just indicate the Type for automated or quick lookups.
+    * Dependencies  = Text specifying versions of other packages needed for building or using this, later replace by package manager info)
+    * Info      = An Evolvix Infoblock on this PackageRelease
+    * ChangeLog = What changed from the last version(s) made available in Evolvix
+
 
 Each package has the following folders   (as needed for now in the E repostory , but that doesnt scale well, so we will rethink where to put this in the future. but for now lets collect this info in the E repo):
 
@@ -145,10 +331,61 @@ File for Package-Info-File
     * Build_Scripts  (defined scripts for easy use
 
     // *No build folder here, should all be in big build folder (unless that project wants an indpedent build folder here for other occasions) Build folder with git-ignore inside to automate integration into x...
+  =======
  
+Each package has the following folders:
+
+* "Documentation":  (see below for more details)
+
+* "Examples": Easy way in using example code.
+
+* "Testing": Rare edge case testing. 
+
+* "Source": store actual source code here; include dependencies here only if
+  necessary; 
+  
+* "Package" (or Packages-folders): any external packages that might be needed.
+  Ideally dependencies are kept as separate projects that are linked
+  in the same way as done here for Evolvix (to avoid the need to rebuild the
+  same package for numerous occasions, even if all use the same version;
+  however, this is not mandatory.)
+  
+* "CMake":  following the Evolvix specifications etc on this  
+
+* "Build_Scripts": defined scripts for easy building of the package (as needed)
+
+* "Build": a folder that is set up to be git-ignored it it exists and that
+  can always be deleted, as it is easy to recreate using the corresponding 
+  Build_Script. However, it must also be easy to remap the Build folder to any
+  external location (e.g. the Build-folder of Evolvix as a whole).
+  
+
+
+
+Recommended Package-Structure for Independent Packages developed for Evolvix
+================================================================================
+
+Independent projects can develop any way they like to accomodate a broad 
+range of needs and legacy structures. To simplify the review for and
+inclusion into the Evolvix system, we recommend using the same 
+high-level project structure as described above for the 
+Content of each Evolvix Package_Version_Home_Folder. 
+
+If an external Package provides all the information needed by Evolvix, then
+there is no need to set up corresponding structures in the
+Evolvix Package_Version_Home_Folder, as it will be enough to provide simple
+soft-links to the corresponding files/folders in the external Package. 
+
+If an external Package cannot provide all the information needed by Evolvix,
+then the Evolvix include will add whatever is needed in addition to what the
+Package already provides and then point to whatever Package information
+exists for more details.
+
+
+  
 
 Documentation-Structure
-===============================
+================================================================================
 
 The following files/folders are in the documentation folder if appropriate. 
 If not needed, then omit and put in place only once needed. 
