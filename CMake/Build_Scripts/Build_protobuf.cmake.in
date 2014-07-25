@@ -62,11 +62,16 @@ if(${Protobuf_Libs_Found} STREQUAL "TRUE" AND EXISTS "${Successful_Install_Flag}
 endif()
 
 # Make the destination directories
-execute_process(
-	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/include"
-	COMMAND ${CMAKE_COMMAND} -E make_directory "${Protobuf_Lib_Path}"
-	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
-)	
+if(NOT EXISTS "${Protobuf_Lib_Path}")
+	execute_process(
+		COMMAND ${CMAKE_COMMAND} -E make_directory "${Protobuf_Lib_Path}"
+	)
+endif()
+if(NOT EXISTS "@EVOLVIX_BUILD_DEPS_DIR@/bin/")
+	execute_process(
+		COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
+	)
+endif()
 
 if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
         

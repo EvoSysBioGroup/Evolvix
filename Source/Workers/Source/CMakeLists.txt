@@ -139,6 +139,27 @@ target_link_libraries(Worker_SSA_SDM
 
 #######################
 ##
+#  SSA_NRM
+##
+
+project(Worker_SSA_NRM)
+
+add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_NRM/Source"
+                 "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM/lib"
+)
+
+add_executable(Worker_SSA_NRM
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_SSA_NRM.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM.cpp"
+)
+
+target_link_libraries(Worker_SSA_NRM
+    Worker_Lib
+    SSA_NRM_Lib
+)
+
+#######################
+##
 #  CFD
 ##
 
