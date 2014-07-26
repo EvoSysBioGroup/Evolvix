@@ -32,20 +32,24 @@ This is a brief overview of the folder structure presented below in more detail.
 Evolvix Main Repository/
 
     - Build/ 
-            /Documentation
-            /Build-Internals    (has still XCode Project....) 
-            /Install_Packages   (= no folder = 1 file)
-            /Evolvix_Home_Folder       // quick link to currently compiled working install
+            /Documentation_HTML/        // we will have 2 targets: HTML and PDF, both built from reST
+            /Documentation_PDF/
+            /Build_IDE                  // has still XCode Project...., so _Internal would be confusing  
+            /Install_Packages           // No folder here, as CPack produces just 1 file 
+            /Home_Folder_LatestCompile  // Quick link to a working install based on the latest compile (IFF possible for Seth)
             
-    - Build_Scripts/
-    - CMake/                
-    - Documentation/
-    - Examples/ 
-    - Testing/  ?
-                    Del    - Installation/     // No:: should be in Build folder as CPack Binary installers....working Evolvix install here? CPack?       
-    - License           --> Documentation/License/  
+    - Build_Scripts/                    // all in one solution for users to call
+    - CMake/                            // no user serviceable parts in here...
+    - Documentation/                    // reST sources for building html or pdf docs
+                        // - Examples/   moved to Documentation                      
+                        // - Testing/    moved to Source
+    - License           --> Documentation/Legal/  
                 
-                    ? Source/           // Minimalist command line version of Core Evolvix 
+    ? Source/                           // Minimalist command line version of Core Evolvix 
+                                        // 
+        - Testing/                      // moved to Source (or Source in Package)
+    
+    
                     ? Source/Core/      // Minimalist command line version of Core Evolvix 
                     ? Source/WebGUI/    // Put in separate package Evolvix_WebGUI...??
 

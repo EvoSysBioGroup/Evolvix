@@ -23,20 +23,22 @@ Created  by Laurence Loewe  on 2014-07-25 version v0r1c0 "First draft after disc
 General Software Lifecycle applied to Evolvix
 ================================================================================
 
-This is a brief overview of the various stages of development of Evolvix coding projects.
+This is a brief overview of the various stages of development of Evolvix code.
 
 As taken from http://evolvix.org/dev/development-stages 
 
-For a system as complex as Evolvix, different coding projects will be at different stages in the software development lifecycle. It helps to distinguish the following stages of development:
+For a system as complex as Evolvix, different coding projects will be at 
+different stages in the software development lifecycle. It helps to distinguish 
+the following stages of development:
 
-  *  Idea
-  *  Planning
-  *  Research if needed
-  *  Design
-  *  Implementation
-  *  Prototype
-  *  Review
-  *  Production
+  *  Idea                   EDI
+  *  Planning               EDI
+  *  Research               EDI , EDD
+  *  Design                 EDI , EDD
+  *  Implementation             EDD
+  *  Prototype                  EDD
+  *  Review                     EDD
+  *  Production                 EDD
 
 
 
@@ -89,4 +91,7 @@ In Detail:
   *  Archive:       = Stable releases / functions that are no longer needed go here to support backwards compatibility. Must be frozen.
   *  Deprecated:    = Only for non-stable releases: use no longer recommended (newer API is so much better)
     
-Maybe we also need "Buggy" to label certain version such retroactively if found?
+TODO:   Maybe we also need "Buggy" to label certain version such retroactively if found?
+
+
+
