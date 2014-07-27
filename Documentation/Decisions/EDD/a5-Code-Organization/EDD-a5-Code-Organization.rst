@@ -6,22 +6,26 @@ Laurence Loewe
 Seth Keel
 
 Filename        : EDDDa5-Repository-Folder-Organization.rst             
-Version         : v0r4c1 (SemanticVersion)
-Date            : 2014-07-26
+Version         : v0r5c0 (SemanticVersion)
+Date            : 2014-07-27
 Stability       : Testing
 Superseded by   : None 
 Supersedes      : None  
 Updated by      : NextVersion
 Updates         : LastVersion
 
+
 ChangeLog:
 
+Modified by Laurence Loewe  on 2014-07-27 version v0r5c0 "OK. Done for now: First part is I think stable. After Review by Seth, Details can be cleaned up."
+Modified by Laurence Loewe  on 2014-07-26 version v0r4c1 "KO Intermediate version."
 Modified by Laurence Loewe  on 2014-07-25 version v0r3c2 "More cleaning up + overview at beginning"
 Modified by Laurence Loewe  on 2014-07-25 version v0r3c1 "Details on Package structure written up"
 Modified by Laurence Loewe  on 2014-07-24 version v0r3c0 "Clean up and tighten specification + add CMakeBuildPackage_FunctionDefs"
 Reviewed by Seth Keel       on 2014-07-24 version v0r2c0 "Unify all packages of any language and purpose; how to make transition easy"     
 Created  by Laurence Loewe  on 2014-07-23 version v0r1c0 "First draft after years of experimenting and many discussions with Seth"
 
+TODO: Review by Seth of part 1 before cleaning up details.
 TODO: fix Build/Code_Binary (review by Seth)
 
 
@@ -29,7 +33,7 @@ TODO: fix Build/Code_Binary (review by Seth)
 Evolvix Project Code Folder Structure Overview
 ================================================================================
 
-This is a brief overview of the folder structure presented below in more detail.
+This is an overview of the folder structure presented below in more detail.
 Folders end with "/", files end with nothing, links end with "-->". 
 Each table-row corresponds to a top level folder.
 Since the Evolvix Main Repository Folder layout is nearly identical to the
@@ -45,6 +49,14 @@ code stability level (See EDDDa6_).
 | Folder in Evolvix Main Repository     | Brief Comment on Purpose or Content  |
 +=======================================+======================================+
 |                                       |                                      | 
+| AllDownloads/                         | Like the "Build" folder, this is a   | 
+|                                       | temporary folder not committed to the| 
+|                                       | Repository. It stores all downloads  | 
+|                                       | that are made during Building for    | 
+|                                       | future reuse to save bandwidth.      | 
+|                                       | Name chosen to be next to "Build"    | 
+|                                       | to ease deleting them both.          | 
+|                                       |                                      | 
 +---------------------------------------+--------------------------------------+
 | Build/                                | All deletable auto-generated code    | 
 +---------------------------------------+--------------------------------------+
@@ -52,10 +64,13 @@ code stability level (See EDDDa6_).
 +---------------------------------------+--------------------------------------+
 | Build/Documentation_PDF/              | PDF  target from reST using LaTeX    |
 +---------------------------------------+--------------------------------------+
-| Build/Code_Binary/ or Build_Code/ ??  | has XCode Project etc, so            |
-| or /Code_Project/ or /Code_ProjectIDE | Build_Internal would be confusing    | 
+| Build/Code_Binary/ (?or/Build_Code/   | has XCode Project etc, so            |
+| or/Code_Project/ or/Code_ProjectIDE/?)| Build_Internal would be confusing    | 
+|                                       | Name TBD by Seth                     | 
 +---------------------------------------+--------------------------------------+
-| Build/Install_Package_PlatformX       | No folder, as CPack makes only 1 file|
+| Build/Install_Packages                | Folder: CPack may build >1 installers| 
+| Build/Install_Packages/FunctXPlatformY| Each Installer carries Functionality,| 
+|                                       | Platform and Version in its name.    | 
 +---------------------------------------+--------------------------------------+
 | Build/Home_Folder_LatestCompile -->   | Convenience link to a working install| 
 |                                       | based on the latest compile          |
@@ -63,32 +78,43 @@ code stability level (See EDDDa6_).
 +---------------------------------------+--------------------------------------+
 |                                       |                                      | 
 +---------------------------------------+--------------------------------------+
-
-
-+---------------------------------------+--------------------------------------+
-|                                       |                                      | 
-+---------------------------------------+--------------------------------------+
-|   |   |
-|   |   |
-|   |   |
-|                                       |                                      | 
-|                                       | 
-| PackageInfo.txt                       
- 
-    * Version       = Version name
-    * Stability     = Stability of API status as specified in EDDDa6 
-                      {Local, Experimental, ... Stable, ...Deprecated}
-    * License       = Not text, just Type for automated lookups.
-    * Dependencies  = Text specifying versions of packages needed 
-    * Info          = An Evolvix Infoblock on this PackageRelease
-    * ChangeLog     = What changed from the last version(s) 
-
-
-
-+---------------------------------------+--------------------------------------+
 | Build_Scripts/                        | Build all-with-one-call for users    | 
 +---------------------------------------+--------------------------------------+
 | CMake/                                | Dragons. No user serviceable parts.  | 
+|                                       | CMake-build infrastructure.          |
++---------------------------------------+--------------------------------------+
+|                                       | The following 2 files could help make| 
+|                                       | the build system easier by making    | 
+|                                       | each package both an independent     | 
+|                                       | project and a Package that fits into | 
+|                                       | the Evolvix CMake System.            | 
+|                                       | Use is TBD by Seth                   | 
++---------------------------------------+--------------------------------------+
+| CMakeList.txt                         | Dragons. Explain at top of file that | 
+| (TBD by Seth)                         | this is here solely to make it easy  | 
+|                                       | to include this project/package into | 
+|                                       | other CMake Projects.                |
+|                                       | This can't be moved and can't be     |
+|                                       | renamed, as CMake expects this name. |
++---------------------------------------+--------------------------------------+
+| ?CMakeFunctionBuildPackage.txt        | This file defines the CMake function |
+| ?CMakeFunctionBuildPackage_XYZ.txt    | that builds this whole package up to |
+| (TBD by Seth)                         | the specification provided (see      |
+|                                       | CMakeBuild_NameOfMyLibraryToBeBuilt  |
+|                                       | as specified below).                 |
+|                                       | The "NameOfMyLibraryToBeBuilt"/"XYZ" |
+|                                       | MUST be unique in Evolvix, so these  |
+|                                       | Names are centrally managed (ask     |
+|                                       | early if you need a name eventually) |
+|                                       | TBD by Seth, if this file has a      |
+|                                       |                                      | 
+|                                       |  - generic name known to CMakeScripts|
+|                                       |  - carries the package name "_XYZ" or|
+|                                       |  - best lives in CMakeList.txt or    |
+|                                       |  - maybe in the CMake folder.        |
+|                                       |                                      | 
++---------------------------------------+--------------------------------------+
+|                                       |                                      | 
 +---------------------------------------+--------------------------------------+
 | Documentation/                        | reST sources to build formatted docs.| 
 |                                       | Of the following folders only use    |
@@ -96,9 +122,14 @@ code stability level (See EDDDa6_).
 |                                       | folders, do not make up new names for|
 |                                       | what is essentially the same concept.|
 |                                       | Collect Docs content scraps early on.| 
-|                                       | Leave formatting for later doc stage.| 
+|                                       | Leave formatting for later doc stage.|  
+|                                       | Each folder here has its own build   |
+|                                       | code stored in itself to allow for   |
+|                                       | independent layout for each folder.  |
++---------------------------------------+--------------------------------------+
 | Documentation/_Start_Here/            | Quick intro overview of all folders: |
 |                                       | What-is-where help. Replaces ReadMe. |
++---------------------------------------+--------------------------------------+
 | Documentation/DesignDocs/             | Authoritative Source on Design of    |       
 |                                       | this system and how it evolved.      |
 |                                       | Has immutable DesignDocDecision (DDD)|
@@ -106,16 +137,19 @@ code stability level (See EDDDa6_).
 |                                       | document it all like a journal       |
 |                                       | (`see RFC system                     |
 |                                       | <http://www.ietf.org/rfc.html>`_).   |
++---------------------------------------+--------------------------------------+
 | Documentation/DesignDocs/_Start_Here  | Quick intro overview for DesignDocs  |              
++---------------------------------------+--------------------------------------+
 | Documentation/DesignDocs/Decision/    | DDD-# = Design_Document_of_Decision-#|
 |                                       | Immutable Journal of Decision DDDs   | 
 |                                       | The first few are reseved to spell   |
 |                                       | out some general best practices.     |
 |                                       | A new Package can copy/adapt the     |
-|                                       | Evolvix counter parts as long as they|
+|                                       | Evolvix counterparts as long as they |
 |                                       | change the name of the "Journal" and | 
 |                                       | make it impossible to confuse these  |
 |                                       | (see License for details).           |
++---------------------------------------+--------------------------------------+
 | Documentation/DesignDocs/Idea/        | DDI-# = Design_Document_of_Idea-#    |
 |                                       | Immutable Journal of Idea DDIs       |         
 |                                       | Decisions are more permanent,        | 
@@ -129,126 +163,179 @@ code stability level (See EDDDa6_).
 |                                       | negative (Don't)                     | 
 |                                       | Decisions. Since already formatted as| 
 |                                       | reST, moving a matured Idea from DDI | 
-|                                       | to DDD is quick.                     | 
+|                                       | to DDD is quick. Use Confluence if   | 
+|                                       | such quick moves are not important.  | 
++---------------------------------------+--------------------------------------+
 | Documentation/DesignDocs/Index        | Mutable collection of indices making | 
 |                                       | it easy to navigate the DDD and DDIs |              
++---------------------------------------+--------------------------------------+
 | Documentation/DesignDocs/Intro        | Mutable introduction to current state| 
 |                                       | of design, pointing to DDDs/DDIs.    |         
-| Documentation/ExampleCode/            | Any Code examples that demonstrate
-|                                       | use of this Package
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/HowTo_Beginner/         | 
-|                                       | 
-|                                       | 
-| Documentation/HowTo_Teacher/          | 
-|                                       | 
-| Documentation/HowTo_General/          | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/HowTo_Programmer/       | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/HowTo_Administrator/    | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/index.html              | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/International/          |                // Translations ... 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Legal/                  |                  // Actual License Texts
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Manual_Beginner/        |        | 
-|                                       | 
-|                                       | 
-| Documentation/Manual_Teacher/         | 
-|                                       | 
-| Documentation/Manual_General/         | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Manual_Programmer/      | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Manual_Administrator/   | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Reference_Manual/       |                  (human written docs for each function...)
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Reference_Auto/         |                    (maybe "Autocompiled"   Doxygen ...)
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Release_Notes/          | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
-| Documentation/Tutorials/              | 
-|                                       | 
-|                                       | 
-|                                       | 
-|                                       | 
 +---------------------------------------+--------------------------------------+
-    - License           --> Documentation/Legal/  
-                
+| Documentation/ExampleCode/            | Any Code examples that demonstrate   |
+|                                       | use of this Package                  |
 +---------------------------------------+--------------------------------------+
-    ? Source/                           // Minimalist command line version of Core Evolvix 
-                                        // D
-                        // - Testing/    moved to Source
-                                        
+| Documentation/HowTo_Beginner/         | Practical steps to help beginners    |
+|                                       | with specific tasks. No big picture. |
 +---------------------------------------+--------------------------------------+
-        - Testing/                      // moved to Source (or Source in Package)
-    
-    
-                    ? Source/Core/      // Minimalist command line version of Core Evolvix 
-                    ? Source/WebGUI/    // Put in separate package Evolvix_WebGUI...??
+| Documentation/HowTo_Teacher/          | ... same for teachers                |
++---------------------------------------+--------------------------------------+
+| Documentation/HowTo_General/          | ... same for general/advanced users  |
++---------------------------------------+--------------------------------------+
+| Documentation/HowTo_Programmer/       | ... same for programmers             |
++---------------------------------------+--------------------------------------+
+| Documentation/HowTo_Administrator/    | ... same for admins                  |
++---------------------------------------+--------------------------------------+
+| Documentation/index.html              | Index to main file in _Start_Here    |
++---------------------------------------+--------------------------------------+
+| Documentation/International/          | For translations as they appear      |
+|                                       | replicate this docu-folder inside    |
+|                                       | a language folder in here.           |
++---------------------------------------+--------------------------------------+
+| Documentation/Legal/                  | Actual License Texts etc Legal Info  |
++---------------------------------------+--------------------------------------+
+| Documentation/Manual_Beginner/        | More coherent presentation of the    |
+|                                       | bigger picture for Beginners.        |
++---------------------------------------+--------------------------------------+
+| Documentation/Manual_Teacher/         | ... same for teachers                |
++---------------------------------------+--------------------------------------+
+| Documentation/Manual_General/         | ... same for general/advanced users  |
++---------------------------------------+--------------------------------------+
+| Documentation/Manual_Programmer/      | ... same for programmers             |
++---------------------------------------+--------------------------------------+
+| Documentation/Manual_Administrator/   | ... same for admins                  |
++---------------------------------------+--------------------------------------+
+| Documentation/Reference_Manual/       | Human written docs for each function |
++---------------------------------------+--------------------------------------+
+| Documentation/Reference_Auto/         | Auto compiled from Code by Doxygen...|
+|                                       | Put here what is to be added to the  |
+|                                       | content collected from source code.  |
+|                                       | The actual full compilation will then|
+|                                       | be in the Build folder.
++---------------------------------------+--------------------------------------+
+| Documentation/Release_Notes/          | What changed between versions summary|
++---------------------------------------+--------------------------------------+
+| Documentation/Tutorials/              | Making it most easy to start         |
++---------------------------------------+--------------------------------------+
+|                                       |                                      | 
++---------------------------------------+--------------------------------------+
+| License   --> Documentation/Legal/    | Make it easy to find the License     |
++---------------------------------------+--------------------------------------+
+|                                       |                                      | 
++---------------------------------------+--------------------------------------+
+| Source/                               | All source code specific to this     |
+|                                       | project/package. Here a minimalist   |
+|                                       | command line version of Core Evolvix.|
+|                                       | (WebGUI is extra Package).           |
+|                                       | Any code structure is OK, but        |
+|                                       | headers for external use need to be  |
+|                                       | - known to CMake                     |
+|                                       | - easy to include by other packages  |
+|                                       | TBD by Seth (see Headers folder)     |
++---------------------------------------+--------------------------------------+
+| Source/Headers/                       | All headers to be included for       |
+|                                       | external use of the Package are here.|
++---------------------------------------+--------------------------------------+
+| Source/Testing/                       | All code that tests everything here, |
+|                                       | Can call all tests of all packagers  |
++---------------------------------------+--------------------------------------+
+|                                       |                                      | 
++------------------------------------------------------------------------------+
+| PackageInfo.txt::                                                            |
+|                                                                              |
+|    * Name          = Official Name of Package (must be unique in Evolvix)    |
+|    * Version       = Version identifier of the current version (see EDDDa2_) |
+|    * Stability     = Stability of API status as specified in EDDDa6          | 
+|                      {Local, Experimental, ... Stable, ...Deprecated}        |
+|    * License       = Not text, just Type for automated lookups.              |
+|    * PackagesNeeded= Text specifying versions of packages needed             |
+|    * Dependencies  = Names+versions of Dependencies that are not Packages    |
+|    * Info          = An Evolvix Infoblock on this PackageRelease             |
+|    * ChangeLog     = What changed from the last version(s)                   |
+|                                                                              |
++------------------------------------------------------------------------------+
+|                                       |                                      | 
++------------------------------------------------------------------------------+
+| Packages/                             | PackageStore for all Packages used.  |
+|                                       | Decision: ALL packages go in here    |
+|                                       | and are managed by CMake.            |
+|                                       | Should we decide to also use another |
+|                                       | system to manage packages at the     |
+|                                       | Evolvix level in addition to this,   |
+|                                       | then its PackageStore will get a     |
+|                                       | different name (eg. PackagesNode...).|
+|                                       | - PackageNames are controlled and    |
+|                                       |   must be unique.                    |
+|                                       | - Package code itself is stored in   |
+|                                       |   external repositories. The Evolvix |
+|                                       |   Repository only stores the code    |
+|                                       |   needed for integrating the external|
+|                                       |   Package into Evolvix. This allows  |
+|                                       |   the easy integration of independent|
+|                                       |   Packages into Evolvix.             |
+|                                       | - External Dependencies that do not  |
+|                                       |   use the Evolvix CMake system       |
+|                                       |   MUST be managed by the Package and |
+|                                       |   MUST be stored in "Dependencies".  |
++---------------------------------------+--------------------------------------+
+| Packages/PackageNameX_EvolvixUnique/  | The Package_Home_Folder              |
++---------------------------------------+--------------------------------------+
+| Packages/PackageY/VersionString/      | Package_Version_Home_Folder          |
+|                                       |                                      | 
+|                                       | This is the folder where the         |
+|                                       | actual code of the package lives IFF |
+|                                       | it follows the Evolvix Guidelines    |
+|                                       | EXACTLY.                             |
+|                                       | It then MUST have exactly the same   |
+|                                       | folder layout as the Evolvix Repo    |
+|                                       | described here to help make it       |
+|                                       | easier to treat all packages in a    |
+|                                       | consistent way. VersionString uses   |
+|                                       | - semantic versioning (see EDDDa2_)  | 
+|                                       | - any version string(but see EDDDa2_)|  
+|                                       | - format allows automatic distinction|  
+|                                       |                                      | 
+|                                       | If the external Package does NOT     |
+|                                       | follow EXACTLY the layout required   |
+|                                       | by Evolvix, but the missing          |
+|                                       | functionality is easily added,       |
+|                                       | then this is done by code here.      |
+|                                       | It uses the Evolvix Repository to    |
+|                                       | supplement missing functionality or  |
+|                                       | point to its location in the         |
+|                                       | external package.                    |
+|                                       |                                      | 
+|                                       | IF such adaptation is necessary,     |
+|                                       | then Store the external package in   |
+|                                       | the Dependency folder.               |
+|                                       |                                      | 
+|                                       | See the transition policy below for  |
+|                                       | how to handle versions in headers    |
+|                                       | while Seth determines a good policy  |
+|                                       | for CMake to automate this           | 
++---------------------------------------+--------------------------------------+
+|                                       |                                      | 
++------------------------------------------------------------------------------+
+| Dependencies/                         | ALL package specific dependencies    |
+|                                       | MUST go here IF they are managed by  |
+|                                       | the local build system of the package|
+|                                       | and are NOT managed by the Evolvix   |
+|                                       | CMake Build system.                  |
+|                                       |                                      | 
+|                                       | We may end up having to put all      |
+|                                       | dependencies here unless there is a  |
+|                                       | way for the general CMake system to  |
+|                                       | select the right packages for any    |
+|                                       | given build from the general pool of |
+|                                       | Packages in its Store.               |
+|                                       | TBD by Seth if this can me made to   |
+|                                       | work recursively with a reasonable   |
+|                                       | amount of effort.                    |
+|                                       | Until then all dependencies are in   |
+|                                       | this folder and managed by the       |
+|                                       | Package's own CMake.                 | 
++------------------------------------------------------------------------------+
 
-+---------------------------------------+--------------------------------------+
-    ? Packages          // ALL packages go in here OR separate by package manager
-        Repository/Packages/
-    
-                    
-                    ? PackNode/     or Package_Node/           = managed, downloaded etc by Node
-                    ? PackCMakeWeb/ or Package_CMake_Download/ = downloaded and built by CMake
-                    ? PackCMake/    or Package_CMake/          = built by CMake locally
-                    ? PackEvolvix   or Package_Evolvix/        = Evolvix packages 
-      
-        - PackageNameXYZ_GuaranteedToBe_UniqueInPackageStore/ = Package_Home_Folder
-            - 1.2.4-Beta2/                                    = Package_Version_Home_Folder        
-              (or semantic versioning v1r2c4 or V1R2C4 or Va1Ra2Ca4 )
-              
-              
-
-
-+---------------------------------------+--------------------------------------+
-| Folder in Evolvix Main Repository     | Content                              |
-+---------------------------------------+--------------------------------------+
               
               
               
@@ -257,60 +344,75 @@ code stability level (See EDDDa6_).
 Content of each Evolvix Package_Version_Home_Folder
 ================================================================================
 
-Each CMake Package_Version_Home_Folder has the following files:
+Each CMake Package_Version_Home_Folder has the following path:
 
-Repository/PackCMakeWeb/Package_Home_Folder/Package_Version_Home_Folder/
+EvolvixRepository/Packages/Package_Home_Folder/Package_Version_Home_Folder/
 
-    -   CMakeList.txt 
-    -   CMakeFunctionBuildPackage.txt                       or: 
-        CMakeFunctionBuildPackage_UniqueNameOfPackage.txt   (TBD by Seth)
-
-    -   Documentation/
-    
-            - _Start_Here/
-            - DesignDocs/                
-            - DesignDocs/Decision/                
-            - DesignDocs/Idea/              
-            - HowTo_Beginner/
-            - HowTo_General/
-            - HowTo_Programmer/
-            - HowTo_Administrator/
-            - index.html
-            - International/                    // Translations ... 
-            - Legal/                            // Actual License Texts
-            - Manual_Beginner
-            - Manual_General
-            - Manual_Programmer
-            - Manual_Administrator
-            - Reference_Manual                 (human written docs for each function...)
-            - Reference_Auto                   (maybe "Autocompiled"   Doxygen ...)
-            - Release_Notes
-            - Tutorials
-            - ExampleCode/
-            
-    -   Source/             include dependencies here only if necessary; 
-            -   Testing/    use gmock gtest and mocha ... or whatever .... 
-
-    -   Dependencies/            any external packages as needed; keet separate ...
-    -   CMake/              follow Evolvix specifications/use Evolvix CMake system 
-    -   Build_Scripts/
-    -   Build/     .... 
+This folder is organized in exactly the same way as the Evolvix Repository
+and in fact should be its own Package specific repository.
 
 
-Recommended Package-Structure for Independent Packages developed for Evolvix
-================================================================================
 
-Same as above if possible. 
+Adapting to different layouts in External Repositories
+--------------------------------------------------------------------------------
 
-  
-  
-  
-  
-  
-  
-  
-Transition plan
-================================================================================
+Needless to say, not every folder in the Evolvix Repository layout above 
+has to be present in each Repository. It is up to the owners of the 
+repository to determine which parts to use or not. However, if the package
+uses functionality that is in the scope of one of the folders defined above,
+then it MUST use the folder names specified above to maintain consistency.
+
+If a package has been developed independently or chooses not to conform 
+to the format specified here, then an Interface Adapter must be written that
+conforms to the Evolvix Package Specification. It will:
+
+- Store the external package in its Dependency folder
+- Use the Evolvix Repository Layout defined above to point to or supplement the
+  functionality provided by the external package.
+
+
+
+
+AllDownloads/ is a Cache for External Repository Code
+--------------------------------------------------------------------------------
+
+CMake will attempt to download the requested version of external packages, which 
+should under no circumstances be committed to the Evolvix Repository.
+
+To avoid unnecessary repeated downloads and a clear organization, all these
+downloads must be stored at  
+
+EvolvixRepository/AllDownloads/
+
+The recommended structure inside of this folder is: 
+
+    Package_Home_Folder/Package_Version_Home_Folder/
+
+but CMake is free to organize this differently. 
+
+Package CMake scripts that download something MUST be able to store it
+in a location that can be set by CMake automatically whenever that Script is 
+called as with the Build folder that must remain flexible; this requirement adds
+the parameter "AllDownloads_Folder" to the CMakeBuildPackage Function API
+for each package.
+
+
+
+
+Handling Versions in Folder Paths, CMake and Headers
+--------------------------------------------------------------------------------
+
+Repeat from above:
+
++---------------------------------------+--------------------------------------+
+|                                       | See the transition policy below for  |
+|                                       | how to handle versions in headers    |
+|                                       | while Seth determines a good policy  |
+|                                       | for CMake to automate this           | 
++---------------------------------------+--------------------------------------+
+
+
+**Transition plan**
 
 Very rough tentative roadmap with no dates attached:
 
@@ -322,17 +424,28 @@ Very rough tentative roadmap with no dates attached:
    version is pulled down from the repository and compiled.
    
 
+TODO: Specify examples for how include paths will look like for
+
+ - Evolvix
+ - Packages in evolvix including other packages
+ - ...
 
 
+
+
+
+Recommended Package-Structure for Independent Packages developed for Evolvix
+================================================================================
+
+Same as above if possible, else write an Adaptor Package as described above.
 
   
   
   
   
-  
 
 
-CMake-Function-Call for each package
+Calls to the CMakeBuildPackage Function Family 
 ================================================================================ 
 
 Eventually each package should get a CMake function that, if called with 
@@ -352,12 +465,13 @@ This function should be as regular as possible with the following Semantics:
         BuildType                           (Debug, Release,     maybe Release-Debug (only eventually))
         
         Build_Folder                        (any path in a bigger folder; have default inside of Repo, if nothing given)
+        AllDownloads_Folder                 (any path in a bigger folder; have default inside of Repo, if nothing given)
         
         License_MustBeCompatibleWith           
         
         Optimization_Level_Release          // ignored if no differences are offered (If that is a choice needed)
         
-        Cores_UsableFor_ParallelBuild       (Default = 2? or 8? or 32?)   /// test for low powered ram?
+        Cores_UsableFor_ParallelBuild       (Default = 2? or 8? or 32?)   /// test for low powered RAM to avoid crashing a machine when building.
         
         Build_Documentation                 (Default = false or not)
         
@@ -370,22 +484,70 @@ This function should be as regular as possible with the following Semantics:
     
     /// to be expanded by Seth as needed during implementation at some point in the future... 
   
+Where the standard location of this function in the repository layout will be
+is to be determined (see repeat from above):
+
++---------------------------------------+--------------------------------------+
+| ?CMakeFunctionBuildPackage.txt        | This file defines the CMake function |
+| ?CMakeFunctionBuildPackage_XYZ.txt    | that builds this whole package up to |
+| (TBD by Seth)                         | the specification provided (see      |
+|                                       | CMakeBuild_NameOfMyLibraryToBeBuilt  |
+|                                       | as specified below).                 |
+|                                       | The "NameOfMyLibraryToBeBuilt"/"XYZ" |
+|                                       | MUST be unique in Evolvix, so these  |
+|                                       | Names are centrally managed (ask     |
+|                                       | early if you need a name eventually) |
+|                                       | TBD by Seth, if this file has a      |
+|                                       |                                      | 
+|                                       |  - generic name known to CMakeScripts|
+|                                       |  - carries the package name "_XYZ" or|
+|                                       |  - best lives in CMakeList.txt or    |
+|                                       |  - maybe in the CMake folder.        |
+|                                       |                                      | 
++---------------------------------------+--------------------------------------+
+
   
   
   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
-
-
-
-
-
-
-
-Evolvix Project Code Folder Structure 
+Additional Details  TODO: Text above is up to date and consistent. Below is not.
 ================================================================================
+
+TODO: Discuss text above with Seth before cleaning up text below.
+
+
+
+
+Evolvix Project Code Folder Structure  (OKO  NEEDS UPDATING)
+--------------------------------------------------------------------------------
+
 
 The Evolvix Project lives in what can be called the 
     
+    * Evolvix Repository             which is equivalent to  
     * Evolvix Main Repository        which is equivalent to  
     * Evolvix Developer Home
 
@@ -458,7 +620,7 @@ It has the following top level folders within:
 
 * Package  
 
-                                - one big folder wich all immutable + unique package links for download)
+                                - one big folder with all immutable + unique package links for download)
                             
                                         UniquePackageName1 == ONLY unique library name and NOT any Language in the name (multi-lang projects??) Put Lang in Package folder...
                                                            === uniqueness is guaranteed by us talking for now (and in the future by some package management automatism that guarantees it..
@@ -619,8 +781,9 @@ It has the following top level folders within:
               
               
 
-Content of each Evolvix Package_Version_Home_Folder
-================================================================================
+Content of each Evolvix Package_Version_Home_Folder  (OKO  NEEDS UPDATING)
+--------------------------------------------------------------------------------
+
 At least for Packages in Package_CMake_Download and Package_CMake
 the following folder structure and content shall be used *inside* of each
 Package_Version_Home_Folder::
@@ -734,82 +897,3 @@ exists for more details.
 
 
   
-
-Documentation-Structure
-================================================================================
-
-The following files/folders are in the documentation folder if appropriate. 
-If not needed, then omit and put in place only once needed. 
-Use consistent names across E projects to make it easier for users to navigate
-projects.
-
-* _Start_Here
-* DesignDocs                subfolder Decision  and Idea     // just for E  ... EDD + EDI Logs / Journal
-
-* HowTo_Beginner
-* HowTo_General
-* HowTo_Programmer
-* HowTo_Administrator
-
-* index.html
-* International             Any translations duplicate this inside of their language folder... 
-* Legal
-
-* Manual_Beginner
-* Manual_General
-* Manual_Programmer
-* Manual_Administrator
-
-* Reference_Manual                 (human written docs for each function...)
-* Reference_Autocompiled                (Doxygen ...)
-* Release_Notes
-* Tutorials
-
-
-CMake-Function-Call for each package
-======================================
-
-Eventually each package should get a CMake function that, if called with 
-the right parameters, builds everything that Evolvix needs to work.
-
-
-This function should be as regular as possible with the following Semantics:
-    
-    CMakeBuild_NameOfMyLibraryToBeBuilt (   
-        
-        Version_RequestedFor_Build_Min
-        Version_RequestedFor_Build_Max
-        
-        Stability_Requested_Min
-        Stability_Requested_Max
-        
-        BuildType   (Debug, Release,     maybe Release-Debug (only eventually))
-        
-        Build_Folder    (any path in a bigger folder; have default inside of Repo, if nothing given)
-        
-        License_MustBeCompatibleWith           
-        
-        Optimization_Level_Release   // ignored if no differences are offered (If that is a choice needed)
-        
-        Cores_UsableFor_ParallelBuild    (Default = 2? or 8? or 32?)   /// test for low powered ram?
-        
-        
-        Build_Documentation (Default = false or not)
-        
-        Build_Static_Or_Dynamic    (default "Static") if dynamic not averrable, then error
-        
-        
-        Build_Target ("TargetString"   == only build if supported, else return error message or warning)
-        
-        
-    ) 
-    
-    /// to be expanded by Seth as needed during implementation at some point in the future... 
-    
-    
-
-
-If you need to do fancier things than what has been shown in this document,
-you can mail the list or check Sphinx's `reStructuredText Primer`_.
-
-.. _`reStructuredText Primer`: http://sphinx.pocoo.org/rest.html
