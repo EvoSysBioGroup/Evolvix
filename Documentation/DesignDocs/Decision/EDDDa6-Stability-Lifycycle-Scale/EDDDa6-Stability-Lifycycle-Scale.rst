@@ -1,11 +1,11 @@
 ================================================================================
-Evolvix Code Stability Lifecycle
+Evolvix Stability Lifecycle Scale for Code and Decisions
 ================================================================================
 
 Laurence Loewe
 Seth Keel
 
-Filename        : EDD-a6-Code-Stability-Lifecycle.rst             
+Filename        : EDDDa6-Stability-Lifycycle-Scale.rst             
 Version         : v0r1c0 (SemanticVersion)
 Date            : 2014-07-25
 Stability       : Testing
