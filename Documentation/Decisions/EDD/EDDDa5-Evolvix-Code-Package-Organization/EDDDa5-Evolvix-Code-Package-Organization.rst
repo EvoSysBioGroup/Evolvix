@@ -5,8 +5,8 @@ Evolvix Repository Folder Organization
 Laurence Loewe
 Seth Keel
 
-Filename        : EDDDa5-Repository-Folder-Organization.rst             
-Version         : v0r5c0 (SemanticVersion)
+Filename        : EDDDa5-Evolvix-Code-Package-Organization.rst             
+Version         : v0r5c1 (SemanticVersion)
 Date            : 2014-07-27
 Stability       : Testing
 Superseded by   : None 
@@ -17,6 +17,7 @@ Updates         : LastVersion
 
 ChangeLog:
 
+Modified by Laurence Loewe  on 2014-07-27 version v0r5c1 "OK. OnlyMoved File to final destination. Done for now: First part is I think stable. After Review by Seth, Details can be cleaned up."
 Modified by Laurence Loewe  on 2014-07-27 version v0r5c0 "OK. Done for now: First part is I think stable. After Review by Seth, Details can be cleaned up."
 Modified by Laurence Loewe  on 2014-07-26 version v0r4c1 "KO Intermediate version."
 Modified by Laurence Loewe  on 2014-07-25 version v0r3c2 "More cleaning up + overview at beginning"
