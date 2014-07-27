@@ -1,13 +1,13 @@
 ================================================================================
-Evolvix Code Organization
+Evolvix Repository Folder Organization
 ================================================================================
 
 Laurence Loewe
 Seth Keel
 
-Filename        : EDD-a5-Code-Organization.rst             
-Version         : v0r3c2 (SemanticVersion)
-Date            : 2014-07-25
+Filename        : EDDDa5-Repository-Folder-Organization.rst             
+Version         : v0r4c1 (SemanticVersion)
+Date            : 2014-07-26
 Stability       : Testing
 Superseded by   : None 
 Supersedes      : None  
@@ -22,37 +22,214 @@ Modified by Laurence Loewe  on 2014-07-24 version v0r3c0 "Clean up and tighten s
 Reviewed by Seth Keel       on 2014-07-24 version v0r2c0 "Unify all packages of any language and purpose; how to make transition easy"     
 Created  by Laurence Loewe  on 2014-07-23 version v0r1c0 "First draft after years of experimenting and many discussions with Seth"
 
+TODO: fix Build/Code_Binary (review by Seth)
+
 
 
 Evolvix Project Code Folder Structure Overview
 ================================================================================
 
 This is a brief overview of the folder structure presented below in more detail.
+Folders end with "/", files end with nothing, links end with "-->". 
+Each table-row corresponds to a top level folder.
+Since the Evolvix Main Repository Folder layout is nearly identical to the
+recommended Repository Folder layout for Packages developed for direct inclusion
+into Evolvix, we only report this table once. 
 
-Evolvix Main Repository/
+It is up to Package authors to decide where to omit/modify the structure
+recommended below; it is up to the Evolvix Code Reviewers and Leadership to 
+decide whether to accept a particular set of modifications at a particular 
+code stability level (See EDDDa6_). 
 
-    - Build/ 
-            /Documentation_HTML/        // we will have 2 targets: HTML and PDF, both built from reST
-            /Documentation_PDF/
-            /Build_IDE                  // has still XCode Project...., so _Internal would be confusing  
-            /Install_Packages           // No folder here, as CPack produces just 1 file 
-            /Home_Folder_LatestCompile  // Quick link to a working install based on the latest compile (IFF possible for Seth)
-            
-    - Build_Scripts/                    // all in one solution for users to call
-    - CMake/                            // no user serviceable parts in here...
-    - Documentation/                    // reST sources for building html or pdf docs
-                        // - Examples/   moved to Documentation                      
-                        // - Testing/    moved to Source
++---------------------------------------+--------------------------------------+
+| Folder in Evolvix Main Repository     | Brief Comment on Purpose or Content  |
++=======================================+======================================+
+|                                       |                                      | 
++---------------------------------------+--------------------------------------+
+| Build/                                | All deletable auto-generated code    | 
++---------------------------------------+--------------------------------------+
+| Build/Documentation_HTML/             | HTML target from reST using Sphinx   |
++---------------------------------------+--------------------------------------+
+| Build/Documentation_PDF/              | PDF  target from reST using LaTeX    |
++---------------------------------------+--------------------------------------+
+| Build/Code_Binary/ or Build_Code/ ??  | has XCode Project etc, so            |
+| or /Code_Project/ or /Code_ProjectIDE | Build_Internal would be confusing    | 
++---------------------------------------+--------------------------------------+
+| Build/Install_Package_PlatformX       | No folder, as CPack makes only 1 file|
++---------------------------------------+--------------------------------------+
+| Build/Home_Folder_LatestCompile -->   | Convenience link to a working install| 
+|                                       | based on the latest compile          |
+|                                       | (IFF possible for Seth)              |
++---------------------------------------+--------------------------------------+
+|                                       |                                      | 
++---------------------------------------+--------------------------------------+
+
+
++---------------------------------------+--------------------------------------+
+|                                       |                                      | 
++---------------------------------------+--------------------------------------+
+|   |   |
+|   |   |
+|   |   |
+|                                       |                                      | 
+|                                       | 
+| PackageInfo.txt                       
+ 
+    * Version       = Version name
+    * Stability     = Stability of API status as specified in EDDDa6 
+                      {Local, Experimental, ... Stable, ...Deprecated}
+    * License       = Not text, just Type for automated lookups.
+    * Dependencies  = Text specifying versions of packages needed 
+    * Info          = An Evolvix Infoblock on this PackageRelease
+    * ChangeLog     = What changed from the last version(s) 
+
+
+
++---------------------------------------+--------------------------------------+
+| Build_Scripts/                        | Build all-with-one-call for users    | 
++---------------------------------------+--------------------------------------+
+| CMake/                                | Dragons. No user serviceable parts.  | 
++---------------------------------------+--------------------------------------+
+| Documentation/                        | reST sources to build formatted docs.| 
+|                                       | Of the following folders only use    |
+|                                       | what you need, avoid introducing new |
+|                                       | folders, do not make up new names for|
+|                                       | what is essentially the same concept.|
+|                                       | Collect Docs content scraps early on.| 
+|                                       | Leave formatting for later doc stage.| 
+| Documentation/_Start_Here/            | Quick intro overview of all folders: |
+|                                       | What-is-where help. Replaces ReadMe. |
+| Documentation/DesignDocs/             | Authoritative Source on Design of    |       
+|                                       | this system and how it evolved.      |
+|                                       | Has immutable DesignDocDecision (DDD)|
+|                                       | and DesignDocIdea (DDI) numbers that |
+|                                       | document it all like a journal       |
+|                                       | (`see RFC system                     |
+|                                       | <http://www.ietf.org/rfc.html>`_).   |
+| Documentation/DesignDocs/_Start_Here  | Quick intro overview for DesignDocs  |              
+| Documentation/DesignDocs/Decision/    | DDD-# = Design_Document_of_Decision-#|
+|                                       | Immutable Journal of Decision DDDs   | 
+|                                       | The first few are reseved to spell   |
+|                                       | out some general best practices.     |
+|                                       | A new Package can copy/adapt the     |
+|                                       | Evolvix counter parts as long as they|
+|                                       | change the name of the "Journal" and | 
+|                                       | make it impossible to confuse these  |
+|                                       | (see License for details).           |
+| Documentation/DesignDocs/Idea/        | DDI-# = Design_Document_of_Idea-#    |
+|                                       | Immutable Journal of Idea DDIs       |         
+|                                       | Decisions are more permanent,        | 
+|                                       | Ideas more fleeting and will use more| 
+|                                       | numbers during evaluation.           | 
+|                                       | Each project needs "scrap-space" for | 
+|                                       | developing ideas. This is the        | 
+|                                       | scrap-space idea-workbench for       | 
+|                                       | Evolvix eventually producing         | 
+|                                       | positive (Do) or                     | 
+|                                       | negative (Don't)                     | 
+|                                       | Decisions. Since already formatted as| 
+|                                       | reST, moving a matured Idea from DDI | 
+|                                       | to DDD is quick.                     | 
+| Documentation/DesignDocs/Index        | Mutable collection of indices making | 
+|                                       | it easy to navigate the DDD and DDIs |              
+| Documentation/DesignDocs/Intro        | Mutable introduction to current state| 
+|                                       | of design, pointing to DDDs/DDIs.    |         
+| Documentation/ExampleCode/            | Any Code examples that demonstrate
+|                                       | use of this Package
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/HowTo_Beginner/         | 
+|                                       | 
+|                                       | 
+| Documentation/HowTo_Teacher/          | 
+|                                       | 
+| Documentation/HowTo_General/          | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/HowTo_Programmer/       | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/HowTo_Administrator/    | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/index.html              | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/International/          |                // Translations ... 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Legal/                  |                  // Actual License Texts
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Manual_Beginner/        |        | 
+|                                       | 
+|                                       | 
+| Documentation/Manual_Teacher/         | 
+|                                       | 
+| Documentation/Manual_General/         | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Manual_Programmer/      | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Manual_Administrator/   | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Reference_Manual/       |                  (human written docs for each function...)
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Reference_Auto/         |                    (maybe "Autocompiled"   Doxygen ...)
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Release_Notes/          | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
+| Documentation/Tutorials/              | 
+|                                       | 
+|                                       | 
+|                                       | 
+|                                       | 
++---------------------------------------+--------------------------------------+
     - License           --> Documentation/Legal/  
                 
++---------------------------------------+--------------------------------------+
     ? Source/                           // Minimalist command line version of Core Evolvix 
-                                        // 
+                                        // D
+                        // - Testing/    moved to Source
+                                        
++---------------------------------------+--------------------------------------+
         - Testing/                      // moved to Source (or Source in Package)
     
     
                     ? Source/Core/      // Minimalist command line version of Core Evolvix 
                     ? Source/WebGUI/    // Put in separate package Evolvix_WebGUI...??
 
++---------------------------------------+--------------------------------------+
     ? Packages          // ALL packages go in here OR separate by package manager
         Repository/Packages/
     
@@ -68,6 +245,15 @@ Evolvix Main Repository/
               
               
 
+
++---------------------------------------+--------------------------------------+
+| Folder in Evolvix Main Repository     | Content                              |
++---------------------------------------+--------------------------------------+
+              
+              
+              
+              
+
 Content of each Evolvix Package_Version_Home_Folder
 ================================================================================
 
@@ -78,15 +264,6 @@ Repository/PackCMakeWeb/Package_Home_Folder/Package_Version_Home_Folder/
     -   CMakeList.txt 
     -   CMakeFunctionBuildPackage.txt                       or: 
         CMakeFunctionBuildPackage_UniqueNameOfPackage.txt   (TBD by Seth)
-    -   PackageInfo.txt
- 
-            * Version       = Version name
-            * Stability     = Stability of API status as specified in EDD-a6 
-                              {Local, Experimental, ... Stable, ...Deprecated}
-            * License       = Not text, just Type for automated lookups.
-            * Dependencies  = Text specifying versions of packages needed 
-            * Info          = An Evolvix Infoblock on this PackageRelease
-            * ChangeLog     = What changed from the last version(s) 
 
     -   Documentation/
     

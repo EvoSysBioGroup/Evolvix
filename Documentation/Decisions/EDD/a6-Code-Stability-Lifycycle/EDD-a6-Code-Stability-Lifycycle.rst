@@ -91,7 +91,45 @@ In Detail:
   *  Archive:       = Stable releases / functions that are no longer needed go here to support backwards compatibility. Must be frozen.
   *  Deprecated:    = Only for non-stable releases: use no longer recommended (newer API is so much better)
     
-TODO:   Maybe we also need "Buggy" to label certain version such retroactively if found?
+TODO:   Maybe we also need "Buggy" or "Inconsistent" or "HasBugs" or "Erroneous" 
+        to label certain version such retroactively if found?
+
+TODO:   And we need "UnderReview" for anything that was accepted and then is being changed (possibly for the worse??)
+
+    #. Each new release of a DesignDoc that had been accepted by peer-review
+       requires re-review before it can be
+       accepted again at a certain Stability level (See EDDDa6_). 
+       Before that the most current version will be designated "UnderReview".
+
+
+
+
+
+Lifecycle of Evolvix Decision Documents 
+
+*    starts with an idea,
+*    gets a number assigned from the EDD repository (contact Laurence Loewe if you need one),
+*    goes through several iterations of drafts and discussions,
+*    gets reviewed or peer reviewed (depending on science content)
+*    finally gets decided by Editors and
+*    can continue to be discussed, corrected, decided again as necessary, 
+     but is never withdrawn from this EDD collection (even if rendered irrelevant 
+     by some later decisions). The current status of each EDD is always 
+     documented on the latest document.
+     
+*    Along the way NO version of the document is ever deleted.
+*    It is illegal to rebase or squash commits that were designated "public" and
+     made available for others to look at. 
+     (hiding many small KO commits is OK, squashing them not, as this may delete
+     the record of who contributed...)
+     
+     
+          
+     
+     
+
+
+
 
 
 
