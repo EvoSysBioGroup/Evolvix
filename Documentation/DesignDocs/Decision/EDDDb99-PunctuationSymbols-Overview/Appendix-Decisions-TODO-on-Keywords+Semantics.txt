@@ -1,0 +1,408 @@
+Open questions on Punctuation Symbols and their representation in Evolvix
+================================================================================ 
+
+- as key words
+- within Text (escaped)
+- in transmission protocols.
+- in Terminal Control Keys (Interactive!) e.g. Ctrl-C = EndOfText.... but also intertupt... think about how to define this... (convention makes no sense: CTRL-Q = XON!!)
+-
+
+Interesting concepts / Questions for interactive work with Evolvix:
+
+        //  Move up/down using TabVert TabHoriz????
+        //  Is there a way to encode the Pageup PageDown DocumnetBegin DocumentEnd  
+        //  PlayStart PlayStop (Video...) 
+        //  Cursor up,left down, right...
+        //  more or less loud   (some threshold for indicating something interesting??)
+        //  more or less bright (some color contrast/threshold setting in visualizations...)
+        
+        // and can we check if control keys are pressed?
+        Tab?
+        Shift?
+        Ctrl?
+        Alt?
+        Cmd?
+        Esc?  = escape from current context to previous context and keep going to reach Home
+        => ESC == the home button on the key board...
+
+Device Control Bad assignment because against XOFF/XON= 
+            1 Start
+            2 Pause
+            3 Continue
+            4 Stop
+Better Alternative:
+    DC1 XON  = Resume Transmission = Continue after SoftInterrupt Continue
+    DC2 Reset and Start from Beginning = Start
+    DC3 XOFF = Pause Transmission = SoftInterrupt = Interrupt with a view to continue = Pause
+    DC4 HardInterrupt = Interrupt Terminally and Report Intermediate Results = Stop
+
+
+Developing Keywords and Semantics for ASCII and UniCode control characters
+================================================================================ 
+
+Why? We are likely to need these concepts anyway. 
+Before we re-invent the wheel go to the wheel shop...
+
+Here is what grew over Decades into the ASCII 
+and UniCode standard and how it might be
+Interpreted in Evolvix.
+
+
+See also in:
+http://en.wikipedia.org/wiki/C0_and_C1_control_codes
+
+
+
+B2: Null_NUL_U0
+//  Careful with C-strings that are terminated by NULL, i.e. \U0     in C: \0
+ 
+ 
+ 
+//  Automatically Starts a Transmission or ends previous Text or Heading if in a Transmission
+B1: StartHead_SOH 
+B2: StartHead_SOH_U1
+B3:           SOH_U1
+E:  PunctSymbol_StartOfHeading_SOH_U1
+S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_SOH_U1 
+T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_SOH_U1 
+
+
+//  Starting Text automatically ends previous Heading or starts a Transmission if none was started yet.
+B1: StartText_STX 
+B2: StartText_STX_U2
+B3:           STX_U2
+E:  PunctSymbol_StartText_STX_U2
+S:  Evolvix_Punctuation_Symbol_Start_of_Text_STX_U2
+T:  Evolvix_Punctuation_Symbol_Start_of_Text_Unicode_START_OF_TEXT_Brief_STX_U2
+
+
+//  Automatically also ends Text and Heading (but not Transmission)
+B1: EndText_ETX 
+B2: EndText_ETX_U3
+B3:         ETX_U3
+E:  PunctSymbol_EndText_ETX_U3
+S:  Evolvix_Punctuation_Symbol_End_of_Text_ETX_U3
+T:  Evolvix_Punctuation_Symbol_End_of_Text_Unicode_END_OF_TEXT_Brief_ETX_U3
+
+
+//  End of Transmission automatically also ends Heading and Text
+//  Is also used as EOF = End of File in Unix.  (=== different from EndOfTransmissionBlock = ETB or FS = FileSeparator)
+B1: EndTransmit_EOT 
+B2: EndTransmit_EOT_U4
+B3:             EOT_U4
+E:  PunctSymbol_EndOfTransmission_EOT_U4
+S:  Evolvix_Punctuation_Symbol_EndOfTransmission_EOT_U4
+T:  Evolvix_Punctuation_Symbol_EndOfTransmission_Unicode_END_OF_TRANSMISSION_Brief_EOT_U4
+
+
+
+ 
+//  Used at the end of a Message or Question to elicit a response from the receiving end to 
+//  see if everything is OK and the previous transmission was received.   Expected Replies:  ACK   or NAK
+B1: Enquire_ENQ 
+B2: Enquire_ENQ_U5
+B3:         ENQ_U5
+E:  PunctSymbol_Enquire_ENQ_U5
+S:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_ENQ_U5
+T:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_or_Enquire_Unicode_ENQUIRY_Brief_ENQ_U5
+
+
+                            Deletable first Draft...
+                            B2: Ask_ENQ_U5
+                            T:  Evolvix_Punctuation_Symbol_Ask_the_Following_Question_or_Enquire_Unicode_ENQUIRY_Brief_ENQ_U5
+                            //  Do not use yet. Experimental semantics for Evolvix:
+                            //  Semantics:  Ask the following question:  "Question text..." ended by EndText_ETX_U3 or EndTransmit_EOT_U4
+                            //  Do not use yet. Unclear what this should best mean in Evolvix.  
+                                //  ???Evolvix Enquiry??? Unclear what we should define as that? VM internal CompilerChecks? Since we already have `?`
+                                //  ???Original 1963 meaning: WRU? == Who Are You??? 
+
+
+//  ASCII Acknowledgment = Positive Acknowledgment. It pairs with Negative Acknowledgment to give
+//     Yes - No    or  Data is OK  - KO    or    Agree - Disagree   ....(could be Keywords)
+//  As one of two answers to a previous Enquire_ENQ_U5 Question. Do Not Use For True-False encoding
+B1: Yes_ACK 
+B2: Yes_ACK_U6
+B3:     ACK_U6
+E:  PunctSymbol_Yes_OK_Agree_ACK_U6
+S:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_ACK_U6
+T:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_Unicode_ACKNOWLEDGE_Brief_ACK_U6
+
+                                            
+                            Deletable  Drafts...
+                            //  Do not use the following misleading semantics for Evolvix:
+                            //  Could serve for encoding Boolean TRUE.  pair 
+                            //       True - False    
+                                            B2: Yes_ACK_U6
+                                            E:  PunctSymbol_Yes_True_Agree_ACK_U6
+                                            T:  Evolvix_Punctuation_Symbol_Yes_True_Agree_Positive_Acknowledgment_Unicode_ACKNOWLEDGE_Brief_ACK_U6
+                             // The case above is quite convincing. Maybe we can use this...         //  Do not use yet. Unclear what this should best mean in Evolvix. 
+                               No         //  ???Evolvix Acknowledgment??? Unclear what we should define as that? VM internal again? Use in ZeroMQ? or In Expression Lists?
+                               No         //  ???Original 1963 meaning: RU? == Are You ... ??? 
+ 
+
+B2: Alert_BEL_U7
+E:  PunctSymbol_AlertUser_BEL_U7
+T:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_DefaultBell_Unicode_BELL_Brief_BEL_U7
+//  Alert User (Acoustic or other configured Signal for getting a users attention) in  C: \a
+//  Attention Alert (Acoustic or other configured Signal for getting a users attention) 
+//  TODO Make Keyword "Alert" AlertUser or "alert" or ... "SoundBell" / "Bell" / "bell" or "att" "Attention"  in C: \a
+
+
+
+
+
+
+//  Experimental:  DelNext, DelPrev
+//  BackSpace Reinterpretation in Evolvix as equivalent to "CANCEL CHARACTER" U148 (CCH)
+//  Since BackSpace for combined symbols is not really in use today any more, 
+//  Do NOT support the deprecated function of "move back to super-impose accents".
+//  (If ever we really need a true "BackSpace" to interpret some old Char Encodings, then a special
+//   importer for that encoding shall be used to convert it to UniCode, where it causes no more trouble. )
+//
+//  Instead reinterpret BS in Evolvix as "BackwardsDelete" = DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char
+//  This could counter balance with      "ForwardsDelete"  = DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char
+//  which we could get by reinterpreting "Del" = U127 which is mapped to the same function as BS on VT100 terminals, 
+//  but the "Del" key on PCs is a ForwardsDelete. 
+//  Recommended Decision:    Make BS Narrower to DelPrevious === CancelCharacter (U148) (Narrow) (we will not support superimposition...)
+//  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
+//     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
+//  BS in  C: \b 
+B1: DelPrev_BS 
+B2: DelPrev_BS_U8
+B3:         BS_U8
+E:  PunctSymbol_DeletePreviousSymbol_BS_U8
+S:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_BS_U8
+T:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_BACKSPACE_Brief_BS_U8
+                                        Bad Interpretation Deletable
+                                        B2: DelNext_BS_U8
+                                        //  DeleteNextSymbol is what "BackSpace" does today in  C: \b (in contrast to DEL = "DeletePreviousSymbol") 
+                                        //  Do NOT support the deprecated function of "move back to super-impose accents".
+                                        //  Evolvix Semantics of BS is equivalent to Unicode semantics of "CANCEL CHARACTER" U148 (CCH)
+                                        //  Make Keyword:  "DeleteNext" etc
+                                        Synonyms:
+                                        Syn : CCH_U148
+
+
+
+
+
+
+
+
+
+
+
+
+
+B2: TabHoriz_HT_U9
+T:  Evolvix_Punctuation_Symbol_Horizontal_Tab_Unicode_CHARACTER_TABULATION_Brief_HT_U9
+//  Horizontal Tab (Move Implied)  in   C: \t  
+//  TODO: Decide on default interpretation in output  (= 4 Spaces?)
+    //  Evolvix  \U_HT  Keyword Suggested   "tab, Tab, TabHorizontal" (for use outside of text:  \E   tab = "\U_HT" )
+    //  Evolvix: maybe \t   (check dialects etc...)?? 
+
+
+B2: NewLine_LF_U10
+T:  Evolvix_Punctuation_Symbol_NewLine_LineFeed_Unicode_LINE_FEED_LF_Brief_LF_U10
+//  New Line = Line Feed in   C: \n   always implies "CR" as well to be consistent between Unix and Windows
+//  Line Feed in   C: \n    
+    //  Evolvix  \U_LF  Keyword Suggested NewLine or NewL or newl or endl  NO: Next is not New!    "GotoNextLine " "LF, LineFeed, NextLine" (for use outside of text:  \E   LF = "\U_LF" )
+    //  Evolvix: maybe \n   (check dialects etc...)?? 
+//  Synonyms?
+Syn LineFeed_LF_U10
+Syn Evolvix_Punctuation_Symbol_GotoNextLine_LineFeed_Unicode_LINE_FEED_LF_Brief_LF_U10
+    
+    
+B2: TabVert_VT_U11
+T:  Evolvix_Punctuation_Symbol_Vertical_Tab_Unicode_LINE_TABULATION_Brief_VT_U11
+//  Vertical Tab (Evolvix: Move implied; Position in Line after VT is at Start) in   C: \v  
+//  http://stackoverflow.com/questions/3380538/what-is-a-vertical-tab
+//  TODO: Decide how to interpret default VT  (= 3 empty lines?)
+ 
+ 
+ 
+B2: NewForm_FF_U12
+T:  Evolvix_Punctuation_Symbol_NewForm_FormFeed_Unicode_FORM_FEED_FF_Brief_FF_U12
+//  Form Feed in   C: \f    GotoNextForm
+//  New Form (could be online or anything, not necessarily next page)  Form Feed in   C: \f  
+//  Goto Next Form (could be browser field or anything, not necessarily next page)  Form Feed in   C: \f  
+//  Synonyms?
+Syn FormFeed_FF_U12
+Syn GotoNextForm_FF_U12   Next and New are not the same thing...
+
+
+B2: GotoStartOfLine_CR_U13
+S:  Evolvix_Punctuation_Symbol_Goto_the_Start_of_the_Same_Line_CR_U13
+T:  Evolvix_Punctuation_Symbol_GotoStartOfSameLine_Unicode_CARRIAGE_RETURN_CR_Brief_CR_U13
+//  Goto Start of the Same Line  =  Carriage Return in   C: \r   
+//  allows interesting progress-bar semantics. 
+//  Most likely no need to care about Classic MacOS Semantics
+//  ==> can reinterpret CR as going to the beginning of a line WITHOUT moving to a new line.
+//      which allows interesting progress-bar semantics.  
+//  => make exception for classic MacOS if ever needed (I doubt it very much)
+//  Semantics on Windows = same, and in CRLF combination it does no harm. ==> OK.
+//  Synonyms?
+Syn CarriageReturn_CR
+Syn CarriageReturn_CR_U13
+        
+
+
+B2: EmOn_SO_U14
+E:  PunctSymbol_EmphasisOn_SO_U14
+S:  Evolvix_Punctuation_Symbol_Default_Emphasis_On_SO_U14
+T:  Evolvix_Punctuation_Symbol_Default_Highlighting_Start_X_on_ShiftOut_Unicode_SHIFT_OUT_Brief_SO_U14
+//  Shift Out  (away with the blackribbon, so the following text is red)  =  X-On
+//  Shift_Out_X_On reinterpreted in Evolvix as "Default Emphasis On" for following Text (see in Evolvix: XYZ!!) 
+
+B2: EmOff_SI_U15
+E:  PunctSymbol_EmphasisOff_SI_U15
+S:  Evolvix_Punctuation_Symbol_Default_Emphasis_Off_SI_U15
+T:  Evolvix_Punctuation_Symbol_Default_Highlighting_End_X_off_ShiftIn_Unicode_SHIFT_OUT_Brief_SI_U15
+//  Shift In  (put back in the blackribbon, away with the red, so the following text is black)  =  X-Off
+//  Shift_In_X_Off reinterpreted in Evolvix as "Default Emphasis Off" for following Text (see in Evolvix: XYZ!!)
+
+            //  Reasoning:  
+            //  Shift is the shift of the Carbon band from Default Black to Red = Highlight...
+            //  Later it became the change to a different Char set...
+            //  See http://en.wikipedia.org/wiki/Shift_Out_and_Shift_In_characters
+            //  Deletable:
+                        //  INITIAL MISINTERPRETSATION follows...(funny what time does to semantics...)!
+                        //  Shift In interpreted as Indent in Evolvix  / X-Off
+                            PunctSymbol_SOH_StartOfHeading_U1
+                        B1: ShiftIn_SI 
+                        B2: ShiftIn_SI_U15
+                        B3:         SI_U15
+                        E:  PunctSymbol_ShiftIn_SI_U15
+                        S:  Evolvix_Punctuation_Symbol_ShiftIn_Indent_SI_U15
+                        T:  Evolvix_Punctuation_Symbol_ShiftIn_Indent_Unicode_SHIFT_IN_Brief_SI_U15
+
+
+B2: DataLinkEscape_DLE_U16
+T:  Evolvix_Punctuation_Symbol_DataLinkEscape_RawDataBoxSizeMarker_Unicode_DATA_LINK_ESCAPE_Brief_DLE_U16
+// Syntax:  in parser?     Number of raw bytes accepted?
+//  Experimental Semantics for transmitting raw data in Evolvix:
+//  see http://en.wikipedia.org/wiki/Data_Link_Escape#DLE
+//  Cause the following 8bit-bytes to be interpreted as raw data, not as control codes or graphic characters etc
+//  To Return to normal usage in Evolvix we MUST specify how many bytes will follow.
+//  This MUST be done as follows using TWO DLE characters that encapsulate an integer in ascii digits (Max size limited by Quest)
+//     DLE239DLErawByteSequence...for239moreBytes ..... at the end of the precise number of bytes repeat:DLE239DLE
+//  The encapsulation provided above allows a controllable length specification (See Boxes in Grammars...)
+
+
+
+B2: Continue_DC1_XON_U17
+T:  Evolvix_Punctuation_Symbol_Continue_After_Pause_or_Resume_Transmission_Unicode_DEVICE_CONTROL_ONE_Brief_DC1_XON_U17
+//  Recommended: Following the most common interpretation of DC1 as XON
+//  DC1 XON  = Resume Transmission = Continue after SoftInterrupt = Continue
+
+
+B2: Start_DC2_ON_U18
+T:  Evolvix_Punctuation_Symbol_Reset_and_Start_FromBeginning_DEVICE_CONTROL_TWO_Brief_DC2_ON_U18
+//  Experimental in Evolvix:
+//  DC2 Reset and Start from Beginning = Start
+
+
+B2: Pause_DC3_XOFF_U19
+E:  PunctSymbol_Pause_And_PlanToContinue_DC3_XOFF_U19
+T:  Evolvix_Punctuation_Symbol_Pause_Transmission_or_Work_And_PlanToContinue_Unicode_DEVICE_CONTROL_THREE_Brief_DC3_XOFF_U19
+//  Recommended: Following the most common interpretation of DC3 as XOFF
+//  DC3 XOFF = Pause Transmission = SoftInterrupt = Interrupt with a view to continue = Pause
+
+
+
+B2: Stop_DC4_ON_U20
+E:  PunctSymbol_HardInterrupt_DC4_ON_U20
+T:  Evolvix_Punctuation_Symbol_Interrupt_Terminally_and_Report_Intermediate_Results_DEVICE_CONTROL_FOUR_Brief_DC4_ON_U20
+//  Experimental in Evolvix:
+//  DC4 HardInterrupt = Interrupt Terminally and Report Intermediate Results = Stop
+
+
+
+
+//  ASCII Negative Acknowledgment pairs with Positive Acknowledgment to give
+//     Yes - No    or  Data is OK  - KO    or    Agree - Disagree   ....(could be Keywords)
+//  As one of two answers to a previous Enquire_ENQ_U5 Question. Do Not Use For True-False encoding
+B1: No_NAK 
+B2: No_NAK_U21
+B3:    NAK_U21
+E:  PunctSymbol_No_KO_Disagree_NAK_U21
+S:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_NAK_U21
+T:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_Unicode_NEGATIVE_ACKNOWLEDGE_Brief_NAK_U21
+
+
+
+
+//  SynchronousIdle  Experimental Evolvix Semantics:  I'm Ready to accept New WorkUnits
+//  see also: http://en.wikipedia.org/wiki/Synchronous_idle
+B1: Idle_SYN 
+B2: Idle_SYN_U22
+B3:      SYN_U22
+E:  PunctSymbol_SynchronousIdle_SYN_U22
+S:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_SYN_U22
+T:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_Unicode_SYNCHRONOUS_IDLE_Brief_SYN_U22
+
+
+
+
+//  Experimental in Evolvix: End_Transmission_Block   if the end of transmission has no semantic meaning
+//  Could be used to indicate that the end of an Expression_Message is not its real end and that the next will have more...
+//  see http://en.wikipedia.org/wiki/End_Transmission_Block_character
+B1: EndTransmitBlock_ETB 
+B2: EndTransmitBlock_ETB_U23
+B3:                  ETB_U23
+E:  PunctSymbol_End_Transmission_Block_ETB_U23
+S:  Evolvix_Punctuation_Symbol_End_Transmission_Block_ETB_U23
+T:  Evolvix_Punctuation_Symbol_End_Transmission_Block_Unicode_END_OF_TRANSMISSION_BLOCK_Brief_ETB_U23
+
+
+
+
+
+
+
+
+//  CAN is used to indicate that the data (or scheduled operation) with which it is associated are in error or are to be disregarded.
+B1: Cancel_CAN 
+B2: Cancel_CAN_U24
+B3:        CAN_U24
+E:  PunctSymbol_Cancel_CAN_U24
+S:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_CAN_U24
+T:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_Unicode_CANCEL_Brief_CAN_U24
+
+
+
+
+
+//  End of Medium = No more space to store output/a recieved file/ result ...
+//  Evolvix Semantics: Put this at the end of a file, if not everything could be written.
+//  Medium is unspecified in Evolvix and defined by context:  it could be 
+//  EIR file, the Protobuf part of a file, ... the buffer receiving a transmission, ... etc
+//  See http://en.wikipedia.org/wiki/End_of_Medium#EM   
+B1: ErrNoSpace_EM
+B2: ErrNoSpace_EM_U25
+B3:            EM_U25
+E:  PunctSymbol_Error_No_Space_for_Writing_EM_U25
+S:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_EM_U25
+T:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_Unicode_END_OF_MEDIUM_Brief_EM_U25
+
+
+
+
+
+
+
+
+//  Experimental Semantics: See also DelPrev_BS_U8  for details.
+//  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
+//     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
+B1: DelNext_DEL 
+B2: DelNext_DEL_U127
+B3:         DEL_U127
+E:  PunctSymbol_DeleteNextSymbol_DEL_U127
+S:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_DEL_U127
+T:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_DELETE_Brief_DEL_U127
+
+
+
+
+
