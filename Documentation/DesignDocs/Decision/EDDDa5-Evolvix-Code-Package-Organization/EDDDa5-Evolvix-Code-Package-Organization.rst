@@ -6,8 +6,8 @@ Laurence Loewe
 Seth Keel
 
 Filename        : EDDDa5-Evolvix-Code-Package-Organization.rst             
-Version         : v0r5c1 (SemanticVersion)
-Date            : 2014-07-27
+Version         : v0r5c2 (SemanticVersion)
+Date            : 2014-07-28
 Stability       : Testing
 Superseded by   : None 
 Supersedes      : None  
@@ -17,6 +17,7 @@ Updates         : LastVersion
 
 ChangeLog:
 
+Reviewed by Seth Keel and Kurt Ehlert  on 2014-07-28 version v0r5c2 "."
 Modified by Laurence Loewe  on 2014-07-27 version v0r5c1 "OK. OnlyMoved File to final destination. Done for now: First part is I think stable. After Review by Seth, Details can be cleaned up."
 Modified by Laurence Loewe  on 2014-07-27 version v0r5c0 "OK. Done for now: First part is I think stable. After Review by Seth, Details can be cleaned up."
 Modified by Laurence Loewe  on 2014-07-26 version v0r4c1 "KO Intermediate version."
@@ -57,7 +58,7 @@ code stability level (See EDDDa6_).
 |                                       | future reuse to save bandwidth.      | 
 |                                       | Name chosen to be next to "Build"    | 
 |                                       | to ease deleting them both.          | 
-|                                       |                                      | 
+|                                       | Make sure the Paths are Unique       | 
 +---------------------------------------+--------------------------------------+
 | Build/                                | All deletable auto-generated code    | 
 +---------------------------------------+--------------------------------------+
@@ -65,9 +66,9 @@ code stability level (See EDDDa6_).
 +---------------------------------------+--------------------------------------+
 | Build/Documentation_PDF/              | PDF  target from reST using LaTeX    |
 +---------------------------------------+--------------------------------------+
-| Build/Code_Binary/ (?or/Build_Code/   | has XCode Project etc, so            |
-| or/Code_Project/ or/Code_ProjectIDE/?)| Build_Internal would be confusing    | 
-|                                       | Name TBD by Seth                     | 
+| Build/BuildsystemName/ XCode/make...  | BuildsystemName has XCode Project    | 
+|                                       | etc, so several systems can be next  | 
+|                                       | to each other.                       | 
 +---------------------------------------+--------------------------------------+
 | Build/Install_Packages                | Folder: CPack may build >1 installers| 
 | Build/Install_Packages/FunctXPlatformY| Each Installer carries Functionality,| 
@@ -176,16 +177,16 @@ code stability level (See EDDDa6_).
 | Documentation/ExampleCode/            | Any Code examples that demonstrate   |
 |                                       | use of this Package                  |
 +---------------------------------------+--------------------------------------+
-| Documentation/HowTo_Beginner/         | Practical steps to help beginners    |
+| Documentation/HowTo/Beginner/         | Practical steps to help beginners    |
 |                                       | with specific tasks. No big picture. |
 +---------------------------------------+--------------------------------------+
-| Documentation/HowTo_Teacher/          | ... same for teachers                |
+| Documentation/HowTo/Teacher/          | ... same for teachers                |
 +---------------------------------------+--------------------------------------+
-| Documentation/HowTo_General/          | ... same for general/advanced users  |
+| Documentation/HowTo/General/          | ... same for general/advanced users  |
 +---------------------------------------+--------------------------------------+
-| Documentation/HowTo_Programmer/       | ... same for programmers             |
+| Documentation/HowTo/Programmer/       | ... same for programmers             |
 +---------------------------------------+--------------------------------------+
-| Documentation/HowTo_Administrator/    | ... same for admins                  |
+| Documentation/HowTo/Administrator/    | ... same for admins                  |
 +---------------------------------------+--------------------------------------+
 | Documentation/index.html              | Index to main file in _Start_Here    |
 +---------------------------------------+--------------------------------------+
@@ -195,16 +196,16 @@ code stability level (See EDDDa6_).
 +---------------------------------------+--------------------------------------+
 | Documentation/Legal/                  | Actual License Texts etc Legal Info  |
 +---------------------------------------+--------------------------------------+
-| Documentation/Manual_Beginner/        | More coherent presentation of the    |
+| Documentation/Manual/Beginner/        | More coherent presentation of the    |
 |                                       | bigger picture for Beginners.        |
 +---------------------------------------+--------------------------------------+
-| Documentation/Manual_Teacher/         | ... same for teachers                |
+| Documentation/Manual/Teacher/         | ... same for teachers                |
 +---------------------------------------+--------------------------------------+
-| Documentation/Manual_General/         | ... same for general/advanced users  |
+| Documentation/Manual/General/         | ... same for general/advanced users  |
 +---------------------------------------+--------------------------------------+
-| Documentation/Manual_Programmer/      | ... same for programmers             |
+| Documentation/Manual/Programmer/      | ... same for programmers             |
 +---------------------------------------+--------------------------------------+
-| Documentation/Manual_Administrator/   | ... same for admins                  |
+| Documentation/Manual/Administrator/   | ... same for admins                  |
 +---------------------------------------+--------------------------------------+
 | Documentation/Reference_Manual/       | Human written docs for each function |
 +---------------------------------------+--------------------------------------+
@@ -234,15 +235,19 @@ code stability level (See EDDDa6_).
 |                                       | - easy to include by other packages  |
 |                                       | TBD by Seth (see Headers folder)     |
 +---------------------------------------+--------------------------------------+
-| Source/Headers/                       | All headers to be included for       |
+| Source/include/ProjectName/*.hpp      | All headers to be included for       |
 |                                       | external use of the Package are here.|
 +---------------------------------------+--------------------------------------+
-| Source/Testing/                       | All code that tests everything here, |
+| Source/testing/                       | All code that tests everything here, |
 |                                       | Can call all tests of all packagers  |
+|                                       | and subtests. Testing is not optional|
+|                                       |  but using this folder is here is    |
+|                                       | optional.    TBD common interfaces   |
+|                                       | for tests of external Packages Seth  |
 +---------------------------------------+--------------------------------------+
 |                                       |                                      | 
 +------------------------------------------------------------------------------+
-| PackageInfo.txt::                                                            |
+| PackageInfo.txt::    Manual format for now, more organized in future.        |
 |                                                                              |
 |    * Name          = Official Name of Package (must be unique in Evolvix)    |
 |    * Version       = Version identifier of the current version (see EDDDa2_) |
