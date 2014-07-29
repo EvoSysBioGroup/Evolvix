@@ -10,8 +10,8 @@ DesignDoc Scope :
     List and define all Symbols that can be used in Punctuation Sequences.
         
 Filename        : EDDDb99-PunctuationSymbols-Overview.rst     
-Version         : v0r2c1 (SemanticVersion)
-Date            : 2014-07-27
+Version         : v0r2c2 (SemanticVersion)
+Date            : 2014-07-28
 Stability       : Experimental
 Superseded by   : None 
 Supersedes      : None  
@@ -21,7 +21,8 @@ Updates         : LastVersion
 
 ChangeLog:
 
-Modified  by Laurence Loewe   on 2014-07-27 version v0r2c1 "Finalized Names"
+Modified  by Laurence Loewe   on 2014-07-28 version v0r2c2 "Working on Names"
+Modified  by Laurence Loewe   on 2014-07-27 version v0r2c1 "Working on Names"
 Created   by Laurence Loewe   on 2014-07-16 version v0r2c0 "Started Brief Overview"
 
 TODO: 
@@ -84,37 +85,63 @@ E:  PunctSymbol_ExplicitName_AddB3
 S:  Evolvix_Punctuation_Symbol_SpeakingName_AddB3  
 T:  Evolvix_Punctuation_Symbol_TechnicalEvolvixName_Unicode_UNICODE_NAME_IN_CAPS_Brief_AddB3
 
+
+
+================================================================================ 
+
+The AsciiAbbreviation is augmented by a prefix for simplifying its construction:
+
+==> all brief names et al. below must change.
+
+Prefixes for Abbreviations of 7 bit ASCII Symbols 
+To construct the BriefNameAbbreviationCore 
+(pAA in    BriefName_pAA_U#  , where p is the Prefix)
+    c  = control             use as cRS
+    w  = whitespace          use as wSP
+    p  = punctuation         use as pDOT
+    bo = bracket pair open   use as boRO , SQ , CU for ROund SQuare CUrly
+    bc = bracket pair close  use as bc
+    d  = digit               use as d8
+    ll = lower case letter   use as ll_x_U##
+    ul = upper case letter   use as ul_X_U##
+
+
+
+================================================================================ 
+
+
+
 Examples:
 
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_NotAvailable_NUL_U0
-S:  Evolvix_Punctuation_Symbol_NothingAvailable_Null_NUL_U0
-T:  Evolvix_Punctuation_Symbol_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_NUL_U0
+B1: Null_cNUL 
+B2: Null_cNUL_U0
+B3:      cNUL_U0
+E:  PunctSymbol_NotAvailable_cNUL_U0
+S:  Evolvix_Punctuation_Symbol_NothingAvailable_Null_cNUL_U0
+T:  Evolvix_Punctuation_Symbol_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0
 
 
-B1: Item_DOT 
-B2: Item_DOT_U46
-B3:      DOT_U46
-E:  PunctSymbol_DotNameOfItem_DOT_U46
-S:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_DOT_U46
-T:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_Unicode_FULL_STOP_Brief_DOT_U46
+B1: Item_pDOT 
+B2: Item_pDOT_U46
+B3:      pDOT_U46
+E:  PunctSymbol_DotNameOfItem_pDOT_U46
+S:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_pDOT_U46
+T:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_Unicode_FULL_STOP_Brief_pDOT_U46
 
-B1: StartHead_SOH 
-B2: StartHead_SOH_U1
-B3:           SOH_U1
-E:  PunctSymbol_StartOfHeading_SOH_U1
-S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_SOH_U1 
-T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_SOH_U1 
+B1: StartHead_cSOH 
+B2: StartHead_cSOH_U1
+B3:           cSOH_U1
+E:  PunctSymbol_StartOfHeading_cSOH_U1
+S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_cSOH_U1 
+T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1 
 
 
 
 For CopyPast preparing below and porting to ANTLR...
 
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
+B1: Null_pNUL 
+B2: Null_pNUL_U0
+B3:      pNUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
@@ -135,80 +162,80 @@ These are ready for copy/pasting/adapting into multiple contexts::
 
 
 //  Careful with C-strings that are terminated by NULL in C: \0
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_NotAvailable_NUL_U0
-S:  Evolvix_Punctuation_Symbol_NothingAvailable_Null_NUL_U0
-T:  Evolvix_Punctuation_Symbol_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_NUL_U0
+B1: Null_cNUL 
+B2: Null_cNUL_U0
+B3:      cNUL_U0
+E:  PunctSymbol_NotAvailable_cNUL_U0
+S:  Evolvix_Punctuation_Symbol_NothingAvailable_Null_cNUL_U0
+T:  Evolvix_Punctuation_Symbol_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0
 
 
 //  Automatically Starts a Transmission or ends previous Text or Heading if in a Transmission
-B1: StartHead_SOH 
-B2: StartHead_SOH_U1
-B3:           SOH_U1
-E:  PunctSymbol_StartOfHeading_SOH_U1
-S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_SOH_U1 
-T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_SOH_U1 
+B1: StartHead_cSOH 
+B2: StartHead_cSOH_U1
+B3:           cSOH_U1
+E:  PunctSymbol_StartOfHeading_cSOH_U1
+S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_cSOH_U1 
+T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1 
 
 
 //  Starting Text automatically ends previous Heading or starts a Transmission if none was started yet.
-B1: StartText_STX 
-B2: StartText_STX_U2
-B3:           STX_U2
-E:  PunctSymbol_StartText_STX_U2
-S:  Evolvix_Punctuation_Symbol_Start_of_Text_STX_U2
-T:  Evolvix_Punctuation_Symbol_Start_of_Text_Unicode_START_OF_TEXT_Brief_STX_U2
+B1: StartText_cSTX 
+B2: StartText_cSTX_U2
+B3:           cSTX_U2
+E:  PunctSymbol_StartText_cSTX_U2
+S:  Evolvix_Punctuation_Symbol_Start_of_Text_cSTX_U2
+T:  Evolvix_Punctuation_Symbol_Start_of_Text_Unicode_START_OF_TEXT_Brief_cSTX_U2
 
 
 //  Automatically also ends Text and Heading (but not Transmission)
-B1: EndText_ETX 
-B2: EndText_ETX_U3
-B3:         ETX_U3
-E:  PunctSymbol_EndText_ETX_U3
-S:  Evolvix_Punctuation_Symbol_End_of_Text_ETX_U3
-T:  Evolvix_Punctuation_Symbol_End_of_Text_Unicode_END_OF_TEXT_Brief_ETX_U3
+B1: EndText_cETX 
+B2: EndText_cETX_U3
+B3:         cETX_U3
+E:  PunctSymbol_EndText_cETX_U3
+S:  Evolvix_Punctuation_Symbol_End_of_Text_cETX_U3
+T:  Evolvix_Punctuation_Symbol_End_of_Text_Unicode_END_OF_TEXT_Brief_cETX_U3
 
 
 //  End of Transmission automatically also ends Heading and Text
 //  Is also used as EOF = End of File in Unix.  (=== different from EndOfTransmissionBlock = ETB or FS = FileSeparator)
 //  Could also be the End of Transmissions of a WorkUnit...
-B1: EndTransmit_EOT 
-B2: EndTransmit_EOT_U4
-B3:             EOT_U4
-E:  PunctSymbol_EndOfTransmission_EOT_U4
-S:  Evolvix_Punctuation_Symbol_EndOfTransmission_EOT_U4
-T:  Evolvix_Punctuation_Symbol_EndOfTransmission_Unicode_END_OF_TRANSMISSION_Brief_EOT_U4
+B1: EndTransmit_cEOT 
+B2: EndTransmit_cEOT_U4
+B3:             cEOT_U4
+E:  PunctSymbol_EndOfTransmission_cEOT_U4
+S:  Evolvix_Punctuation_Symbol_EndOfTransmission_cEOT_U4
+T:  Evolvix_Punctuation_Symbol_EndOfTransmission_Unicode_END_OF_TRANSMISSION_Brief_cEOT_U4
 
 
 //  Used at the end of a Message or Question to elicit a response from the receiving end to 
 //  see if everything is OK and the previous transmission was received.   Expected Replies:  ACK   or NAK
-B1: Enquire_ENQ 
-B2: Enquire_ENQ_U5
-B3:         ENQ_U5
-E:  PunctSymbol_Enquire_ENQ_U5
-S:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_ENQ_U5
-T:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_or_Enquire_Unicode_ENQUIRY_Brief_ENQ_U5
+B1: Enquire_cENQ 
+B2: Enquire_cENQ_U5
+B3:         cENQ_U5
+E:  PunctSymbol_Enquire_cENQ_U5
+S:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_cENQ_U5
+T:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_or_Enquire_Unicode_ENQUIRY_Brief_cENQ_U5
 
 
 //  ASCII Acknowledgment = Positive Acknowledgment. It pairs with Negative Acknowledgment to give
 //     Yes - No    or  Data is OK  - KO    or    Agree - Disagree   ....(could be Keywords)
 //  As one of two answers to a previous Enquire_ENQ_U5 Question. Do Not Use For True-False encoding
-B1: Yes_ACK 
-B2: Yes_ACK_U6
-B3:     ACK_U6
-E:  PunctSymbol_Yes_OK_Agree_ACK_U6
-S:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_ACK_U6
-T:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_Unicode_ACKNOWLEDGE_Brief_ACK_U6
+B1: Yes_cACK 
+B2: Yes_cACK_U6
+B3:     cACK_U6
+E:  PunctSymbol_Yes_OK_Agree_cACK_U6
+S:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_cACK_U6
+T:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_Unicode_ACKNOWLEDGE_Brief_cACK_U6
 
 
 //  Alert User (Acoustic or other configured Signal for getting a users attention) in  C: \a
-B1: Alert_BEL 
-B2: Alert_BEL_U7
-B3:       BEL_U7
-E:  PunctSymbol_AlertUser_BEL_U7
-S:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_DefaultBell_BEL_U7
-T:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_DefaultBell_Unicode_BELL_Brief_BEL_U7
+B1: Alert_cBEL 
+B2: Alert_cBEL_U7
+B3:       cBEL_U7
+E:  PunctSymbol_AlertUser_cBEL_U7
+S:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_DefaultBell_cBEL_U7
+T:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_DefaultBell_Unicode_BELL_Brief_cBEL_U7
 
 
 
@@ -227,83 +254,102 @@ T:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_Default
 //  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
 //     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
 //  BS in  C: \b 
-B1: DelPrev_BS 
-B2: DelPrev_BS_U8
-B3:         BS_U8
-E:  PunctSymbol_DeletePreviousSymbol_BS_U8
-S:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_BS_U8
-T:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_BACKSPACE_Brief_BS_U8
+B1: DelPrev_cBS 
+B2: DelPrev_cBS_U8
+B3:         cBS_U8
+E:  PunctSymbol_DeletePreviousSymbol_cBS_U8
+S:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_cBS_U8
+T:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_BACKSPACE_Brief_cBS_U8
 
 
 
 
 //  Horizontal Tab (Move Implied)  in   C: \t  
 //  TODO: Decide on default interpretation in output  (= 4 Spaces?)
-B1: TabHoriz_HT 
-B2: TabHoriz_HT_U9
-B3:          HT_U9
-E:  PunctSymbol_TabHoriz_HT_U9
-S:  Evolvix_Punctuation_Symbol_Horizontal_Tab_HT_U9
-T:  Evolvix_Punctuation_Symbol_Horizontal_Tab_Unicode_CHARACTER_TABULATION_Brief_HT_U9
+//        Maybe go to the next column
+//        Indent Code vs Shift-Tab = out-dent
+B1: TabHoriz_cHT 
+B2: TabHoriz_cHT_U9
+B3:          cHT_U9
+E:  PunctSymbol_TabHoriz_cHT_U9
+S:  Evolvix_Punctuation_Symbol_Horizontal_Tab_cHT_U9
+T:  Evolvix_Punctuation_Symbol_Horizontal_Tab_Unicode_CHARACTER_TABULATION_Brief_cHT_U9
 
 
 //  New Line = Line Feed in   C: \n   always implies "CR" as well to be consistent between Unix and Windows
-B1: NewLine_LF 
-B2: NewLine_LF_U10
-B3:         LF_U10
-E:  PunctSymbol_NewLine_LF_U10
-S:  Evolvix_Punctuation_Symbol_NewLine_LF_U10
-T:  Evolvix_Punctuation_Symbol_NewLine_LineFeed_Unicode_LINE_FEED_LF_Brief_LF_U10
+B1: NewLine_cLF 
+B2: NewLine_cLF_U10
+B3:         cLF_U10
+E:  PunctSymbol_NewLine_cLF_U10
+S:  Evolvix_Punctuation_Symbol_NewLine_cLF_U10
+T:  Evolvix_Punctuation_Symbol_NewLine_LineFeed_Unicode_LINE_FEED_LF_Brief_cLF_U10
 
 
 //  Vertical Tab (Evolvix: Move implied; Position in Line after VT is at Start) in   C: \v  
 //  http://stackoverflow.com/questions/3380538/what-is-a-vertical-tab
 //  TODO: Decide how to interpret default VT  (= 3 empty lines?)
-B1: TabVert_VT 
-B2: TabVert_VT_U11
-B3:         VT_U11
-E:  PunctSymbol_TabVert_VT_U11
-S:  Evolvix_Punctuation_Symbol_Vertical_Tab_VT_U11
-T:  Evolvix_Punctuation_Symbol_Vertical_Tab_Unicode_LINE_TABULATION_Brief_VT_U11
+//        Maybe go to the next row (same cell?) 
+B1: TabVert_cVT 
+B2: TabVert_cVT_U11
+B3:         cVT_U11
+E:  PunctSymbol_TabVert_cVT_U11
+S:  Evolvix_Punctuation_Symbol_Vertical_Tab_cVT_U11
+T:  Evolvix_Punctuation_Symbol_Vertical_Tab_Unicode_LINE_TABULATION_Brief_cVT_U11
 
 
 //  New Form (could be online or anything, not necessarily next page)  Form Feed in   C: \f  
-B1: NewForm_FF 
-B2: NewForm_FF_U12
-B3:         FF_U12
-E:  PunctSymbol_NewForm_FF_U12
-S:  Evolvix_Punctuation_Symbol_NewForm_FF_U12
-T:  Evolvix_Punctuation_Symbol_NewForm_FormFeed_Unicode_FORM_FEED_FF_Brief_FF_U12
+B1: NewForm_cFF 
+B2: NewForm_cFF_U12
+B3:         cFF_U12
+E:  PunctSymbol_NewForm_cFF_U12
+S:  Evolvix_Punctuation_Symbol_NewForm_cFF_U12
+T:  Evolvix_Punctuation_Symbol_NewForm_FormFeed_Unicode_FORM_FEED_FF_Brief_cFF_U12
 
 
 //  Goto Start of the *Same* Line  =  Carriage Return *without* NewLine in   C: \r   
 //  allows interesting progress-bar semantics. 
-B1: GotoStartOfLine_CR
-B2: GotoStartOfLine_CR_U13
-B3:                 CR_U13
-E:  PunctSymbol_GotoStartOfLine_CR_U13
-S:  Evolvix_Punctuation_Symbol_Goto_the_Start_of_the_Same_Line_CR_U13
-T:  Evolvix_Punctuation_Symbol_GotoStartOfSameLine_Unicode_CARRIAGE_RETURN_CR_Brief_CR_U13
+B1: GotoStartOfLine_cCR
+B2: GotoStartOfLine_cCR_U13
+B3:                 cCR_U13
+E:  PunctSymbol_GotoStartOfLine_cCR_U13
+S:  Evolvix_Punctuation_Symbol_Goto_the_Start_of_the_Same_Line_cCR_U13
+T:  Evolvix_Punctuation_Symbol_GotoStartOfSameLine_Unicode_CARRIAGE_RETURN_CR_Brief_cCR_U13
 
+
+
+///////////// Reinterpreting Shift-in and Shift-out in Evolvix   (2014-07-28 LL)
+//  Since nobody uses black/red ribbon typewriters anymore, the shift-in/out doesn't make sense any more
+//  However, This could be re-interpreted as a context specific push-down automaton that may do
+//     - shifting indent in/out (see LL original interpretation even if wrong)
+//     - highlighting level in= shift into= down and out = standout= up   == if we want different colors for highlighting...
+//     - HeadingLevel: out = outside = up (outline.= heading..), in = inside = normal text  (default start = normal text)
+//                     So heading 3 levels above normal = SO SO SO SOH TextHeading SI SI SI STX... ETX
+//     - Datastructures (See Files, Records, Fields, ...), can benefit from nesting
+//     - XML maybe using DataLinkBoxes... they do nesting too....
+//     - etc...
+//  This is too exciting to just pass this by; nobody else uses these symbols, and we certainly shouldn't use them 
+//  to do a poor unicode substitute. So lets do something creative with them...
 
 //  Shift Out  (away with the blackribbon, so the following text is red)  =  X-On
 //  Shift_Out_X_On reinterpreted in Evolvix as "Default Emphasis On" for following Text (see in Evolvix: XYZ!!) 
 //  See http://en.wikipedia.org/wiki/Shift_Out_and_Shift_In_characters
-B1: EmOn_SO
-B2: EmOn_SO_U14
-B3:      SO_U14
-E:  PunctSymbol_EmphasisOn_SO_U14
-S:  Evolvix_Punctuation_Symbol_Default_Emphasis_On_SO_U14
-T:  Evolvix_Punctuation_Symbol_Default_Highlighting_Start_X_on_ShiftOut_Unicode_SHIFT_OUT_Brief_SO_U14
+//  Rethink SO SI in light of Nested Outlines etc... We only need bullet points and headings to create outlines
+B1: EmOn_cSO
+B2: EmOn_cSO_U14
+B3:      cSO_U14
+E:  PunctSymbol_EmphasisOn_cSO_U14
+S:  Evolvix_Punctuation_Symbol_Default_Emphasis_On_cSO_U14
+T:  Evolvix_Punctuation_Symbol_Default_Highlighting_Start_X_on_ShiftOut_Unicode_SHIFT_OUT_Brief_cSO_U14
 
 //  Shift In  (put back in the blackribbon, away with the red, so the following text is black)  =  X-Off
 //  Shift_In_X_Off reinterpreted in Evolvix as "Default Emphasis Off" for following Text (see in Evolvix: XYZ!!)
-B1: EmOff_SI 
-B2: EmOff_SI_U15
-B3:       SI_U15
-E:  PunctSymbol_EmphasisOff_SI_U15
-S:  Evolvix_Punctuation_Symbol_Default_Emphasis_Off_SI_U15
-T:  Evolvix_Punctuation_Symbol_Default_Highlighting_End_X_off_ShiftIn_Unicode_SHIFT_OUT_Brief_SI_U15
+//  Rethink SO SI in light of Nested Outlines etc... We only need bullet points and headings to create outlines
+B1: EmOff_cSI 
+B2: EmOff_cSI_U15
+B3:       cSI_U15
+E:  PunctSymbol_EmphasisOff_cSI_U15
+S:  Evolvix_Punctuation_Symbol_Default_Emphasis_Off_cSI_U15
+T:  Evolvix_Punctuation_Symbol_Default_Highlighting_End_X_off_ShiftIn_Unicode_SHIFT_OUT_Brief_cSI_U15
 
 
 //  Experimental Semantics for transmitting raw data in Evolvix:
@@ -313,103 +359,103 @@ T:  Evolvix_Punctuation_Symbol_Default_Highlighting_End_X_off_ShiftIn_Unicode_SH
 //  This MUST be done as follows using TWO DLE characters that encapsulate an integer in ascii digits (Max size limited by Quest)
 //     DLE239DLErawByteSequence...for239moreBytes ..... at the end of the precise number of bytes repeat:DLE239DLE
 //  The encapsulation provided above allows a controllable length specification (See Boxes in Grammars...)
-B1: DataLinkEscape_DLE 
-B2: DataLinkEscape_DLE_U16
-B3:                DLE_U16
+B1: DataLinkEscape_cDLE 
+B2: DataLinkEscape_cDLE_U16
+B3:                cDLE_U16
 E:  PunctSymbol_DataLinkEscape_DLE_U16
-S:  Evolvix_Punctuation_Symbol_DataLinkEscape_RawDataBoxSizeMarker_DLE_U16
-T:  Evolvix_Punctuation_Symbol_DataLinkEscape_RawDataBoxSizeMarker_Unicode_DATA_LINK_ESCAPE_Brief_DLE_U16
+S:  Evolvix_Punctuation_Symbol_DataLinkEscape_RawDataBoxSizeMarker_cDLE_U16
+T:  Evolvix_Punctuation_Symbol_DataLinkEscape_RawDataBoxSizeMarker_Unicode_DATA_LINK_ESCAPE_Brief_cDLE_U16
 
 
 
 
 //  Recommended: Following the most common interpretation of DC1 as XON
 //  DC1 XON  = Resume Transmission = Continue after SoftInterrupt = Continue
-B1: Continue_DC1
-B2: Continue_DC1_XON_U17
-B3:          DC1_XON_U17
-E:  PunctSymbol_Continue_After_Pause_DC1_XON_U17
-S:  Evolvix_Punctuation_Symbol_Continue_After_Pause_or_Resume_Transmission_DC1_XON_U17
-T:  Evolvix_Punctuation_Symbol_Continue_After_Pause_or_Resume_Transmission_Unicode_DEVICE_CONTROL_ONE_Brief_DC1_XON_U17
+B1: Continue_cDC1
+B2: Continue_cDC1_XON_U17
+B3:          cDC1_XON_U17
+E:  PunctSymbol_Continue_After_Pause_cDC1_XON_U17
+S:  Evolvix_Punctuation_Symbol_Continue_After_Pause_or_Resume_Transmission_cDC1_XON_U17
+T:  Evolvix_Punctuation_Symbol_Continue_After_Pause_or_Resume_Transmission_Unicode_DEVICE_CONTROL_ONE_Brief_cDC1_XON_U17
 
 
 
 //  Experimental in Evolvix:
 //  DC2 Reset and Start from Beginning = Start
-B1: Start_DC2
-B2: Start_DC2_ON_U18
-B3:       DC2_ON_U18
-E:  PunctSymbol_Start_FromBeginning_DC2_ON_U18
-S:  Evolvix_Punctuation_Symbol_Reset_and_Start_FromBeginning_DC2_ON_U18
-T:  Evolvix_Punctuation_Symbol_Reset_and_Start_FromBeginning_DEVICE_CONTROL_TWO_Brief_DC2_ON_U18
+B1: Start_cDC2
+B2: Start_cDC2_ON_U18
+B3:       cDC2_ON_U18
+E:  PunctSymbol_Start_FromBeginning_cDC2_ON_U18
+S:  Evolvix_Punctuation_Symbol_Reset_and_Start_FromBeginning_cDC2_ON_U18
+T:  Evolvix_Punctuation_Symbol_Reset_and_Start_FromBeginning_DEVICE_CONTROL_TWO_Brief_cDC2_ON_U18
 
 
 
 //  Recommended: Following the most common interpretation of DC3 as XOFF
 //  DC3 XOFF = Pause Transmission = SoftInterrupt = Interrupt with a view to continue = Pause
-B1: Pause_DC3
-B2: Pause_DC3_XOFF_U19
-B3:       DC3_XOFF_U19
+B1: Pause_cDC3
+B2: Pause_cDC3_XOFF_U19
+B3:       cDC3_XOFF_U19
 E:  PunctSymbol_Pause_And_PlanToContinue_DC3_XOFF_U19
-S:  Evolvix_Punctuation_Symbol_Pause_Transmission_or_Work_And_PlanToContinue_DC3_XOFF_U19
-T:  Evolvix_Punctuation_Symbol_Pause_Transmission_or_Work_And_PlanToContinue_Unicode_DEVICE_CONTROL_THREE_Brief_DC3_XOFF_U19
+S:  Evolvix_Punctuation_Symbol_Pause_Transmission_or_Work_And_PlanToContinue_cDC3_XOFF_U19
+T:  Evolvix_Punctuation_Symbol_Pause_Transmission_or_Work_And_PlanToContinue_Unicode_DEVICE_CONTROL_THREE_Brief_cDC3_XOFF_U19
 
 
 
 //  Experimental in Evolvix:
 //  DC4 HardInterrupt = Interrupt Terminally and Report Intermediate Results = Stop
-B1: Stop_DC4
-B2: Stop_DC4_ON_U20
-B3:      DC4_ON_U20
-E:  PunctSymbol_HardInterrupt_DC4_ON_U20
-S:  Evolvix_Punctuation_Symbol_Interrupt_Terminally_and_Report_Intermediate_Results_DC4_ON_U20
-T:  Evolvix_Punctuation_Symbol_Interrupt_Terminally_and_Report_Intermediate_Results_DEVICE_CONTROL_FOUR_Brief_DC4_ON_U20
+B1: Stop_cDC4
+B2: Stop_cDC4_ON_U20
+B3:      cDC4_ON_U20
+E:  PunctSymbol_HardInterrupt_cDC4_ON_U20
+S:  Evolvix_Punctuation_Symbol_Interrupt_Terminally_and_Report_Intermediate_Results_cDC4_ON_U20
+T:  Evolvix_Punctuation_Symbol_Interrupt_Terminally_and_Report_Intermediate_Results_DEVICE_CONTROL_FOUR_Brief_cDC4_ON_U20
 
 
 
 //  ASCII Negative Acknowledgment pairs with Positive Acknowledgment to give
 //     Yes - No    or  Data is OK  - KO    or    Agree - Disagree   ....(could be Keywords)
 //  As one of two answers to a previous Enquire_ENQ_U5 Question. Do Not Use For True-False encoding
-B1: No_NAK 
-B2: No_NAK_U21
-B3:    NAK_U21
-E:  PunctSymbol_No_KO_Disagree_NAK_U21
-S:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_NAK_U21
-T:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_Unicode_NEGATIVE_ACKNOWLEDGE_Brief_NAK_U21
+B1: No_cNAK 
+B2: No_cNAK_U21
+B3:    cNAK_U21
+E:  PunctSymbol_No_KO_Disagree_cNAK_U21
+S:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_cNAK_U21
+T:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_Unicode_NEGATIVE_ACKNOWLEDGE_Brief_cNAK_U21
 
 
 
 //  SynchronousIdle  Experimental Evolvix Semantics:  I'm Ready to accept New WorkUnits
 //  see also: http://en.wikipedia.org/wiki/Synchronous_idle
-B1: Idle_SYN 
-B2: Idle_SYN_U22
-B3:      SYN_U22
-E:  PunctSymbol_SynchronousIdle_SYN_U22
-S:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_SYN_U22
-T:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_Unicode_SYNCHRONOUS_IDLE_Brief_SYN_U22
+B1: Idle_cSYN 
+B2: Idle_cSYN_U22
+B3:      cSYN_U22
+E:  PunctSymbol_SynchronousIdle_cSYN_U22
+S:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_cSYN_U22
+T:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_Unicode_SYNCHRONOUS_IDLE_Brief_cSYN_U22
 
 
 
 //  Experimental in Evolvix: End_Transmission_Block   if the end of transmission has no semantic meaning
 //  Could be used to indicate that the end of an Expression_Message is not its real end and that the next will have more...
 //  see http://en.wikipedia.org/wiki/End_Transmission_Block_character
-B1: EndTransmitBlock_ETB 
-B2: EndTransmitBlock_ETB_U23
-B3:                  ETB_U23
-E:  PunctSymbol_End_Transmission_Block_ETB_U23
-S:  Evolvix_Punctuation_Symbol_End_Transmission_Block_ETB_U23
-T:  Evolvix_Punctuation_Symbol_End_Transmission_Block_Unicode_END_OF_TRANSMISSION_BLOCK_Brief_ETB_U23
+B1: EndTransmitBlock_cETB 
+B2: EndTransmitBlock_cETB_U23
+B3:                  cETB_U23
+E:  PunctSymbol_End_Transmission_Block_cETB_U23
+S:  Evolvix_Punctuation_Symbol_End_Transmission_Block_cETB_U23
+T:  Evolvix_Punctuation_Symbol_End_Transmission_Block_Unicode_END_OF_TRANSMISSION_BLOCK_Brief_cETB_U23
 
 
 
 
 //  CAN is used to indicate that the data (or scheduled operation) with which it is associated are in error or are to be disregarded.
-B1: Cancel_CAN 
-B2: Cancel_CAN_U24
-B3:        CAN_U24
-E:  PunctSymbol_Cancel_CAN_U24
-S:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_CAN_U24
-T:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_Unicode_CANCEL_Brief_CAN_U24
+B1: Cancel_cCAN 
+B2: Cancel_cCAN_U24
+B3:        cCAN_U24
+E:  PunctSymbol_Cancel_cCAN_U24
+S:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_cCAN_U24
+T:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_Unicode_CANCEL_Brief_cCAN_U24
 
 
 
@@ -418,258 +464,332 @@ T:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_Unicode_
 //  Medium is unspecified in Evolvix and defined by context:  it could be 
 //  EIR file, the Protobuf part of a file, ... the buffer receiving a transmission, ... etc
 //  See http://en.wikipedia.org/wiki/End_of_Medium#EM   
-B1: ErrNoSpace_EM
-B2: ErrNoSpace_EM_U25
-B3:            EM_U25
-E:  PunctSymbol_Error_No_Space_for_Writing_EM_U25
-S:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_EM_U25
-T:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_Unicode_END_OF_MEDIUM_Brief_EM_U25
+B1: ErrNoSpace_cEM
+B2: ErrNoSpace_cEM_U25
+B3:            cEM_U25
+E:  PunctSymbol_Error_No_Space_for_Writing_cEM_U25
+S:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_cEM_U25
+T:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_Unicode_END_OF_MEDIUM_Brief_cEM_U25
 
 
 
 
-
+//  DO NOT USE Yet
 //  Lots of different uses : see:  http://en.wikipedia.org/wiki/Substitute_character
-26	032	1A	00011010	SUB	&#026;	 	Substitute
-    PunctSymbol_SOH_StartOfHeading_U1
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+//  ??? Can we use Substitute for the Evolvix abbreviation substitution semantics??? \__Abb. Replace by Abbreviation __\
+//  Maybe this can be inserted into the source code to mark where the Parser did some substitutions?? So it is easier to find?
+//  Proposed Experimental Semantics: Insert This BEFORE each Automated Substitution to mark in Evolvix that this is a substitution
+B1: Substitute_cSUB 
+B2: Substitute_cSUB_U26
+B3:            cSUB_U26
+E:  PunctSymbol_SubstituteStartsHere_cSUB_U26
+S:  Evolvix_Punctuation_Symbol_Substituted_Text_Starts_Here_cSUB_U26
+T:  Evolvix_Punctuation_Symbol_Substituted_Text_Starts_Here_Unicode_SUBSTITUTE_Brief_cSUB_U26
 
 
 
 
-
-27	033	1B	00011011	ESC	&#027;	 	Escape
-    PunctSymbol_SOH_StartOfHeading_U1
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
-
-
-28	034	1C	00011100	 FS	&#028;	 	File Separator
-    PunctSymbol_SOH_StartOfHeading_U1
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+//  DoNot Use Yet
+//  Escape from Current Context == could mean many things. We ned a good handle on where this is to be used
+//  before committing to any specific Semantics.
+//   This is easily accessible on most keyboards , so make good use of it in any UI
+//   SEE:   http://en.wikipedia.org/wiki/Esc_key
+//  BUT see http://en.wikipedia.org/wiki/Escape_character
+B1: Escape_cESC 
+B2: Escape_cESC_U27
+B3:        cESC_U27
+E:  PunctSymbol_Escape_cESC_U27
+S:  Evolvix_Punctuation_Symbol_Escape_Current_Context_cESC_U27
+T:  Evolvix_Punctuation_Symbol_Escape_Current_Context_Or_Operation_Unicode_ESCAPE_Brief_cESC_U27
 
 
-29	035	1D	00011101	 GS	&#029;	 	Group Separator
-    PunctSymbol_SOH_StartOfHeading_U1
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+//////////////////////// 4 Dimensional Data structuring System: 
+//  Dim 1 = Units = Fields, Dim 2 = Rows, Dim 3 = Table2Ds, Dim 4 and up in Files, each with a layout that specifies position in higher dim space....
+//  Advantage: easy layouting, as units are easier to separate than in the CSV or TabSV files.
+//  However, that will not solve all problems, as HDF5 and Protobuf exist for a reason....
+//
+//  Do Not Use Yet
+//  Can be used as delimiters to mark fields of data structures. If used for hierarchical levels, US is the lowest level (dividing plain-text data items), while RS, GS, and FS are of increasing level to divide groups made up of items of the level beneath it.
+//  http://en.wikipedia.org/wiki/Unit_separator#Field_separators
+//  These are really nice for many uses; however, it is not clear how to make these work beyond 4 levels 
+//  and what their clear semantics should be: Should we try to find general uses for these or 
+//  Should we try to reserve these for a datastructure with up to 4 dimensions and make that super efficient...?
+//     Given that Excel has Rows, Columns, Workbooks (or Tables) and Files, this could do still more than Excel...?
+//  TODO find a nice Syntax and Semantics for this.... to get to a neat tools for organizing tons of data. 
+//  Maybe we can even use some of that for our plotting solutions...?
+//  Maybe we can have different Formats based on this that are specified in different "Field-Separator-Coding-Conventions"?
+//  .... to be seen....
+//  
+
+//  File Separator  == File?  many File == any # of dimensions?  
+//  Format = collection of Groups? => one of them could details the coding conventions, 
+//  lay out and place in higher dimensional space, as needed. TBD in detail.
+//  Use: easy serialization of ASCII data or source code over the wire....
+B1: FileSep_cFS 
+B2: FileSep_cFS_U28
+B3:         cFS_U28
+E:  PunctSymbol_FileSeparator_cFS_U28
+S:  Evolvix_Punctuation_Symbol_FileSeparator_cFS_U28
+T:  Evolvix_Punctuation_Symbol_FileSeparator_Unicode_INFORMATION_SEPARATOR_FOUR_Brief_cFS_U28
 
 
-30	036	1E	00011110	 RS	&#030;	 	Record Separator
-    PunctSymbol_SOH_StartOfHeading_U1
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+//  Group Separator  == Table2D?  many tables == 3D?
+B1: GroupSep_cGS 
+B2: GroupSep_cGS_U29
+B3:          cGS_U29
+E:  PunctSymbol_GroupSeparator_cGS_U29
+S:  Evolvix_Punctuation_Symbol_GroupSeparator_or_Table2D_cGS_U29
+T:  Evolvix_Punctuation_Symbol_GroupSeparator_or_Table2D_Unicode_INFORMATION_SEPARATOR_THREE_Brief_cGS_U29
 
 
-31	037	1F	00011111	 US	&#031;	 	Unit Separator
-    PunctSymbol_SOH_StartOfHeading_U1
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+//  Record Separator  == Row?  many rows == 2D?
+B1: RecordSep_cRS 
+B2: RecordSep_cRS_U30
+B3:           cRS_U30
+E:  PunctSymbol_RecordSeparator_cRS_U30
+S:  Evolvix_Punctuation_Symbol_RecordSeparator_or_Row_cRS_U30
+T:  Evolvix_Punctuation_Symbol_RecordSeparator_or_Row_Unicode_INFORMATION_SEPARATOR_TWO_Brief_cRS_U30
+
+
+//  Unit Separator  == Field?  many fields == 1D?
+B1: UnitSep_cUS 
+B2: UnitSep_cUS_U31
+B3:      US_cU31
+E:  PunctSymbol_UnitSeparator_cUS_U31
+S:  Evolvix_Punctuation_Symbol_UnitSeparator_or_Field_cUS_U31
+T:  Evolvix_Punctuation_Symbol_UnitSeparator_or_Field_Unicode_INFORMATION_SEPARATOR_ONE_Brief_cUS_U31
 
 
 
+Prefixes for Abbreviations of 7 bit ASCII Symbols 
+To construct the BriefNameAbbreviationCore 
+(pAA in    BriefName_pAA_U#  , where p is the Prefix)
+    c  = control             use as cRS
+    w  = whitespace          use as wSP
+    p  = punctuation         use as pDOT
+    bo = bracket pair open   use as boRO , SQ , CU for ROund SQuare CUrly
+    bc = bracket pair close  use as bc
+    d  = digit               use as d8
+    ll = lower case letter   use as ll_x_U##
+    ul = upper case letter   use as ul_X_U##
 
 
 
+//  Space has various interpretations; mostly it breaks PunctuationSequences,
+//  But then not always, and other symbols can break punctuation sequences too.
+//  ==> Decision: Space is Space and there will be no semantics in its names.
+//                same for other non-control characters with obvious meaning:
+//                A...Z, a...z, 0...9, 
 
+//               =  Space
+//  Main Purpose =  Break Punctuation Sequences, Formatting   
+B1: Space_pSP 
+B2: Space_pSP_U32
+B3:       pSP_U32
+E:  PunctSymbol_Space_pSP_U32
+S:  Evolvix_Punctuation_Symbol_Space_pSP_U32
+T:  Evolvix_Punctuation_Symbol_Space_Unicode_SPACE_Brief_pSP_U32
 
-
-    PunctSymbol_SOH_StartOfHeading_U1
-
-32	040	20	00100000	 	&#32;	 	Space
-    PunctSymbol_Space_BreakPunctSequence_U32           
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
-
+//  !             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 
 33	041	21	00100001	!	&#33;	 	Exclamation mark
     PunctSymbol_ExclamationMark_InfoOrComment_U33           !
-B1: Null_NUL 
-B2: Null_NUL_U0
-B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+B1: ExclaMark_pEXM 
+B2: ExclaMark_pEXM_U33
+B3:           pEXM_U33
+E:  PunctSymbol_ExclamationMark_Info_pEXM_U33
+S:  Evolvix_Punctuation_Symbol_ExclamationMark_Info_pEXM_U33
+T:  Evolvix_Punctuation_Symbol_ExclamationMark_Info_Unicode_EXCLAMATION_MARK_Brief_pEXM_U33
 
+//  "             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 
 34	042	22	00100010	"	&#34;	&quot;	Double quotes (or speech marks)
     PunctSymbol_QuoteDouble_TextStartEndMark_U34           "
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: QuoteD_pDQU 
+B2: Null_NUL_U34
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_QuoteDouble_Text_ Append_B3
+S:  Evolvix_Punctuation_Symbol_QuoteDouble_TextStartOrEnd_ Append_B3
+T:  Evolvix_Punctuation_Symbol_QuoteDouble_TextStartOrEnd_Unicode_ QUOTATION MARK _Brief_ Append_B3
 
 
+//  #             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 35	043	23	00100011	#	&#35;	 	Number
     PunctSymbol_Hash_LinkReference_U35           #
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Hash_pHSH 
+B2: Null_NUL_U35
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_Hash_Link_ Append_B3
+S:  Evolvix_Punctuation_Symbol_Hash_Link_ Append_B3
+T:  Evolvix_Punctuation_Symbol_Hash_LinkReference_Unicode_ NUMBER SIGN _Brief_ Append_B3
 
 
+//  $             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 36	044	24	00100100	$	&#36;	 	Dollar
     PunctSymbol_Dollar_TryCostLimit_U36           $
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Dollar_pDOL 
+B2: Null_NUL_U36
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_Dollar_Execution_ Append_B3
+S:  Evolvix_Punctuation_Symbol_Dollar_ExecutionTryCostLimit_ Append_B3
+T:  Evolvix_Punctuation_Symbol_Dollar_ExecutionTryCostLimit_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  %             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 37	045	25	00100101	%	&#37;	 	Procenttecken
     PunctSymbol_Percent_VirtualMachineMetaInfo_U37   %
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Percent_pPRC
+B2: Null_NUL_U37
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_Percent_TechDetails_ Append_B3
+S:  Evolvix_Punctuation_Symbol_Percent_VM_TechnicalDetails_ Append_B3
+T:  Evolvix_Punctuation_Symbol_Percent_VM_TechnicalDetails_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  &             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 38	046	26	00100110	&	&#38;	&amp;	Ampersand
     PunctSymbol_AND_Modifier_U38                          &  
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: And_pAND 
+B2: Null_NUL_U38
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_AND_Modifier_ Append_B3
+S:  Evolvix_Punctuation_Symbol_AND_Modifier_ Append_B3
+T:  Evolvix_Punctuation_Symbol_AND_Modifier_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  '             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 39	047	27	00100111	'	&#39;	 	Single quote
     PunctSymbol_QuoteSingle_TextStartEndMark_U39         '
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: QuoteS_pSQU 
+B2: Null_NUL_U39
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_QuoteSingle_Text_ Append_B3
+S:  Evolvix_Punctuation_Symbol_QuoteSingle_TextStartOrEnd_ Append_B3
+T:  Evolvix_Punctuation_Symbol_QuoteSingle_TextStartOrEnd_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  (             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 40	050	28	00101000	(	&#40;	 	Open parenthesis (or open bracket)
     PunctSymbol_BracketRoundOpen_CodeBlockBeginScopeOpen_U40
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: BrOpenRound_boRO 
+B2: Null_NUL_U40
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_BracketRoundOpen_ Append_B3
+S:  Evolvix_Punctuation_Symbol_BracketRoundOpen_ Append_B3
+T:  Evolvix_Punctuation_Symbol_BracketRoundOpen_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  )             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 41	051	29	00101001	)	&#41;	 	Close parenthesis (or close bracket)
     PunctSymbol_BracketRoundClose_CodeBlockEndScopeOpen_U40
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: BrClosedRound_bcRO 
+B2: Null_NUL_U41
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_BracketRoundClose_ Append_B3
+S:  Evolvix_Punctuation_Symbol_BracketRoundClose_ Append_B3
+T:  Evolvix_Punctuation_Symbol_BracketRoundClose_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  *             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 42	052	2A	00101010	*	&#42;	 	Asterisk
     PunctSymbol_Star_Multiply_Product_Repeat_0orMore_Wildcard_AnyOrder_U42
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Star_pMUL
+B2: Null_NUL_U42
 B3:      NUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+E:  PunctSymbol_Star_Multiply_ Append_B3
+S:  Evolvix_Punctuation_Symbol_Star_Multiply_ Append_B3
+T:  Evolvix_Punctuation_Symbol_Star_Multiply_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  +             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 43	053	2B	00101011	+	&#43;	 	Plus
     PunctSymbol_Plus_Addition_Sum_Positive_1orMore_AlternateOptions_Stimulating_ZoomIn_U43
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Plus_pPLU
+B2: Null_NUL_U43
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  ,             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 44	054	2C	00101100	,	&#44;	 	Comma
     PunctSymbol_Comma_ListElementSeparator_U44
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Comma_pCOM 
+B2: Null_NUL_U44
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  -             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 45	055	2D	00101101	-	&#45;	 	Hyphen
     PunctSymbol_Hyphen_Minus_Sum_Negative_Inhibiting_ZoomOut_U45
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Minus_pMIN
+B1: Dash_pMIN   ???
+B2: Null_NUL_U45
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
-B1: Item_DOT 
-B2: Item_DOT_U46
-B3:      DOT_U46
-E:  PunctSymbol_DotNameOfItem_DOT_U46
-S:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_DOT_U46
-T:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_Unicode_FULL_STOP_Brief_DOT_U46
+//  .             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
+B1: Dot_pDOT 
+B2: Dot_pDOT_U46
+B2: Item_pDOT_U46    ????
+B3:      pDOT_U46
+E:  PunctSymbol_DotNameOfItem_pDOT_U46
+S:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_pDOT_U46
+T:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_Unicode_FULL_STOP_Brief_pDOT_U46
 
 
 
+
+
+
+//  /             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 47	057	2F	00101111	/	&#47;	 	Slash or divide
     PunctSymbol_Slash_Divide_Product_PathElementSeparator_U47
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Divide_pDIV 
+B2: Null_NUL_U47
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  0             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
     PunctSymbol_Digit0to9_PositiveInteger_UserIndex__U48to57
 48	060	30	00110000	0	&#48;	 	Zero
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Zero_d0 
+B2: Null_NUL_U48
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+//               =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
+//               =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 49	061	31	00110001	1	&#49;	 	One
 50	062	32	00110010	2	&#50;	 	Two
 51	063	33	00110011	3	&#51;	 	Three
@@ -681,71 +801,85 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 57	071	39	00111001	9	&#57;	 	Nine
  
 
+//  :             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 58	072	3A	00111010	:	&#58;	 	Colon
     PunctSymbol_Colon_TypeName_U58
     PunctSymbol_Colon_TypeOfThisNameAppliesAlso_U58
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Colon_pCOL 
+B2: Null_NUL_U58
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  ;             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 59	073	3B	00111011	;	&#59;	 	Semicolon
     PunctSymbol_Semicolon_SeparatorSentenceSection_U59   //;1; Heading ;1; ;2; ...
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Semicolon_pSEM 
+B2: Null_NUL_U59
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  <             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 60	074	3C	00111100	<	&#60;	&lt;	Less than (or open angled bracket)
     PunctSymbol_LessThan_RelationComparison_U60
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: LessThan_pLT 
+B2: Null_NUL_U60
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  =            =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 61	075	3D	00111101	=	&#61;	 	Equals
     PunctSymbol_Equals_RelationComparisonEquals_U61
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Equals_pEQ
+B2: Null_NUL_U61
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  >             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 62	076	3E	00111110	>	&#62;	&gt;	Greater than (or close angled bracket)
     PunctSymbol_GreaterThan_RelationComparison_U62
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: GreaterThan_pGT 
+B2: Null_NUL_U62
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  ?             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 63	077	3F	00111111	?	&#63;	 	Question mark
     PunctSymbol_QuestionMark_TestSemanticStateLogic_U63
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: QuestMark_pQSM
+B2: Null_NUL_U63
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  @             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 64	100	40	01000000	@	&#64;	 	At symbol
     PunctSymbol_AtSymbol_ContextInGraphOrSpaceOrTime_U64
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: At_pAT
+B2: Null_NUL_U64
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
@@ -753,12 +887,16 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 
 
 
+//               =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
+//               =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 
     PunctSymbol_UpperCase_A_to_Z_KeywordIfLeading_Identifier__U65to90
 
 65	101	41	01000001	A	&#65;	 	Uppercase A
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: ulA_ulA        maybe do just "ulA"  and lla
+B2: Null_NUL_U65
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
@@ -791,60 +929,72 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 90	132	5A	01011010	Z	&#90;	 	Uppercase Z
 
 
+//  [             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 91	133	5B	01011011	[	&#91;	 	Opening bracket
     PunctSymbol_BracketSquareOpen_CodeBlockBeginScopeOpen_U91
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: BrOpenSquare_boSQ 
+B2: Null_NUL_U91
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  \             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 92	134	5C	01011100	\	&#92;	 	Backslash
     PunctSymbol_Backslash_SelectLanguageDialectEncoding_U92
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: BackSlash_pBSL 
+B2: Null_NUL_U92
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  ]             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 93	135	5D	01011101	]	&#93;	 	Closing bracket
     PunctSymbol_BracketSquareClose_CodeBlockEnd_U93
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: BrCloseSquare_bcSQ
+B2: Null_NUL_U93
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  ^             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 94	136	5E	01011110	^	&#94;	 	Caret - circumflex
     PunctSymbol_Caret_Exponent_Power_U94
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Caret_pEXP 
+B2: Null_NUL_U94
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  _             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 95	137	5F	01011111	_	&#95;	 	Underscore
     PunctSymbol_Underscore_Tags_U95
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Underscore_pUND 
+B2: Null_NUL_U95
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  `             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 96	140	60	01100000	`	&#96;	 	Grave accent
     PunctSymbol_AccentGrave_ReportBeginEnd_U96
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: QuoteB_pBQU
+B2: Null_NUL_U96
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
@@ -854,12 +1004,16 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 
 
     
+//               =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
+//               =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 
 PunctSymbol_UpperCase_a_to_z_KeywordIfLeading_Identifier__U97to122
 
 97	141	61	01100001	a	&#97;	 	Lowercase a
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Null_lla
+B2: Null_NUL_U97
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
@@ -892,40 +1046,48 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 122	172	7A	01111010	z	&#122;	 	Lowercase z
 
 
+//  {             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 123	173	7B	01111011	{	&#123;	 	Opening brace
     PunctSymbol_BracketCurlyOpen_CodeBlockBeginScopeClosed_U123
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: BrOpenCurly_boCU
+B2: Null_NUL_U123
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  |             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 124	174	7C	01111100	|	&#124;	 	Vertical bar
     PunctSymbol_VerticalBar_SelectAllElementsSuchThatConditionHolds_U124
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: SuchAs_pOR 
+B2: Null_NUL_U124
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  }             =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 125	175	7D	01111101	}	&#125;	 	Closing brace
     PunctSymbol_BracketCurlyOpen_CodeBlockBeginScopeClosed_U125
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: BrCloseCurly_bcCU 
+B2: Null_NUL_U125
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+//  ~            =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 126	176	7E	01111110	~	&#126;	 	Equivalency sign - tilde
     PunctSymbol_Tilde_UncertaintyApproximationProbabilityProofKnowledge_U126
-B1: Null_NUL 
-B2: Null_NUL_U0
+B1: Approx_pTIL
+B2: Null_NUL_U126
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
@@ -938,16 +1100,18 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 //  Experimental Semantics: See  DelPrev_BS_U8  for details.
 //  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
 //     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
-B1: DelNext_DEL 
-B2: DelNext_DEL_U127
-B3:         DEL_U127
-E:  PunctSymbol_DeleteNextSymbol_DEL_U127
-S:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_DEL_U127
-T:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_DELETE_Brief_DEL_U127
+B1: DelNext_cDEL 
+B2: DelNext_cDEL_U127
+B3:         cDEL_U127
+E:  PunctSymbol_DeleteNextSymbol_cDEL_U127
+S:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_cDEL_U127
+T:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_DELETE_Brief_cDEL_U127
 
 
  
-
+//               =  NameOfCharacter
+//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
+UTF-8 parsing?? How?? in ANTLR??   maybe only allowed in Strings??  """ """? or such?
 
 
 

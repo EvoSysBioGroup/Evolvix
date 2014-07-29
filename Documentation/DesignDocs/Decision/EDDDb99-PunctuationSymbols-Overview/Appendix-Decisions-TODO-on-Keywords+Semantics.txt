@@ -53,6 +53,34 @@ http://en.wikipedia.org/wiki/C0_and_C1_control_codes
 
 
 
+================================================================================ 
+
+
+CAREFUL, new prefixes got introduced to simplify constructing the briefNotation
+==> all brief names et al. below must change.
+
+==> reimport from final EDDDb99 as needed...
+
+Prefixes for Abbreviations of 7 bit ASCII Symbols 
+To construct the BriefNameAbbreviationCore 
+(pAA in    BriefName_pAA_U#  , where p is the Prefix)
+    c  = control             use as cRS
+    w  = whitespace          use as wSP
+    p  = punctuation         use as pDOT
+    bo = bracket pair open   use as boRO , SQ , CU for ROund SQuare CUrly
+    bc = bracket pair close  use as bc
+    d  = digit               use as d8
+    ll = lower case letter   use as ll_x_U##
+    ul = upper case letter   use as ul_X_U##
+
+
+
+================================================================================ 
+
+
+
+
+
 B2: Null_NUL_U0
 //  Careful with C-strings that are terminated by NULL, i.e. \U0     in C: \0
  
@@ -198,6 +226,8 @@ B2: TabHoriz_HT_U9
 T:  Evolvix_Punctuation_Symbol_Horizontal_Tab_Unicode_CHARACTER_TABULATION_Brief_HT_U9
 //  Horizontal Tab (Move Implied)  in   C: \t  
 //  TODO: Decide on default interpretation in output  (= 4 Spaces?)
+//        Maybe go to the next column
+//        Indent Code vs Shift-Tab = out-dent
     //  Evolvix  \U_HT  Keyword Suggested   "tab, Tab, TabHorizontal" (for use outside of text:  \E   tab = "\U_HT" )
     //  Evolvix: maybe \t   (check dialects etc...)?? 
 
@@ -218,6 +248,7 @@ T:  Evolvix_Punctuation_Symbol_Vertical_Tab_Unicode_LINE_TABULATION_Brief_VT_U11
 //  Vertical Tab (Evolvix: Move implied; Position in Line after VT is at Start) in   C: \v  
 //  http://stackoverflow.com/questions/3380538/what-is-a-vertical-tab
 //  TODO: Decide how to interpret default VT  (= 3 empty lines?)
+//        Maybe go to the next row (same cell?) 
  
  
  
@@ -246,6 +277,19 @@ Syn CarriageReturn_CR
 Syn CarriageReturn_CR_U13
         
 
+///////////// Reinterpreting Shift-in and Shift-out in Evolvix   (2014-07-28 LL)
+//  Since nobody uses black/red ribbon typewriters anymore, the shift-in/out doesn't make sense any more
+//  However, This could be re-interpreted as a context specific push-down automaton that may do
+//     - shifting indent in/out (see LL original interpretation even if wrong)
+//     - highlighting level in= shift into= down and out = standout= up   == if we want different colors for highlighting...
+//     - HeadingLevel: out = outside = up (outline.= heading..), in = inside = normal text  (default start = normal text)
+//                     So heading 3 levels above normal = SO SO SO SOH TextHeading SI SI SI STX... ETX
+//     - Datastructures (See Files, Records, Fields, ...), can benefit from nesting
+//     - XML maybe using DataLinkBoxes... they do nesting too....
+//     - etc...
+//  This is too exciting to just pass this by; nobody else uses these symbols, and we certainly shouldn't use them 
+//  to do a poor unicode substitute. So lets do something creative with them...
+
 
 B2: EmOn_SO_U14
 E:  PunctSymbol_EmphasisOn_SO_U14
@@ -253,6 +297,7 @@ S:  Evolvix_Punctuation_Symbol_Default_Emphasis_On_SO_U14
 T:  Evolvix_Punctuation_Symbol_Default_Highlighting_Start_X_on_ShiftOut_Unicode_SHIFT_OUT_Brief_SO_U14
 //  Shift Out  (away with the blackribbon, so the following text is red)  =  X-On
 //  Shift_Out_X_On reinterpreted in Evolvix as "Default Emphasis On" for following Text (see in Evolvix: XYZ!!) 
+//  Rethink SO SI in light of Nested Outlines etc... We only need bullet points and headings to create outlines
 
 B2: EmOff_SI_U15
 E:  PunctSymbol_EmphasisOff_SI_U15
@@ -260,6 +305,7 @@ S:  Evolvix_Punctuation_Symbol_Default_Emphasis_Off_SI_U15
 T:  Evolvix_Punctuation_Symbol_Default_Highlighting_End_X_off_ShiftIn_Unicode_SHIFT_OUT_Brief_SI_U15
 //  Shift In  (put back in the blackribbon, away with the red, so the following text is black)  =  X-Off
 //  Shift_In_X_Off reinterpreted in Evolvix as "Default Emphasis Off" for following Text (see in Evolvix: XYZ!!)
+//  Rethink SO SI in light of Nested Outlines etc... We only need bullet points and headings to create outlines
 
             //  Reasoning:  
             //  Shift is the shift of the Carbon band from Default Black to Red = Highlight...
@@ -384,6 +430,93 @@ B3:            EM_U25
 E:  PunctSymbol_Error_No_Space_for_Writing_EM_U25
 S:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_EM_U25
 T:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_Unicode_END_OF_MEDIUM_Brief_EM_U25
+
+
+
+//  DO NOT USE Yet
+//  Lots of different uses : see:  http://en.wikipedia.org/wiki/Substitute_character
+//  ??? Can we use Substitute for the Evolvix abbreviation substitution semantics??? \__Abb. Replace by Abbreviation __\
+//  Maybe this can be inserted into the source code to mark where the Parser did some substitutions?? So it is easier to find?
+//  Proposed Experimental Semantics: Insert This BEFORE each Automated Substitution to mark in Evolvix that this is a substitution
+B1: Substitute_SUB 
+B2: Substitute_SUB_U26
+B3:            SUB_U26
+E:  PunctSymbol_SubstituteStartsHere_SUB_U26
+S:  Evolvix_Punctuation_Symbol_Substituted_Text_Starts_Here_SUB_U26
+T:  Evolvix_Punctuation_Symbol_Substituted_Text_Starts_Here_Unicode_SUBSTITUTE_Brief_SUB_U26
+
+
+
+
+//  DoNot Use Yet
+//  Escape from Current Context == could mean many things. We ned a good handle on where this is to be used
+//  before committing to any specific Semantics.
+//   This is easily accessible on most keyboards , so make good use of it in any UI
+//   SEE:   http://en.wikipedia.org/wiki/Esc_key
+//  BUT see http://en.wikipedia.org/wiki/Escape_character
+B1: Escape_ESC 
+B2: Escape_ESC_U27
+B3:        ESC_U27
+E:  PunctSymbol_Escape_ESC_U27
+S:  Evolvix_Punctuation_Symbol_Escape_Current_Context_ESC_U27
+T:  Evolvix_Punctuation_Symbol_Escape_Current_Context_Or_Operation_Unicode_ESCAPE_Brief_ESC_U27
+
+
+//////////////////////// 4 Dimensional Data structuring System: 
+//  Dim 1 = Units = Fields, Dim 2 = Rows, Dim 3 = Table2Ds, Dim 4 and up in Files, each with a layout that specifies position in higher dim space....
+//  Advantage: easy layouting, as units are easier to separate than in the CSV or TabSV files.
+//  However, that will not solve all problems, as HDF5 and Protobuf exist for a reason....
+//
+//  Do Not Use Yet
+//  Can be used as delimiters to mark fields of data structures. If used for hierarchical levels, US is the lowest level (dividing plain-text data items), while RS, GS, and FS are of increasing level to divide groups made up of items of the level beneath it.
+//  http://en.wikipedia.org/wiki/Unit_separator#Field_separators
+//  These are really nice for many uses; however, it is not clear how to make these work beyond 4 levels 
+//  and what their clear semantics should be: Should we try to find general uses for these or 
+//  Should we try to reserve these for a datastructure with up to 4 dimensions and make that super efficient...?
+//     Given that Excel has Rows, Columns, Workbooks (or Tables) and Files, this could do still more than Excel...?
+//  TODO find a nice Syntax and Semantics for this.... to get to a neat tools for organizing tons of data. 
+//  Maybe we can even use some of that for our plotting solutions...?
+//  Maybe we can have different Formats based on this that are specified in different "Field-Separator-Coding-Conventions"?
+//  .... to be seen....
+//  
+
+//  File Separator  == File?  many File == any # of dimensions?  
+//  Format = collection of Groups? => one of them could details the coding conventions, 
+//  lay out and place in higher dimensional space, as needed. TBD in detail.
+//  Use: easy serialization of ASCII data or source code over the wire....
+B1: FileSep_FS 
+B2: FileSep_FS_U28
+B3:         FS_U28
+E:  PunctSymbol_FileSeparator_FS_U28
+S:  Evolvix_Punctuation_Symbol_FileSeparator_FS_U28
+T:  Evolvix_Punctuation_Symbol_FileSeparator_Unicode_INFORMATION_SEPARATOR_FOUR_Brief_FS_U28
+
+
+//  Group Separator  == Table2D?  many tables == 3D?
+B1: GroupSep_GS 
+B2: GroupSep_GS_U29
+B3:          GS_U29
+E:  PunctSymbol_GroupSeparator_GS_U29
+S:  Evolvix_Punctuation_Symbol_GroupSeparator_or_Table2D_GS_U29
+T:  Evolvix_Punctuation_Symbol_GroupSeparator_or_Table2D_Unicode_INFORMATION_SEPARATOR_THREE_Brief_GS_U29
+
+
+//  Record Separator  == Row?  many rows == 2D?
+B1: RecordSep_RS 
+B2: RecordSep_RS_U30
+B3:      RS_U30
+E:  PunctSymbol_RecordSeparator_RS_U30
+S:  Evolvix_Punctuation_Symbol_RecordSeparator_or_Row_RS_U30
+T:  Evolvix_Punctuation_Symbol_RecordSeparator_or_Row_Unicode_INFORMATION_SEPARATOR_TWO_Brief_RS_U30
+
+
+//  Unit Separator  == Field?  many fields == 1D?
+B1: UnitSep_US 
+B2: UnitSep_US_U31
+B3:      US_U31
+E:  PunctSymbol_UnitSeparator_US_U31
+S:  Evolvix_Punctuation_Symbol_UnitSeparator_or_Field_US_U31
+T:  Evolvix_Punctuation_Symbol_UnitSeparator_or_Field_Unicode_INFORMATION_SEPARATOR_ONE_Brief_US_U31
 
 
 
