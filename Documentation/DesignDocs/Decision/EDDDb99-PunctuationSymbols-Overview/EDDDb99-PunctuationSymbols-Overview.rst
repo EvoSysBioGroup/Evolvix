@@ -74,7 +74,7 @@ something like:
     enum Evolvix_Punctuation_Symbol { } or   enum EvolvixTextSymbol
     enum Evolvix_Punctuation_Symbol_Semantics_UnicodeName {} or  ...
     
-each with separate lists, down to a single list like
+each with separate lists, down to a single enum list like
 
     enum EvolvixTextByte { BriefU12 = 12; SpeakingU12 = 12; ...   }
     typedef EvolvixTextByte  Char ; // or to other types as needed.
@@ -121,7 +121,7 @@ to ensure that deliberate "typos" producing similar looking identifiers
 To circumvent all this, we will stick with 7bit text for now as described above.
 
 
-Current ANTLR Lexer in Evolvix
+Current ANTLR Lexer in Evolvix ==== Only recognize UniCodeSymbols
 ================================================================================
 
 To simplify constructing the ANTLR parser while we are waiting for the
@@ -132,10 +132,68 @@ minimize Lexer responsibilities (simplifies writing parser rules).
 The Lexer will only have to recognize the EvolvixTextByte items defined below
 and in addition the following larger units:
 
-    TextQuotedSingle = ' ... '
-    TextQuotedDouble = " ... "
-    TextQuotedTripleSingle = ''' ... '''
-    TextQuotedTripleDouble = """ ... """
+
+Excursion: Multi Quote Markers and Text recognition in Lexer
+--------------------------------------------------------------------------------
+
+Use case:
+Make longer texts easier to recognize (e.g. Details Texts can be long...)
+
+Problem: no more clear what starts and what stops the string.
+         E.g. :   ' x ' = OK.  and '' is empty, but what is '''' 2 empty strings?
+
+Solution: ONLY allow '' for QuoteSingleMarkerEmptyText.
+            ==> EVERYTHING longer than '' must be opening that is expected
+                to close with a 3x' or longer '''' sequence.
+                
+==> that would make it possible to recognize the Quoted texts in the Parser.
+
+
+BUT it would make it impossible to 
+
+    * Check reST syntax in texts
+    * use Substitution syntax for automated replacements in texts
+    * use include statements in Texts (if they are of the right type that allows that!  :TextIncludingFiles or so)
+    * Use CriticMarkup!
+    
+==> Can't even do String recognition in the parser....
+
+============> that settles it. 
+
+TODO: Clean up this section below...
+--------------------------------------------------------------------------------
+
+Rest below is to be cleaned up....              
+
+Excursion: How to handle Multiple opening quotes to make longer texts easier to recognize
+    I thought I could recognize the following. 
+    PROBLEM: However, 
+    that makes it impossible to have and handle a line of """""""""""""""
+    that we originally wanted to use for e.g. starting / stopping detailed text.
+    ===> cant recognize these in Lexer either...
+    
+    
+    Alternative:???????? Try out in Lexer/Parser
+    
+    Have Lexer recognize
+    Fragments
+       QuoteSingleMarkerAlone         '
+       QuoteSingleMarkerEmptyText         ''   // MUST NOT use more quotes for empty strings!
+            // also it doesnt make sense to use  say '''' or '''''' for empty strings!
+            ==> if Emptystring is a separate symbol and cannot be triple quoted, then the 4,5,6 quoted problems go away!
+       QuoteSingleTripleMarkerAlone         '''
+       QuoteSingleTripleMarkerEmptyText        '''''''    === ILLEGAL (who would write this anyway!)
+       
+       QuoteSingleQuadruple or Quintuple or Sixtuple are illegal for opening 
+       (creates conflict with empty triple quoted string MarkerAlone         '''
+
+                (''') (')*
+    
+    
+            TextQuotedSingle = ' ... '
+            TextQuotedDouble = " ... "
+            TextQuotedTripleSingle = ''' ... '''
+            TextQuotedTripleDouble = """ ... """
     
     PROBLEM: THE EOF ERROR IS HORRIBLE FOR USERS, IF THEY FORGET THE FINAL QUTOES
     ==> CANT EVEN HAVE TEXT QUOTES IN HERE.... 
@@ -172,7 +230,7 @@ but that is to be checked in the Parser too.
 
 
 Escaping Symbols in Quoted Text
-================================================================================
+
 
 All Symbols can be accessed using the following mechanisms:
 *    \U10  for LineFeed 
@@ -214,8 +272,140 @@ Escape_Unicode_Decimal
 
 
 
+TODO: Clean up the section above...
+--------------------------------------------------------------------------------
+
+see above...
 
 
+
+
+Scheme for Enumerating EvolvixTextByte Lexemes
+================================================================================ 
+
+Now that we have established that the ANTLR Lexer should essentially be 
+switched off and just name the lexemes, we need the actual Lexeme names
+we want to use in Evolvix.
+
+As we might need them anywhere in the Parser too for checking,
+we define below these lists:
+
+    * A list that is easy to turn into ANTLR Lexer Rules
+      showing the "official" Lexeme names to be used in the Grammar.
+    * An enum that can be added anywhere in Evolvix and that maps
+      all BEST names and synonyms for each Lexeme (= TextByte) 
+      to its Byte code value.
+    * The same enum (with aliases shall be added globally to 
+      all relevant Protobuff messages as needed to make
+      these names ubiquitously available. 
+      
+      
+      
+To make copy pasting easy, we will use the following format for the list:
+
+1.  Only 1 enum Type  "enum EvolvixTextByte { } "
+    as others are easy to generate using typedef aliases.
+    ( eg: typedef EvolvixTextByte  Char ;  ) 
+    Which types are generated from EvolvixTextByte is up to local code,
+    but EvolvixTextByte shall remain ubiquitously available in Evolvix Namespace:
+        Evolvix::EvolvixTextByte 
+
+2.  Show the same sequence of Aliases for each TextSymbol or TextSymbol class.
+    Put a comment on top that reminds of the corresponding dialects.
+    
+    
+3.  Prepare List for easy delete/replacement steps to adopt to 
+        
+        * Protobuff enum syntax (uses semicolon after each item)::
+        
+                enum EnumAllowingAlias {
+                  option allow_alias = true;
+                  A = 0; // comment 
+                  B = 1; // comment 
+                  C = 1; // comment 
+                }
+        
+        
+        * C++ enum syntax (uses comma after each item except last)::
+
+                enum EnumAllowingAlias {
+                  A = 0, // comment 
+                  B = 1, // comment 
+                  C = 1  // comment 
+                }
+        * C   enum syntax (like C++, only comments must be different)::
+
+                enum EnumAllowingAlias {
+                  A = 0, /* comment */
+                  B = 1, /* comment */
+                  C = 1  /* comment */
+                }
+                
+        * We will not deal here now with Enums in Javascript or Evolvix.
+          TODO: Later... See many discussion on web, e.g.
+          http://stijndewitt.wordpress.com/2014/01/26/enums-in-javascript/
+                
+        * ANTLR Lexer  and           
+        
+            LexemeNameStartsWithCapital    :   'x'  ;   // or
+            UnicodeChar    :   \u00EF..\uFFFF  ;        // parse as is...
+        
+        
+        
+          Unicode into ANTLR:
+
+          ANTLR3 accepts Unicode input files with characters in the range \u0000..\uFFFF 
+          ( see http://stackoverflow.com/questions/10968431/antlr-charvocabulary-error )
+                    that is only 16 bit, not 32bit Unicode... 
+
+          See also code: http://cci.lbl.gov/cctbx_sources/ucif/antlr3/src/antlr3filestream.c
+          which might suggest we might want to change it all to 
+            ANTLR3_ENC_UTF8    (instead of ANTLR_ENC_8BIT)
+            
+          BUT:  can we call this???
+          
+            // Install the UTF8 input routines
+            //
+            antlr3UTF8SetupStream(input);
+          
+                          Relevant bits of ANTLR Code:
+                
+                                Evolvix_Language_Definition_ANTLRLexer::InputStreamType input((ANTLR_UINT8*)Quest_File_Path.c_str(), ANTLR_ENC_8BIT);
+                                Evolvix_Language_Definition_ANTLRLexer eLexer(&input);	    // CLexerNew is generated by ANTLR
+                
+                            where:
+                
+                                /// General latin-1 or other 8 bit encoding scheme such as straight ASCII
+                                ///
+                                #define ANTLR_ENC_8BIT     4
+                                
+                                /// UTF-8 encoding scheme
+                                ///
+                                #define ANTLR_ENC_UTF8     8
+                
+          
+          Where the bits are
+        
+            enum compression_method {
+                COMP_NONE = 0,
+                COMP_LOW = 1,
+                COMP_HIGH = 2,
+                COMP_BEST = 2,
+                COMP_FASTEST = 0,
+            };
+    
+    
+    
+
+
+each with separate lists, down to a single enum list like
+
+    enum EvolvixTextByte { BriefU12 = 12; SpeakingU12 = 12; ...   }
+    typedef EvolvixTextByte  Char ; // or to other types as needed.
+    
+with different names in it that all point to the same numbers. 
+Essentially the same structure can then be used in ProtocolBuffers and 
+elsewhere in Evolvix.
 
 
 encode each of these below 
@@ -308,6 +498,11 @@ B3:      pNUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+
+
+
+
+
 
 
 
