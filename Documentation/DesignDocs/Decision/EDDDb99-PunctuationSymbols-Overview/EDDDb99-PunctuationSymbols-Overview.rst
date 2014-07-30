@@ -36,16 +36,142 @@ TODO:
 
 
 
-Annotating the Evolvix Punctuation Symbols List
+Annotating the EvolvixTextSymbols List
 ********************************************************************************
 
-We name Symbols following 
+We base Symbol Names on
 
  - UniCode 7.0  http://www.unicode.org/charts/PDF/U0000.pdf   or
    http://www.unicode.org/Public/7.0.0/ucd/UnicodeData.txt
  - http://en.wikipedia.org/wiki/ASCII
 
-Escaping Symbols
+in addition to Evolvix specific considerations that we keep to a minimum.
+
+They are only added, where they are likely to be useful as part of an ANTLR
+error message (which may produce the Symbol Name) and for occasions,
+where using a certain symbol would go against fundamental Evolvix conventions
+(eg. "." is connected to ItemNames and "!" to Infos, not the other way round).
+
+
+BEST Names for EvolvixTextSymbols that enable Punctuation Sequences
+================================================================================
+
+BEST Names and Synonyms are defined for these Symbols because of their 
+importance. 
+
+Aliases: In C/C++ different items in an enumeration can all
+point to the same number. In Protocol Buffers such aliases are also allowed
+when turning on the "option allow_alias", which is false by default:
+enum ExampleAlias { option allow_alias = true;  A = 0; B = 1;  B2 = 1; }
+https://developers.google.com/protocol-buffers/docs/proto#enum
+
+Because of the Aliases, we do not need to define different EnumTypes
+(unless there is a need for defining BEST names on that too...). This simplifies
+something like:
+
+    enum Punct { } or enum Char  
+    enum PunctSymbol { } or   enum TextByte
+    enum Evolvix_Punctuation_Symbol { } or   enum EvolvixTextSymbol
+    enum Evolvix_Punctuation_Symbol_Semantics_UnicodeName {} or  ...
+    
+each with separate lists, down to a single list like
+
+    enum EvolvixTextByte { BriefU12 = 12; SpeakingU12 = 12; ...   }
+    typedef EvolvixTextByte  Char ; // or to other types as needed.
+    
+with different names in it that all point to the same numbers. 
+Essentially the same structure can then be used in ProtocolBuffers and 
+elsewhere in Evolvix.
+
+
+UnicodeSymbol vs EvolvixTextSymbol vs EvolvixTextByte
+================================================================================
+
+
+Here are some important distinctions to make:
+
+    UnicodeSymbol       = UTF-8 encoded Unicode Code Point, can be >1 byte long
+    EvolvixTextSymbol   = same as Unicode Symbol, may have Evolvix specific Names
+    EvolvixTextByte     = guaranteed to be 1 byte and to be UTF-8
+    
+The first two provide meaningful semantic units for each entry
+(where Unicode or Evolvix define the meaning) and the Symbol can be
+several bytes long (as specified by UTF-8). 
+
+In contrast, each EvolvixTextByte is guaranteed to be 1 byte. It is also 
+guaranteed to be part of a sequence of such bytes that make up a meaningful
+Unicode text using the UTF-8 encoding. 
+
+This enables more control over the processing of bytes/symbols in Evolvix.
+
+Initially, we will only allow the lower 7bits of ASCII=Unicode, 
+which will get the Evolvix Type   
+    ":Text-7bit" and ":Text"
+Any higher Unicode symbols are only allowed in strings and will be treated
+as a black box for now. 
+
+Working out the details of EvolvixTextSymbol will require a solution that
+is fully compatible with Unicode and a new version of the Evolvix parser
+along with String processing, internationalization of identifiers 
+(without Quotes), extension of legal whitespace and other localization topics.
+All this is complicated by security requirements that need to provide ways
+to ensure that deliberate "typos" producing similar looking identifiers
+(possibly URLs) can not be used easily to point to dangerous code.
+
+To circumvent all this, we will stick with 7bit text for now as described above.
+
+
+Current ANTLR Lexer in Evolvix
+================================================================================
+
+To simplify constructing the ANTLR parser while we are waiting for the
+next generation Evolvix parser (Earley based, can handle ambiguity 
+and can produce better error messages), we will 
+minimize Lexer responsibilities (simplifies writing parser rules).
+
+The Lexer will only have to recognize the EvolvixTextByte items defined below
+and in addition the following larger units:
+
+    TextQuotedSingle = ' ... '
+    TextQuotedDouble = " ... "
+    TextQuotedTripleSingle = ''' ... '''
+    TextQuotedTripleDouble = """ ... """
+    
+    PROBLEM: THE EOF ERROR IS HORRIBLE FOR USERS, IF THEY FORGET THE FINAL QUTOES
+    ==> CANT EVEN HAVE TEXT QUOTES IN HERE.... 
+
+    Store as an enum or such, which type of Quoting was used.
+    
+All these could have multiple uses, but are sufficiently basic to warrant 
+Lexer recognition without too much parser complication.    
+While more work for the parser makes the parser slower, the added
+flexibility will be worth it, especially since none of our applications 
+are expected to be parse bound.
+
+The Lexer shall not recognize Whitespace or Comments, as these may be
+needed later (eg for pretty printing or layout preserving). 
+
+We cannot recognize ExplicitName in the Lexer:
+        ExplicitName = (A..Z, a..z)  (A..Z, a..z, _, 0..9)*   
+As this includes too many categores. For example, we may need a 
+        :Text-6bit or
+        :Text-5bit  == base 32...
+all of which would be technically "ExplicitName" and hence no longer differentiable
+in the parser. 
+The same may be true for
+        DigitSequence  = (0..9)+
+(e.g. when using 0101 to indicate mutation patterns...)
+
+ExplicitEvolvix allows now and in the future only "ExplicitName" 
+identifiers using
+        ExplicitName = (A..Z, a..z)  (A..Z, a..z, _, 0..9)*   
+to enable automated restrictions of otherwise dangerous Unicode,
+but that is to be checked in the Parser too.
+
+
+
+
+Escaping Symbols in Quoted Text
 ================================================================================
 
 All Symbols can be accessed using the following mechanisms:
@@ -56,16 +182,51 @@ All Symbols can be accessed using the following mechanisms:
 *    \' for '
 
 
+Digit = DIGIT
 
-BEST Names for Punctuation Symbols
-================================================================================
+STRING
+    :  '"' ( Escape_Sequence | ~('\\'|'"') )* '"'
+    ;
 
-BEST Names version are defined for these Symbols because of their importance:
+CHAR:  '\'' ( Escape_Sequence | ~('\''|'\\') ) '\''
+    ;
 
-enum Punct {
-enum PunctSymbol {
-enum Evolvix_Punctuation_Symbol {
-enum Evolvix_Punctuation_Symbol_Semantics {
+
+fragment
+Digit_Hexadecimal : ('0'..'9'|'a'..'f'|'A'..'F') ;
+
+fragment
+Escape_Sequence
+    :   '\\' ('a'|'b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')  // check control codes below!
+    |   Escape_Unicode_Hexadecimal
+    |   Escape_Unicode_Decimal
+    ;
+
+
+fragment
+Escape_Unicode_Hexadecimal
+    :   '\\' 'u' Digit_Hexadecimal Digit_Hexadecimal Digit_Hexadecimal Digit_Hexadecimal
+    ;
+fragment
+Escape_Unicode_Decimal
+    :   '\\' 'U' DIGIT+
+    ;
+
+
+
+
+
+
+
+encode each of these below 
+as c
+
+
+    enum EvolvixTextByte { BriefU12 = 12; SpeakingU12 = 12; ...   }
+
+EvolvixTextSymbol
+
+enum Evolvix_Punctuation_Symbol_Semantics_UnicodeName {
 
 System of composition (quoting what needs to be replaced, removing quotes, 3 Brief names):
     
@@ -73,7 +234,7 @@ B1: 'BriefEvolvixName'_'AsciiAbbreviation'
 B2: 'BriefEvolvixName'_'AsciiAbbreviation'_U'UnicodeDecimalCodePoint'
 B3:                    'AsciiAbbreviation'_U'UnicodeDecimalCodePoint'
 E:  PunctSymbol_'ExplicitName'_'AddB3'
-S:  Evolvix_Punctuation_Symbol_'SpeakingName'_'AddB3'  
+S:  Evolvix_Punctuation_Symbol_'SpeakingName'_Brief_'AddB3'  
 T:  Evolvix_Punctuation_Symbol_'TechnicalEvolvixName'_Unicode_'UNICODE_NAME_IN_CAPS'_Brief_'AddB3'
 
 Same without the quotes:
@@ -82,7 +243,7 @@ B1: BriefEvolvixName_AsciiAbbreviation
 B2: BriefEvolvixName_AsciiAbbreviation_UUnicodeDecimalCodePoint
 B3:                  AsciiAbbreviation_UUnicodeDecimalCodePoint
 E:  PunctSymbol_ExplicitName_AddB3
-S:  Evolvix_Punctuation_Symbol_SpeakingName_AddB3  
+S:  Evolvix_Punctuation_Symbol_SpeakingName_Brief_AddB3  
 T:  Evolvix_Punctuation_Symbol_TechnicalEvolvixName_Unicode_UNICODE_NAME_IN_CAPS_Brief_AddB3
 
 
@@ -94,17 +255,19 @@ The AsciiAbbreviation is augmented by a prefix for simplifying its construction:
 ==> all brief names et al. below must change.
 
 Prefixes for Abbreviations of 7 bit ASCII Symbols 
-To construct the BriefNameAbbreviationCore 
-(pAA in    BriefName_pAA_U#  , where p is the Prefix)
-    c  = control             use as cRS
-    w  = whitespace          use as wSP
-    p  = punctuation         use as pDOT
-    bo = bracket pair open   use as boRO , SQ , CU for ROund SQuare CUrly
-    bc = bracket pair close  use as bc
-    d  = digit               use as d8
-    ll = lower case letter   use as ll_x_U##
-    ul = upper case letter   use as ul_X_U##
-
+To construct the BriefNameAbbreviationCore pAA in   
+    BriefName_pAA_U#   ,
+where and AA is a Symbol Specific abbreviation and 
+p is one of the following prefixes:
+    c  = Control             use as cRS
+    w  = Whitespace          use as wSP
+    p  = Punctuation         use as pDOT
+    bo = BracketOpen         use as boRO , SQ , CU for ROund SQuare CUrly
+    bc = BracketClose        use as bc
+    d  = Digit               use as d8
+    ls = LetterSmall         use as ls_x_U##
+    lc = LetterCapital       use as lc_X_U##
+    u  = UnicodeByteUTF8     use as u128, u129, ... u255   to enable UTF-8 
 
 
 ================================================================================ 
@@ -117,7 +280,7 @@ B1: Null_cNUL
 B2: Null_cNUL_U0
 B3:      cNUL_U0
 E:  PunctSymbol_NotAvailable_cNUL_U0
-S:  Evolvix_Punctuation_Symbol_NothingAvailable_Null_cNUL_U0
+S:  Evolvix_Punctuation_Symbol_NothingAvailable_Brief_cNUL_U0
 T:  Evolvix_Punctuation_Symbol_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0
 
 
