@@ -1,0 +1,12 @@
+package evolvix;
+
+message ProtoDict {
+	repeated KeyValuePairs keyValuePairs = 1;
+
+	message KeyValuePairs {
+		required string key = 1;	
+		required string type = 2;
+		optional string str = 3;
+		optional double dbl = 4;
+	}
+}

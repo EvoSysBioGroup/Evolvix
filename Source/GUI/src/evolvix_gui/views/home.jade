@@ -1,0 +1,28 @@
+html
+  head
+    title Evolvix
+    link(rel='stylesheet', type='text/css', href='//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css')
+    link(rel='stylesheet', type='text/css', href='/style/style.css')
+  body
+    #container
+    div(class='modal home-new-quest-prompt')
+      div(class='modal-dialog')
+        div(class='modal-content')
+          div(class='modal-body')
+            h4
+              img(src='/img/logo_20.png')
+              span volvix
+            form#new-quest-form(role='form')
+              .form-group
+                label User name
+                input#user-name.form-control(type='text', placeholder='Voldemort', required)
+              .form-group
+                label Quest name
+                input#quest-name.form-control(type='text', placeholder='Foxes_vs_Rabbits', required)
+              button.btn.btn-default(type='submit') Submit
+              span#invalid-input
+    script(type='text/javascript', src='/js/jquery-2.1.1.min.js')
+    script(type='text/javascript', src='//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js')
+    script(type='text/javascript', src='//fb.me/react-0.10.0.js')
+    script(type='text/javascript', src='/js/build/menubar.js')
+    script(type='text/javascript', src='/js/build/home.js')

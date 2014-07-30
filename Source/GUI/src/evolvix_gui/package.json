@@ -1,0 +1,35 @@
+{
+  "name": "Evolvix",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "test": "mocha ./test/* || true",
+    "start": "node ./bin/www",
+    "clean": "rm -rf ./public/js/build/*",
+    "transform": "./node_modules/.bin/jsx -x jsx ./public/js/src ./public/js/build",
+    "build": "npm run transform && ./bin/build"
+  },
+  "dependencies": {
+    "body-parser": "^1.4.3",
+    "brace": "^0.3.0",
+    "cookie-parser": "^1.3.2",
+    "debug": "^1.0.4",
+    "express": "^4.4.5",
+    "jade": "^1.4.1",
+    "jquery": "^2.1.1",
+    "morgan": "^1.1.1",
+    "protobufjs": "^3.0.0",
+    "react": "^0.10.0",
+    "serve-favicon": "^2.0.1",
+    "underscore": "^1.6.0",
+    "zmq": "^2.7.0"
+  },
+  "devDependencies": {
+    "browserify": "^4.2.3",
+    "jsdom": "^0.11.1",
+    "mocha": "^1.20.1",
+    "react-tools": "^0.11.0",
+    "should": "^4.0.4",
+    "superagent": "^0.18.2"
+  }
+}

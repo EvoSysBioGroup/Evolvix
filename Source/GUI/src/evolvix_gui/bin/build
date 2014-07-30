@@ -1,0 +1,6 @@
+#!/bin/bash
+FILES=$(ls ./public/js/build/*.js | grep -vi "min")
+for f in $FILES
+do
+  ./node_modules/.bin/browserify $f -o ./public/js/build/$(basename $f .js).min.js
+done

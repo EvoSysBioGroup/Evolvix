@@ -1,0 +1,4 @@
+/build/
+.ycm_extra_conf.pyc
+.ycm_installed
+/src/evolvix_gui/public/js/build/
