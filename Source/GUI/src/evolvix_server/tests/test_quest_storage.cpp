@@ -12,20 +12,15 @@ protected:
     ~QuestStorageTests() {}
 
 	void SetUp() {
-		assert(!system(wipeDBCmd.c_str()));
-	}
-
-	void TearDown() {
-//		assert(!system(wipeDBCmd.c_str()));
+		assert(!system("[ -f quest_index.db ] && rm quest_index.db;"
+                      "sqlite3 quest_index.db < quest_index.sql"));
 		bfs::remove_all("./quests");	
 		bfs::create_directory("./quests");
 	}
 
-    QuestStorage storage;
+	void TearDown() {}
 
-private:
-	const std::string wipeDBCmd = "[ -f quest_index.db ] && rm quest_index.db;"
-                                  "sqlite3 quest_index.db < quest_index.sql";//>> /dev/null 2>&1";
+    QuestStorage storage;
 };
 
 TEST_F(QuestStorageTests, CreateQuest) {
@@ -76,25 +71,41 @@ TEST_F(QuestStorageTests, FilesystemFailureDuringCreate) {
 	//reads something like "no such quest" as opposed to a corruption error
 }
 
-TEST_F(QuestStorageTests, SaveQuestWithBadToken) {
-    QuestSecurityToken badToken("badReadKey;", "badWriteKey;");
+TEST_F(QuestStorageTests, UpdateQuestWithBadReadKey) {
+    QuestSecurityToken token = storage.createQuest("myName", "questName");
+    QuestSecurityToken badToken("badReadKey", token.getWriteKey());
     EXPECT_THROW(storage.updateQuest(badToken, "quest content"), MLMCExcept);
 }
 
-TEST_F(QuestStorageTests, GetQuest) {
+TEST_F(QuestStorageTests, UpdateQuestWithBadWriteKey) {
+    QuestSecurityToken token = storage.createQuest("myName", "questName");
+    QuestSecurityToken badToken(token.getReadKey(), "badWriteKey");
+    EXPECT_THROW(storage.updateQuest(badToken, "quest content"), MLMCExcept);
+}
+
+TEST_F(QuestStorageTests, UpdateAndGetQuest) {
     QuestSecurityToken token = storage.createQuest("myUserName", "myQuestName");
 	storage.updateQuest(token, "quest content");
 	EXPECT_STREQ(storage.getQuest(token).c_str(), "quest content");
     //test for exception if the file doesn't actually exist on the filesystem
 }
 
-TEST_F(QuestStorageTests, GetQuestWithBadToken) {
-    QuestSecurityToken badToken("badReadKey;", "");
+TEST_F(QuestStorageTests, GetQuestWithBadReadKey) {
+    QuestSecurityToken token = storage.createQuest("myName", "myQuestName");
+    QuestSecurityToken badToken("badReadKey", token.getWriteKey());
     EXPECT_THROW(storage.getQuest(badToken), MLMCExcept);
 }
 
-TEST_F(QuestStorageTests, addQuestRun) {
+TEST_F(QuestStorageTests, GetQuestWithBadWriteKey) {
+    QuestSecurityToken token = storage.createQuest("myName", "myQuestName");
+	storage.updateQuest(token, "quest content");
+    QuestSecurityToken badToken(token.getReadKey(), "badWriteKey");
+    EXPECT_STREQ(storage.getQuest(badToken).c_str(), "quest content");
+}
+
+TEST_F(QuestStorageTests, AddQuestRun) {
     QuestSecurityToken token = storage.createQuest("My_User_Nam3", "My_1_Quest_Name");
     storage.addQuestRun(token);   
     //check run info
 }
+

@@ -17,9 +17,7 @@ CREATE TABLE Quests (
 
 -- Table: Runs
 CREATE TABLE Runs ( 
-    RunID     INT       PRIMARY KEY
-                               NOT NULL
-                               UNIQUE,
+    RunID     INTEGER          PRIMARY KEY,
     ReadKey   CHAR( 26 )       NOT NULL
                                REFERENCES Quests ( ReadKey ),
     StartTime DATETIME         NOT NULL,

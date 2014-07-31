@@ -38,9 +38,9 @@ private:
 
 	sqlite3_stmt* insertQuestStmt;
     
-	sqlite3_stmt* updateQuestStmt;
+	sqlite3_stmt* getQuestWriteStmt;
 
-	sqlite3_stmt* getQuestStmt;
+	sqlite3_stmt* getQuestReadStmt;
 
 	sqlite3_stmt* addQuestRunStmt;
 
@@ -63,13 +63,15 @@ private:
         
 	void bindString(sqlite3_stmt* stmt, int position, const std::string& str);
 
+	void bindNull(sqlite3_stmt* stmt, int position);
+
     std::string generateKey();
 
 	std::string getQuestDir(const std::string& userName,
 							const std::string& questName,
 							const std::string& readKey) const;
 
-    std::string getQuestFilePath(const QuestSecurityToken& token);
+    std::string getQuestFilePath(const QuestSecurityToken& token, const bool writePermission = true);
 
     void throwDatabaseExcept(const std::string& description) const;
 };

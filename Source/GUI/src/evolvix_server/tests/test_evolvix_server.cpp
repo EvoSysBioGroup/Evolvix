@@ -22,10 +22,10 @@ public:
 	virtual ~EvolvixServerTests() {}
 
 	virtual void SetUp() {
+		assert(!system("[ -f quest_index.db ] && rm quest_index.db;"
+                       "sqlite3 quest_index.db < quest_index.sql"));
 		bfs::remove_all("./quests");
 		bfs::create_directory("./quests");
-//		assert(!system("[ -f quest_index.db ] && rm quest_index.db;"
- //                      "sqlite3 quest_index.db < quest_index.sql >> /dev/null 2>&1"));
 
 		int timeout = 200;
 		int linger = 0;
@@ -84,6 +84,7 @@ protected:
 	    TestingMessage createMsgReply;
 	    createMsgReply.load(&sock);
 
+        EXPECT_THROW(createMsgReply.getString("err"), MLMCExcept);
         EXPECT_THAT(createMsgReply.getString("readKey"), MatchesRegex("[0-9a-zA-Z]+"));
         EXPECT_THAT(createMsgReply.getString("writeKey"), MatchesRegex("[0-9a-zA-Z]+"));
 
