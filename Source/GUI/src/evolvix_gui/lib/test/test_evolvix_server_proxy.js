@@ -58,10 +58,12 @@ describe('ServerProxy', function () {
 	function flushDB(done) {
 		var dbPath= '../../evolvix_server/quest_index.db';
 		var sqlPath= '../../evolvix_server/quest_index.sql';
-		exec(['sqlite3', dbPath, '-cmd \"DROP TABLE Quests\" <', sqlPath].join(' '), function(err) {
-			console.log(err);
-			assert(!err);
-			done();
+		exec('rm ' + dbPath, function(err) {
+            //might be an error if db does not exist
+            exec(['sqlite3', dbPath, '<', sqlPath].join(' '), function(err) {
+                assert(!err); 
+                done();
+            });
 		});	
 	}
 

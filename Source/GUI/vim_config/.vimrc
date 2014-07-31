@@ -4,6 +4,7 @@ syntax on
 set background=dark
 "colorscheme distinguished
 set tabstop=4
+set hlsearch
 set expandtab
 set shiftwidth=4
 set number

@@ -23,6 +23,8 @@ public:
 
     std::string getQuest(const QuestSecurityToken& token);
 
+    std::string addQuestRun(const QuestSecurityToken& token);
+
 private:
 	const std::string QUESTS_DIR = "./quests";
 
@@ -39,6 +41,8 @@ private:
 	sqlite3_stmt* updateQuestStmt;
 
 	sqlite3_stmt* getQuestStmt;
+
+	sqlite3_stmt* addQuestRunStmt;
 
     std::mt19937 generator;
 
@@ -64,6 +68,8 @@ private:
 	std::string getQuestDir(const std::string& userName,
 							const std::string& questName,
 							const std::string& readKey) const;
+
+    std::string getQuestFilePath(const QuestSecurityToken& token);
 
     void throwDatabaseExcept(const std::string& description) const;
 };

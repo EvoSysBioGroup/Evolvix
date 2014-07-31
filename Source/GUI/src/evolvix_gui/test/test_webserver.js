@@ -139,6 +139,7 @@ describe('Evolvix Server', function () {
         request.put([QUEST_ADDRESS, readKey].join('/')).send(data).end(function (err, res) {
           assert(!err);
           res.statusCode.should.equal(200);
+          console.log(res.body);
           assert(res.body.err);
           done();
         });

@@ -24,8 +24,8 @@ public:
 	virtual void SetUp() {
 		bfs::remove_all("./quests");
 		bfs::create_directory("./quests");
-		assert(!system("sqlite3 quest_index.db -cmd \"DROP TABLE Quests\""
-				 	   "< quest_index.sql >> /dev/null 2>&1"));
+//		assert(!system("[ -f quest_index.db ] && rm quest_index.db;"
+ //                      "sqlite3 quest_index.db < quest_index.sql >> /dev/null 2>&1"));
 
 		int timeout = 200;
 		int linger = 0;
@@ -103,6 +103,18 @@ protected:
 
         EXPECT_THROW(updateMsgReply.getString("err"), MLMCExcept);
     }
+
+    std::string runQuest(const QuestSecurityToken& token) {
+        TestingMessage runMsg(&sock, "transactionID", "runQuest");
+	    token.serialize(&runMsg);
+	    runMsg.send();
+
+	    TestingMessage runMsgReply;
+	    runMsgReply.load(&sock);
+
+        EXPECT_THROW(runMsgReply.getString("err"), MLMCExcept);
+        return runMsgReply.getString("runID");
+    }
 };
 
 TEST_F(EvolvixServerTests, Connect) {
@@ -169,4 +181,14 @@ TEST_F(EvolvixServerTests, getQuest) {
     // check for error before checking for content
     EXPECT_THROW(getMsgReply.getString("err"), MLMCExcept);
     EXPECT_STREQ(getMsgReply.getString("content").c_str(), "herp the derp!");
+}
+
+TEST_F(EvolvixServerTests, runQuest) {
+    QuestSecurityToken token = createQuest();
+    runQuest(token);
+}
+
+TEST_F(EvolvixServerTests, uniqueRunIDs) {
+    QuestSecurityToken token = createQuest();
+    EXPECT_STRNE(runQuest(token).c_str(), runQuest(token).c_str());
 }

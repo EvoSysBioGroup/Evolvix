@@ -70,9 +70,16 @@ void EvolvixServer::handleMessage(zmq::socket_t& sock) {
 			token.deserialize(message);
 			reply.addData("content", questStorage.getQuest(token));
 			reply.send();
+		} else if(functionID == "runQuest") {
+			LOG(INFO) << "run quest";
+			QuestSecurityToken token;
+			token.deserialize(message);
+            std::string runID = questStorage.addQuestRun(token);
+			reply.addData("runID", runID);
+			reply.send();
 		} else {
 			std::stringstream Stream;
-			Stream << "Received a message with an unknown functionID: " << functionID;
+			Stream << "received a message with an unknown functionID: " << functionID;
 			throw MLMCExcept(Stream.str().c_str());
 		}
 	} catch(const std::exception& ex) {

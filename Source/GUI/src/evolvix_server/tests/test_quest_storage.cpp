@@ -12,13 +12,11 @@ protected:
     ~QuestStorageTests() {}
 
 	void SetUp() {
-		int err = system(wipeDBCmd.c_str());
-	 	if(err) FAIL();	
+		assert(!system(wipeDBCmd.c_str()));
 	}
 
 	void TearDown() {
-		int err = system(wipeDBCmd.c_str());
-	 	if(err) FAIL();	
+		assert(!system(wipeDBCmd.c_str()));
 		bfs::remove_all("./quests");	
 		bfs::create_directory("./quests");
 	}
@@ -26,8 +24,8 @@ protected:
     QuestStorage storage;
 
 private:
-	const std::string wipeDBCmd = "sqlite3 quest_index.db -cmd \"DROP TABLE Quests\""
-								  "< quest_index.sql >> /dev/null 2>&1";
+	const std::string wipeDBCmd = "[ -f quest_index.db ] && rm quest_index.db;"
+                                  "sqlite3 quest_index.db < quest_index.sql";//>> /dev/null 2>&1";
 };
 
 TEST_F(QuestStorageTests, CreateQuest) {
