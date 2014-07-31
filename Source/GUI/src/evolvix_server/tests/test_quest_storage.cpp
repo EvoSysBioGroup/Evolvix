@@ -16,7 +16,7 @@ protected:
 	}
 
 	void TearDown() {
-		assert(!system(wipeDBCmd.c_str()));
+//		assert(!system(wipeDBCmd.c_str()));
 		bfs::remove_all("./quests");	
 		bfs::create_directory("./quests");
 	}
@@ -91,4 +91,10 @@ TEST_F(QuestStorageTests, GetQuest) {
 TEST_F(QuestStorageTests, GetQuestWithBadToken) {
     QuestSecurityToken badToken("badReadKey;", "");
     EXPECT_THROW(storage.getQuest(badToken), MLMCExcept);
+}
+
+TEST_F(QuestStorageTests, addQuestRun) {
+    QuestSecurityToken token = storage.createQuest("My_User_Nam3", "My_1_Quest_Name");
+    storage.addQuestRun(token);   
+    //check run info
 }

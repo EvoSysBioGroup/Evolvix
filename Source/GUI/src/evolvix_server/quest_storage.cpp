@@ -36,7 +36,7 @@ QuestStorage::QuestStorage()
     err = sqlite3_prepare_v2(db, "SELECT Dir, QuestName FROM Quests WHERE readKey=?1", -1, &getQuestStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the save quest statement");
 
-    err = sqlite3_prepare_v2(db, "INSERT INTO Runs VALUES(?1,?2,?3,?4,?5,?6)", -1, &addQuestRunStmt, nullptr);
+    err = sqlite3_prepare_v2(db, "INSERT INTO Runs VALUES(?1,?2,?3,?4,?5)", -1, &addQuestRunStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the add quest runs statement");
 }
 
@@ -222,12 +222,12 @@ std::string QuestStorage::getQuestFilePath(const QuestSecurityToken& token) {
 
 std::string QuestStorage::addQuestRun(const QuestSecurityToken& token) {
 	using namespace boost::posix_time;
-    bindInt(addQuestRunStmt, 1, nullptr);
-    bindString(addQuestRunStmt, 2, token.getReadKey());
-    bindString(addQuestRunStmt, 3, to_iso_extended_string(second_clock::local_time()));
-	bindString(addQuestRunStmt, 4, "NULL");
-	bindString(addQuestRunStmt, 5, "FALSE");
-	bindString(addQuestRunStmt, 6, "TRUE");
+//    bindInt(addQuestRunStmt, 1, nullptr);
+    bindString(addQuestRunStmt, 1, token.getReadKey());
+    bindString(addQuestRunStmt, 2, to_iso_extended_string(second_clock::local_time()));
+	bindString(addQuestRunStmt, 3, "NULL");
+	bindString(addQuestRunStmt, 4, "FALSE");
+	bindString(addQuestRunStmt, 5, "TRUE");
 
     int err = sqlite3_step(addQuestRunStmt);
     if(err != SQLITE_DONE) {
