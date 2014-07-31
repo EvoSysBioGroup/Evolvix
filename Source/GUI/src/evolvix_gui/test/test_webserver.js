@@ -4,7 +4,8 @@
 var should  = require('should');
 var assert  = require('assert');
 var request = require('superagent');
-var app     = require('../app');
+var clearDB = require('./../lib/clear_quest_storage');
+var app     = require('./../app');
 
 const PORT     = 2525;
 const HOSTNAME = 'localhost';
@@ -14,6 +15,8 @@ const QUEST_ADDRESS = ADDRESS + '/quest';
 describe('Evolvix Server', function () {
   app.listen(PORT);
   describe('GET /', function () {
+    beforeEach(clearDB);
+    afterEach(clearDB);
     it('should respond to a get request at the root URL', function (done) {
       request.get(ADDRESS).end(function (err, res) {
         assert(!err);
@@ -30,6 +33,8 @@ describe('Evolvix Server', function () {
     });
   });
   describe('POST /quest', function () {
+    beforeEach(clearDB);
+    afterEach(clearDB);
     it('should respond with an error if paramaters are bad', function (done) {
       request.post(QUEST_ADDRESS).send({bad: 'params'}).end(function (err, res) {
         assert(!err);
@@ -67,6 +72,7 @@ describe('Evolvix Server', function () {
       request.post(QUEST_ADDRESS).send(params).end(function (err, res) {
         assert(!err);
         res.statusCode.should.equal(200);
+        console.log(res.body.err);
         assert(res.body.readKey);
         assert(res.body.writeKey);
         done();
@@ -74,6 +80,8 @@ describe('Evolvix Server', function () {
     });
   });
   describe('GET /quest/:readKey', function () {
+    beforeEach(clearDB);
+    afterEach(clearDB);
     it('should retrieve a quest having the specified read key', function (done) {
       var params = {questName: 'valid_quest_name', userName: 'validUserName'};
       request.post(QUEST_ADDRESS).send(params).end(function (err, res) {
@@ -111,6 +119,9 @@ describe('Evolvix Server', function () {
     });
   });
   describe('PUT /quest/:readKey', function () {
+    beforeEach(clearDB);
+    afterEach(clearDB);
+
     function createValidQuest(callback) {
       var params = {questName: 'valid_quest_name', userName: 'validUserName'};
       request.post(QUEST_ADDRESS).send(params).end(function (err, res) {

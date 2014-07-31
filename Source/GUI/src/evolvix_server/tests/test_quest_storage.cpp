@@ -12,10 +12,7 @@ protected:
     ~QuestStorageTests() {}
 
 	void SetUp() {
-		assert(!system("[ -f quest_index.db ] && rm quest_index.db;"
-                      "sqlite3 quest_index.db < quest_index.sql"));
-		bfs::remove_all("./quests");	
-		bfs::create_directory("./quests");
+    assert(!system("./clear_quest_storage.sh"));
 	}
 
 	void TearDown() {}
@@ -65,7 +62,7 @@ TEST_F(QuestStorageTests, FilesystemFailureDuringCreate) {
 	bfs::permissions("./quests", bfs::remove_perms | bfs::owner_all);
 	EXPECT_THROW(storage.createQuest("myName", "myQuest"), MLMCExcept);
 	bfs::permissions("./quests", bfs::owner_all);
-	
+
 	//check that the quest is not in the db
 	//try to get the quest and check that the error message
 	//reads something like "no such quest" as opposed to a corruption error
@@ -105,7 +102,6 @@ TEST_F(QuestStorageTests, GetQuestWithBadWriteKey) {
 
 TEST_F(QuestStorageTests, AddQuestRun) {
     QuestSecurityToken token = storage.createQuest("My_User_Nam3", "My_1_Quest_Name");
-    storage.addQuestRun(token);   
+    storage.addQuestRun(token);
     //check run info
 }
-

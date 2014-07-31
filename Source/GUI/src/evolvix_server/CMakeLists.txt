@@ -27,3 +27,9 @@ add_custom_command(
 	POST_BUILD
 	COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/quest_index.sql ${CMAKE_CURRENT_BINARY_DIR}/quest_index.sql
 )
+
+add_custom_command(
+	TARGET evolvix_server_tests
+	POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/tests/clear_quest_storage.sh ${CMAKE_CURRENT_BINARY_DIR}/clear_quest_storage.sh
+)

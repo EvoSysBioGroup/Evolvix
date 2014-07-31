@@ -11,9 +11,6 @@ fi
 dir=$(find . -name "evolvix_server" -type d)
 pushd $dir >> /dev/null
 
-# Destroy the DB
-sqlite3 quest_index.db -cmd "DROP TABLE Quests" < quest_index.sql
-
 nohup ./evolvix_server > evolvix_server_log.txt 2>&1 &
 if [ $(ps -A | grep -c evolvix_server) == 0 ]; then
 	echo "Could not start the evolvix_server";

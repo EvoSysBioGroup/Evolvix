@@ -22,11 +22,7 @@ public:
 	virtual ~EvolvixServerTests() {}
 
 	virtual void SetUp() {
-		assert(!system("[ -f quest_index.db ] && rm quest_index.db;"
-                       "sqlite3 quest_index.db < quest_index.sql"));
-		bfs::remove_all("./quests");
-		bfs::create_directory("./quests");
-
+		assert(!system("./clear_quest_storage.sh"));
 		int timeout = 200;
 		int linger = 0;
 		sock.setsockopt(ZMQ_RCVTIMEO, &timeout, sizeof(int));
@@ -74,15 +70,15 @@ protected:
 		EXPECT_STREQ(recvMsg.getTransactionID().c_str(), transactionID.c_str());
 		EXPECT_NO_THROW(recvMsg.getString("err"));
 	}
-    
+
     QuestSecurityToken createQuest() {
         TestingMessage sentMsg(&sock, "transactionID", "createQuest");
         sentMsg.addData("userName", "My_User_Name");
         sentMsg.addData("questName", "My_Quest_Name");
         sentMsg.send();
-        
-	    TestingMessage createMsgReply;
-	    createMsgReply.load(&sock);
+
+	    	TestingMessage createMsgReply;
+	    	createMsgReply.load(&sock);
 
         EXPECT_THROW(createMsgReply.getString("err"), MLMCExcept);
         EXPECT_THAT(createMsgReply.getString("readKey"), MatchesRegex("[0-9a-zA-Z]+"));
@@ -171,7 +167,7 @@ TEST_F(EvolvixServerTests, UpdateQuest) {
 TEST_F(EvolvixServerTests, getQuest) {
     QuestSecurityToken token = createQuest();
     updateQuest(token);
-    
+
     TestingMessage getQuestMsg(&sock, "transactionID", "getQuest");
     token.serialize(&getQuestMsg);
     getQuestMsg.send();
