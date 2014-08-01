@@ -1,0 +1,313 @@
+********************************************************************************
+All Text Types in Evolvix
+********************************************************************************
+
+
+Laurence Loewe
+
+
+DesignDoc Scope :
+    List and define all Text Types accessible in Evolvix and
+    all languages associated with it.
+    Define all related "special" Texts and important semantics.
+    Detail the "Text Tower" used in Evolvix and all 
+    transformations in it that are legal. 
+    Define all Types related to Textual Representation.
+    Use only UTF-8 and 7bitASCII for Files....
+    Consistent of these types is mandatory for all Stable Evolvix Code.
+    Denote borders between TextSymbol, Byte, Text and ByteString, and Sequence.
+    Do NOT define TextManipulation APIs, TextSymbols etc.
+    
+        
+Filename        : EDDDb97-Evolvix-TextTypes-All.rst     
+Version         : v0r3c0 (SemanticVersion)
+Date            : 2014-07-31
+Stability       : Testing    
+Importance      : Highest = Longterm Essential Core Infrastructure    
+Superseded by   : None 
+Supersedes      : None  
+Updated by      : NextVersion
+Updates         : LastVersion
+
+Comments        : 
+    "DO NOT USE" correspondingly marked Code or concepts
+    for Implementations that require high quality and long-term stability.
+
+ChangeLog:
+
+Created   by Laurence Loewe   on 2014-07-31 version v0r3c0 "KO - Pasted drafts from elsewhere; after redoing texts several times and learning much about Unicode, settling on something close to this."
+
+TODO: 
+
+* Define "EDDD-Importance : Highest = Longterm Essential Core Infrastructure" 
+* add links to what other langues do. 
+* Define the typedefs for C++ and all associated languages, including Evolvix
+* Define all policies related to Numerical Accuracy.
+
+
+
+Text Types in Evolvix
+********************************************************************************
+
+
+Requirements:
+================================================================================
+
+
+Check:
+
+    List and define all Text Types accessible in Evolvix and
+    all languages associated with it.
+    Define all related "special" Texts and important semantics.
+    Detail the "Text Tower" used in Evolvix and all 
+    transformations in it that are legal. 
+    Define all Types related to Textual Representation.
+    Use only UTF-8 and 7bitASCII for Files....
+    Consistent of these types is mandatory for all Stable Evolvix Code.
+    Denote borders between TextSymbol, Byte, Text and ByteString, and Sequence.
+    Do NOT define here TextManipulation APIs, TextSymbols etc.
+
+    Touches on the longterm semantic stability and integrity. 
+    It thus essential.
+    
+    Guiding principles: 
+    
+    * Always specify all encodings allowed so you have enough for your
+      worst case (to deliver compatibility).
+      
+    * Always specify the minimum you need to lock down ambiguity and save resources.
+    
+    * Avoid locking types down if you can (specify a range and leave the
+      specifics to the compiler)
+      
+    * Use precise locked down types if you have hardware speed or other
+      external requirements driving the decision. 
+
+
+
+
+Annotating  Evolvix Text Types
+********************************************************************************
+
+All Texts are
+
+ - UniCode 7.0  http://www.unicode.org/charts/PDF/U0000.pdf   or
+   http://www.unicode.org/Public/7.0.0/ucd/UnicodeData.txt
+ - http://en.wikipedia.org/wiki/ASCII
+
+in addition to Evolvix specific considerations that we keep to a minimum.
+
+They are only added, where they are likely to be useful as part of an ANTLR
+error message (which may produce the Symbol Name) and for occasions,
+where using a certain symbol would go against fundamental Evolvix conventions
+(eg. "." is connected to ItemNames and "!" to Infos, not the other way round).
+
+
+
+
+System of Abbreviation
+================================================================================ 
+    
+    
+The following enums can be / are defined as needed:
+
+    * UTF8byte              // 1 byte, 256 values, integrating ASCII + TextByte
+    * ASCII                 // 1 byte, 128 values, only ASCII, no Unicode = Text_7bit
+    * EvolvixTextASCII      // 1 byte, 128 values, only ASCII, no Unicode = Text_7bit
+    * EvolvixTextByteCode   // 1 byte, 128 values, no ASCII, upper 128bit; no sense alone
+    * EvolvixTextByte       // same as UTF8byte = EvolvixTextASCII + EvolvixTextByteCode
+    * EvolvixTextSymbol     // is identical with EvolvixTextByte for the first 128 codepoints but diverges then: TextSymbols are always valid UnicodeCodePoints
+    * EvolvixTextSymbol_Semantics_UnicodeName // Technical Name          
+
+
+
+UnicodeSymbol vs EvolvixTextSymbol vs EvolvixTextByte
+================================================================================
+
+
+Here are some important distinctions to make:
+
+    UnicodeSymbol       = UTF-8 encoded Unicode Code Point, can be >1 byte long
+    EvolvixTextSymbol   = same as Unicode Symbol, may have Evolvix specific Names
+    EvolvixTextByte     = guaranteed to be 1 byte and to be UTF-8
+    
+The first two provide meaningful semantic units for each entry
+(where Unicode or Evolvix define the meaning) and the Symbol can be
+several bytes long (as specified by UTF-8). 
+
+In contrast, each EvolvixTextByte is guaranteed to be 1 byte. It is also 
+guaranteed to be part of a sequence of such bytes that make up a meaningful
+Unicode text using the UTF-8 encoding. 
+
+This enables more control over the processing of bytes/symbols in Evolvix.
+
+Initially, we will only allow the lower 7bits of ASCII=Unicode, 
+which will get the Evolvix Type   
+    ":Text-7bit" and ":Text"
+Any higher Unicode symbols are only allowed in strings and will be treated
+as a black box for now. 
+
+Working out the details of EvolvixTextSymbol will require a solution that
+is fully compatible with Unicode and a new version of the Evolvix parser
+along with String processing, internationalization of identifiers 
+(without Quotes), extension of legal whitespace and other localization topics.
+All this is complicated by security requirements that need to provide ways
+to ensure that deliberate "typos" producing similar looking identifiers
+(possibly URLs) can not be used easily to point to dangerous code.
+
+To circumvent all this, we will stick with 7bit text for now as described above.
+
+
+Current ANTLR Lexer in Evolvix ==== Only recognize UniCodeSymbols
+================================================================================
+
+To simplify constructing the ANTLR parser while we are waiting for the
+next generation Evolvix parser (Earley based, can handle ambiguity 
+and can produce better error messages), we will 
+minimize Lexer responsibilities (simplifies writing parser rules).
+
+The Lexer will only have to recognize the EvolvixTextByte items defined below
+and in addition the following larger units:
+
+
+Excursion: Multi Quote Markers and Text recognition in Lexer
+--------------------------------------------------------------------------------
+
+Use case:
+Make longer texts easier to recognize (e.g. Details Texts can be long...)
+
+Problem: no more clear what starts and what stops the string.
+         E.g. :   ' x ' = OK.  and '' is empty, but what is '''' 2 empty strings?
+
+Solution: ONLY allow '' for QuoteSingleMarkerEmptyText.
+            ==> EVERYTHING longer than '' must be opening that is expected
+                to close with a 3x' or longer '''' sequence.
+                
+==> that would make it possible to recognize the Quoted texts in the Parser.
+
+
+BUT it would make it impossible to 
+
+    * Check reST syntax in texts
+    * use Substitution syntax for automated replacements in texts
+    * use include statements in Texts (if they are of the right type that allows that!  :TextIncludingFiles or so)
+    * Use CriticMarkup!
+    
+==> Can't even do String recognition in the parser....
+
+============> that settles it. 
+
+
+
+
+
+
+Evolvix Text Types in Typed Racket
+********************************************************************************
+
+Evolvix Text Types in Python 3
+********************************************************************************
+
+See docs on Strings + Unicode + Text ... + string + text api...
+
+
+Evolvix Text Types in ProtocolBuffer and Antlr
+********************************************************************************
+
+System of Abbreviation
+================================================================================ 
+    
+    
+The following enums can be / are defined as needed:
+
+    * UTF8byte              // 1 byte, 256 values, integrating ASCII + TextByte
+    * ASCII                 // 1 byte, 128 values, only ASCII, no Unicode = Text_7bit
+    * EvolvixTextASCII      // 1 byte, 128 values, only ASCII, no Unicode = Text_7bit
+    * EvolvixTextByteCode   // 1 byte, 128 values, no ASCII, upper 128bit; no sense alone
+    * EvolvixTextByte       // same as UTF8byte = EvolvixTextASCII + EvolvixTextByteCode
+    * EvolvixTextSymbol     // is identical with EvolvixTextByte for the first 128 codepoints but diverges then: TextSymbols are always valid UnicodeCodePoints
+    * EvolvixTextSymbol_Semantics_UnicodeName // Technical Name          
+
+
+
+
+Unicode in ANTLR3
+--------------------------------------------------------------------------------
+
+Here is the current strategy for using Unicode in Antrl3:
+
+1. try tell antlr the file is UTF8.   => all higher  \u00EF..\uFFFF  chars are just "unicode sequence" or 
+"UnicodeSymbol"
+
+2. test if it works.
+
+3. Make sure the file is really UTF-8 (means some special chars at beginning)
+   see: http://antlr.1301665.n2.nabble.com/UTF-8-charVocabulary-in-options-in-3-3-td7578297.html
+
+4. If not treat it all as 8 bit and leave the sequences there all non-sliced up.
+
+
+       * ANTLR Lexer  and           
+        
+            LexemeNameStartsWithCapital    :   'x'  ;   // or
+            UnicodeChar    :   \u00EF..\uFFFF  ;        // parse as is...
+        
+        
+        
+Unicode into ANTLR
+================================================================================ 
+
+          ANTLR3 accepts Unicode input files with characters in the range \u0000..\uFFFF 
+          ( see http://stackoverflow.com/questions/10968431/antlr-charvocabulary-error )
+                    that is only 16 bit, not 32bit Unicode... 
+
+          See also code: http://cci.lbl.gov/cctbx_sources/ucif/antlr3/src/antlr3filestream.c
+          which might suggest we might want to change it all to 
+            ANTLR3_ENC_UTF8    (instead of ANTLR_ENC_8BIT)
+            
+          BUT:  can we call this???
+          
+            // Install the UTF8 input routines
+            //
+            antlr3UTF8SetupStream(input);
+          
+                          Relevant bits of ANTLR Code:
+                
+                                Evolvix_Language_Definition_ANTLRLexer::InputStreamType input((ANTLR_UINT8*)Quest_File_Path.c_str(), ANTLR_ENC_8BIT);
+                                Evolvix_Language_Definition_ANTLRLexer eLexer(&input);	    // CLexerNew is generated by ANTLR
+                
+                            where:
+                
+                                /// General latin-1 or other 8 bit encoding scheme such as straight ASCII
+                                ///
+                                #define ANTLR_ENC_8BIT     4
+                                
+                                /// UTF-8 encoding scheme
+                                ///
+                                #define ANTLR_ENC_UTF8     8
+                
+          
+
+
+    
+    
+    
+    
+    
+ 
+Text Types in LLVM
+********************************************************************************
+
+
+
+ 
+Text Types in other systems: JavaScript
+********************************************************************************
+
+
+
+
+Text Types in other systems: C++
+********************************************************************************
+
+
