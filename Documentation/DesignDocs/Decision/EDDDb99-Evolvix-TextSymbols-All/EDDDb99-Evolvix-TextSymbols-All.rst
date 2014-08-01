@@ -485,22 +485,45 @@ Here are the Evolvix Punctuation Symbols recognized by the Lexer/Parser.
 These are ready for copy/pasting/adapting into multiple contexts::
 
 
-//  
-B1: Null_cNUL 
-B2: Null_cNUL_U0
-B3:      cNUL_U0
-E:  PunctSymbol_NotAvailable_cNUL_U0
-S:  Evolvix_Punctuation_Symbol_NothingAvailable_Null_cNUL_U0
-T:  Evolvix_Punctuation_Symbol_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0
 
 
-//  Automatically Starts a Transmission or ends previous Text or Heading if in a Transmission
-B1: StartHead_cSOH 
-B2: StartHead_cSOH_U1
-B3:           cSOH_U1
-E:  PunctSymbol_StartOfHeading_cSOH_U1
-S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_cSOH_U1 
-T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1 
+
+
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  NUL             = Null      =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : NotAvailable_NoData_NoCode   
+    //  Semantics       : Denotes "Nothing" (not even "zero"), no code, no data.
+    //  Comments        : Careful with C-strings that are terminated by NULL in C: \0
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  TextSymbol_Control_NotAvailable_NoData_NoCode   :   '\u0000'  ;   
+Null_cNUL       = 0 ; 
+Null_cNUL_U0    = 0 ;
+     cNUL_U0    = 0 ;
+Text_NotAvailable_cNUL_U0             = 0  ;
+TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0      = 0  ;   
+TextSymbol_Control_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0 = 0  ;
+ 
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  SOH             = Start of Heading  =  Hex: \u0001  = Dec: \U1
+    //  Main Purpose    : Punctuation_Symbol_StartTransmissionOfHeading   
+    //  Semantics       : Automatically Starts a Transmission or  
+    //                    ends previous Text or Heading if in a Transmission.
+    //  Comments        : From Telegraph era; may reinterpret in Evolvix.
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  TextSymbol_Control_Start_TransmissionOfHeading  : '\u0001'; // comment  
+StartHead_cSOH    = 1 ; 
+StartHead_cSOH_U1 = 1 ;
+          cSOH_U1 = 1 ;
+Text_StartOfHeading_cSOH_U1             = 1 ;
+TextSymbol_Control_Start_TransmissionOfHeading_Brief_cSOH_U1      = 1 ;   
+TextSymbol_Control_Start_TransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1  = 1 ;   
+
+
+
 
 
 //  Starting Text automatically ends previous Heading or starts a Transmission if none was started yet.
@@ -999,6 +1022,27 @@ S:  Evolvix_Punctuation_Symbol_QuoteSingle_TextStartOrEnd_ Append_B3
 T:  Evolvix_Punctuation_Symbol_QuoteSingle_TextStartOrEnd_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+
+
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //  Semantics       : General_Description_of_Semantics
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
+BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
+                  bc AsciiAbbreviation _U000 = 000 ;
+Text_ ExplicitName _AddB3             = 000 ;
+TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
+TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
+
+
+
 //  (             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 40	050	28	00101000	(	&#40;	 	Open parenthesis (or open bracket)
@@ -1072,16 +1116,20 @@ S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
-//  .             =  NameOfCharacter
-//  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
-B1: Dot_pDOT 
-B2: Dot_pDOT_U46
-B2: Item_pDOT_U46    ????
-B3:      pDOT_U46
-E:  PunctSymbol_DotNameOfItem_pDOT_U46
-S:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_pDOT_U46
-T:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_Unicode_FULL_STOP_Brief_pDOT_U46
-
+ 
+    //  .               = Full Stop  =  Hex: \u002E  = Dec: \U46
+    //  Main Purpose    : DotNameOfItem_PointingToContent:    
+    //  Semantics       : Identify by Name the Content of Features (Variables, Functions, Items, Constructs, ...) 
+    //  Comments        : General meaning: "Name of Something".
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent   :   '.'  ;  
+Item_pDOT       = 46 ; 
+Item_pDOT_U46   = 46 ; 
+     pDOT_U46   = 46 ; 
+Text_Dot_or_NameOfItem_pDOT_U46   = 46 ; 
+TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Brief_pDOT_U46   = 46 ; 
+TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Unicode_FULL_STOP_Brief_pDOT_U46    = 46 ; 
 
 
 
@@ -1109,6 +1157,35 @@ B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+
+
+
+
+
+
+
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //  Semantics       : General_Description_of_Semantics
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+BriefEvolvixName _d AsciiAbbreviation       = 000 ; 
+BriefEvolvixName _d AsciiAbbreviation _U000 = 000 ;
+                  d AsciiAbbreviation _U000 = 000 ;
+Text_ ExplicitName _AddB3             = 000 ;
+TextSymbol_Digit_ SpeakingName _Brief _AddB3      = 000 ;   
+TextSymbol_Digit_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
+
+
+
+
+
+
 
 //               =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1217,6 +1294,28 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 
     PunctSymbol_UpperCase_A_to_Z_KeywordIfLeading_Identifier__U65to90
+
+
+
+
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //  Semantics       : General_Description_of_Semantics
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+BriefEvolvixName _lc AsciiAbbreviation       = 000 ; 
+BriefEvolvixName _lc AsciiAbbreviation _U000 = 000 ;
+                  lc AsciiAbbreviation _U000 = 000 ;
+Text_ ExplicitName _AddB3             = 000 ;
+TextSymbol_LetterCapital_ SpeakingName _Brief _AddB3      = 000 ;   
+TextSymbol_LetterCapital_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
+
+
 
 65	101	41	01000001	A	&#65;	 	Uppercase A
 B1: ulA_ulA        maybe do just "ulA"  and lla
@@ -1335,6 +1434,25 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 
 PunctSymbol_UpperCase_a_to_z_KeywordIfLeading_Identifier__U97to122
 
+
+
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //  Semantics       : General_Description_of_Semantics
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+BriefEvolvixName _ls AsciiAbbreviation       = 000 ; 
+BriefEvolvixName _ls AsciiAbbreviation _U000 = 000 ;
+                  ls AsciiAbbreviation _U000 = 000 ;
+Text_ ExplicitName _AddB3             = 000 ;
+TextSymbol_LetterSmall_ SpeakingName _Brief _AddB3      = 000 ;   
+TextSymbol_LetterSmall_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
+
 97	141	61	01100001	a	&#97;	 	Lowercase a
 B1: Null_lla
 B2: Null_NUL_U97
@@ -1382,6 +1500,26 @@ S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
+
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //  Semantics       : General_Description_of_Semantics
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+BriefEvolvixName _bo AsciiAbbreviation       = 000 ; 
+BriefEvolvixName _bo AsciiAbbreviation _U000 = 000 ;
+                  bo AsciiAbbreviation _U000 = 000 ;
+Text_ ExplicitName _AddB3             = 000 ;
+TextSymbol_BracketOpen_ SpeakingName _Brief _AddB3      = 000 ;   
+TextSymbol_BracketOpen_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
+
+
+
 //  |             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 124	174	7C	01111100	|	&#124;	 	Vertical bar
@@ -1392,6 +1530,24 @@ B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+
+
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //  Semantics       : General_Description_of_Semantics
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
+BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
+                  bc AsciiAbbreviation _U000 = 000 ;
+Text_ ExplicitName _AddB3             = 000 ;
+TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
+TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
 
 
 //  }             =  NameOfCharacter
@@ -1496,9 +1652,6 @@ TextSymbol_Byte_U130                                = 130 ;
 // Reflect that in names.
 // Above 127, the following aliasing trick can harmonize enum names:
 // TextSymbol_Byte128, _Byte129 ... synonyms point to ... 128, 129 ...
-
-
-
 
 
 
