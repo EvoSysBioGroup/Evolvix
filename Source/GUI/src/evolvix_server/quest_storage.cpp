@@ -20,7 +20,7 @@ QuestStorage::QuestStorage()
 	}
 
     int err = sqlite3_open(DB_NAME.c_str(), &db);
-    if(err != SQLITE_OK) {
+    if(err != SQLITE_OK || db == nullptr) {
         if(db) sqlite3_close(db);
         throwDatabaseExcept("failed to open the quest storage");
     }
@@ -201,12 +201,14 @@ std::string QuestStorage::getQuest(const QuestSecurityToken& token) {
 
 std::string QuestStorage::addRun(const QuestSecurityToken& token) {
 	using namespace boost::posix_time;
+	assert(db != nullptr);
     int err = sqlite3_exec(db, "BEGIN", nullptr, nullptr, nullptr);
-    if(err) throw MLMCExcept("could not begin transaction");
+    if(err) throwDatabaseExcept("could not begin transaction");
 
     try {
         getQuestFilePath(token, true); 
     } catch(const MLMCExcept& ex) {
+		sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         throw MLMCExcept("bad write key");
     }
 
@@ -214,7 +216,8 @@ std::string QuestStorage::addRun(const QuestSecurityToken& token) {
 
     err = sqlite3_step(addRunStmt);
     if(err != SQLITE_DONE) {
-        err = sqlite3_reset(addRunStmt);
+        sqlite3_reset(addRunStmt);
+		sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         throw MLMCExcept("Could not add the quest run to the database.");
     }
 
