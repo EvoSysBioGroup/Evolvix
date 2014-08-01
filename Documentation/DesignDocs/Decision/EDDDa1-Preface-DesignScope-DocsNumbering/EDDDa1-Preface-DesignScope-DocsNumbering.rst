@@ -4,17 +4,20 @@ Evolvix Preface: Design Scope and DesignDocs Numbering Scheme
 
 Laurence Loewe
 
-Filename        : EDDDa1-Preface-DesignScope-DocsNumbering.rst     
-DesignDoc Scope : Explain why we need a DesignDocs Journal and how to run it.
+DesignDoc Scope : 
+    Explain why we need a DesignDocs Journal and how to run it.
         
+Filename        : EDDDa1-Preface-DesignScope-DocsNumbering.rst     
 Version         : v0r2c1 (SemanticVersion)
 Date            : 2014-07-26
 Stability       : Testing
+Importance      : High               // = Longterm Essential Core Process    
 Superseded by   : None 
 Supersedes      : None  
 Updated by      : NextVersion
 Updates         : LastVersion
 
+Comments        :  
 
 ChangeLog:
 

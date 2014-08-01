@@ -1,5 +1,5 @@
 ********************************************************************************
-Evolvix Punctuation Symbols Overview
+Overview: Evolvix Text Symbols 
 ********************************************************************************
 
 
@@ -7,17 +7,35 @@ Laurence Loewe
 
 
 DesignDoc Scope :
-    List and define all Symbols that can be used in Punctuation Sequences.
+    List and define all EvolvixTextSymbols that can be used in any
+    Text that can be parsed by any Evolvix parser as "Text" (vs over Content).
+    The choice of names for EvolvixTextSymbols is heavily influenced
+    by the Evolvix "Punctuation Sequences" approach to Syntax and Semantics
+    (which aims for a mapping between Syntax and Semantics that is as 
+    close and as intuitive as possible to make it easy to learn Evolvix). 
+    Most of this EDDD is concerned with the ASCII symbols that embody the
+    "Punctuation Gold" and are the "prime semantic real-estate" that can be
+    allocated in any simple ASCII based system. 
+    The names given here are used widely in Evolvix and are 
+    highly visible in error messages. Thus the choice of these names is 
+    important and subject to intense scrutiny and review.
+    Once fixed, these names shall never be changed and shall reliably map
+    to the Content (unsigned integer number) they denote. 
+    
         
-Filename        : EDDDb99-PunctuationSymbols-Overview.rst     
-Version         : v0r2c3 (SemanticVersion)
-Date            : 2014-07-28
-Stability       : Experimental
+Filename        : EDDDb99-Overview-EvolvixTextSymbols.rst     
+Version         : v0r2c4 (SemanticVersion)
+Date            : 2014-07-31
+Stability       : Experimental    
+Importance      : Highest = Longterm Essential Core Infrastructure    
 Superseded by   : None 
 Supersedes      : None  
 Updated by      : NextVersion
 Updates         : LastVersion
 
+Comments        : 
+    "DO NOT USE" correspondingly marked Code or concepts
+    for Implementations that require high quality and long-term stability.
 
 ChangeLog:
 
@@ -28,6 +46,7 @@ Created   by Laurence Loewe   on 2014-07-16 version v0r2c0 "Started Brief Overvi
 
 TODO: 
 
+* Define "EDDD-Importance : Highest = Longterm Essential Core Infrastructure" 
 * add links
 * auto-construct one day?
 

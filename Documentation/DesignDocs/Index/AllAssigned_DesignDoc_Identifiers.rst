@@ -70,7 +70,9 @@ EDDDb30-Write-Issues
 
 
 
-EDDDb99-PunctuationSymbols-Overview
+EDDDb97-Evolvix-Numerical-Tower-Type-System
+EDDDb98-Evolvix-Text-Type-System
+EDDDb99-EvolvixTextSymbol-Overview
 EDDDc100-Punctuation-Symbol_00_NULL
 EDDDc101-Punctuation-Symbol_01_...
 
@@ -114,7 +116,8 @@ All DesignDoc Ideas  (running number IDs)
 ********************************************************************************
 
 
-
+EDDIa1-Preface-Ideas
+EDDIa2-Storage-System-Candidates
 
 
 

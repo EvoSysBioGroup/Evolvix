@@ -4,9 +4,13 @@ Quantifying functional and semantic integrity on the OKO Scale
 
 Laurence Loewe
 
+DesignDoc Scope : 
+    Explain why we need a DesignDocs Journal and how to run it.
+
 Filename        : EDDDa4-Integrity-Scale-KO-OKO-OK.rst             
 Version         : v0r1c0 (SemanticVersion)
 Date            : 2014-07-26
+Importance      : High              // = Longterm Important Feature    
 Stability       : Testing
 Superseded by   : None 
 Supersedes      : None  
