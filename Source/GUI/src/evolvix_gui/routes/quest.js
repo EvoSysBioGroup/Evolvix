@@ -1,45 +1,30 @@
-/* jshint node: true */
+'use strict';
 var _ = require('underscore');
 var assert = require('assert');
-var eps = require('./../lib/evolvix_server_proxy');
+var EPS = require('./../lib/evolvix_server_proxy');
 
-
-var NAME_REGEX = /^[a-z0-9_]+$/i;
-var USER_NAME_MAX = 50;
-var QUEST_NAME_MAX = 100;
-
-
-var proxy = new eps('localhost:5555', 1000, function (data) {
-  if (data.err) throw new Error(data.err);
+var proxy = new EPS('localhost:5555', 1000, function (data) {
+  if (data.err) {
+    throw new Error(data.err);
+  }
 });
 
-var isValidQuestName = makeValidator(function (qname) {
-  return NAME_REGEX.test(qname);
-}, function (qname) {
-  return qname.length <= QUEST_NAME_MAX;
-});
+var PARAM_ERR = {err: 'invalid parameters'};
 
-var isValidUserName = makeValidator(function (uname) {
-  return NAME_REGEX.test(uname);
-}, function (uname) {
-  return uname.length <= USER_NAME_MAX;
-});
-
+function hasProperties(obj, props) {
+  return props.every(global.hasOwnProperty.bind(obj));
+}
 
 module.exports = {
   '/': {
     post: function (req, res) {
-      var data = req.body;
-      if (!hasProperties(data, ['questName', 'userName'])) {
-        res.send({err: 'Attempted to create quest with invalid parameters'});
-      } else if (!isValidUserName(data.userName) ||
-                 !isValidQuestName(data.questName)) {
-        res.send({err: 'Attempted to create quest with illegal names'});
-      } else {
-        proxy.createQuest(data.userName, data.questName, function (payload) {
+      var userName = req.body.userName;
+      var questName = req.body.questName;
+      console.log(req.body);
+        proxy.createQuest(userName, questName, function (payload) {
           res.send(payload);
         });
-      }
+    //  }
     }
   },
   '/:readKey': {
@@ -51,27 +36,19 @@ module.exports = {
     },
     put: function (req, res) {
       var readKey = req.params.readKey;
-      var body = req.body;
-      if (!hasProperties(body, ['writeKey', 'content'])) {
-        res.send({err: 'Insufficient paramaters'});
-      } else {
-        proxy.updateQuest(readKey, body.writeKey, body.content, function (payload) {
+      var writeKey = req.body.writeKey;
+      var content = req.body.content;
+
+        proxy.updateQuest(readKey, writeKey, content, function (payload) {
           res.send(payload);
         });
-      }
+    }
+  },
+  '/:readKey/run': {
+    post: function () {
+      // var readKey = req.params.readKey;
+      // var writeKey = req.body.writeKey;
+
     }
   }
 };
-
-function makeValidator( /* validators */ ) {
-  var validators = _.toArray(arguments);
-  return function (obj) {
-    return validators.every(function (validator) {
-      return validator(obj);
-    });
-  };
-}
-
-function hasProperties(obj, props) {
-  return props.every(hasOwnProperty.bind(obj));
-}

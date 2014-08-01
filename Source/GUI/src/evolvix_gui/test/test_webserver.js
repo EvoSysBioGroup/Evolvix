@@ -1,4 +1,4 @@
-/* jslint node: true, esnext: true*/
+/*jslint node: true, esnext: true*/
 /* globals describe, it */
 
 var should  = require('should');
@@ -72,7 +72,7 @@ describe('Evolvix Server', function () {
       request.post(QUEST_ADDRESS).send(params).end(function (err, res) {
         assert(!err);
         res.statusCode.should.equal(200);
-        console.log(res.body.err);
+        console.log(res.body);
         assert(res.body.readKey);
         assert(res.body.writeKey);
         done();

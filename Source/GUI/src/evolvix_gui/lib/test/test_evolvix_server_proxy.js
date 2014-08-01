@@ -1,3 +1,4 @@
+/*jslint node:true*/
 /*global describe, it, before, beforeEach, after, afterEach */
 
 var ServerProxy = require('./../evolvix_server_proxy');
@@ -109,5 +110,7 @@ describe('ServerProxy', function() {
         });
       });
     });
+
+    it('should ');
   });
 });
