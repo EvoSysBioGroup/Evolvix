@@ -1,68 +1,66 @@
-****************************************************************************************** 
+********************************************************************************
 Operating System specific notes on Evolvix
-****************************************************************************************** 
+********************************************************************************
+
+Below is a list of supported operating systems. 
+
+If porting Evolvix to an operating system that is not listed here would be
+hugely helpful to you and others, please let us know. 
+We will then see what we might be able to do. 
+
+We are currently focussing more on future developments and technologies to 
+help us set up the best system we can develop.
+This means we have less resources for porting our system to older platforms. 
+While we try to develop as platform independent as we can,
+there are limits to what the libraries and tools
+that we rely on will allow us to do.
+
+Currently Evolvix requires a 64bit CPU.  
 
 
-Windows 7: Must have VisualStudio installed or else it will not run
-------------------------------------------------------------------------------------------
+Windows 
+--------------------------------------------------------------------------------
 
-... unless you install Microsoft Visual Studio as available for for free (see below).
 
-Currently Evolvix is only available in a so called "Debug" version that requires 
-the installation of some additional software in order to run. 
+This version is currently available in 64bit-release compiled form for
 
-You do not need to run this additional software, however, it will install some code
-that is currently used by Evolvix, whenever Evolvix is started. So all that is needed
-is for this software to be on your machine.  
+    - Windows 7
 
-Details: You need 
+We have not tested other Windows versions. If you want to become a 
+beta-tester for Windows-releases of Evolvix, please do let us know.
 
-    "Microsoft Visual Studio Express 2012 for Windows Desktop"
-    
-which you can get for free from Microsoft at:
-
-    http://www.microsoft.com/en-us/download/details.aspx?id=34673
-
-This download will allow you to install the entry version of their developer tools
-and will allow you to use them for 30 days. 
-
-After 30 days the software will demand a registration key if you start it. We are not
-sure, whether that will also impact the libraries that are needed for Evolvix to run. 
-In any case, the registration is free of charge and you can ask in the course, whether
-there are other solutions by then that could be recommended for ensuring that you will
-have access to Evolvix. 
+Evolvix on Windows is now a full release version, so no more need to worry
+about installing Microsoft Visual Studio as with earlier releases of Evolvix.
 
 
 
 MacOSX: Compatibility notice
-------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
-This version is currently available in compiled form for
+This version is currently available in 64bit-release compiled form for
 
     - Mac OSX 10.9 ("Mavericks")
     - Mac OSX 10.8 ("Mountain Lion")
-    - Mac OSX 10.7 ("Lion")
     
 Please use the correspondingly compiled version. 
-There might be a chance that we will compile this for 
 
+Due to a dependency in the C++ compiler tools that we need, it is currently
+not possible to offer Evolvix for older MacOSX systems, so we do not support
+at the moment:
+
+    - Mac OSX 10.7 ("Lion")
     - Mac OSX 10.6 ("Snow Leopard")
     
-If this could be very helpful to you, please contact
-the developers and we will see what we can do.
-
-
-
 
 
 Linux: Compatibility notice
-------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
-This version is currently available in compiled form for
+This version is currently available in 64bit-release compiled form for
 
-    - Ubuntu 12.04 LTS ("Precise Pangolin")
+    - Ubuntu 14.04 LTS ("Trusty Tahr")
 
-We have not yet tested other distributions.
+We have not tested other distributions.
 We are interested in making Evolvix compatible with other 
 Linux distributions in the future. 
 

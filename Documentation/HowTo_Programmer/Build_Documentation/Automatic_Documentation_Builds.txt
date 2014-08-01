@@ -1,0 +1,107 @@
+
+
+
+
+
+
+
+
+How to Build User Code Documentation Using Sphinx
+=========================================================
+
+2014-07-18 Laurence Loewe & Jacob Goldfinger 
+
+
+1.  cd into the main directory of the sphinx project.
+    which has the final version of 
+        conf.py file 
+        Makefile        does the html
+        make.bat        does html  (not sure what is really needed)
+        index.rst       is the "home page of documentation
+                        and sphinx starts building it from here.
+    
+    Example:                    
+    cd Repositories/Evolvix-working/Documentation/Evolvix-UserDocs-Sphinx 
+                    
+
+2.  Type  
+        make html
+        make latexpdf
+        
+    (the latter needs a good latex install)
+
+
+
+How to set up Sphinx on OSX for building Documentation
+=========================================================
+
+2014-07-18 Laurence Loewe  & Jacob Goldfinger 
+
+
+1.  Install  http://www.macports.org/install.php
+    Make sure you start a new terminal session for the "ports" command to become visible.
+
+2. Install sphinx:
+    following: http://sphinx-doc.org/install.html#mac-os-x-install-sphinx-using-macports
+
+        sudo port install py27-sphinx
+        
+    If it complains about missing XCode command line tools, these can be installed under OSX10.9 by
+        xcode-select --install
+    (see xcode documentation)
+
+3.  To set up the executable paths, use the port select command:
+
+        sudo port select --set python python27
+        sudo port select --set sphinx py27-sphinx
+
+
+
+4. Check if successful:
+        which sphinx-quickstart 
+   should return:
+        /opt/local/bin/sphinx-quickstart
+        
+        
+        (and not the following unless a special extra install was made...)
+        /usr/local/bin/sphinx-quickstart
+        
+   to check if the installation was successful.
+
+
+
+How to Build Source Code Documentation Automatically
+=========================================================
+
+2013-11-05 Seth Keel & Laurence Loewe
+
+
+1.  Turn on the Docu switch
+
+        In this file:
+            Evolvix-dev-home/Build_Scripts/Configure_Evolvix_Project.sh
+            
+        The following lines are near the beginning:
+        
+                cmake -G "Xcode" ../CMake/
+                #cmake -G "Xcode" -DDocsOnly=ON ../CMake/
+        
+        To build the Doxygen Documentation for 
+                - Evolvix C++ sources
+                - Evolvix ProtocolBuffer sources
+        You need to uncomment the first line (with "DDocsOnly" in it).
+        
+        You still need to build the rest with CMake, 
+        so the first line will always be needed.
+        
+        
+2.  Turn off the Docu switch    before checking code in!
+
+        Please reverse the changes above, before you check in code.
+        Building Documentation takes a long time, and the IDE will do this
+        often after code changes during development (=> resulting in waits).
+        
+        Usually, you will want to keep the 
+        automatic documentation building off for yourself too.
+        
+        
