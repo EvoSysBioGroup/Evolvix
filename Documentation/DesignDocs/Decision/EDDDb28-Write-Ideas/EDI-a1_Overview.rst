@@ -1,22 +1,40 @@
 ================================================================================
-Evolvix Decision Documents Overview
+Evolvix Design Ideas Overview
 ================================================================================
 
 Laurence Loewe
 
 
-Filename : EDD-a1_Overview             
-Version  : v0r2c0
-Date     : 2014-07-16
+Filename : EDI_a1_Overview             
+Version  : v0r1c0
+Date     : 2014-07-17
 Superseded by : None Supersedes: none  
 Updated by: none Updates: none..... (see RFC)
 
 
-Why Evolvix Decision Documents?
+Why Evolvix Design Ideas in the repository?
 ===============================
 
-This page gives you a very brief overview over how to use an "Evolvix Decision Document" (or "EDD"). An EDD is a document that explains in writing some decision that is of relevance for the development of the evolvix language or the simulation system behind it.
-EDDs are our way of avoiding collective amnesia while developing evolvix!
+
+Provide a place for additional design ideas that are collecting raw material for 
+all sorts of not yet sorted details in a running number. 
+While Confluence and the Indexes in this folder provide overviews,
+the real content is stored here in preparation for transitioning them to decision
+(accept or reject...)
+
+
+
+
+
+
+
+
+
+
+
+This page gives you a very brief overview over how to use a "Evolvix Design Ideas" (or "EDI"). An EDI is a document that explains in writing some design ideas
+ that is of relevance for the development of the evolvix language or the simulation system behind it.
+EDIs are there to help avoiding collective amnesia about ideas we have already explored in part while developing evolvix!
 
 The development of a system as complex as evolvix requires answers to a large number of questions that often need to be looked at from many different angles by many different people. While the corresponding discussions are vital for developing a good design of the overall system, at some point decisions need to be made to be able to move forward. We want to document these decisions in order to:
 

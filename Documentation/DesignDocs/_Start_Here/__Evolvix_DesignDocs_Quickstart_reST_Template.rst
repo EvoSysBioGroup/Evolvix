@@ -1,22 +1,73 @@
-================================================================================
-Evolvix Documentation Writing ReStructuredText Quickstart Template
+********************************************************************************
+Evolvix DesignDocs Quickstart ReStructuredText Template
+********************************************************************************
+
+AuthorsList 
+
+Filename        : __Evolvix_DesignDocs_Quickstart_reST_Template.rst     
+DesignDoc Scope : Provide an easy quickstart template for DesignDocs
+        
+Version         : v0r0c1 (SemanticVersion)
+Date            : 2014-00-00
+Stability       : Experimental
+Superseded by   : None 
+Supersedes      : None  
+Updated by      : NextVersion
+Updates         : LastVersion
+
+
+ChangeLog:
+
+Reviewed by ReviewerName on 2014-00-00 version v0r0c3 "Review_Summary__Reviewing_Increased_at_least_the_Change_Counter"
+Modified by ModifierName on 2014-00-00 version v0r0c2 "Other_Comment"
+Created  by AuthorName   on 2014-00-00 version v0r0c1 "Brief_comment_on_what_was_done"
+
+TODO: 
+
+* list_all_todos_here
+* review by ________
+
+
+A list of all DesignDocs is here:
+
+In Index/AllAssigned_DesignDoc_Identifiers.rst
+
+
+
+
+Please use the standardized headings:
+
+This is a Level-1 Heading
+********************************************************************************
+
+This is a Level-2 Heading
 ================================================================================
 
-Coped and adopted from what LLVM recommends as Template.
+This is a Level-3 Heading
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+This is a Level-4 Heading
+--------------------------------------------------------------------------------
+
+
+
+
+The text below is adopted from what LLVM recommends as Quickstart Template.
 
 
 Introduction and Quickstart
 ===========================
 
 This document is meant to get you writing documentation as fast as possible
-even if you have no previous experience with ReStructuredText. 
+even if you have no previous experience with reStructuredText (= reST). 
 
 The goal is to take you from the state of "I want to write documentation" 
 to actually getting started and then have everything committed 
 as quickly as possible.
 
 TODO: Adjust Links + commit address!
-You can find this document in ``docs/reStructuredText_QuickstartTemplate.rst``.
+You can find this document in 
+``Documentation/DesignDocs/_Start_Here/__Evolvix_DesignDocs_reST_QuickstartTemplate.rst ``.
 You should copy it, open the new file in your text editor, write your docs, and
 then send the new document to Evolvix-commits for review.
 
@@ -29,7 +80,7 @@ which should cover most of your use cases.
 
 Let me say that again: focus on *content*. But if you really need to verify 
 the output of the reStructuredText processor "Sphinx" that we use, 
-see ``docs/README.txt`` for information.
+see ``Documentation/HowTo_Programmer/HowTo_Run_Sphinx.txt`` for information.
 
 Once you have finished with the content, please send the ``.rst`` file to
 Evolvix-commits for review.
