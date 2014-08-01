@@ -81,6 +81,10 @@ protected:
         createMsgReply.load(&sock);
 
         EXPECT_THROW(createMsgReply.getString("err"), MLMCExcept);
+        try {
+            LOG(CRITICAL) << createMsgReply.getString("err");
+        } catch(const MLMCExcept& ex) {} 
+
         EXPECT_THAT(createMsgReply.getString("readKey"), MatchesRegex("[0-9a-zA-Z]+"));
         EXPECT_THAT(createMsgReply.getString("writeKey"), MatchesRegex("[0-9a-zA-Z]+"));
 
