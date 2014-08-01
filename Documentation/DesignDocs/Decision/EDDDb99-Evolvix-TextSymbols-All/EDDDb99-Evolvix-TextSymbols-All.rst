@@ -24,7 +24,7 @@ DesignDoc Scope :
     
         
 Filename        : EDDDb99-Evolvix-TextSymbols-All.rst     
-Version         : v0r2c4 (SemanticVersion)
+Version         : v0r2c5 (SemanticVersion)
 Date            : 2014-07-31
 Stability       : Experimental    
 Importance      : Highest = Longterm Essential Core Infrastructure    
@@ -39,6 +39,7 @@ Comments        :
 
 ChangeLog:
 
+Modified  by Laurence Loewe   on 2014-07-31 version v0r2c5 "Renamed file (c4) and moved out stuff to TextTypes EDDDb98"
 Modified  by Laurence Loewe   on 2014-07-29 version v0r2c3 "Unicode lexeme progress..."
 Modified  by Laurence Loewe   on 2014-07-28 version v0r2c2 "Working on Names"
 Modified  by Laurence Loewe   on 2014-07-27 version v0r2c1 "Working on Names"
@@ -49,6 +50,7 @@ TODO:
 * Define "EDDD-Importance : Highest = Longterm Essential Core Infrastructure" 
 * add links
 * auto-construct one day?
+* Clean up  Unicode Symbols &  ANTLR sections, once code is implemented...
 
 
 
@@ -89,9 +91,10 @@ Because of the Aliases, we do not need to define different EnumTypes
 (unless there is a need for defining BEST names on that too...). This simplifies
 something like:
 
-    enum Punct { } or enum Char  
-    enum PunctSymbol { } or   enum TextByte
-    enum Evolvix_Punctuation_Symbol { } or   enum EvolvixTextSymbol
+    enum Char  { }              enum Punct { } or 
+    enum TextByte { }   or      enum PunctSymbol { }    
+    enum EvolvixTextSymbol  { } enum Evolvix_Punctuation_Symbol { } or    
+    enum EvolvixTextSymbol_Semantics_UnicodeName {} or  ...
     enum Evolvix_Punctuation_Symbol_Semantics_UnicodeName {} or  ...
     
 each with separate lists, down to a single enum list like
@@ -110,36 +113,17 @@ UnicodeSymbol vs EvolvixTextSymbol vs EvolvixTextByte
 
 Here are some important distinctions to make:
 
-    UnicodeSymbol       = UTF-8 encoded Unicode Code Point, can be >1 byte long
+    UnicodeSymbol_UTF8  = UTF-8 encoded Unicode Code Point, can be >1 byte long
+    UnicodeSymbol       = unsigned integer Unicode Code Point of sufficient length (8-32bit?)
     EvolvixTextSymbol   = same as Unicode Symbol, may have Evolvix specific Names
     EvolvixTextByte     = guaranteed to be 1 byte and to be UTF-8
     
-The first two provide meaningful semantic units for each entry
-(where Unicode or Evolvix define the meaning) and the Symbol can be
-several bytes long (as specified by UTF-8). 
-
-In contrast, each EvolvixTextByte is guaranteed to be 1 byte. It is also 
-guaranteed to be part of a sequence of such bytes that make up a meaningful
-Unicode text using the UTF-8 encoding. 
-
-This enables more control over the processing of bytes/symbols in Evolvix.
-
-Initially, we will only allow the lower 7bits of ASCII=Unicode, 
-which will get the Evolvix Type   
-    ":Text-7bit" and ":Text"
-Any higher Unicode symbols are only allowed in strings and will be treated
-as a black box for now. 
-
-Working out the details of EvolvixTextSymbol will require a solution that
-is fully compatible with Unicode and a new version of the Evolvix parser
-along with String processing, internationalization of identifiers 
-(without Quotes), extension of legal whitespace and other localization topics.
-All this is complicated by security requirements that need to provide ways
-to ensure that deliberate "typos" producing similar looking identifiers
-(possibly URLs) can not be used easily to point to dangerous code.
-
-To circumvent all this, we will stick with 7bit text for now as described above.
-
+    
+    
+For more details, see `UnicodeSymbol vs EvolvixTextSymbol vs EvolvixTextByte`_ 
+(i.e. quote this heading  in EDDb98)
+    
+    
 
 Current ANTLR Lexer in Evolvix ==== Only recognize UniCodeSymbols
 ================================================================================
@@ -149,164 +133,31 @@ next generation Evolvix parser (Earley based, can handle ambiguity
 and can produce better error messages), we will 
 minimize Lexer responsibilities (simplifies writing parser rules).
 
-The Lexer will only have to recognize the EvolvixTextByte items defined below
-and in addition the following larger units:
+The Lexer will only have to recognize the EvolvixTextByte / EvolvixTextSymbol
+items defined below and NO additional larger units!
+(Main reason: once lexed together it can't be separated again, preventing
+forever any processing of reST, CriticMarkup etc.).
 
-
-Excursion: Multi Quote Markers and Text recognition in Lexer
---------------------------------------------------------------------------------
-
-Use case:
-Make longer texts easier to recognize (e.g. Details Texts can be long...)
-
-Problem: no more clear what starts and what stops the string.
-         E.g. :   ' x ' = OK.  and '' is empty, but what is '''' 2 empty strings?
-
-Solution: ONLY allow '' for QuoteSingleMarkerEmptyText.
-            ==> EVERYTHING longer than '' must be opening that is expected
-                to close with a 3x' or longer '''' sequence.
-                
-==> that would make it possible to recognize the Quoted texts in the Parser.
-
-
-BUT it would make it impossible to 
-
-    * Check reST syntax in texts
-    * use Substitution syntax for automated replacements in texts
-    * use include statements in Texts (if they are of the right type that allows that!  :TextIncludingFiles or so)
-    * Use CriticMarkup!
-    
-==> Can't even do String recognition in the parser....
-
-============> that settles it. 
-
-TODO: Clean up this section below...
---------------------------------------------------------------------------------
-
-Rest below is to be cleaned up....              
-
-Excursion: How to handle Multiple opening quotes to make longer texts easier to recognize
-    I thought I could recognize the following. 
-    PROBLEM: However, 
-    that makes it impossible to have and handle a line of """""""""""""""
-    that we originally wanted to use for e.g. starting / stopping detailed text.
-    ===> cant recognize these in Lexer either...
-    
-    
-    Alternative:???????? Try out in Lexer/Parser
-    
-    Have Lexer recognize
-    Fragments
-       QuoteSingleMarkerAlone         '
-       QuoteSingleMarkerEmptyText         ''   // MUST NOT use more quotes for empty strings!
-            // also it doesnt make sense to use  say '''' or '''''' for empty strings!
-            ==> if Emptystring is a separate symbol and cannot be triple quoted, then the 4,5,6 quoted problems go away!
-       QuoteSingleTripleMarkerAlone         '''
-       QuoteSingleTripleMarkerEmptyText        '''''''    === ILLEGAL (who would write this anyway!)
-       
-       QuoteSingleQuadruple or Quintuple or Sixtuple are illegal for opening 
-       (creates conflict with empty triple quoted string MarkerAlone         '''
-
-                (''') (')*
-    
-    
-            TextQuotedSingle = ' ... '
-            TextQuotedDouble = " ... "
-            TextQuotedTripleSingle = ''' ... '''
-            TextQuotedTripleDouble = """ ... """
-    
-    PROBLEM: THE EOF ERROR IS HORRIBLE FOR USERS, IF THEY FORGET THE FINAL QUTOES
-    ==> CANT EVEN HAVE TEXT QUOTES IN HERE.... 
-
-    Store as an enum or such, which type of Quoting was used.
-    
-All these could have multiple uses, but are sufficiently basic to warrant 
-Lexer recognition without too much parser complication.    
-While more work for the parser makes the parser slower, the added
-flexibility will be worth it, especially since none of our applications 
-are expected to be parse bound.
-
-The Lexer shall not recognize Whitespace or Comments, as these may be
-needed later (eg for pretty printing or layout preserving). 
-
-We cannot recognize ExplicitName in the Lexer:
-        ExplicitName = (A..Z, a..z)  (A..Z, a..z, _, 0..9)*   
-As this includes too many categores. For example, we may need a 
-        :Text-6bit or
-        :Text-5bit  == base 32...
-all of which would be technically "ExplicitName" and hence no longer differentiable
-in the parser. 
-The same may be true for
-        DigitSequence  = (0..9)+
-(e.g. when using 0101 to indicate mutation patterns...)
-
-ExplicitEvolvix allows now and in the future only "ExplicitName" 
-identifiers using
-        ExplicitName = (A..Z, a..z)  (A..Z, a..z, _, 0..9)*   
-to enable automated restrictions of otherwise dangerous Unicode,
-but that is to be checked in the Parser too.
+See `Parser Rules for Recognizing Quoted Text`_ in EDDDb98_ 
+for details on how to quote
+or otherwise recognize different types of blocks of Text.
 
 
 
 
-Escaping Symbols in Quoted Text
+
+Unicode Symbols in ANTLR3         
+================================================================================ 
 
 
-All Symbols can be accessed using the following mechanisms:
-*    \U10  for LineFeed 
-*    \U_LF for LineFeed   ???  Underscore (Tag) or Colon (Type)??? but do not do as in C: \n ....
-*    \\ for \ 
-*    \" for " 
-*    \' for '
+TODO: Clean up once code is implemented...
 
-
-Digit = DIGIT
-
-STRING
-    :  '"' ( Escape_Sequence | ~('\\'|'"') )* '"'
-    ;
-
-CHAR:  '\'' ( Escape_Sequence | ~('\''|'\\') ) '\''
-    ;
-
-
-fragment
-Digit_Hexadecimal : ('0'..'9'|'a'..'f'|'A'..'F') ;
-
-fragment
-Escape_Sequence
-    :   '\\' ('a'|'b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')  // check control codes below!
-    |   Escape_Unicode_Hexadecimal
-    |   Escape_Unicode_Decimal
-    ;
-
-
-fragment
-Escape_Unicode_Hexadecimal
-    :   '\\' 'u' Digit_Hexadecimal Digit_Hexadecimal Digit_Hexadecimal Digit_Hexadecimal
-    ;
-fragment
-Escape_Unicode_Decimal
-    :   '\\' 'U' DIGIT+
-    ;
-
-
-
-TODO: Clean up the section above...
---------------------------------------------------------------------------------
-
-see above...
-
-
-
-
-Unicode in ANTLR3
---------------------------------------------------------------------------------
 
 Here is the current strategy for using Unicode in Antrl3:
 
-1. try tell antlr the file is UTF8.   => all higher  \u00EF..\uFFFF  chars are just "unicode sequence" or 
-"UnicodeSymbol"
+1. try tell antlr the file is UTF8.   => all higher  \u00EF..\uFFFF  
+   chars are just "unicode sequence" or 
+   "UnicodeSymbol"
 
 2. test if it works.
 
@@ -323,11 +174,16 @@ Here is the current strategy for using Unicode in Antrl3:
         
         
         
-Unicode into ANTLR
+Moving Unicode Symbols  into ANTLR
 ================================================================================ 
 
+
+TODO: Clean up once code is implemented...
+
+
           ANTLR3 accepts Unicode input files with characters in the range \u0000..\uFFFF 
-          ( see http://stackoverflow.com/questions/10968431/antlr-charvocabulary-error )
+          ( see http://stackoverflow.com/questions/10968431/antlr-charvocabulary-error )::
+          
                     that is only 16 bit, not 32bit Unicode... 
 
           See also code: http://cci.lbl.gov/cctbx_sources/ucif/antlr3/src/antlr3filestream.c
@@ -358,7 +214,7 @@ Unicode into ANTLR
           
 
 
-    
+TODO: Clean up Unicode section above (once implemented and test code stands)    
     
     
     
@@ -447,7 +303,7 @@ To make copy pasting easy, we will use the following format for the list:
     
     
     
-System of Abbreviation
+System of Names and Abbreviations 
 ================================================================================ 
     
     
@@ -473,10 +329,14 @@ removing quotes, 3 Brief names):
 The AsciiAbbreviation is augmented by a prefix for simplifying its construction:
 
 Prefixes for Abbreviations of 7 bit ASCII Symbols 
-To construct the BriefNameAbbreviationCore pAA in   
-    Brief_AsciiAbbr_U#   ,
-where and AA is a Symbol Specific abbreviation and 
-p is one of the following prefixes:
+To construct the BriefNameAbbreviationCore pAsciiAbbr in   
+    Brief_pAsciiAbbr_U#   ,
+where and pAsciiAbbr is a Symbol Specific abbreviation and 
+p is one of the following prefixes   (Expand to fit Unicode Categories too later
+e.g. Identifier, Accent, Whitespace and Control Expanded Math, ..... Number 1,2,3,...
+     See the long unicode documentation....):
+
+ Brief   SymbolType          Example:
     c  = Control             use as cRS
     w  = Whitespace          use as wSP
     p  = Punctuation         use as pDOT
@@ -486,102 +346,127 @@ p is one of the following prefixes:
     ls = LetterSmall         use as ls_x_U##
     lc = LetterCapital       use as lc_X_U##
     u  = UnicodeByteUTF8     use as u128, u129, ... u255   to enable UTF-8 
+    u  = Byte                use as u128, u129, ... u255   to enable UTF-8 
 
+Template with quotes delineating semantic subunits 
+for preparing copy pastable enums
+(comments are leading and indented and without empty line,
+to make the key code stand out) 
+( The comment about DO NOT USE refers to semantic use, not mere transmission):
 
-Template for preparing copy pasting enums:
-
-//  x               = NameOfCharacter
-//  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-//  Semantics       : General_Description_of_Semantics
-//  Comments        : Any_Comments
-//  Names:  Token   Brief_AsciiAbbr     Brief_AsciiAbbr_U#      AsciiAbbr_U#  
-//                  Explicit            SpeakingForErrMsg       Technical
-    
-//  TokenNameStartsWithCapital_SpeakingForErrMsg   :   'x'  ; // comment
-//  TokenUnicodeChar           :   \u00EF..\uFFFF  ;   // parse as is...
-    
-'BriefEvolvixName'_'AsciiAbbreviation'                              = 123 ; 
-'BriefEvolvixName'_'AsciiAbbreviation'_U'UnicodeDecimalCodePoint'   = 123 ;
-                   'AsciiAbbreviation'_U'UnicodeDecimalCodePoint'   = 123 ;
-TextByte_'ExplicitName'_'AddB3'           = 123 ;
-TextByte_'SpeakingName'_Brief_'AddB3'     = 123 ;
-TextByte_'TechnicalEvolvixName'_Unicode_'UNICODE_NAME_IN_CAPS'_Brief_'AddB3' = 123 ;
-// Symbol == valid UTF-8 (vs Bytes = 8 bit)
-
-
-Same without the quotes for more direct copying ; 
-
-
-    //  xyz             = NameOfCharacter
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
     //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
     //  Semantics       : General_Description_of_Semantics
     //  Comments        : Any_Comments
-    //  Layout  :  Token  Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-    //  of Names:         Explicit         SpeakingForErrMsg   Technical
-    //  TokenNameStartsWithCapital_SpeakingForErrMsg   :   'x'  ;   
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //  TokenUnicodeChar: '\u00EF..\uFFFF' ; // parse as is    ...
+'BriefEvolvixName'_'AsciiAbbreviation'                              = 123 ; 
+'BriefEvolvixName'_'AsciiAbbreviation'_U'UnicodeDecimalCodePoint'   = 123 ;
+                   'AsciiAbbreviation'_U'UnicodeDecimalCodePoint'   = 123 ;
+Text_'ExplicitName'_'AddB3'           = 123 ;
+TextSymbol_'SymbolType'_'SpeakingName'_Brief_'AddB3'     = 123 ;
+TextSymbol_'SymbolType'_'TechnicalEvolvixName'_Unicode_'UNICODE_NAME_IN_CAPS'_Brief_'AddB3' = 123 ;
+
+// "Symbol" == valid UTF-8 (is NOT  "Bytes" = 8 bit) = same up to 127; Reflect that in names.
+// Above 127, the following aliasing trick can harmonize enum names:
+// TextSymbol_Byte128, _Byte129 ... synonyms point to ... 128, 129 ...
+
+ 
+
+
+
+Template without the quotes for more direct copying
+================================================================================ 
+    
+Generic content to indicate that nothing as been filled out:
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //  Semantics       : General_Description_of_Semantics
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
 BriefEvolvixName _AsciiAbbreviation       = 000 ; 
 BriefEvolvixName _AsciiAbbreviation _U000 = 000 ;
                   AsciiAbbreviation _U000 = 000 ;
-TextByte_ ExplicitName _AddB3             = 000 ;
-TextByte_ SpeakingName _Brief _AddB3      = 000 ;   
-TextByte_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+Text_ ExplicitName _AddB3             = 000 ;
+TextSymbol_ SymbolType _ SpeakingName _Brief _AddB3      = 000 ;   
+TextSymbol_ SymbolType _ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
 
+Being super regular about segments (even adding _Brief to the Speaking names)
+has its advantages: It is consistent.
+p is one of the following prefixes   (Expand to fit Unicode Categories too later
+e.g. Identifier, Accent, Whitespace and Control Expanded Math, ..... Number 1,2,3,...
+     See the long unicode documentation....):
 
+ Brief   SymbolType          Example:
+    c  = Control             use as cRS
+    w  = Whitespace          use as wSP
+    p  = Punctuation         use as pDOT
+    bo = BracketOpen         use as boRO , SQ , CU for ROund SQuare CUrly
+    bc = BracketClose        use as bc
+    d  = Digit               use as d8
+    ls = LetterSmall         use as ls_x_U##
+    lc = LetterCapital       use as lc_X_U##
+    u  = UnicodeByteUTF8     use as u128, u129, ... u255   to enable UTF-8 
+    u  = Byte                use as u128, u129, ... u255   to enable UTF-8 
 
 
 Examples for Abbreviations
 ================================================================================ 
 
 
-    //                  = Null
-    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-    //  Semantics       : General_Description_of_Semantics
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  NUL             = Null      =  Hex: \u0000  = Dec: \U0
+    //  Main Purpose    : NotAvailable_NoData_NoCode   
+    //  Semantics       : Denotes "Nothing" (not even "zero"), no code, no data.
     //  Comments        : Careful with C-strings that are terminated by NULL in C: \0
-    //  Layout  :  Token  Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-    //  of Names:         Explicit         SpeakingForErrMsg   Technical
-    //  TokenNameStartsWithCapital_SpeakingForErrMsg   :   'x'  ;   
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  TextSymbol_Control_NotAvailable_NoData_NoCode   :   '\u0000'  ;   
 Null_cNUL       = 0 ; 
 Null_cNUL_U0    = 0 ;
      cNUL_U0    = 0 ;
-TextByte_NotAvailable_cNUL_U0             = 0  ;
-TextByte_NotAvailable_NoData_NoCode_Brief_cNUL_U0      = 0  ;   
-TextByte_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0 = 0  ;
-
+Text_NotAvailable_cNUL_U0             = 0  ;
+TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0      = 0  ;   
+TextSymbol_Control_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0 = 0  ;
  
  
- 
- 
- 
- 
- 
-
-B1: Item_pDOT 
-B2: Item_pDOT_U46
-B3:      pDOT_U46
-E:  PunctSymbol_DotNameOfItem_pDOT_U46
-S:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_pDOT_U46
-T:  Evolvix_Punctuation_Symbol_DotNamePointingToContentOfItem_or_FullStop_Unicode_FULL_STOP_Brief_pDOT_U46
-
-B1: StartHead_cSOH 
-B2: StartHead_cSOH_U1
-B3:           cSOH_U1
-E:  PunctSymbol_StartOfHeading_cSOH_U1
-S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_cSOH_U1 
-T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1 
+    //  .               = Full Stop  =  Hex: \u002E  = Dec: \U46
+    //  Main Purpose    : DotNameOfItem_PointingToContent:    
+    //  Semantics       : Identify by Name the Content of Features (Variables, Functions, Items, Constructs, ...) 
+    //  Comments        : General meaning: "Name of Something".
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent   :   '.'  ;  
+Item_pDOT       = 46 ; 
+Item_pDOT_U46   = 46 ; 
+     pDOT_U46   = 46 ; 
+Text_Dot_or_NameOfItem_pDOT_U46   = 46 ; 
+TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Brief_pDOT_U46   = 46 ; 
+TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Unicode_FULL_STOP_Brief_pDOT_U46    = 46 ; 
 
 
-
-For CopyPast preparing below and porting to ANTLR...
-
-B1: Null_pNUL 
-B2: Null_pNUL_U0
-B3:      pNUL_U0
-E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
-T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
-
-
-
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  SOH             = Start of Heading  =  Hex: \u0001  = Dec: \U1
+    //  Main Purpose    : Punctuation_Symbol_StartTransmissionOfHeading   
+    //  Semantics       : Automatically Starts a Transmission or  
+    //                    ends previous Text or Heading if in a Transmission.
+    //  Comments        : From Telegraph era; may reinterpret in Evolvix.
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  TextSymbol_Control_Start_TransmissionOfHeading  : '\u0001'; // comment  
+StartHead_cSOH    = 1 ; 
+StartHead_cSOH_U1 = 1 ;
+          cSOH_U1 = 1 ;
+Text_StartOfHeading_cSOH_U1             = 1 ;
+TextSymbol_Control_Start_TransmissionOfHeading_Brief_cSOH_U1      = 1 ;   
+TextSymbol_Control_Start_TransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1  = 1 ;   
 
 
 
@@ -1554,6 +1439,63 @@ UTF-8 parsing?? How?? in ANTLR??   maybe only allowed in Strings??  """ """? or 
 
 
 
+// "Symbol" == valid UTF-8 (is NOT  "Bytes" = 8 bit) = same up to 127; Reflect that in names.
+// Above 127, the following aliasing trick can harmonize enum names:
+// TextSymbol_Byte128, _Byte129 ... synonyms point to ... 128, 129 ...
+
+
+
+    //  TokenUnicodeChar: '\u00EF..\uFFFF' ; // parse as is    ...
+
+
+
+
+
+
+
+
+///////////////////////////
+//  Share among       all Unicode that are illegal as singly byte:
+    //  \U128           = NameOfCharacter  =  Hex: \u----  = Dec: \U128
+    //  Main Purpose    : Map the upper 128 bits of a byte to a valid Unicode UTF-8 Fragment.   
+    //  Semantics       : No semantics other than "I am a Unicode Fragment"; 
+    //                    Requires UTF8 sequence to say what difference this fragment makes. 
+    //  Comments        : This merely transmits TextBytes. 
+    //                    Interpretation must happen in context.
+    //                    Layout below first follows the classical standard above; then adapts.
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //  TextSymbol_Byte_Fragment_Unicode_UTF8_Byte_U128  : '\u----';   // this is not Unicode!
+    //  TextSymbol_Unicode_Any                           : ' \u00EF..\uFFFF';   
+    //  TODO            // If ANTLR gets 8bit chars or not: find a way to allow any bit pattern.  
+UTF8_Byte_U128          = 128 ; 
+UTF8_Byte_U128          = 128 ;
+     Byte_U128          = 128 ;
+Text_UTF8_Byte_U128                                 = 128 ; 
+TextSymbol_Byte_Fragment_Unicode_UTF8_Byte_U128     = 128 ;  
+TextSymbol_Byte_Fragment_Unicode_UTF8_Byte_U128     = 128 ; 
+TextSymbol_Byte_U128                                = 128 ;     
+
+                                      Byte_U129     = 129 ;
+                                 UTF8_Byte_U129     = 129 ; 
+                            Text_UTF8_Byte_U129     = 129 ; 
+TextSymbol_Byte_Fragment_Unicode_UTF8_Byte_U129     = 129 ; 
+TextSymbol_Byte_U129                                = 129 ;     
+
+                                      Byte_U130     = 130 ;
+                                 UTF8_Byte_U130     = 130 ; 
+                            Text_UTF8_Byte_U130     = 130 ; 
+TextSymbol_Byte_Fragment_Unicode_UTF8_Byte_U130     = 130 ; 
+TextSymbol_Byte_U130                                = 130 ;     
+
+
+
+........   TODO:    Expand to 256 as Byte numebr.... 
+
+// Symbol == valid UTF-8 (vs Bytes = 8 bit = invalid UTF8 ) = same up to 127; 
+// Reflect that in names.
+// Above 127, the following aliasing trick can harmonize enum names:
+// TextSymbol_Byte128, _Byte129 ... synonyms point to ... 128, 129 ...
 
 
 
@@ -1563,7 +1505,13 @@ UTF-8 parsing?? How?? in ANTLR??   maybe only allowed in Strings??  """ """? or 
 
 
 
-Punctuation Symbol Keywords for Control Characters --- TODO in Future
+
+
+
+
+
+
+Punctuation Symbol Keywords for Unicode Control Characters --- TODO in Future
 ================================================================================
 
 TODO: Develop this later.
@@ -1721,7 +1669,6 @@ See this list at beginning of UniCode Defs:
 00BD;VULGAR FRACTION ONE HALF;No;0;ON;<fraction> 0031 2044 0032;;;1/2;N;FRACTION ONE HALF;;;;
 00BE;VULGAR FRACTION THREE QUARTERS;No;0;ON;<fraction> 0033 2044 0034;;;3/4;N;FRACTION THREE QUARTERS;;;;
 00BF;INVERTED QUESTION MARK;Po;0;ON;;;;;N;;;;;
-
 
 
 

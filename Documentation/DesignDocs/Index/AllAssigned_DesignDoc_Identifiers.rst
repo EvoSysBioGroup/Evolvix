@@ -43,9 +43,9 @@ EDDDa4-Integrity-Scale-KO-OKO-OK
 EDDDa5-Evolvix-Code-Package-Organization
 EDDDa6-Stability-Lifycycle-Scale
 EDDDa7-Requirement-Keywords-MUST-SHOULD-MAY
-EDDDa8-Rules-for-Identifier-Names
-EDDDa9-Choosing-Good-Names
-EDDDb10-BEST-Names-Specification
+EDDDa8-Rules-for-Identifier-Names                       // point to Keyword lists below...
+EDDDa9-Choosing-Good-Names                                 // point to Keyword lists below...
+EDDDb10-BEST-Names-Specification                               // point to Keyword lists below...
 EDDDb11-Distribution-Licenses
 EDDDb12-Contributors-License-Agreement
 EDDDb13-Contribution-Types
@@ -112,6 +112,7 @@ EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled voc
                 EDDDb50-Name-Keywords-for-
 
 
+EDDDb96-EDD-Importance                  // grading for Decisions and Ideas.... Define grades...
 EDDDb97-Evolvix-NumericTypes-All
 EDDDb98-Evolvix-TextTypes-All
 EDDDb99-Evolvix-TextSymbols-All
