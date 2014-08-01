@@ -31,7 +31,9 @@ QuestStorage::QuestStorage()
         throwDatabaseExcept("failed to enable foreign key support");
     }
 
-	err = sqlite3_prepare_v2(db, "INSERT INTO Quests VALUES(?1,?2,?3,?4,?5,?6,?7)", -1, &insertQuestStmt, nullptr);
+    const std::string addQuestCmd = "INSERT INTO Quests ('ReadKey','WriteKey','UserName','QuestName','Dir')"
+                                    "VALUES(?1,?2,?3,?4,?5)";
+	err = sqlite3_prepare_v2(db, addQuestCmd.c_str(), -1, &insertQuestStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the insert quest statement");
 
     const std::string getQuestWriteCmd = "SELECT Dir, QuestName FROM Quests WHERE readKey=?1 AND writeKey=?2";
@@ -41,7 +43,7 @@ QuestStorage::QuestStorage()
     err = sqlite3_prepare_v2(db, "SELECT Dir, QuestName FROM Quests WHERE readKey=?1", -1, &getQuestReadStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the save quest statement");
 
-    err = sqlite3_prepare_v2(db, "INSERT INTO Runs VALUES(?1,?2,?3,?4,?5,?6)", -1, &addRunStmt, nullptr);
+    err = sqlite3_prepare_v2(db, "INSERT INTO Runs (ReadKey) VALUES(?1)", -1, &addRunStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the add quest runs statement");
 }
 
@@ -130,17 +132,13 @@ void QuestStorage::createQuestInDB(const std::string& userName,
                                    const std::string& questName,
 								   const std::string& readKey,
                                    const std::string& writeKey) {
-	using namespace boost::posix_time;
 	const std::string questDir = getQuestDir(userName, questName, readKey);
-    const std::string currentDateTime = to_iso_extended_string(second_clock::local_time());
 
 	bindString(insertQuestStmt, 1, readKey);
 	bindString(insertQuestStmt, 2, writeKey);
 	bindString(insertQuestStmt, 3, userName);
 	bindString(insertQuestStmt, 4, questName);
-	bindString(insertQuestStmt, 5, currentDateTime);
-	bindString(insertQuestStmt, 6, currentDateTime);
-	bindString(insertQuestStmt, 7, questDir);
+	bindString(insertQuestStmt, 5, questDir);
 
     int err = sqlite3_step(insertQuestStmt);
     if(err != SQLITE_DONE) {
@@ -212,12 +210,7 @@ std::string QuestStorage::addRun(const QuestSecurityToken& token) {
         throw MLMCExcept("bad write key");
     }
 
-    bindNull(addRunStmt, 1);
-    bindString(addRunStmt, 2, token.getReadKey());
-    bindString(addRunStmt, 3, to_iso_extended_string(second_clock::local_time()));
-    bindNull(addRunStmt, 4);
-    bindNull(addRunStmt, 5);
-	bindString(addRunStmt, 6, "TRUE");
+    bindString(addRunStmt, 1, token.getReadKey());
 
     err = sqlite3_step(addRunStmt);
     if(err != SQLITE_DONE) {
@@ -270,6 +263,7 @@ std::string QuestStorage::getQuestFilePath(const QuestSecurityToken& token, cons
     path << dir << "/" << questName << ".txt";
     return path.str();
 }
+
 void QuestStorage::bindString(sqlite3_stmt* stmt, int position, const std::string& str) {
 	int err = sqlite3_bind_text(stmt, position, str.c_str(), -1, SQLITE_STATIC);
 	if(err != SQLITE_OK) throwDatabaseExcept("Error while binding SQL parameter.");

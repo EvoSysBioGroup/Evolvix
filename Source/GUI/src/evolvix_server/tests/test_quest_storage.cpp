@@ -12,7 +12,7 @@ protected:
     ~QuestStorageTests() {}
 
 	void SetUp() {
-    assert(!system("./clear_quest_storage.sh"));
+        assert(!system("./clear_quest_storage.sh"));
 	}
 
 	void TearDown() {}
