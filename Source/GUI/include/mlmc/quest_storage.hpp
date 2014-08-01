@@ -23,7 +23,7 @@ public:
 
     std::string getQuest(const QuestSecurityToken& token);
 
-    std::string addQuestRun(const QuestSecurityToken& token);
+    std::string addRun(const QuestSecurityToken& token);
 
 private:
 	const std::string QUESTS_DIR = "./quests";
@@ -42,7 +42,7 @@ private:
 
 	sqlite3_stmt* getQuestReadStmt;
 
-	sqlite3_stmt* addQuestRunStmt;
+	sqlite3_stmt* addRunStmt;
 
     std::mt19937 generator;
 

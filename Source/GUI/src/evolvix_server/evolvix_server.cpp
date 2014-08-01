@@ -74,7 +74,7 @@ void EvolvixServer::handleMessage(zmq::socket_t& sock) {
 			LOG(INFO) << "run quest";
 			QuestSecurityToken token;
 			token.deserialize(message);
-            std::string runID = questStorage.addQuestRun(token);
+            std::string runID = questStorage.addRun(token);
 			reply.addData("runID", runID);
 			reply.send();
 		} else {

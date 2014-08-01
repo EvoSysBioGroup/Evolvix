@@ -26,6 +26,11 @@ QuestStorage::QuestStorage()
     }
 	LOG(INFO) << "connected to the quest database";
 
+    err = sqlite3_exec(db, "PRAGMA foreign_keys=ON", nullptr, nullptr, nullptr);
+    if(err != SQLITE_OK) {
+        throwDatabaseExcept("failed to enable foreign key support");
+    }
+
 	err = sqlite3_prepare_v2(db, "INSERT INTO Quests VALUES(?1,?2,?3,?4,?5,?6,?7)", -1, &insertQuestStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the insert quest statement");
 
@@ -36,7 +41,7 @@ QuestStorage::QuestStorage()
     err = sqlite3_prepare_v2(db, "SELECT Dir, QuestName FROM Quests WHERE readKey=?1", -1, &getQuestReadStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the save quest statement");
 
-    err = sqlite3_prepare_v2(db, "INSERT INTO Runs VALUES(?1,?2,?3,?4,?5,?6)", -1, &addQuestRunStmt, nullptr);
+    err = sqlite3_prepare_v2(db, "INSERT INTO Runs VALUES(?1,?2,?3,?4,?5,?6)", -1, &addRunStmt, nullptr);
 	if(err != SQLITE_OK) throwDatabaseExcept("could not prepare the add quest runs statement");
 }
 
@@ -50,7 +55,7 @@ QuestStorage::~QuestStorage() {
 	err = sqlite3_finalize(getQuestReadStmt);
 	if(err != SQLITE_OK) throwDatabaseExcept("failed to finalize the get quest statement");
     
-	err = sqlite3_finalize(addQuestRunStmt);
+	err = sqlite3_finalize(addRunStmt);
 	if(err != SQLITE_OK) throwDatabaseExcept("failed to finalize the add quest run statement");
 
     err = sqlite3_close(db);
@@ -196,6 +201,44 @@ std::string QuestStorage::getQuest(const QuestSecurityToken& token) {
     }
 }
 
+std::string QuestStorage::addRun(const QuestSecurityToken& token) {
+	using namespace boost::posix_time;
+    int err = sqlite3_exec(db, "BEGIN", nullptr, nullptr, nullptr);
+    if(err) throw MLMCExcept("could not begin transaction");
+
+    try {
+        getQuestFilePath(token, true); 
+    } catch(const MLMCExcept& ex) {
+        throw MLMCExcept("bad write key");
+    }
+
+    bindNull(addRunStmt, 1);
+    bindString(addRunStmt, 2, token.getReadKey());
+    bindString(addRunStmt, 3, to_iso_extended_string(second_clock::local_time()));
+    bindNull(addRunStmt, 4);
+    bindNull(addRunStmt, 5);
+	bindString(addRunStmt, 6, "TRUE");
+
+    err = sqlite3_step(addRunStmt);
+    if(err != SQLITE_DONE) {
+        err = sqlite3_reset(addRunStmt);
+        throw MLMCExcept("Could not add the quest run to the database.");
+    }
+
+    err = sqlite3_exec(db, "COMMIT", nullptr, nullptr, nullptr);
+    if(err) throw MLMCExcept("could not end transaction");
+
+    //TODO snapshot the quest source
+
+    err = sqlite3_reset(addRunStmt);
+    if(err != SQLITE_OK) throwDatabaseExcept("Could not reset the SQL statement.");
+
+    err = sqlite3_clear_bindings(addRunStmt);
+    if(err != SQLITE_OK) throwDatabaseExcept("Could not clear the SQL statement bindings.");
+
+    return "myrunid";
+}
+
 std::string QuestStorage::getQuestFilePath(const QuestSecurityToken& token, const bool writePermission) {
     sqlite3_stmt* stmt = nullptr;
     if(writePermission) {
@@ -209,7 +252,8 @@ std::string QuestStorage::getQuestFilePath(const QuestSecurityToken& token, cons
     int err = sqlite3_step(stmt);
     assert(sqlite3_column_count(stmt) == 0 || sqlite3_column_count(stmt) == 2);
     if(err != SQLITE_ROW) {
-        err = sqlite3_reset(stmt);
+        sqlite3_reset(stmt);
+        sqlite3_clear_bindings(stmt);
         throw MLMCExcept("Could not find the quest.");
     }
 
@@ -226,33 +270,6 @@ std::string QuestStorage::getQuestFilePath(const QuestSecurityToken& token, cons
     path << dir << "/" << questName << ".txt";
     return path.str();
 }
-
-std::string QuestStorage::addQuestRun(const QuestSecurityToken& token) {
-	using namespace boost::posix_time;
-    bindNull(addQuestRunStmt, 1);
-    bindString(addQuestRunStmt, 2, token.getReadKey());
-    bindString(addQuestRunStmt, 3, to_iso_extended_string(second_clock::local_time()));
-    bindNull(addQuestRunStmt, 4);
-    bindNull(addQuestRunStmt, 5);
-	bindString(addQuestRunStmt, 6, "TRUE");
-
-    int err = sqlite3_step(addQuestRunStmt);
-    if(err != SQLITE_DONE) {
-        err = sqlite3_reset(addQuestRunStmt);
-        throw MLMCExcept("Could not add the quest run to the database.");
-    }
-
-    //TODO snapshot the quest source
-
-    err = sqlite3_reset(addQuestRunStmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not reset the SQL statement.");
-
-    err = sqlite3_clear_bindings(addQuestRunStmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not clear the SQL statement bindings.");
-
-    return "myrunid";
-}
-
 void QuestStorage::bindString(sqlite3_stmt* stmt, int position, const std::string& str) {
 	int err = sqlite3_bind_text(stmt, position, str.c_str(), -1, SQLITE_STATIC);
 	if(err != SQLITE_OK) throwDatabaseExcept("Error while binding SQL parameter.");

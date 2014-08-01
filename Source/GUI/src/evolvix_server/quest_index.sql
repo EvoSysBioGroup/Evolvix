@@ -1,4 +1,3 @@
-
 -- Table: Quests
 CREATE TABLE Quests ( 
     ReadKey          CHAR( 26 )       PRIMARY KEY
@@ -18,11 +17,10 @@ CREATE TABLE Quests (
 -- Table: Runs
 CREATE TABLE Runs ( 
     RunID     INTEGER          PRIMARY KEY,
-    ReadKey   CHAR( 26 )       NOT NULL
-                               REFERENCES Quests ( ReadKey ),
+    ReadKey   CHAR( 26 )       NOT NULL,
     StartTime DATETIME         NOT NULL,
     StopTime  DATETIME,
     Success   BOOLEAN,
-    Running   BOOLEAN          NOT NULL 
+    Running   BOOLEAN          NOT NULL,
+    FOREIGN KEY(ReadKey) REFERENCES Quests(ReadKey)
 );
-

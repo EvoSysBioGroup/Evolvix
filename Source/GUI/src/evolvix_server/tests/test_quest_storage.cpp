@@ -100,8 +100,25 @@ TEST_F(QuestStorageTests, GetQuestWithBadWriteKey) {
     EXPECT_STREQ(storage.getQuest(badToken).c_str(), "quest content");
 }
 
-TEST_F(QuestStorageTests, AddQuestRun) {
+TEST_F(QuestStorageTests, AddRun) {
     QuestSecurityToken token = storage.createQuest("My_User_Nam3", "My_1_Quest_Name");
-    storage.addQuestRun(token);
-    //check run info
+    storage.addRun(token);
+    //TODO check run info in db somehow
 }
+
+TEST_F(QuestStorageTests, AddRunBadReadKey) {
+    QuestSecurityToken token = storage.createQuest("My_User_Nam3", "My_1_Quest_Name");
+    EXPECT_THROW(storage.addRun(QuestSecurityToken("badReadKey", token.getWriteKey())), MLMCExcept);
+}
+
+TEST_F(QuestStorageTests, AddRunBadWriteKey) {
+    QuestSecurityToken token = storage.createQuest("My_User_Nam3", "My_1_Quest_Name");
+    EXPECT_THROW(storage.addRun(QuestSecurityToken(token.getReadKey(), "badWriteKey")), MLMCExcept);
+}
+
+/*
+TEST_F(QuestStorageTests, UniqueRunIDs) {
+    QuestSecurityToken token = storage.createQuest("My_User_Nam3", "My_1_Quest_Name");
+    EXPECT_STNE(storage.addRun(token).c_str(), storage.addRun();
+    //check run info
+}*/

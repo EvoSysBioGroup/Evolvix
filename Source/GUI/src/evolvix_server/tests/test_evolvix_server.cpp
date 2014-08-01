@@ -179,13 +179,9 @@ TEST_F(EvolvixServerTests, getQuest) {
     EXPECT_THROW(getMsgReply.getString("err"), MLMCExcept);
     EXPECT_STREQ(getMsgReply.getString("content").c_str(), "herp the derp!");
 }
-
+/*
 TEST_F(EvolvixServerTests, runQuest) {
     QuestSecurityToken token = createQuest();
     runQuest(token);
 }
-
-TEST_F(EvolvixServerTests, uniqueRunIDs) {
-    QuestSecurityToken token = createQuest();
-    EXPECT_STRNE(runQuest(token).c_str(), runQuest(token).c_str());
-}
+*/
