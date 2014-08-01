@@ -82,6 +82,7 @@ set(boost_b2_Cmd b2
     address-model=@EVOLVIX_TARGET_ADDRESS_MODEL@
     --prefix=@EVOLVIX_BUILD_DEPS_DIR@
     --build-dir=@EVOLVIX_BUILD_BOOST_DIR@
+    --disable-icu
     link=static
     variant=${Current_Build_Variant}
     -j32

@@ -40,7 +40,7 @@ set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/google/protobuf/in
 
 set(Protobuf_Lib_Names  @PROTOBUF_LITE_LIB_NAME@ @PROTOBUF_LIB_NAME@ @PROTOC_LIB_NAME@)
 
-if(NOT "${CFG_INTDIR}" STREQUAL "" AND "${BUILD_TYPE}" STREQUAL "")
+if(NOT "${CFG_INTDIR}" STREQUAL "" AND "${BUILD_TYPE}" STREQUAL ".")
     set(BUILD_TYPE "${CFG_INTDIR}")
 endif()
 
