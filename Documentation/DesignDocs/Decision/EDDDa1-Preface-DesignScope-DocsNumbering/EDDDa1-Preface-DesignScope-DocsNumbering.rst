@@ -192,6 +192,8 @@ EDDDa1-Decision2_HowToName_DesignDocs:
        Prefix (and do so also in the Folder containing the main file for 
        easier navigation. 
     #. Use Semantic Versioning, whenever anything needs to change.
+    #. Use Naming Keywords as defined in EDDDb31_    
+       (Eg. instead of the longer "Overview" use "All" in EDD filenames.) 
     
 
 

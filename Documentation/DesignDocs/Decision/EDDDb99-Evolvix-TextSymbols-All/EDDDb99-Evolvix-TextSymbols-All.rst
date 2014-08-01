@@ -1,5 +1,5 @@
 ********************************************************************************
-Overview: Evolvix Text Symbols 
+All Evolvix Text Symbols 
 ********************************************************************************
 
 
@@ -23,7 +23,7 @@ DesignDoc Scope :
     to the Content (unsigned integer number) they denote. 
     
         
-Filename        : EDDDb99-Overview-EvolvixTextSymbols.rst     
+Filename        : EDDDb99-Evolvix-TextSymbols-All.rst     
 Version         : v0r2c4 (SemanticVersion)
 Date            : 2014-07-31
 Stability       : Experimental    

@@ -66,13 +66,56 @@ EDDDb27-Write-Decisions
 EDDDb28-Write-Ideas
 EDDDb29-Write-Wikis
 EDDDb30-Write-Issues
+EDDDb30-Naming-Rules-All                  // points to all active Naming-Rules + General Rules 
+EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled vocabulary... to keep things consistent
 
 
 
+                //  ALL INDENTED LINES HAVE NOT been  activated yet)
+                /// all the following ist is reserved for organizing a consistent naming of the
+                /// corresponding semantic areas. 
+                /// These must either list all Keywords or point to lists of all keywords that are authoritative
+                EDDDb32-Name-Keywords-for-Types           // specific rules + controlled vocabulary... to keep things consistent
+                EDDDb33-Name-Keywords-for-Variables       // = item = feature = specific rules + controlled vocabulary... to keep things consistent
+                EDDDb34-Name-Keywords-for-Functions       // = item = feature = specific rules + controlled vocabulary... to keep things consistent
+                EDDDb35-Name-Keywords-for-Tags       // specific rules + controlled vocabulary... to keep things consistent
+                EDDDb36-Name-Keywords-for-Links
+                EDDDb37-Name-Keywords-for-Roles
+                EDDDb38-Name-Keywords-for-Rules?????????? (parsing / data / types / ...? queries? reports?)
+                EDDDb39-Name-Keywords-for-Index
+                EDDDb40-Name-Keywords-for-SuchThatConditions
+                EDDDb41-Name-Keywords-for-Statistics
+                EDDDb42-Name-Keywords-for-Proofs
+                EDDDb43-Name-Keywords-for-SemanticRules
+                EDDDb44-Name-Keywords-for-Limits
+                EDDDb45-Name-Keywords-for-Costs
+                EDDDb46-Name-Keywords-for-Resources
+                EDDDb47-Name-Keywords-for-Tests
+                EDDDb48-Name-Keywords-for-Uncertainty
+                EDDDb49-Name-Keywords-for-Probabilities
+                EDDDb50-Name-Keywords-for-Relations
+                EDDDb50-Name-Keywords-for-Algebras
+                EDDDb50-Name-Keywords-for-Languages         // computer + human?
+                EDDDb50-Name-Keywords-for-Dialects
+                EDDDb50-Name-Keywords-for-Modifier
+                EDDDb50-Name-Keywords-for-VM_MetaInfo       
+                EDDDb50-Name-Keywords-for-Reports
+                EDDDb50-Name-Keywords-for-Info
+                EDDDb50-Name-Keywords-for-
+                EDDDb50-Name-Keywords-for-SemanticStates
+                EDDDb50-Name-Keywords-for-ExplicitEvolvix  /// all "Subject" + Evolvix Core Keywords (no leading dot!) the fall back option if lost in foreign lands; always works
+                EDDDb50-Name-Keywords-for-.....
+                EDDDb50-Name-Keywords-for-
+                EDDDb50-Name-Keywords-for- 
+                EDDDb50-Name-Keywords-for-
+                EDDDb50-Name-Keywords-for-
+                EDDDb50-Name-Keywords-for-
 
-EDDDb97-Evolvix-Numerical-Tower-Type-System
-EDDDb98-Evolvix-Text-Type-System
-EDDDb99-EvolvixTextSymbol-Overview
+
+EDDDb97-Evolvix-NumericTypes-All
+EDDDb98-Evolvix-TextTypes-All
+EDDDb99-Evolvix-TextSymbols-All
+
 EDDDc100-Punctuation-Symbol_00_NULL
 EDDDc101-Punctuation-Symbol_01_...
 
