@@ -77,8 +77,8 @@ protected:
         sentMsg.addData("questName", "My_Quest_Name");
         sentMsg.send();
 
-	    	TestingMessage createMsgReply;
-	    	createMsgReply.load(&sock);
+        TestingMessage createMsgReply;
+        createMsgReply.load(&sock);
 
         EXPECT_THROW(createMsgReply.getString("err"), MLMCExcept);
         EXPECT_THAT(createMsgReply.getString("readKey"), MatchesRegex("[0-9a-zA-Z]+"));
@@ -183,5 +183,6 @@ TEST_F(EvolvixServerTests, getQuest) {
 TEST_F(EvolvixServerTests, runQuest) {
     QuestSecurityToken token = createQuest();
     runQuest(token);
+    //ask if it's running
 }
 */
