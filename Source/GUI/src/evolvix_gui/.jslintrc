@@ -1,0 +1,8 @@
+{
+  "indent"   : 2,
+  "maxlen"   : 76,
+  "vars"     : true,
+  "node"     : true,
+  "nomen"    : true,
+  "unparam"  : true
+}

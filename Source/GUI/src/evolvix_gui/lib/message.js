@@ -1,23 +1,29 @@
-/*jslint node: true */
 'use strict';
 
 var ProtoBuf = require('protobufjs');
 var path = require('path');
-var builder = ProtoBuf.loadProtoFile(path.join(__dirname, '../../protobuf/ProtoDict.proto'));
+var pathToProto = path.join.apply(null, [
+  __dirname,
+  '..',
+  '..',
+  'protobuf',
+  'ProtoDict.proto'
+]);
+var builder = ProtoBuf.loadProtoFile(pathToProto);
 var evolvix = builder.build('evolvix');
 var ProtoDict = evolvix.ProtoDict;
 var _ = require('underscore');
 
-function Message(/* args */) {
+function Message() {
   var self = this;
   this.transactionID = null;
   this.functionID = null;
   this.data = {};
-  
+
   var args = _.chain(arguments)
               .toArray().flatten()
               .value();
-  
+
   if (checkTypes(args, [_.isString, _.isString, _.isObject])) {
     this.data = args[2];
   } else if (checkTypes(args, [Buffer.isBuffer, Buffer.isBuffer, Buffer.isBuffer])) {
@@ -26,25 +32,29 @@ function Message(/* args */) {
     this.data = _.object(dict.keyValuePairs.map(function (pair) {
       return [pair.key, pair[pair.type]];
     }));
-  } else throw new Error('invalid arguments');
- 
+  } else {
+    throw new Error('invalid arguments');
+  }
+
   this.transactionID = args[0].toString();
   this.functionID = args[1].toString();
-  
+
   function checkTypes(args, typeCheckers) {
-    if (args.length !== typeCheckers.length) return false;
+    if (args.length !== typeCheckers.length) {
+      return false;
+    }
     return args.every(function (obj, i) {
       return typeCheckers[i](obj);
     });
   }
-  
+
   self.serialize = function (sock) {
-    var dictionary = _.map(self.data, function(value, key) {
-      return createProtoBufKeyValue(key, value); 
+    var dictionary = _.map(self.data, function (value, key) {
+      return createProtoBufKeyValue(key, value);
     });
-    
+
     var protoBuf = new ProtoDict(dictionary);
-    return [self.transactionID, self.functionID, protoBuf.toBuffer()]; 
+    return [self.transactionID, self.functionID, protoBuf.toBuffer()];
   };
 
   function createProtoBufKeyValue(key, value) {
@@ -68,7 +78,7 @@ function Message(/* args */) {
     };
 
     keyValuePair[protoBufType] = value;
-    return keyValuePair; 
+    return keyValuePair;
   }
 }
 

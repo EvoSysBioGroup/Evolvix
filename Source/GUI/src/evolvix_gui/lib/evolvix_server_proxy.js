@@ -8,7 +8,7 @@ var _ = require('underscore');
 var assert = require('assert');
 var Message = require('./message');
 
-function EvolvixServerProxy(/* address, [timeout], callback */) {
+function EvolvixServerProxy() {
   var self = this;
 
   var addr = 0;
@@ -19,8 +19,8 @@ function EvolvixServerProxy(/* address, [timeout], callback */) {
 
   try {
     processArgs(arguments);
-  } catch(err) {
-    if(self.connectionCallback) {
+  } catch (err) {
+    if (self.connectionCallback) {
       self.connectionCallback({err: err});
       return;
     }
@@ -70,52 +70,56 @@ function EvolvixServerProxy(/* address, [timeout], callback */) {
     });
   }
 
-  function sendMessage(message, callback) {
+  function sendMessage(type, data, callback) {
+    var message = new Message(getNextTransactionID(), type, data);
     var timer = setTimeout(function () {
       self.removeAllListeners(message.transactionID);
       callback({err: 'timeout reached'});
     }, self.timeout);
 
-    self.once(message.transactionID, function () {
+    var cb = function () {
       clearTimeout(timer);
       callback.apply(null, arguments);
-    });
-    self.sock.send(message.serialize());
+    };
+
+    self.once(message.transactionID, cb);
+
+    try {
+      self.sock.send(message.serialize());
+    } catch (e) {
+      return cb({err: e.message});
+    }
   }
 
   function connect(callback) {
     console.log('connecting to the Evolvix server...');
     self.sock.connect('tcp://' + addr);
-    var message = new Message(getNextTransactionID(), 'conn', {});
-    sendMessage(message, callback);
+    sendMessage('conn', {}, callback);
   }
 
-  this.createQuest = function createQuest(userName, questName, callback) {
+  this.createQuest = function (userName, questName, callback) {
     console.log('creating a quest...');
     var data = {
       userName: userName,
       questName: questName
     };
-    var message = new Message(getNextTransactionID(), 'createQuest', data);
-    sendMessage(message, callback);
+    sendMessage('createQuest', data, callback);
   };
 
-  this.getQuest = function getQuest(readKey, callback) {
+  this.getQuest = function (readKey, callback) {
     console.log('retrieving selected quest:', readKey);
     var data = {readKey: readKey};
-    var message = new Message(getNextTransactionID(), 'getQuest', data);
-    sendMessage(message, callback);
+    sendMessage('getQuest', data, callback);
   };
 
-  this.updateQuest = function updateQuest(readKey, writeKey, content, callback) {
+  this.updateQuest = function (readKey, writeKey, content, callback) {
     console.log('updating content of selected quest:', readKey);
     var data = {
       readKey: readKey,
       writeKey: writeKey,
       content: content
     };
-    var message = new Message(getNextTransactionID(), 'updateQuest', data);
-    sendMessage(message, callback);
+    sendMessage('updateQuest', data, callback);
   };
 }
 
