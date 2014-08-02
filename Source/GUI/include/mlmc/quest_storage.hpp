@@ -4,10 +4,15 @@
 #include <mlmc/quest_security_token.hpp>
 #include <math.h>
 #include <random>
+#include <utility>
 #include <regex>
 #include <fstream>
 #include <sqlite3.h>
+
+//fixes linker error for boost's copy_file
+#define BOOST_NO_CXX11_SCOPED_ENUMS
 #include <boost/filesystem.hpp>
+#undef BOOST_NO_CXX11_SCOPED_ENUMS
 
 namespace evolvix {
 class QuestStorage {
@@ -59,19 +64,20 @@ private:
                          const std::string& readKey,
                          const std::string& writeKey);
 
-        
+    std::string generateKey();
+
+    std::string getQuestDir(const std::string& userName,
+                            const std::string& questName,
+                            const std::string& readKey) const;
+
+    std::pair<std::string, std::string> getQuestPath(const QuestSecurityToken& token, const bool writePerm = true);
+
 	void bindString(sqlite3_stmt* stmt, int position, const std::string& str);
 
 	void bindNull(sqlite3_stmt* stmt, int position);
 
-    std::string generateKey();
-
-	std::string getQuestDir(const std::string& userName,
-							const std::string& questName,
-							const std::string& readKey) const;
-
-    std::string getQuestFilePath(const QuestSecurityToken& token, const bool writePermission = true);
-
+	void cleanupStmt(sqlite3_stmt* stmt);
+    
     void throwDatabaseExcept(const std::string& description) const;
 };
 }

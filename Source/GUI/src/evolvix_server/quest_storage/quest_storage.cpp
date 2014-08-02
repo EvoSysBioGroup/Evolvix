@@ -116,8 +116,9 @@ void QuestStorage::createQuestOnFilesystem(const std::string& userName,
 										   const std::string& writeKey) const {
 	const std::string questDir = getQuestDir(userName, questName, readKey);
 	try { 
-		bfs::create_directory(questDir);
-		std::ofstream questFile(questDir + "/" + questName + ".txt");
+        bfs::create_directories(questDir / bfs::path("runs"));
+        bfs::create_directories(questDir / bfs::path("src"));
+		std::ofstream questFile(questDir + "/src/" + questName + ".txt");
 		std::ofstream keyFile(questDir + "/" + "keys.ini");
 		keyFile << "readKey=" << readKey << std::endl
 				<< "writeKey=" << writeKey << std::endl;
@@ -141,21 +142,16 @@ void QuestStorage::createQuestInDB(const std::string& userName,
 	bindString(insertQuestStmt, 5, questDir);
 
     int err = sqlite3_step(insertQuestStmt);
+    cleanupStmt(insertQuestStmt);
+
     if(err != SQLITE_DONE) {
-        err = sqlite3_reset(insertQuestStmt);
-        throwDatabaseExcept("Could not run the SQL statement.");
+        throwDatabaseExcept("Could not run the insert quest statement.");
     }
-
-    err = sqlite3_reset(insertQuestStmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not reset the SQL statement.");
-
-    err = sqlite3_clear_bindings(insertQuestStmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not clear the SQL statement bindings.");
 }
 
 std::string QuestStorage::getQuestDir(const std::string& userName,
-									   const std::string& questName,
-									   const std::string& readKey) const {	
+                                      const std::string& questName,
+                                      const std::string& readKey) const {	
 	const static std::string& delim = "-";
 	std::ostringstream path;
 	path << QUESTS_DIR << "/"
@@ -166,15 +162,15 @@ std::string QuestStorage::getQuestDir(const std::string& userName,
 }
 
 void QuestStorage::updateQuest(const QuestSecurityToken& token, const std::string& questContent) {
-    std::string filePath = getQuestFilePath(token);
+    std::pair<std::string,std::string> path = getQuestPath(token);
     try {
-        bfs::rename(filePath, filePath + "_");
-        std::ofstream newFile(filePath, std::ios::out | std::ios::binary);
+        bfs::rename(path.second, path.second + "_");
+        std::ofstream newFile(path.second, std::ios::out | std::ios::binary);
         newFile << questContent;
-        bfs::remove(filePath + "_"); 
+        bfs::remove(path.second + "_"); 
     } catch(const std::exception& ex) {
         try {
-            bfs::remove(filePath + "_"); 
+            bfs::remove(path.second + "_"); 
             std::ostringstream stream;
             stream << "Failed to save quest. Details: " << ex.what(); 
             throw MLMCExcept(stream.str().c_str());
@@ -187,8 +183,9 @@ void QuestStorage::updateQuest(const QuestSecurityToken& token, const std::strin
 }
 
 std::string QuestStorage::getQuest(const QuestSecurityToken& token) {
+   std::pair<std::string,std::string> path = getQuestPath(token, false);
    try {
-        std::ifstream file(getQuestFilePath(token, false), std::ios::in | std::ios::binary);
+        std::ifstream file(path.second, std::ios::in | std::ios::binary);
         std::ostringstream content;
         content << file.rdbuf();
         return content.str();
@@ -200,44 +197,53 @@ std::string QuestStorage::getQuest(const QuestSecurityToken& token) {
 }
 
 std::string QuestStorage::addRun(const QuestSecurityToken& token) {
-	using namespace boost::posix_time;
 	assert(db != nullptr);
     int err = sqlite3_exec(db, "BEGIN", nullptr, nullptr, nullptr);
     if(err) throwDatabaseExcept("could not begin transaction");
 
+    std::pair<std::string,std::string> questPath;
+        
     try {
-        getQuestFilePath(token, true); 
+        questPath = getQuestPath(token); 
     } catch(const MLMCExcept& ex) {
 		sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
-        throw MLMCExcept("bad write key");
+        throw MLMCExcept("bad read or write key");
     }
 
     bindString(addRunStmt, 1, token.getReadKey());
 
     err = sqlite3_step(addRunStmt);
+    cleanupStmt(addRunStmt);
+
     if(err != SQLITE_DONE) {
-        sqlite3_reset(addRunStmt);
 		sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         throw MLMCExcept("Could not add the quest run to the database.");
     }
 
+    try {
+        const std::string runID = "1";
+        std::ostringstream snapshotPathStream;
+        snapshotPathStream << questPath.first << "/runs/" << runID << "/src";
+        bfs::path snapshotPath(snapshotPathStream.str());
+        bfs::create_directories(snapshotPath);
+
+        //copy each file from quest_dir/src to snapshot_dir/src
+        for(bfs::directory_iterator end, dir(questPath.first + "/src"); dir != end; ++dir) {
+            bfs::copy(dir->path(), snapshotPath / dir->path().filename());
+        }
+    } catch(const std::exception& ex) {
+        sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr); 
+        throw MLMCExcept(ex.what());
+    }
+
     err = sqlite3_exec(db, "COMMIT", nullptr, nullptr, nullptr);
     if(err) throw MLMCExcept("could not end transaction");
-
-    //TODO snapshot the quest source
-
-    err = sqlite3_reset(addRunStmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not reset the SQL statement.");
-
-    err = sqlite3_clear_bindings(addRunStmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not clear the SQL statement bindings.");
-
     return "myrunid";
 }
 
-std::string QuestStorage::getQuestFilePath(const QuestSecurityToken& token, const bool writePermission) {
+std::pair<std::string, std::string> QuestStorage::getQuestPath(const QuestSecurityToken& token, const bool writePerm) {
     sqlite3_stmt* stmt = nullptr;
-    if(writePermission) {
+    if(writePerm) {
         stmt = getQuestWriteStmt; 
         bindString(stmt, 2, token.getWriteKey());
     } else {
@@ -247,24 +253,19 @@ std::string QuestStorage::getQuestFilePath(const QuestSecurityToken& token, cons
 
     int err = sqlite3_step(stmt);
     assert(sqlite3_column_count(stmt) == 0 || sqlite3_column_count(stmt) == 2);
+
     if(err != SQLITE_ROW) {
-        sqlite3_reset(stmt);
-        sqlite3_clear_bindings(stmt);
+        cleanupStmt(stmt);
         throw MLMCExcept("Could not find the quest.");
     }
 
     const std::string dir((char*)sqlite3_column_text(stmt, 0));
     const std::string questName((char*)sqlite3_column_text(stmt, 1));
+    cleanupStmt(stmt);
 
-    err = sqlite3_reset(stmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not reset the SQL statement.");
-
-    err = sqlite3_clear_bindings(stmt);
-    if(err != SQLITE_OK) throwDatabaseExcept("Could not clear the SQL statement bindings.");
-
-    std::ostringstream path;
-    path << dir << "/" << questName << ".txt";
-    return path.str();
+    std::ostringstream filePath;
+    filePath << dir << "/src/" << questName << ".txt";
+    return std::make_pair(dir, filePath.str());
 }
 
 void QuestStorage::bindString(sqlite3_stmt* stmt, int position, const std::string& str) {
@@ -275,6 +276,14 @@ void QuestStorage::bindString(sqlite3_stmt* stmt, int position, const std::strin
 void QuestStorage::bindNull(sqlite3_stmt* stmt, int position) {
 	int err = sqlite3_bind_null(stmt, position);
 	if(err != SQLITE_OK) throwDatabaseExcept("Error while binding SQL parameter.");
+}
+
+void QuestStorage::cleanupStmt(sqlite3_stmt* stmt) {
+    int err = sqlite3_reset(stmt);
+    if(err != SQLITE_OK) throwDatabaseExcept("Could not reset the SQL statement.");
+
+    err = sqlite3_clear_bindings(stmt);
+    if(err != SQLITE_OK) throwDatabaseExcept("Could not clear the SQL statement bindings.");
 }
 
 void QuestStorage::throwDatabaseExcept(const std::string& description) const {
