@@ -97,6 +97,9 @@ namespace Evolvix
     typedef Item_ID Action_ID;                               ///< ID for Action items
     const   std::size_t Action_ID_Max_Size = SIZE_MAX;      ///< Maximum possible size for Action_ID
 
+    typedef Item_ID Event_ID;                               ///< ID for Event items
+    const   std::size_t Event_ID_Max_Size = SIZE_MAX;       ///< Maximum possible size for Event_ID
+
     typedef Item_ID Part_ID;                                 ///< ID for Part items
     const   std::size_t Part_ID_Max_Size = SIZE_MAX;        ///< Maximum possible size for Part_ID
 

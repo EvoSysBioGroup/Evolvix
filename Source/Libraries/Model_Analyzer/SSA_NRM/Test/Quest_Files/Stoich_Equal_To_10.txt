@@ -1,0 +1,55 @@
+Evolvix Quest Lynx_and_Hares  {  Question :   "Can we see simple predator prey cycles?" }
+
+
+Initial Amount of Lynx = 8500
+Initial Amount of Hares = 26800
+
+        
+Simulate stochastically until 300
+
+ 
+Action    Hares_Breeding        {Does { Transform { 
+ 
+   1.0  Hares    ----[ Rate =  0.002  ]-> 2.0  Hares
+
+}}}
+ 
+Action    Lynx_Breeding        {Does { Transform { 
+ 
+   10.0  Lynx   + 1.0   Hares  ----[ Rate = 0.000045  ]-> 2.0  Lynx
+
+}}}
+ 
+ 
+Action    Hares_Killed        {Does {Transform { 
+ 
+   1.0   Hares + 1 Lynx  ----[   Rate = 0.000225  ]-> 1.0  Lynx
+
+}}}
+
+Action    Lynx_Dying        {Does {Transform { 
+ 
+   1.0   Lynx  ----[ Rate = 0.225  ]-> 0.0  Lynx
+
+}}}
+ 
+ 
+TimeSeries MyTS { Does {
+        Record Separately the Amount of Part        Lynx 
+        From                    0    ["days"] 
+        Until                   300  ["days"] 
+        
+      Report one value every    1         ["days"] 
+
+} }
+ 
+TimeSeries MyTS { Does {
+        Record Separately the Amount of Part        Hares 
+        From                    0    ["days"] 
+        Until                   300  ["days"] 
+
+      Report one value every    1         ["days"] 
+
+} }
+
+        

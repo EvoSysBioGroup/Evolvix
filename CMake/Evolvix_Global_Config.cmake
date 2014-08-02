@@ -136,6 +136,7 @@ set(EVOLVIX_BUILD_LOGGER_DIR    ${EVOLVIX_BUILD_DIR}/Logger                     
 
 #Model analyzers
 set(EVOLVIX_BUILD_SSA_SDM_DIR   ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM               CACHE INTERNAL "")
+set(EVOLVIX_BUILD_SSA_NRM_DIR   ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM               CACHE INTERNAL "")
 set(EVOLVIX_BUILD_CFD_DIR       ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD                   CACHE INTERNAL "")
 set(EVOLVIX_BUILD_DAE_IDAS_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense        CACHE INTERNAL "")
 set(EVOLVIX_BUILD_TSM_DIR       ${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager     CACHE INTERNAL "")

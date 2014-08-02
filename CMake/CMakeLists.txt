@@ -125,6 +125,9 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
         
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_NRM/Test"
+        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM/Test")
+        
 #    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
 #        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
         

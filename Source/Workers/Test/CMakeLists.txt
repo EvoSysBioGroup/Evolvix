@@ -150,6 +150,36 @@ add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
 
 #######################
 ##
+#  SSA_NRM
+##
+
+project(Worker_SSA_NRM_Tests) 
+
+add_executable(Worker_SSA_NRM_Tests
+	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM_Tests.cpp"
+)
+
+add_dependencies(Worker_SSA_NRM_Tests
+	Worker_Lib
+	Worker_Tests
+	SSA_NRM_Lib
+	gmock
+	gtest
+	boost
+)
+
+target_link_libraries(Worker_SSA_NRM_Tests
+	${Common_Worker_Test_Libs}
+	SSA_NRM_Lib
+)
+
+add_test(Worker_SSA_SDM_Tests Worker_SSA_NRM_Tests
+    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
+)
+
+
+#######################
+##
 #  CFD
 ##
 
