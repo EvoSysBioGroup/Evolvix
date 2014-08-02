@@ -1,0 +1,6 @@
+platform.hpp
+builds/msvc/Backup/*
+builds/msvc/*.htm
+builds/msvc/*/*.filters
+builds/msvc/*.sdf
+!.gitignore

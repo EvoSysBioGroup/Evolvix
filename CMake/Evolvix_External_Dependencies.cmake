@@ -74,10 +74,16 @@ set(EVOLVIX_BUILD_BOOST_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR})
 # muparser 
 set(EVOLVIX_SOURCE_MUPARSER_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3)
 set(EVOLVIX_SOURCE_MUPARSER_MSVC_DIR    ${EVOLVIX_SOURCE_MUPARSER_DIR}/build/msvc2010)
-set(EVOLVIX_BUILD_MUPARSER_SCRIPT       ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
 set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/muparser)
 set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_muParser.cmake.in)
 set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
+
+# ZeroMQ
+set(EVOLVIX_SOURCE_ZEROMQ_DIR         ${EVOLVIX_SOURCE_PACKAGES_DIR}/zeromq/4.0.4)
+set(EVOLVIX_SOURCE_ZEROMQ_MSVC_DIR    ${EVOLVIX_SOURCE_ZEROMQ_DIR}/builds/msvc)
+set(EVOLVIX_BUILD_ZEROMQ_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zeromq)
+set(Evolvix_Build_zeromq_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_zeromq.cmake.in)
+set(Evolvix_Build_zeromq_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_zeromq.cmake)
 
 # Protocol Buffers
 set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
@@ -112,6 +118,7 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_gmock()
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
+    Set_Up_External_Project_zeromq()
     Set_Up_External_Project_IDAS()
 endfunction()
 
@@ -303,6 +310,33 @@ function(Set_Up_External_Project_muparser)
     
     add_custom_target(muparser
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_muParser_Out_Script}"
+    )
+endfunction()
+
+
+
+# Built using a script
+function(Set_Up_External_Project_zeromq)
+    if(TARGET zeromq)
+        return()
+    endif()  
+   
+    set(ZEROMQ_D_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}zmq${CMAKE_STATIC_LIBRARY_SUFFIX})
+    set(ZEROMQ_LIB_NAME   ${CMAKE_STATIC_LIBRARY_PREFIX}zmq${CMAKE_STATIC_LIBRARY_SUFFIX})
+
+    if("${EVOLVIX_COMPILER}" STREQUAL "msvc")
+		set(ZEROMQ_D_LIB_NAME lib${ZEROMQ_D_LIB_NAME})
+		set(ZEROMQ_LIB_NAME   lib${ZEROMQ_LIB_NAME})
+	endif()
+
+    configure_file(
+        ${Evolvix_Build_zeromq_In_Script}
+        ${Evolvix_Build_zeromq_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(zeromq
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_zeromq_Out_Script}"
     )
 endfunction()
 

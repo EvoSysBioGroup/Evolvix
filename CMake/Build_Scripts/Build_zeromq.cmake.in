@@ -1,0 +1,116 @@
+#
+#  @file  Build_zeromq.cmake.in
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 2/18/14  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#/////////////////////////////////////////////////////////////////////////////
+
+
+include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+
+set(My_Include_Dir "@EVOLVIX_BUILD_DEPS_DIR@/include/zeromq")
+
+set(zeromq_Successful_Install_Flag "${My_Include_Dir}/zmq.h")
+
+if(NOT "${CFG_INTDIR}" STREQUAL Debug AND "${BUILD_TYPE}" STREQUAL ".")
+    set(BUILD_TYPE "${CFG_INTDIR}")
+endif()
+
+if("${BUILD_TYPE}" STREQUAL Debug)
+    set(ZEROMQ_LIB_NAME   @ZEROMQ_D_LIB_NAME@)
+    set(zeromq_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
+    set(Enable_Debug yes)
+elseif("${BUILD_TYPE}" STREQUAL Release)
+    set(ZEROMQ_LIB_NAME   @ZEROMQ_D_LIB_NAME@)
+    set(zeromq_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
+    set(Enable_Debug no)
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_zeromq.cmake.in")
+endif()
+
+Find_Files(ZEROMQ_LIB_NAME ${zeromq_Lib_Path} zeromq_Libs_Found)
+
+if(NOT ${zeromq_Libs_Found} STREQUAL "TRUE")
+
+    # Make the destination directories
+    execute_process(
+	    COMMAND ${CMAKE_COMMAND} -E make_directory @EVOLVIX_BUILD_DEPS_DIR@/include
+	    COMMAND ${CMAKE_COMMAND} -E make_directory ${zeromq_Lib_Path}
+    )	
+
+    if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
+    
+        execute_process(
+            WORKING_DIRECTORY "@EVOLVIX_SOURCE_ZEROMQ_MSVC_DIR@"
+            COMMAND msbuild msvc.sln /p:Configuration=${CFG_INTDIR} /m /p:Platform=x64 /target:libzmq
+        )
+
+	    # Copy the libs into the dependencies lib dir
+	    execute_process(
+	        COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_ZEROMQ_MSVC_DIR@/x64/${CFG_INTDIR}/${ZEROMQ_LIB_NAME}" "${zeromq_Lib_Path}/"
+	    )
+
+    else()
+        set(zeromq_Config_Cmd "@EVOLVIX_SOURCE_ZEROMQ_DIR@/configure" "--prefix=@EVOLVIX_BUILD_DEPS_DIR@" "--libdir=${zeromq_Lib_Path}" "--includedir=${My_Include_Dir}" --enable-debug=${Enable_Debug} --enable-static)
+
+        if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
+    	    set(zeromq_Config_Cmd ${zeromq_Config_Cmd} CXX=g++ "CXXFLAGS=-std=c++11")
+        elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+            set(zeromq_Config_Cmd ${zeromq_Config_Cmd} CXX=clang++ "CXXFLAGS=-std=c++11 -stdlib=libc++")
+        else()
+            message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Build_Scripts/Build_zeromq.cmake.in script so that ZeroMQ builds correctly using your build tool of choice.")
+        endif()
+	        
+	    execute_process(
+		    COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_ZEROMQ_DIR@"
+	    )
+			
+	    execute_process(
+		    WORKING_DIRECTORY  "@EVOLVIX_BUILD_ZEROMQ_DIR@"
+		    COMMAND ${zeromq_Config_Cmd}
+	    )
+			
+	    execute_process(
+		    WORKING_DIRECTORY  "@EVOLVIX_BUILD_ZEROMQ_DIR@"
+            COMMAND make -j install
+	    )
+			
+    endif()
+endif()
+
+if(NOT EXISTS "${zeromq_Successful_Install_Flag}")
+	execute_process(
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "@EVOLVIX_SOURCE_ZEROMQ_DIR@/include" "${My_Include_Dir}"
+	)
+endif()
+
+
+
