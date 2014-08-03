@@ -85,38 +85,31 @@ void EMA::SSA_NRM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Int
 
 void EMA::SSA_NRM::Initialize_Parts(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
     
-    // Prime the vector with a blank part. Element 0 is reserved.
-    parts.push_back(NRM::Part(0));
-
     for (Part_ID part_id = 0; part_id < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++part_id) {
         if (Interface_rpar.Get_EIR__Part__Exists(part_id)) {
+            part_indices[part_id] = parts.size();
             parts.push_back(NRM::Part(part_id));
+
+            parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(part_id));
+            parts.back().Update_Previous_Amount();
         }
-        
-        //check that the part amount exists in the internal representation
-        parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(part_id));
-        parts.back().Update_Previous_Amount();
-        part_indices[part_id] = parts.size() - 1;
     }
 
-    if(parts.size() < 2) {
+    if(parts.size() < 1) {
         throw Worker_Exception("Zero parts in the Evolvix internal representation during NRM initialization.");
     }
 }
 
 void EMA::SSA_NRM::Initialize_Actions(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
     
-    // Prime the vector with a blank action. Element 0 is reserved.
-    actions.push_back(Action(0));
-
     for (Action_ID action_id = 0; action_id < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++action_id) {
         if (Interface_rpar.Get_EIR__Action__Exists(action_id)) {
+            action_indices[action_id] = actions.size();
             actions.push_back(Action(action_id));
-            action_indices[action_id] = actions.size() - 1;
         }
     }
     
-    if(actions.size() < 2) {
+    if(actions.size() < 1) {
         throw Worker_Exception("Zero actions in the Evolvix internal representation during NRM initialization.");
     }
     
@@ -128,11 +121,13 @@ void EMA::SSA_NRM::Initialize_Affected_Parts(const Evolvix::Internal_Rep::Interf
     
     affected_parts.resize(actions.size());
 
-    for (std::size_t action_index = 1; action_index < actions.size(); action_index++) {
-        for (const auto affected_part_id : Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(actions[action_index].ID())) {
-            double Net_Change = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(actions[action_index].ID(), affected_part_id);
+    for (const auto action : actions) {
+        for (const auto affected_part_id : Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(action.ID())) {
+            double Net_Change = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(action.ID(), affected_part_id);
             if (Net_Change != 0.0){
-                affected_parts[action_index].insert(std::pair<std::size_t, double>(part_indices[affected_part_id], Net_Change));
+                NRM::Part* Affected_Part_ptr = &parts[part_indices[affected_part_id]];
+                affected_parts[action_indices[action.ID()]].insert(std::pair<std::size_t, double>(part_indices[affected_part_id], Net_Change));
+                actions[action_indices[action.ID()]].Add_Affected_Part(std::pair<NRM::Part*, double>(&parts[part_indices[affected_part_id]], Net_Change));
             }
         }
     }
@@ -142,14 +137,17 @@ void EMA::SSA_NRM::Initialize_Affected_Actions(const Evolvix::Internal_Rep::Inte
 
     affected_actions.resize(actions.size());
     
-    // This is confusing... It finds all the actions that are affected by every other action by comparing affected_parts and parts_consumed
+    // This is confusing... It finds all the actions that are affected by every other action by comparing affected_parts from the first action with parts_consumed of the second action
 
-    for (std::size_t action_index_1st = 1; action_index_1st < actions.size(); action_index_1st++) {
-        for (const auto affected_part : affected_parts[action_index_1st]) {
-            for (std::size_t action_index_2nd = 1; action_index_2nd < actions.size(); action_index_2nd++) {
-                for (const auto part_consumed_id : Interface_rpar.Get_EIR__Action__Parts_Consumed(actions[action_index_2nd].ID())) {
-                    if (part_indices[part_consumed_id] == affected_part.first) {
-                        affected_actions[action_index_1st].insert(action_index_2nd);
+    for (const auto action_1st : actions) {
+        for (const auto affected_part : affected_parts[action_indices[action_1st.ID()]]) {
+            for (const auto action_2nd : actions) {
+
+                std::vector<Evolvix::Part_ID> parts_consumed = Interface_rpar.Get_EIR__Action__Parts_Consumed(action_2nd.ID());
+                
+                for (const auto part_consumed_id : parts_consumed) {
+                    if (part_consumed_id == parts[affected_part.first].ID()) {
+                        affected_actions[action_indices[action_1st.ID()]].insert(action_indices[action_2nd.ID()]);
                     }
                 }
             }
@@ -161,20 +159,20 @@ void EMA::SSA_NRM::Initialize_Propensities(const Evolvix::Internal_Rep::Interfac
     //the index of the Memo_ID strings corresponds to a Part_ID
     const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
     
-    for (std::size_t action_index = 1; action_index < actions.size(); action_index++) {
+    for (const auto action : actions) {
         //create the Propensity Function and set its expression
-        std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(actions[action_index].ID());
-        actions[action_index].Set_Propensity_Function(Propensity_Expression, parts, Memo_IDs);
+        std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(action.ID());
+        actions[action_indices[action.ID()]].Set_Propensity_Function(Propensity_Expression, parts, Memo_IDs);
     }
 }
 
 void EMA::SSA_NRM::Initialize_Calendar(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
 
-    for (std::size_t action_index = 1; action_index < actions.size(); action_index++) {
-        if (actions[action_index].Propensity() > 0)
+    for (const auto action : actions) {
+        if (action.Propensity() > 0)
         {
-            double action_time = Draw_Exp_Dist_Event_Time(actions[action_index].Propensity());
-            event_schedule.Add_Event(action_index, action_time);
+            double action_time = Draw_Exp_Dist_Event_Time(action.Propensity());
+            event_schedule.Add_Event(action_indices[action.ID()], action_time);
         }
     }
 }
@@ -197,7 +195,7 @@ void EMA::SSA_NRM::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
         return;
     }
 
-    while (event_schedule.Next_Event()) {
+    while (event_schedule.Next_Event() != (std::size_t)-1) {
 
         Step_Forward();
 

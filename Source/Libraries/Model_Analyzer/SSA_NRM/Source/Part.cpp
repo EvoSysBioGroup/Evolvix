@@ -51,7 +51,7 @@ NRM::Part::Part() {
 NRM::Part::Part(const E::Part_ID ID_vpar) {
     Amount = 0;
     Previous_Amount = 0;
-    ID = ID_vpar;
+    id = ID_vpar;
 }
 
 NRM::Part::~Part() {}
@@ -76,6 +76,6 @@ double NRM::Part::Get_Previous_Amount() const {
     return Previous_Amount;
 }
 
-Evolvix::Part_ID NRM::Part::Get_ID() const {
-    return ID;
+Evolvix::Part_ID NRM::Part::ID() const {
+    return id;
 }

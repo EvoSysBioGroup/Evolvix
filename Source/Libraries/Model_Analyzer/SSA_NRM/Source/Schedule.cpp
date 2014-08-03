@@ -44,34 +44,20 @@
 namespace NRM = ::Evolvix::Model_Analyzer::NRM;
 namespace E   = ::Evolvix;
 
-struct Event {
-    std::size_t     index = 0;
+NRM::Schedule::Schedule()
+: NULL_EVENT((std::size_t)-1)
+{
 
-    std::size_t     next_event = 0;
-    std::size_t     previous_event = 0;
-
-    double          time = -1.0;
-};
-
-std::vector<Event> events;
-
-std::size_t         first_event;
-std::size_t         last_event;
-
-
-NRM::Schedule::Schedule(){
-
-    first_event = 0;
-    last_event = 0;
+    first_event = NULL_EVENT;
+    last_event = NULL_EVENT;
 
     resize_Event_List(40);
 }
 
-NRM::Schedule::Schedule(const Evolvix::Event_ID event_id, const double time) {
+NRM::Schedule::Schedule(const Evolvix::Event_ID event_id, const double time)
+: NULL_EVENT((std::size_t) - 1)
+{
 
-    if (event_id == 0) {
-        throw E::Worker_Exception("An attempt to add an event with event_id 0 in Schedule class was made. ID 0 is reserved.");
-    }
     if (time < 0) {
         throw E::Worker_Exception("An attempt to add an event with a negative time was made in the Schedule class. Negative times are not supported.");
     }
@@ -81,25 +67,24 @@ NRM::Schedule::Schedule(const Evolvix::Event_ID event_id, const double time) {
     Add_Event(event_id, time);
 }
 
-NRM::Schedule::Schedule(const std::size_t number_of_events) {
+NRM::Schedule::Schedule(const std::size_t number_of_events)
+: NULL_EVENT((std::size_t) - 1)
+{
 
     resize_Event_List(number_of_events);
 
-    first_event = 0;
-    last_event = 0;
+    first_event = NULL_EVENT;
+    last_event = NULL_EVENT;
 }
 
 NRM::Schedule::~Schedule() {}
 
 void NRM::Schedule::Add_Event(const Evolvix::Event_ID event_id, const double time) {
 
-    if (event_id > events.size()) resize_Event_List(events.size() + 10 * (event_id - events.size()));
+    if (event_id + 1 > events.size()) resize_Event_List(events.size() + 10 * (event_id + 1 - events.size()));
 
     if (events[event_id].index == event_id) {
         throw E::Worker_Exception("An attempt to add an event with an event ID that already exists in the schedule class.");
-    }
-    if (event_id == 0) {
-        throw E::Worker_Exception("An attempt to add an event with event_id 0 in Schedule class was made. ID 0 is reserved.");
     }
     if (time < 0) {
         throw E::Worker_Exception("An attempt to add an event with a negative time was made in the Schedule class. Negative times are not supported.");
@@ -110,7 +95,7 @@ void NRM::Schedule::Add_Event(const Evolvix::Event_ID event_id, const double tim
     // Now figure out where it goes
 
     // If this is the first event in the schedule
-    if (first_event == 0) {
+    if (first_event == NULL_EVENT) {
         events[event_id].time = time;
         first_event = event_id;
         last_event = event_id;
@@ -131,9 +116,6 @@ void NRM::Schedule::Update_Event(const Evolvix::Event_ID event_id, const double 
 
     if (event_id >= events.size()) {
         throw E::Worker_Exception("An attempt to update an event that doesn't yet exist in the schedule class.");
-    }
-    if (event_id == 0) {
-        throw E::Worker_Exception("An attempt to update event_id 0 in Schedule class was made. ID 0 is reserved.");
     }
     if (events[event_id].index != event_id) {
         throw E::Worker_Exception("An attempt to update an event that doesn't yet exist in the schedule class.");
@@ -160,7 +142,7 @@ void NRM::Schedule::Update_Event(const Evolvix::Event_ID event_id, const double 
 
             // loop down through the list until the time if greater than the current list index event
             do {
-                if (events[current_event].previous_event == 0) {
+                if (events[current_event].previous_event == NULL_EVENT) {
                     its_the_new_first_event = true;
                     break;
                 }
@@ -189,7 +171,7 @@ void NRM::Schedule::Update_Event(const Evolvix::Event_ID event_id, const double 
             // At this point, the event will be moving up in the list
             bool its_the_new_last_event = false;
             do  {
-                if (events[current_event].next_event == 0) {
+                if (events[current_event].next_event == NULL_EVENT) {
                     its_the_new_last_event = true;
                     break;
                 }
@@ -219,7 +201,7 @@ void NRM::Schedule::Adjust_All_Events(const double time_shift) {
 
     std::size_t current_event = first_event;
 
-    while (current_event) {
+    while (current_event != NULL_EVENT) {
         events[current_event].time += time_shift;
         current_event = events[current_event].next_event;
     }
@@ -230,9 +212,6 @@ void NRM::Schedule::Cancel_Event(const Evolvix::Event_ID event_to_cancel) {
     if (event_to_cancel >= events.size()) {
         throw E::Worker_Exception("An attempt to cancel an event that doesn't yet exist was made in the schedule class.");
     }
-    if (event_to_cancel == 0) {
-        throw E::Worker_Exception("An attempt to cancel event_id 0 in Schedule class was made. ID 0 is reserved.");
-    }
     if (events[event_to_cancel].index != event_to_cancel) {
         throw E::Worker_Exception("An attempt to cancel an event that doesn't yet exist in the schedule class.");
     }
@@ -242,9 +221,9 @@ void NRM::Schedule::Cancel_Event(const Evolvix::Event_ID event_to_cancel) {
 
     // And reset the Event struct
     events[event_to_cancel].time = -1.0;
-    events[event_to_cancel].index = 0;
-    events[event_to_cancel].next_event = 0;
-    events[event_to_cancel].previous_event = 0;
+    events[event_to_cancel].index = NULL_EVENT;
+    events[event_to_cancel].next_event = NULL_EVENT;
+    events[event_to_cancel].previous_event = NULL_EVENT;
 }
 
 void NRM::Schedule::Wipe() {
@@ -252,21 +231,19 @@ void NRM::Schedule::Wipe() {
     std::size_t current_event = first_event;
     std::size_t next_event;
 
-    while (current_event) {
+    while (current_event != NULL_EVENT) {
         next_event = events[current_event].next_event;
-        events[current_event].index = 0;
+        events[current_event].index = NULL_EVENT;
         events[current_event].time = -1.0;
-        events[current_event].next_event = 0;
-        events[current_event].previous_event = 0;
+        events[current_event].next_event = NULL_EVENT;
+        events[current_event].previous_event = NULL_EVENT;
         current_event = next_event;
     }
+    first_event = NULL_EVENT;
+    last_event = NULL_EVENT;
 }
 
 bool NRM::Schedule::Scheduled_Event(const Evolvix::Event_ID event_id) {
-
-    if (event_id == 0) {
-        throw E::Worker_Exception("A query about event_id 0 in Schedule class was made. ID 0 is reserved.");
-    }
 
     if (event_id >= events.size()) {
         return false;
@@ -287,9 +264,6 @@ double NRM::Schedule::Event_Time(Evolvix::Event_ID event_id) const {
     if (event_id >= events.size()) {
         throw E::Worker_Exception("An attempt to query an event that doesn't yet exist was made in the schedule class.");
     }
-    if (event_id == 0) {
-        throw E::Worker_Exception("An attempt to query event_id 0 in Schedule class was made. ID 0 is reserved.");
-    }
     if (events[event_id].index != event_id) {
         throw E::Worker_Exception("An attempt to query an event that doesn't yet exist in the schedule class.");
     }
@@ -307,23 +281,20 @@ void NRM::Schedule::extract_Event_From_List(const E::Event_ID event_to_extract) 
     if (event_to_extract >= events.size()) {
         throw E::Worker_Exception("An attempt to extract an event that doesn't yet exist was made in the schedule class.");
     }
-    if (event_to_extract == 0) {
-        throw E::Worker_Exception("An attempt to extract event_id 0 in Schedule class was made. ID 0 is reserved.");
-    }
     if (events[event_to_extract].index != event_to_extract) {
         throw E::Worker_Exception("An attempt to extract an event that doesn't yet exist in the schedule class.");
     }
 
     if (first_event == last_event) {
-        first_event = last_event = 0;
+        first_event = last_event = NULL_EVENT;
     }
     else if (event_to_extract == first_event) {
         first_event = events[event_to_extract].next_event;
-        events[first_event].previous_event = 0;
+        events[first_event].previous_event = NULL_EVENT;
     }
     else if (event_to_extract == last_event) {
         last_event = events[event_to_extract].previous_event;
-        events[last_event].next_event = 0;
+        events[last_event].next_event = NULL_EVENT;
     }
     else {
         // It's not the forst or last event, so extract it from between events
@@ -337,9 +308,6 @@ void NRM::Schedule::insert_After_Event(const E::Event_ID event_to_insert, const 
     if (event_to_insert >= events.size() || after_this_event >= events.size()) {
         throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist was made in the schedule class.");
     }
-    if (event_to_insert == 0 || after_this_event == 0) {
-        throw E::Worker_Exception("An attempt to insert event_id 0 in Schedule class was made. ID 0 is reserved.");
-    }
     if (events[event_to_insert].index != event_to_insert || events[after_this_event].index != after_this_event) {
         throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist in the schedule class.");
     }
@@ -347,7 +315,7 @@ void NRM::Schedule::insert_After_Event(const E::Event_ID event_to_insert, const 
     if (after_this_event == last_event) {
         events[after_this_event].next_event = event_to_insert;
         events[event_to_insert].previous_event = after_this_event;
-        events[event_to_insert].next_event = 0;
+        events[event_to_insert].next_event = NULL_EVENT;
         last_event = event_to_insert;
     }
     else {
@@ -363,9 +331,6 @@ void NRM::Schedule::insert_Before_Event(const E::Event_ID event_to_insert, const
     if (event_to_insert >= events.size() || before_this_event >= events.size()) {
         throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist was made in the schedule class.");
     }
-    if (event_to_insert == 0 || before_this_event == 0) {
-        throw E::Worker_Exception("An attempt to insert event_id 0 in Schedule class was made. ID 0 is reserved.");
-    }
     if (events[event_to_insert].index != event_to_insert || events[before_this_event].index != before_this_event) {
         throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist in the schedule class.");
     }
@@ -373,7 +338,7 @@ void NRM::Schedule::insert_Before_Event(const E::Event_ID event_to_insert, const
     if (before_this_event == first_event) {
         events[before_this_event].previous_event = event_to_insert;
         events[event_to_insert].next_event = before_this_event;
-        events[event_to_insert].previous_event = 0;
+        events[event_to_insert].previous_event = NULL_EVENT;
         first_event = event_to_insert;
     }
     else {
