@@ -68,6 +68,8 @@ EDDDb29-Write-Wikis
 EDDDb30-Write-Issues
 EDDDb30-Naming-Rules-All                  // points to all active Naming-Rules + General Rules 
 EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled vocabulary... to keep things consistent
+    EDDDb33_DateFormat_YYYY-MM-DD
+    EDDDb34_TimeStamp_Date_HHh-MMm-SS.SSs
 
 
 

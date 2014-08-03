@@ -1,6 +1,6 @@
-================================================================================
+################################################################################
 Evolvix Preface: Design Scope and DesignDocs Numbering Scheme
-================================================================================
+################################################################################
 
 Laurence Loewe
 
@@ -21,7 +21,8 @@ Comments        :
 
 ChangeLog:
 
-Created  by Laurence Loewe  on 2014-07-26 version v0r2c1 "Merged earlier drafts that were less concise and useful."
+Modified  by Laurence Loewe  on 2014-08-02 version v0r2c1 "Moved the naming scheme and modified standard approach."
+Created   by Laurence Loewe  on 2014-07-26 version v0r2c1 "Merged earlier drafts that were less concise and useful."
 
 TODO: review by Seth and then Group
 
@@ -30,7 +31,7 @@ TODO: review by Seth and then Group
 
 
 Evolvix Repository DesignDocs Journal Preface: Why?
-================================================================================
+################################################################################
 
 Welcome to the Evolvix Repository and to the part of it that documents
 the various design Ideas and Decisions that make Evolvix what it is.
@@ -64,7 +65,7 @@ the /Documentation/_Start_Here/ or to the /Documentation/Manual_Beginner/.
 
 
 Evolvix Design Scope and Package Scope
-================================================================================
+################################################################################
 
 The scope of the Evolvix DesignDocs is to document every aspect of the design
 of the Evolvix modeling and programming language and of the Evolvix system that
@@ -153,52 +154,124 @@ minimize confusion. The outcomes are not prescribed and can vary from:
 
 
 Evolvix DesignDocs Numbering Scheme
-================================================================================
+################################################################################
 
-To provide a name to a new DesignDoc, we use:
+To provide a name to a new DesignDoc, we use a scheme that has
+running (pure) numbers at its core and is augmented by an optional
+(but stable combination of keywords from the EDD).
+Example:
 
     EDDDa1-Preface-DesignScope-DocsNumbering
 
-Where EDDDa1 is a pure name with the prefix
+Where EDDDa1 is a pure name using EDDDa3-Sortable-Counting 
+(running number given by the central authority) and the prefix
+is EDDD for Evolvix_Design_Docs_Decision and EDDI for ... _Idea.
 
-    EDDD for EvolvixDesignDocumentofDecision 
-    EDDI for EvolvixDesignDocumentofIdea 
-    a1   is the pure name (running number given by central authority)
-
-using
-
-    EDDDa3-Sortable-Counting
-    
-and
-
-    EDDDa2-Semantic-Versioning
-    (within the document iself, in its Commit Message) and in all explicit
-    extracts of versions. 
+Choose a few well placed Naming Keywords to indicate the main content of a 
+Prefix (and do so also in the Folder containing the main file for 
+easier navigation). See  EDDDb31_ for more on how to choose Keywords 
+(including recommended abbreviations to keep names short and consistent). 
+ 
+Use EDDDa2-Semantic-Versioning within the document iself, in its Commit Message
+and in all explicit extracts of particular versions.
 
 
+Evolvix Documentation, DesignDocs and Packages
+################################################################################
 
-The following (oder) decision :
-Decision (2014-06-23) - Decision documents ID are pure names starting with EDD- and an increasing 4 digit integer, for example EDD-0001. These are immutable.  Once allocated, the ID can not be modified or deleted. The document must contain a status to indicate the current state of the decision document (status: draft, proposed, accepted, obsolete, superseded).
 
-is superseded by (2014-07-26):
+Here is the short version:
+1.      You can contribute to, point to or copy the Evolvix Documentation and 
+        DecisionDocs as they are without modifications OR 
+2.      you can develop your own completely independent System for your package. 
+3.      Just don't copy the Evolvix Documentation and change it then (as this
+        is likely to create confusion on the web). 
+      
+Now the more nuanced and longer version.
+Packages in the Evolvix System have various options:
 
-EDDDa1-Decision2_HowToName_DesignDocs:
-
-    #. Use pure names with Sortable-Counting
-    #. Choose the right prefix
-       -  for the right category (Decision/Idea)
-       -  for the right project (E for Evolvix vs XY for YourProject)
-    #. Choose a few well placed keywords to indicate the main content of a 
-       Prefix (and do so also in the Folder containing the main file for 
-       easier navigation. 
-    #. Use Semantic Versioning, whenever anything needs to change.
-    #. Use Naming Keywords as defined in EDDDb31_    
-       (Eg. instead of the longer "Overview" use "All" in EDD filenames.) 
-    
+   #. They can use the Evolvix Documentation Infrastructure in the 
+      Evolvix Repository and store nothing in Package Repository.
+   #. They can develop their own independent DesignDocs that are 
+      incompatible with any Evolvix Documentation system available.
+      
+   #. They can adopt or even copy all relevant parts of the 
+      Evolvix Documentation System, but only under the following conditions:
+      
+      #. They must follow (and enforce by code / documentation review)
+         all relevant formats defined in the EDDDs to ensure
+         fully automated interoperability when all Evolvix Documentation 
+         parts are linked together. 
+         TODO: generate a concise list describing formatting for 
+         Package Documentation.
+         If Package Documentation does not pass the corresponding tests
+         (that will eventually all be automated), then the corresponding
+         Package version will not pass code review for inclusion into Evolvix. 
+         
+       #. Consider this clause as an option: 
+          Any Package anywhere on the Web with or without connection to Evolvix
+          can copy from Evolvix Documentation (and maybe even modify it
+          maybe all that is too permissive; see what RFCs do to protect
+          the integrity of their texts in the age of Google.)
+          Certain Decision: Make sure the next clause works:
+          BUT ONLY if it is made very clear that this Package is NOT Evolvix
+          or some modified version of it and that any copied / adapted 
+          Documentation is NOT from Evolvix. This has to be distinct enough,
+          so unsuspecting users and search engines are not in danger to 
+          confuse any document versions from the two projects. Specifically:
+          
+          #. Packages are not allowed to use the names EDDD or EDDI, 
+             EvxSt, Evolvix, Evolvix Standard, Evolution@home (or similar)
+             or any other related names of Evolvix or Evolution@home
+             that could create confusion if used in a misleading way by
+             third parties pointing to Documentation that breaks
+             the Semantic Versioning Scheme used in Evolvix and 
+             Evolution@home. The names above and their use in the naming
+             schemes that build the backbone of the Evolvix Documentation
+             System are copyrighted by Laurence Loewe and cannot be used
+             in that way. Evolvix and Evolution@home are Registered Trademarks
+             by Laurence Loewe and there will be no consent given to use
+             these Trademarks in copies of texts from the Evolvix Documentation 
+             System that are in danger to be confused with past, current or 
+             future Semantic Versions of texts from this system
+             (i.e. using the same set of prefixes and pure names with 
+             similar keywords and content is not OK, as this will create confusion.
+             
+           #. Packages are obviously not forbidden to have "DecisionDocs" or to
+              use semantic versioning as defined in EDDDa2_. 
+              To make the distinction clear, they MUST replace at least the 
+              
+                * "E" from "EDDD" and "EDDI" and
+                * any mention of "Evolvix" or "Evolution@home" or similar names 
+                  that could be viewed as endorsing or being the source of
+                  the modifications made to any Text copied from
+                  Evolvix.  
+              
+              by 
+              
+                * E --> "Some Package specific abbreviation that does not start
+                  with E or e" and in addition to that 
+                  does not possess any letters or letter combinations that 
+                  are otherwise in danger of being confused
+                  with Evolvix or Evolution@home.
+                * "Evolvix" (etc.) --> "ThePackageProjectName", which 
+                  is more likely to be different, simply because it is longer.
+                  
+                  
+              It is recommended to discuss the naming scheme with whoever will
+              then set the Evolvix Documentation System Naming Standards
+              (currently Laurence Loewe), to ensure that names are not likely
+              to cause any confusion, neither for users of the Package, nor
+              for users of Evolvix. 
+              
+              See the Licenses associated with EDDs (to be developed; until 
+              then, please contact us first if you want to copy the system).
+              
+     
 
 
 How to submit DesignDocs
-================================================================================
+################################################################################
 
 The following Decision details the instructions for submitting DesignDocs.
 
@@ -362,6 +435,38 @@ EDDDa1-Decision3_HowToSubmit_DesignDocs:
 
 
 
+See the Authors Instructions for RFC for comparison:
+
+http://www.rfc-editor.org/index.html
+
+http://www.rfc-editor.org/styleguide.html
+
+http://www.ietf.org/id-info/checklist.html
+
+http://www.rfc-editor.org/indsubs.html
+
+http://www.rfc-editor.org/rfc-editor/instructions2authors.txt
+
+http://www.rfc-editor.org/rfc-style-guide/iab-format.txt
+
+http://www.rfc-editor.org/rfc-style-guide/terms-online.txt
+
+http://www.rfc-editor.org/rfc-style-guide/abbrev.expansion.txt
+
+http://www.rfc-editor.org/rfc-style-guide/status-memos.txt
+
+Editorial Guidelines ... 
+
+http://www.rfc-editor.org/policy.html
+
+http://www.rfc-editor.org/rfc-style-guide/rfc-style
+
+
+
+
+RFCs have an editor Queue
+
+http://www.rfc-editor.org/queue2.html
 
 
 
@@ -371,7 +476,7 @@ EDDDa1-Decision3_HowToSubmit_DesignDocs:
 
 
 Evolvix Design Documentation Strategy Overview
-================================================================================
+################################################################################
  
 The general strategy for documenting Evolvix is detailed elsewhere (TODO Link
 to DocumentationStrategy). 
@@ -380,7 +485,7 @@ The overview below is just for Documenting Design using DesignDocs.
 
 
 Why Evolvix Design Documents?
---------------------------------------------------------------------------------
+================================================================================
 
 To provide a stable space for developing the Design of Evolvix.
 Without the stability and ubiquitous accessibility (including on 
@@ -390,7 +495,7 @@ See above and below for more reasons.
 
 
 Why Evolvix Design Document Decisions?
---------------------------------------------------------------------------------
+================================================================================
 
 Design can only happen by making decisions. Ideally the right decision
 is made and fixed without the need for revisiting. 
@@ -413,7 +518,7 @@ grade of stability. Less stable ideas should be developed in DesignDoc Ideas.
 
 
 Why Evolvix Design Document Ideas?
---------------------------------------------------------------------------------
+================================================================================
 
 Mainly to make it easier to develop Ideas that may become DesignDoc Decisions
 at a later stage. 
@@ -432,21 +537,13 @@ brilliant (but need polishing) and others might look brilliant
 (but will crumble) and others are just clutter. 
 
 Anybody developing their DesignDoc Ideas is responsible for 
-keeping it clean and grade it on an appropriate Status scale:
-
- * IdeaHasPotential
- * IdeaIsTrivial
- * IdeaLooksGreat
- * IdeaFailed          == Frozen since further development is pointless
- * IdeaAbandoned
- * IdeaIsBeingDeveloped
- * IdeaPrototypeWorked
- * IdeaCopeidToDecision
- * IdeaDocumentClosed  == Frozen since further development is in Decisions
+keeping it clean and grade it on the
+Evolvix Design Document Idea Status Scale as detailed in 
+EDDDa6-Stability-Lifycycle-Scale.rst_.
 
 
 The role of posters: Facilitate coherent design
---------------------------------------------------------------------------------
+================================================================================
 
 Why are some Decisions or Ideas in the form of a (Omnigraffle or Powerpoint)
 Poster?
@@ -494,7 +591,11 @@ DesinDocFolder/
     
 
 
-Each EDD has a person that is responsible for its current maintainence, i.e. an "owner". Ideally, all EDD content resides in these Confluence pages. However, sometimes additional files are necessary (e.g. OmniGraffle diagrams, Latex files, et). These are then stored in the EDD source code repository and independently backed up by Git.
+Each EDD has a person that is responsible for its current maintainence, 
+i.e. an "owner". Ideally, all EDD content resides in these Confluence pages. 
+However, sometimes additional files are necessary (e.g. OmniGraffle diagrams, 
+Latex files, et). These are then stored in the EDD source code repository and 
+independently backed up by Git.
 
 
 An overview page that indexes the various DesignDocs and their accession numbers 
@@ -518,13 +619,13 @@ their complexity.
 
  
 Additional Details
-================================================================================
+################################################################################
 
 
 
  
 DecisionDocs and other forms of Documentation
---------------------------------------------------------------------------------
+================================================================================
 
 Here is why DesignDocs are different and do not fit well in other
 categories of Documentation:
@@ -558,6 +659,17 @@ categories of Documentation:
  * Automated Doxygen References
    are like the other manual references, only closer to the source code.
    (and automatically compiled from source code).
+   For Evolvix Code: These are compiled from InfoBlocks in a way that
+   is similar to Docstrings in Python 
+   (loved by those who use it, see
+   https://groups.google.com/forum/#!topic/julia-users/2OvDfuBvnyA 
+   https://github.com/JuliaLang/julia/issues/5200
+   https://github.com/JuliaLang/julia/issues/3988 
+   https://github.com/JuliaLang/julia/issues/762
+   https://github.com/JuliaLang/julia/pull/1619
+   https://github.com/JuliaLang/julia/issues/3407
+   https://encrypted.google.com/search?q=julia%20documentation%20format&ie=utf-8&oe=utf-8
+   )
    
  * Release notes and Example Code
    are much too specific and hands on for explaining any design. 
@@ -638,7 +750,7 @@ categories of Documentation:
 
 
 Reasons for using DesignDocs
---------------------------------------------------------------------------------
+================================================================================
 
 The rest of this section provides more details about why Evolvix formalizes the
 documentation of design ideas in a way that is similar to what the RFCs of the

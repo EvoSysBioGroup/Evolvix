@@ -6,9 +6,9 @@ Laurence Loewe
 Seth Keel
 
 Filename        : EDDDa6-Stability-Lifycycle-Scale.rst             
-Version         : v0r1c0 (SemanticVersion)
+Version         : v0r1c1 (SemanticVersion) 
 Date            : 2014-07-25
-Stability       : Testing
+Stability       : KO Testing
 Superseded by   : None 
 Supersedes      : None  
 Updated by      : NextVersion
@@ -35,10 +35,10 @@ the following stages of development:
   *  Planning               EDI
   *  Research               EDI , EDD
   *  Design                 EDI , EDD
-  *  Implementation             EDD
-  *  Prototype                  EDD
-  *  Review                     EDD
-  *  Production                 EDD
+  *  Implementation         EDI , EDD
+  *  Prototype               .    EDD
+  *  Review                  .    EDD
+  *  Production                   EDD
 
 
 
@@ -61,6 +61,13 @@ Here is a brief overview of which Evolvix coding projects have currently reached
 
 
 
+Model after rfc2026:
+
+RFC  The Internet Standards Process -- Revision 3
+
+http://www.rfc-editor.org/rfc/rfc2026.txt
+
+
 Evolvix Code Stability Lifecycle
 ================================================================================
 
@@ -68,6 +75,36 @@ To distinguish the stability of various APIs Evolvix uses the following
 Stability levels sorted with increasing stability:
 
 {Local, Experimental, Testing, Recommended, Stable, Frozen, Archive, Deprecated}
+
+
+
+
+
+StatusTags      : Experimental                                   (see EDDDa6_  )
+================================================================================
+
+
+StabilityTags   : Testing - Recommended                          (see EDDDa6_  )
+================================================================================
+
+
+
+ImportanceTags  : High               // = Longterm Essential Core Process    
+================================================================================
+
+        ImportanceTags  : High     // = Longterm Essential Core Process    
+
+
+Node.js do the following scheme:
+
+They have an Enum with
+    0 = Deprecated                                 (allow same in Evolvix at 0!)
+    1 = Experimental
+    2 = Unstable
+    3 = Stable          
+    4 = API frozen          
+    5 = Locked               (don't want to hear another discussion about this). 
+
 
 Overview: 
 
@@ -124,12 +161,136 @@ Lifecycle of Evolvix Decision Documents
      the record of who contributed...)
      
      
-          
+
+The following (oder) decision :
+Decision (2014-06-23) - Decision documents ID are pure names 
+starting with EDD- and an increasing 4 digit integer, for 
+example EDD-0001. These are immutable.  Once allocated, the ID can 
+not be modified or deleted. The document must contain a status to 
+indicate the current state of the decision document 
+(status: draft, proposed, accepted, obsolete, superseded).
+
+is superseded by (2014-07-26):
+
+
      
-     
+
+Evolvix Design Document Idea Status Scale
+================================================================================
+
+Anybody looking at the DesignDoc Ideas has to know that what they see
+are a bewildering array of "might be" possibilities that are presented
+in nutshells, unpolished raw and undeveloped from. Some Ideas might be 
+brilliant (but need polishing) and others might look brilliant 
+(but will crumble) and others are just clutter. 
+
+Anybody developing a DesignDoc Idea is responsible for 
+keeping it clean and grade it on an appropriate Idea Status Scale (ISS). 
+
+
+
+Here is the positive part of the Evolvix Idea Status Scale (EISS), which can be
+extended as needed (aim to keep as short as reasonable):
+
+
+
+ IdeaIncoming  
+    Incoming idea with unclear potential. Need to assess.
+    
+ IdeaHasPotential
+    Interesting Idea looks promising; Needs to develop. 
+    
+ IdeaIsDeveloping
+    Decision was made to develop a Prototype of the Idea.
+    
+ IdeaPrototypeWorks
+    Good, but more work is needed for production quality.
+    
+ IdeaPrototyping
+    Prototype is under active development or testing.
+    
+ IdeaTesting
+    Idea is being tested for production use.
+    
+ IdeaInProduction
+    Idea is in production (at least somewhere) maybe bad.
+    
+ IdeaRealSuccess
+    Idea in production works well; Limits known;
+ 
+ IdeaMovedToDecision
+    Now in EDD Decisions because accepted as good for some reasons. 
+    Go there to look up why. Decisions can be about good, bad and ugly aspects.
+
+ IdeaDocumentClosed
+    Idea development officially closed for reason given.
+ 
+ 
+Here is the **negative** part of the Evolvix Idea Status Scale (EISS), which 
+can be extended as needed (aim to keep as short as reasonable)
+and which complements the successes with corresponding failures at each level:
 
 
 
 
+ IdeaUnusable
+    Do not use this Idea. Give reason: patent, law, etc.
+ 
+ IdeaPrototypeFailed
+    Maybe the next prototype works. Idea has not failed.  
 
+ IdeaIsLimited
+    Idea is limited in ways that matter.
 
+ IdeaIsComplicated
+    Using or implementing this is more complicated than it should ideally be.
+
+ IdeaAbandoned
+    But not yet Failed. Nobody works on this right now to the knowledge
+    of the maintainers of this EDDI and nobody seems interested. 
+    Feel free to reopen this and investigate. It may be worth it or not;
+    no guarantees are made, so use your own judgement.
+
+ IdeaNotNeeded
+    Looks like we do not need this idea here now.
+
+ IdeaIsTricky
+    Works well if many conditions are met. Careful!
+
+ IdeaIsDangerous
+    Rarely works well; too many conditions need to be met.
+
+ IdeaIsUnreliable
+    Always misleading, sometimes only a bit, non obvious. 
+    Conditions cannot be satisfied precisely, but sometimes closely 
+    enough to make it look like it works. Cost of failing is known to be low.
+
+ IdeaIsDeceptive
+    Always misleading, but not always obvious. 
+    Like IdeaIsUnreliable, only cost of failing is high.
+    
+ IdeaIsWrong
+    Always misleading, is always obvious when trying.   
+ 
+ IdeaIsTrivial
+    Boring (Not simple!); little gain. No need to pursue.
+ 
+ IdeaIsTooCostly
+    Costs outweigh Benefits; no need to pursue.
+
+ IdeaFailed
+    Final Fail. Development pointless. Do not try. Closed.
+ 
+ IdeaMovedToDecision
+    Now in EDD Decisions because rejected as bad for some reasons. 
+    Go there to look up why. Decisions can be about good, bad and ugly aspects.
+
+ IdeaDocumentClosed
+    Idea development officially closed for reason given.
+
+ 
+ 
+ 
+ 
+ 
+ 
