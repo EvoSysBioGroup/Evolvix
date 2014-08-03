@@ -73,7 +73,7 @@ set(EVOLVIX_BUILD_BOOST_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR})
 
 # muparser 
 set(EVOLVIX_SOURCE_MUPARSER_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3)
-set(EVOLVIX_SOURCE_MUPARSER_MSVC_DIR    ${EVOLVIX_SOURCE_MUPARSER_DIR}/builds/msvc2010)
+set(EVOLVIX_SOURCE_MUPARSER_MSVC_DIR    ${EVOLVIX_SOURCE_MUPARSER_DIR}/build/msvc2010)
 set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/muparser)
 set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_muParser.cmake.in)
 set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
