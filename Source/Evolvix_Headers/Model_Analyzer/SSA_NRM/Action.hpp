@@ -52,6 +52,7 @@
 #include <boost/math/special_functions/fpclassify.hpp>
 
 #include <vector>
+#include <set>
 #include <utility>
 
 namespace Evolvix {
@@ -77,6 +78,16 @@ namespace Model_Analyzer {
         ///
         ~Action();
         
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @param     std::pair<Part*, double> is added to Affected_Parts.
+        ///
+        void Add_Affected_Part(std::pair<NRM::Part*, double>&);
+
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Part_ID for each of the parts affected by the action.
+        ///
+        std::vector<Part_ID> Get_Affected_Parts() const;
+
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Current propensity of the Action.
         ///
@@ -129,6 +140,10 @@ namespace Model_Analyzer {
     private:
         Action_ID id; ///< Unique identifier of the action
         
+        ///  @brief     Indicates which Parts are produced/consumed by the Action and the stoichiometry
+        std::vector<std::pair<NRM::Part*, double>> Affected_Parts;
+        std::set<Evolvix::Part_ID> IDs_Of_Affected_Parts;
+
         double propensity; ///< The current propensity of the action.
         
         mu::Parser Propensity_Function; ///< Evaluating the function gives the current propensity of the action.

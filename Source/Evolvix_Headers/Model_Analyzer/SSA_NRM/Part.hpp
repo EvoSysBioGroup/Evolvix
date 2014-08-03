@@ -99,13 +99,13 @@ namespace Evolvix {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Part_ID of the part.
         ///
-        Evolvix::Part_ID Get_ID() const;
+        Evolvix::Part_ID ID() const;
         
     private:
 
         double Amount; ///< The current amount of the Part
         double Previous_Amount; ///< Amount of the Part at the previous time step.
-        Evolvix::Part_ID ID; ///< The Part's unique ID
+        Evolvix::Part_ID id; ///< The Part's unique ID
     };
 }}}
 

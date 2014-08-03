@@ -65,6 +65,19 @@ Evolvix::Action_ID EMA::Action::ID() const {
     return id;
 }
 
+void EMA::Action::Add_Affected_Part(std::pair<NRM::Part*, double>&  Affected_Part_Info_rpar) {
+    //push_back copies Affected_Part_Info_rpar into the vector, so passing by reference is ok
+    Affected_Parts.push_back(Affected_Part_Info_rpar);
+
+    IDs_Of_Affected_Parts.insert(Affected_Part_Info_rpar.first->ID());
+}
+
+std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
+    std::vector<Evolvix::Part_ID> IDs_Of_Affected_Parts;
+    return IDs_Of_Affected_Parts;
+}
+
+
 void EMA::Action::Update_Propensity() {
     try {
         propensity = Propensity_Function.Eval();
@@ -117,9 +130,8 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
         throw Worker_Exception(Msg.str());
     }
     
-    ::mu::varmap_type::const_iterator Var_it = Variables.begin();
-    for(; Var_it != Variables.end(); ++Var_it) {
-        std::string Memo_ID = Var_it->first;
+    for (const auto Var_it : Variables ) {
+        std::string Memo_ID = Var_it.first;
         
         //needs to be defined outside of the try-catch block
         //otherwise ID goes out out scope, and Parts_rpar[ID] doesn't work
@@ -135,9 +147,9 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
             throw Worker_Exception(Msg.str());
         }
         
-        for (std::size_t part_index = 1; part_index < Parts_rpar.size(); part_index++) {
-            if (Parts_rpar[part_index].Get_ID() == ID) {
-                double* Part_Amount_ptr = Parts_rpar[part_index].Get_Amount_ptr();
+        for (const auto part : Parts_rpar) {
+            if (part.ID() == ID) {
+                double* Part_Amount_ptr = Parts_rpar[part.ID()].Get_Amount_ptr();
                 Propensity_Function.DefineVar(Memo_ID, Part_Amount_ptr);
             }
         }

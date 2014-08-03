@@ -151,10 +151,10 @@ namespace Evolvix {
 
         // The basic event container (might be better as a class, but is too simple for now to warrant it)
         struct Event {
-            std::size_t     index = 0;
+            std::size_t     index = (std::size_t) - 1;
 
-            std::size_t     next_event = 0;
-            std::size_t     previous_event = 0;
+            std::size_t     next_event = (std::size_t) -1;
+            std::size_t     previous_event = (std::size_t) -1;
 
             double          time = -1.0;
         };
@@ -163,6 +163,8 @@ namespace Evolvix {
 
         std::size_t         first_event;
         std::size_t         last_event;
+
+        const std::size_t         NULL_EVENT;
 
         ////////////////////////////////////////////////////////////////////////////////
         ///  @details   Resizes the event vector and initializes any new events with nullptr
