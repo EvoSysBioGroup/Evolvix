@@ -1,0 +1,63 @@
+
+// @brief Example of how to document protobuf files
+// @details The details go in here. You can type everything in a single line or
+// put everything in multiple
+// lines.
+//  If you want to create a bullet point list that explains the details that you want, use this:
+//  @li here goes bullet point number 1
+//  @li point number 2
+//  @li point number 3
+// @file Example.proto
+
+
+//  The following line determines the namespace.  
+package Evolvix.Internal_Rep.Protobuf;
+
+
+// @brief brief information goes here
+// @details very detailed and complicated information goes in here
+
+// @param Param1
+// @param Param2
+// @return it returns something
+
+message BaseMessage {  
+    optional int64      Base_1             = 1;    // Line Comments for variables
+    optional int64      Base_2             = 2;    // Line Comments for variables
+    
+//@cond use this when you dont want Doxygen to parse a comment @endcond
+//@todo Change Name
+    optional int64      Base_3             = 3;    // Line Comments for variables
+
+}
+
+
+// @brief brief for message_1 goes here
+// @details Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+// @todo Out-comment the Sections that are not currently needed
+// @todo redesign these later
+// @bug confuses variables
+// @sa Enum1 you can comment it too!
+message Message_1 {
+
+    optional BaseMessage          Base                          = 1;    // A link is created in doxygen because you are using a predefined type
+    optional string               String1                       = 2;    //
+    optional string               String2                       = 3;    //
+}
+ 
+// @brief Hardcoded complete list of all built-in Categories
+enum Enum1 {
+            Category_DNE     =  0 ;       // Comment1
+            Category_Invalid =  1 ;       // Comment2
+            Category_Unknown =  2 ;       // Comment3
+		    Model            =  3 ;
+    		Query            =  4 ;
+    		Task             =  5 ;
+    		Action           =  6 ;
+    		Part             =  7 ;
+    		Rate             =  8 ;
+    		TimeSeries       =  9 ;       // CommentX
+    		Simulation       = 10 ;
+            Variable         = 11 ;
+    }
+    

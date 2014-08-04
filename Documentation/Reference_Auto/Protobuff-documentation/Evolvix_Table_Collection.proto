@@ -1,0 +1,692 @@
+// @brief Example of how to document protobuf files
+//
+// @details The details go in here. You can type everything in a single line or
+// put everything in multiple
+// lines.
+//
+//  If you want to create a bullet point list that explains the details that you want, use this:
+//  @li here goes bullet point number 1
+//  @li point number 2
+//  @li point number 3
+//
+// @file Evolvix_Table_Collection.proto
+
+
+
+
+
+//
+// Purpose of file:     Define the Evolvix_Table_Collection for storing high dimensional data 
+//                      Access to this datastruct is mediated by the
+//
+//                           Evolvix Table Library
+//
+// Modified       :     Laurence Loewe 2013-12-02  
+//                      This version was discussed with the Evolvix Core group for the first time today
+//
+// Designed       :     Laurence Loewe 2013-11-28
+ 
+ 
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
+                    // TODO ... add proper file header for E files...
+                    // TODO ... Imported files
+                    // import "Evolvix_Protobuf_Basic.proto";
+
+                    // The following line determines the namespace.  
+                    // package Evolvix.Internal_Rep.Protobuf;
+
+ 
+
+//////////////  Protobuf def of full Evolvix_Table_Collection   /////////////////// 
+///////////  (64MB limit default; 512MB max; for more: break down)  ///////////////
+
+
+// Open Naming Questions:
+//  - Cells  
+//    (chosen over Elements, Entries, Coordinates, Positions, Values, Data, ...)
+//    Main reason: A cell could be anything, including another table(!) as in Lua...
+
+
+//////////////////////////////////////////////////////////////////////////////
+//
+//             Evolvix_Table_Collection    
+//
+// Combines all header, dimension and data information for the Tables in this collection 
+// into 1 big message. Can only be used for Tables up to the size supported
+// by ProtocolBuffers. Other formats will have other limitations.
+//
+//    Storage principle: WORM = Write Once Read Manytimes, to ensure provenance.
+//                       CRUD with copy on update and Delete by drop. 
+// 
+// 
+// These types of Dimensions exist:
+//  * DimensionFixed 
+//       - can be defined only once by the number of values it allows
+//       - values cannot be added to lower dimensions (all "closed")
+//       - values can ONLY be added to the HIGHEST DimensionFixed, and then ONLY IFF
+//         it is left "open"; thus only the highest dimension can grow.
+//       - can be sorted in ascending order according to a value comparing operator 
+//         before "closing. 
+//       - Adding a datapoint to the highest dimension
+//  * DimensionStreaming
+//       - Fixed number of values, most efficiently stored as they come in
+//         ==> e.g. Timecourses with fixed number of observations. 
+//       - If unclear how many values will come in, => then this must be the highest dimension
+//         or a sparse table  
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+message Evolvix_Table_Collection {
+
+    optional Table_Collection_Header                Collection_Header   = 1 ;
+    
+    // DimensionRegistry: Dimension_ID = index in this array
+    // TODO:
+    //      -   Dimensions must be inside of Tables if tables are to be allowed to
+    //          seamlessly move between sparse and dense representations.
+    //      -    Allow here: Only for dense in all tables: DimensionWithSharedValues
+    //           (=> no need to store the values in multiple tables)
+    //      -   Allow here: Dimension_with_NoSharedValues_but_with_SharedUnits etc.
+    //           These dimensions are the ones that can be shared across tables (known relationship)
+    //           but still each value for each Table cnabe recorded separately. 
+    
+    
+    
+    
+    repeated Table_Collection_Dimension_Definition  Dimension           = 2 ;
+    
+    
+    
+    
+    
+
+    repeated Table_Header                           Table_Header        = 3 ;
+    repeated Table_Data                             Table_Data          = 4 ;
+
+
+    // FootnoteRegistry: Footnote_ID = index in this array
+    repeated InfoBlock                              Footnote            = 5 ; 
+
+    // FormatRegistry: Format_ID = index in this array
+    repeated FormatInfo                             Format              = 6 ; 
+
+
+
+}
+ 
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+message Table_Collection_Header {
+
+	// Unique identifier in the bigger context if library handles many collections
+    optional int64          Table_Collection_ID                     = 1 ;    
+        
+    optional NameInfo       Info                                    = 2 ;    
+        // All about naming + documentation of the collection
+        
+    optional SizeLimit     Table_Limit_Total                        = 3 ;    
+        // All limits for each Table at the level in the collection
+        
+    optional SizeLimit     Table_Limit_Dense                        = 4 ;    
+        // All limits for each Table at the level in the collection
+        
+    optional SizeLimit     Table_Limit_Sparse                       = 5 ;    
+        // All limits for each Table at the level in the collection
+        
+    optional SizeLimit  DenseDimension_Limit                        = 6 ;    
+        // Universal max limits for all dense dimensions in all tables
+        
+    optional SizeLimit  SparseDimension_Limit                       = 7 ;    
+        // Universal max limits for all dense dimensions in all tables
+        
+    optional SizeLimit  Elementary_Cell_Definition_Limit           = 8 ;    
+        // Universal max limits for all positions in all dimensions
+        
+    optional SizeLimit  Elementary_Cell_Value_Mix_Limit            = 9 ;    
+        // Universal max limits for all values in all dimensions in all tables
+        
+    optional SizeLimit  Footnote_Limit                             = 10 ;    
+        
+        
+        
+        
+}
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+message Table_Collection_DenseDimension_Definition {
+        
+    // Define each DenseDimension and all its possible positions here
+    // 
+    // Reason: This allows dimensions within a table set to be reusable, 
+    //         reducing the amount of data for large comparative studies.
+    //         Since Protobuf data are loaded into RAM, this can improve performance too.
+    //
+    // Note:   It has the slightly unexpected consequence that for time series, 
+    //         that the time dimension and all its values are defined here 
+    //         and not next to the data that is associated with it.
+    //         If many time series with different time values are recorded separately,
+    //         then many corresponding dimension definitions will be stored here.
+    //         As this breaks time series down into smaller chunks, it will stretch the
+    //         amount of data ProtoBuf files will be able to hold 
+    //         if messages are recorded in individual files.
+    //
+    //         To avoid bloating the Table_Collection_Header message, all dimensions
+    //         are defined in their separate structures below. 
+    //
+    //         In other formats (e.g. simple text files) that do not use this library
+    //         for accessing the data, the various dimension definitions are
+    //         given / repeated in all necessary locations (e.g. in each timeseries).
+    
+
+	// Unique identifier in the bigger context  
+    optional int64              Table_Collection_ID                 = 1 ;    
+        
+        
+    // All about naming for this level + documentation
+    optional NameInfo           Info                                = 2 ;    
+        
+        
+    // Limits for this dimension  and includes count for max # of positions  
+    optional SizeLimit          DenseDimension_Limit                     = 4 ;    
+
+    optional SizeLimit          Elementary_Cell_Definition_Limit    = 5 ;    
+        
+    optional SizeLimit          Elementary_Cell_Value_Mix_Limit     = 6 ;    
+        
+    optional SizeLimit          Footnote_Limit                      = 7 ;    
+        
+        
+    // Core data is here: 
+    // Careful: the index of a position is 0 for the first ...
+    // 
+    repeated Elementary_Cell_Definition     Position                = 8 ;     
+ 
+
+    // A dimension that exists has size 1 (i.e. at least 1 value is defined = default)
+    // more values ==> keep adding and increase this counter (= size of Position array)
+    // 
+    optional  int64          CurrentDimensionSize                   = 11 ;    
+
+    // Must set this correctly, as array indexes depend on Dimension size
+    optional  bool           DimensionSizeIsFixed                   = 12 ;    
+    
+    // Must set this correctly, as indexing in other dimensions may depend on this
+    optional  bool           DimensionValuesAreFixed                = 13 ;    
+    
+        
+}
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+// to quickly allow access for deeply nested values inside multiple dimensions:
+message DenseDimensionPositionIndex {
+
+    // Starting with the lowest Dimension, list all indexed positions for each dimension
+    repeated  int64          PositionInDimension                           = 1 ;    
+
+
+}
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+message Table_Header {
+    // Tables record ALL individual elementary Data values, which can then
+    // later be summarized in other Tables that share some dimensions
+    // but not all of them (they do summarize some aspects; equivalent to marginal tables/values).
+
+	// Unique identifier in the bigger context if 
+    optional int64              Table_Collection_ID                 = 1 ;    
+        
+	// Unique identifier in the bigger context if 
+    optional int64              Table_ID                            = 2 ;    
+        
+    optional NameInfo           Info                                = 3 ;    
+        // All about naming for this level + documentation
+        
+        
+    // Universal max limits for all dimensions in all tables
+    optional SizeLimit          Table_Limit_Total                   = 4 ; 
+      
+    
+    optional SizeLimit     Table_Limit_Dense                        = 5 ;    
+        // All limits for each Table at the level in the collection
+        
+    optional SizeLimit     Table_Limit_Sparse                       = 6 ;    
+        // All limits for each Table at the level in the collection
+        
+    optional SizeLimit  DenseDimension_Limit                        = 7 ;    
+        // Universal max limits for all dense dimensions in all tables
+        
+    optional SizeLimit  SparseDimension_Limit                       = 8 ;    
+        // Universal max limits for all dense dimensions in all tables
+        
+
+    optional SizeLimit          Elementary_Cell_Definition_Limit    = 9 ;    
+        
+    optional SizeLimit          Elementary_Cell_Value_Mix_Limit     = 10 ;    
+        
+    optional SizeLimit          Footnote_Limit                      = 11 ;   
+    
+    // Dimension registry: Defines sequence and nature of dimensions, by pointing
+    // to central dimesion registry
+    repeated  int64             DenseDimension_ID                   = 12 ;    
+        
+    
+    // HighestDimension of Table defines its Dimensionality. 
+    // index of positions must start with index 0 for the simple access to work!
+    // Lowest dimension     = 1  index = PosDim1 
+    // 2nd Lowest dimension = 2  index = PosDim2 * SizeDim_1 + PosDim1
+    // 3nd Lowest dimension = 3  index = PosDim3 * SizeDim_2 * SizeDim_1 +  PosDim2 * SizeDim_1 + PosDim1
+    // and so on
+    //     
+    optional  int64         TableDenseDimensionality_Current             = 13 ;    
+    optional  int64         TableDenseDimensionality_Limit               = 14 ;    
+    
+    // means Dimension is active means Positions can be added 
+    optional  bool          HighestDenseDimensionIsClosed [ default = false ]   = 15 ;   
+    
+    
+    
+    // Cell Value Definitions and default values (it none other are provided): 
+    // Values here are overwritten by dimensionality defaults, 
+    // which are overwritten by the actual observed values if they exist.
+    //
+    optional  Elementary_Cell_Definition       Elementary_Cell_Default    = 16 ;    
+    
+    // Later: Point to default formatting too...
+    // optional  Elementary_Cell_Definition       Elementary_Cell_Formatting  = 17 ;    
+
+
+    // This is an enum defining, which of the dense data storage options is used.
+    // either one of the simple types or a combo type (see options in Table_Data)
+    optional  DenseTableType_ID       DenseTableType                    = 18 ;    
+    
+    // only two types for sparse tables: 
+    // Are all cells identical or do they need to carry their own definitions?
+    optional  SparseTableType_ID       SparseTableType                  = 19 ;    
+    
+    
+}
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+/*****************************************************************************************
+ Table_Data
+
+ Record in a format that works for sparse tables and dense tables of any dimensionality
+ 
+ - decide if sparse or not on the fly if need be and support moving data from one to the other.
+ 
+ Sparse: just add records in any order, as we arrive.
+
+ Dense lower levels: Add in groups (use defaults, if values are missing), cannot add values to dimension
+
+ Dense highest level: can add values to this dimension (and copies *all* lower level dimension values)
+
+ Dense allows closing the current highest level (i.e. fixing the number of positions in that dimension)
+
+ Iff highest dimension is closed a new, higher dimension can be added: 
+    - need define a default value for this higher dimension that is
+      used for all lower level dimensions (that may have been stored, when the higher dimension was not there yet)
+ Like in Lua: Tables have different types integrated: sparse and dense
+*****************************************************************************************/
+//
+message Table_Data {
+
+    // Tables record ALL individual elementary Data values 
+
+	// Unique identifier in the bigger context if 
+    optional int64              Table_Collection_ID                 = 1 ;    
+        
+
+	// Unique identifier in the bigger context if 
+    optional int64              Table_ID                            = 2 ;    
+        
+
+    // The following position arrays are in sync with the corresponding data arrays
+    // for each cell that is stored in the dense and sparse part of the table:
+    //   - position index as stored in DimensionPositionIndex 
+    //     (if higher dimensions are absent, the default position is assumed)
+    //   - cell data 
+
+
+    
+    // Sparse Table 
+    // is used for rare odd ones out... or unknown dimensionalities
+    //
+               // do not store this extra; the essence of arrays is to not have to store dimension data many times. 
+               //                 repeated DimensionPositionIndex         SparseTablePosition         = 4
+    
+        repeated Elementary_Cell_Definition     SparseCellDataValueDef      = 5
+        repeated Elementary_Cell_Value_Mix      SparseCellDataValueOnly     = 6
+    
+    
+    // Dense Table 
+    // used for anything regular
+    // Which of the following data types are used in the dense table part
+    // depends on the DenseTableType definition. All others remain empty.
+        
+               // do not store this extra; the essence of arrays is to not have to store dimension data many times. 
+               //         repeated DimensionPositionIndex     DenseTablePosition          = 3
+    
+        repeated Elementary_Cell_Definition     DenseCellDataValueDef   = 7 ;
+        repeated Elementary_Cell_Value_Mix      DenseCellDataValueOnly  = 8 ;
+    
+            
+        repeated Elementary_Cell_Float64    DenseCellData_Float64       = 10 ;
+        repeated Elementary_Cell_Bool       DenseCellData_Bool          = 11 ;
+        repeated Elementary_Cell_Int64      DenseCellData_Int64         = 12 ;
+        repeated Elementary_Cell_Time       DenseCellData_Time          = 13 ;
+        repeated Elementary_Cell_Bytes      DenseCellData_Bytes         = 14 ;
+        repeated Elementary_Cell_String     DenseCellData_String        = 15 ;
+        repeated Elementary_Cell_Hash       DenseCellData_Hash          = 16 ;
+        repeated Elementary_Cell_Table_ID   DenseCellData_Table_ID      = 17 ;
+
+
+        
+}
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+ 
+message SizeLimit  {
+    // Purpose: Bundle all info on storage related limiations for this level of organization
+    //          (e.g. Table, Dimension ...); which level, is defined in the instantiation
+    // Hierarchies:
+    //     - Table collection has  1. Tables and   2. Dimensions
+    //     - Dimension        has  1. Positions (= values...)
+    //     - Table            has  1. DenseCells (NOT dimensions) or 2. Sparse cells
+    //     - Cell             has  1. Values, definitions...
+    //     - Footnotes        has  1. Length 
+    
+    
+
+	// Total number of lower level entires allowed at this level
+    optional int64          Element_Number_Max           = 1 ;    
+
+    // Max size for each element
+    optional int64          Element_Size_Bytes_Max       = 2 ;    
+        
+	// Total number of lower level entires allowed at this level
+    optional int64          Combined_Size_Bytes_Max      = 3 ;    
+        
+    
+}
+
+
+
+
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+// Principle:     Elementary_Cell_Definition defines Values and Positions of a Dimension
+//     
+// Justification:
+// 
+//   The positions along a dimension that a value can take can only be one of the following:
+//     1. Same as value. 
+//        This is in the absence of any special meaning of particular values. 
+//        Examples:
+//        - Space dimension x with grid positions 1m, 2m, 3m has values meaning 1m, 2m, 3m
+//        - Any complex value that exists in this dimensions implies a 
+//          position definition of the same type.
+//     2. Arbitrary label = string (with long or short names). 
+//        Here values don't matter for the indexing. 
+//        Examples:
+//        - Dimension "SimulationType" with only the Positions "Control", "Changed"
+//          allowed in this dimension. They then report a values of interest (e.g Count of X)
+//     3. Label-Value Combo. 
+//        Arbitrary label AND Value (as defined above) both matter. 
+//        Potential use case: Where fundamentally the dimension is by value, 
+//        but special values are highlighted by being named also.
+//        Examples:
+//        - Mutate a wildtype in many dimensions; for each dimension 
+//          mark the wildtype value as "wt" or "wildtype" for easy access.
+//     4. Index only. 
+//        No interest in (pre) defining any values or labels. As values get
+//        added to this dimension, the index defines how they are accessed.
+//        After data (values) have been added, they can in principle also 
+//        be searched by value (warning: values are not necessarily in order!)
+//        Use case: We know there will be 10 samples, but we don't know the values yet.
+//        Examples:
+//        - Draw random samples for observing some values.         
+//
+//   The Elementary_Cell_Definition defined below accommodate all these use cases:
+//     1. Same as value. 
+//        Have the same Elementary_Cell_Definition as position and as Value        
+//     2. Arbitrary label. 
+//        Position in Elementary_Cell_Definition only stores names in Cell_Info
+//     3. Label-Value Combo. 
+//        Store Elementary_Cell_Definition Values and names in Cell_Info
+//     4. Index only. 
+//        Minimally store: Elementary_Cell_Definition.Cell_Info.Active = true;
+//   
+//   Since Elementary_Cell_Definition can store all info needed for usecases
+//   of positions in a dimension, the principle holds (as also defined above):
+//   
+//   Principle:     Elementary_Cell_Definition defines Values and Positions of a Dimension
+//   
+//////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+// Message: Elementary_Cell_Definition
+//
+// Purpose: Define data *and* labels of the data inside of this cell.  
+//          This cell is completely antonomous as it carries its own definitions 
+//          and thus equivalent to the value part in a key-value document store.
+//
+//          a. defines meaning and defaults of generic cells that are uniform across a table
+//
+//          b. defines each individual cell if cell types are different in a table
+//             by providing labels (meaning) and data values of this cell.
+//         
+//          c. if a table is mixed, the defaults can be defined for the whole table and
+//             only deviations from defaults are stored in these Cell_Definitions.
+//
+message Elementary_Cell_Definition {
+    
+    repeated    NameInfo    Cell_Info       = 1 ;   // Info for each value
+
+    repeated    double      Float64         = 2 ;   // default or value   
+    repeated    NameInfo    Float64_Info    = 3 ;   // Info for each value
+       
+    repeated    bool        Bool            = 4 ;         
+    repeated    NameInfo    Bool_Info       = 5 ;   // Info for each value
+
+    repeated    int64       Int64           = 6 ; 
+    repeated    NameInfo    Int64_Info      = 7 ;   // Info for each value
+
+    repeated    Time_128bit Time            = 8 ;         
+    repeated    NameInfo    Time_Info       = 9 ;   // Info for each value
+
+    repeated    bytes       Bytes           = 10 ;         
+    repeated    NameInfo    Bytes_Info      = 11 ;   // Info for each value
+
+    repeated    string      String          = 12 ;    
+    repeated    NameInfo    String_Info     = 13 ;   // Info for each value
+
+    repeated    bytes       Hash            = 14 ;   // point to some other bigger thing. 
+    repeated    NameInfo    Hash_Info       = 15 ;   // Info for each value
+
+    repeated    int64       Table_ID        = 16 ;   // point to some other bigger thing. 
+    repeated    NameInfo    Table_ID_Info   = 17 ;   // Info for each value
+
+    // more types can be added here...
+    // Float32, SInt64, SInt32, Float128, ArbPrecNumber
+
+
+         
+
+    
+}    
+
+ 
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+// Message: NameInfo
+//
+// Purpose: Bundle info about the various entities that need to be referred to in a table
+//          If available, get all info on names from the Evolvix Symbol_ID. 
+//          If not, set this to default Symbol_ID = 0 and use the two replacement names.
+// 
+// 
+// 
+message NameInfo {
+
+    optional bool           Active          = 1 [default = true] ; // on/off switch for dynamic sets
+    optional int64          Symbol_ID       = 2 [default = 0] ; // get name info from here if ID>0 
+        
+    optional string         NameShort       = 3 ;   // MemoID like abbreviation
+    optional string         NameSpeaking    = 4 ;   // Human readable name, no spaces
+    
+    optional string         OneLineSummary  = 5 ;   // A brief explanation
+    
+    optional int64          Footnote_ID     = 6 [default = 0] ;   // point to footnote InfoBlock in registry if ID>0 
+    optional int64          Format_ID       = 7 [default = 0] ;   // point to formatting info in registry if ID>0 
+    
+    // do not store limits info here; that would be too much of a burdon;
+    // if a dimension has limits => apply it here
+    // if each cell is on its own, then everything is so flexible that limits per cell may not help either.
+}
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Define later:  One big registry for the whole table-collection. 
+//  
+//      Footnote_ID         = 5 ;    // point to footnote InfoBlock
+//          a registry of all infoblocks that help describe footnotes
+//          assumes that not each cell has an infoblock, but each cell has at most
+//          one infoblock (others would be nested inside if needed). 
+//      
+//      Format_ID           = 6 ;    // point to formatting info
+//          a registry of all formatting info for that cell if different from default:
+//          color/style/errorchecks/ etc all such details would be stored here.
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+// Value_Mix Cells
+// 
+// Purpose: If all cells of a table have the same structure, then store the values here
+//          and definitions elsewhere (just once per table).
+//          The same types are available as uniform cells as well, if only 1 type is needed.
+// 
+message Elementary_Cell_Value_Mix {
+    
+    repeated    double      Float64     = 2 ;  
+    //          omit even numbers to stay in sync with Definitions counter       
+    repeated    bool        Bool        = 4 ;         
+    repeated    int64       Int64       = 6 ; 
+    repeated    Time_128bit Time        = 8 ;         
+    repeated    bytes       Bytes       = 10 ;         
+    repeated    string      String      = 12 ;    
+    repeated    bytes       Hash        = 14 ;    
+    repeated    int64       Table_ID    = 16 ;    
+         
+    // more types can be added here...
+    
+}    
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+// Uniform Cells
+// 
+// Purpose: Provide the most stripped down version of an elementary cell:
+//          only one type of value is allowed and definitions are stored elsewhere.
+// 
+message Elementary_Cell_Float64 {
+    repeated    double      Value = 1 ;         
+}
+message Elementary_Cell_Bool {
+    repeated    bool        Value = 1 ;         
+}
+message Elementary_Cell_Int64 {         // varint encoding signed int64
+    repeated    int64       Value = 1 ; // can handle negative, but optimized for positive
+}
+message Elementary_Cell_Time {
+    repeated    Time_128bit Value = 1 ;         
+}
+message Elementary_Cell_Bytes {
+    repeated    bytes       Value = 1 ;         
+}
+message Elementary_Cell_String {
+    repeated    string      Value = 1 ;         
+}
+message Elementary_Cell_Hash {
+    repeated    bytes      Value = 1 ;         
+}
+message Elementary_Cell_Table_ID {
+    repeated    int64      Value = 1 ;         
+}
+
+// more types can be added here...
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////// 
+//
+// Time_128bit 
+// 
+// Enough time resolution for any simulation needs on this planet outside of quantum physics.
+// 
+// * All is relative to a defined time unit (by default = 1 second if not defined otherwise)
+// 
+// * Fractions = how many 1/64bit fractions of the defined time unit
+//   If a unit is 1 sec, then 1 fraction is 1/2^64*1e18 atto sec =ca= 0.05421011 atto sec.
+//   For comparison: light travels the length of 3 hydrogen atoms in 1 atto second. 
+//   Limits: only quantum physics and big bang simulations need to redefine this.
+// 
+// * Units = how many of the defined time unit have passed in addition to the Fractions.
+//   If a unit is 1 sec, then this can store 2^64 seconds =ca= 584 Billion years.
+// 
+message Time_128bit {          // short for   Time_128bit_Value
+    fixed64  Fractions   = 1 ; // expect only 1/256 values < 2^56 => fixed size is faster
+    uint64   Units       = 2 ; // expect most values < 2 billion years => varint is faster
+}
+
+
+//  only if the time base is different from 1 sec, use this to define a new base.
+message Time_128bit_Base {
+    double   UnitTime_Length_Seconds                         = 1 ;  
+    double   Start_Of_Time_Seconds_Relative_To_Year2000Start = 2 ; // to get absolute dates
+    string   Explanation                                     = 3 ; // comments if needed 
+}
+
+
