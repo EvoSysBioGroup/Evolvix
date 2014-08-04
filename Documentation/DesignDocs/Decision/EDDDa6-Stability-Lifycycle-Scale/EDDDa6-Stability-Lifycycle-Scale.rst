@@ -91,19 +91,31 @@ which level of Maturity has been reached.
     
     
     
+________________________________________________________________________________
 
 
 
 3.  If a more compact representation is desired, you can use:
 
-    This format (example for how one could look like)
 
-| Maturity: Edit KO | Status Experimental | Stability Recommended | Importance High  
+How to document the Maturity of a Section in an EDD  
+================================================================================
 
-    Chosen from this matrix that outlines the options:
+If a more compact representation is desired, you can use 1-few lines like:
 
-Format Compact for individual sections or smaller units
---------------------------------------------------------------------------------
+| Maturity: Edit KO | Status HasPotential | Stability Local Experimental | Importance MaybeHigh  
+
+or (other similar lines; feel free to add yours here and commit them as long as you don't take other's peoples lines away)
+
+| Maturity: Edit OKO | Status Testing | Stability Interface Recommended | Importance LongTerm VeryHigh  
+| YourLine  could be here....
+
+________________________________________________________________________________
+
+All MaturityLines above select from the COMPLETE list of options given below 
+(same as in header of File, only layout is different; keep complete in Syc with EDDDa6_ and __EDD_Empty and longer list above!):
+
+
 | Maturity: Integrity  : Total KO | Edit KO | Semantic KO | Proof KO | Math KO 
 |           Realism KO | Functional KO | Numeric KO | Data KO | Measure KO
 | Status Idea Decision : Incoming                  
@@ -117,8 +129,10 @@ Format Compact for individual sections or smaller units
 |   MediumTerm LongTerm Essential VeryHigh 30bit..9bit IncomingNew SeaOfIdeas 
 | Workflow            : Undefined (all Tags apply, see EDDDa6_ EDDDa4_ for OKO )
 
+
 // MaybeHigh is not a true Importance; it is a dummy value to indicate that
-// this still needs to be set, but that is it probably somewhat important...
+// this still needs to be set, but that is it probably important...
+
 
 
 

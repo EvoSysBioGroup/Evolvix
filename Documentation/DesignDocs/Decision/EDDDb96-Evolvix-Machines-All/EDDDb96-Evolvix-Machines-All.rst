@@ -1,5 +1,5 @@
-|  _`EDDDb96`                                   = brief stable EDD link target 
-|  _`EDDDb96-Evolvix-Machines-All`                    = explicit stable EDD link target
+|  _`EDDDb96`                                     = brief stable EDD link target 
+|  _`EDDDb96-Evolvix-Machines-All`             = explicit stable EDD link target
 ################################################################################
 Evolvix Machine Types Complete Overview
 ################################################################################
@@ -13,11 +13,11 @@ In Scope         :
 Out of Scope     : 
     Implementing anything.
     
-        
-| Filename       : EDDDb96-Evolvix-Machines-All.rst                     (see EDDDb31_ )
+RevisionInfo:
+| Filename       : EDDDb96-Evolvix-Machines-All.rst              (see EDDDb31_ )
 | Date           : 2014-08-03                                    (see EDDDb32_ )
-| EditIntegrity  : KO                                            (see EDDDa4_  )
-| SemanticVersion: Whole File  :     Va0Ra1Ca0                   (see EDDDa2_  )
+| EditIntegrity  : OKO                                           (see EDDDa4_  )
+| SemanticVersion: Whole File  :     Va0Ra1Ca1                   (see EDDDa2_  )
 | SemanticVersion: All Elements: max:Va0Ra1Ca0 - min:            (see EDDDa2_  )
 | Superseded by  : None                                          (see EDDDa2_  )
 | Supersedes     : None                                          (see EDDDa2_  )
@@ -25,14 +25,12 @@ Out of Scope     :
 | Updates        : LastVersion                                   (see EDDDa2_  )
 
 Maturity:       
-   
-|                       Delete the following lines to adapt to your use case
-| IntegrityTotal      : KO                                       (see EDDDa4_  )
-|   ..Semantic        : OKO                                       (see EDDDa4_  )
-|   ..Realism         : OKO                                       (see EDDDa4_  )
-| Status Decision     : Testing                  (all Tags apply see EDDDa6_  )
-| Stability Concept   : Recommended                                (see EDDDa6_  )
-| Stability Interface : Recommended                      (all apply see EDDDa6_  )
+| IntegrityTotal      : OKO                                      (see EDDDa4_  )
+|   ..Semantic        : OKO                                      (see EDDDa4_  )
+|   ..Realism         : OKO                                      (see EDDDa4_  )
+| Status Decision     : Testing                   (all Tags apply see EDDDa6_  )
+| Stability Concept   : Recommended                              (see EDDDa6_  )
+| Stability Interface : Recommended                    (all apply see EDDDa6_  )
 | Importance Concept  : Essential                                (see EDDDa6_  )
 | Importance Interface: Essential                      (all apply see EDDDa6_  )
 | 
@@ -43,8 +41,8 @@ ChangeLog:
 
 ..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
     Reviewed by ReviewerName on 2014-00-00 version v0r0c3 "Review_Summary__Reviewing_Increased_at_least_the_Change_Counter"
-    Modified by ModifierName on 2014-00-00 version v0r0c2 "Comment_on_what_was_modified_to_help_readers_and_reviewers"
 
+Modified by Laurence Loewe   on 2014-00-04 version v0r1c1 "Renamed ESwitch (EvolvixSwitch) to ExpressionSwitch + some more clarifications"
 Created  by Laurence Loewe   on 2014-08-03 version v0r1c0 "First draft of Evolvix Machine Nomenclature from paper draft yesterday"
 
 
@@ -80,32 +78,68 @@ in all Documentation and in the Syntax of Evolvix itself.
 All Evolvix Machine Types
 ################################################################################
 
-
 | Maturity: Edit OKO | Status Testing | Stability Recommended | Importance Essential 
 
 
-QuestRunner
-Worker
-VirtualMachine        full VM
-Processor             simple vm
-Switch                == inside of a VM Find right Machine
+Brief Overview
+================================================================================
 
-Scheduler       
-Collector 
-   
-PackageManager
-Proxy                 Transactions
-UserInterface (GUI or REPL)
+        
+        QuestRunner
+        
+        Worker
+        
+        VirtualMachine        
+            full VM API with all stages
+            
+        Processor             
+            simple VM API with only Single Static Assignment Memory + Execute
+            (or some version of that; see Iratxos TimeSeries_Observer_Processor
+            
+        ExpressionSwitch   
+            inside of a VM Find the right EvolvixMachine for a given Expression
+            (and hand off to Coordinator if non-local)
+            
+        Proxy                 Transactions
+        
+        UserInterface 
+            GUI or REPL or Look at LightTable!!! (in the future)
+            Maybe there should be a clean API that does the same for all 3 
+            to allow seamless switching from the Evolvix point of view?
+        
+        Server Types 
+            Maybe allow only more specific names only, like:
+                GUIServer
+                NodeServer?
+                
+                WebServer
+                WebCacheServer
+                HighScroreServer
+                
+                TimeServer
+                RNDServer
+                
+                FileServer
+                StorageServer ?
+                QueryServer
+        
+            
+        Coordinator      
+            Can find the Destination for each Global_ID to make
+            Global_IDs true pure names.
+            
+         
+        Scheduler       
+        Collector 
+           
+        PackageManager
+        
 
-Server 
-    Time 
-    File 
-    Web 
-    RND 
-    Storage 
-Coordinator           = EvolvixNameServer   == across the globe...
- 
 
+
+
+Full Table
+================================================================================
 
 
 
@@ -113,45 +147,92 @@ Coordinator           = EvolvixNameServer   == across the globe...
 +---------------------------------------+--------------------------------------+--------------------------------------+
 | Machine Type                          | Input/Output                         | Executes / Purpose / Comments        | 
 +=======================================+======================================+======================================+
+|                                       |                                      |                                      | 
 | QuestRunner                           | QuestSources/QuestReports            | Runs a Quest by calling workers      | 
 |                                       |                                      | (was Coordinator)                    | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | Worker                                | EIR WorkUnit/EIR Results             | Perform ANY Work in Evolvix Workflow | 
 | (binary with EVM inside)              |                                      | Parse, Compile, Compute, Simulate... | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | Evolvix Virtual Machine EVM           | Module, EIR / EIR                    | Modules have the Code (stored in EIR)| 
 | (all have the full VM API, all stages;| (Module = Execution Unit vs          | EIR stores Code and Data (=Content)  | 
 | EVM can call Evolvix, LLVM, JS)       |  Package = Source Code Unit in E.)   | EVMs execute most of what Workers do.| 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | Processor                             | FunctionCalls/ExecutedCalls          | * Call Pack to Expression_Message    | 
-| (Has : CommandSet, Memory (SSA);      | Expression_CodeBlock_Message         | * Call Process Expression_Message    | 
-|  Does: Pack, Process, Execute )       | EIR                                  | * Call Execute Stored CodeBlock      | 
-|                                       |                                      | * Exploit Combinatorial Complexity by| 
-|                                       |                                      |   executing the Expressions in order.| 
+|                                       | Expression_CodeBlock_Message         | * Call Process Expression_Message    | 
+| Simple VM API (SSA Form?)             | EIR                                  | * Call Execute Stored CodeBlock      | 
+| Has : CommandSet, Memory              |                                      | * Exploit Combinatorial Complexity by| 
+| Does: **Pack, Process, Execute**      |                                      |   executing the Expressions in order.| 
+|                                       |                                      |                                      | 
+| Example:                              |                                      |                                      | 
+| TimeSeries_Observer IsA Processor     |                                      |                                      | 
+| that must register with Expr.Switch   |                                      |                                      | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
-| ESwitch                               | EIR File,EIR Modules,EIR Expressions | Sends X to right place for Execution | 
-| (different from Network Switch)       | + List of all Workers,VMs,Processors | *Inside* of EVM                      | 
-| Knows all Machines in VM that work    | --> Right Symbol_ID, Global_ID...    |                                      | 
+|                                       |                                      |                                      | 
+| ExpressionSwitch                      | EIR File,EIR Modules,EIR Expressions | Sends Expression to right Machine    | 
+|                                       | + List of all Workers,VMs,Processors | for Execution *Inside* of Worker/VM; | 
+| Knows all locally accessible Machines | --> Right Symbol_ID, Global_ID...    | Knows all local Processors + VMs,    | 
+| that work for a Worker/VM             |                                      | all local Workers + >=1 Coordinator  | 
+|                                       |                                      | (give to Coordinator if non-local)   | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | Proxy                                 |   Transaction In/Out                 | Transaction_IDs (Local...Global)     | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
-| UserInterface                         |  In/Out Messages ...                 | GUI or REPL                          | 
+|                                       |                                      |                                      | 
+| UserInterface                         |  In/Out Messages ...                 | GUI or REPL or Lighttable            | 
+|                                       |                                      | Same API for all UI-Machines?        | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
-| Server                                | Request, Answer                      | Be prepared for defined requests     | 
+|                                       |                                      |                                      | 
+| Server of different Types:            | Request, Answer                      | Be prepared for defined requests     | 
 |                                       | Time, File, Web, RND, Storage, ...   | and answer them fast.                |
+| GUIServer                             |                                      |                                      | 
+| NodeServer?                           |                                      |                                      | 
+|                                       |                                      |                                      | 
+| WebServer                             |                                      |                                      | 
+| WebCacheServer                        |                                      |                                      | 
+| HighScroreServer                      |                                      |                                      | 
+|                                       |                                      |                                      | 
+| TimeServer                            |                                      |                                      | 
+| RNDServer                             |                                      |                                      | 
+|                                       |                                      |                                      | 
+| FileServer                            |                                      |                                      | 
+| StorageServer ? same as FileS/QueryS? |                                      |                                      | 
+| QueryServer ?                         |                                      | storage with local Query compute?    | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | Coordinator                           | take any EIR and find its home       | using clever hashing...              | 
 | = EvolvixNameServer                   |                                      | to do global finding...              | 
+|                                       |                                      |                                      | 
+|                                       |                                      | Finds Destination for each Global_ID | 
+|                                       |                                      | Makes Global_IDs true pure names.    | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | Scheduler                             | EIR-Task / WorkUnit                  | Schedules WorkUnits to Workers       | 
 | Scheduler                             | WorkUnit / Key to Workunit           | Hands off Keys to Collectors         | 
-| (Key-Value Remember)                  |                                      |                               | 
+| (Key-Value Remember)                  |                                      |                                      | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | Collector                             | Key + Result of WU /                 | * Accept the computed work, check    | 
 | (Key-Value Check)                     | HighScores + CheckedResult           |   Integrity, compute highscores      | 
 |                                       |                                      | * Use Key from Scheduler             | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
+|                                       |                                      |                                      | 
 | PackageManager                        | Packages, UpdateLists, C++, Evolvix  | PackageInstall or Remove             | 
+|                                       |                                      | See Nix functionality                | 
+|                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
 
 
@@ -163,6 +244,107 @@ Coordinator           = EvolvixNameServer   == across the globe...
 
 Appendix
 ################################################################################
+
+
+Rejected Naming Alternatives
+================================================================================
+
+
+QuestRunner
+    Rejected: Coordinator, as needed for the global switch role using Global_IDs
+    QuestRunner is most descriptive.
+
+Worker
+    Rejected: Virtual Machine, Parser, Compiler, Simulator, Transformer, ...
+    VM is an API of one type (which does not necessarily have to be a single
+    binary executable; multiple VMs could be in one worker (??? I think ???); 
+    a Worker has an API of a different type AND is ONE
+    binary executable. A worker can be very specialized (as can be a VM)
+    but there is a mapping between them that is flexible in how VMs are packaged
+    into Workers.
+    
+    About Parser, Compiler, Simulator, ... All these are either 
+    Stages of the execution or a special form of VM that might get 
+    packaged into a standalone worker if that sort of work is best coordinated 
+    that way.
+    
+    Interfaces of Workers: EIR in and EIR out usually; more broadly
+    files in and files out...... what's in them doesn't 
+    concern the Worker, but rather the code called by the Worker.... 
+
+VirtualMachine        
+    full VM API with all stages
+    
+Processor             
+    simple VM API with only Single Static Assignment Memory + Execute
+    (or some version of that; see Iratxos TimeSeries_Observer_Processor
+    
+ExpressionSwitch   
+    Rejected:
+    Switch, VM_Switch...
+    
+    inside of a VM Find the right EvolvixMachine for a given Expression
+    (and hand off to Coordinator if non-local)
+    
+Scheduler     
+    Rejected:
+  
+Collector 
+    Rejected: Dispatcher
+   
+PackageManager
+    Rejected:
+    
+Proxy 
+    Rejected:   TransactionsProcessor (gives the wrong idea)
+    
+    Maybe Define as Transaction everything that is such that it 
+    Fails as a whole if one part fails?
+    
+    Need a difference between Message (= the Protobuff wrapping...)
+    and the ZeroMQ Messages that wrap Protobuf msg 
+    => Decision some time ago (ca. Jun? 2014)
+    that the ZeroMQ messages are called Transactions
+                    
+                    
+UserInterface 
+    Rejected:   (GUI or REPL)
+
+Server 
+    
+    There are different types of Server. Maybe they all need their special name:
+    
+    Time 
+    File 
+    Web 
+    RND 
+    Storage 
+    
+    NodeServer
+    
+    WebCacheServer
+        Rejected: WebProxyServer or ProxyServer, as Proxy is needed
+        for the Transactions above.
+    
+Coordinator      
+    Can find the Destination for each Global_ID to make
+    Global_IDs true pure names.
+    
+    Rejected Name Alternatives: 
+    Could also be called NetworkSwitch (not good: confusion with 
+    actual Networkswitches that make any IP network work...)
+    or EvolvixNameServer (also not good, as this might imply a role
+    similar to a Dictionary that serves BEST Names...
+    also, it is not a server, as it does not really mainly "reply"
+    to whoever requests; it is more like a postmaster or dispatcher or switch
+    or, well, a coordinator...)
+ 
+
+
+
+
+
+
 
 
 Document History

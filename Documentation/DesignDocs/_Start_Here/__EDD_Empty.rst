@@ -1,13 +1,62 @@
-|  _`EDDDempty`                                   = brief stable EDD link target 
-|  _`__EDDD_Decision_Empty`                    = explicit stable EDD link target
+|  _`EDD_Empty`                                   = brief stable EDD link target 
+|  _`__EDD_Empty`                              = explicit stable EDD link target
+
+.. DELETE Below THIS LINE until you see a similar Line DELETE Below THIS LINE DELETE Below THIS LINE DELETE Below THIS LINE 
+ 
+###############################################
+Evolvix_DesignDoc_Template Instructions for Use
+###############################################
+
+Take some time to learn how to use this Template for setting up 
+Evolvix DesignDocs which can be Decisions or Ideas. 
+
+Quickstart to using this Template:
+
+#. Adjust linksat the top above when pasting in the actual Filename below 
+
+#. Briefly: Keep syncing the lists of controlled vocabularies between here and 
+   EDDDa6_!
+
+#. Longer Version:
+   There are lists of controlled Keywords (for the Domain of EDDs) 
+   that are in this Template for convenient use. 
+   If you see anything that you think needs to change or does not 
+   capture well something you want to express when it comes to 
+   assessing Status, Integrity, Stability, Importance or Workflow,
+   Then please inform the Evolvix Project, so we can update the global 
+   lists and keep them consistent (assuming your proposed change is of general utility)
+
+#. The design philosophy of this Template: Have all options there, 
+   delete what you don't need as it is easy to get back by copying from template.
+   
+#. Delete this section about the template itself and you are done.
+   
+That's it, really.
+
+________________________________________________________________________________
 
 
-..   Adjust links above when pasting in  Filename below and     DELETE THIS LINE 
-        
-| SemanticVersion: Va0Ra1Ca1 of template __EDDD_Decision_Empty  DELETE THIS LINE  
+Here is RevisionInfo on the Template itself, as all RevisionInfo below is set to 
+defaults that are easily recognized as "not yet set values". 
+
+RevisionInfo (where different from below)
+| Filename       : __EDD_Empty.rst                               (see EDDDb31_ )
+| Date           : 2014-00-00                                    (see EDDDb32_ )
+| EditIntegrity  : KO                                            (see EDDDa4_  )
+| SemanticVersion: of template __EDD_Empty  :     Va0Ra2Ca0      (see EDDDa2_  )
+
+ChangeLog:
+
+..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
+
+Modified by Laurence Loewe on 2014-08-04 version v0r0c2 "Merged EDDD_Empty and EDDI_Empty; No point in keeping two, as the template for Ideas would be almost identical. => reduce the effort of syncing the lists of controlled vocabularies!"
+Created  by Laurence Loewe on 2014-08-03 version v0r1c1 "Put together after working out the various Controlled Lists for Integrity, Status, etc "
+
+
+.. DELETE Above THIS LINE  DELETE Above THIS LINE  DELETE Above THIS LINE  DELETE Above THIS LINE  
 
 ################################################################################
-Evolvix_DesignDoc_Decision_Template____Empty____PutHere_EDD_Title_OneLineSummary
+Evolvix_DesignDoc_Template____Empty____PutHere_EDD_Title_OneLineSummary
 ################################################################################
 
 
@@ -19,8 +68,8 @@ In Scope         :
 Out of Scope     : 
     Pre_fill_with_info_for_any_specific_EDD.
     
-        
-| Filename       : __EDDD_Decision_Empty.rst                     (see EDDDb31_ )
+RevisionInfo:
+| Filename       : __EDD_Empty.rst                               (see EDDDb31_ )
 | Date           : 2014-00-00                                    (see EDDDb32_ )
 | EditIntegrity  : KO                                            (see EDDDa4_  )
 | SemanticVersion: Whole File  :     Va0Ra0Ca1                   (see EDDDa2_  )
@@ -31,7 +80,6 @@ Out of Scope     :
 | Updates        : LastVersion                                   (see EDDDa2_  )
 
 Maturity:       
-   
 |                       Delete the following lines to adapt to your use case
 | IntegrityTotal      : KO                                       (see EDDDa4_  )
 |   ..Semantic        : KO                                       (see EDDDa4_  )
@@ -188,9 +236,17 @@ How to document the Maturity of a Section in an EDD
 
 If a more compact representation is desired, you can use 1-few lines like:
 
-| Maturity: Edit KO | Status Experimental | Stability Recommended | Importance High  
+| Maturity: Edit KO | Status HasPotential | Stability Local Experimental | Importance MaybeHigh  
 
-as selected from the options given below (same as in header of File, only layout is different):
+or (other similar lines; feel free to add yours here and commit them as long as you don't take other's peoples lines away)
+
+| Maturity: Edit OKO | Status Testing | Stability Interface Recommended | Importance LongTerm VeryHigh  
+| YourLine  could be here....
+
+________________________________________________________________________________
+
+All MaturityLines above select from the COMPLETE list of options given below 
+(same as in header of File, only layout is different; keep complete!):
 
 
 | Maturity: Integrity  : Total KO | Edit KO | Semantic KO | Proof KO | Math KO 
@@ -208,7 +264,7 @@ as selected from the options given below (same as in header of File, only layout
 
 
 // MaybeHigh is not a true Importance; it is a dummy value to indicate that
-// this still needs to be set, but that is it probably somewhat important...
+// this still needs to be set, but that is it probably important...
 
 
 
