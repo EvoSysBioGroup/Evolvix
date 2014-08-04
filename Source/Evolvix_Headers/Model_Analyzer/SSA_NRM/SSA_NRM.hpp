@@ -145,15 +145,15 @@ namespace Model_Analyzer {
         double Time_Stop; ///< Time to end the simulation.  Not wall clock time.
 
         std::vector<Action> actions; ///< Stores all of the Actions in the model.
-        std::map<Evolvix::Action_ID, std::size_t> action_indices; ///< Maps the Action_ID to the index in the action vector
+        std::set<Evolvix::Action_ID> active_actions; ///< Used to track which actions are active in this simulation
         
         std::vector<NRM::Part> parts; ///< Stores all of the Parts in the model.
-        std::map<Evolvix::Part_ID, std::size_t> part_indices; ///< Maps the Part_ID to the index in the part vector
+        std::set<Evolvix::Part_ID> active_parts; ///< Used to track which parts are active in this simulation
         
         std::vector<std::set<std::size_t>> affected_actions; ///< Associates an action (primary index same as the actions vector) with other actions that require a propensity update when the primary action is fired
         std::vector<std::set<std::pair<std::size_t, double>>> affected_parts; ///< Associates an action (primary index same as the actions vector) with parts that are changed when the action fires
         
-        NRM::Schedule event_schedule;
+        NRM::Schedule event_calendar;
 
         const double POW_2_21;
 
@@ -195,7 +195,7 @@ namespace Model_Analyzer {
         ///  @brief     The next event is chosen based on the first item in the event calendar (shortest time to fire).
         ///  @return    Event_ID of the next event.
         ///
-        Action_ID Next_Event();
+        Evolvix::Action_ID Next_Event();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the Parts.
@@ -235,7 +235,19 @@ namespace Model_Analyzer {
         ///  @param     Interface which provides access to the Internal_Rep.
         ///
         void Initialize_Propensities(const Internal_Rep::Interface_Output&);
-        
+
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Changes the size of the action list
+        ///  @param     The new size of the list as std::size_t
+        ///
+        void resize_Actions_List(std::size_t);
+
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Changes the size of the part list
+        ///  @param     The new size of the list as std::size_t
+        ///
+        void resize_Parts_List(std::size_t);
+
     };
 }}
 

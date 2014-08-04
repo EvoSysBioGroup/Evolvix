@@ -65,11 +65,11 @@ Evolvix::Action_ID EMA::Action::ID() const {
     return id;
 }
 
-void EMA::Action::Add_Affected_Part(std::pair<NRM::Part*, double>&  Affected_Part_Info_rpar) {
+void EMA::Action::Add_Affected_Part(NRM::Part* affected_part_ptr, double net_change) {
     //push_back copies Affected_Part_Info_rpar into the vector, so passing by reference is ok
-    Affected_Parts.push_back(Affected_Part_Info_rpar);
+    Affected_Parts.push_back(std::pair<NRM::Part*, double>(affected_part_ptr, net_change));
 
-    IDs_Of_Affected_Parts.insert(Affected_Part_Info_rpar.first->ID());
+    IDs_Of_Affected_Parts.insert(affected_part_ptr->ID());
 }
 
 std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
