@@ -73,6 +73,10 @@ EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled voc
 
     EDDDb35-Keeping-ChangeLogs     How to do this in EDDs, Documentation, Packages and Evolvix Infoblocks.
 
+                
+                
+                currently part of EDDDa6 - EDDDb??-EDD-Importance                  // grading for Decisions and Ideas.... Define grades...
+
 
                 //  ALL INDENTED LINES HAVE NOT been  activated yet)
                 /// all the following ist is reserved for organizing a consistent naming of the
@@ -115,7 +119,7 @@ EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled voc
                 EDDDb50-Name-Keywords-for-
 
 
-EDDDb96-EDD-Importance                  // grading for Decisions and Ideas.... Define grades...
+EDDDb96-Evolvix-Machines-All
 EDDDb97-Evolvix-NumericTypes-All
 EDDDb98-Evolvix-TextTypes-All
 EDDDb99-Evolvix-TextSymbols-All
