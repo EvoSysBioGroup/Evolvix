@@ -71,6 +71,7 @@ EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled voc
     EDDDb33_DateFormat_YYYY-MM-DD
     EDDDb34_TimeStamp_Date_HHh-MMm-SS.SSs
 
+    EDDDb35-Keeping-ChangeLogs     How to do this in EDDs, Documentation, Packages and Evolvix Infoblocks.
 
 
                 //  ALL INDENTED LINES HAVE NOT been  activated yet)

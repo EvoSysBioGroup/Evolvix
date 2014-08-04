@@ -362,7 +362,7 @@ EDDDa1-Decision3_HowToSubmit_DesignDocs:
           or that has a semantic version of 1.0.0 or higher.
           
           Add the same comment to the ChangeLog of the DesignDoc (at beginning
-          or at the end of the text; see EDDDonChangeLog_)
+          or at the end of the text; see EDDDb35-Keeping-ChangeLogs_)
           
           If work on a DesignDoc is part of working on a known JIRA Issue
           number, then specify that number, immediately *after* the 

@@ -222,11 +222,44 @@ If you need to do fancier things than what has been shown in this document,
 you can mail the list or check Sphinx's `reStructuredText Primer`_.
 
 
+
 Appendix
 ################################################################################
 
-Here a few bits that may be helpful, some of them specific to the use of 
-reST in Evolvix.
+
+Document History
+================================================================================
+
+While the ChangeLog at the top captures the latest development,
+Entries should be moved down here, once they get older and less relevant. 
+
+Yes, this partially overlaps with some information in the Source Code Repository.
+However, this list is for a different audience that is not likely to have
+access to the Repository at a speed that rivals this built in engine. 
+
+
+ChangeLog of Older Entries
+
+..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
+    Reviewed by ReviewerName on 2014-00-00 version v0r0c3 "Review_Summary__Reviewing_Increased_at_least_the_Change_Counter"
+    Modified by ModifierName on 2014-00-00 version v0r0c2 "Comment_on_what_was_modified_to_help_readers_and_reviewers"
+
+Created  by AuthorName   on 2014-00-00 version v0r0c1 "Brief_comment_on_what_was_done_to_get_started"
+
+
+________________________________________________________________________________
+
+
+Delete all below when finalizing for review (if you copied all this in a 
+new document to get a head start).
+
+
+Most Documents will have some appendix with more involved Details that
+should be kept out of the way. 
+
+Here we use this to store formatting details for fast copy and pasting,
+some of them specific to the use of reST in Evolvix.
+
 
 
 
@@ -326,38 +359,22 @@ ________________________________________________________________________________
 
 
 
-Document History
-================================================================================
-
-While the ChangeLog at the top captures the latest development,
-Entries should be moved down here, once they get older and less relevant. 
-
-Yes, this partially overlaps with some information in the Source Code Repository.
-However, this list is for a different audience that is not likely to have
-access to the Repository at a speed that rivals this built in engine. 
-
-
-ChangeLog Older 
-    Latest entries at the top, as above.   Created, Modified, Reviewed by
-
-Reviewed by ReviewerName on 2014-00-00 version v0r0c3 "Review_Summary__Reviewing_Increased_at_least_the_Change_Counter"
-Modified by ModifierName on 2014-00-00 version v0r0c2 "Other_Comment"
-Created  by AuthorName   on 2014-00-00 version v0r0c1 "Brief_comment_on_what_was_done"
 
 
 Documentation Links for reStructuredText (reST)
 ================================================================================
 
-.. _`reStructuredText Primer`: http://sphinx.pocoo.org/rest.html
-
-
 A list of all DesignDocs is here: `Index/AllAssigned_DesignDoc_Identifiers.rst`_
 
 Official reStructuredText Documentation:
 
+*  See ``Documentation/DesignDocs/_Start_Here/Evolvix_DesignDocs_Quickstart.rst``
+   for how to get started writing documentation for Evolvix.
 * `Quick Reference <http://docutils.sourceforge.net/docs/user/rst/quickref.html>`_ 
 * `reStructuredText Homepage <http://docutils.sourceforge.net/rst.html>`_
 * `reStructuredText Specification <http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html>`_
+
+.. _`reStructuredText Primer`: http://sphinx.pocoo.org/rest.html
 
 Documentation examples: 
 
@@ -365,3 +382,4 @@ Documentation examples:
 * A really nice Example that showcases what reST can do: http://matplotlib.org/sampledoc/
 * Another style guide that may present some useful formats: http://docs.plone.org/about/styleguide.html
     
+
