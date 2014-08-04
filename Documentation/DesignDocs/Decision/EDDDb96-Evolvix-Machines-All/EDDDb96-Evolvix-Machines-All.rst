@@ -15,9 +15,9 @@ Out of Scope     :
     
 RevisionInfo:
 | Filename       : EDDDb96-Evolvix-Machines-All.rst              (see EDDDb31_ )
-| Date           : 2014-08-03                                    (see EDDDb32_ )
+| Date           : 2014-08-04                                    (see EDDDb32_ )
 | EditIntegrity  : OKO                                           (see EDDDa4_  )
-| SemanticVersion: Whole File  :     Va0Ra1Ca1                   (see EDDDa2_  )
+| SemanticVersion: Whole File  :     Va0Ra2Ca0                   (see EDDDa2_  )
 | SemanticVersion: All Elements: max:Va0Ra1Ca0 - min:            (see EDDDa2_  )
 | Superseded by  : None                                          (see EDDDa2_  )
 | Supersedes     : None                                          (see EDDDa2_  )
@@ -42,8 +42,9 @@ ChangeLog:
 ..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
     Reviewed by ReviewerName on 2014-00-00 version v0r0c3 "Review_Summary__Reviewing_Increased_at_least_the_Change_Counter"
 
-Modified by Laurence Loewe   on 2014-00-04 version v0r1c1 "Renamed ESwitch (EvolvixSwitch) to ExpressionSwitch + some more clarifications"
-Created  by Laurence Loewe   on 2014-08-03 version v0r1c0 "First draft of Evolvix Machine Nomenclature from paper draft yesterday"
+Modified by Laurence Loewe   on 2014-00-04 version Va0Ra2Ca0 "Added Anatomy of Function Call  "
+Modified by Laurence Loewe   on 2014-00-04 version v0r1c1    "Renamed ESwitch (EvolvixSwitch) to ExpressionSwitch + some more clarifications"
+Created  by Laurence Loewe   on 2014-08-03 version v0r1c0   "First draft of Evolvix Machine Nomenclature from paper draft yesterday"
 
 
 .. TODO::  
@@ -238,7 +239,57 @@ Full Table
 
 
 
+What Machine Do: Anatomy of Function Calls
+################################################################################
 
+| Maturity: Edit OKO | Status Testing | Stability Recommended | Importance Essential 
+
+
+By definition: Machines do Work.
+
+In Evolvix this work is packaged in (decreasing order of minimal complexity):
+
+    * WorkUnit 
+    * Task 
+    * FunctionCall 
+    * ExpressionEvaluation.
+
+Since Everything in Evolvix is an Expression (that is evaluated by calling
+a Function that may define a Task that can be packaged in a WorkUnit),
+it is very important to know where the evaluation of these Expressions works.
+
+Here are the detailed steps that need to be taken:
+
+1.  Know what to execute
+    Fn Definition, and Contract (SemanticTests "?")
+
+2.  Know where to execute
+    $Try, $Cost, ... allocating Machine $Limits...
+    
+3.  Know how to find the Machine that does the work
+    ExpressionSwitch finds it.
+    
+4.  Know when to execute 
+    Have the RunGraph managed by the Symbols of the EVM Core do this.
+    
+5.  Be able to store all Parameter Values
+    Normal Fn Call
+
+6.  Be able to store *some* Parameter Values
+    Set defaults or do partial capture of Variables local to the Fn.
+    
+7.  Closures
+    Capture Values in a local environment
+    Store all local variables that are needed for continuing Execution.
+    Is like an Interrupt, Snapshot, Continue...
+    Store Partial Results on way to completion...
+
+
+8.  Store Snapshots.
+
+All these various steps are facilitated by various Machines.
+
+Goal: Make FunctionCalls as general as they can be...==> flexibility.
 
 
 

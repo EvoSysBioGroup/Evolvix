@@ -1,14 +1,16 @@
-********************************************************************************
+|  _`EDDDb99`                                     = brief stable EDD link target 
+|  _`EDDDb99-Evolvix-TextSymbols-All`          = explicit stable EDD link target
+
+################################################################################
 All Evolvix Text Symbols 
-********************************************************************************
+################################################################################
 
 
 Laurence Loewe
 
-
-DesignDoc Scope :
+In Scope  
     List and define all EvolvixTextSymbols that can be used in any
-    Text that can be parsed by any Evolvix parser as "Text" (vs over Content).
+    Text that can be parsed by any Evolvix parser as "Text" (vs other Content).
     The choice of names for EvolvixTextSymbols is heavily influenced
     by the Evolvix "Punctuation Sequences" approach to Syntax and Semantics
     (which aims for a mapping between Syntax and Semantics that is as 
@@ -22,44 +24,69 @@ DesignDoc Scope :
     Once fixed, these names shall never be changed and shall reliably map
     to the Content (unsigned integer number) they denote. 
     
-        
-Filename        : EDDDb99-Evolvix-TextSymbols-All.rst     
-Version         : v0r2c5 (SemanticVersion)
-Date            : 2014-07-31
-Stability       : Experimental    
-Importance      : Highest = Longterm Essential Core Infrastructure    
-Superseded by   : None 
-Supersedes      : None  
-Updated by      : NextVersion
-Updates         : LastVersion
+Out of Scope  
+    Actual full explanations of PunctuationSyntax, the various symbols 
+    and the concepts behind them. That is why the following 128 EDDs are 
+    dedicated for discussing these things and the PuncutationSequences
+    for each of the 128 ASCII symbols.
+    
+RevisionInfo:
+| Filename       : EDDDb99-Evolvix-TextSymbols-All.rst           (see EDDDb31_ )
+| Date           : 2014-08-04                                    (see EDDDb32_ )
+| EditIntegrity  : KO                                            (see EDDDa4_  )
+| SemanticVersion: Whole File  :     Va0Ra3Ca0                   (see EDDDa2_  )
+| SemanticVersion: All Elements: max:Va0Ra3Ca0 - min:            (see EDDDa2_  )
+| Superseded by  : None                                          (see EDDDa2_  )
+| Supersedes     : None                                          (see EDDDa2_  )
+| Updated by     : NextVersion                                   (see EDDDa2_  )
+| Updates        : LastVersion                                   (see EDDDa2_  )
 
-Comments        : 
-    "DO NOT USE" correspondingly marked Code or concepts
-    for Implementations that require high quality and long-term stability.
+Maturity:       
+| IntegrityTotal      : OKOOOO                                   (see EDDDa4_  )
+|   ..Semantic        : OKOOOO                                   (see EDDDa4_  )
+|   ..Realism         : OKOOOO                                   (see EDDDa4_  )
+| Status Decision     : Prototyping                              (see EDDDa6_  )
+| All Stability : Testing Recommended Stable                     (see EDDDa6_  )
+| All Importance: Essential VeryLongTerm                         (see EDDDa6_  )
+
+| Workflow NextStep     : Implement                              (see EDDDa6_  )
+
 
 ChangeLog:
 
-Modified  by Laurence Loewe   on 2014-07-31 version v0r2c5 "Renamed file (c4) and moved out stuff to TextTypes EDDDb98"
-Modified  by Laurence Loewe   on 2014-07-29 version v0r2c3 "Unicode lexeme progress..."
-Modified  by Laurence Loewe   on 2014-07-28 version v0r2c2 "Working on Names"
-Modified  by Laurence Loewe   on 2014-07-27 version v0r2c1 "Working on Names"
-Created   by Laurence Loewe   on 2014-07-16 version v0r2c0 "Started Brief Overview"
+..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
 
-TODO: 
-
-* Define "EDDD-Importance : Highest = Longterm Essential Core Infrastructure" 
-* add links
-* auto-construct one day?
-* Clean up  Unicode Symbols &  ANTLR sections, once code is implemented...
+Modified  by Laurence Loewe   on 2014-08-04 version Va0Ra3Ca0 "Moved to new EDD format + worked through more symbols"
 
 
+.. TODO::  
 
+    *   Fix the Comments on usability:
+        "DO NOT USE" correspondingly marked Code or concepts
+        for Implementations that require high quality and long-term stability.
+
+    *   Review 
+    *   Grade Semantic Stability of all Symbols.
+
+    *   add links for each Symbol to its own EDDD page 
+    *   auto-construct one day?
+    *   Clean up  Unicode Symbols &  ANTLR sections, once code is implemented...
+
+
+
+
+Introduction 
+################################################################################
+
+List and define all EvolvixTextSymbols.
+
+TODO: Maybe move more text from Scope to Introduction...
 
 
 
 
 Annotating the EvolvixTextSymbols List
-********************************************************************************
+################################################################################
 
 We base Symbol Names on
 
@@ -81,7 +108,8 @@ BEST Names for EvolvixTextSymbols that enable Punctuation Sequences
 BEST Names and Synonyms are defined for these Symbols because of their 
 importance. 
 
-Aliases: In C/C++ different items in an enumeration can all
+Aliases 
+In C/C++ different items in an enumeration can all
 point to the same number. In Protocol Buffers such aliases are also allowed
 when turning on the "option allow_alias", which is false by default:
 enum ExampleAlias { option allow_alias = true;  A = 0; B = 1;  B2 = 1; }
@@ -121,9 +149,14 @@ Here are some important distinctions to make:
     
     
 For more details, see `UnicodeSymbol vs EvolvixTextSymbol vs EvolvixTextByte`_ 
-(i.e. quote this heading  in EDDb98)
+(i.e. quote this heading  in EDDDb98_)
     
     
+    
+
+Parser Details
+################################################################################
+
 
 Current ANTLR Lexer in Evolvix ==== Only recognize UniCodeSymbols
 ================================================================================
@@ -225,7 +258,7 @@ TODO: Clean up Unicode section above (once implemented and test code stands)
 
 
 Scheme for Enumerating EvolvixTextByte Lexemes
-================================================================================ 
+################################################################################
 
 Now that we have established that the ANTLR Lexer should essentially be 
 switched off and just name the lexemes, we need the actual Lexeme names
@@ -304,7 +337,7 @@ To make copy pasting easy, we will use the following format for the list:
     
     
 System of Names and Abbreviations 
-================================================================================ 
+################################################################################
     
     
 The following enums can be / are defined as needed:
@@ -358,10 +391,24 @@ to make the key code stand out)
     //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
     //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
     //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
+    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+    //                    different meanings, generally associated with 
+    //                    
+    //                    General_Description_of_Semantics
+    //                    
+    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+    //  Status Decision : InProduction Testing Undecided Decided
+    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+    //  All Stability   : Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : Implement
+    //
+    //  Comments  : Any_Comments
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
     //  TokenUnicodeChar: '\u00EF..\uFFFF' ; // parse as is    ...
 'BriefEvolvixName'_'AsciiAbbreviation'                              = 123 ; 
 'BriefEvolvixName'_'AsciiAbbreviation'_U'UnicodeDecimalCodePoint'   = 123 ;
@@ -381,16 +428,43 @@ TextSymbol_'SymbolType'_'TechnicalEvolvixName'_Unicode_'UNICODE_NAME_IN_CAPS'_Br
 Template without the quotes for more direct copying
 ================================================================================ 
     
-Generic content to indicate that nothing as been filled out:
+Generic content to indicate that nothing as been filled out is below.
+It provides all the fields for evaluating the stability of a given interpretation
+of an ASCII symbol.
+While more details may be recorded in the corresponding EDDD, this structure
+here provides an overview of everything that brings it together in one
+gigantic lookup table on the status of ASCII semantics in Evolvix.
+
+All this is enabled by the following structure:
 
     //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
     //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
     //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+    //                    
+    //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+    //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+    //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+    //                    
     //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
+    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+    //                    different meanings, generally associated with 
+    //                    
+    //                    General_Description_of_Semantics
+    //                    
+    //
+    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+    //  Status Decision : InProduction Testing Undecided Decided
+    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+    //  All Stability   : Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : Implement
+    //
+    //  Comments  : Any_Comments
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
 BriefEvolvixName _AsciiAbbreviation       = 000 ; 
 BriefEvolvixName _AsciiAbbreviation _U000 = 000 ;
                   AsciiAbbreviation _U000 = 000 ;
@@ -423,98 +497,132 @@ Examples for Abbreviations
 
     //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
     //  NUL             = Null      =  Hex: \u0000  = Dec: \U0
-    //  Main Purpose    : NotAvailable_NoData_NoCode   
+    //  Main Purpose    : Control_NotAvailable_NoData_NoCode   
+    //                    
+    //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+    //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+    //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+    //                    
     //  Semantics       : Denotes "Nothing" (not even "zero"), no code, no data.
-    //  Comments        : Careful with C-strings that are terminated by NULL in C: \0
+    //                    Idea: Generate this, whenever the parser would have
+    //                    seen something, but didn't. Problem: This may produce
+    //                    many C strings that terminate early... =>
+    //                    find different way to communicate Epsiolon...
+    //                    Also: Lexers do not need this ability.
+    //                    
+    //  Maturity        : Edit OK | Semantic OKO | Realism OK   
+    //  Status Decision : Testing Undecided         // not InProduction Decided
+    //  Status Idea     : IsComplicated IsTricky    // not RealSuccess IsLimited
+    //  All Stability   : Experimental         // not Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : DefinePreciseSemantics
+    //
+    //  Comments  : Careful with C-strings that are terminated by NULL in C: \0
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  TextSymbol_Control_NotAvailable_NoData_NoCode   :   '\u0000'  ;   
+    //
+    //  TextSymbol_Control_NotAvailable_NoData_NoCode  : '\u0000'; // comment  
+    //
 Null_cNUL       = 0 ; 
 Null_cNUL_U0    = 0 ;
      cNUL_U0    = 0 ;
-Text_NotAvailable_cNUL_U0             = 0  ;
+Text_NotAvailable_cNUL_U0       = 0  ;
 TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0      = 0  ;   
 TextSymbol_Control_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0 = 0  ;
  
- 
-    //  .               = Full Stop  =  Hex: \u002E  = Dec: \U46
-    //  Main Purpose    : DotNameOfItem_PointingToContent:    
-    //  Semantics       : Identify by Name the Content of Features (Variables, Functions, Items, Constructs, ...) 
-    //  Comments        : General meaning: "Name of Something".
-    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent   :   '.'  ;  
-Item_pDOT       = 46 ; 
-Item_pDOT_U46   = 46 ; 
-     pDOT_U46   = 46 ; 
-Text_Dot_or_NameOfItem_pDOT_U46   = 46 ; 
-TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Brief_pDOT_U46   = 46 ; 
-TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Unicode_FULL_STOP_Brief_pDOT_U46    = 46 ; 
 
-
-    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
-    //  SOH             = Start of Heading  =  Hex: \u0001  = Dec: \U1
-    //  Main Purpose    : Punctuation_Symbol_StartTransmissionOfHeading   
-    //  Semantics       : Automatically Starts a Transmission or  
-    //                    ends previous Text or Heading if in a Transmission.
-    //  Comments        : From Telegraph era; may reinterpret in Evolvix.
-    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  TextSymbol_Control_Start_TransmissionOfHeading  : '\u0001'; // comment  
-StartHead_cSOH    = 1 ; 
-StartHead_cSOH_U1 = 1 ;
-          cSOH_U1 = 1 ;
-Text_StartOfHeading_cSOH_U1             = 1 ;
-TextSymbol_Control_Start_TransmissionOfHeading_Brief_cSOH_U1      = 1 ;   
-TextSymbol_Control_Start_TransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1  = 1 ;   
-
-
-
+See below for more... (now we have a full table, not just a few scraps).
 
 
 Evolvix Punctuation Symbols List
-********************************************************************************
-
-Structure of the list below::
-
-Dec                     Symbol          Description context
-1	001	01	00000001	SOH	&#001;	 	Start of Heading
+################################################################################
 
 
 Here are the Evolvix Punctuation Symbols recognized by the Lexer/Parser.
-These are ready for copy/pasting/adapting into multiple contexts::
+These are ready for copy/pasting/adapting into multiple contexts.
+
+
+        
+        DELETE: once done: 
+                Structure of the original list below::
+                
+                Dec                     Symbol          Description context
+                1	001	01	00000001	SOH	&#001;	 	Start of Heading
+        
+
+
+ 
+ASCII 0-31: Control Symbols
+================================================================================
 
 
 
-
-
-
+ 
 
     //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
     //  NUL             = Null      =  Hex: \u0000  = Dec: \U0
-    //  Main Purpose    : NotAvailable_NoData_NoCode   
+    //  Main Purpose    : Control_NotAvailable_NoData_NoCode   
+    //                    
+    //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+    //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+    //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+    //                    
     //  Semantics       : Denotes "Nothing" (not even "zero"), no code, no data.
-    //  Comments        : Careful with C-strings that are terminated by NULL in C: \0
+    //                    Idea: Generate this, whenever the parser would have
+    //                    seen something, but didn't. Problem: This may produce
+    //                    many C strings that terminate early... =>
+    //                    find different way to communicate Epsiolon...
+    //                    Also: Lexers do not need this ability.
+    //                    
+    //  Maturity        : Edit OK | Semantic OKO | Realism OK   
+    //  Status Decision : Testing Undecided         // not InProduction Decided
+    //  Status Idea     : IsComplicated IsTricky    // not RealSuccess IsLimited
+    //  All Stability   : Experimental         // not Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : DefinePreciseSemantics
+    //
+    //  Comments  : Careful with C-strings that are terminated by NULL in C: \0
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  TextSymbol_Control_NotAvailable_NoData_NoCode   :   '\u0000'  ;   
+    //
+    //  TextSymbol_Control_NotAvailable_NoData_NoCode  : '\u0000'; // comment  
+    //
 Null_cNUL       = 0 ; 
 Null_cNUL_U0    = 0 ;
      cNUL_U0    = 0 ;
-Text_NotAvailable_cNUL_U0             = 0  ;
+Text_NotAvailable_cNUL_U0       = 0  ;
 TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0      = 0  ;   
 TextSymbol_Control_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0 = 0  ;
  
 
+
     //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
     //  SOH             = Start of Heading  =  Hex: \u0001  = Dec: \U1
-    //  Main Purpose    : Punctuation_Symbol_StartTransmissionOfHeading   
-    //  Semantics       : Automatically Starts a Transmission or  
+    //  Main Purpose    : Control_Start_TransmissionOfHeading   
+    //                    
+    //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+    //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+    //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+    //                    
+    //  Semantics       : Automatically(?) starts a Transmission or  
     //                    ends previous Text or Heading if in a Transmission.
-    //  Comments        : From Telegraph era; may reinterpret in Evolvix.
+    //                    
+    //                    
+    //  Maturity        : Edit OK | Semantic OKO | Realism OK   
+    //  Status Decision : Testing Undecided         // not InProduction Decided
+    //  Status Idea     : IsComplicated IsTricky    // not RealSuccess IsLimited
+    //  All Stability   : Experimental         // not Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : DefinePreciseSemantics
+    //
+    //  Comments  : From Telegraph era; may get reinterpreted in Evolvix.
+    //              
+    //              
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //
     //  TextSymbol_Control_Start_TransmissionOfHeading  : '\u0001'; // comment  
+    //
 StartHead_cSOH    = 1 ; 
 StartHead_cSOH_U1 = 1 ;
           cSOH_U1 = 1 ;
@@ -525,6 +633,12 @@ TextSymbol_Control_Start_TransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cS
 
 
 
+////////////   Continue here -------------------------------------------------------- 
+
+
+////////////   Paste older first into Newer second 
+////////////   revert indent when done.
+////////////   Add content from Unstructured file... 
 
 //  Starting Text automatically ends previous Heading or starts a Transmission if none was started yet.
 B1: StartText_cSTX 
@@ -534,6 +648,42 @@ E:  PunctSymbol_StartText_cSTX_U2
 S:  Evolvix_Punctuation_Symbol_Start_of_Text_cSTX_U2
 T:  Evolvix_Punctuation_Symbol_Start_of_Text_Unicode_START_OF_TEXT_Brief_cSTX_U2
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
 
 //  Automatically also ends Text and Heading (but not Transmission)
 B1: EndText_cETX 
@@ -542,6 +692,43 @@ B3:         cETX_U3
 E:  PunctSymbol_EndText_cETX_U3
 S:  Evolvix_Punctuation_Symbol_End_of_Text_cETX_U3
 T:  Evolvix_Punctuation_Symbol_End_of_Text_Unicode_END_OF_TEXT_Brief_cETX_U3
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 //  End of Transmission automatically also ends Heading and Text
@@ -555,6 +742,43 @@ S:  Evolvix_Punctuation_Symbol_EndOfTransmission_cEOT_U4
 T:  Evolvix_Punctuation_Symbol_EndOfTransmission_Unicode_END_OF_TRANSMISSION_Brief_cEOT_U4
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 //  Used at the end of a Message or Question to elicit a response from the receiving end to 
 //  see if everything is OK and the previous transmission was received.   Expected Replies:  ACK   or NAK
 B1: Enquire_cENQ 
@@ -563,6 +787,43 @@ B3:         cENQ_U5
 E:  PunctSymbol_Enquire_cENQ_U5
 S:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_cENQ_U5
 T:  Evolvix_Punctuation_Symbol_Ask_ForAnswerToPreceedingQuestion_or_IfTransmissionOfDataWasOK_or_Enquire_Unicode_ENQUIRY_Brief_cENQ_U5
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 //  ASCII Acknowledgment = Positive Acknowledgment. It pairs with Negative Acknowledgment to give
@@ -575,6 +836,43 @@ E:  PunctSymbol_Yes_OK_Agree_cACK_U6
 S:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_cACK_U6
 T:  Evolvix_Punctuation_Symbol_Yes_OK_Agree_Positive_Acknowledgment_Unicode_ACKNOWLEDGE_Brief_cACK_U6
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 //  Alert User (Acoustic or other configured Signal for getting a users attention) in  C: \a
 B1: Alert_cBEL 
@@ -583,6 +881,43 @@ B3:       cBEL_U7
 E:  PunctSymbol_AlertUser_cBEL_U7
 S:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_DefaultBell_cBEL_U7
 T:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_DefaultBell_Unicode_BELL_Brief_cBEL_U7
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
 
 
 
@@ -609,6 +944,43 @@ S:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_cBS_U8
 T:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_BACKSPACE_Brief_cBS_U8
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 
 //  Horizontal Tab (Move Implied)  in   C: \t  
@@ -622,6 +994,35 @@ E:  PunctSymbol_TabHoriz_cHT_U9
 S:  Evolvix_Punctuation_Symbol_Horizontal_Tab_cHT_U9
 T:  Evolvix_Punctuation_Symbol_Horizontal_Tab_Unicode_CHARACTER_TABULATION_Brief_cHT_U9
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       : Whitespace creating distance.
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _w AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _w AsciiAbbreviation _U000 = 000 ;
+                              w AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Whitespace_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Whitespace_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
+
+
 
 //  New Line = Line Feed in   C: \n   always implies "CR" as well to be consistent between Unix and Windows
 B1: NewLine_cLF 
@@ -630,6 +1031,33 @@ B3:         cLF_U10
 E:  PunctSymbol_NewLine_cLF_U10
 S:  Evolvix_Punctuation_Symbol_NewLine_cLF_U10
 T:  Evolvix_Punctuation_Symbol_NewLine_LineFeed_Unicode_LINE_FEED_LF_Brief_cLF_U10
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       : Whitespace creating distance.
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _w AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _w AsciiAbbreviation _U000 = 000 ;
+                              w AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Whitespace_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Whitespace_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
 
 
 //  Vertical Tab (Evolvix: Move implied; Position in Line after VT is at Start) in   C: \v  
@@ -643,6 +1071,33 @@ E:  PunctSymbol_TabVert_cVT_U11
 S:  Evolvix_Punctuation_Symbol_Vertical_Tab_cVT_U11
 T:  Evolvix_Punctuation_Symbol_Vertical_Tab_Unicode_LINE_TABULATION_Brief_cVT_U11
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       : Whitespace creating distance.
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _w AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _w AsciiAbbreviation _U000 = 000 ;
+                              w AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Whitespace_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Whitespace_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 //  New Form (could be online or anything, not necessarily next page)  Form Feed in   C: \f  
 B1: NewForm_cFF 
@@ -653,6 +1108,33 @@ S:  Evolvix_Punctuation_Symbol_NewForm_cFF_U12
 T:  Evolvix_Punctuation_Symbol_NewForm_FormFeed_Unicode_FORM_FEED_FF_Brief_cFF_U12
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       : Whitespace creating distance.
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _w AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _w AsciiAbbreviation _U000 = 000 ;
+                              w AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Whitespace_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Whitespace_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 //  Goto Start of the *Same* Line  =  Carriage Return *without* NewLine in   C: \r   
 //  allows interesting progress-bar semantics. 
 B1: GotoStartOfLine_cCR
@@ -661,6 +1143,33 @@ B3:                 cCR_U13
 E:  PunctSymbol_GotoStartOfLine_cCR_U13
 S:  Evolvix_Punctuation_Symbol_Goto_the_Start_of_the_Same_Line_cCR_U13
 T:  Evolvix_Punctuation_Symbol_GotoStartOfSameLine_Unicode_CARRIAGE_RETURN_CR_Brief_cCR_U13
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       : Whitespace creating distance.
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _w AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _w AsciiAbbreviation _U000 = 000 ;
+                              w AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Whitespace_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Whitespace_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 
@@ -688,6 +1197,43 @@ E:  PunctSymbol_EmphasisOn_cSO_U14
 S:  Evolvix_Punctuation_Symbol_Default_Emphasis_On_cSO_U14
 T:  Evolvix_Punctuation_Symbol_Default_Highlighting_Start_X_on_ShiftOut_Unicode_SHIFT_OUT_Brief_cSO_U14
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 //  Shift In  (put back in the blackribbon, away with the red, so the following text is black)  =  X-Off
 //  Shift_In_X_Off reinterpreted in Evolvix as "Default Emphasis Off" for following Text (see in Evolvix: XYZ!!)
 //  Rethink SO SI in light of Nested Outlines etc... We only need bullet points and headings to create outlines
@@ -697,6 +1243,43 @@ B3:       cSI_U15
 E:  PunctSymbol_EmphasisOff_cSI_U15
 S:  Evolvix_Punctuation_Symbol_Default_Emphasis_Off_cSI_U15
 T:  Evolvix_Punctuation_Symbol_Default_Highlighting_End_X_off_ShiftIn_Unicode_SHIFT_OUT_Brief_cSI_U15
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 //  Experimental Semantics for transmitting raw data in Evolvix:
@@ -714,6 +1297,43 @@ S:  Evolvix_Punctuation_Symbol_DataLinkEscape_RawDataBoxSizeMarker_cDLE_U16
 T:  Evolvix_Punctuation_Symbol_DataLinkEscape_RawDataBoxSizeMarker_Unicode_DATA_LINK_ESCAPE_Brief_cDLE_U16
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 
 //  Recommended: Following the most common interpretation of DC1 as XON
@@ -724,6 +1344,43 @@ B3:          cDC1_XON_U17
 E:  PunctSymbol_Continue_After_Pause_cDC1_XON_U17
 S:  Evolvix_Punctuation_Symbol_Continue_After_Pause_or_Resume_Transmission_cDC1_XON_U17
 T:  Evolvix_Punctuation_Symbol_Continue_After_Pause_or_Resume_Transmission_Unicode_DEVICE_CONTROL_ONE_Brief_cDC1_XON_U17
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 
@@ -737,6 +1394,43 @@ S:  Evolvix_Punctuation_Symbol_Reset_and_Start_FromBeginning_cDC2_ON_U18
 T:  Evolvix_Punctuation_Symbol_Reset_and_Start_FromBeginning_DEVICE_CONTROL_TWO_Brief_cDC2_ON_U18
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 //  Recommended: Following the most common interpretation of DC3 as XOFF
 //  DC3 XOFF = Pause Transmission = SoftInterrupt = Interrupt with a view to continue = Pause
@@ -748,6 +1442,43 @@ S:  Evolvix_Punctuation_Symbol_Pause_Transmission_or_Work_And_PlanToContinue_cDC
 T:  Evolvix_Punctuation_Symbol_Pause_Transmission_or_Work_And_PlanToContinue_Unicode_DEVICE_CONTROL_THREE_Brief_cDC3_XOFF_U19
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 //  Experimental in Evolvix:
 //  DC4 HardInterrupt = Interrupt Terminally and Report Intermediate Results = Stop
@@ -757,6 +1488,43 @@ B3:      cDC4_ON_U20
 E:  PunctSymbol_HardInterrupt_cDC4_ON_U20
 S:  Evolvix_Punctuation_Symbol_Interrupt_Terminally_and_Report_Intermediate_Results_cDC4_ON_U20
 T:  Evolvix_Punctuation_Symbol_Interrupt_Terminally_and_Report_Intermediate_Results_DEVICE_CONTROL_FOUR_Brief_cDC4_ON_U20
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 
@@ -771,6 +1539,43 @@ S:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_cNAK_U21
 T:  Evolvix_Punctuation_Symbol_No_KO_Disagree_Negative_Acknowledgment_Unicode_NEGATIVE_ACKNOWLEDGE_Brief_cNAK_U21
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 //  SynchronousIdle  Experimental Evolvix Semantics:  I'm Ready to accept New WorkUnits
 //  see also: http://en.wikipedia.org/wiki/Synchronous_idle
@@ -780,6 +1585,43 @@ B3:      cSYN_U22
 E:  PunctSymbol_SynchronousIdle_cSYN_U22
 S:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_cSYN_U22
 T:  Evolvix_Punctuation_Symbol_SynchronousIdle_And_ReadyTo_Accept_NewWorkUnits_Unicode_SYNCHRONOUS_IDLE_Brief_cSYN_U22
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 
@@ -794,6 +1636,43 @@ S:  Evolvix_Punctuation_Symbol_End_Transmission_Block_cETB_U23
 T:  Evolvix_Punctuation_Symbol_End_Transmission_Block_Unicode_END_OF_TRANSMISSION_BLOCK_Brief_cETB_U23
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 
 //  CAN is used to indicate that the data (or scheduled operation) with which it is associated are in error or are to be disregarded.
@@ -803,6 +1682,43 @@ B3:        cCAN_U24
 E:  PunctSymbol_Cancel_cCAN_U24
 S:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_cCAN_U24
 T:  Evolvix_Punctuation_Symbol_Cancel_Scheduled_Operation_Data_Is_Wrong_Unicode_CANCEL_Brief_cCAN_U24
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 
@@ -817,6 +1733,43 @@ B3:            cEM_U25
 E:  PunctSymbol_Error_No_Space_for_Writing_cEM_U25
 S:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_cEM_U25
 T:  Evolvix_Punctuation_Symbol_Error_No_Space_for_Writing_Unicode_END_OF_MEDIUM_Brief_cEM_U25
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 
@@ -834,6 +1787,43 @@ S:  Evolvix_Punctuation_Symbol_Substituted_Text_Starts_Here_cSUB_U26
 T:  Evolvix_Punctuation_Symbol_Substituted_Text_Starts_Here_Unicode_SUBSTITUTE_Brief_cSUB_U26
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 
 //  DoNot Use Yet
@@ -848,6 +1838,43 @@ B3:        cESC_U27
 E:  PunctSymbol_Escape_cESC_U27
 S:  Evolvix_Punctuation_Symbol_Escape_Current_Context_cESC_U27
 T:  Evolvix_Punctuation_Symbol_Escape_Current_Context_Or_Operation_Unicode_ESCAPE_Brief_cESC_U27
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 //////////////////////// 4 Dimensional Data structuring System: 
@@ -879,6 +1906,43 @@ E:  PunctSymbol_FileSeparator_cFS_U28
 S:  Evolvix_Punctuation_Symbol_FileSeparator_cFS_U28
 T:  Evolvix_Punctuation_Symbol_FileSeparator_Unicode_INFORMATION_SEPARATOR_FOUR_Brief_cFS_U28
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 
 //  Group Separator  == Table2D?  many tables == 3D?
 B1: GroupSep_cGS 
@@ -887,6 +1951,43 @@ B3:          cGS_U29
 E:  PunctSymbol_GroupSeparator_cGS_U29
 S:  Evolvix_Punctuation_Symbol_GroupSeparator_or_Table2D_cGS_U29
 T:  Evolvix_Punctuation_Symbol_GroupSeparator_or_Table2D_Unicode_INFORMATION_SEPARATOR_THREE_Brief_cGS_U29
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
 //  Record Separator  == Row?  many rows == 2D?
@@ -898,6 +1999,43 @@ S:  Evolvix_Punctuation_Symbol_RecordSeparator_or_Row_cRS_U30
 T:  Evolvix_Punctuation_Symbol_RecordSeparator_or_Row_Unicode_INFORMATION_SEPARATOR_TWO_Brief_cRS_U30
 
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
 //  Unit Separator  == Field?  many fields == 1D?
 B1: UnitSep_cUS 
 B2: UnitSep_cUS_U31
@@ -906,19 +2044,64 @@ E:  PunctSymbol_UnitSeparator_cUS_U31
 S:  Evolvix_Punctuation_Symbol_UnitSeparator_or_Field_cUS_U31
 T:  Evolvix_Punctuation_Symbol_UnitSeparator_or_Field_Unicode_INFORMATION_SEPARATOR_ONE_Brief_cUS_U31
 
+ 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
+ASCII 32-47: First Punctuation Section
+================================================================================
 
 
 Prefixes for Abbreviations of 7 bit ASCII Symbols 
 To construct the BriefNameAbbreviationCore 
-(pAA in    BriefName_pAA_U#  , where p is the Prefix)
-    c  = control             use as cRS
-    w  = whitespace          use as wSP
-    p  = punctuation         use as pDOT
-    bo = bracket pair open   use as boRO , SQ , CU for ROund SQuare CUrly
-    bc = bracket pair close  use as bc
-    d  = digit               use as d8
-    ll = lower case letter   use as ll_x_U##
-    ul = upper case letter   use as ul_X_U##
+(PAA in    BriefName_PAA_U#  , where P is the Prefix and AA the AsciiAbbrev.)
+
+ Brief   SymbolType          Example:
+    c  = Control             use as cRS
+    w  = Whitespace          use as wSP
+    p  = Punctuation         use as pDOT
+    bo = BracketOpen         use as boRO , SQ , CU for ROund SQuare CUrly
+    bc = BracketClose        use as bc
+    d  = Digit               use as d8
+    ls = LetterSmall         use as ls_x_U##
+    lc = LetterCapital       use as lc_X_U##
+    u  = UnicodeByteUTF8     use as u128, u129, ... u255   to enable UTF-8 
+    u  = Byte                use as u128, u129, ... u255   to enable UTF-8 
+
 
 
 
@@ -937,6 +2120,42 @@ E:  PunctSymbol_Space_pSP_U32
 S:  Evolvix_Punctuation_Symbol_Space_pSP_U32
 T:  Evolvix_Punctuation_Symbol_Space_Unicode_SPACE_Brief_pSP_U32
 
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //                    
+                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
+                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+                //                    
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //  Semantics       : Whitespace creating distance.                  
+                //                    General_Description_of_Semantics
+                //                    
+                //
+                //
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _w AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _w AsciiAbbreviation _U000 = 000 ;
+                              w AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Whitespace_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Whitespace_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
+
 //  !             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 
@@ -948,6 +2167,37 @@ B3:           pEXM_U33
 E:  PunctSymbol_ExclamationMark_Info_pEXM_U33
 S:  Evolvix_Punctuation_Symbol_ExclamationMark_Info_pEXM_U33
 T:  Evolvix_Punctuation_Symbol_ExclamationMark_Info_Unicode_EXCLAMATION_MARK_Brief_pEXM_U33
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  "             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -960,6 +2210,37 @@ B3:      NUL_U0
 E:  PunctSymbol_QuoteDouble_Text_ Append_B3
 S:  Evolvix_Punctuation_Symbol_QuoteDouble_TextStartOrEnd_ Append_B3
 T:  Evolvix_Punctuation_Symbol_QuoteDouble_TextStartOrEnd_Unicode_ QUOTATION MARK _Brief_ Append_B3
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  #             =  NameOfCharacter
@@ -973,6 +2254,37 @@ E:  PunctSymbol_Hash_Link_ Append_B3
 S:  Evolvix_Punctuation_Symbol_Hash_Link_ Append_B3
 T:  Evolvix_Punctuation_Symbol_Hash_LinkReference_Unicode_ NUMBER SIGN _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  $             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -985,6 +2297,37 @@ E:  PunctSymbol_Dollar_Execution_ Append_B3
 S:  Evolvix_Punctuation_Symbol_Dollar_ExecutionTryCostLimit_ Append_B3
 T:  Evolvix_Punctuation_Symbol_Dollar_ExecutionTryCostLimit_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  %             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -996,6 +2339,37 @@ B3:      NUL_U0
 E:  PunctSymbol_Percent_TechDetails_ Append_B3
 S:  Evolvix_Punctuation_Symbol_Percent_VM_TechnicalDetails_ Append_B3
 T:  Evolvix_Punctuation_Symbol_Percent_VM_TechnicalDetails_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  &             =  NameOfCharacter
@@ -1008,6 +2382,37 @@ B3:      NUL_U0
 E:  PunctSymbol_AND_Modifier_ Append_B3
 S:  Evolvix_Punctuation_Symbol_AND_Modifier_ Append_B3
 T:  Evolvix_Punctuation_Symbol_AND_Modifier_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  '             =  NameOfCharacter
@@ -1022,23 +2427,37 @@ S:  Evolvix_Punctuation_Symbol_QuoteSingle_TextStartOrEnd_ Append_B3
 T:  Evolvix_Punctuation_Symbol_QuoteSingle_TextStartOrEnd_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
 
-
-
-
-    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
-    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
-    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-    //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
-    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
-BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
-BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
-                  bc AsciiAbbreviation _U000 = 000 ;
-Text_ ExplicitName _AddB3             = 000 ;
-TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
-TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 
@@ -1054,6 +2473,38 @@ E:  PunctSymbol_BracketRoundOpen_ Append_B3
 S:  Evolvix_Punctuation_Symbol_BracketRoundOpen_ Append_B3
 T:  Evolvix_Punctuation_Symbol_BracketRoundOpen_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+            
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
+                              bc AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+            
+
+
 
 //  )             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1066,6 +2517,39 @@ E:  PunctSymbol_BracketRoundClose_ Append_B3
 S:  Evolvix_Punctuation_Symbol_BracketRoundClose_ Append_B3
 T:  Evolvix_Punctuation_Symbol_BracketRoundClose_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+            
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                //                    different meanings, generally associated with 
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments  : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
+                              bc AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
+
+
+
+
 
 //  *             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1077,6 +2561,37 @@ B3:      NUL_U0
 E:  PunctSymbol_Star_Multiply_ Append_B3
 S:  Evolvix_Punctuation_Symbol_Star_Multiply_ Append_B3
 T:  Evolvix_Punctuation_Symbol_Star_Multiply_Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  +             =  NameOfCharacter
@@ -1090,6 +2605,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  ,             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1101,6 +2647,37 @@ B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  -             =  NameOfCharacter
@@ -1115,21 +2692,78 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
  
     //  .               = Full Stop  =  Hex: \u002E  = Dec: \U46
     //  Main Purpose    : DotNameOfItem_PointingToContent:    
-    //  Semantics       : Identify by Name the Content of Features (Variables, Functions, Items, Constructs, ...) 
-    //  Comments        : General meaning: "Name of Something".
+    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+    //                    different meanings, generally associated with 
+    //                        .Name or .Item or .Feature
+    //                    
+    //                    Identify by Name the Content of Features 
+    //                    (Variables, Functions, Items, Constructs, ...) 
+    //                    
+    //                    General meaning: "Name of Something".
+    //                    
+    //                    A leading dot after whitespace indicates
+    //                    that what follows is to be interpreted as an
+    //                    Identifier that gives the Name of an Item.
+    //                    The operation associated with the dot: 
+    //                    Return the Content of the Item named by the Identifier.
+    //                    
+    //  Maturity        : Edit OK | Semantic OKO | Realism OK   
+    //  Status Decision : Testing Undecided         // not InProduction Decided
+    //  Status Idea     : IsComplicated IsTricky    // not RealSuccess IsLimited
+    //  All Stability   : Experimental         // not Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : 
+    //
+    //  Comments  : Any_Comments
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //
     //  TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent   :   '.'  ;  
+    //
 Item_pDOT       = 46 ; 
 Item_pDOT_U46   = 46 ; 
      pDOT_U46   = 46 ; 
 Text_Dot_or_NameOfItem_pDOT_U46   = 46 ; 
 TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Brief_pDOT_U46   = 46 ; 
 TextSymbol_Punctuation_FullStop_or_DotNameOfItem_PointingToContent_Unicode_FULL_STOP_Brief_pDOT_U46    = 46 ; 
+
+
+        
 
 
 
@@ -1145,6 +2779,40 @@ B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
+
+ASCII 48-57: Digits 
+================================================================================
 
 
 //  0             =  NameOfCharacter
@@ -1169,10 +2837,20 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
     //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
     //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
     //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
+    //
+    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+    //  Status Decision : InProduction Testing Undecided Decided
+    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+    //  All Stability   : Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : Implement
+    //
+    //  Comments  : Any_Comments
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //
     //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
 BriefEvolvixName _d AsciiAbbreviation       = 000 ; 
 BriefEvolvixName _d AsciiAbbreviation _U000 = 000 ;
                   d AsciiAbbreviation _U000 = 000 ;
@@ -1201,6 +2879,12 @@ TextSymbol_Digit_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _Ad
 56	070	38	00111000	8	&#56;	 	Eight
 57	071	39	00111001	9	&#57;	 	Nine
  
+ 
+ 
+ 
+ 
+ASCII 58-64: Early Middle Punctuation Section
+================================================================================
 
 //  :             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1214,6 +2898,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  ;             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1225,6 +2940,37 @@ B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  <             =  NameOfCharacter
@@ -1238,6 +2984,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  =            =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1250,6 +3027,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  >             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1262,6 +3070,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  ?             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1274,6 +3113,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  @             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1286,6 +3156,40 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
+
+ASCII 65-90: Letters: Upper Case
+================================================================================
 
 
 //               =  NameOfCharacter
@@ -1303,10 +3207,20 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
     //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
     //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
     //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
+    //
+    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+    //  Status Decision : InProduction Testing Undecided Decided
+    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+    //  All Stability   : Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : Implement
+    //
+    //  Comments  : Any_Comments
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //
     //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
 BriefEvolvixName _lc AsciiAbbreviation       = 000 ; 
 BriefEvolvixName _lc AsciiAbbreviation _U000 = 000 ;
                   lc AsciiAbbreviation _U000 = 000 ;
@@ -1351,6 +3265,10 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 89	131	59	01011001	Y	&#89;	 	Uppercase Y
 90	132	5A	01011010	Z	&#90;	 	Uppercase Z
 
+ASCII 91-96: Late Middle Punctuation Section
+================================================================================
+ 
+
 
 //  [             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1362,6 +3280,35 @@ B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _bo AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _bo AsciiAbbreviation _U000 = 000 ;
+                                  bo AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_BracketOpen_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_BracketOpen_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
 
 
 //  \             =  NameOfCharacter
@@ -1375,6 +3322,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  ]             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1386,6 +3364,36 @@ B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
+
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
+                                  bc AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
 
 
 //  ^             =  NameOfCharacter
@@ -1399,6 +3407,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  _             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1411,6 +3450,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 //  `             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1423,8 +3493,41 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
+ ASCII 97-122: Letters: Lower Case
+================================================================================
 
     
 //               =  NameOfCharacter
@@ -1441,10 +3544,20 @@ PunctSymbol_UpperCase_a_to_z_KeywordIfLeading_Identifier__U97to122
     //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
     //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
     //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
+    //
+    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+    //  Status Decision : InProduction Testing Undecided Decided
+    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+    //  All Stability   : Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : Implement
+    //
+    //  Comments  : Any_Comments
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //
     //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
 BriefEvolvixName _ls AsciiAbbreviation       = 000 ; 
 BriefEvolvixName _ls AsciiAbbreviation _U000 = 000 ;
                   ls AsciiAbbreviation _U000 = 000 ;
@@ -1488,6 +3601,10 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 122	172	7A	01111010	z	&#122;	 	Lowercase z
 
 
+ASCII 123-127: Final Punctuation Section
+================================================================================
+
+
 //  {             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
 123	173	7B	01111011	{	&#123;	 	Opening brace
@@ -1501,22 +3618,35 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
 
 
 
-
-    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
-    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
-    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-    //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
-    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
-BriefEvolvixName _bo AsciiAbbreviation       = 000 ; 
-BriefEvolvixName _bo AsciiAbbreviation _U000 = 000 ;
-                  bo AsciiAbbreviation _U000 = 000 ;
-Text_ ExplicitName _AddB3             = 000 ;
-TextSymbol_BracketOpen_ SpeakingName _Brief _AddB3      = 000 ;   
-TextSymbol_BracketOpen_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
-
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _bo AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _bo AsciiAbbreviation _U000 = 000 ;
+                                  bo AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_BracketOpen_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_BracketOpen_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
 
 
 
@@ -1531,23 +3661,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
-
-
-    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
-    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
-    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-    //  Semantics       : General_Description_of_Semantics
-    //  Comments        : Any_Comments
-    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
-BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
-BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
-                  bc AsciiAbbreviation _U000 = 000 ;
-Text_ ExplicitName _AddB3             = 000 ;
-TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
-TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
-
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  }             =  NameOfCharacter
@@ -1561,6 +3705,36 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _bc AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _bc AsciiAbbreviation _U000 = 000 ;
+                                  bc AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_BracketClose_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_BracketClose_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+
+
 
 //  ~            =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   
@@ -1573,8 +3747,37 @@ E:  PunctSymbol_ ExplicitName _ Append_B3
 S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
-
-
+                
+                    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                    //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                    //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+                    //                    different meanings, generally associated with 
+                    //                    
+                    //                    General_Description_of_Semantics
+                    //                    
+                    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                    //  Status Decision : InProduction Testing Undecided Decided
+                    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                    //  All Stability   : Testing Recommended Stable  
+                    //  All Importance  : Essential VeryLongTerm   
+                    //  Workflow Next   : Implement
+                    //
+                    //  Comments  : Any_Comments
+                    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                    //
+                    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                    //
+                BriefEvolvixName _p AsciiAbbreviation       = 000 ; 
+                BriefEvolvixName _p AsciiAbbreviation _U000 = 000 ;
+                                  p AsciiAbbreviation _U000 = 000 ;
+                Text_ ExplicitName _AddB3             = 000 ;
+                TextSymbol_Punctuation_ SpeakingName _Brief _AddB3      = 000 ;   
+                TextSymbol_Punctuation_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+                
+                
+                
 
 
 //  Experimental Semantics: See  DelPrev_BS_U8  for details.
@@ -1586,6 +3789,35 @@ B3:         cDEL_U127
 E:  PunctSymbol_DeleteNextSymbol_cDEL_U127
 S:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_cDEL_U127
 T:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_DELETE_Brief_cDEL_U127
+
+
+                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
+                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
+                //  Semantics       :  
+                //                    
+                //                    General_Description_of_Semantics
+                //                    
+                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+                //  Status Decision : InProduction Testing Undecided Decided
+                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+                //  All Stability   : Testing Recommended Stable  
+                //  All Importance  : Essential VeryLongTerm   
+                //  Workflow Next   : Implement
+                //
+                //  Comments        : Any_Comments
+                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+                //
+                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+                //
+            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
+            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
+                              c AsciiAbbreviation _U000 = 000 ;
+            Text_ ExplicitName _AddB3             = 000 ;
+            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
+            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+            
 
 
  
@@ -1616,6 +3848,14 @@ UTF-8 parsing?? How?? in ANTLR??   maybe only allowed in Strings??  """ """? or 
     //  Main Purpose    : Map the upper 128 bits of a byte to a valid Unicode UTF-8 Fragment.   
     //  Semantics       : No semantics other than "I am a Unicode Fragment"; 
     //                    Requires UTF8 sequence to say what difference this fragment makes. 
+    //
+    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+    //  Status Decision : InProduction Testing Undecided Decided
+    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+    //  All Stability   : Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : Implement
+    //
     //  Comments        : This merely transmits TextBytes. 
     //                    Interpretation must happen in context.
     //                    Layout below first follows the classical standard above; then adapts.
@@ -1656,16 +3896,83 @@ TextSymbol_Byte_U130                                = 130 ;
 
 
 
+Open questions on ASCII and UniCode Semantics
+################################################################################
+
+Why Develop Keywords and Semantics for Control Characters?
+================================================================================ 
+
+We are likely to need these concepts anyway. 
+Before we re-invent the wheel go to the wheel shop...
+
+Below we discuss what grew over decades into the ASCII 
+and UniCode standard and how it might be
+Interpreted in Evolvix.
+
+
+See also in:
+http://en.wikipedia.org/wiki/C0_and_C1_control_codes
 
 
 
 
+Open questions on Control Symbols Semantics in Evolvix
+================================================================================ 
 
+- as key words
+- within Text (escaped)
+- in transmission protocols.
+- in Terminal Control Keys (Interactive!) e.g. Ctrl-C = EndOfText.... but also intertupt... think about how to define this... (convention makes no sense: CTRL-Q = XON!!)
+-
+
+Interesting concepts / Questions for interactive work with Evolvix:
+
+        //  Move up/down using TabVert TabHoriz????
+        //  Is there a way to encode the Pageup PageDown DocumnetBegin DocumentEnd  
+        //  PlayStart PlayStop (Video...) 
+        //  Cursor up,left down, right...
+        //  more or less loud   (some threshold for indicating something interesting??)
+        //  more or less bright (some color contrast/threshold setting in visualizations...)
+        
+        // and can we check if control keys are pressed?
+        Tab?
+        Shift?
+        Ctrl?
+        Alt?
+        Cmd?
+        Esc?  = escape from current context to previous context and keep going to reach Home
+        => ESC == the home button on the key board...
+
+Device Control Bad assignment because against XOFF/XON= 
+            1 Start
+            2 Pause
+            3 Continue
+            4 Stop
+Better Alternative:
+    DC1 XON  = Resume Transmission = Continue after SoftInterrupt Continue
+    DC2 Reset and Start from Beginning = Start
+    DC3 XOFF = Pause Transmission = SoftInterrupt = Interrupt with a view to continue = Pause
+    DC4 HardInterrupt = Interrupt Terminally and Report Intermediate Results = Stop
+
+
+Open questions on Punctuation Symbols Semantics in Evolvix
+================================================================================ 
+
+
+Null_cNUL_U0_
+StartHead_cSOH_U1_
+
+List of all Symbols in ASCII that have Open Questions
+================================================================================ 
+
+TODO: compile from above...
+
+Almost all Control Symbols... etc...
 
 
 
 Punctuation Symbol Keywords for Unicode Control Characters --- TODO in Future
-================================================================================
+################################################################################
 
 TODO: Develop this later.
 
@@ -1824,6 +4131,128 @@ See this list at beginning of UniCode Defs:
 00BF;INVERTED QUESTION MARK;Po;0;ON;;;;;N;;;;;
 
 
+
+
+
+
+Appendix
+################################################################################
+
+
+Document History
+================================================================================
+
+ChangeLog of Older Entries
+
+..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
+
+Modified  by Laurence Loewe   on 2014-07-31 version v0r2c5 "Renamed file (c4) and moved out stuff to TextTypes EDDDb98"
+Modified  by Laurence Loewe   on 2014-07-29 version v0r2c3 "Unicode lexeme progress..."
+Modified  by Laurence Loewe   on 2014-07-28 version v0r2c2 "Working on Names"
+Modified  by Laurence Loewe   on 2014-07-27 version v0r2c1 "Working on Names"
+Created   by Laurence Loewe   on 2014-07-16 version v0r2c0 "Started Brief Overview"
+
+
+________________________________________________________________________________
+
+
+Delete all below when finalizing for review.
+
+
+Most Documents will have some appendix with more involved Details that
+should be kept out of the way. 
+
+Here we use this to store formatting details for fast copy and pasting,
+some of them specific to the use of reST in Evolvix.
+
+
+Use Evolvix Standard Text Headings 
+################################################################################
+
+For a unified appearance of Headings in Evolvix Documentation we recommend 
+the following order for Symbols to be used for Headings with deepening
+sublevel nesting  (see EDDDb32-TextHeadings.rst):
+
+  +---Main Nesting----+  +---Rare Nesting--------+  +--Transition---+
+      # = -                  : .                       _
+
+
+Choose the Nesting of your Heading and copy the corresponding of these lines
+for quickly generating the corresponding heading:
+
+################################################################################
+================================================================================
+--------------------------------------------------------------------------------
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+................................................................................
+________________________________________________________________________________
+
+The last one was a transition line.
+
+You MUST use these consistently and cannot skip a level. For Examples see
+``Documentation/DesignDocs/_Start_Here/Evolvix_DesignDocs_Quickstart.rst``
+and for more background see EDDDb32_, especially if you need more headers.
+
+
+How to document the Maturity of a Section in an EDD
+================================================================================
+
+If a more compact representation is desired, you can use 1-few lines like:
+
+| Maturity: Edit KO | Status HasPotential | Stability Local Experimental | Importance MaybeHigh  
+
+or (other similar lines; feel free to add yours here and commit them as long as you don't take other's peoples lines away)
+
+| Maturity: Edit OKO | Status Testing | Stability Interface Recommended | Importance LongTerm VeryHigh  
+| YourLine  could be here....
+
+________________________________________________________________________________
+
+All MaturityLines above select from the COMPLETE list of options given below 
+(same as in header of File, only layout is different; keep complete!):
+
+
+| Maturity: Integrity  : Total KO | Edit KO | Semantic KO | Proof KO | Math KO 
+|           Realism KO | Functional KO | Numeric KO | Data KO | Measure KO
+| Status Idea Decision : Incoming                  
+|   Incoming HasPotential IsDeveloping PrototypeWorks Prototyping Testing
+|   InProduction RealSuccess Decided Closed Reopened Undecided Unusable 
+|   PrototypeFailed IsLimited IsComplicated Abandoned NotNeeded IsTricky    
+|   IsDangerous IsUnreliable IsDeceptive IsWrong IsTrivial IsTooCostly Failed
+| Stability  Code Concept Interface : Undefined Local Experimental Testing 
+|   Recommended Stable    HasErrors UnderReview Frozen Archive Deprecated
+| Importance Code Concept Interface : Undefined Exists Null Instant ShortTerm 
+|   MediumTerm LongTerm Essential VeryHigh 30bit..9bit IncomingNew SeaOfIdeas 
+| Workflow            : Undefined (all Tags apply, see EDDDa6_ EDDDa4_ for OKO )
+
+
+// MaybeHigh is not a true Importance; it is a dummy value to indicate that
+// this still needs to be set, but that is it probably important...
+
+
+
+
+Documentation Links for reStructuredText (reST)
+================================================================================
+
+A list of all DesignDocs is here: `Index/AllAssigned_DesignDoc_Identifiers.rst`_
+
+Official reStructuredText Documentation:
+
+*  See ``Documentation/DesignDocs/_Start_Here/Evolvix_DesignDocs_Quickstart.rst``
+   for how to get started writing documentation for Evolvix.
+* `Quick Reference <http://docutils.sourceforge.net/docs/user/rst/quickref.html>`_ 
+* `reStructuredText Homepage <http://docutils.sourceforge.net/rst.html>`_
+* `reStructuredText Specification <http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html>`_
+
+.. _`reStructuredText Primer`: http://sphinx.pocoo.org/rest.html
+
+Documentation examples: 
+
+* The Template that started this document: http://llvm.org/docs/SphinxQuickstartTemplate.html 
+* A really nice Example that showcases what reST can do: http://matplotlib.org/sampledoc/
+* Another style guide that may present some useful formats: http://docs.plone.org/about/styleguide.html
+    
 
 
 

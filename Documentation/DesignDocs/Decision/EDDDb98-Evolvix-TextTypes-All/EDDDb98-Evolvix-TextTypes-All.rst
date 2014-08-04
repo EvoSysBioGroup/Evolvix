@@ -19,8 +19,8 @@ DesignDoc Scope :
     Do NOT define TextManipulation APIs, TextSymbols etc.
     
         
-Filename        : EDDDb97-Evolvix-TextTypes-All.rst     
-Version         : v0r3c0 (SemanticVersion)
+Filename        : EDDDb98-Evolvix-TextTypes-All.rst     
+Version         : v0r3c1 (SemanticVersion)
 Date            : 2014-07-31
 Stability       : Testing    
 Importance      : Highest = Longterm Essential Core Infrastructure    
@@ -127,7 +127,8 @@ UnicodeSymbol vs EvolvixTextSymbol vs EvolvixTextByte
 
 Here are some important distinctions to make:
 
-    UnicodeSymbol       = UTF-8 encoded Unicode Code Point, can be >1 byte long
+    UnicodeSymbol_UTF8  = UTF-8 encoded Unicode Code Point, can be >1 byte long
+    UnicodeSymbol       = unsigned integer Unicode Code Point of sufficient length (8-32bit?)
     EvolvixTextSymbol   = same as Unicode Symbol, may have Evolvix specific Names
     EvolvixTextByte     = guaranteed to be 1 byte and to be UTF-8
     
@@ -166,8 +167,8 @@ next generation Evolvix parser (Earley based, can handle ambiguity
 and can produce better error messages), we will 
 minimize Lexer responsibilities (simplifies writing parser rules).
 
-The Lexer will only have to recognize the EvolvixTextByte items defined below
-and in addition the following larger units:
+The Lexer will only have to recognize the EvolvixTextByte / EvolvixTextSymbol
+items defined below and NO additional larger units!
 
 
 Excursion: Multi Quote Markers and Text recognition in Lexer
@@ -199,6 +200,142 @@ BUT it would make it impossible to
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+Evolvix Text Types: Parser Rules for recognizing....
+********************************************************************************
+
+
+
+
+
+Parser Rules for Recognizing Quoted Text
+--------------------------------------------------------------------------------
+
+This is a quoted heading.
+
+Rest below is to be cleaned up....              
+
+Excursion: How to handle Multiple opening quotes to make longer texts easier to recognize
+    I thought I could recognize the following. 
+    PROBLEM: However, 
+    that makes it impossible to have and handle a line of """""""""""""""
+    that we originally wanted to use for e.g. starting / stopping detailed text.
+    ===> cant recognize these in Lexer either...
+    
+    
+    Alternative:???????? Try out in Lexer/Parser
+    
+    Have Lexer recognize
+    Fragments
+       QuoteSingleMarkerAlone         '
+       QuoteSingleMarkerEmptyText         ''   // MUST NOT use more quotes for empty strings!
+            // also it doesnt make sense to use  say '''' or '''''' for empty strings!
+            ==> if Emptystring is a separate symbol and cannot be triple quoted, then the 4,5,6 quoted problems go away!
+       QuoteSingleTripleMarkerAlone         '''
+       QuoteSingleTripleMarkerEmptyText        '''''''    === ILLEGAL (who would write this anyway!)
+       
+       QuoteSingleQuadruple or Quintuple or Sixtuple are illegal for opening 
+       (creates conflict with empty triple quoted string MarkerAlone         '''
+
+                (''') (')*
+    
+    
+            TextQuotedSingle = ' ... '
+            TextQuotedDouble = " ... "
+            TextQuotedTripleSingle = ''' ... '''
+            TextQuotedTripleDouble = """ ... """
+    
+    PROBLEM: THE EOF ERROR IS HORRIBLE FOR USERS, IF THEY FORGET THE FINAL QUTOES
+    ==> CANT EVEN HAVE TEXT QUOTES IN HERE.... 
+
+    Store as an enum or such, which type of Quoting was used.
+    
+All these could have multiple uses, but are sufficiently basic to warrant 
+Lexer recognition without too much parser complication.    
+While more work for the parser makes the parser slower, the added
+flexibility will be worth it, especially since none of our applications 
+are expected to be parse bound.
+
+The Lexer shall not recognize Whitespace or Comments, as these may be
+needed later (eg for pretty printing or layout preserving). 
+
+We cannot recognize ExplicitName in the Lexer:
+        ExplicitName = (A..Z, a..z)  (A..Z, a..z, _, 0..9)*   
+As this includes too many categores. For example, we may need a 
+        :Text-6bit or
+        :Text-5bit  == base 32...
+all of which would be technically "ExplicitName" and hence no longer differentiable
+in the parser. 
+The same may be true for
+        DigitSequence  = (0..9)+
+(e.g. when using 0101 to indicate mutation patterns...)
+
+ExplicitEvolvix allows now and in the future only "ExplicitName" 
+identifiers using
+        ExplicitName = (A..Z, a..z)  (A..Z, a..z, _, 0..9)*   
+to enable automated restrictions of otherwise dangerous Unicode,
+but that is to be checked in the Parser too.
+
+
+
+
+Escaping Symbols in Quoted Text
+
+
+All Symbols can be accessed using the following mechanisms:
+*    \U10  for LineFeed 
+*    \U_LF for LineFeed   ???  Underscore (Tag) or Colon (Type)??? but do not do as in C: \n ....
+*    \\ for \ 
+*    \" for " 
+*    \' for '
+
+
+Digit = DIGIT
+
+STRING
+    :  '"' ( Escape_Sequence | ~('\\'|'"') )* '"'
+    ;
+
+CHAR:  '\'' ( Escape_Sequence | ~('\''|'\\') ) '\''
+    ;
+
+
+fragment
+Digit_Hexadecimal : ('0'..'9'|'a'..'f'|'A'..'F') ;
+
+fragment
+Escape_Sequence
+    :   '\\' ('a'|'b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')  // check control codes below!
+    |   Escape_Unicode_Hexadecimal
+    |   Escape_Unicode_Decimal
+    ;
+
+
+fragment
+Escape_Unicode_Hexadecimal
+    :   '\\' 'u' Digit_Hexadecimal Digit_Hexadecimal Digit_Hexadecimal Digit_Hexadecimal
+    ;
+fragment
+Escape_Unicode_Decimal
+    :   '\\' 'U' DIGIT+
+    ;
+
+
+
+TODO: Clean up the section above...
+--------------------------------------------------------------------------------
+
+see above...
 
 
 
