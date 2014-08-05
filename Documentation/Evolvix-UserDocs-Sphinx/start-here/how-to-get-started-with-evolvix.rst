@@ -197,7 +197,7 @@ into the *Evolvix Home Folder*.
 
 
 
-5. Run Evolvix
+5. Run Evolvix once or with "alias"
 __________________________________________________________________________________________
 
 The CLI is working in the *Evolvix Home Folder* and we have a Quest file: 
@@ -227,6 +227,36 @@ Windows::
   Evolvix  YourQuestFileName.txt
 
 Where `YourQuestFileName.txt` is the Quest file that we added to the *Evolvix Home Folder*.
+
+......................................................................................
+
+
+If you find yourself running many Quests and get tired of typing "./Evolvix" on Unitx,
+then you may want to create what is known as an "alias" on the command line.
+
+On the MacOSX enter::
+ 
+    alias e='./Evolvix'
+
+This will replace the first "e" on your command line with "./Evolvix" and allows 
+you to quickly change between different Quests e.g. by entering:
+
+    e 2 [tab][enter]
+
+where [tab] uses the command line autocomplete function to find something
+as complicated as "2_My_Long_Quest_Name.txt" - if such a file indeed exists.
+
+You can pick any alias you like for Evolvix; you can get a list of all existing 
+ones by entering on MacOSX::
+
+    alias
+
+Similar versions exist for Windows and Linux; more details at 
+http://en.wikipedia.org/wiki/Alias_(command)
+
+
+
+
 
 
 6. Removing Errors
