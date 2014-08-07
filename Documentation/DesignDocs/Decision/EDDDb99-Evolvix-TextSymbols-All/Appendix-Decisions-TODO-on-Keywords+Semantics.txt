@@ -1,56 +1,22 @@
-Open questions on Punctuation Symbols and their representation in Evolvix
-================================================================================ 
+Important - To save --- Scraps from editing EDDDb99
 
-- as key words
-- within Text (escaped)
-- in transmission protocols.
-- in Terminal Control Keys (Interactive!) e.g. Ctrl-C = EndOfText.... but also intertupt... think about how to define this... (convention makes no sense: CTRL-Q = XON!!)
--
+TODO: Add section wiht the following title, pointing to the open questions:
 
-Interesting concepts / Questions for interactive work with Evolvix:
-
-        //  Move up/down using TabVert TabHoriz????
-        //  Is there a way to encode the Pageup PageDown DocumnetBegin DocumentEnd  
-        //  PlayStart PlayStop (Video...) 
-        //  Cursor up,left down, right...
-        //  more or less loud   (some threshold for indicating something interesting??)
-        //  more or less bright (some color contrast/threshold setting in visualizations...)
-        
-        // and can we check if control keys are pressed?
-        Tab?
-        Shift?
-        Ctrl?
-        Alt?
-        Cmd?
-        Esc?  = escape from current context to previous context and keep going to reach Home
-        => ESC == the home button on the key board...
-
-Device Control Bad assignment because against XOFF/XON= 
-            1 Start
-            2 Pause
-            3 Continue
-            4 Stop
-Better Alternative:
-    DC1 XON  = Resume Transmission = Continue after SoftInterrupt Continue
-    DC2 Reset and Start from Beginning = Start
-    DC3 XOFF = Pause Transmission = SoftInterrupt = Interrupt with a view to continue = Pause
-    DC4 HardInterrupt = Interrupt Terminally and Report Intermediate Results = Stop
+TODO
 
 
-Developing Keywords and Semantics for ASCII and UniCode control characters
-================================================================================ 
-
-Why? We are likely to need these concepts anyway. 
-Before we re-invent the wheel go to the wheel shop...
-
-Here is what grew over Decades into the ASCII 
-and UniCode standard and how it might be
-Interpreted in Evolvix.
 
 
-See also in:
-http://en.wikipedia.org/wiki/C0_and_C1_control_codes
 
+
+
+
+
+
+TODO in main ASCII file:
+
+1) put in all non comments so we can start using it...
+2) fn comments and defind semantics.? 
 
 
 ================================================================================ 
@@ -78,30 +44,14 @@ To construct the BriefNameAbbreviationCore
 ================================================================================ 
 
 
+TODO  BIG GOAL::::  move all the content below back into the big Table
+        
+        AND 
+        
+        fill the  new table that is very brief and points to all big Table
+        entries that have open questions....
 
 
-
-B2: Null_NUL_U0
-//  Careful with C-strings that are terminated by NULL, i.e. \U0     in C: \0
- 
- 
- 
-//  Automatically Starts a Transmission or ends previous Text or Heading if in a Transmission
-B1: StartHead_SOH 
-B2: StartHead_SOH_U1
-B3:           SOH_U1
-E:  PunctSymbol_StartOfHeading_SOH_U1
-S:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_SOH_U1 
-T:  Evolvix_Punctuation_Symbol_StartTransmissionOfHeading_Unicode_START_OF_HEADING_Brief_SOH_U1 
-
-
-//  Starting Text automatically ends previous Heading or starts a Transmission if none was started yet.
-B1: StartText_STX 
-B2: StartText_STX_U2
-B3:           STX_U2
-E:  PunctSymbol_StartText_STX_U2
-S:  Evolvix_Punctuation_Symbol_Start_of_Text_STX_U2
-T:  Evolvix_Punctuation_Symbol_Start_of_Text_Unicode_START_OF_TEXT_Brief_STX_U2
 
 
 //  Automatically also ends Text and Heading (but not Transmission)

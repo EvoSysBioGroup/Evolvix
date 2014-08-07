@@ -32,9 +32,9 @@ Out of Scope
     
 RevisionInfo:
 | Filename       : EDDDb99-Evolvix-TextSymbols-All.rst           (see EDDDb31_ )
-| Date           : 2014-08-04                                    (see EDDDb32_ )
+| Date           : 2014-08-05                                    (see EDDDb32_ )
 | EditIntegrity  : KO                                            (see EDDDa4_  )
-| SemanticVersion: Whole File  :     Va0Ra3Ca0                   (see EDDDa2_  )
+| SemanticVersion: Whole File  :     Va0Ra3Ca1                   (see EDDDa2_  )
 | SemanticVersion: All Elements: max:Va0Ra3Ca0 - min:            (see EDDDa2_  )
 | Superseded by  : None                                          (see EDDDa2_  )
 | Supersedes     : None                                          (see EDDDa2_  )
@@ -598,10 +598,10 @@ TextSymbol_Control_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0 = 0  ;
 
     //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
     //  SOH             = Start of Heading  =  Hex: \u0001  = Dec: \U1
-    //  Main Purpose    : Control_Start_TransmissionOfHeading   
+    //  Main Purpose    : Control_Start_TransmissionOf_Heading   
     //                    
-    //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
-    //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+    //  LinkTargets     : _`StartHead_cSOH` _`StartHead_cSOH_U1` _`cSOH_U1`       
+    //                  : _`Text_StartOfHeading_cSOH_U1` _`TextSymbol_Control_Start_TransmissionOf_Heading_Brief_cSOH_U1`       
     //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
     //                    
     //  Semantics       : Automatically(?) starts a Transmission or  
@@ -621,14 +621,14 @@ TextSymbol_Control_NotAvailable_NoData_NoCode_Unicode_NULL_Brief_cNUL_U0 = 0  ;
     //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
     //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
     //
-    //  TextSymbol_Control_Start_TransmissionOfHeading  : '\u0001'; // comment  
+    //  TextSymbol_Control_Start_TransmissionOf_Heading  : '\u0001'; // comment  
     //
 StartHead_cSOH    = 1 ; 
 StartHead_cSOH_U1 = 1 ;
           cSOH_U1 = 1 ;
 Text_StartOfHeading_cSOH_U1             = 1 ;
-TextSymbol_Control_Start_TransmissionOfHeading_Brief_cSOH_U1      = 1 ;   
-TextSymbol_Control_Start_TransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cSOH_U1  = 1 ;   
+TextSymbol_Control_Start_TransmissionOf_Heading_Brief_cSOH_U1      = 1 ;   
+TextSymbol_Control_Start_TransmissionOf_Heading_Unicode_START_OF_HEADING_Brief_cSOH_U1  = 1 ;   
 
 
 
@@ -640,49 +640,43 @@ TextSymbol_Control_Start_TransmissionOfHeading_Unicode_START_OF_HEADING_Brief_cS
 ////////////   revert indent when done.
 ////////////   Add content from Unstructured file... 
 
-//  Starting Text automatically ends previous Heading or starts a Transmission if none was started yet.
-B1: StartText_cSTX 
-B2: StartText_cSTX_U2
-B3:           cSTX_U2
-E:  PunctSymbol_StartText_cSTX_U2
-S:  Evolvix_Punctuation_Symbol_Start_of_Text_cSTX_U2
-T:  Evolvix_Punctuation_Symbol_Start_of_Text_Unicode_START_OF_TEXT_Brief_cSTX_U2
 
-                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
-                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
-                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-                //                    
-                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
-                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
-                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
-                //                    
-                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
-                //                    different meanings, generally associated with 
-                //                    
-                //                    General_Description_of_Semantics
-                //                    
-                //
-                //
-                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
-                //  Status Decision : InProduction Testing Undecided Decided
-                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
-                //  All Stability   : Testing Recommended Stable  
-                //  All Importance  : Essential VeryLongTerm   
-                //  Workflow Next   : Implement
-                //
-                //  Comments        : Any_Comments
-                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-                //
-                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
-                //
-            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
-            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
-                              c AsciiAbbreviation _U000 = 000 ;
-            Text_ ExplicitName _AddB3             = 000 ;
-            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
-            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
-            
+
+    //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+    //  xyz             = Start of Text  =  Hex: \u0002  = Dec: \U2
+    //  Main Purpose    : Control_Start_TransmissionOf_Text   
+    //                    
+    //  LinkTargets     : _`StartText_cSTX` _`StartText_cSTX_U2` _`cSTX_U2`       
+    //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
+    //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
+    //                    
+    //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+    //                    different meanings, generally associated with 
+    //                          Starting Text 
+    //                    As that it may automatically end a previous Heading 
+    //                    or start a Transmission if none was started yet
+    //
+    //
+    //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+    //  Status Decision : InProduction Testing Undecided Decided
+    //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+    //  All Stability   : Testing Recommended Stable  
+    //  All Importance  : Essential VeryLongTerm   
+    //  Workflow Next   : Implement
+    //
+    //  Comments        : Any_Comments
+    //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+    //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+    //
+    //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
+    //
+StartText_cSTX              = 2 ; 
+StartText_cSTX_U2           = 2 ;
+          cSTX_U2           = 2 ;
+Text_StartText_cSTX_U2      = 2 ;
+TextSymbol_Control_Start_TransmissionOf_Text_cSTX_U2      = 2 ;   
+TextSymbol_Control_Start_TransmissionOf_Text_Unicode_START_OF_TEXT_Brief_cSTX_U2 = 2 ;
+
 
 
 //  Automatically also ends Text and Heading (but not Transmission)
@@ -3269,6 +3263,18 @@ ASCII 91-96: Late Middle Punctuation Section
 ================================================================================
  
 
+
+
+///    Subset_Start   Subset_End  Scope is open as in ()
+
+|  Such that
+
+
+.X selects all data in the .X Subset[ where i,ju, are chosen |such that conditionY is true for each Element in the Subset specified Subset_End]
+
+.X is a Set and Selects a Subset of Elements from in itself [ .. |... ]
+
+Subset  SuchThat
 
 //  [             =  NameOfCharacter
 //  Main Purpose =  SemanticsOfCharacter_GeneralConceptArea   

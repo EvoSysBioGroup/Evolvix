@@ -371,6 +371,11 @@ The following enums can be / are defined as needed:
 Unicode in ANTLR3
 --------------------------------------------------------------------------------
 
+
+TODO: Clean up once code is implemented... and decide where that Content lives
+      (here or in EDDDb99_ ?)
+
+
 Here is the current strategy for using Unicode in Antrl3:
 
 1. try tell antlr the file is UTF8.   => all higher  \u00EF..\uFFFF  chars are just "unicode sequence" or 
@@ -425,6 +430,11 @@ Unicode into ANTLR
                 
           
 
+
+TODO: Clean up Unicode section above (once implemented and test code stands)    
+    
+    
+    
 
     
     
