@@ -85,8 +85,13 @@ All Evolvix Machine Types
 Brief Overview
 ================================================================================
 
+
+        Evolvix
+            The only executable seen by Users.
+            All others below are the inner workings of Evolvix and may be
+            implemented as executables or classes or scripts, as needed.
         
-        QuestRunner
+        Coordinator
         
         Worker
         
@@ -125,9 +130,8 @@ Brief Overview
                 QueryServer
         
             
-        Coordinator      
-            Can find the Destination for each Global_ID to make
-            Global_IDs true pure names.
+        GlobalLookupServer      
+            (mostly for hashes, try avoid anything else)
             
          
         Scheduler       
@@ -144,13 +148,24 @@ Full Table
 
 
 
-
 +---------------------------------------+--------------------------------------+--------------------------------------+
 | Machine Type                          | Input/Output                         | Executes / Purpose / Comments        | 
 +=======================================+======================================+======================================+
 |                                       |                                      |                                      | 
-| QuestRunner                           | QuestSources/QuestReports            | Runs a Quest by calling workers      | 
-|                                       |                                      | (was Coordinator)                    | 
+| Evolvix                               | UI choice on command-line            | Start up the selected UserInterface, | 
+| Evolvix.app                           | will get stored in file.             | regardless, whether GUI, REPL, etc.  | 
+| Evolvix.exe                           | Sets maxima for local resource       | (Store default UI choice).           | 
+| or similar                            | consumption.                         |                                      | 
+|                                       |                                      |                                      | 
+|                                       |                                      |                                      | 
++=======================================+======================================+======================================+
+| All other Machine Types are hidden from ordinary users.                      |                                      | 
++=======================================+======================================+======================================+
+|                                       |                                      |                                      | 
+| Coordinator                           | QuestSources/QuestReports            | Does ALL coordination that is not    |
+|                                       |                                      | done by binaries and scripts that are
+|                                       |                                      | called by the Coordinator in response|               
+|                                       |                                      | to run a Quest.                      |               
 |                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
 |                                       |                                      |                                      | 
@@ -190,7 +205,7 @@ Full Table
 +---------------------------------------+--------------------------------------+--------------------------------------+
 |                                       |                                      |                                      | 
 | UserInterface                         |  In/Out Messages ...                 | GUI or REPL or Lighttable            | 
-|                                       |                                      | Same API for all UI-Machines?        | 
+|     (with shiny name...)                                  |                                      | Same API for all UI-Machines?        | 
 |                                       |                                      |                                      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
 |                                       |                                      |                                      | 
@@ -211,12 +226,12 @@ Full Table
 | QueryServer ?                         |                                      | storage with local Query compute?    | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
 |                                       |                                      |                                      | 
-| Coordinator                           | take any EIR and find its home       | using clever hashing...              | 
-| = EvolvixNameServer                   |                                      | to do global finding...              | 
+| GlobalLookupServer                    | take any EIR and find its home       | using clever hashing...              | 
+|                                       |                                      | to do global finding...              | 
 |                                       |                                      |                                      | 
 |                                       |                                      | Finds Destination for each Global_ID | 
 |                                       |                                      | Makes Global_IDs true pure names.    | 
-|                                       |                                      |                                      | 
+|                                       |                                      | No need to register IDs here...      | 
 +---------------------------------------+--------------------------------------+--------------------------------------+
 |                                       |                                      |                                      | 
 | Scheduler                             | EIR-Task / WorkUnit                  | Schedules WorkUnits to Workers       | 
@@ -300,8 +315,22 @@ Appendix
 Rejected Naming Alternatives
 ================================================================================
 
+Evolvix
+    Rejected: Differently named binaries that each start up a different 
+    user interface (that is just confusing).
+    While this will always remain an option,
+    the fully integrated user interfaces will be started by a binary with the
+    name "Evolvix" (on the command line) or "Evolvix.app" on OSX or whatever
+    naming convention for applications is used the corresponding OS.
+    Which UI gets started is then a matter of (1) storing a default or
+    (2) passing a command line parameter.
 
-QuestRunner
+
+
+Coordinator
+    Rejected: QuestRunner is too specific (Seth); we can call the global switch
+    something else. ==> this is the ultimate Coordinator that either delegates or
+    coordinates itself, what can't be delegated.
     Rejected: Coordinator, as needed for the global switch role using Global_IDs
     QuestRunner is most descriptive.
 
@@ -377,11 +406,15 @@ Server
         Rejected: WebProxyServer or ProxyServer, as Proxy is needed
         for the Transactions above.
     
-Coordinator      
+      
+GlobalLookupServer
     Can find the Destination for each Global_ID to make
-    Global_IDs true pure names.
+    Global_IDs true pure names. Any other Global Identifiers or names
+    in Evolvix would be resolved by this server as well.
     
     Rejected Name Alternatives: 
+    Not Coordinator: Needed for the ultimate Evolvix Coordinator.
+    
     Could also be called NetworkSwitch (not good: confusion with 
     actual Networkswitches that make any IP network work...)
     or EvolvixNameServer (also not good, as this might imply a role
