@@ -71,13 +71,54 @@ EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled voc
     EDDDb33_DateFormat_YYYY-MM-DD
     EDDDb34_TimeStamp_Date_HHh-MMm-SS.SSs
 
-    EDDDb35-Keeping-ChangeLogs     How to do this in EDDs, Documentation, Packages and Evolvix Infoblocks.
+    EDDDb35-Keeping-ChangeLogs === How to do this in EDDs, Documentation, Packages and Evolvix Infoblocks.
+
+    EDDDb36-Keeping-ErrorLogs  === Bug reporting guidelines for Evolvix.... How to do this in EDDs, Documentation, Packages and Evolvix Infoblocks.
+   
+     
+     
+     
+    EDDDb37-Importance-Scale     currently part of EDDDa6 - EDDDb??-EDD-Importance                  // grading for Decisions and Ideas.... Define grades...
+    EDDDb38-Verbosity-Scale     How to do this in any error/Info/progress/Debug/...., Packages and Evolvix Infoblocks.
 
                 
-                
-                currently part of EDDDa6 - EDDDb??-EDD-Importance                  // grading for Decisions and Ideas.... Define grades...
+
+EDDDb50-EDDDb94=Reserved_for_EvolvixMachines + Memory manager????
+        ... start with the servers...
+            no calling conventions
+
+EDDDb95-MultiDim-Tables
+EDDDb96-Evolvix-Machines-All
+EDDDb97-Evolvix-NumericTypes-All
+EDDDb98-Evolvix-TextTypes-All
+EDDDb99-Evolvix-TextSymbols-All
 
 
+
+
+
+
+
+EDDDc100-EDDDc299=reserved ASCII...
+
+
+
+EDDDc100-Punctuation-Symbol_00_NULL
+EDDDc101-Punctuation-Symbol_01_...
+
+
+
+EDDDc200-Punctuation-Symbol_100_...
+EDDDc227-Punctuation-Symbol_127_...
+EDDDc228-UTF-8-UniCode-in-Evolvix
+
+-----up to EDDDc100-EDDDc299=reserved ASCII... = ASCII + Unicode Symbol code block
+
+EDDDc300-EDDDc399=Reserved4-NameKeywords
+
+
+-----up to EDDDc300-EDDDc399=Reserved4-NameKeywords === SemanticsTranslation Work
+     RELABEL
                 //  ALL INDENTED LINES HAVE NOT been  activated yet)
                 /// all the following ist is reserved for organizing a consistent naming of the
                 /// corresponding semantic areas. 
@@ -118,24 +159,25 @@ EDDDb31-Name-Keywords-for-EDD-FileNames       // specific rules + controlled voc
                 EDDDb50-Name-Keywords-for-
                 EDDDb50-Name-Keywords-for-
 
-EDDDb95-MultiDim-Tables
-EDDDb96-Evolvix-Machines-All
-EDDDb97-Evolvix-NumericTypes-All
-EDDDb98-Evolvix-TextTypes-All
-EDDDb99-Evolvix-TextSymbols-All
+EDDDc400-EDDDc499=Reserved4-EIR-Design === Overall, general structure, ...
 
-EDDDc100-Punctuation-Symbol_00_NULL
-EDDDc101-Punctuation-Symbol_01_...
+EDDDc400-EIR-Design-All
+EDDDc401-EIR-Dependencies
+EDDDc402-EIR-CompactTypes-All
+EDDDc402-EIR-MessageTypes-All
+EDDDc403-EIR-Homoiconicity
+EDDDc404-EIR-Storing-Data-All
+EDDDc405-EIR-Storing-Code-All
+EDDDc406-EIR-Storing-Modules-All
+EDDDc407-EIR-Storing-Info-All
+EDDDc408-EIR-IdentifierTypes
+EDDDc409-EIR-Symbols
+
+EDDDc500-EDDDc599=Reserved4-CallingConventions === Pack, ... Execute... details..
 
 
 
-EDDDc200-Punctuation-Symbol_100_...
-EDDDc227-Punctuation-Symbol_127_...
-EDDDc228-UTF-8-UniCode-in-Evolvix
-
-
-
-
+ z---Consult-Index-first!!!
 
 TODO order below...
 

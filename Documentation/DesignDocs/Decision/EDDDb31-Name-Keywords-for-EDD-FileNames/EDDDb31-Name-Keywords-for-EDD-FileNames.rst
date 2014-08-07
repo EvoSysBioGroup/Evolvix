@@ -115,3 +115,6 @@ Min
 Max
 Mid 
 
+Data                            Data refers to a LowLevel Storage Format.
+API                             API = The functionality specified for x. 
+

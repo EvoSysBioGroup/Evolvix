@@ -49,8 +49,15 @@ ChangeLog:
 
 ..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
 
-Modified by Laurence Loewe on 2014-08-04 version v0r0c2 "Merged EDDD_Empty and EDDI_Empty; No point in keeping two, as the template for Ideas would be almost identical. => reduce the effort of syncing the lists of controlled vocabularies!"
+Modified by Laurence Loewe on 2014-08-04 version v0r1c3 "Merged in some ideas from ASCII table design EDDDb99"
+Modified by Laurence Loewe on 2014-08-04 version v0r1c2 "Merged EDDD_Empty and EDDI_Empty; No point in keeping two, as the template for Ideas would be almost identical. => reduce the effort of syncing the lists of controlled vocabularies!"
 Created  by Laurence Loewe on 2014-08-03 version v0r1c1 "Put together after working out the various Controlled Lists for Integrity, Status, etc "
+
+.. TODO:  
+
+    * Must still move the long-form expansions from last commit to the 
+      short-form lists....
+
 
 
 .. DELETE Above THIS LINE  DELETE Above THIS LINE  DELETE Above THIS LINE  DELETE Above THIS LINE  
@@ -186,9 +193,14 @@ Selected from the options given below in the Appendix.
 |   IsDangerous IsUnreliable IsDeceptive IsWrong IsTrivial IsTooCostly Failed
 | Stability  Code Concept Interface : Undefined Local Experimental Testing 
 |   Recommended Stable    HasErrors UnderReview Frozen Archive Deprecated
-| Importance Code Concept Interface : Undefined Exists Null Instant ShortTerm 
-|   MediumTerm LongTerm Essential VeryHigh 30bit..9bit IncomingNew SeaOfIdeas 
-| Workflow            : Undefined (all Tags apply, see EDDDa6_ EDDDa4_ for OKO )
+| Importance Tags     : Undefined Exists Instant ShortTerm MediumTerm 
+|   LongTerm  VeryLongTerm  Immutable  IncomingNew  SeaOfIdeas 
+|   DecidedAgainst  PriorityMin  9bit..30bit PriorityMax  Essential
+| Workflow NextStep   : Undefined New Plan Incubate Consulting   (see EDDDa6_  )
+      DesignReview Implement Documenting CodeReview (TODO see Jira workflow 
+      see EDDDa6_ EDDDa4_ for OKO )
+
+
 
 
 
@@ -277,9 +289,12 @@ All MaturityLines above select from the COMPLETE list of options given below
 |   IsDangerous IsUnreliable IsDeceptive IsWrong IsTrivial IsTooCostly Failed
 | Stability  Code Concept Interface : Undefined Local Experimental Testing 
 |   Recommended Stable    HasErrors UnderReview Frozen Archive Deprecated
-| Importance Code Concept Interface : Undefined Exists Null Instant ShortTerm 
-|   MediumTerm LongTerm Essential VeryHigh 30bit..9bit IncomingNew SeaOfIdeas 
-| Workflow            : Undefined (all Tags apply, see EDDDa6_ EDDDa4_ for OKO )
+| Importance Tags     : Undefined Exists Instant ShortTerm MediumTerm 
+|   LongTerm  VeryLongTerm  Immutable  IncomingNew  SeaOfIdeas 
+|   DecidedAgainst  PriorityMin  9bit..30bit PriorityMax  Essential
+| Workflow NextStep   : Undefined New Plan Incubate Consulting   (see EDDDa6_  )
+|      DesignReview Implement Documenting CodeReview (TODO see Jira workflow 
+|       see EDDDa6_ EDDDa4_ for OKO )
 
 
 // MaybeHigh is not a true Importance; it is a dummy value to indicate that
