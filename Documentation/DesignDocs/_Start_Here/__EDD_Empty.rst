@@ -62,10 +62,10 @@ Evolvix_DesignDoc_Template____Empty____PutHere_EDD_Title_OneLineSummary
 
 AuthorsList_____For_Instructions_see_EDDDa1_
 
-In Scope         : 
+In Scope 
     Provide_a_generic_EDD_form_for_speeding_up_allocation_of_new_DesignDocs.
     
-Out of Scope     : 
+Out of Scope 
     Pre_fill_with_info_for_any_specific_EDD.
     
 RevisionInfo:
@@ -90,24 +90,43 @@ Maturity:
 |   ..Numeric         : KO                                       (see EDDDa4_  )
 |   ..Data            : KO                                       (see EDDDa4_  )
 |   ..Measure         : KO                                       (see EDDDa4_  )
+
 | Status Idea         : Incoming                                 (see EDDDa6_  )
 | Status Decision     : Incoming                  (all Tags apply see EDDDa6_  )
 |   Incoming HasPotential IsDeveloping PrototypeWorks Prototyping Testing
 |   InProduction RealSuccess Decided Closed Reopened Undecided Unusable 
 |   PrototypeFailed IsLimited IsComplicated Abandoned NotNeeded IsTricky    
 |   IsDangerous IsUnreliable IsDeceptive IsWrong IsTrivial IsTooCostly Failed
+
 | Stability Code      : Undefined                                (see EDDDa6_  )
 | Stability Concept   : Undefined                                (see EDDDa6_  )
 | Stability Interface : Undefined                      (all apply see EDDDa6_  )
 | Stability Tags      : Undefined Local Experimental Testing Recommended Stable  
 |                       HasErrors UnderReview Frozen Archive Deprecated
+
 | Importance Code     : Undefined                                (see EDDDa6_  )
 | Importance Concept  : Undefined                                (see EDDDa6_  )
 | Importance Interface: Undefined                      (all apply see EDDDa6_  )
-| Importance Tags     : Undefined Exists   Instant ShortTerm MediumTerm LongTerm  
-|           Essential VeryHigh 30bit..9bit IncomingNew SeaOfIdeas DecidedAgainst
-| 
-| Workflow            : Undefined                                (see EDDDa6_  )
+| Importance Tags     : Undefined=0 Exists=1 Instant=2 ShortTerm=3 MediumTerm=4
+|   LongTerm=5 VeryLongTerm=6 Immutable=7 IncomingNew=8 SeaOfIdeas=9 
+|   DecidedAgainst=10 PriorityMin=11 9bit..30bit PriorityMax=31 Essential=32
+    
+| Workflow NextStep   : Undefined New Plan Incubate Consulting   (see EDDDa6_  )
+      DesignReview Implement Documenting CodeReview (TODO see Jira workflow ...)  
+
+
+Ways to shorten the sections above:
+
+| Maturity       : Edit OKO | Semantic OKO | Realism OKO   
+| Status Decision: InProduction Testing Undecided Decided
+| Status Idea    : RealSuccess IsLimited IsComplicated IsTricky
+| All Stability  : Undefined Local Experimental                    (see EDDDa6_)
+| All Stability  : Testing Recommended Stable                      (see EDDDa6_)
+| All Importance : Essential VeryLongTerm                          (see EDDDa6_)
+| Stability  Code, Concept, Interface: Testing Recommended Stable  (see EDDDa6_)
+| Importance Code, Concept, Interface: Essential LongTerm          (see EDDDa6_)
+
+
 
 
 ChangeLog:
