@@ -45,23 +45,19 @@ namespace NRM = ::Evolvix::Model_Analyzer::NRM;
 namespace E   = ::Evolvix;
 
 NRM::Schedule::Schedule()
-: NULL_EVENT((std::size_t)-1)
+: NULL_EVENT((std::size_t) - 1)
 {
-
-    first_event = NULL_EVENT;
-    last_event = NULL_EVENT;
-
-    resize_Event_List(40);
+    resize_Event_List(20);
 }
 
 NRM::Schedule::Schedule(const Evolvix::Event_ID event_id, const double time)
 : NULL_EVENT((std::size_t) - 1)
 {
 
-    if (time < 0) {
+    if (time < 0.0) {
         throw E::Worker_Exception("An attempt to add an event with a negative time was made in the Schedule class. Negative times are not supported.");
     }
-    if (event_id < 40) resize_Event_List(40);
+    if (event_id < 20) resize_Event_List(20);
     else resize_Event_List(event_id * 2);
 
     Add_Event(event_id, time);
@@ -70,11 +66,7 @@ NRM::Schedule::Schedule(const Evolvix::Event_ID event_id, const double time)
 NRM::Schedule::Schedule(const std::size_t number_of_events)
 : NULL_EVENT((std::size_t) - 1)
 {
-
     resize_Event_List(number_of_events);
-
-    first_event = NULL_EVENT;
-    last_event = NULL_EVENT;
 }
 
 NRM::Schedule::~Schedule() {}
@@ -83,33 +75,16 @@ void NRM::Schedule::Add_Event(const Evolvix::Event_ID event_id, const double tim
 
     if (event_id + 1 > events.size()) resize_Event_List(events.size() + 10 * (event_id + 1 - events.size()));
 
-    if (events[event_id].index == event_id) {
+    if (events[event_id] > 0.0) {
         throw E::Worker_Exception("An attempt to add an event with an event ID that already exists in the schedule class.");
     }
-    if (time < 0) {
-        throw E::Worker_Exception("An attempt to add an event with a negative time was made in the Schedule class. Negative times are not supported.");
+    if (time < 0.0) {
+        throw E::Worker_Exception("An attempt to add an event with a negative time was made in the Schedule class. Negative times are not currently supported.");
     }
 
-    events[event_id].index = event_id;
+    events[event_id] = time;
+    schedule.emplace(time, event_id);
 
-    // Now figure out where it goes
-
-    // If this is the first event in the schedule
-    if (first_event == NULL_EVENT) {
-        events[event_id].time = time;
-        first_event = event_id;
-        last_event = event_id;
-    }
-
-    // It's not the first, so insert it into the linked list with time 0 and call Update
-    // so search logic isn't duplicated here. Update will put it in the right place.
-    else {
-        events[event_id].time = 0.0;
-        events[event_id].next_event = first_event;
-        events[first_event].previous_event = event_id;
-        first_event = event_id;
-        Update_Event(event_id, time);
-    }
 }
 
 void NRM::Schedule::Update_Event(const Evolvix::Event_ID event_id, const double new_time) {
@@ -117,93 +92,53 @@ void NRM::Schedule::Update_Event(const Evolvix::Event_ID event_id, const double 
     if (event_id >= events.size()) {
         throw E::Worker_Exception("An attempt to update an event that doesn't yet exist in the schedule class.");
     }
-    if (events[event_id].index != event_id) {
+    if (events[event_id] < 0.0) {
         throw E::Worker_Exception("An attempt to update an event that doesn't yet exist in the schedule class.");
     }
-    if (new_time < 0) {
+    if (new_time < 0.0) {
         throw E::Worker_Exception("An attempt to add an event with a negative time was made in the Schedule class. Negative times are not supported.");
     }
 
-    double previous_time = events[event_id].time;
+    double previous_time = events[event_id];
 
-    std::size_t current_event = event_id;
+    std::pair<std::multimap<double, Evolvix::Event_ID>::iterator, std::multimap<double, Evolvix::Event_ID>::iterator> events_at_time = schedule.equal_range(previous_time);
+    std::multimap<double, Evolvix::Event_ID>::iterator current_event = events_at_time.first;
 
-    // TODO : Figure out how to handle events with the exact same time.  My
-    //        guess is it doesn't really happen often enough to care and
-    //        that the math sorts itself out. I'm putting the new event
-    //        after the old event, just because it seems like the old
-    //        event has dibs.
-
-    if (new_time < previous_time) {
-        // The time decreased, so see if it's not already the first or if it doesn't change order
-        if (!((event_id == first_event) || (events[events[event_id].previous_event].time < new_time))) {
-            // If we make it here, it's not the first and it does move at least one position
-            bool its_the_new_first_event = false;
-
-            // loop down through the list until the time if greater than the current list index event
-            do {
-                if (events[current_event].previous_event == NULL_EVENT) {
-                    its_the_new_first_event = true;
-                    break;
-                }
-                // move down the list
-                current_event = events[current_event].previous_event;
-            } while (new_time < events[current_event].time);
-
-            // Either way now, it's moving down in the list, so pull it out from where it was
-            extract_Event_From_List(event_id);
-
-            if (its_the_new_first_event) {
-                // and add it to the beginning
-                insert_Before_Event(event_id, first_event);
-            }
-            else {
-                // insert it into the list after the event pointed to by current_event
-                insert_After_Event(event_id, current_event);
-            }
-        }
+    while (current_event != events_at_time.second) {
+        if ((*current_event).second == event_id) break;
     }
 
-    // The time increased or stayed the same
-    else {
-        // Check if the event moves, if not fall through
-        if (!((event_id == last_event) || (events[events[event_id].next_event].time > new_time))) {
-            // At this point, the event will be moving up in the list
-            bool its_the_new_last_event = false;
-            do  {
-                if (events[current_event].next_event == NULL_EVENT) {
-                    its_the_new_last_event = true;
-                    break;
-                }
-                // advance up the list
-                current_event = events[current_event].next_event;
+    events[event_id] = new_time;
+    schedule.emplace_hint(current_event, new_time, event_id);
 
-            } while (new_time >= events[current_event].time);
-
-            // Either way now, it's moving up in the list, so pull it out from where it was
-            extract_Event_From_List(event_id);
-
-            if (its_the_new_last_event) {
-                // Insert it after the last event
-                insert_After_Event(event_id, last_event);
-
-            }
-            else {
-                insert_Before_Event(event_id, current_event);
-            }
-        }
-    }
-    // This needs to be here so the logic above works. If it's set earlier, bad things happen.
-    events[event_id].time = new_time;
+    schedule.erase(current_event);
 }
 
 void NRM::Schedule::Adjust_All_Events(const double time_shift) {
 
-    std::size_t current_event = first_event;
+    if (time_shift == 0.0) return;
 
-    while (current_event != NULL_EVENT) {
-        events[current_event].time += time_shift;
-        current_event = events[current_event].next_event;
+    else if (time_shift < 0.0) {
+        std::multimap<double, Evolvix::Event_ID>::iterator current_event = schedule.begin();
+
+        while (current_event != schedule.end()) {
+
+            events[(*current_event).second] = (*current_event).first + time_shift;
+            schedule.emplace_hint(current_event, (*current_event).first + time_shift, (*current_event).second);
+            current_event = schedule.erase(current_event);
+        }
+    }
+
+    else {
+        std::multimap<double, Evolvix::Event_ID>::iterator current_event = schedule.end();
+
+        while (current_event != schedule.begin()) {
+
+            events[(*current_event).second] = (*current_event).first + time_shift;
+            schedule.emplace_hint(current_event, (*current_event).first + time_shift, (*current_event).second);
+            current_event = schedule.erase(current_event);
+            current_event--;
+        }
     }
 }
 
@@ -212,35 +147,21 @@ void NRM::Schedule::Cancel_Event(const Evolvix::Event_ID event_to_cancel) {
     if (event_to_cancel >= events.size()) {
         throw E::Worker_Exception("An attempt to cancel an event that doesn't yet exist was made in the schedule class.");
     }
-    if (events[event_to_cancel].index != event_to_cancel) {
+    if (events[event_to_cancel] < 0.0) {
         throw E::Worker_Exception("An attempt to cancel an event that doesn't yet exist in the schedule class.");
     }
 
-    // Pull it out
+    // Pull the event out of the schedule
     extract_Event_From_List(event_to_cancel);
 
-    // And reset the Event struct
-    events[event_to_cancel].time = -1.0;
-    events[event_to_cancel].index = NULL_EVENT;
-    events[event_to_cancel].next_event = NULL_EVENT;
-    events[event_to_cancel].previous_event = NULL_EVENT;
+    // And reset the Event in the list
+    events[event_to_cancel] = -1.0;
 }
 
 void NRM::Schedule::Wipe() {
 
-    std::size_t current_event = first_event;
-    std::size_t next_event;
-
-    while (current_event != NULL_EVENT) {
-        next_event = events[current_event].next_event;
-        events[current_event].index = NULL_EVENT;
-        events[current_event].time = -1.0;
-        events[current_event].next_event = NULL_EVENT;
-        events[current_event].previous_event = NULL_EVENT;
-        current_event = next_event;
-    }
-    first_event = NULL_EVENT;
-    last_event = NULL_EVENT;
+    events.clear();
+    schedule.clear();
 }
 
 bool NRM::Schedule::Scheduled_Event(const Evolvix::Event_ID event_id) {
@@ -248,15 +169,20 @@ bool NRM::Schedule::Scheduled_Event(const Evolvix::Event_ID event_id) {
     if (event_id >= events.size()) {
         return false;
     }
-    return ((events[event_id].index == event_id) ? true : false);
+    return ((events[event_id] < 0.0) ? false : true);
 }
 
 Evolvix::Event_ID NRM::Schedule::Next_Event() const {
-    return first_event;
+
+    std::multimap<double, Evolvix::Event_ID>::const_iterator current_event = schedule.begin();
+
+    return ( (current_event == schedule.end()) ? ((std::size_t) -1) : (*current_event).second );
 }
 
 double NRM::Schedule::Next_Event_Time() const {
-    return events[first_event].time;
+    std::multimap<double, Evolvix::Event_ID>::const_iterator current_event = schedule.begin();
+
+    return ((current_event == schedule.end()) ? -1 : (*current_event).first);
 }
 
 double NRM::Schedule::Event_Time(Evolvix::Event_ID event_id) const {
@@ -264,11 +190,8 @@ double NRM::Schedule::Event_Time(Evolvix::Event_ID event_id) const {
     if (event_id >= events.size()) {
         throw E::Worker_Exception("An attempt to query an event that doesn't yet exist was made in the schedule class.");
     }
-    if (events[event_id].index != event_id) {
-        throw E::Worker_Exception("An attempt to query an event that doesn't yet exist in the schedule class.");
-    }
 
-    return events[event_id].time;
+    return events[event_id];
 }
 
 void NRM::Schedule::resize_Event_List(const std::size_t new_size) {
@@ -281,72 +204,21 @@ void NRM::Schedule::extract_Event_From_List(const E::Event_ID event_to_extract) 
     if (event_to_extract >= events.size()) {
         throw E::Worker_Exception("An attempt to extract an event that doesn't yet exist was made in the schedule class.");
     }
-    if (events[event_to_extract].index != event_to_extract) {
+    if (events[event_to_extract] < 0.0) {
         throw E::Worker_Exception("An attempt to extract an event that doesn't yet exist in the schedule class.");
     }
 
-    if (first_event == last_event) {
-        first_event = last_event = NULL_EVENT;
+    // Pull it out of the schedule
+    std::pair<std::multimap<double, Evolvix::Event_ID>::iterator, std::multimap<double, Evolvix::Event_ID>::iterator> events_at_time = schedule.equal_range(events[event_to_extract]);
+    std::multimap<double, Evolvix::Event_ID>::iterator current_event = events_at_time.first;
+
+    while (current_event != events_at_time.second) {
+        if ((*current_event).second == event_to_extract) break;
     }
-    else if (event_to_extract == first_event) {
-        first_event = events[event_to_extract].next_event;
-        events[first_event].previous_event = NULL_EVENT;
-    }
-    else if (event_to_extract == last_event) {
-        last_event = events[event_to_extract].previous_event;
-        events[last_event].next_event = NULL_EVENT;
-    }
-    else {
-        // It's not the forst or last event, so extract it from between events
-        events[events[event_to_extract].next_event].previous_event = events[event_to_extract].previous_event;
-        events[events[event_to_extract].previous_event].next_event = events[event_to_extract].next_event;
-    }
+
+    schedule.erase(current_event);
+
 }
 
-void NRM::Schedule::insert_After_Event(const E::Event_ID event_to_insert, const E::Event_ID after_this_event) {
-
-    if (event_to_insert >= events.size() || after_this_event >= events.size()) {
-        throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist was made in the schedule class.");
-    }
-    if (events[event_to_insert].index != event_to_insert || events[after_this_event].index != after_this_event) {
-        throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist in the schedule class.");
-    }
-
-    if (after_this_event == last_event) {
-        events[after_this_event].next_event = event_to_insert;
-        events[event_to_insert].previous_event = after_this_event;
-        events[event_to_insert].next_event = NULL_EVENT;
-        last_event = event_to_insert;
-    }
-    else {
-        events[event_to_insert].next_event = events[after_this_event].next_event;
-        events[event_to_insert].previous_event = after_this_event;
-        events[after_this_event].next_event = event_to_insert;
-        events[events[event_to_insert].next_event].previous_event = event_to_insert;
-    }
-}
-
-void NRM::Schedule::insert_Before_Event(const E::Event_ID event_to_insert, const E::Event_ID before_this_event) {
-
-    if (event_to_insert >= events.size() || before_this_event >= events.size()) {
-        throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist was made in the schedule class.");
-    }
-    if (events[event_to_insert].index != event_to_insert || events[before_this_event].index != before_this_event) {
-        throw E::Worker_Exception("An attempt to insert an event that doesn't yet exist in the schedule class.");
-    }
-
-    if (before_this_event == first_event) {
-        events[before_this_event].previous_event = event_to_insert;
-        events[event_to_insert].next_event = before_this_event;
-        events[event_to_insert].previous_event = NULL_EVENT;
-        first_event = event_to_insert;
-    }
-    else {
-        events[event_to_insert].previous_event = events[before_this_event].previous_event;
-        events[event_to_insert].next_event = before_this_event;
-        events[before_this_event].previous_event = event_to_insert;
-        events[events[event_to_insert].previous_event].next_event = event_to_insert;
-    }
-}
 
 

@@ -42,6 +42,7 @@
 #include "Evolvix_Headers/Version.hpp"
 
 namespace E = ::Evolvix;
+namespace BFS = ::boost::filesystem;
 
 E::Worker::Worker()
 : Opts_Desc("Allowed options") {}
@@ -141,14 +142,21 @@ void E::Worker::Load_Quest() {
 }
     
 std::string E::Worker::Get_Quest_Path() {
-    ::boost::filesystem::path Quest_Path;
+    BFS::path Quest_Path;
     if(Var_Map.count("Quest")) {
         Quest_Path = Var_Map["Quest"].as<std::string>();
-    } else {
-        Quest_Path = ::boost::filesystem::current_path() / "Debug/Default_Quest.Evolvix.epb";
     }
-    
-    if(! ::boost::filesystem::exists(Quest_Path)) {
+    else {
+        Quest_Path = BFS::current_path();
+        if (BFS::exists(Quest_Path / "Debug" / "Default_Quest.Evolvix.epb")) {
+            Quest_Path = Quest_Path / "Debug" / "Default_Quest.Evolvix.epb";
+        }
+        else {
+            Quest_Path = BFS::current_path() / "Default_Quest.Evolvix.epb";
+        }
+    }
+
+    if (!BFS::exists(Quest_Path)) {
         std::stringstream stream;
         stream << "Could not find Quest file at " << Quest_Path.string();
         throw Worker_Exception(stream.str());

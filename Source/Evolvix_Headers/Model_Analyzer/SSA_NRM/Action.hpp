@@ -81,7 +81,7 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @param     std::pair<Part*, double> is added to Affected_Parts.
         ///
-        void Add_Affected_Part(std::pair<NRM::Part*, double>&);
+        void Add_Affected_Part(NRM::Part*, double);
 
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Part_ID for each of the parts affected by the action.
