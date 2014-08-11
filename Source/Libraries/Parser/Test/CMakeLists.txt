@@ -62,10 +62,8 @@ target_link_libraries(Parser_Tests
         "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
         gmock
         gtest
-        debug "${BOOST_FILESYSTEM_LIB_D}"
-        debug "${BOOST_SYSTEM_LIB_D}"
-        optimized "${BOOST_FILESYSTEM_LIB}"
-        optimized "${BOOST_SYSTEM_LIB}"
+        BOOST_FILESYSTEM_LIB
+        BOOST_SYSTEM_LIB
 )
 
 add_custom_command(

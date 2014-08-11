@@ -107,6 +107,7 @@ fi
 
 # Set the two different paths for where the worker might be, either in the build environment or as part of a distibution package
 WORKER_BUILD_PATH_IDE=${APPLICATION_DIR}/../../Workers/${Build_IntDir}
+WORKER_BUILD_PATH_TEST=${APPLICATION_DIR}/../../../Workers/${Build_IntDir}
 WORKER_BUILD_PATH_MAKE=${APPLICATION_DIR}/../Workers/${Build_IntDir}
 WORKER_PACKAGE_PATH=${APPLICATION_DIR}/Workers
 
@@ -117,6 +118,8 @@ elif [ -f "${WORKER_BUILD_PATH_IDE}/${WORKER_BIN}" ]; then
   WORKER_FULL_PATH=${WORKER_BUILD_PATH_IDE}/${WORKER_BIN}
 elif [ -f "${WORKER_BUILD_PATH_MAKE}/${WORKER_BIN}" ]; then
   WORKER_FULL_PATH=${WORKER_BUILD_PATH_MAKE}/${WORKER_BIN}
+elif [ -f "${WORKER_BUILD_PATH_TEST}/${WORKER_BIN}" ]; then
+WORKER_FULL_PATH=${WORKER_BUILD_PATH_TEST}/${WORKER_BIN}
 else
   echo -e "Worker binary file can not be found.  Exiting run and plot script." | tee -a "${FIXED_LOG_PATH}"
   exit 1

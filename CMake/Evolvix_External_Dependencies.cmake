@@ -155,6 +155,10 @@ function(Set_Up_External_Project_boost)
 		return()	
     endif()
  
+    add_custom_target(boost
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_boost_Out_Script}"
+    )
+
 	set(Visual_Studio FALSE)
     # ToDo: Change boost lib names so 32 and 64 it lib names don't conflict
     
@@ -213,9 +217,14 @@ function(Set_Up_External_Project_boost)
         set(BOOST_VAR BOOST_${boost_lib}_LIB)
         string(TOUPPER ${BOOST_VAR} BOOST_VAR)
 
-        set(${BOOST_VAR}_D ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Boost_D_Lib_Name}   CACHE INTERNAL "")
-        set(${BOOST_VAR}   ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Boost_Lib_Name}       CACHE INTERNAL "")
-
+        add_library( ${BOOST_VAR} STATIC IMPORTED GLOBAL )
+        set_target_properties( ${BOOST_VAR}
+            PROPERTIES IMPORTED_LOCATION_DEBUG   ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Boost_D_Lib_Name}
+        )
+        set_target_properties( ${BOOST_VAR}
+            PROPERTIES IMPORTED_LOCATION_RELEASE ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Boost_Lib_Name}
+        )
+        
     endforeach()
 
     configure_file(
@@ -224,9 +233,6 @@ function(Set_Up_External_Project_boost)
         @ONLY
     )
     
-    add_custom_target(boost
-        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_boost_Out_Script}"
-    )
 endfunction()
 
 
