@@ -91,7 +91,10 @@ foreach(Grammar_File ${Evolvix_Language_Grammar_Files})
 
 endforeach()
 
-execute_process(
-    WORKING_DIRECTORY "@EVOLVIX_SOURCE_ANTLR_DIR@/ANTLR_Cpp_Library"
-    COMMAND ${CMAKE_COMMAND} -E copy_directory include      "@EVOLVIX_BUILD_DEPS_HEADER_DIR@/ANTLR"
-)
+if(NOT EXISTS "@EVOLVIX_BUILD_DEPS_HEADER_DIR@/ANTLR")
+    execute_process(
+        WORKING_DIRECTORY "@EVOLVIX_SOURCE_ANTLR_DIR@/ANTLR_Cpp_Library"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory include      "@EVOLVIX_BUILD_DEPS_HEADER_DIR@/ANTLR"
+    )
+endif()
+
