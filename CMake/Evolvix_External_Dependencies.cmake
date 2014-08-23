@@ -60,7 +60,7 @@ set(Evolvix_Build_ANTLR_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_ANTL
 
 # boost
 set(EVOLVIX_BOOST_MAJOR_VERSION "1")
-set(EVOLVIX_BOOST_MINOR_VERSION "55")
+set(EVOLVIX_BOOST_MINOR_VERSION "56")
 set(EVOLVIX_BOOST_PATCH_VERSION "0")
 
 set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost)
