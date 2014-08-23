@@ -54,6 +54,7 @@
 
 #include <boost/filesystem.hpp>
 
+#include <string>
 
 namespace E = ::Evolvix;
 namespace BFS = ::boost::filesystem;
@@ -69,24 +70,7 @@ E::SystemInitializer::SystemInitializer(int argc, char* argv[]) :
 Opts_Desc("Allowed options")
 {
     try {
-        
-        // For system specific details on how to get the bin path:
-        // http://stackoverflow.com/questions/1023306/finding-current-executables-path-without-proc-self-exe
-        
-//#ifdef _WIN32
-//        char *pathbuff = new char[_MAX_PATH];
-//        
-//        GetModuleFileName(NULL,pathbuff,_MAX_PATH);
-//        BFS::path Application_File_Path(pathbuff);
-//        
-//        free(pathbuff);
-//#else
-//        BFS::path Application_File_Path(argv[0]);
-//#endif
-//        Application_File_Path.remove_filename();
-        
-
-        
+                
         Initialize_Options(argc, argv);
         
         if(Help_Opt_Used()) {
@@ -104,6 +88,8 @@ Opts_Desc("Allowed options")
             std::cout << "Usage:  Evolvix [options] [[-Q] Quest_File]"
                       << std::endl << std::endl
                       << Opts_Desc << std::endl;
+            
+            exit(0);
         }
         
         ELOG(INFO) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is ready.";
@@ -121,10 +107,18 @@ void E::SystemInitializer::Initialize_Options(int argc, char* argv[]) {
     
     Define_Basic_Opts(argc, argv);
     
-    if(BFS::exists("Evolvix_Config.txt")) {
-        std::ifstream Config_stream("Evolvix_Config.txt");
+    std::string config_file = "Evolvix_Config.txt";
+    if (Var_Map.count("config"))
+    {
+        config_file = Var_Map["compression"].as<std::string>();
+    }
+    
+    if(BFS::exists(config_file)) {
+        std::ifstream Config_stream(config_file);
         if(!Config_stream) {
-            throw SI_Exception("Could not open Evolvix_Config.txt");
+            std::stringstream exception_msg;
+            exception_msg << "Could not open " << config_file;
+            throw SI_Exception(exception_msg.str());
         }
         BPO::store(BPO::parse_config_file(Config_stream, Opts_Desc), Var_Map);
     }
@@ -139,13 +133,14 @@ void E::SystemInitializer::Define_Basic_Opts(int argc, char* argv[]) {
     ("server,s", "Force Evolvix to run in server mode. Not currently implemented. Will give error.")
     ("commandline,l", "Force Evolvix to run in command line mode. This is the default.")
     ("quest,q", BPO::value<std::string>(), "An Evolvix Quest file to run")
+    ("parse_only,p", BPO::value<std::string>()->implicit_value(""), "Parse a quest file into an epb file, but do not run the quest")
     ("config,c", BPO::value<std::string>(), "Specify configuration file to use");
     
-    Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
+    Pos_Opts_Desc.add("quest", 1); //the "1" means max # of quests is 1
 }
 
 bool E::SystemInitializer::Help_Opt_Used() const {
-    return Var_Map.count("Help") > 0; //returns true if --help option used
+    return Var_Map.count("help"); //returns true if --help option used
 }
 
 void E::SystemInitializer::Execute_And_Monitor() {

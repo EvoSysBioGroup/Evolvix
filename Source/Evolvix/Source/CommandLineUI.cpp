@@ -93,7 +93,9 @@ E::CommandLineUI::CommandLineUI(int argc, char* argv[]) {
         std::stringstream exception_msg;
         exception_msg << "An Evolvix command line interface failed to initialize correctly." <<
         "The exception thrown was: " << Ex_rpar.what();
-        throw CLUI_Exception(exception_msg.str());
+        exit(1);
+        // - OR -
+        //throw CLUI_Exception(exception_msg.str());
     }
 }
 
@@ -119,16 +121,16 @@ void E::CommandLineUI::Set_Opts(int argc, char* argv[]) {
 void E::CommandLineUI::Define_Basic_Opts(int argc, char* argv[]) {
     namespace PO = ::boost::program_options;
     Opts_Desc.add_options()
-    ("Help,h", "Produce help message.")
-    ("Quest,q", PO::value<std::string>(), "An Evolvix Quest file to run")
-    ("Config,c", PO::value<std::string>(), "Specify configuration file to use")
+    ("help,h", "Produce help message.")
+    ("quest,q", PO::value<std::string>(), "An Evolvix Quest file to run")
+    ("config,c", PO::value<std::string>(), "Specify configuration file to use")
     ;
     
-    Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
+    Pos_Opts_Desc.add("quest", 1); //the "1" means max # of quests is 1
 }
 
 bool E::CommandLineUI::Help_Opt_Used() const {
-    return Var_Map.count("Help") > 0; //returns true if --help option used
+    return Var_Map.count("help") > 0; //returns true if --help option used
 }
 
 void E::CommandLineUI::Run() {
@@ -138,31 +140,38 @@ void E::CommandLineUI::Run() {
     ////
     //   Determine which file to parse from command line (or use default), and verify it's existence.
     ////
-    BFS::path Quest_File_Path;
+    BFS::path quest_file_path;
     bool default_file = false;
 
     
     if (Var_Map.count("quest")) {
-        Quest_File_Path = Var_Map["quest"].as<std::string>();
+        quest_file_path = Var_Map["quest"].as<std::string>();
     }else{
-        Quest_File_Path = BFS::current_path() / "Default_Quest.Evolvix.txt";
+        quest_file_path = BFS::current_path() / "Default_Quest.Evolvix.txt";
         default_file = true;
     }
 
-    if (! BFS::exists(Quest_File_Path)) {
+    if (! BFS::exists(quest_file_path)) {
         std::stringstream exception_msg;
         if (default_file){
-            exception_msg << std::endl << "No default file " << Quest_File_Path << " was found in the current working directory." << std::endl << std::endl << std::endl;
+            exception_msg << std::endl << "No default file " << quest_file_path << " was found in the current working directory." << std::endl << std::endl << std::endl;
         }else{
-            exception_msg << std::endl << "The input argument: " << Quest_File_Path << " was not found." << std::endl;
+            exception_msg << std::endl << "The quest file: " << quest_file_path << " was not found." << std::endl;
             exception_msg << "Please check that the name is correct and that the file exists." << std::endl << std::endl;
         }
         ELOG(CRITICAL) << exception_msg.str();
-        throw CLUI_Exception(exception_msg.str());
+        
+        exit(1);
+        // - OR -
+        //throw CLUI_Exception(exception_msg.str());
     }
 
-    std::cout << "Processing quest file: " << Quest_File_Path << std::endl << std::endl;
+    std::cout << "Processing quest file: " << quest_file_path << std::endl << std::endl;
 
-    local_coord.Run_Quest(Quest_File_Path);
+    if (Var_Map.count("parse_only")){
+        local_coord.Parse_Quest(quest_file_path, BFS::path(Var_Map["parse_only"].as<std::string>()));
+    } else {
+        local_coord.Run_Quest(quest_file_path);
+    }
 
 }

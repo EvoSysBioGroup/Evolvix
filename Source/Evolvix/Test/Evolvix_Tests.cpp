@@ -120,7 +120,7 @@ protected:
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
-    auto Run_Info_Long_Opt  = Get_Ret_Code_And_Output("./Evolvix --Help");
+    auto Run_Info_Long_Opt  = Get_Ret_Code_And_Output("./Evolvix --help");
     auto Run_Info_Short_Opt = Get_Ret_Code_And_Output("./Evolvix -h");
 
     // Return code should be 0
@@ -136,8 +136,9 @@ TEST_F(Prog_Opts_Tests, Help) {
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
-    auto Run_Info = Get_Ret_Code_And_Output("./Evolvix");
-    EXPECT_EQ(1, Run_Info.first); //ret code is 1 because default quest not found
+    auto Run_Info = Get_Ret_Code_And_Output("./Evolvix 2>&1");
+
+    EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("No default file")));
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
@@ -152,8 +153,11 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
 }
 
 TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
-    auto Info = Get_Ret_Code_And_Output("./Evolvix Bad_Path.txt");
-    EXPECT_EQ(1, Info.first);
+    auto Run_Info = Get_Ret_Code_And_Output("./Evolvix Bad_Path.txt 2>&1");
+    
+    std::string Regex_str("The quest file: \"Bad_Path.txt\" was not found.");
+    boost::regex Regex(Regex_str);
+    EXPECT_TRUE(Regex_Found(Run_Info.second, Regex));
 }
 
 TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
@@ -176,17 +180,33 @@ TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
 }
 
 TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
-    auto Info
-        = Get_Ret_Code_And_Output("./Evolix -h ./Quest_Files/Default_Quest.Evolvix.txt");
-    EXPECT_EQ(0, Info.first);
-
+    auto Run_Info
+    = Get_Ret_Code_And_Output("./Evolvix -h ./Quest_Files/Default_Quest.Evolvix.txt");
+    EXPECT_EQ(0, Run_Info.first);
+    
     //checks that the help menu displays and that Worker_Mock's
     //Define_Extra_Opts function is called.
-    EXPECT_TRUE(Regex_Found(Info.second, boost::regex("options")));
+    EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("options")));
+    
+    //check that the worker did not run
+    EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
+    
+}
+
+TEST_F(Prog_Opts_Tests, Parse_Quest_Only) {
+    auto Run_Info
+    = Get_Ret_Code_And_Output("./Evolvix --quest ./Quest_Files/Default_Quest.Evolvix.txt --parse_only ./parsed_quest.epb");
+    EXPECT_EQ(0, Run_Info.first);
+    
+    //checks that the help menu displays and that Worker_Mock's
+    //Define_Extra_Opts function is called.
+    EXPECT_TRUE(BFS::exists(BFS::path("./parsed_quest.epb")));
+
+    BFS::remove("./Default_Quest.Evolvix.txt");
 
     //check that the worker did not run
-    EXPECT_FALSE(Regex_Found(Info.second, Run_Regex));
-
+    EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
+    
 }
 
 

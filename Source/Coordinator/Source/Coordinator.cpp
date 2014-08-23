@@ -80,14 +80,12 @@
 //
 
 #include "Evolvix_Headers/Coordinator.hpp"
-#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Parser.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
 #include <string>
 
 namespace E   = Evolvix;
-namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
 E::Coordinator::Coordinator() {
 
@@ -97,15 +95,22 @@ E::Coordinator::~Coordinator() {
     
 }
 
-void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
+
+void E::Coordinator::Parse_Quest(BFS::path quest_file_path, BFS::path output_file_path) {
     
-    BFS::path Application_File_Path( BFS::initial_path<BFS::path>() );
+    EPB::Quest* Internal_Rep_ptr = Parse_Quest(quest_file_path);
+    
+    Write_EPB_To_File(Internal_Rep_ptr, output_file_path);
+}
+
+
+EPB::Quest* E::Coordinator::Parse_Quest(BFS::path quest_file_path) {
     
     ////
     //   Create a parser object to parse the Quest file
     ////
     Evolvix::Parser myParser;
-
+    
     // Parses the actual file input
     EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(quest_file_path.string().c_str());
     
@@ -115,49 +120,63 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
         ELOG(CRITICAL) << exception_msg.str();
         throw E::Coordinator_Exception(exception_msg.str());
     }
-     
-    ////
-    //   Dump Evolvix protobuf to disk
-    ////
+    
+    return Internal_Rep_ptr;
+}
 
-    time_t Right_Now;
-    struct tm * timeinfo;
-    time (&Right_Now);
-    timeinfo = localtime (&Right_Now);
-
-    char Time_Stamp[80];
-    strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
-
-    std::stringstream Formatted_Protobuf_Base_Filename;
-    std::stringstream Formatted_Protobuf_Filename;
-    Formatted_Protobuf_Base_Filename << quest_file_path.filename().string() << Time_Stamp;
-    Formatted_Protobuf_Filename << Formatted_Protobuf_Base_Filename.str() << ".epb";
-
-    std::fstream output(Formatted_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
-
-    if(!Internal_Rep_ptr->SerializeToOstream(&output)){
+void E::Coordinator::Write_EPB_To_File(EPB::Quest* quest_ptr, BFS::path output_file_path) {
+    
+    std::fstream output(output_file_path.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    
+    if(!quest_ptr->SerializeToOstream(&output)){
         std::stringstream exception_msg;
-        exception_msg << "Error in the coordinator: Failed to write protobuf file to disk";
+        exception_msg << "Error in the coordinator: Failed to write protobuf file: \"" <<
+        output_file_path << "\" to disk";
         ELOG(CRITICAL) << exception_msg.str();
         throw E::Coordinator_Exception(exception_msg.str());
     }
     output.close();
+}
 
+void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
+    
+    EPB::Quest* Internal_Rep_ptr = Parse_Quest(quest_file_path);
+
+    ////
+    //   Dump Evolvix protobuf to disk
+    ////
+    
+    time_t Right_Now;
+    struct tm * timeinfo;
+    time (&Right_Now);
+    timeinfo = localtime (&Right_Now);
+    
+    char Time_Stamp[80];
+    strftime(Time_Stamp, 80, ".%Y%m%d_%H%M%S", timeinfo);
+    
+    std::stringstream Formatted_Protobuf_Base_Filename;
+    std::stringstream Formatted_Protobuf_Filename;
+    Formatted_Protobuf_Base_Filename << quest_file_path.filename().string() << Time_Stamp;
+    Formatted_Protobuf_Filename << Formatted_Protobuf_Base_Filename.str() << ".epb";
+    
+    Write_EPB_To_File(Internal_Rep_ptr, BFS::path(Formatted_Protobuf_Filename.str()));
+    
     ////
     //   Print debug file if necessary
     ////
-
+    
     if (1 == 1) {
+
         std::stringstream Debug_Protobuf_Filename;
         Debug_Protobuf_Filename << Formatted_Protobuf_Base_Filename.str() << ".debug.txt";
-
-        output.open(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+        
+        std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
         output << Internal_Rep_ptr->DebugString();
         output.close();
     }
     
-     
-     
+    BFS::path Application_File_Path( BFS::initial_path<BFS::path>() );
+    
      ////
      //   Set up run command and execute simulator
      ////
