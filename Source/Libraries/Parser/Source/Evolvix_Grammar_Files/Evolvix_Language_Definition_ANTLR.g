@@ -2145,6 +2145,7 @@ i_Simulate_Easy_Start
       	Evolvix::Simulation_ID 	Current_Simulation_ID; 
       	std::string Simulation_Time_Start ; 
       	std::string Simulation_Time_Stop; 
+//      	std::string Simulator_Name;
       	std::string Simulation_SubCagetory;
       	std::string Simulation_Repeats;
        	std::string Relative_Tolerance;		// Default tolerance for the solver 
@@ -2156,6 +2157,7 @@ i_Simulate_Easy_Start
 		$i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
 		$i_Simulate_Easy_Start::Simulation_Time_Stop = "1000";
 		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";
+	//	$i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
 		$i_Simulate_Easy_Start::Simulation_Repeats = "1";
 		$i_Simulate_Easy_Start::Relative_Tolerance = "1e-8";
 		$i_Simulate_Easy_Start::Initial_Stepsize = "0.001";
@@ -2184,6 +2186,13 @@ i_Simulate_Easy_Start
 	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		)?
+		
+//		(	( 'using' ws* 'method')  ws* b_Simulator_Name ws*  
+//					{    $i_Simulate_Easy_Start::Simulator_Name = $b_Simulator_Name.text;   } 
+//		 			{    // DEBUG: std::cout << "Simulator_Name = "  << $i_Simulate_Easy_Start::Simulator_Name  << std::endl; 
+//					} 
+//		)?
+		
 		(  'with'  ws* '('  ws*  
 			(
 			(    'relative'  ws* 'tolerance'   ws* '='  ws* b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
@@ -2241,7 +2250,8 @@ i_Simulate_Easy_Start
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    Simulation Simple:"
 									<< "   Repeats = "  	<< $i_Simulate_Easy_Start::Simulation_Repeats 
-									<< "   Analyzer = "  	<< $i_Simulate_Easy_Start::Simulation_SubCagetory 
+									<< "   Simulation_SubCagetory = "  	<< $i_Simulate_Easy_Start::Simulation_SubCagetory 
+								//	<< "   Simulator_Name = "  	<< $i_Simulate_Easy_Start::Simulator_Name 
 									<< "   Time Start = "  	<< $i_Simulate_Easy_Start::Simulation_Time_Start 
 									<< "   Stop = "  		<< $i_Simulate_Easy_Start::Simulation_Time_Stop  
 									<< "   DAE RelTol = "  	<< $i_Simulate_Easy_Start::Relative_Tolerance  
@@ -2253,6 +2263,7 @@ i_Simulate_Easy_Start
 	;
 		
 
+ b_Simulator_Name  :		b_Identifier ;
  b_Simulation_Time_Start  :	b_Number_Unsigned ;
  b_Simulation_Time_Stop  :	b_Number_Unsigned ;
  b_Relative_Tolerance  :	b_Number_Unsigned ;

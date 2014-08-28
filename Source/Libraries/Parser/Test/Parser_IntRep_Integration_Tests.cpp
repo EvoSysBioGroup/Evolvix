@@ -90,19 +90,36 @@ protected:
             << ".txt";
         
         E::Parser myParser;
-        EPB::Quest* Internal_Rep_ptr =
+        Internal_Rep_ptr =
             myParser.Evolvix_File_Parsing_glob(Quest_Path_Stream.str().c_str());
         
-        if (Internal_Rep_ptr == NULL){
+
+        Interface_Out.Set_Internal_Rep(Internal_Rep_ptr);
+        Interface_In.Set_Internal_Rep(Internal_Rep_ptr);
+    }
+	
+	void parserShouldFail() const {
+		ASSERT_EQ(nullptr, Internal_Rep_ptr);
+	}
+	
+	void Message_ParserShould_Succeed() const {
+		std::cout << " +++++++++++++++++++++ Parse Above Should Have Succeed ++++++++++++++++++++" << std::endl;
+	}
+	
+	void Message_ParserShould_Fail () const {
+		std::cout << " --------------------- Parse Above Should Have Failed  --------------------" << std::endl;
+	}
+	
+	/*
+			        if (Internal_Rep_ptr == NULL){
             std::cerr
                 << "Parser error while processing: "
                 << Quest_Path_Stream.str() << std::endl;
             FAIL();
         }
-        Interface_Out.Set_Internal_Rep(Internal_Rep_ptr);
-        Interface_In.Set_Internal_Rep(Internal_Rep_ptr);
-    }
+		*/
     
+	EPB::Quest* Internal_Rep_ptr;
     E::Internal_Rep::Interface_Output Interface_Out;
     E::Internal_Rep::Interface_Input Interface_In;
 };
@@ -186,9 +203,9 @@ TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
 }
 */
 
-
-/*
-TEST_F(SampleParserTests, Test_1001___b_) {
+/* */
+ 
+TEST_F(SampleParserTests, Test_ToSucceed__SimpleActionParsing) {
     EXPECT_EQ(2, Interface_Out.Get_EIR__Part__ID_Maximal());
     EXPECT_EQ(1, Interface_Out.Get_EIR__Action__ID_Maximal());
     
@@ -202,8 +219,40 @@ TEST_F(SampleParserTests, Test_1001___b_) {
     double Net_Change_PartB = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[1]);
     EXPECT_EQ(1, Net_Change_PartB);
 }
-*/
+ 
 
+ 
+ 
+ 
+ 
+///////// Pure simple parser tests....
+TEST_F(SampleParserTests, Test_ToSucceed__Comments) {   // Test_Comments == file name without ".txt" ending.
+	
+	  Message_ParserShould_Succeed() ;
+	
+	//  Message_ParserShould_Succeed() ;
+	//  Message_ParserShould_Fail () ;  
+}
+ 
+ 
+///////// Pure simple parser tests....
+//TEST_F(SampleParserTests, Test_ToFail__ActionArrowsTooShort) {   // Test_Comments == file name without ".txt" ending.
+//	
+	//  Message_ParserShould_Succeed() ;
+//	  Message_ParserShould_Fail () ;  
+//}
+ 
+
+ 
+///////// Pure simple parser tests....
+TEST_F(SampleParserTests, Default_Quest_File_2014_08) {   // Test_Comments == file name without ".txt" ending.
+	
+	  Message_ParserShould_Succeed() ;
+	
+	//  Message_ParserShould_Succeed() ;
+	//  Message_ParserShould_Fail () ;  
+}
+ 
 
 
 

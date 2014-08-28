@@ -163,7 +163,7 @@ EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(const std::string Quest_F
         if (! BFS::exists(Quest_Path)) {
             std::cerr << "\nError in Parser: " << Quest_Path.string() << " was not found.";
             std::cerr << "Please check that the name is correct and that the file exists." << std::endl;
-            return NULL;
+            return nullptr;
         }
     }
 
@@ -176,7 +176,7 @@ EPB::Quest* Evolvix::Parser::Evolvix_File_Parsing_glob(const std::string Quest_F
     
     if (eParser.Set_Quest(myNewQuest)){
         std::cerr << "FATAL ERROR: Setting the new Quest object in the Parser failed." << std::endl;
-        return NULL;
+        return nullptr;
     }
     
         
