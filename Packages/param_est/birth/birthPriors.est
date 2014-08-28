@@ -1,0 +1,3 @@
+[PARAMETERS]
+//#isInt? #name	#dist.#min	#max	
+0	birthRate	unif	0	0.5
