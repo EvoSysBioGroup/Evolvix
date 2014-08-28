@@ -91,10 +91,9 @@ add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGG
 #  Add executables of the Evolvix project to the build system
 ##
 
-add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	"${EVOLVIX_BUILD_WORKERS_DIR}")
-add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_DIR}"   	"${EVOLVIX_BUILD_COORDINATOR_DIR}")
-
-#echo_targets(Coordinator;Evolvix_Parser_Lib)
+add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	    "${EVOLVIX_BUILD_WORKERS_DIR}")
+add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
+add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR}"   	"${EVOLVIX_BUILD_EVOLVIX_DIR}")
 
 #######################
 ##
@@ -124,10 +123,7 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
     
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
-        
-    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_NRM/Test"
-        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM/Test")
-        
+
 #    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
 #        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
         
@@ -140,5 +136,10 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
     add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
         "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
         
-
+    add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_TEST_DIR}"
+        "${EVOLVIX_TEST_COORDINATOR_DIR}")
+        
+    add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_TEST_DIR}"
+        "${EVOLVIX_TEST_EVOLVIX_DIR}")
+        
 endif()

@@ -108,6 +108,10 @@ REM For using the worker in the standard development path
 SET WORKER_RELATIVE_DEBUG_BUILD_PATH=%COORD_ROOT_PATH%\..\..\Workers\Debug
 SET WORKER_RELATIVE_RELEASE_BUILD_PATH=%COORD_ROOT_PATH%\..\..\Workers\Release
 
+REM For using the workers during testing
+SET WORKER_RELATIVE_DEBUG_TEST_PATH=%COORD_ROOT_PATH%\..\..\..\Workers\Debug
+SET WORKER_RELATIVE_RELEASE_TEST_PATH=%COORD_ROOT_PATH%\..\..\..\Workers\Release
+
 REM For using the workers in a local dir, like for a user install
 SET WORKER_LOCAL_PATH=%COORD_ROOT_PATH%\Workers
 
@@ -121,15 +125,23 @@ IF EXIST "%WORKER_LOCAL_PATH%\%WORKER_EXECUTABLE%" (
 		IF EXIST "%WORKER_RELATIVE_RELEASE_BUILD_PATH%\%WORKER_EXECUTABLE%" (
 			SET WORKER_FULL_PATH=%WORKER_RELATIVE_RELEASE_BUILD_PATH%\%WORKER_EXECUTABLE%
 		) ELSE (
-			ECHO. && ECHO. && ECHO.
-			ECHO *******************************************************************
-			ECHO *******************************************************************
-			ECHO *** Unable to find the %WORKER_EXECUTABLE% worker executable. ***
-			ECHO *******************************************************************
-			ECHO *******************************************************************
-			ECHO. && ECHO. && ECHO. && ECHO Exiting.
-			ECHO. && ECHO. && ECHO.
-			EXIT /b
+            IF EXIST "%WORKER_RELATIVE_DEBUG_TEST_PATH%\%WORKER_EXECUTABLE%" (
+                SET WORKER_FULL_PATH=%WORKER_RELATIVE_DEBUG_TEST_PATH%\%WORKER_EXECUTABLE%
+            ) ELSE (
+                IF EXIST "%WORKER_RELATIVE_RELEASE_TEST_PATH%\%WORKER_EXECUTABLE%" (
+                    SET WORKER_FULL_PATH=%WORKER_RELATIVE_RELEASE_TEST_PATH%\%WORKER_EXECUTABLE%
+                ) ELSE (
+                    ECHO. && ECHO. && ECHO.
+                    ECHO *******************************************************************
+                    ECHO *******************************************************************
+                    ECHO *** Unable to find the %WORKER_EXECUTABLE% worker executable. ***
+                    ECHO *******************************************************************
+                    ECHO *******************************************************************
+                    ECHO. && ECHO. && ECHO. && ECHO Exiting.
+                    ECHO. && ECHO. && ECHO.
+                    EXIT /b
+                )
+            )
 		)
 	)
 )
