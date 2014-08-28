@@ -48,13 +48,13 @@ tokens
 
 
 //    PLUS    			= '+' ;
-//	  MINUS   			= '-' ;
+ //	  MINUS   			= '-' ;
 //    MULT    			= '*' ;
 //    DIV 				= '/' ;
 //    DOT 				= '.'; 
 
-    S_Curly_Bracket_Open 	= '{' ;
-    S_Curly_Bracket_Close = '}' ;
+    S_Bracket_Round_Open 	= '(' ;
+    S_Bracket_Round_Close = ')' ;
     
 //    SQUARE_BRACKET_OPEN = '[' ;
 //    SQUARE_BRACKET_CLOSE = ']' ;
@@ -505,7 +505,7 @@ c_Quest_Statement
 		
 		
 		
-		 S_Curly_Bracket_Open   ws*
+		 S_Bracket_Round_Open   ws*
 		
 		
  			{     
@@ -522,7 +522,7 @@ c_Quest_Statement
 		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "    InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
 		
 		ws*
-    	S_Curly_Bracket_Close
+    	S_Bracket_Round_Close
 		ws*
 	
 	;	
@@ -612,11 +612,11 @@ c_Action_Statement
 			// TODO: The following code will need a lot of left-factoring....
 			
 			// Does.Transform {...}
-			 KS_Does ws* DOT_OPERATOR ws* KF_Transform ws* S_Curly_Bracket_Open ws* i_Action_Does_Transform_Parts  ws* S_Curly_Bracket_Close ws*
+			 KS_Does ws* DOT_OPERATOR ws* KF_Transform ws* S_Bracket_Round_Open ws* i_Action_Does_Transform_Parts  ws* S_Bracket_Round_Close ws*
 		) 
 		|
 		(  // Curly bracket notation			
-			 S_Curly_Bracket_Open   ws*
+			 S_Bracket_Round_Open   ws*
 			 
 			 (
 				 
@@ -624,9 +624,9 @@ c_Action_Statement
 				// Branch to the various sections in order for now:
 				( // start of sections
 					
-					( KS_Is ws* '{' ws* s_Action_Is_Section ws* '}' ws*)?
-					|	( KS_Has ws* '{' ws* s_Action_Has_Section ws* '}' ws*)?
-					|	( KS_Does ws* '{' ws* s_Action_Does_Section ws* '}' ws*)?
+					( KS_Is ws* '(' ws* s_Action_Is_Section ws* ')' ws*)?
+					|	( KS_Has ws* '(' ws* s_Action_Has_Section ws* ')' ws*)?
+					|	( KS_Does ws* '(' ws* s_Action_Does_Section ws* ')' ws*)?
 					
 			
 				) // end of sections
@@ -649,7 +649,7 @@ c_Action_Statement
 				
 			) 
 	 
-	    	S_Curly_Bracket_Close		ws*
+	    	S_Bracket_Round_Close		ws*
 	    ) 
 		
 		)
@@ -662,11 +662,11 @@ s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  | f_Fields_General ;
 
 f_Action_Does_Transform_Parts   
 	:	KF_Transform ws*     
-		S_Curly_Bracket_Open ws* 
+		S_Bracket_Round_Open ws* 
 
 		i_Action_Does_Transform_Parts
 		
-    	S_Curly_Bracket_Close 
+    	S_Bracket_Round_Close 
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
@@ -682,13 +682,38 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
       	std::string RateEquationIdentifier_Reverse; 
       	bool 		ActionIsReversible; 
       	std::string Action_SubCategory ;
+      	
+      	// added from previously lower level parses.
+      	std::string Rate_Equation_Name_Forward; 
+      	std::string ParameterRoleType_demanded_by_Rate; 
+      	std::string ParameterValue_given_by_Action; 
+      	std::string Rate_MassAction_Constant_Forward; 
+
     }
 	@init
 	{		
 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = "MassAction"; 
 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = "";
 		$i_Action_Does_Transform_Parts::ActionIsReversible = false ;  // until shown to be reversible
-				$i_Action_Does_Transform_Parts::Action_SubCategory = "MarkovProcess-ExponentialWaitingTime";
+		$i_Action_Does_Transform_Parts::Action_SubCategory = "MarkovProcess-ExponentialWaitingTime";
+
+
+
+		// added from previously lower level parses: was:
+
+				// $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
+				// $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
+				// $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
+	 			// $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
+				// $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
+
+		// not all of these are currently needed....
+		$i_Action_Does_Transform_Parts::ParameterRoleType_demanded_by_Rate = "";     	// Not needed
+		$i_Action_Does_Transform_Parts::ParameterValue_given_by_Action = "";		   	// Not needed
+		$i_Action_Does_Transform_Parts::Rate_Equation_Name_Forward = "MassAction";   	// Not needed
+		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = "1";   // NEEDED!
+
+
 		// DEBUG:   
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
 							std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts \n";
@@ -699,17 +724,18 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		(     i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )? 
 		( '+'  ws* i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )*
 		
-		( '<' { $i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
-		'-'+  // ------------------------------------------------------ 
-		 	'['  ws* 
+		// Activate later: ( '<' { $i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
+		(( '-' '-' ) ('-')+)  // min 3 dashes: ------------------------------------------------------ 
+		 	('['  ws* 
 				(
 					(    i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
 					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
-//					(     i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
+//					(          i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
 //					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
-					'-'+   ws*  // ------------------------------------------ 
+					(( '-' '-' ) ('-')+)    ws*  // ------------------------------------------    
 				)?
-				( 	(   'Forward' ws* )? KC_Rate  ws* 
+				( 
+				    (   'Forward' ws* )? KC_Rate  ws* 
 					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
 							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*    )*
 					)?
@@ -726,7 +752,8 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 //					( '=' 	i_Action_Does_Transform_Parts_Rate_MassAction_Constant_Forward   // cover implicit MassAction, has only 1 rate parameter
 //					)?
 //				)?
-		']' '-'+ '>' ws* // ------------------------------------------------------ 
+			']' (( '-' '-' ) ('-')+)
+			)? '>' ws* // ------------------------------------------------------ 
 //		(     i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
 //		( '+' i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
 		(   i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
@@ -748,6 +775,23 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 					}
 				
 				// Call Interface function:  Action_Does_Transform_Add_Rate_Reference (  Namespace_ID  Action_ID  RateEquationIdentifier  );
+				
+				
+				
+				// TODO The following function should be called 
+				// 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
+        		Quest_Input->	Add_Rate(	
+        				$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate
+        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
+        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential context
+        				$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set MassAction      TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
+                        $c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
+                        "" , 		// SubCategory_Name   
+                        0 ) ;		// SubCategory_ID
+				
+				
+				
+				
 
 			} 
 	;
@@ -789,7 +833,7 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('{' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')// ?
+//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* ')')// ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
@@ -893,7 +937,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('{' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}') // ?
+//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* ')') // ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
@@ -995,7 +1039,7 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('{' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* '}')  ?
+//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* ')')  ?
 	 		
 	 		
 	 		{   $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
@@ -1131,33 +1175,39 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
       	std::string Rate_MassAction_Constant_Forward; 
     	}
 	@init
-	{		
-		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
+	{		 
+		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = "1";  //  this should have already been initialized
+		// was $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 		// DEBUG:   
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward \n";
 		}
 	}
 	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // b_String
-	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
+	 		{  // was  $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
+	 		   
+	 		   
+	 		   //now: store in action
+	 		   $i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
 	 		
 	 		
 				
+				////// below was transfer to protobuff. NOW: do that in action to allow default rate of Zero.
 				
+								// // Transfer Rate information to Protobuf
+								// // TODO : Add Subcategory Info here?
 				
-				// Transfer Rate information to Protobuf
-				// TODO : Add Subcategory Info here?
-				
-				// TODO The following function should be called 
-				// 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
-        		Quest_Input->	Add_Rate(	
-        				$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward   ,    			//  payload rate
-        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
-        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential context
-        				$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set Mass action TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
-                        $c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
-                        "" , 		// SubCategory_Name   
-                        0 ) ;		// SubCategory_ID
+								// // TODO The following function should be called 
+								// // 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
+        						// Quest_Input->	Add_Rate(	
+        						// // newish		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate
+        						// // old		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward   ,    			//  payload rate
+        						// 		static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
+        						// 		static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential context
+        						// 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set Mass action TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
+                				//         $c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
+                				//         "" , 		// SubCategory_Name   
+                				//         0 ) ;		// SubCategory_ID
 				
 				
 	 		
@@ -1168,7 +1218,7 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
 	 		
 				// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward  << std::endl; 
+				std::cout << "    Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward  << std::endl; 
 		}
 			} 
 	;
@@ -1250,7 +1300,7 @@ c_Rate_Statement
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		 S_Curly_Bracket_Open   ws*
+		 S_Bracket_Round_Open   ws*
  			{   // 	$c_Rate_Statement::UserIndex = $b_UserIndex.text; 
 				//	$c_Rate_Statement::UserName = $b_UserName.text; 
 					// DEBUG: 
@@ -1261,15 +1311,15 @@ c_Rate_Statement
 		// Branch to the various sections in order for now:
 		( // start of sections
 		
-			( KS_Is ws* '{' ws* s_Rate_Is_Section ws* '}' ws*)?
-		|	( KS_Has ws* '{' ws* s_Rate_Has_Section ws* '}' ws*)?
-		|	( KS_Does ws* '{' ws* s_Rate_Does_Section ws* '}' ws*)?
+			( KS_Is ws* '(' ws* s_Rate_Is_Section ws* ')' ws*)?
+		|	( KS_Has ws* '(' ws* s_Rate_Has_Section ws* ')' ws*)?
+		|	( KS_Does ws* '(' ws* s_Rate_Does_Section ws* ')' ws*)?
 		
 		
 		) // end of sections
 		
  
-    	S_Curly_Bracket_Close
+    	S_Bracket_Round_Close
 		ws*
 	
 	;	
@@ -1288,14 +1338,14 @@ i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 		}
 	}
 	:	'Compute' ws+ 'Rate' ws+ 'assuming' ws+ 'exponential' ws+ 'waiting' ws+ 'times' ws+ 'between' ws+  'occurrences' ws+ 
-		S_Curly_Bracket_Open ws* 
+		S_Bracket_Round_Open ws* 
 
 		(		( d_Rate_Does_Compute_Exponential_Parameter_Input ws*)
 			|	( d_Rate_Does_Compute_Exponential_Parameter_Output ws*)
 			|	( d_Rate_Does_Compute_Exponential_Computation ws*)
 		)*
 		
-    	S_Curly_Bracket_Close
+    	S_Bracket_Round_Close
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
@@ -1489,7 +1539,7 @@ b_Equation  				:	b_String		;
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		S_Curly_Bracket_Open   ws*
+		S_Bracket_Round_Open   ws*
  			{   // 	$c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
 				//	$c_TimeSeries_Statement::UserName = $b_UserName.text; 
 					
@@ -1516,9 +1566,9 @@ b_Equation  				:	b_String		;
 		// Branch to the various sections in order for now:
 		( // start of sections
 		(
-				( KS_Is ws* '{' ws* s_TimeSeries_Is_Section ws* '}' ws*)?
-			|	( KS_Has ws* '{' ws* s_TimeSeries_Has_Section ws* '}' ws*)?
-			|	( KS_Does ws* '{' ws* s_TimeSeries_Does_Section ws* '}' ws*)?
+				( KS_Is ws* '(' ws* s_TimeSeries_Is_Section ws* ')' ws*)?
+			|	( KS_Has ws* '(' ws* s_TimeSeries_Has_Section ws* ')' ws*)?
+			|	( KS_Does ws* '(' ws* s_TimeSeries_Does_Section ws* ')' ws*)?
 			|	( i_TimeSeries_Does_Field_TimeSeries_Amount_Details ws* )?     // direct option for 
 		)
 		// | 	 // TODO: DEBUG: This code does not currently work!
@@ -1531,7 +1581,7 @@ b_Equation  				:	b_String		;
 		) // end of sections
 		
  
-    	S_Curly_Bracket_Close
+    	S_Bracket_Round_Close
 		ws*
 	
 	;
@@ -2123,21 +2173,23 @@ i_Simulate_Easy_Start
 			( 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; } )
 			|
 			( 'stochastically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM"; } )
+			|
+			( 'stochastically' ws* ('and' | ',') ws* 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM, DAE_IDAS_Dense"; } )
 		)?
 		(
 			'from'  ws+ b_Simulation_Time_Start ws* {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-		(	( 'to' | 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units? ws* )?	
+		(	( 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units? ws* )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
 	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		)?
-		(  'with'  ws* '{'  ws*  
+		(  'with'  ws* '('  ws*  
 			(
 			(    'relative'  ws* 'tolerance'   ws* '='  ws* b_Relative_Tolerance  ws* (  ';' ws*)? {   $i_Simulate_Easy_Start::Relative_Tolerance = $b_Relative_Tolerance.text;   }   ) 
 			|
 			(	 'initial'  ws* 'stepsize'   ws* '='   ws* b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
-			)*   ws* '}' 
+			)*   ws* ')' 
 		)?
 	 	{   //Export parsing results here  
 	 	
@@ -2361,7 +2413,7 @@ d_InfoBlock
 					}
 			} 
 		 
-		 (  '{' ws* ( d_InfoBlock ws* )*  '}' ws* )? 					// optional
+		 (  '(' ws* ( d_InfoBlock ws* )*  ')' ws* )? 					// optional
 		 
 	;
 
@@ -3076,7 +3128,7 @@ K_INFOTYPE
  
 
 IDENTIFIER  
-	:	 (LETTER | '_') ( LETTER | DIGIT |'_')*   
+	:	 (LETTER ) ( LETTER | DIGIT |'_')*   ( LETTER | DIGIT )
     ;
 
 
@@ -3084,6 +3136,7 @@ IDENTIFIER
 
 
 
+// MINUS   :			 '-' ;
 
 
 
@@ -3101,13 +3154,13 @@ UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
 
 UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
 	:	( DIGIT+ DOT DIGIT+ )   // 1.2 can be UserIndex or Float without exponent
-	|	(        DOT DIGIT+ )	// .05 is short for 0.05  // leading dot is allowed in UserIndex
+	// no longer allowed in puncutation syntax, where leading dot is an item; Maybe allow later, but not for now!      |	(        DOT DIGIT+ )	// .05 is short for 0.05  // leading dot is allowed in UserIndex
 	|	( DIGIT+ DOT        )	// 1.   is short for 1.0 and should not be a syntax error for float or UserIndex, even if unusual
 	;
 
 UNSIGNED_FLOAT_WITH_EXPONENT
 	:	
-			( UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT  )  // .2e5 etc
+			( UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT  )  // 2.2e5 etc
 		| 	( UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL  				EXPONENT  )	 // 1e5  is a valid float too
 	;
 
@@ -3201,14 +3254,13 @@ b_Exponent
 											// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /¤ are to be ¤/ commented out.
 
     
-
-COMMENT_MULTI_LINE_NESTED  
-   	:    COMMENT_MULTI_LINE_NESTED_START 
+COMMENT_MULTI_LINE_NESTED_Unimportant   
+   	:    COMMENT_MULTI_LINE_NESTED_START_Unimportant  
    		 ( 		options {greedy=false;} : 
-   		 	( COMMENT_MULTI_LINE_NESTED 
+   		 	( COMMENT_MULTI_LINE_NESTED_Unimportant 
    		 	| .)
    		 )* 
-   		 COMMENT_MULTI_LINE_NESTED_END     		 	
+   		 COMMENT_MULTI_LINE_NESTED_END_Unimportant      		 	
    		 // Not possible to match EOF: Since these comments can be nested, multiple EOF would be needed to make the Lexer close this properly. 
    		 // However, these do not exist, so ...  the only alternatives seem to be
    		 //    - multi-level nested comments and a run-time error if EOF comes too early or
@@ -3220,20 +3272,32 @@ COMMENT_MULTI_LINE_NESTED
 
 // Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
 COMMENT_SINGLE_LINE  
-    :   COMMENT_SINGLE_LINE_START  ~('\n'|'\r')*  ( LINE_ENDING | EOF )	
+    :   '!' ( COMMENT_SINGLE_LINE_START_BIG | COMMENT_SINGLE_LINE_START_SMALL )  ~('\n'|'\r')*  ( LINE_ENDING | EOF )	
     	{$channel=HIDDEN;} // Hide these comments from parser works much better than not...   
     ;
 
 
 
 fragment
-COMMENT_SINGLE_LINE_START   		:	'//'   ;   // make this easy to use = frequent comment, so little to learn.
+COMMENT_SINGLE_LINE_START_BIG   		:	'L'   ;   // make this easy to use = frequent comment, so little to learn.
 
 fragment
-COMMENT_MULTI_LINE_NESTED_START    	:	'/!!'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
+COMMENT_SINGLE_LINE_START_SMALL   		:	'l'   ;   // make this easy to use = frequent comment, so little to learn.
+
+
+ // some nesting issues make this happen....
+ // fragment
+ // COMMENT_MULTI_LINE_NESTED_START_Important    	:	'!++'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
+													// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /!! are to be !!/ commented out.
+ // fragment
+ // COMMENT_MULTI_LINE_NESTED_END_Important    	:	'++!'   ;   
+
+
+fragment
+COMMENT_MULTI_LINE_NESTED_START_Unimportant    	:	'!--'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
 													// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /!! are to be !!/ commented out.
 fragment
-COMMENT_MULTI_LINE_NESTED_END    	:	'!!/'   ;   
+COMMENT_MULTI_LINE_NESTED_END_Unimportant    	:	'--!'   ;   
 
 
 
