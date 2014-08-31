@@ -2,7 +2,7 @@
 |  _`EDDDc409-EIR-Symbol-Data`                              = explicit stable EDD link target
 
 ################################################################################
-Data Structures and Semantics of the EIR-Symbol at the Lowest-Level. 
+EIR Symbol Data Structures and Semantics Definition Details 
 ################################################################################
 
 
@@ -13,14 +13,16 @@ In Scope
     Symbols enable. Symbols are built by sequences of 64bit integer Symbol
     Word IDs, that are interpreted in special ways by convention.
     This doc describes the low-level convention of how Symbol_IDs are stored. 
-    Linked to API Implementation at EDDDc410-EIR-Symbols-API_
+    Linked to API Implementation at EDDDc410-EIR-API-Symbol_
+    This EDDD defines the CompactType HDF5 and MessageType Protobuff 
+    data structures for EIR Symbols that carry everything else.
     
 Out of Scope 
     The C++ or Evolvix API for accessing Symbols (which are important to
     encapsulate Users from the complexity of handling these formats.
     
 RevisionInfo:
-| Filename       : EDDDc409-EIR-Symbols-Data.rst                               (see EDDDb31_ )
+| Filename       : EDDDc409-EIR-Symbol-Data.rst                  (see EDDDb31_ )
 | Date           : 2014-08-06                                    (see EDDDb32_ )
 | EditIntegrity  : KO                                            (see EDDDa4_  )
 | SemanticVersion: Whole File  :     Va0Ra1Ca1                   (see EDDDa2_  )
@@ -114,6 +116,17 @@ level. Key corner points are:
           
           
       *     CompactDataTypes in Evol all have their Symbol ID...
+      
+
+
+
+Have 2 implementations of Symbol??? (and just Protobuf to get started...?): 
+
+    *   HDF5    (most efficient..., certainly when it comes to large size...)
+    *   Protobuff   (might be enough for small ones....)
+    *   C++ access Class (Read/Write)
+    *   JavaScript (only Read, no write allowed!)
+    *   Evolvix can read, but not write this either (directly). 
 
 
 
@@ -147,7 +160,7 @@ level. Key corner points are:
 //    *  Cache      = Cache copy that might be out of date as it is managed 
 //                    by another machine (can update on request). 
 //
-// Fragments above yield the following names:
+// Fragments above yield the following names (where each node must indicate which it is:
 // (Fast and Slow have the same CTID of Fast SymbolID)
 
 // CTID 1 = SymbolNodeFastHead          = SymbolID points to header of this.
@@ -160,6 +173,20 @@ level. Key corner points are:
 
 
 
+4bit SymbolNodeTypeID
+    - Speed_Fast = true
+    - Speed_Slow = true
+    - PositionOfNodeInSymbol_Head = false. 
+    - PositionOfNodeInSymbol_Tail = false. 
+
+
+
+closed or not for extensions.
+
+2bit Memory Management color??
+    - 
+
+
 ///////////////
 //
 //    SymbolNodeFastHead   
@@ -170,19 +197,74 @@ level. Key corner points are:
 
 Header:
 
-    IsWriteProtected = false;   // Default: can write everything in Symbol
-    IsVisible = true;           // Default: visible; can turn invisible.
-    IsReadAccessProtected = false; // Default: world readable, else needs Auth
+    1bit 
+    -   IsHeaderFast
+
+
+
+
+
+
+     Mutability
+     2bits for the following 4 states.
+     -   IsConstant              = false;    // Default: cannot ever write everything in Symbol (only compiler can!)
+     -   IsImmutable             = true;     // Currently ONLY support for immutability; Do state later...
+     -   IsStateful              = false;    //  Not yet....
+     -   IsTempLocked            = false;   Temporarily locked FOR EVERYONE, but otherwise Stateful. 
+                                            ????? Could be only certain parts, using specification syntax to ...
+                                            ( what is locked?? only the reference, or also the content, or many refs or not...)
+     Messages
+     2bits for quick checks of associated messages. 
+     -   NoMessages
+     -   HasInfoMessages
+     -   HasWarnings
+     -   HasErrors
+     
+     
+     AccessControl
+     1bits for access control in 4 states:
+     -   NoAccessControl         = true ;     // Get started.
+     -   IsAccessControlled      = false;     // if yes, then some other datastructure (TBD) must exist to store the details. 
+                                              //  Such details include whether read/write / etc is allowed.
+                                              //  ==> No need to support these: 
+                                                    IsWriteProtected        = false;    // Such Protection is only temporary...Default: can write everything in Symbol
+                                                    IsReadAccessProtected = false; // Default: world readable, else needs Auth
+                                              //  The ones above make no sense. What write protection?
+
+
+    Visibility
+    1bit for visibility... a la finder. 
+        IsVisible               = default visibility for main users (like the ".Filename" invisibility in OSX)
+        IsInvisible             = true;     // Default: visible; can turn invisible.
+    
+    Enum over these Alternatives:
+        IsNoExpression              //=== See Early Parser - epsilon theory: we must have a way to handle NULL there too...
+        IsAnyExpression             // == just any sequence of Expression_Fragment_Messages qualifies. Doesn't have to make sense
+        IsExpression                //=== is general experesion only .. all others are specific... Everything is an expression.
+        IsBasicContent              // == Literals in parser...
+        IsFunctionCall              // Each Fn call must have a symbol... The bit in the code where a function is called...
+        IsFunctionInterface         // could be method? could be with or without contracts...
+        IsFunctionImplementatiton    // == Method... 
+    
+    
     
     IsManagedByDelayedFunctionCall = false; // Set this if the whole symbol is inside a lamda function or closure. Set the same flag for all lower 
         level symbols as well. ==> memory manager does not need to worry now.
     
     2bits for Memory Management...(see ppt slide)
     
-    IsMonitoredByWriteNewCallback
-    IsMonitoredByWriteOldCallback
-    IsMonitoredByChangeCallback
-    IsMonitoredByReadCallback (?)   // does any callback function exist in this symbol, so that any write change conditions a callback to a function that does something meaningful with the knowledge of change.
+    
+    2bits for Callback. 
+        IsNotMonitored                  // No callbacks.
+        IsMonitoredByCallbacks          // ANY call backs exist... Should the most important ones be in the header???
+                    // probably yes, to ensure they are fast.... 
+                    IsMonitoredByWriteNewCallback   // only call, when new is written
+                    IsMonitoredByWriteOldCallback   // only call when?? 
+                    IsMonitoredByChangeCallback     // only call when change
+                    IsMonitoredByReadCallback (?)   // does any callback function exist in this symbol, so that any write change conditions a callback to a function that does something meaningful with the knowledge of change.
+                    IsMonitoredByMemoryScarcityCallback     // running out of memory?
+                    IsMonitoredByFileAccessCallback         // make sure this is called, whenever this accesses any file.... (can probably be slow...)
+        MonitorDirectContent too.... // change container or content... 
     
     
     

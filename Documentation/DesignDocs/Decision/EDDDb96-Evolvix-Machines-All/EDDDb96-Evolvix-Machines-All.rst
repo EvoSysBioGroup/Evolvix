@@ -15,9 +15,9 @@ Out of Scope     :
     
 RevisionInfo:
 | Filename       : EDDDb96-Evolvix-Machines-All.rst              (see EDDDb31_ )
-| Date           : 2014-08-04                                    (see EDDDb32_ )
+| Date           : 2014-08-07                                    (see EDDDb32_ )
 | EditIntegrity  : OKO                                           (see EDDDa4_  )
-| SemanticVersion: Whole File  :     Va0Ra2Ca0                   (see EDDDa2_  )
+| SemanticVersion: Whole File  :     Va0Ra3Ca0                   (see EDDDa2_  )
 | SemanticVersion: All Elements: max:Va0Ra1Ca0 - min:            (see EDDDa2_  )
 | Superseded by  : None                                          (see EDDDa2_  )
 | Supersedes     : None                                          (see EDDDa2_  )
@@ -42,8 +42,9 @@ ChangeLog:
 ..  Put latest ChangeEntries on top and use   Created, Modified, Reviewed by
     Reviewed by ReviewerName on 2014-00-00 version v0r0c3 "Review_Summary__Reviewing_Increased_at_least_the_Change_Counter"
 
-Modified by Laurence Loewe   on 2014-00-04 version Va0Ra2Ca0 "Added Anatomy of Function Call  "
-Modified by Laurence Loewe   on 2014-00-04 version v0r1c1    "Renamed ESwitch (EvolvixSwitch) to ExpressionSwitch + some more clarifications"
+Reviewed by Seth Keel and Laurence Loewe   on 2014-08-07 version Va0Ra3Ca0 "Reviewed partially by Seth; Changed Coordinator back; added GlobalLookupServer, Evolvix.app"
+Modified by Laurence Loewe   on 2014-08-04 version Va0Ra2Ca0 "Added Anatomy of Function Call  "
+Modified by Laurence Loewe   on 2014-08-04 version v0r1c1    "Renamed ESwitch (EvolvixSwitch) to ExpressionSwitch + some more clarifications"
 Created  by Laurence Loewe   on 2014-08-03 version v0r1c0   "First draft of Evolvix Machine Nomenclature from paper draft yesterday"
 
 

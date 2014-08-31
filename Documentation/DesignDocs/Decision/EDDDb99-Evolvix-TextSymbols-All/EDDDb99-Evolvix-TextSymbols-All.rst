@@ -378,8 +378,31 @@ e.g. Identifier, Accent, Whitespace and Control Expanded Math, ..... Number 1,2,
     d  = Digit               use as d8
     ls = LetterSmall         use as ls_x_U##
     lc = LetterCapital       use as lc_X_U##
-    u  = UnicodeByteUTF8     use as u128, u129, ... u255   to enable UTF-8 
-    u  = Byte                use as u128, u129, ... u255   to enable UTF-8 
+    u  = UnicodeByteUTF8     use as u128, u129, ... u255   to enable UTF-8; yes, this u  = UnicodeByteUTF8 
+    u  = Byte                use as u128, u129, ... u255   to enable UTF-8; yes, this u  = Byte, as it is identical to UnicodeByteUTF8
+    
+((((Eventually expand the system above to include:
+ Brief    SymbolType                 Example:
+    uc  = UnicodeControl             use as ucRS
+    uw  = UnicodeWhitespace          use as uwSP
+    up  = UnicodePunctuation         use as upDOT
+    ubo = UnicodeBracketOpen         use as uboRO , SQ , CU for ROund SQuare CUrly
+    ubc = UnicodeBracketClose        use as ubc
+    ud  = UnicodeDigit               use as ud8
+    uls = UnicodeLetterSmall         use as uls_x_U##   (if it exists)
+    ulc = UnicodeLetterCapital       use as ulc_X_U##   (if it exists)
+    ul  = UnicodeLetter              use as ul_X_U##    (not small not capital)
+To enable the following new ExpressionBasic Types
+    UnicodeDigitSequence   (numbers in many languages) 
+    UnicodeIdentifier      (identifiers in many languages) 
+    UnicodePunctuation     (more math operators etc) 
+    UnicodeBracket         (more math type brackets) 
+    UnicodeWhitespace      (better control over whitespace) 
+    UnicodeControlSymbol   (expand control symbols)
+    
+))))End Expansion 
+
+    
 
 Template with quotes delineating semantic subunits 
 for preparing copy pastable enums
@@ -915,64 +938,66 @@ T:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_Default
 
 
 
-//  Experimental:  DelNext, DelPrev
-//  BackSpace Reinterpretation in Evolvix as equivalent to "CANCEL CHARACTER" U148 (CCH)
-//  Since BackSpace for combined symbols is not really in use today any more, 
-//  Do NOT support the deprecated function of "move back to super-impose accents".
-//  (If ever we really need a true "BackSpace" to interpret some old Char Encodings, then a special
-//   importer for that encoding shall be used to convert it to UniCode, where it causes no more trouble. )
-//
-//  Instead reinterpret BS in Evolvix as "BackwardsDelete" = DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char
-//  This could counter balance with      "ForwardsDelete"  = DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char
-//  which we could get by reinterpreting "Del" = U127 which is mapped to the same function as BS on VT100 terminals, 
-//  but the "Del" key on PCs is a ForwardsDelete. 
-//  Recommended Decision:    Make BS Narrower to DelPrevious === CancelCharacter (U148) (Narrow) (we will not support superimposition...)
-//  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
-//     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
-//  BS in  C: \b 
-B1: DelPrev_cBS 
-B2: DelPrev_cBS_U8
-B3:         cBS_U8
-E:  PunctSymbol_DeletePreviousSymbol_cBS_U8
-S:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_cBS_U8
-T:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_BACKSPACE_Brief_cBS_U8
+        //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+        //  xyz             = Backspace  =  Hex: \u0008  = Dec: \U8
+        //  Main Purpose    : Punctuation_Symbol_DeletePreviousSymbol   
+        //                    
+        //  LinkTargets     : _`DelPrev_cBS` _`DelPrev_cBS_U8` _`cBS_U8`       
+        //                  : _`PunctSymbol_DeletePreviousSymbol_cBS_U8` _`Evolvix_Punctuation_Symbol_DeletePreviousSymbol_cBS_U8`       
+        //  All Details     : `EDDDc108`_   `EDDDc108-Backspace`_        
+        //                    
+        //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
+        //                    different meanings, generally associated with 
+        //                    
+        //                    General_Description_of_Semantics
+        //                    
+                            //  Experimental:  DelNext, DelPrev
+                            //  BackSpace Reinterpretation in Evolvix as equivalent to "CANCEL CHARACTER" U148 (CCH)
+                            //  Since BackSpace for combined symbols is not really in use today any more, 
+                            //  Do NOT support the deprecated function of "move back to super-impose accents".
+                            //  (If ever we really need a true "BackSpace" to interpret some old Char Encodings, then a special
+                            //   importer for that encoding shall be used to convert it to UniCode, where it causes no more trouble. )
+                            //
+                            //  Instead reinterpret BS in Evolvix as "BackwardsDelete" = DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char
+                            //  This could counter balance with      "ForwardsDelete"  = DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char
+                            //  which we could get by reinterpreting "Del" = U127 which is mapped to the same function as BS on VT100 terminals, 
+                            //  but the "Del" key on PCs is a ForwardsDelete. 
+                            //  Recommended Decision:    Make BS Narrower to DelPrevious === CancelCharacter (U148) (Narrow) (we will not support superimposition...)
+                            //  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
+                            //     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
+                            //  BS in  C: \b 
 
+                                                    Bad Interpretation Deletable
+                                                    B2: DelNext_BS_U8
+                                                    //  DeleteNextSymbol is what "BackSpace" does today in  C: \b (in contrast to DEL = "DeletePreviousSymbol") 
+                                                    //  Do NOT support the deprecated function of "move back to super-impose accents".
+                                                    //  Evolvix Semantics of BS is equivalent to Unicode semantics of "CANCEL CHARACTER" U148 (CCH)
+                                                    //  Make Keyword:  "DeleteNext" etc
+                                                    Synonyms:
+                                                    Syn : CCH_U148
+        //
+        //
+        //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+        //  Status Decision : InProduction Testing Undecided Decided
+        //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+        //  All Stability   : Testing Recommended Stable  
+        //  All Importance  : Essential VeryLongTerm   
+        //  Workflow Next   : Implement
+        //
+        //  Comments        : Any_Comments
+        //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+        //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+        //
+        //  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_cBS_U8  : '\u0008'; // comment  
+        //
+    DelPrev_cBS    = 8 ; 
+    DelPrev_cBS_U8 = 8 ;
+            cBS_U8 = 8 ;
+    PunctSymbol_DeletePreviousSymbol_cBS_U8             = 8 ;
+    Evolvix_Punctuation_Symbol_DeletePreviousSymbol_cBS_U8      = 8 ;   
+    Evolvix_Punctuation_Symbol_DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_BACKSPACE_Brief_cBS_U8 = 8 ;
+    
 
-                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
-                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
-                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-                //                    
-                //  LinkTargets     : _`ReplaceB1_Null_cNUL` _`ReplaceB2_Null_cNUL_U0` _`ReplaceB3_cNUL_U0`       
-                //                  : _`ReplaceExplicit_Text_NotAvailable_cNUL_U0` _`ReplaceSpeaking_TextSymbol_Control_NotAvailable_NoData_NoCode_Brief_cNUL_U0`       
-                //  All Details     : `EDDDc100`_   `EDDDc100-NameOfCharacter`_        
-                //                    
-                //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
-                //                    different meanings, generally associated with 
-                //                    
-                //                    General_Description_of_Semantics
-                //                    
-                //
-                //
-                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
-                //  Status Decision : InProduction Testing Undecided Decided
-                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
-                //  All Stability   : Testing Recommended Stable  
-                //  All Importance  : Essential VeryLongTerm   
-                //  Workflow Next   : Implement
-                //
-                //  Comments        : Any_Comments
-                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-                //
-                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
-                //
-            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
-            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
-                              c AsciiAbbreviation _U000 = 000 ;
-            Text_ ExplicitName _AddB3             = 000 ;
-            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
-            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
-            
 
 
 
@@ -3410,17 +3435,28 @@ B1: Caret_pEXP
 B2: Null_NUL_U94
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
+S:  Evolvix_Punctuation_Symbol_ _Caret_ToThePowerOf_SuperSubScriptStarter_Superscript_  _ Append_B3  
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
-
+                                _Underscore_Tag_Continuation_Subscript_
                 
                     //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
                     //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
                     //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
                     //  Semantics       : As Part of a Punctuation Sequence this Symbol can take
                     //                    different meanings, generally associated with 
+                    //                    _Caret_ToPowerOf_SuperSubScriptStarter_Superscript_
+                    //                    a^b = a to the power of b
                     //                    
-                    //                    General_Description_of_Semantics
+                    //                    a^^b = a superscript b
+                    //                    a^_b = a subscript   b
+                    //                    a^^b_c = a simultaneous superscript b, subscript c)
+                    //                    a^(b^_c) = a toPowerOf b subscript c
+                    //                    a^b^c  ( a toPowerOf b ) to Power of c   (else use brackets
+                    //                    
+                    //                    == a way to keep underscores in names and save exponent...
+                    //                    
+                    //                    
+                    //                    
                     //                    
                     //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
                     //  Status Decision : InProduction Testing Undecided Decided
@@ -3453,7 +3489,7 @@ B1: Underscore_pUND
 B2: Null_NUL_U95
 B3:      NUL_U0
 E:  PunctSymbol_ ExplicitName _ Append_B3
-S:  Evolvix_Punctuation_Symbol_ SpeakingName _ Append_B3
+S:  Evolvix_Punctuation_Symbol    _Underscore_Tag_Continuation_Subscript_ Append_B3
 T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief_ Append_B3
 
                 
@@ -3785,44 +3821,36 @@ T:  Evolvix_Punctuation_Symbol_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_C
                 
                 
 
-
-//  Experimental Semantics: See  DelPrev_BS_U8  for details.
-//  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
-//     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
-B1: DelNext_cDEL 
-B2: DelNext_cDEL_U127
-B3:         cDEL_U127
-E:  PunctSymbol_DeleteNextSymbol_cDEL_U127
-S:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_cDEL_U127
-T:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_DELETE_Brief_cDEL_U127
-
-
-                //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
-                //  xyz             = NameOfCharacter  =  Hex: \u0000  = Dec: \U0
-                //  Main Purpose    : SemanticsOfCharacter_GeneralConceptArea   
-                //  Semantics       :  
-                //                    
-                //                    General_Description_of_Semantics
-                //                    
-                //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
-                //  Status Decision : InProduction Testing Undecided Decided
-                //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
-                //  All Stability   : Testing Recommended Stable  
-                //  All Importance  : Essential VeryLongTerm   
-                //  Workflow Next   : Implement
-                //
-                //  Comments        : Any_Comments
-                //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
-                //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
-                //
-                //  _____ANTLR3_TokenName_StartsWithCapital_Speaking_ForErrMsg  : '\u0000'; // comment  
-                //
-            BriefEvolvixName _c AsciiAbbreviation       = 000 ; 
-            BriefEvolvixName _c AsciiAbbreviation _U000 = 000 ;
-                              c AsciiAbbreviation _U000 = 000 ;
-            Text_ ExplicitName _AddB3             = 000 ;
-            TextSymbol_Control_ SpeakingName _Brief _AddB3      = 000 ;   
-            TextSymbol_Control_ TechnicalEvolvixName _Unicode_ UNICODE_NAME_IN_CAPS _Brief _AddB3 = 000 ;
+        //  **** DO NOT USE SEMANTICS (STILL UNSTABLE) *** USE TRANSMISSION ONLY ***
+        //  xyz             = Delete  =  Hex: \u007F  = Dec: \U127
+        //  Main Purpose    : DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char   
+        //  Semantics       : Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...). 
+        //                    See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
+        //                    General_Description_of_Semantics
+        //                    
+        //                    Experimental Semantics: See  DelPrev_BS_U8  for details.
+        //                    
+        //                    
+        //                    
+        //  Maturity        : Edit OKO | Semantic OKO | Realism OKO   
+        //  Status Decision : InProduction Testing Undecided Decided
+        //  Status Idea     : RealSuccess IsLimited IsComplicated IsTricky
+        //  All Stability   : Testing Recommended Stable  
+        //  All Importance  : Essential VeryLongTerm   
+        //  Workflow Next   : Implement
+        //
+        //  Comments        : Any_Comments
+        //  Layout of | Token Brief_AsciiAbbr  Brief_AsciiAbbr_U#  AsciiAbbr_U#  
+        //  BEST Names|       Explicit         Speaking_ForErrMsg  Technical
+        //
+        //  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_cDEL_U127  : '\u007F'; // comment  
+        //
+    DelNext_cDEL      = 127 ; 
+    DelNext_cDEL_U127 = 127 ;
+            cDEL_U127 = 127 ;
+    PunctSymbol_DeleteNextSymbol_cDEL_U127             = 127 ;
+    Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_cDEL_U127      = 127 ;   
+    Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_DELETE_Brief_cDEL_U127 = 127 ;
             
 
 

@@ -130,42 +130,6 @@ T:  Evolvix_Punctuation_Symbol_GetUserAttention_BySendingConfiguredAlert_Default
 
 
 
-//  Experimental:  DelNext, DelPrev
-//  BackSpace Reinterpretation in Evolvix as equivalent to "CANCEL CHARACTER" U148 (CCH)
-//  Since BackSpace for combined symbols is not really in use today any more, 
-//  Do NOT support the deprecated function of "move back to super-impose accents".
-//  (If ever we really need a true "BackSpace" to interpret some old Char Encodings, then a special
-//   importer for that encoding shall be used to convert it to UniCode, where it causes no more trouble. )
-//
-//  Instead reinterpret BS in Evolvix as "BackwardsDelete" = DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char
-//  This could counter balance with      "ForwardsDelete"  = DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char
-//  which we could get by reinterpreting "Del" = U127 which is mapped to the same function as BS on VT100 terminals, 
-//  but the "Del" key on PCs is a ForwardsDelete. 
-//  Recommended Decision:    Make BS Narrower to DelPrevious === CancelCharacter (U148) (Narrow) (we will not support superimposition...)
-//  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
-//     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
-//  BS in  C: \b 
-B1: DelPrev_BS 
-B2: DelPrev_BS_U8
-B3:         BS_U8
-E:  PunctSymbol_DeletePreviousSymbol_BS_U8
-S:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_BS_U8
-T:  Evolvix_Punctuation_Symbol_DeletePreviousSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_BACKSPACE_Brief_BS_U8
-                                        Bad Interpretation Deletable
-                                        B2: DelNext_BS_U8
-                                        //  DeleteNextSymbol is what "BackSpace" does today in  C: \b (in contrast to DEL = "DeletePreviousSymbol") 
-                                        //  Do NOT support the deprecated function of "move back to super-impose accents".
-                                        //  Evolvix Semantics of BS is equivalent to Unicode semantics of "CANCEL CHARACTER" U148 (CCH)
-                                        //  Make Keyword:  "DeleteNext" etc
-                                        Synonyms:
-                                        Syn : CCH_U148
-
-
-
-
-
-
-
 
 
 
@@ -472,18 +436,6 @@ T:  Evolvix_Punctuation_Symbol_UnitSeparator_or_Field_Unicode_INFORMATION_SEPARA
 
 
 
-
-
-
-//  Experimental Semantics: See also DelPrev_BS_U8  for details.
-//  Experimental Decision:   Reinterpret  DEL DelNext in Evolvix (go with PC DelKey vs VT100 terminals...).
-//     See http://en.wikipedia.org/wiki/Delete_key and  http://en.wikipedia.org/wiki/C0_and_C1_control_codes
-B1: DelNext_DEL 
-B2: DelNext_DEL_U127
-B3:         DEL_U127
-E:  PunctSymbol_DeleteNextSymbol_DEL_U127
-S:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_DEL_U127
-T:  Evolvix_Punctuation_Symbol_DeleteNextSymbol_And_ShiftRestOfLine_ToLeftBy1Char_Unicode_DELETE_Brief_DEL_U127
 
 
 
