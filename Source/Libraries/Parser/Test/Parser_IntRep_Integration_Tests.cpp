@@ -123,8 +123,132 @@ protected:
     E::Internal_Rep::Interface_Output Interface_Out;
     E::Internal_Rep::Interface_Input Interface_In;
 };
+
+
+
+//////////////////////////////////////////////////////////////////////////////// 
+//////////////////////////////////////////////////////////////////////////////// 
+//////////////////////////////////////////////////////////////////////////////// 
+//
+//			TESTS
+//
+//////////////////////////////////////////////////////////////////////////////// 
+//////////////////////////////////////////////////////////////////////////////// 
+//////////////////////////////////////////////////////////////////////////////// 
+//
+// All tests for EvolvixCode have the test code a file with the followiing 
+// Naming rules
+// 
+// testIDsortedCounting_MustPassOrFAIL_Test__CommentonWhatIsBeingTested.txt
+//
+//	a1_MustPass_Test__Default_Quest_File_2014_08.txt
+//	b10_MustPass_Test__SimpleActionParsing.txt
+//	b11_MustPass_Test__ActionArrowWithoutRate.txt
+//	b12_MustPass_Test__ActionArrowLength.txt
+//	b13_MustFAIL_Test__ActionArrowsTooShort.txt
+//	b21_MustPass_Test__rule_b_Number_Unsigned.txt
+//	b31_MustPass_Test__Comments.txt
+//
+// Do not use the ".txt" when adding the test below: Example:
+//
+//	File:				b31_MustPass_Test__Comments.txt
+//  is used in test:	b31_MustPass_Test__Comments
+//
+// Where a MustPass_Test always calls at the end:
+//
+//	  Message_ParserShould_Succeed() ;
+//
+// and a MustFAIL_Test in the file name always indicates a call to 
+//
+//	  Message_ParserShould_Fail () ;  
+//
+//
+//
+//////////////////////////////////////////////////////////////////////////////// 
+
+
+ 
+///////// Pure simple parser tests....
+TEST_F(SampleParserTests, a1_MustPass_Test__Default_Quest_File_2014_08) {   
+	
+	  Message_ParserShould_Succeed() ;
+	
+	//  Message_ParserShould_Succeed() ;
+	//  Message_ParserShould_Fail () ;  
+}
+
+TEST_F(SampleParserTests, b10_MustPass_Test__SimpleActionParsing) {
+    // EXPECT_EQ(2, Interface_Out.Get_EIR__Part__ID_Maximal());
+    // EXPECT_EQ(1, Interface_Out.Get_EIR__Action__ID_Maximal());
+    
+    std::vector<E::Part_ID> Affected_Parts;
+    Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(0);
+    
+    //params are (Action_ID, Part_ID)
+    double Net_Change_PartA = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[0]);
+    EXPECT_EQ(-1, Net_Change_PartA);
+    
+    double Net_Change_PartB = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[1]);
+     EXPECT_EQ(1, Net_Change_PartB);
+}
+ 
+   
+ 
+///////// Pure simple parser tests....
+TEST_F(SampleParserTests, b11_MustPass_Test__ActionArrowWithoutRate) {   // Test_Comments == file name without ".txt" ending.
+	
+	  Message_ParserShould_Succeed() ;
+	
+	//  Message_ParserShould_Succeed() ;
+	//  Message_ParserShould_Fail () ;  
+}
+ 
+ 
+  
+ 
+///////// Pure simple parser tests....
+TEST_F(SampleParserTests, b12_MustPass_Test__ActionArrowLength) {   // Test_Comments == file name without ".txt" ending.
+	
+	  Message_ParserShould_Succeed() ;
+	
+	//  Message_ParserShould_Succeed() ;
+	//  Message_ParserShould_Fail () ;  
+}
+ 
+ 
+
+ 
+///////// Pure simple parser tests....
+//TEST_F(SampleParserTests, b13_MustFAIL_Test__ActionArrowsTooShort) {   // Test_Comments == file name without ".txt" ending.
+//	
+	//  Message_ParserShould_Succeed() ;
+//	  Message_ParserShould_Fail () ;  
+//}
+ 
+
+
+
+
+
+
+
+ 
+///////// Pure simple parser tests....
+TEST_F(SampleParserTests, b21_MustPass_Test__Comments) {   // Test_Comments == file name without ".txt" ending.
+	
+	  Message_ParserShould_Succeed() ;
+	
+	//  Message_ParserShould_Succeed() ;
+	//  Message_ParserShould_Fail () ;  
+}
+
+
+
+
+
+
 /*
-TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
+TEST_F(SampleParserTests, b31_MustPass_Test__rule_b_Number_Unsigned  ) {
     // The goal: test the floating point parsing capabilities of Evolvix and how these end up in the internal representaiton. 
     // A series of Parts are initialized by a series of weird b_Number_Unsigned uses that users may use to put numbers into Evolvix.
     
@@ -202,59 +326,6 @@ TEST_F(SampleParserTests, Test_001___b_Number_Unsigned ) {
     
 }
 */
-
-/* */
- 
-TEST_F(SampleParserTests, Test_ToSucceed__SimpleActionParsing) {
-    EXPECT_EQ(2, Interface_Out.Get_EIR__Part__ID_Maximal());
-    EXPECT_EQ(1, Interface_Out.Get_EIR__Action__ID_Maximal());
-    
-    std::vector<E::Part_ID> Affected_Parts;
-    Affected_Parts = Interface_Out.Get_EIR__Action__AffectedBy_Part__ID(0);
-    
-    //params are (Action_ID, Part_ID)
-    double Net_Change_PartA = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[0]);
-    EXPECT_EQ(-1, Net_Change_PartA);
-    
-    double Net_Change_PartB = Interface_Out.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(0, Affected_Parts[1]);
-    EXPECT_EQ(1, Net_Change_PartB);
-}
- 
-
- 
- 
- 
- 
-///////// Pure simple parser tests....
-TEST_F(SampleParserTests, Test_ToSucceed__Comments) {   // Test_Comments == file name without ".txt" ending.
-	
-	  Message_ParserShould_Succeed() ;
-	
-	//  Message_ParserShould_Succeed() ;
-	//  Message_ParserShould_Fail () ;  
-}
- 
- 
-///////// Pure simple parser tests....
-//TEST_F(SampleParserTests, Test_ToFail__ActionArrowsTooShort) {   // Test_Comments == file name without ".txt" ending.
-//	
-	//  Message_ParserShould_Succeed() ;
-//	  Message_ParserShould_Fail () ;  
-//}
- 
-
- 
-///////// Pure simple parser tests....
-TEST_F(SampleParserTests, Default_Quest_File_2014_08) {   // Test_Comments == file name without ".txt" ending.
-	
-	  Message_ParserShould_Succeed() ;
-	
-	//  Message_ParserShould_Succeed() ;
-	//  Message_ParserShould_Fail () ;  
-}
- 
-
-
 
 
 

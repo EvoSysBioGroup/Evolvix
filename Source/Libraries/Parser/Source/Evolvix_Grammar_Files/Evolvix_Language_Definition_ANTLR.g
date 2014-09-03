@@ -727,13 +727,15 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		// Activate later: ( '<' { $i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
 		(( '-' '-' ) ('-')+)  // min 3 dashes: ------------------------------------------------------ 
 		 	('['  ws* 
+		 	(
 				(
 					(    i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
 					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
-//					(          i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
-//					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
-					(( '-' '-' ) ('-')+)    ws*  // ------------------------------------------    
-				)?
+								//					(          i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
+								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+					    ws*  // ------------------------------------------    
+				)
+			|
 				( 
 				    (   'Forward' ws* )? KC_Rate  ws* 
 					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
@@ -742,7 +744,32 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
 					)?
 				
-				)?
+				) 
+			|
+				
+			(
+				(
+					(    i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
+					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+								//					(          i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
+								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+					(( '-' '-' ) ('-')+)    ws*  // ------------------------------------------    
+				) 
+				( 
+				    (   'Forward' ws* )? KC_Rate  ws* 
+					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
+							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*    )*
+					)?
+					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
+					)?
+				
+				)
+			)
+				
+				
+				
+				
+				
 //				( 	'-'+  // ------------------------------------------ /// TODO fully activate reversible needs more work. Question: Do Fw & Rev Actions have the same parameter namespace??
 //					'Reverse' ws*  KC_RATE 
 //					( ':' 	i_Action_Does_Transform_Parts_Rate_Equation_Name_Reverse   // cover arbitrary kinetics
@@ -752,6 +779,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 //					( '=' 	i_Action_Does_Transform_Parts_Rate_MassAction_Constant_Forward   // cover implicit MassAction, has only 1 rate parameter
 //					)?
 //				)?
+			)
 			']' (( '-' '-' ) ('-')+)
 			)? '>' ws* // ------------------------------------------------------ 
 //		(     i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
