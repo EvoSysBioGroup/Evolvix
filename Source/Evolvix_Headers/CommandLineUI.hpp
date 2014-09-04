@@ -46,6 +46,9 @@
 #include "Evolvix_Headers/Coordinator.hpp"
 
 #include <boost/program_options.hpp>
+#include <boost/filesystem.hpp>
+
+namespace BFS = ::boost::filesystem;
 
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -61,7 +64,8 @@ namespace Evolvix {
         
         CommandLineUI(::boost::program_options::options_description,
                       ::boost::program_options::positional_options_description,
-                      ::boost::program_options::variables_map);
+                      ::boost::program_options::variables_map,
+                      BFS::path);
         
 		~CommandLineUI();
         
@@ -77,7 +81,7 @@ private:
         void Set_Opts(int argc, char* argv[]);
         void Define_Basic_Opts(int argc, char* argv[]);
         bool Help_Opt_Used() const;
-        Evolvix::Coordinator local_coord;
+        BFS::path            Application_File_Path;
     };
 }
 #endif	/* EVOLVIX_COMMANDLINEUI_H */

@@ -52,12 +52,9 @@
 #include "Evolvix_Headers/Coordinator.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
-#include <boost/filesystem.hpp>
-
 #include <string>
 
 namespace E = ::Evolvix;
-namespace BFS = ::boost::filesystem;
 namespace BPO = ::boost::program_options;
 
 E::SystemInitializer::SystemInitializer() :
@@ -94,6 +91,18 @@ Opts_Desc("Allowed options")
         
         ELOG(INFO) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is ready.";
         
+#ifdef _WIN32
+        char *pathbuff = new char[_MAX_PATH];
+        
+        GetModuleFileName(NULL,pathbuff,_MAX_PATH);
+        Application_File_Path = BFS::path(pathbuff);
+        
+        free(pathbuff);
+#else
+        Application_File_Path = BFS::path((argv[0]));
+#endif
+        Application_File_Path.remove_filename();
+
     } catch(const std::exception& Ex_rpar) {
         ELOG(CRITICAL) << Ex_rpar.what();
         std::stringstream exception_msg;
@@ -148,7 +157,8 @@ void E::SystemInitializer::Execute_And_Monitor() {
     
     ELOG(INFO) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is ready.";
 
-    Evolvix::CommandLineUI cmd_line(Opts_Desc, Pos_Opts_Desc, Var_Map);
+    
+    Evolvix::CommandLineUI cmd_line(Opts_Desc, Pos_Opts_Desc, Var_Map, Application_File_Path);
     
     cmd_line.Run();
     
