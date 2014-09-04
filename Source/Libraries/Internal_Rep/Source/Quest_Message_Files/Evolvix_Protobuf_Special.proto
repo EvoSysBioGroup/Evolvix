@@ -34,9 +34,61 @@ message Model_Sections {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     // redesign these later
-    optional string               Model_Type                    = 1;    //  
-    optional string               Model_Definition_Error        = 2;    //  
+    optional string                 Model_Type                      = 1;    //  
+    optional string                 Model_Definition_Error          = 2;    //  
+
 }
+
+
+message MassActionAlgebra_Model {  
+    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
+    // Out-comment the Sections that are not currently needed
+    // redesign these later
+    optional string                 Model_InfoBlock                     = 1;    //  
+    optional string                 Model_Errors                        = 2;    //  
+
+    optional double                 Time_Current_Simulated              = 3  [default = 0 ]; // is always model local ....must update this to enable entrainment of clocks...
+
+    repeated MassActionAlgebra_Compartment       Compartment                 = 4;    //  allows any migration.... as long as the compartment can be found...
+    
+    
+
+}
+
+message MassActionAlgebra_Compartment {
+
+    optional double                 Dimension                       = 1  [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
+
+    optional double                 Relative_Size_Core              = 2  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 Relative_Size_Boundary          = 3  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 Relative_SizeInactive_Core     = 4  [default = 0 ];  // subtract from Size before using!
+    optional double                 Relative_SizeInactive_Boundary = 5     [default = 0 ];  // subtract from Size before using! 
+    
+    optional double                 Relative_Temperature_Core       = 6  [default = 1 ]; // Relative Speed of movement in core
+    optional double                 Relative_Temperature_Boundary   = 7  [default = 1 ]; // Relative Speed of movement in boundary
+     
+    optional double                 Speed_MeanOf_AllParticlesIn_Core       = 8  [default = 1 ]; // averaged over all types of parts... same units of time and Size / adjusted for dimensionality 
+    optional double                 Speed_MeanOf_AllParticlesIn_Boundary   = 9  [default = 1 ]; // same units of time and Size / adjusted for dimensionality 
+     
+    
+}
+
+
+message    MassActionAlgebra_Part {
+
+    optional double                 Dimension                       = 1  [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
+    optional double                 Relative_Size_Core              = 2  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 Relative_Size_Boundary          = 3  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 Relative_Size_Inactive_Core     = 4  [default = 0 ];  // subtract from Size before using!
+    optional double                 Relative_Size_Inactive_Boundary = 5     [default = 0 ];  // subtract from Size before using! 
+    
+    optional double                 Relative_Temperature_Core       = 6  [default = 1 ]; // Relative Speed of movement in core
+    optional double                 Relative_Temperature_Boundary   = 7  [default = 1 ]; // Relative Speed of movement in boundary
+
+
+} 
  
 message Query_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
@@ -162,7 +214,16 @@ message Simulation_Does_Section_Fields {
     optional Number_Source          Time_Stop_Source                = 5;    //  
     optional double                 Time_Stop                       = 6;    //  
     
-    optional int64                  Number_Of_Runs            = 7;
+    optional int64                  Number_Of_Runs                  = 7;
+    optional string                 Method_of_Simulation                            = 8;    // 2014 addition
+    optional string                 Simulation_Type_Stochastic_Deterministic        = 9;    // 2014 addition
+    optional string                 Simulation_Type_Precise_Approximation          = 10;    // 2014 addition
+    
+    
+	optional		string			Computing_Time_Maxmum_Expression_in_Sec    = 11;    // 2014 addition
+	optional		double			Computing_Time_Maxmum_in_Sec			   = 12;    // 2014 addition
+
+    
 }
 
 
@@ -330,11 +391,11 @@ message Field_Action_PartTransformation_ExponentialWaitingTime {
     //      b. give separate lists for each type of interaction. This is more explicit and requires more code to loop over everything.
     //         However, it avoids the need to check an enum when accessing a certain type of part. 
     // Decision: Here we choose option (b) to make types of parts more explicit and avoid the need to check enums.
-    repeated Action_Event_Part_Affected         Part_Consumed        = 9;    //
-    repeated Action_Event_Part_Affected         Part_Produced        = 10;    //
-    repeated Action_Part_Modifying              Part_RateModifying   = 11;    //
-    repeated Action_Part_Modifying              Part_RateIncreasing  = 12;    //
-    repeated Action_Part_Modifying              Part_RateDecreasing  = 13;   //  
+    repeated Action_Event_Part_Affected         Part_Consumed        = 9;    //     2013: Actively used...; instantiates parts, if nonexistent.
+    repeated Action_Event_Part_Affected         Part_Produced        = 10;    //    2014: Actively used...; instantiates parts, if nonexistent.
+    repeated Action_Part_Modifying              Part_RateModifying   = 11;    //    
+    repeated Action_Part_Modifying              Part_RateIncreasing  = 12;    //   2014: No part will be instantiated; have to already exist. ..Will get all Factors to be multiplied and that increase the rate.
+    repeated Action_Part_Modifying              Part_RateDecreasing  = 13;   //  2014: No part will be instantiated; have to already exist. ..Will get all factors to be divided and that hence decrease the rate.
     
     
     // TODO: Define a format reporting the action in the most compact Evolvix style only using MemoIDs (comparable to the counterpart for Parts):

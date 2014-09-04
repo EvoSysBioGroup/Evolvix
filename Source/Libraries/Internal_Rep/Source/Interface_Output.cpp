@@ -301,6 +301,8 @@ bool EIR::Interface_Output::Get_EIR__Action__Exists(Evolvix::Action_ID Action_ID
 std::string EIR::Interface_Output::Get_EIR__Action__PropensityFunction_MuParserString(Evolvix::Action_ID Action_ID_vpar) const{
     return Internal_Rep_ptr->action((int)Action_ID_vpar).specific().does().parttransformation_exponentialwaitingtime_forward().action_specific_rate_equation_instantiated_muparser();
 }
+
+										// TODO this is the wrong way round: It should be 
 std::vector<Evolvix::Part_ID> EIR::Interface_Output::Get_EIR__Action__AffectedBy_Part__ID(Evolvix::Action_ID Action_ID_vpar) const{
     std::vector<Part_ID> Affected_Parts;
 
