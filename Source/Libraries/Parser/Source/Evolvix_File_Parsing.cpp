@@ -145,6 +145,9 @@ EPB::Quest* Evolvix::Parser::Create_Predator_Prey_Internal_Rep() {
 //                                             "");
 //    
 //    return DemoQuest;
+
+	return nullptr;
+
 }
 
 

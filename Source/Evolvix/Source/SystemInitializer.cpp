@@ -43,6 +43,7 @@
 #else
 #include <stdio.h>
 #include <direct.h>
+#include <Windows.h>
 #endif
 
 #include "Evolvix_Headers/Evolvix.hpp"
