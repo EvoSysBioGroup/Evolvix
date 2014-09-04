@@ -162,6 +162,12 @@ tokens
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = EIR::Protobuf;
 
+
+
+namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
+// namespace EIR_2014	= Evolvix::Evolvix_Internal_Representation  ;  // Eventually replace with EIR!
+
+
 #include <cstdlib>  // atol for debug verbosity
 
 }
@@ -174,13 +180,16 @@ namespace EPB = EIR::Protobuf;
 
 @lexer::header {
 // Evolvix-lexer file automatically produced by ANTLRv3
-// Copyright Laurence Loewe 2011,2012,2013
+// Copyright Laurence Loewe 2011,2012,2013,2014
+
+#include <iostream>
+
 
 }
 
 @parser::header {
 // Evolvix-parser file automatically produced by ANTLRv3
-// Copyright Laurence Loewe 2011,2012,2013
+// Copyright Laurence Loewe 2011,2012,2013,2014
 
 #include <iostream>
 
@@ -219,7 +228,6 @@ namespace EPB = EIR::Protobuf;
         EPB::Quest* myQuest;
         EIR::Interface_Input*  Quest_Input;
         EIR::Interface_Output* Quest_Output;
-        
     public:
         int Set_Quest(EPB::Quest* quest);
         
@@ -276,6 +284,8 @@ namespace EPB = EIR::Protobuf;
             this->myQuest = quest;
             Quest_Input  = new EIR::Interface_Input (myQuest);
             Quest_Output = new EIR::Interface_Output(myQuest);
+            
+
             
             Debug_Parser_Verbosity = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
         	Debug_Verbosity_Max 				= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
@@ -695,17 +705,17 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = "MassAction"; 
 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = "";
 		$i_Action_Does_Transform_Parts::ActionIsReversible = false ;  // until shown to be reversible
-		$i_Action_Does_Transform_Parts::Action_SubCategory = "MarkovProcess-ExponentialWaitingTime";
+		$i_Action_Does_Transform_Parts::Action_SubCategory = "CTMC-ExponentialWaitingTime";
 
 
 
 		// added from previously lower level parses: was:
 
-				// $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
-				// $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
-				// $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
-	 			// $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
-				// $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
+				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
+				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
+				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
+	 			// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
+				// $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 
 		// not all of these are currently needed....
 		$i_Action_Does_Transform_Parts::ParameterRoleType_demanded_by_Rate = "";     	// Not needed
@@ -721,53 +731,33 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 	}
 	:	
 
-		(     i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )? 
-		( '+'  ws* i_Action_Does_Transform_Parts___Event_Consuming_Part   ws* )*
+		(     i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )? 
+		( '+'  ws* i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )*
 		
-		// Activate later: ( '<' { $i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
+		// Activate later: ( '<' { $ i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
 		(( '-' '-' ) ('-')+)  // min 3 dashes: ------------------------------------------------------ 
 		 	('['  ws* 
 		 	(
-				(
-					(    i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
-					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
-								//					(          i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
-								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
+				( 
+				    KC_Rate  ws* 
+											//						( ':'  ws* 	i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
+											//								( ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter ws*    )*
+											//						)?
+					  ( '='  ws* 	i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
+					  ) 
+				)?
+				
+		 		( ('+'  ws* )
+					(    i_Action_Does_Transform_Parts_x_Modifying_Interaction  ws*   )? 
+					( '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
+								//					(          i_Action_Does_Transform_Parts_x_Modifying_Interaction   )? 
+								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
 					    ws*  // ------------------------------------------    
-				)
-			|
-				( 
-				    (   'Forward' ws* )? KC_Rate  ws* 
-					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
-							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*    )*
-					)?
-					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
-					)?
+				)?
+			
+			
 				
-				) 
-			|
-				
-			(
-				(
-					(    i_Action_Does_Transform_Parts___Modifying_Interaction  ws*   )? 
-					( '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
-								//					(          i_Action_Does_Transform_Parts___Modifying_Interaction   )? 
-								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts___Modifying_Interaction   ws* )*
-					(( '-' '-' ) ('-')+)    ws*  // ------------------------------------------    
-				) 
-				( 
-				    (   'Forward' ws* )? KC_Rate  ws* 
-					( ':'  ws* 	i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
-							( ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter ws*    )*
-					)?
-					( '='  ws* 	i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
-					)?
-				
-				)
-			)
-				
-				
-				
+				 
 				
 				
 //				( 	'-'+  // ------------------------------------------ /// TODO fully activate reversible needs more work. Question: Do Fw & Rev Actions have the same parameter namespace??
@@ -782,16 +772,17 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 			)
 			']' (( '-' '-' ) ('-')+)
 			)? '>' ws* // ------------------------------------------------------ 
-//		(     i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
-//		( '+' i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
-		(   i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )? 
-		(   '+'  ws*  i_Action_Does_Transform_Parts___Event_Producing_Part   ws* )*
+//		(     i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
+//		( '+' i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
+		(   i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
+		(   '+'  ws*  i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
 		
 
 
-	 		{    	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward.text; 
-				//	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = $i_Action_Does_Transform_Parts.text; 
-				//	$i_Action_Does_Transform_Parts::ActionIsReversible = 			 $i_Action_Does_Transform_Parts.ActionIsReversible; 
+	 		{   //  No more RateEquation Identifiers..... Later: We can have "RateFunction = or  LifeTimeFunction = or DoublingTimeFunction = ...."
+	 			// 	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = $i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward.text; 
+				//	$ i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = $ i_Action_Does_Transform_Parts.text; 
+				//	$ i_Action_Does_Transform_Parts::ActionIsReversible = 			 $ i_Action_Does_Transform_Parts.ActionIsReversible; 
 				
 				// DEBUG:
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
@@ -809,7 +800,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 				// TODO The following function should be called 
 				// 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
         		Quest_Input->	Add_Rate(	
-        				$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate
+        				$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate   /// Gets through to mu parser without creating a new variable....
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential context
         				$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set MassAction      TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
@@ -825,11 +816,11 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 	;
 
 // The next three rules are very similar and might maybe be combined...
-// i_Action_Does_Transform_Parts___Event_Consuming_Part
-// i_Action_Does_Transform_Parts___Event_Producing_Part
-// i_Action_Does_Transform_Parts___Modifying_Interaction
+// i_Action_Does_Transform_Parts_x_Event_Consuming_Part
+// i_Action_Does_Transform_Parts_x_Event_Producing_Part
+// i_Action_Does_Transform_Parts_x_Modifying_Interaction
  	
-i_Action_Does_Transform_Parts___Modifying_Interaction
+i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	scope {       	 
       	Evolvix::Part_ID Current_Part_ID; 
       	std::string Part_Name; 
@@ -847,34 +838,34 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
     }
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Current_Part_ID = 0;
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = "";
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign = "0";
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = "0";
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = "";
-		$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type = "Modifying";
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Current_Part_ID = 0;
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = "";
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Change_Sign = "0";
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = "0";
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role = "";
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Interaction_Type = "Modifying";
 		// DEBUG:   
 		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Modifying_Interaction \n";
+				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Modifying_Interaction \n";
 		}
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* ')')// ?
+//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')// ?
 	 		
 	 		
-	 		{   $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
+	 		{   $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
-		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	
 		 		 	
 		 		 	
 		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
-		 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
  	 			}
-//	 		 	$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role = $b_String.text; 
+//	 		 	$ i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role = $  b_String.text; 
 
 
 					
@@ -886,11 +877,11 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 				//  2. Add all info to Protobuf, quoting all IDs. 
 					
 				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
-	        	$i_Action_Does_Transform_Parts___Modifying_Interaction::Current_Part_ID 
+	        	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Current_Part_ID 
 	        		= static_cast <Evolvix::Part_ID> (
 		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
 		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
-		                    $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name , 	// currently used name of the Part
+		                    $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name , 	// currently used name of the Part
 		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
 	                        "" , 		// SubCategory_Name   
 	                        0 )  		// SubCategory_ID
@@ -903,12 +894,12 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
         		Quest_Input->	Add_Part_Transformation (	
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
-        				$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name ,							//  we could also give the Part_ID since we have it here...
-						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  ,					//     "0.0"  ,    // TODO string				//  increase or decrease in amount by this action?
-						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  ,			//  	"0.0" , 	  // TODO string				change of Amount; TODO: resolve if this includes the sign or not?
-						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  	,		//  	"1.0" , 		  // TODO string		For catalysts the Amount does not change, but they contribute to propensity calculations.
-						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  ,
-						$i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+        				$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name ,							//  we could also give the Part_ID since we have it here...
+						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Change_Sign  ,					//     "0.0"  ,    // TODO string				//  increase or decrease in amount by this action?
+						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size  ,			//  	"0.0" , 	  // TODO string				change of Amount; TODO: resolve if this includes the sign or not?
+						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity  	,		//  	"1.0" , 		  // TODO string		For catalysts the Amount does not change, but they contribute to propensity calculations.
+						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
+ 						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
 				
 				
@@ -920,20 +911,20 @@ i_Action_Does_Transform_Parts___Modifying_Interaction
 				// DEBUG:
 				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 					std::cout << "    Event: Part"
-							  << "   Name = "  << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Name  
-							  << "   ID = "  << $i_Action_Does_Transform_Parts___Modifying_Interaction::Current_Part_ID 
-							  << "   Sign = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Change_Sign  
-							  << "   Change = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_Change_Size  
-							  << "   Propensity = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Amount_for_Propensity  
-							  << "   Role = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Role  
-							  << "   Interact = " << $i_Action_Does_Transform_Parts___Modifying_Interaction::Part_Interaction_Type  
+							  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name  
+							  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Current_Part_ID 
+							  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Change_Sign  
+							  << "   Change = " << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size  
+							  << "   Propensity = " << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity  
+							  << "   Role = " << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role  
+							  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Interaction_Type  
 							  << std::endl; 
 				}
 			} 
 	;
 
  	
-i_Action_Does_Transform_Parts___Event_Producing_Part
+i_Action_Does_Transform_Parts_x_Event_Producing_Part
 	scope {       	 
       	Evolvix::Part_ID Current_Part_ID; 
       	std::string Part_Name; 
@@ -951,31 +942,31 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
     }
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Current_Part_ID = 0;
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = "";
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign = "1";
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = "1";
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = "1";  // For Backward Actions, this should be same as Change_Size by default; just do not use for forward actions.
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = "";
-		$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type = "Produced";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Current_Part_ID = 0;
+		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = "";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Change_Sign = "1";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size = "1";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity = "1";  // For Backward Actions, this should be same as Change_Size by default; just do not use for forward actions.
+		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role = "";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type = "Produced";
 		// DEBUG:   
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Event_Producing_Part \n";
+				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_Part \n";
 		}
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* ')') // ?
+//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')') // ?
 	 		
 	 		
-	 		{   $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
+	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
-		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
-		 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 	 			}
-//	 		 	$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role = $b_String.text; 
+//	 		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role = $ b_String.text; 
 
 
 					
@@ -987,11 +978,11 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 				//  2. Add all info to Protobuf, quoting all IDs. 
 					
 				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
-	        	$i_Action_Does_Transform_Parts___Event_Producing_Part::Current_Part_ID 
+	        	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Current_Part_ID 
 	        		= static_cast <Evolvix::Part_ID> (
 		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
 		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
-		                    $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name , 	// currently used name of the Part
+		                    $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name , 	// currently used name of the Part
 		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
 	                        "" , 		// SubCategory_Name   
 	                        0 )  		// SubCategory_ID
@@ -1004,12 +995,12 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
         		Quest_Input->	Add_Part_Transformation (	
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
-        				$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
-  						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  ,	// "1.0", 	  // TODO string								//  increase or decrease in amount by this action?
-						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  ,	// 	"1.0", 	  // TODO string					//  change of Amount; TODO: resolve if this includes the sign or not?
-						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
-						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role  ,
-						$i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+        				$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
+  						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Change_Sign  ,	// "1.0", 	  // TODO string								//  increase or decrease in amount by this action?
+						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size  ,	// 	"1.0", 	  // TODO string					//  change of Amount; TODO: resolve if this includes the sign or not?
+						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
+						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
 				
 				
@@ -1021,13 +1012,13 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 				// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Event: Part"
-						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Name  
-						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Producing_Part::Current_Part_ID 
-						  << "   Sign = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Change_Sign  
-						  << "   Change = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_Change_Size  
-						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Amount_for_Propensity  
-						  << "   Role = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Role  
-						  << "   Interact = " << $i_Action_Does_Transform_Parts___Event_Producing_Part::Part_Interaction_Type  
+						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name  
+						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Current_Part_ID 
+						  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Change_Sign  
+						  << "   Change = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size  
+						  << "   Propensity = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity  
+						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role  
+						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type  
 						  << std::endl; 
 		}
 			} 
@@ -1035,7 +1026,7 @@ i_Action_Does_Transform_Parts___Event_Producing_Part
 
 
  	
-i_Action_Does_Transform_Parts___Event_Consuming_Part
+i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 	scope {       	 
       	Evolvix::Part_ID Current_Part_ID; 
       	std::string Part_Name; 
@@ -1053,32 +1044,32 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
     }
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID = 0;
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = "";
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign = "-1";
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = "1.0";
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = "";
-		$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type = "Consumed";
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID = 0;
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = "";
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign = "-1";
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = "1.0";
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role = "";
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type = "Consumed";
 		// DEBUG:   
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Event_Consuming_Part \n";
+				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Consuming_Part \n";
 		}
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter)* ws* ')')  ?
+//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')  ?
 	 		
 	 		
-	 		{   $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
+	 		{   $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
-		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 			 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 
-		 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 	 			}
-//	 		 	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role = $b_String.text; 
+//	 		 	$ i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role = $ b_String.text; 
 
 
 					
@@ -1090,11 +1081,11 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 				//  2. Add all info to Protobuf, quoting all IDs. 
 					
 				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
-	        	$i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
+	        	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID 
 	        		= static_cast <Evolvix::Part_ID> (
 		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
 		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
-		                    $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name , 	// currently used name of the Part
+		                    $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name , 	// currently used name of the Part
 		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
 	                        "" , 		// SubCategory_Name   
 	                        0 )  		// SubCategory_ID
@@ -1107,14 +1098,13 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
         		Quest_Input->	Add_Part_Transformation (	
         				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
         				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
-        				$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
- 						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  ,					//     "-1.0",    // TODO string				// increase or decrease in amount by this action?
-						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  ,			//  	"-1.0", 	  // TODO string			change of Amount; TODO: resolve if this includes the sign or not?
-						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  	,		// 	"1.0", 		  // TODO string	 For catalysts the Amount does not change, but they contribute to propensity calculations.
-						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role  ,
-						$i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+        				$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
+ 						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign  ,					//     "-1.0",    // TODO string				// increase or decrease in amount by this action?
+						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size  ,			//  	"-1.0", 	  // TODO string			change of Amount; TODO: resolve if this includes the sign or not?
+						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity  	,		// 	"1.0", 		  // TODO string	 For catalysts the Amount does not change, but they contribute to propensity calculations.
+						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
+						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
-				
 				
 	 		
 
@@ -1124,13 +1114,13 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 				// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Event: Part"
-						  << "   Name = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Name  
-						  << "   ID = "  << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Current_Part_ID 
-						  << "   Sign = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Change_Sign  
-						  << "   Change = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_Change_Size  
-						  << "   Propensity = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Amount_for_Propensity  
-						  << "   Role = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Role  
-						  << "   Interact = " << $i_Action_Does_Transform_Parts___Event_Consuming_Part::Part_Interaction_Type  
+						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name  
+						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID 
+						  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign  
+						  << "   Change = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size  
+						  << "   Propensity = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity  
+						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role  
+						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type  
 						  << std::endl; 
 		}
 			} 
@@ -1140,29 +1130,29 @@ i_Action_Does_Transform_Parts___Event_Consuming_Part
 
 
  	
-i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter
+i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 	scope {       	 
       	std::string ParameterRoleType_demanded_by_Rate; 
       	std::string ParameterValue_given_by_Action; 
     }
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
-		$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
+		$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
+		$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
 		// DEBUG:   
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter \n";
+				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter \n";
 		}
 	}
 	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  (ws* b_Units )? 
 	 		{   // Do we need this C++ block??
-	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
-	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
+	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
+	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
 				// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Rate Equation Input:"
-						  << "    Type = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate  
-						  << "    Value = " << $i_Action_Does_Transform_Parts___Rate_Equation_Input_Parameter::ParameterValue_given_by_Action  
+						  << "    Type = "  << $i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate  
+						  << "    Value = " << $i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action  
 						  << std::endl; 
 		}
 			} 
@@ -1172,47 +1162,47 @@ d_ParameterRoleType_demanded_by_Rate :	IDENTIFIER ;
 d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // b_String ;  /// b_Number_Unsigned
 
  	
-i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward
+i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 	scope {       	 
       	std::string Rate_Equation_Name_Forward; 
     	}
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
+		$i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
 		// DEBUG:  
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward \n";
+			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward \n";
 		}
 	}
 	:	b_String //  // IDENTIFIER
 	 		{   // Do we need this C++ block??
-	 		 	$i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
+	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
 				// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Forward Equation Name = "  << $i_Action_Does_Transform_Parts___Rate_Equation_Name_Forward::Rate_Equation_Name_Forward  << std::endl; 
+				std::cout << "    Forward Equation Name = "  << $i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward  << std::endl; 
 		}
 			} 
 	;
 	
  	
-i_Action_Does_Transform_Parts___Rate_Equation_Name_Reverse :	b_String   ;
+i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Reverse :	b_String   ;
 
  	
-i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
+i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward
 	scope {       	 
       	std::string Rate_MassAction_Constant_Forward; 
     	}
 	@init
 	{		 
 		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = "1";  //  this should have already been initialized
-		// was $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
+		// was $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 		// DEBUG:   
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward \n";
+			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward \n";
 		}
 	}
 	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // b_String
-	 		{  // was  $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
+	 		{  // was  $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $ b_Number_Unsigned.text; 
 	 		   
 	 		   
 	 		   //now: store in action
@@ -1228,12 +1218,12 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
 								// // TODO The following function should be called 
 								// // 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
         						// Quest_Input->	Add_Rate(	
-        						// // newish		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate
-        						// // old		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward   ,    			//  payload rate
-        						// 		static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
-        						// 		static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential context
-        						// 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set Mass action TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
-                				//         $c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
+        						// // newish		$ i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate
+        						// // old		$ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward   ,    			//  payload rate
+        						// 		static_cast <Evolvix::Action_ID> ( 	$ c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
+        						// 		static_cast <Evolvix::Item_ID>   ( 	$ c_QuestFile::Current_Namespace_ID	),    				//  essential context
+        						// 		$ i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set Mass action TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
+                				//         $ c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
                 				//         "" , 		// SubCategory_Name   
                 				//         0 ) ;		// SubCategory_ID
 				
@@ -1250,23 +1240,23 @@ i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Forward
 		}
 			} 
 	;
-i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse
+i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse
 	scope {       	 
       	std::string Rate_MassAction_Constant_Reverse; 
     	}
 	@init
 	{		
-		$i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = "1";
+		$i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = "1";
 		// DEBUG:  
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse \n";
+			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse \n";
 		}
 	}
 	:	b_Number_Unsigned // b_Float_Unsigned// b_Number_Unsigned
-	 		{   $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Unsigned.text; 
+	 		{   $i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Unsigned.text; 
 				// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Reverse MassAction Rate = "  << $i_Action_Does_Transform_Parts___Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse  << std::endl; 
+				std::cout << "    Reverse MassAction Rate = "  << $i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse  << std::endl; 
 		}
 			} 
 	;
@@ -1329,8 +1319,8 @@ c_Rate_Statement
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
 		 S_Bracket_Round_Open   ws*
- 			{   // 	$c_Rate_Statement::UserIndex = $b_UserIndex.text; 
-				//	$c_Rate_Statement::UserName = $b_UserName.text; 
+ 			{   // 	$ c_Rate_Statement::UserIndex = $ b_UserIndex.text; 
+				//	$ c_Rate_Statement::UserName = $ b_UserName.text; 
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 						 	std::cout << "    Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
@@ -1568,8 +1558,8 @@ b_Equation  				:	b_String		;
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
 		S_Bracket_Round_Open   ws*
- 			{   // 	$c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
-				//	$c_TimeSeries_Statement::UserName = $b_UserName.text; 
+ 			{   // 	$ c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
+				//	$ c_TimeSeries_Statement::UserName = $b_UserName.text; 
 					
 					
  			// Get a new timeseries from the Interface ... TODO redesign so we can access existing time series...
@@ -1577,9 +1567,9 @@ b_Equation  				:	b_String		;
         		 Quest_Input->Add_TimeSeries() 
         		) ; 
 					// TODO: Timeseries should get all the same info as other Categories...
-        			//(	static_cast <Evolvix::Item_ID> ( 	$c_QuestFile::Current_Namespace_ID	),    //		const Evolvix::Item_ID,
-                    //            									$c_Action_Statement::UserName , 	// const std::string&,
-                    //            									$c_Action_Statement::UserIndex , // const std::string&,
+        			//(	static_cast <Evolvix::Item_ID> ( 	$ c_QuestFile::Current_Namespace_ID	),    //		const Evolvix::Item_ID,
+                    //            									$ c_Action_Statement::UserName , 	// const std::string&,
+                    //            									$  c_Action_Statement::UserIndex , // const std::string&,
                     //            "" , 		// const std::string&,    
                     //            0 ) 		// const Evolvix::Item_ID)  
                 	//  ) ;
@@ -1820,7 +1810,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 						std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
 						<< "   UserName = "  << $c_TimeSeries_Statement::UserName 
 						<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  
-				//		<< "   Last_Parsed_Part_ID = "  << $c_TimeSeries_Statement::Last_Parsed_Part_ID  
+				//		<< "   Last_Parsed_Part_ID = "  << $ c_TimeSeries_Statement::Last_Parsed_Part_ID  
 						<< std::endl; 
 				}
 			}  
@@ -2064,7 +2054,7 @@ d_TimeSeries_Does_Results_File_Name
 
 
 
-b_Units  	:	'[' ws*  b_String ws*  ']' ;
+b_Units  	:	':['   ws*  b_String ws*  ']' ;
 
 
 
@@ -2073,7 +2063,7 @@ d_TimeSeries_Does_Observe_Part
 	:	 IDENTIFIER 
 	
 			{   //  Record these items for observations and store in Protobuf structures: 	Item_Name_Source  Item_Category_Source
-				// $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source  was already set in the calling rule
+				// $ c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source  was already set in the calling rule
 				$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $IDENTIFIER.text ;
 				// DEBUG: 
 		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
@@ -2170,6 +2160,7 @@ i_Part_Initialize_Amount
 		
 i_Simulate_Easy_Start
 	scope {
+
       	Evolvix::Simulation_ID 	Current_Simulation_ID; 
       	std::string Simulation_Time_Start ; 
       	std::string Simulation_Time_Stop; 
@@ -2178,48 +2169,95 @@ i_Simulate_Easy_Start
       	std::string Simulation_Repeats;
        	std::string Relative_Tolerance;		// Default tolerance for the solver 
       	std::string Initial_Stepsize;		 // Initial stepsize for the solver 	
+      	
+             EIR_2014::SimulationTask* CurrentSimulationTask  ;  // 2014 addition
+     	
+			std::string			    Computing_Time_Maxmum_Expression_in_Sec        ;    // 2014 addition
+			std::string 			Number_Of_Single_Run_Repeats_Planned     	   ;	// 2014 addition		
+			std::string				Method_of_Simulation                           ;    // 2014 addition
+			std::string				Simulation_Type_Stochastic_Deterministic       ;    // 2014 addition
+			std::string				Simulation_Type_Precise_Approximation          ;    // 2014 addition
+      	
+      	
+      	
     	}
 	@init
 	{		
-		$i_Simulate_Easy_Start::Current_Simulation_ID = -1 ;  // not yet initialized
+        $i_Simulate_Easy_Start::CurrentSimulationTask  = new   EIR_2014::SimulationTask (myQuest);  
+        
+        
+		$i_Simulate_Easy_Start::Current_Simulation_ID = $i_Simulate_Easy_Start::CurrentSimulationTask -> Get_Simulation_ID () ; // 2014: Auto Initialize... => allow multiple simulations in one quest.... // 2013: -1 ;  // not yet initialized
 		$i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
 		$i_Simulate_Easy_Start::Simulation_Time_Stop = "1000";
-		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";
-	//	$i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
+		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";  			// 2013 code: this will disappear 2014: Wrong use of "Category"...
 		$i_Simulate_Easy_Start::Simulation_Repeats = "1";
 		$i_Simulate_Easy_Start::Relative_Tolerance = "1e-8";
 		$i_Simulate_Easy_Start::Initial_Stepsize = "0.001";
+		
+		
+		$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec  	= "240"       		;    // 2014 addition
+		$i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned     	= "3" 	   			;	// 2014 addition		
+		$i_Simulate_Easy_Start::Method_of_Simulation                  		= "SSA_SDM" 	    ;    // 2014 addition
+		$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Stochastic"      ;    // 2014 addition
+		$i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = ""      	;    // 2014 addition
+		
+		
 		
 		// DEBUG:  
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "\n--- Found beginning of:   i_Simulate_Easy_Start \n";
 		}
 	}
+		/// C++ left over 	//	$ i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
+		/// WARNING: If comments like these are left in the init c++ code above or elsewhere, they will mess up things: ANTLR will replace the $i variables and c++ will not be happy....
+		 
+
 	:	KI_Simulate ws+ 
 		(
-			( b_Integer_Unsigned ws* 'times' ws* { $i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  } )
+			( b_Integer_Unsigned ws* 'times' ws* { 
+				$i_Simulate_Easy_Start::Simulation_Repeats = $b_Integer_Unsigned.text;  
+				$i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned = $b_Integer_Unsigned.text;  
+			
+			
+			} )
 		)?
 		(
-			( 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; } )
+			( 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; 
+										$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Deterministic" 	;
+									    $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = "Approximate"      	;    
+
+			} )
 			|
-			( 'stochastically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM"; } )
+			( 'stochastically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";  
+								     $i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Stochastic" 		;
+									    $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = ""      	;    
+
+			} )
 			|
-			( 'stochastically' ws* ('and' | ',') ws* 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM, DAE_IDAS_Dense"; } )
+			( 'stochastically' ws* ('and' | ',') ws* 'deterministically' ws* { 
+					$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM, DAE_IDAS_Dense"; 
+					$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Stochastic, Deterministic" 	;
+			
+			} )
 		)?
 		(
 			'from'  ws+ b_Simulation_Time_Start ws* {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
 		(	( 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units? ws* )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
-	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
+	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $ i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $ i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
 				} 
 		)?
 		
-//		(	( 'using' ws* 'method')  ws* b_Simulator_Name ws*  
-//					{    $i_Simulate_Easy_Start::Simulator_Name = $b_Simulator_Name.text;   } 
-//		 			{    // DEBUG: std::cout << "Simulator_Name = "  << $i_Simulate_Easy_Start::Simulator_Name  << std::endl; 
-//					} 
-//		)?
+		(	( 'using' ws* 'method')  ws* b_Simulator_Name ws*  
+					{    	$i_Simulate_Easy_Start::Simulation_SubCagetory = $b_Simulator_Name.text;   
+						   	$i_Simulate_Easy_Start::Method_of_Simulation = $b_Simulator_Name.text;   
+					
+					} 
+		 			{   // This is a hack to get SSA_NRM to work without having more EPB work to do... 
+		 				// DEBUG: std::cout << "Simulator_Name = "  << $ i_Simulate_Easy_Start::Simulator_Name  << std::endl; 
+					} 
+		)?
 		
 		(  'with'  ws* '('  ws*  
 			(
@@ -2228,18 +2266,27 @@ i_Simulate_Easy_Start
 			(	 'initial'  ws* 'stepsize'   ws* '='   ws* b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
 			)*   ws* ')' 
 		)?
+		(	( 'limiting' ws*   'CPU-time' ws* 'to')  ws* b_Limit_CPU_time ws*  'Seconds/SingleRun'
+					{    	 
+						   	$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec = $b_Limit_CPU_time.text;   
+ 					} 
+		)?
+
 	 	{   //Export parsing results here  
 	 	
-	 		//	$i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   
-	 		//	$i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text; 
+	 		//	$ i_Simulate_Easy_Start::Simulation_Time_Start = $ b_Simulation_Time_Start.text;   
+	 		//	$ i_Simulate_Easy_Start::Simulation_Time_Stop = $ b_Simulation_Time_Stop.text; 
 	 			
 	 			
 	 			
 	 			
 	 			// 1. Get the ID for the current simulation (and generate the Simulation Item if necessary)
-	 			$i_Simulate_Easy_Start::Current_Simulation_ID	= Quest_Input->Add_Simulation();
-	 			
-
+	 			//    no longer needed to:   $i_Simulate_Easy_Start::Current_Simulation_ID	= Quest_Input->Add_Simulation();
+	 			//    This is now done at Simulation statement init time above : Current_Simulation_ID = CurrentSimulationTask -> Get_Simulation_ID ()
+				//    Current_Simulation_ID   is set in the process, so the old interface can still be used..... 
+				//    The new one is available at :   CurrentSimulationTask -> method...
+				
+				
 				// 2. Add simulation time.
         		Quest_Input->Set_EIR__Simulation__Time (	
         			
@@ -2253,9 +2300,33 @@ i_Simulate_Easy_Start
 				if ( $i_Simulate_Easy_Start::Simulation_SubCagetory == "SSA_SDM") {
 	        		Quest_Input->Set_EIR__Simulation__SSA_SDM_Details  (	
 	        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
-	                  1 // TODO later, once interface is changed to string... $i_Simulate_Easy_Start::Simulation_Repeats    	 	 // how many stochastic repeats are scheduled
+	                  1 // TODO later, once interface is changed to string... $ i_Simulate_Easy_Start::Simulation_Repeats    	 	 // how many stochastic repeats are scheduled
 	                ) ; 
+
+				 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Type_Stochastic_Deterministic	( 
+						$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic 			// std::string Simulation_Type_Stochastic_Deterministic_vpar 
+					) ;
+			
+				
 				}
+				
+			 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Method_of_Simulation	( 
+						$i_Simulate_Easy_Start::Method_of_Simulation  // std::string Method_of_Simulation_vpar 
+				) ;
+
+				
+			 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Single_Run_Repeats_Planned	( 
+						$i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned   
+				) ;
+
+				
+			 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit	( 
+						$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec   
+				) ;
+
+				
+
+				
 				
 				
 				// 4. Add DAE Details if necessary				
@@ -2266,28 +2337,43 @@ i_Simulate_Easy_Start
 	                     $i_Simulate_Easy_Start::Relative_Tolerance    ,	 	 // Default tolerance for the solver
 	                     $i_Simulate_Easy_Start::Initial_Stepsize     	 	 // Initial stepsize for the solver
 	                  ) ; 
+					$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Type_Stochastic_Deterministic	( 
+						$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic 			// std::string Simulation_Type_Stochastic_Deterministic_vpar 
+					) ;
 				}
 				
 				
-                
-	 			
 	 			
 	 			
 	 			
 	 		 // DEBUG:
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    Simulation Simple:"
-									<< "   Repeats = "  	<< $i_Simulate_Easy_Start::Simulation_Repeats 
-									<< "   Simulation_SubCagetory = "  	<< $i_Simulate_Easy_Start::Simulation_SubCagetory 
-								//	<< "   Simulator_Name = "  	<< $i_Simulate_Easy_Start::Simulator_Name 
+						std::cout 	<< "   Simulation Simple:"
+									<< "   Simulation_Type_Precise_Approximation 	= "  	<< $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation  
+									<< "   Simulation_Type_Stochastic_Deterministic	= "  	<< $i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic  
+									<< "   Method_of_Simulation 					= "  	<< $i_Simulate_Easy_Start::Method_of_Simulation  
+							
 									<< "   Time Start = "  	<< $i_Simulate_Easy_Start::Simulation_Time_Start 
 									<< "   Stop = "  		<< $i_Simulate_Easy_Start::Simulation_Time_Stop  
+									
 									<< "   DAE RelTol = "  	<< $i_Simulate_Easy_Start::Relative_Tolerance  
 									<< "   InitStep = "  	<< $i_Simulate_Easy_Start::Initial_Stepsize  
+	
+ 		
+									<< "   Computing_Time_Maxmum_Expression_in_Sec 	= "  	<< $i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec  
+									<< "   Number_Of_Single_Run_Repeats_Planned 	= "  	<< $i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned  
+
+									<< "   Repeats 					(old EIR 2013)	= "  	<< $i_Simulate_Easy_Start::Simulation_Repeats 
+									<< "   Simulation_SubCagetory 	(old EIR 2013)	= "  	<< $i_Simulate_Easy_Start::Simulation_SubCagetory 
 									<< std::endl; 
 			}
 		} 
+		///          C++ code   	//	<< "   Simulator_Name = "  	<< $i_Simulate_Easy_Start::Simulator_Name 
+		/// C++ left over 	         //	$i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
+		/// WARNING: If comments like these are left in the init c++ code above or elsewhere, they will mess up things: ANTLR will replace the $i variables and c++ will not be happy....
 		
+		
+
 	;
 		
 
@@ -2296,6 +2382,7 @@ i_Simulate_Easy_Start
  b_Simulation_Time_Stop  :	b_Number_Unsigned ;
  b_Relative_Tolerance  :	b_Number_Unsigned ;
  b_Initial_Stepsize  :		b_Number_Unsigned ;
+ b_Limit_CPU_time :		b_Number_Unsigned ;
  
 ///////////////////////////////// *** implicit *** Simulate_Easy_Start Statement End //////////////////////////////////////////
 
@@ -2316,7 +2403,7 @@ d_InfoBlock
        	/// always access the topmost variable, i.e. the one that was read last.  
        	/// Currently we do not have a way to access earlier elements on the stack.
        	/// If there is a sequence of elements and you need to access each one, then do this
-       	///    ( MyMatchedElement { $MyContextRuleOfMyMatchedElement::MyVariableAsDefinedInScopeOfMyContextRule =  $MyMatchedElement.text ; } )*
+       	///    ( MyMatchedElement { $ MyContextRuleOfMyMatchedElement::MyVariableAsDefinedInScopeOfMyContextRule =  $ MyMatchedElement.text ; } )*
        	/// which repatedly assigns the text of MyMatchedElement element to the variable available.
        	/// While this is not very useful in itself, the same trick can send the info to more useful destinations.
        	 
@@ -2330,7 +2417,7 @@ d_InfoBlock
     	}
 	@init
 	{		
-		$d_InfoBlock::InfoBlockReference = "InfoRef27???"; // TODO implement this...
+		$d_InfoBlock::InfoBlockReference = "InfoBlockReference27???"; // TODO implement this...
 		$d_InfoBlock::InfoBlockType = ""; 
 		$d_InfoBlock::UserName = ""; 
 		$d_InfoBlock::UserIndex = "";
@@ -2358,19 +2445,19 @@ d_InfoBlock
 			// TODO: In the Code below: Adjust the base class (here      d_InfoBlock    ) to its rightful identity...
 			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
 				{
-					$d_InfoBlock::UserIndex = $b_UserIndex_UIUN.text; 
-					$d_InfoBlock::UserName = $b_UserName_UIUN.text; 
+					$ d_InfoBlock::UserIndex = $b_UserIndex_UIUN.text; 
+					$ d_InfoBlock::UserName = $b_UserName_UIUN.text; 
 					//DEBUG
-					std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
+					std::cout  << "    UserIndex = "  << $ d_InfoBlock::UserIndex  << "   UserName = "  << $ d_InfoBlock::UserName << std::endl   ;
 				}
 			 )
 			 |
 			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
 				{
-					$d_InfoBlock::UserIndex = $b_UserIndex_UNUI.text; 
-					$d_InfoBlock::UserName = $b_UserName_UNUI.text; 
+					$ d_InfoBlock::UserIndex = $ b_UserIndex_UNUI.text; 
+					$ d_InfoBlock::UserName = $ b_UserName_UNUI.text; 
 					//DEBUG
-					std::cout  << "    UserName = "  << $d_InfoBlock::UserName    << "   UserIndex = "  << $d_InfoBlock::UserIndex << std::endl   ;
+					std::cout  << "    UserName = "  << $ d_InfoBlock::UserName    << "   UserIndex = "  << $ d_InfoBlock::UserIndex << std::endl   ;
 				}
 			 )   |   ( )       // Nothing is a valid option too.
 		)  	 // End of reading in UserIndex and UserName 
@@ -2415,7 +2502,7 @@ d_InfoBlock
 					( 	b_AuthorLine 	ws* )+			// there was at least one authorline before the details. 	
 					(
 						(	( 	Label_DetailsText=b_DetailsText   ws* 	// Details follow on AuthorLine
-		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
+		 					// { $ d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
 		 					// works without problem http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
 							) 			
 							(  	b_AuthorLine  	ws* )*	 		// optional
@@ -2428,7 +2515,7 @@ d_InfoBlock
 			 |
 			 (	// Details first
 					( 	Label_DetailsText=b_DetailsText   		// details text is given directly
-		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
+		 					// { $ d_InfoBlock::DetailsText 		= $ Label_DetailsText.text;    }  
 		 					// works without problem http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
 						ws* 
 					) 			
@@ -2472,7 +2559,7 @@ b_AuthorLine
     }
 	@init
 	{		
-		// TODO link this Author line back to the infoblock... somehow... $d_InfoBlock::InfoBlockReference = "InfoRef27???"; 
+		// TODO link this Author line back to the infoblock... somehow... $ d_InfoBlock::InfoBlockReference = "InfoRef27???"; 
 		$b_AuthorLine::AuthorLineType = "";  
 		$b_AuthorLine::ResearcherID = ""; 
 		$b_AuthorLine::Date = "";
@@ -2631,7 +2718,7 @@ b_DetailsText
 	;
 b_ResearcherID
 	:	( 	K_By  | K_by	)  ws* 
-			// maybe crash causing??	(	IDENTIFIER  ws* { $b_AuthorLine::ResearcherID = $b_ResearcherID.text   ; }   // Alternative: $IDENTIFIER->getText(); 
+			// maybe crash causing??	(	IDENTIFIER  ws* { $ b_AuthorLine::ResearcherID = $ b_ResearcherID.text   ; }   // Alternative: $ IDENTIFIER->getText(); 
  	 	(	b_UserName ws*
  	 	
    	 	    // TODO: eventually introduce replace here....  b_Identifier_or_String_or_ReplaceStatement   ws* 
@@ -2650,7 +2737,7 @@ b_ResearcherID
 
 b_Date
 	:	( 	K_On  | K_on	)  ws* 
-		(	DATE   ws* { $b_AuthorLine::Date = $DATE.text  ;  } )   // Alternative: $IDENTIFIER->getText();  
+		(	DATE   ws* { $b_AuthorLine::Date = $DATE.text  ;  } )   // Alternative: $ IDENTIFIER->getText();  
 // 	 	| 	b_String    ws* 
 // 	 	| 	b_ReplaceStatement ws* 
 		 
@@ -2908,8 +2995,8 @@ b_Identifier
 
 //  Replace or  Adjust  / Process / Compute ...
  b_ReplaceStatement 	
- 	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @after $text...
- 	 //	    @after{  	std::string a = $text   ; }  // same as the cout statement above...
+ 	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $ text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @ after $ text...
+ 	 //	    @after{  	std::string a = $ text   ; }  // same as the cout statement above...
   	:	( K_Replace ws* K_by ws* 
  	
 	( 
@@ -2937,8 +3024,8 @@ b_Identifier_or_String_or_ReplaceStatement
 	
  		( 
  			( K_Replace ws* K_by ws*  ) =>   b_ReplaceStatement   
-		 		//	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
-		 		// 	{  std::string a = $b_ReplaceStatement.text    ;  }  //  this assignment also ... leads to CRASH with ugly seg fault in low level fragment.. 
+		 		//	{  std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $ b_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
+		 		// 	{  std::string a = $ b_ReplaceStatement.text    ;  }  //  this assignment also ... leads to CRASH with ugly seg fault in low level fragment.. 
  			|  ( ~K_Replace   ) => b_Identifier   
 		 		 	{  
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {

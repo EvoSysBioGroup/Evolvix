@@ -25,6 +25,15 @@ namespace {
 const ::google::protobuf::Descriptor* Model_Sections_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Model_Sections_reflection_ = NULL;
+const ::google::protobuf::Descriptor* MassActionAlgebra_Model_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  MassActionAlgebra_Model_reflection_ = NULL;
+const ::google::protobuf::Descriptor* MassActionAlgebra_Compartment_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  MassActionAlgebra_Compartment_reflection_ = NULL;
+const ::google::protobuf::Descriptor* MassActionAlgebra_Part_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  MassActionAlgebra_Part_reflection_ = NULL;
 const ::google::protobuf::Descriptor* Query_Sections_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Query_Sections_reflection_ = NULL;
@@ -145,7 +154,69 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Model_Sections));
-  Query_Sections_descriptor_ = file->message_type(1);
+  MassActionAlgebra_Model_descriptor_ = file->message_type(1);
+  static const int MassActionAlgebra_Model_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, model_infoblock_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, model_errors_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, time_current_simulated_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, compartment_),
+  };
+  MassActionAlgebra_Model_reflection_ =
+    new ::google::protobuf::internal::GeneratedMessageReflection(
+      MassActionAlgebra_Model_descriptor_,
+      MassActionAlgebra_Model::default_instance_,
+      MassActionAlgebra_Model_offsets_,
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, _has_bits_[0]),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, _unknown_fields_),
+      -1,
+      ::google::protobuf::DescriptorPool::generated_pool(),
+      ::google::protobuf::MessageFactory::generated_factory(),
+      sizeof(MassActionAlgebra_Model));
+  MassActionAlgebra_Compartment_descriptor_ = file->message_type(2);
+  static const int MassActionAlgebra_Compartment_offsets_[9] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, dimension_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_size_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_size_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_sizeinactive_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_sizeinactive_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_temperature_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_temperature_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, speed_meanof_allparticlesin_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, speed_meanof_allparticlesin_boundary_),
+  };
+  MassActionAlgebra_Compartment_reflection_ =
+    new ::google::protobuf::internal::GeneratedMessageReflection(
+      MassActionAlgebra_Compartment_descriptor_,
+      MassActionAlgebra_Compartment::default_instance_,
+      MassActionAlgebra_Compartment_offsets_,
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, _has_bits_[0]),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, _unknown_fields_),
+      -1,
+      ::google::protobuf::DescriptorPool::generated_pool(),
+      ::google::protobuf::MessageFactory::generated_factory(),
+      sizeof(MassActionAlgebra_Compartment));
+  MassActionAlgebra_Part_descriptor_ = file->message_type(3);
+  static const int MassActionAlgebra_Part_offsets_[7] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, dimension_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_inactive_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_inactive_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_temperature_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_temperature_boundary_),
+  };
+  MassActionAlgebra_Part_reflection_ =
+    new ::google::protobuf::internal::GeneratedMessageReflection(
+      MassActionAlgebra_Part_descriptor_,
+      MassActionAlgebra_Part::default_instance_,
+      MassActionAlgebra_Part_offsets_,
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, _has_bits_[0]),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, _unknown_fields_),
+      -1,
+      ::google::protobuf::DescriptorPool::generated_pool(),
+      ::google::protobuf::MessageFactory::generated_factory(),
+      sizeof(MassActionAlgebra_Part));
+  Query_Sections_descriptor_ = file->message_type(4);
   static const int Query_Sections_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Query_Sections, query_type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Query_Sections, query_definition_error_),
@@ -161,7 +232,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Query_Sections));
-  Task_Sections_descriptor_ = file->message_type(2);
+  Task_Sections_descriptor_ = file->message_type(5);
   static const int Task_Sections_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Task_Sections, task_type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Task_Sections, task_definition_error_),
@@ -177,7 +248,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Task_Sections));
-  Part_Sections_descriptor_ = file->message_type(3);
+  Part_Sections_descriptor_ = file->message_type(6);
   static const int Part_Sections_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Sections, is_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Sections, does_),
@@ -193,7 +264,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Part_Sections));
-  Part_Is_Section_Fields_descriptor_ = file->message_type(4);
+  Part_Is_Section_Fields_descriptor_ = file->message_type(7);
   static const int Part_Is_Section_Fields_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Is_Section_Fields, part_type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Is_Section_Fields, part_definition_error_),
@@ -209,7 +280,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Part_Is_Section_Fields));
-  Part_Does_Section_Fields_descriptor_ = file->message_type(5);
+  Part_Does_Section_Fields_descriptor_ = file->message_type(8);
   static const int Part_Does_Section_Fields_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Does_Section_Fields, population_),
   };
@@ -224,7 +295,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Part_Does_Section_Fields));
-  Action_Sections_descriptor_ = file->message_type(6);
+  Action_Sections_descriptor_ = file->message_type(9);
   static const int Action_Sections_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Sections, is_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Sections, does_),
@@ -240,7 +311,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Action_Sections));
-  Action_Is_Section_Fields_descriptor_ = file->message_type(7);
+  Action_Is_Section_Fields_descriptor_ = file->message_type(10);
   static const int Action_Is_Section_Fields_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Is_Section_Fields, action_is_reversible_),
   };
@@ -255,7 +326,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Action_Is_Section_Fields));
-  Action_Does_Section_Fields_descriptor_ = file->message_type(8);
+  Action_Does_Section_Fields_descriptor_ = file->message_type(11);
   static const int Action_Does_Section_Fields_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Does_Section_Fields, parttransformation_exponentialwaitingtime_forward_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Does_Section_Fields, parttransformation_exponentialwaitingtime_backward_),
@@ -271,7 +342,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Action_Does_Section_Fields));
-  Rate_Sections_descriptor_ = file->message_type(9);
+  Rate_Sections_descriptor_ = file->message_type(12);
   static const int Rate_Sections_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Sections, is_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Sections, does_),
@@ -287,7 +358,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Rate_Sections));
-  Rate_Is_Section_Fields_descriptor_ = file->message_type(10);
+  Rate_Is_Section_Fields_descriptor_ = file->message_type(13);
   static const int Rate_Is_Section_Fields_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Is_Section_Fields, rate_type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Is_Section_Fields, rate_definition_error_),
@@ -303,7 +374,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Rate_Is_Section_Fields));
-  Rate_Does_Section_Fields_descriptor_ = file->message_type(11);
+  Rate_Does_Section_Fields_descriptor_ = file->message_type(14);
   static const int Rate_Does_Section_Fields_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Does_Section_Fields, equation_exponentialwaitingtime_),
   };
@@ -318,7 +389,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Rate_Does_Section_Fields));
-  TimeSeries_Sections_descriptor_ = file->message_type(12);
+  TimeSeries_Sections_descriptor_ = file->message_type(15);
   static const int TimeSeries_Sections_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Sections, is_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Sections, does_),
@@ -334,7 +405,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(TimeSeries_Sections));
-  TimeSeries_Is_Section_Fields_descriptor_ = file->message_type(13);
+  TimeSeries_Is_Section_Fields_descriptor_ = file->message_type(16);
   static const int TimeSeries_Is_Section_Fields_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Is_Section_Fields, timeseries_type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Is_Section_Fields, timeseries_definition_error_),
@@ -350,7 +421,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(TimeSeries_Is_Section_Fields));
-  TimeSeries_Does_Section_Fields_descriptor_ = file->message_type(14);
+  TimeSeries_Does_Section_Fields_descriptor_ = file->message_type(17);
   static const int TimeSeries_Does_Section_Fields_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Does_Section_Fields, amount_details_),
   };
@@ -365,7 +436,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(TimeSeries_Does_Section_Fields));
-  Simulation_Sections_descriptor_ = file->message_type(15);
+  Simulation_Sections_descriptor_ = file->message_type(18);
   static const int Simulation_Sections_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Sections, is_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Sections, does_),
@@ -381,7 +452,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Simulation_Sections));
-  Simulation_Is_Section_Fields_descriptor_ = file->message_type(16);
+  Simulation_Is_Section_Fields_descriptor_ = file->message_type(19);
   static const int Simulation_Is_Section_Fields_offsets_[4] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Is_Section_Fields, simulation_type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Is_Section_Fields, simulation_definition_error_),
@@ -399,8 +470,8 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Simulation_Is_Section_Fields));
-  Simulation_Does_Section_Fields_descriptor_ = file->message_type(17);
-  static const int Simulation_Does_Section_Fields_offsets_[7] = {
+  Simulation_Does_Section_Fields_descriptor_ = file->message_type(20);
+  static const int Simulation_Does_Section_Fields_offsets_[12] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, time_duration_maxmum_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, time_duration_maxmum_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, time_start_source_),
@@ -408,6 +479,11 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, time_stop_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, time_stop_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, number_of_runs_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, method_of_simulation_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, simulation_type_stochastic_deterministic_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, simulation_type_precise_approximation_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, computing_time_maxmum_expression_in_sec_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Does_Section_Fields, computing_time_maxmum_in_sec_),
   };
   Simulation_Does_Section_Fields_reflection_ =
     new ::google::protobuf::internal::GeneratedMessageReflection(
@@ -420,7 +496,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Simulation_Does_Section_Fields));
-  Field_Part_Population_descriptor_ = file->message_type(18);
+  Field_Part_Population_descriptor_ = file->message_type(21);
   static const int Field_Part_Population_offsets_[22] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, populationtype_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, populationtype_category_),
@@ -511,7 +587,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Field_Part_Population_Part_IsAffectedBy_Action));
   Field_Part_Population_PopulationType_Enum_descriptor_ = Field_Part_Population_descriptor_->enum_type(0);
-  Field_Action_PartTransformation_ExponentialWaitingTime_descriptor_ = file->message_type(19);
+  Field_Action_PartTransformation_ExponentialWaitingTime_descriptor_ = file->message_type(22);
   static const int Field_Action_PartTransformation_ExponentialWaitingTime_offsets_[12] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Action_PartTransformation_ExponentialWaitingTime, rate_equation_name_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Action_PartTransformation_ExponentialWaitingTime, rate_equation_id_),
@@ -592,7 +668,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected));
-  Field_Rate_Equation_ExponentialWaitingTime_descriptor_ = file->message_type(20);
+  Field_Rate_Equation_ExponentialWaitingTime_descriptor_ = file->message_type(23);
   static const int Field_Rate_Equation_ExponentialWaitingTime_offsets_[9] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Rate_Equation_ExponentialWaitingTime, input_part_modifying_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Rate_Equation_ExponentialWaitingTime, input_part_inhibiting_),
@@ -639,7 +715,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Field_Rate_Equation_ExponentialWaitingTime_Rate_Equation_Parameter));
-  Field_TimeSeries_Amount_Details_descriptor_ = file->message_type(21);
+  Field_TimeSeries_Amount_Details_descriptor_ = file->message_type(24);
   static const int Field_TimeSeries_Amount_Details_offsets_[30] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_TimeSeries_Amount_Details, timeseries_is_flux_through_actions_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_TimeSeries_Amount_Details, timeseries_is_phasediagram_not_sum_),
@@ -701,7 +777,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Field_TimeSeries_Amount_Details_Observed_Item));
-  Field_Simulation_Details_SSA_SDM_descriptor_ = file->message_type(22);
+  Field_Simulation_Details_SSA_SDM_descriptor_ = file->message_type(25);
   static const int Field_Simulation_Details_SSA_SDM_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Simulation_Details_SSA_SDM, lazyupdate_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Simulation_Details_SSA_SDM, accuracy_),
@@ -717,7 +793,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Field_Simulation_Details_SSA_SDM));
-  Field_Simulation_Details_DAE_IDAS_dense_descriptor_ = file->message_type(23);
+  Field_Simulation_Details_DAE_IDAS_dense_descriptor_ = file->message_type(26);
   static const int Field_Simulation_Details_DAE_IDAS_dense_offsets_[6] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Simulation_Details_DAE_IDAS_dense, initialstepsize_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Simulation_Details_DAE_IDAS_dense, initialstepsize_),
@@ -751,6 +827,12 @@ void protobuf_RegisterTypes(const ::std::string&) {
   protobuf_AssignDescriptorsOnce();
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     Model_Sections_descriptor_, &Model_Sections::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+    MassActionAlgebra_Model_descriptor_, &MassActionAlgebra_Model::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+    MassActionAlgebra_Compartment_descriptor_, &MassActionAlgebra_Compartment::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+    MassActionAlgebra_Part_descriptor_, &MassActionAlgebra_Part::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     Query_Sections_descriptor_, &Query_Sections::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
@@ -820,6 +902,12 @@ void protobuf_RegisterTypes(const ::std::string&) {
 void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto() {
   delete Model_Sections::default_instance_;
   delete Model_Sections_reflection_;
+  delete MassActionAlgebra_Model::default_instance_;
+  delete MassActionAlgebra_Model_reflection_;
+  delete MassActionAlgebra_Compartment::default_instance_;
+  delete MassActionAlgebra_Compartment_reflection_;
+  delete MassActionAlgebra_Part::default_instance_;
+  delete MassActionAlgebra_Part_reflection_;
   delete Query_Sections::default_instance_;
   delete Query_Sections_reflection_;
   delete Task_Sections::default_instance_;
@@ -897,308 +985,337 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "x.Internal_Rep.Protobuf\032\034Evolvix_Protobu"
     "f_Basic.proto\032\036Evolvix_Protobuf_General."
     "proto\"D\n\016Model_Sections\022\022\n\nModel_Type\030\001 "
-    "\001(\t\022\036\n\026Model_Definition_Error\030\002 \001(\t\"D\n\016Q"
-    "uery_Sections\022\022\n\nQuery_Type\030\001 \001(\t\022\036\n\026Que"
-    "ry_Definition_Error\030\002 \001(\t\"A\n\rTask_Sectio"
-    "ns\022\021\n\tTask_Type\030\001 \001(\t\022\035\n\025Task_Definition"
-    "_Error\030\002 \001(\t\"\231\001\n\rPart_Sections\022A\n\002Is\030\001 \001"
-    "(\01325.Evolvix.Internal_Rep.Protobuf.Part_"
-    "Is_Section_Fields\022E\n\004Does\030\003 \001(\01327.Evolvi"
-    "x.Internal_Rep.Protobuf.Part_Does_Sectio"
-    "n_Fields\"J\n\026Part_Is_Section_Fields\022\021\n\tPa"
-    "rt_Type\030\001 \001(\t\022\035\n\025Part_Definition_Error\030\002"
-    " \001(\t\"d\n\030Part_Does_Section_Fields\022H\n\nPopu"
-    "lation\030\001 \001(\01324.Evolvix.Internal_Rep.Prot"
-    "obuf.Field_Part_Population\"\237\001\n\017Action_Se"
-    "ctions\022C\n\002Is\030\001 \001(\01327.Evolvix.Internal_Re"
-    "p.Protobuf.Action_Is_Section_Fields\022G\n\004D"
-    "oes\030\003 \001(\01329.Evolvix.Internal_Rep.Protobu"
-    "f.Action_Does_Section_Fields\"8\n\030Action_I"
-    "s_Section_Fields\022\034\n\024Action_Is_Reversible"
-    "\030\001 \001(\010\"\303\002\n\032Action_Does_Section_Fields\022\220\001"
-    "\n1PartTransformation_ExponentialWaitingT"
-    "ime_Forward\030\001 \001(\0132U.Evolvix.Internal_Rep"
-    ".Protobuf.Field_Action_PartTransformatio"
-    "n_ExponentialWaitingTime\022\221\001\n2PartTransfo"
-    "rmation_ExponentialWaitingTime_Backward\030"
-    "\002 \001(\0132U.Evolvix.Internal_Rep.Protobuf.Fi"
-    "eld_Action_PartTransformation_Exponentia"
-    "lWaitingTime\"\231\001\n\rRate_Sections\022A\n\002Is\030\001 \001"
-    "(\01325.Evolvix.Internal_Rep.Protobuf.Rate_"
-    "Is_Section_Fields\022E\n\004Does\030\003 \001(\01327.Evolvi"
-    "x.Internal_Rep.Protobuf.Rate_Does_Sectio"
-    "n_Fields\"J\n\026Rate_Is_Section_Fields\022\021\n\tRa"
-    "te_Type\030\001 \001(\t\022\035\n\025Rate_Definition_Error\030\002"
-    " \001(\t\"\216\001\n\030Rate_Does_Section_Fields\022r\n\037Equ"
-    "ation_ExponentialWaitingTime\030\001 \001(\0132I.Evo"
-    "lvix.Internal_Rep.Protobuf.Field_Rate_Eq"
-    "uation_ExponentialWaitingTime\"\253\001\n\023TimeSe"
-    "ries_Sections\022G\n\002Is\030\001 \001(\0132;.Evolvix.Inte"
-    "rnal_Rep.Protobuf.TimeSeries_Is_Section_"
-    "Fields\022K\n\004Does\030\003 \001(\0132=.Evolvix.Internal_"
-    "Rep.Protobuf.TimeSeries_Does_Section_Fie"
-    "lds\"\\\n\034TimeSeries_Is_Section_Fields\022\027\n\017T"
-    "imeSeries_Type\030\001 \001(\t\022#\n\033TimeSeries_Defin"
-    "ition_Error\030\002 \001(\t\"x\n\036TimeSeries_Does_Sec"
-    "tion_Fields\022V\n\016Amount_Details\030\001 \001(\0132>.Ev"
-    "olvix.Internal_Rep.Protobuf.Field_TimeSe"
-    "ries_Amount_Details\"\253\001\n\023Simulation_Secti"
-    "ons\022G\n\002Is\030\001 \001(\0132;.Evolvix.Internal_Rep.P"
-    "rotobuf.Simulation_Is_Section_Fields\022K\n\004"
-    "Does\030\003 \001(\0132=.Evolvix.Internal_Rep.Protob"
-    "uf.Simulation_Does_Section_Fields\"\236\002\n\034Si"
-    "mulation_Is_Section_Fields\022\027\n\017Simulation"
-    "_Type\030\001 \001(\t\022#\n\033Simulation_Definition_Err"
-    "or\030\002 \001(\t\022X\n\017Details_SSA_SDM\030\003 \001(\0132\?.Evol"
-    "vix.Internal_Rep.Protobuf.Field_Simulati"
-    "on_Details_SSA_SDM\022f\n\026Details_DAE_IDAS_d"
-    "ense\030\004 \001(\0132F.Evolvix.Internal_Rep.Protob"
-    "uf.Field_Simulation_Details_DAE_IDAS_den"
-    "se\"\341\002\n\036Simulation_Does_Section_Fields\022Q\n"
-    "\033Time_Duration_Maxmum_Source\030\001 \001(\0132,.Evo"
-    "lvix.Internal_Rep.Protobuf.Number_Source"
-    "\022\034\n\024Time_Duration_Maxmum\030\002 \001(\001\022G\n\021Time_S"
-    "tart_Source\030\003 \001(\0132,.Evolvix.Internal_Rep"
-    ".Protobuf.Number_Source\022\022\n\nTime_Start\030\004 "
-    "\001(\001\022F\n\020Time_Stop_Source\030\005 \001(\0132,.Evolvix."
-    "Internal_Rep.Protobuf.Number_Source\022\021\n\tT"
-    "ime_Stop\030\006 \001(\001\022\026\n\016Number_Of_Runs\030\007 \001(\003\"\320"
-    "\026\n\025Field_Part_Population\022D\n\016PopulationTy"
-    "pe\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf"
-    ".String_Source\022n\n\027PopulationType_Categor"
-    "y\030\002 \001(\0162H.Evolvix.Internal_Rep.Protobuf."
-    "Field_Part_Population.PopulationType_Enu"
-    "m:\003DNE\022V\n Amount_Initial_Population_Sour"
-    "ce\030\003 \001(\0132,.Evolvix.Internal_Rep.Protobuf"
-    ".Number_Source\022!\n\031Amount_Initial_Populat"
-    "ion\030\004 \001(\001\022Z\n\034Amount_ErrorTolerance_Sourc"
-    "e\030\005 \001(\01324.Evolvix.Internal_Rep.Protobuf."
-    "ErrorTolerance_Source\022L\n\025Amount_ErrorTol"
-    "erance\030\006 \001(\0132-.Evolvix.Internal_Rep.Prot"
-    "obuf.ErrorTolerance\022^\n LazyUpdate_ErrorT"
-    "olerance_Source\030\007 \001(\01324.Evolvix.Internal"
-    "_Rep.Protobuf.ErrorTolerance_Source\022P\n\031L"
-    "azyUpdate_ErrorTolerance\030\010 \001(\0132-.Evolvix"
-    ".Internal_Rep.Protobuf.ErrorTolerance\022\221\001"
-    "\n+Amount_Change_Rate_CausedBy_Action_Com"
-    "piled\030\t \003(\0132\\.Evolvix.Internal_Rep.Proto"
-    "buf.Field_Part_Population.Part_Amount_Ch"
-    "ange_Rate_CausedBy_Action\022;\n3Part_Amount"
-    "_Change_Rate_Total_Compiled_MuParser_ODE"
-    "\030\014 \001(\t\022;\n3Part_Amount_Change_Rate_Total_"
-    "Compiled_MuParser_DAE\030\r \001(\t\022@\n8Part_Amou"
-    "nt_Change_Rate_Total_Compiled_LatexSpeak"
-    "ing_ODE\030\016 \001(\t\022@\n8Part_Amount_Change_Rate"
-    "_Total_Compiled_LatexSpeaking_DAE\030\017 \001(\t\022"
-    "=\n5Part_Amount_Change_Rate_Total_Compile"
-    "d_LatexShort_ODE\030\020 \001(\t\022=\n5Part_Amount_Ch"
-    "ange_Rate_Total_Compiled_LatexShort_DAE\030"
-    "\021 \001(\t\022(\n Part_Amount_Change_MicroOvervie"
-    "w\030\022 \001(\t\022s\n\031Affected_Action_Consuming\030\023 \003"
-    "(\0132P.Evolvix.Internal_Rep.Protobuf.Field"
-    "_Part_Population.Part_Affects_Rate_Of_Ac"
-    "tion\022s\n\031Affected_Action_Modifying\030\024 \003(\0132"
-    "P.Evolvix.Internal_Rep.Protobuf.Field_Pa"
-    "rt_Population.Part_Affects_Rate_Of_Actio"
-    "n\022t\n\032Affected_Action_Inhibiting\030\025 \003(\0132P."
-    "Evolvix.Internal_Rep.Protobuf.Field_Part"
-    "_Population.Part_Affects_Rate_Of_Action\022"
-    "u\n\033Affected_Action_Stimulating\030\026 \003(\0132P.E"
-    "volvix.Internal_Rep.Protobuf.Field_Part_"
-    "Population.Part_Affects_Rate_Of_Action\022g"
-    "\n\020Action_Producing\030\027 \003(\0132M.Evolvix.Inter"
-    "nal_Rep.Protobuf.Field_Part_Population.P"
-    "art_IsAffectedBy_Action\022K\n\025PopulationTyp"
-    "e_Source\030\030 \001(\0132,.Evolvix.Internal_Rep.Pr"
-    "otobuf.String_Source\032\302\004\n\'Part_Amount_Cha"
-    "nge_Rate_CausedBy_Action\022J\n\025Action_Causi"
-    "ng_Change\030\001 \001(\0132+.Evolvix.Internal_Rep.P"
-    "rotobuf.Item_ID_Core\022V\n!Rate_Equation_Ty"
-    "pe_Causing_Change\030\002 \001(\0132+.Evolvix.Intern"
-    "al_Rep.Protobuf.Item_ID_Core\022\022\n\nNet_Chan"
-    "ge\030\003 \001(\001\022\023\n\013Change_Rate\030\004 \001(\t\0226\n.Change_"
-    "Action_Rate_Equation_Fragement_MuParser\030"
-    "\007 \001(\t\022;\n3Change_Action_Rate_Equation_Fra"
-    "gement_LatexSpeaking\030\010 \001(\t\0228\n0Change_Act"
-    "ion_Rate_Equation_Fragement_LatexShort\030\t"
-    " \001(\t\0220\n(Change_Total_Equation_Fragement_"
-    "MuParser\030\n \001(\t\0225\n-Change_Total_Equation_"
-    "Fragement_LatexSpeaking\030\013 \001(\t\0222\n*Change_"
-    "Total_Equation_Fragement_LatexShort\030\014 \001("
-    "\t\032V\n\033Part_Affects_Rate_Of_Action\0227\n\002ID\030\001"
-    " \001(\0132+.Evolvix.Internal_Rep.Protobuf.Ite"
-    "m_ID_Core\032S\n\030Part_IsAffectedBy_Action\0227\n"
-    "\002ID\030\001 \001(\0132+.Evolvix.Internal_Rep.Protobu"
-    "f.Item_ID_Core\"\360\001\n\023PopulationType_Enum\022\007"
-    "\n\003DNE\020\000\022\013\n\007Invalid\020\001\022\013\n\007Unknown\020\002\022\020\n\014NoP"
-    "opulation\020\003\022\032\n\026Population_Unspecified\020\004\022"
-    "\023\n\017Macro_AmountODE\020\005\022\023\n\017Meso_AmountFlex\020"
-    "\006\022\025\n\021Meso_AmountNormal\020\007\022\026\n\022Meso_AmountP"
-    "oisson\020\010\022\024\n\020Meso_AmountExact\020\t\022\031\n\025Micro_"
-    "IndividualBased\020\n\"\370\020\n6Field_Action_PartT"
-    "ransformation_ExponentialWaitingTime\022O\n\031"
-    "Rate_Equation_Name_Source\030\001 \001(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.String_Source\022E\n"
-    "\020Rate_Equation_ID\030\002 \001(\0132+.Evolvix.Intern"
-    "al_Rep.Protobuf.Item_ID_Core\022\215\001\n\023Rate_Eq"
-    "uation_Input\030\005 \003(\0132p.Evolvix.Internal_Re"
-    "p.Protobuf.Field_Action_PartTransformati"
-    "on_ExponentialWaitingTime.Action_Rate_Eq"
-    "uation_Input\022;\n3Action_Specific_Rate_Equ"
-    "ation_Instantiated_MuParser\030\006 \001(\t\022@\n8Act"
-    "ion_Specific_Rate_Equation_Instantiated_"
-    "LatexSpeaking\030\007 \001(\t\022=\n5Action_Specific_R"
-    "ate_Equation_Instantiated_LatexShort\030\010 \001"
-    "(\t\022\207\001\n\rPart_Consumed\030\t \003(\0132p.Evolvix.Int"
-    "ernal_Rep.Protobuf.Field_Action_PartTran"
-    "sformation_ExponentialWaitingTime.Action"
-    "_Event_Part_Affected\022\207\001\n\rPart_Produced\030\n"
-    " \003(\0132p.Evolvix.Internal_Rep.Protobuf.Fie"
-    "ld_Action_PartTransformation_Exponential"
-    "WaitingTime.Action_Event_Part_Affected\022\207"
-    "\001\n\022Part_RateModifying\030\013 \003(\0132k.Evolvix.In"
+    "\001(\t\022\036\n\026Model_Definition_Error\030\002 \001(\t\"\276\001\n\027"
+    "MassActionAlgebra_Model\022\027\n\017Model_InfoBlo"
+    "ck\030\001 \001(\t\022\024\n\014Model_Errors\030\002 \001(\t\022!\n\026Time_C"
+    "urrent_Simulated\030\003 \001(\001:\0010\022Q\n\013Compartment"
+    "\030\004 \003(\0132<.Evolvix.Internal_Rep.Protobuf.M"
+    "assActionAlgebra_Compartment\"\367\002\n\035MassAct"
+    "ionAlgebra_Compartment\022\024\n\tDimension\030\001 \001("
+    "\001:\0010\022\035\n\022Relative_Size_Core\030\002 \001(\001:\0011\022!\n\026R"
+    "elative_Size_Boundary\030\003 \001(\001:\0011\022%\n\032Relati"
+    "ve_SizeInactive_Core\030\004 \001(\001:\0010\022)\n\036Relativ"
+    "e_SizeInactive_Boundary\030\005 \001(\001:\0010\022$\n\031Rela"
+    "tive_Temperature_Core\030\006 \001(\001:\0011\022(\n\035Relati"
+    "ve_Temperature_Boundary\030\007 \001(\001:\0011\022+\n Spee"
+    "d_MeanOf_AllParticlesIn_Core\030\010 \001(\001:\0011\022/\n"
+    "$Speed_MeanOf_AllParticlesIn_Boundary\030\t "
+    "\001(\001:\0011\"\224\002\n\026MassActionAlgebra_Part\022\024\n\tDim"
+    "ension\030\001 \001(\001:\0010\022\035\n\022Relative_Size_Core\030\002 "
+    "\001(\001:\0011\022!\n\026Relative_Size_Boundary\030\003 \001(\001:\001"
+    "1\022&\n\033Relative_Size_Inactive_Core\030\004 \001(\001:\001"
+    "0\022*\n\037Relative_Size_Inactive_Boundary\030\005 \001"
+    "(\001:\0010\022$\n\031Relative_Temperature_Core\030\006 \001(\001"
+    ":\0011\022(\n\035Relative_Temperature_Boundary\030\007 \001"
+    "(\001:\0011\"D\n\016Query_Sections\022\022\n\nQuery_Type\030\001 "
+    "\001(\t\022\036\n\026Query_Definition_Error\030\002 \001(\t\"A\n\rT"
+    "ask_Sections\022\021\n\tTask_Type\030\001 \001(\t\022\035\n\025Task_"
+    "Definition_Error\030\002 \001(\t\"\231\001\n\rPart_Sections"
+    "\022A\n\002Is\030\001 \001(\01325.Evolvix.Internal_Rep.Prot"
+    "obuf.Part_Is_Section_Fields\022E\n\004Does\030\003 \001("
+    "\01327.Evolvix.Internal_Rep.Protobuf.Part_D"
+    "oes_Section_Fields\"J\n\026Part_Is_Section_Fi"
+    "elds\022\021\n\tPart_Type\030\001 \001(\t\022\035\n\025Part_Definiti"
+    "on_Error\030\002 \001(\t\"d\n\030Part_Does_Section_Fiel"
+    "ds\022H\n\nPopulation\030\001 \001(\01324.Evolvix.Interna"
+    "l_Rep.Protobuf.Field_Part_Population\"\237\001\n"
+    "\017Action_Sections\022C\n\002Is\030\001 \001(\01327.Evolvix.I"
+    "nternal_Rep.Protobuf.Action_Is_Section_F"
+    "ields\022G\n\004Does\030\003 \001(\01329.Evolvix.Internal_R"
+    "ep.Protobuf.Action_Does_Section_Fields\"8"
+    "\n\030Action_Is_Section_Fields\022\034\n\024Action_Is_"
+    "Reversible\030\001 \001(\010\"\303\002\n\032Action_Does_Section"
+    "_Fields\022\220\001\n1PartTransformation_Exponenti"
+    "alWaitingTime_Forward\030\001 \001(\0132U.Evolvix.In"
     "ternal_Rep.Protobuf.Field_Action_PartTra"
-    "nsformation_ExponentialWaitingTime.Actio"
-    "n_Part_Modifying\022\210\001\n\023Part_RateIncreasing"
-    "\030\014 \003(\0132k.Evolvix.Internal_Rep.Protobuf.F"
-    "ield_Action_PartTransformation_Exponenti"
-    "alWaitingTime.Action_Part_Modifying\022\210\001\n\023"
-    "Part_RateDecreasing\030\r \003(\0132k.Evolvix.Inte"
-    "rnal_Rep.Protobuf.Field_Action_PartTrans"
-    "formation_ExponentialWaitingTime.Action_"
-    "Part_Modifying\022\034\n\024Action_MicroOverview\030\016"
-    " \001(\t\032\245\001\n\032Action_Rate_Equation_Input\022A\n\013T"
-    "ype_Source\030\001 \001(\0132,.Evolvix.Internal_Rep."
-    "Protobuf.String_Source\022D\n\016Content_Source"
-    "\030\002 \001(\0132,.Evolvix.Internal_Rep.Protobuf.S"
-    "tring_Source\032\241\002\n\025Action_Part_Modifying\022F"
-    "\n\020Part_Name_Source\030\001 \001(\0132,.Evolvix.Inter"
-    "nal_Rep.Protobuf.String_Source\022<\n\007Part_I"
+    "nsformation_ExponentialWaitingTime\022\221\001\n2P"
+    "artTransformation_ExponentialWaitingTime"
+    "_Backward\030\002 \001(\0132U.Evolvix.Internal_Rep.P"
+    "rotobuf.Field_Action_PartTransformation_"
+    "ExponentialWaitingTime\"\231\001\n\rRate_Sections"
+    "\022A\n\002Is\030\001 \001(\01325.Evolvix.Internal_Rep.Prot"
+    "obuf.Rate_Is_Section_Fields\022E\n\004Does\030\003 \001("
+    "\01327.Evolvix.Internal_Rep.Protobuf.Rate_D"
+    "oes_Section_Fields\"J\n\026Rate_Is_Section_Fi"
+    "elds\022\021\n\tRate_Type\030\001 \001(\t\022\035\n\025Rate_Definiti"
+    "on_Error\030\002 \001(\t\"\216\001\n\030Rate_Does_Section_Fie"
+    "lds\022r\n\037Equation_ExponentialWaitingTime\030\001"
+    " \001(\0132I.Evolvix.Internal_Rep.Protobuf.Fie"
+    "ld_Rate_Equation_ExponentialWaitingTime\""
+    "\253\001\n\023TimeSeries_Sections\022G\n\002Is\030\001 \001(\0132;.Ev"
+    "olvix.Internal_Rep.Protobuf.TimeSeries_I"
+    "s_Section_Fields\022K\n\004Does\030\003 \001(\0132=.Evolvix"
+    ".Internal_Rep.Protobuf.TimeSeries_Does_S"
+    "ection_Fields\"\\\n\034TimeSeries_Is_Section_F"
+    "ields\022\027\n\017TimeSeries_Type\030\001 \001(\t\022#\n\033TimeSe"
+    "ries_Definition_Error\030\002 \001(\t\"x\n\036TimeSerie"
+    "s_Does_Section_Fields\022V\n\016Amount_Details\030"
+    "\001 \001(\0132>.Evolvix.Internal_Rep.Protobuf.Fi"
+    "eld_TimeSeries_Amount_Details\"\253\001\n\023Simula"
+    "tion_Sections\022G\n\002Is\030\001 \001(\0132;.Evolvix.Inte"
+    "rnal_Rep.Protobuf.Simulation_Is_Section_"
+    "Fields\022K\n\004Does\030\003 \001(\0132=.Evolvix.Internal_"
+    "Rep.Protobuf.Simulation_Does_Section_Fie"
+    "lds\"\236\002\n\034Simulation_Is_Section_Fields\022\027\n\017"
+    "Simulation_Type\030\001 \001(\t\022#\n\033Simulation_Defi"
+    "nition_Error\030\002 \001(\t\022X\n\017Details_SSA_SDM\030\003 "
+    "\001(\0132\?.Evolvix.Internal_Rep.Protobuf.Fiel"
+    "d_Simulation_Details_SSA_SDM\022f\n\026Details_"
+    "DAE_IDAS_dense\030\004 \001(\0132F.Evolvix.Internal_"
+    "Rep.Protobuf.Field_Simulation_Details_DA"
+    "E_IDAS_dense\"\267\004\n\036Simulation_Does_Section"
+    "_Fields\022Q\n\033Time_Duration_Maxmum_Source\030\001"
+    " \001(\0132,.Evolvix.Internal_Rep.Protobuf.Num"
+    "ber_Source\022\034\n\024Time_Duration_Maxmum\030\002 \001(\001"
+    "\022G\n\021Time_Start_Source\030\003 \001(\0132,.Evolvix.In"
+    "ternal_Rep.Protobuf.Number_Source\022\022\n\nTim"
+    "e_Start\030\004 \001(\001\022F\n\020Time_Stop_Source\030\005 \001(\0132"
+    ",.Evolvix.Internal_Rep.Protobuf.Number_S"
+    "ource\022\021\n\tTime_Stop\030\006 \001(\001\022\026\n\016Number_Of_Ru"
+    "ns\030\007 \001(\003\022\034\n\024Method_of_Simulation\030\010 \001(\t\0220"
+    "\n(Simulation_Type_Stochastic_Determinist"
+    "ic\030\t \001(\t\022-\n%Simulation_Type_Precise_Appr"
+    "oximation\030\n \001(\t\022/\n\'Computing_Time_Maxmum"
+    "_Expression_in_Sec\030\013 \001(\t\022$\n\034Computing_Ti"
+    "me_Maxmum_in_Sec\030\014 \001(\001\"\320\026\n\025Field_Part_Po"
+    "pulation\022D\n\016PopulationType\030\001 \001(\0132,.Evolv"
+    "ix.Internal_Rep.Protobuf.String_Source\022n"
+    "\n\027PopulationType_Category\030\002 \001(\0162H.Evolvi"
+    "x.Internal_Rep.Protobuf.Field_Part_Popul"
+    "ation.PopulationType_Enum:\003DNE\022V\n Amount"
+    "_Initial_Population_Source\030\003 \001(\0132,.Evolv"
+    "ix.Internal_Rep.Protobuf.Number_Source\022!"
+    "\n\031Amount_Initial_Population\030\004 \001(\001\022Z\n\034Amo"
+    "unt_ErrorTolerance_Source\030\005 \001(\01324.Evolvi"
+    "x.Internal_Rep.Protobuf.ErrorTolerance_S"
+    "ource\022L\n\025Amount_ErrorTolerance\030\006 \001(\0132-.E"
+    "volvix.Internal_Rep.Protobuf.ErrorTolera"
+    "nce\022^\n LazyUpdate_ErrorTolerance_Source\030"
+    "\007 \001(\01324.Evolvix.Internal_Rep.Protobuf.Er"
+    "rorTolerance_Source\022P\n\031LazyUpdate_ErrorT"
+    "olerance\030\010 \001(\0132-.Evolvix.Internal_Rep.Pr"
+    "otobuf.ErrorTolerance\022\221\001\n+Amount_Change_"
+    "Rate_CausedBy_Action_Compiled\030\t \003(\0132\\.Ev"
+    "olvix.Internal_Rep.Protobuf.Field_Part_P"
+    "opulation.Part_Amount_Change_Rate_Caused"
+    "By_Action\022;\n3Part_Amount_Change_Rate_Tot"
+    "al_Compiled_MuParser_ODE\030\014 \001(\t\022;\n3Part_A"
+    "mount_Change_Rate_Total_Compiled_MuParse"
+    "r_DAE\030\r \001(\t\022@\n8Part_Amount_Change_Rate_T"
+    "otal_Compiled_LatexSpeaking_ODE\030\016 \001(\t\022@\n"
+    "8Part_Amount_Change_Rate_Total_Compiled_"
+    "LatexSpeaking_DAE\030\017 \001(\t\022=\n5Part_Amount_C"
+    "hange_Rate_Total_Compiled_LatexShort_ODE"
+    "\030\020 \001(\t\022=\n5Part_Amount_Change_Rate_Total_"
+    "Compiled_LatexShort_DAE\030\021 \001(\t\022(\n Part_Am"
+    "ount_Change_MicroOverview\030\022 \001(\t\022s\n\031Affec"
+    "ted_Action_Consuming\030\023 \003(\0132P.Evolvix.Int"
+    "ernal_Rep.Protobuf.Field_Part_Population"
+    ".Part_Affects_Rate_Of_Action\022s\n\031Affected"
+    "_Action_Modifying\030\024 \003(\0132P.Evolvix.Intern"
+    "al_Rep.Protobuf.Field_Part_Population.Pa"
+    "rt_Affects_Rate_Of_Action\022t\n\032Affected_Ac"
+    "tion_Inhibiting\030\025 \003(\0132P.Evolvix.Internal"
+    "_Rep.Protobuf.Field_Part_Population.Part"
+    "_Affects_Rate_Of_Action\022u\n\033Affected_Acti"
+    "on_Stimulating\030\026 \003(\0132P.Evolvix.Internal_"
+    "Rep.Protobuf.Field_Part_Population.Part_"
+    "Affects_Rate_Of_Action\022g\n\020Action_Produci"
+    "ng\030\027 \003(\0132M.Evolvix.Internal_Rep.Protobuf"
+    ".Field_Part_Population.Part_IsAffectedBy"
+    "_Action\022K\n\025PopulationType_Source\030\030 \001(\0132,"
+    ".Evolvix.Internal_Rep.Protobuf.String_So"
+    "urce\032\302\004\n\'Part_Amount_Change_Rate_CausedB"
+    "y_Action\022J\n\025Action_Causing_Change\030\001 \001(\0132"
+    "+.Evolvix.Internal_Rep.Protobuf.Item_ID_"
+    "Core\022V\n!Rate_Equation_Type_Causing_Chang"
+    "e\030\002 \001(\0132+.Evolvix.Internal_Rep.Protobuf."
+    "Item_ID_Core\022\022\n\nNet_Change\030\003 \001(\001\022\023\n\013Chan"
+    "ge_Rate\030\004 \001(\t\0226\n.Change_Action_Rate_Equa"
+    "tion_Fragement_MuParser\030\007 \001(\t\022;\n3Change_"
+    "Action_Rate_Equation_Fragement_LatexSpea"
+    "king\030\010 \001(\t\0228\n0Change_Action_Rate_Equatio"
+    "n_Fragement_LatexShort\030\t \001(\t\0220\n(Change_T"
+    "otal_Equation_Fragement_MuParser\030\n \001(\t\0225"
+    "\n-Change_Total_Equation_Fragement_LatexS"
+    "peaking\030\013 \001(\t\0222\n*Change_Total_Equation_F"
+    "ragement_LatexShort\030\014 \001(\t\032V\n\033Part_Affect"
+    "s_Rate_Of_Action\0227\n\002ID\030\001 \001(\0132+.Evolvix.I"
+    "nternal_Rep.Protobuf.Item_ID_Core\032S\n\030Par"
+    "t_IsAffectedBy_Action\0227\n\002ID\030\001 \001(\0132+.Evol"
+    "vix.Internal_Rep.Protobuf.Item_ID_Core\"\360"
+    "\001\n\023PopulationType_Enum\022\007\n\003DNE\020\000\022\013\n\007Inval"
+    "id\020\001\022\013\n\007Unknown\020\002\022\020\n\014NoPopulation\020\003\022\032\n\026P"
+    "opulation_Unspecified\020\004\022\023\n\017Macro_AmountO"
+    "DE\020\005\022\023\n\017Meso_AmountFlex\020\006\022\025\n\021Meso_Amount"
+    "Normal\020\007\022\026\n\022Meso_AmountPoisson\020\010\022\024\n\020Meso"
+    "_AmountExact\020\t\022\031\n\025Micro_IndividualBased\020"
+    "\n\"\370\020\n6Field_Action_PartTransformation_Ex"
+    "ponentialWaitingTime\022O\n\031Rate_Equation_Na"
+    "me_Source\030\001 \001(\0132,.Evolvix.Internal_Rep.P"
+    "rotobuf.String_Source\022E\n\020Rate_Equation_I"
     "D\030\002 \001(\0132+.Evolvix.Internal_Rep.Protobuf."
-    "Item_ID_Core\022W\n!Part_Amount_for_Propensi"
-    "ty_Source\030\005 \001(\0132,.Evolvix.Internal_Rep.P"
-    "rotobuf.String_Source\022)\n!Part_Amount_for"
-    "_Propensity_Static\030\006 \001(\001\032\271\003\n\032Action_Even"
-    "t_Part_Affected\022F\n\020Part_Name_Source\030\001 \001("
-    "\0132,.Evolvix.Internal_Rep.Protobuf.String"
-    "_Source\022<\n\007Part_ID\030\002 \001(\0132+.Evolvix.Inter"
-    "nal_Rep.Protobuf.Item_ID_Core\022\023\n\013Change_"
-    "Sign\030\005 \001(\001\022T\n\036Part_Amount_Change_Size_So"
-    "urce\030\006 \001(\0132,.Evolvix.Internal_Rep.Protob"
-    "uf.String_Source\022&\n\036Part_Amount_Change_S"
-    "ize_Static\030\007 \001(\001\022W\n!Part_Amount_for_Prop"
-    "ensity_Source\030\010 \001(\0132,.Evolvix.Internal_R"
-    "ep.Protobuf.String_Source\022)\n!Part_Amount"
-    "_for_Propensity_Static\030\t \001(\001\"\237\014\n*Field_R"
-    "ate_Equation_ExponentialWaitingTime\022\177\n\024I"
-    "nput_Part_Modifying\030\001 \003(\0132a.Evolvix.Inte"
-    "rnal_Rep.Protobuf.Field_Rate_Equation_Ex"
-    "ponentialWaitingTime.Rate_Equation_Param"
-    "eter\022\200\001\n\025Input_Part_Inhibiting\030\002 \003(\0132a.E"
+    "Item_ID_Core\022\215\001\n\023Rate_Equation_Input\030\005 \003"
+    "(\0132p.Evolvix.Internal_Rep.Protobuf.Field"
+    "_Action_PartTransformation_ExponentialWa"
+    "itingTime.Action_Rate_Equation_Input\022;\n3"
+    "Action_Specific_Rate_Equation_Instantiat"
+    "ed_MuParser\030\006 \001(\t\022@\n8Action_Specific_Rat"
+    "e_Equation_Instantiated_LatexSpeaking\030\007 "
+    "\001(\t\022=\n5Action_Specific_Rate_Equation_Ins"
+    "tantiated_LatexShort\030\010 \001(\t\022\207\001\n\rPart_Cons"
+    "umed\030\t \003(\0132p.Evolvix.Internal_Rep.Protob"
+    "uf.Field_Action_PartTransformation_Expon"
+    "entialWaitingTime.Action_Event_Part_Affe"
+    "cted\022\207\001\n\rPart_Produced\030\n \003(\0132p.Evolvix.I"
+    "nternal_Rep.Protobuf.Field_Action_PartTr"
+    "ansformation_ExponentialWaitingTime.Acti"
+    "on_Event_Part_Affected\022\207\001\n\022Part_RateModi"
+    "fying\030\013 \003(\0132k.Evolvix.Internal_Rep.Proto"
+    "buf.Field_Action_PartTransformation_Expo"
+    "nentialWaitingTime.Action_Part_Modifying"
+    "\022\210\001\n\023Part_RateIncreasing\030\014 \003(\0132k.Evolvix"
+    ".Internal_Rep.Protobuf.Field_Action_Part"
+    "Transformation_ExponentialWaitingTime.Ac"
+    "tion_Part_Modifying\022\210\001\n\023Part_RateDecreas"
+    "ing\030\r \003(\0132k.Evolvix.Internal_Rep.Protobu"
+    "f.Field_Action_PartTransformation_Expone"
+    "ntialWaitingTime.Action_Part_Modifying\022\034"
+    "\n\024Action_MicroOverview\030\016 \001(\t\032\245\001\n\032Action_"
+    "Rate_Equation_Input\022A\n\013Type_Source\030\001 \001(\013"
+    "2,.Evolvix.Internal_Rep.Protobuf.String_"
+    "Source\022D\n\016Content_Source\030\002 \001(\0132,.Evolvix"
+    ".Internal_Rep.Protobuf.String_Source\032\241\002\n"
+    "\025Action_Part_Modifying\022F\n\020Part_Name_Sour"
+    "ce\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf"
+    ".String_Source\022<\n\007Part_ID\030\002 \001(\0132+.Evolvi"
+    "x.Internal_Rep.Protobuf.Item_ID_Core\022W\n!"
+    "Part_Amount_for_Propensity_Source\030\005 \001(\0132"
+    ",.Evolvix.Internal_Rep.Protobuf.String_S"
+    "ource\022)\n!Part_Amount_for_Propensity_Stat"
+    "ic\030\006 \001(\001\032\271\003\n\032Action_Event_Part_Affected\022"
+    "F\n\020Part_Name_Source\030\001 \001(\0132,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.String_Source\022<\n\007Part_"
+    "ID\030\002 \001(\0132+.Evolvix.Internal_Rep.Protobuf"
+    ".Item_ID_Core\022\023\n\013Change_Sign\030\005 \001(\001\022T\n\036Pa"
+    "rt_Amount_Change_Size_Source\030\006 \001(\0132,.Evo"
+    "lvix.Internal_Rep.Protobuf.String_Source"
+    "\022&\n\036Part_Amount_Change_Size_Static\030\007 \001(\001"
+    "\022W\n!Part_Amount_for_Propensity_Source\030\010 "
+    "\001(\0132,.Evolvix.Internal_Rep.Protobuf.Stri"
+    "ng_Source\022)\n!Part_Amount_for_Propensity_"
+    "Static\030\t \001(\001\"\237\014\n*Field_Rate_Equation_Exp"
+    "onentialWaitingTime\022\177\n\024Input_Part_Modify"
+    "ing\030\001 \003(\0132a.Evolvix.Internal_Rep.Protobu"
+    "f.Field_Rate_Equation_ExponentialWaiting"
+    "Time.Rate_Equation_Parameter\022\200\001\n\025Input_P"
+    "art_Inhibiting\030\002 \003(\0132a.Evolvix.Internal_"
+    "Rep.Protobuf.Field_Rate_Equation_Exponen"
+    "tialWaitingTime.Rate_Equation_Parameter\022"
+    "\201\001\n\026Input_Part_Stimulating\030\003 \003(\0132a.Evolv"
+    "ix.Internal_Rep.Protobuf.Field_Rate_Equa"
+    "tion_ExponentialWaitingTime.Rate_Equatio"
+    "n_Parameter\022z\n\017Input_Parameter\030\004 \003(\0132a.E"
     "volvix.Internal_Rep.Protobuf.Field_Rate_"
     "Equation_ExponentialWaitingTime.Rate_Equ"
-    "ation_Parameter\022\201\001\n\026Input_Part_Stimulati"
-    "ng\030\003 \003(\0132a.Evolvix.Internal_Rep.Protobuf"
-    ".Field_Rate_Equation_ExponentialWaitingT"
-    "ime.Rate_Equation_Parameter\022z\n\017Input_Par"
-    "ameter\030\004 \003(\0132a.Evolvix.Internal_Rep.Prot"
-    "obuf.Field_Rate_Equation_ExponentialWait"
-    "ingTime.Rate_Equation_Parameter\022v\n\013Outpu"
-    "t_Rate\030\005 \003(\0132a.Evolvix.Internal_Rep.Prot"
-    "obuf.Field_Rate_Equation_ExponentialWait"
-    "ingTime.Rate_Equation_Parameter\022T\n\036Compu"
-    "tation_SubEquation_Source\030\n \003(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.String_Source\022\"\n"
-    "\032Equation_Template_MuParser\030\013 \001(\t\022R\n\034Equ"
-    "ation_Template_LatexShort\030\014 \001(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.String_Source\022U\n"
-    "\037Equation_Template_LatexSpeaking\030\r \001(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.String_So"
-    "urce\032\317\004\n\027Rate_Equation_Parameter\022G\n\rName"
-    "_Speaking\030\001 \001(\01320.Evolvix.Internal_Rep.P"
-    "rotobuf.Identifier_Source\022D\n\nName_Short\030"
-    "\002 \001(\01320.Evolvix.Internal_Rep.Protobuf.Id"
-    "entifier_Source\022H\n\022Limit_Upper_Source\030\003 "
-    "\001(\0132,.Evolvix.Internal_Rep.Protobuf.Numb"
-    "er_Source\022\033\n\013Limit_Upper\030\004 \001(\001:\0061e+300\022H"
-    "\n\022Limit_Lower_Source\030\005 \001(\0132,.Evolvix.Int"
-    "ernal_Rep.Protobuf.Number_Source\022\034\n\013Limi"
-    "t_Lower\030\006 \001(\001:\007-1e+300\022J\n\024Value_Missing_"
-    "Source\030\007 \001(\0132,.Evolvix.Internal_Rep.Prot"
-    "obuf.Number_Source\022\036\n\rValue_Missing\030\010 \001("
-    "\001:\007-1e+301\022J\n\024Value_Invalid_Source\030\t \001(\013"
-    "2,.Evolvix.Internal_Rep.Protobuf.Number_"
-    "Source\022\036\n\rValue_Invalid\030\n \001(\001:\007-1e+302\"\234"
-    "\020\n\037Field_TimeSeries_Amount_Details\0221\n\"Ti"
-    "meSeries_Is_Flux_Through_Actions\030\001 \001(\010:\005"
-    "false\022*\n\"TimeSeries_Is_PhaseDiagram_Not_"
-    "Sum\030\002 \001(\010\022c\n\rObserved_Part\030\003 \003(\0132L.Evolv"
-    "ix.Internal_Rep.Protobuf.Field_TimeSerie"
-    "s_Amount_Details.Observed_Item\022d\n\016Observ"
-    "ed_Group\030\004 \001(\0132L.Evolvix.Internal_Rep.Pr"
-    "otobuf.Field_TimeSeries_Amount_Details.O"
-    "bserved_Item\022e\n\017Observed_Action\030\005 \001(\0132L."
-    "Evolvix.Internal_Rep.Protobuf.Field_Time"
-    "Series_Amount_Details.Observed_Item\022r\n\034O"
-    "bserved_UnknownCategoryItem\030\006 \001(\0132L.Evol"
-    "vix.Internal_Rep.Protobuf.Field_TimeSeri"
-    "es_Amount_Details.Observed_Item\022F\n\020Start"
-    "Time_Source\030\007 \003(\0132,.Evolvix.Internal_Rep"
-    ".Protobuf.Number_Source\022\021\n\tStartTime\030\010 \001"
-    "(\001\022E\n\017StopTime_Source\030\t \003(\0132,.Evolvix.In"
-    "ternal_Rep.Protobuf.Number_Source\022\020\n\010Sto"
-    "pTime\030\n \001(\001\022F\n\020Unit_Time_Source\030\013 \001(\0132,."
-    "Evolvix.Internal_Rep.Protobuf.String_Sou"
-    "rce\022K\n\025StartCondition_Source\030\014 \003(\0132,.Evo"
-    "lvix.Internal_Rep.Protobuf.String_Source"
-    "\022(\n StartCondition_Equation_MuParser\030\r \001"
-    "(\t\022J\n\024StopCondition_Source\030\016 \003(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.String_Source\022\'"
-    "\n\037StopCondition_Equation_MuParser\030\017 \001(\t\022"
-    "G\n\021LowerLimit_Source\030\020 \003(\0132,.Evolvix.Int"
-    "ernal_Rep.Protobuf.Number_Source\022\032\n\nLowe"
-    "rLimit\030\021 \001(\001:\0060.1234\022G\n\021UpperLimit_Sourc"
-    "e\030\022 \003(\0132,.Evolvix.Internal_Rep.Protobuf."
-    "Number_Source\022\032\n\nUpperLimit\030\023 \001(\001:\0060.123"
-    "4\022K\n\025Unit_of_Limits_Source\030\024 \001(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.String_Source\022d"
-    "\n.ContinuouslyMonitored_ExclusionCriteri"
-    "a_Source\030\025 \003(\0132,.Evolvix.Internal_Rep.Pr"
-    "otobuf.String_Source\022A\n9ContinuouslyMoni"
-    "tored_ExclusionCriteria_Equation_MuParse"
-    "r\030\026 \001(\t\022M\n\017Accuracy_Source\030\027 \001(\01324.Evolv"
-    "ix.Internal_Rep.Protobuf.ErrorTolerance_"
-    "Source\022\031\n\016AccuracyMethod\030\030 \001(\005:\0010\022\023\n\010Acc"
-    "uracy\030\031 \001(\001:\0010\022\025\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n"
-    "\026ReportingTime_Interval\030\033 \001(\001:\0010\022(\n Reco"
-    "rd_Value_When_Crossing_Times\030\034 \003(\001\022)\n!Re"
-    "cord_Time_When_Crossing_Amounts\030\035 \003(\001\022\021\n"
-    "\tFile_Name\030\036 \001(\t\032\252\002\n\rObserved_Item\022F\n\020It"
-    "em_Name_Source\030\001 \001(\0132,.Evolvix.Internal_"
-    "Rep.Protobuf.String_Source\022<\n\007Item_ID\030\002 "
-    "\001(\0132+.Evolvix.Internal_Rep.Protobuf.Item"
-    "_ID_Core\022J\n\024Item_Category_Source\030\003 \001(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.String_So"
-    "urce\022G\n\rItem_Category\030\004 \001(\01620.Evolvix.In"
-    "ternal_Rep.Protobuf.ItemCategory_Enum\"\264\001"
-    "\n Field_Simulation_Details_SSA_SDM\022O\n\021La"
-    "zyUpdate_Source\030\001 \001(\01324.Evolvix.Internal"
-    "_Rep.Protobuf.ErrorTolerance_Source\022\?\n\010A"
-    "ccuracy\030\002 \001(\0132-.Evolvix.Internal_Rep.Pro"
-    "tobuf.ErrorTolerance\"\202\003\n\'Field_Simulatio"
-    "n_Details_DAE_IDAS_dense\022L\n\026InitialSteps"
-    "ize_Source\030\001 \001(\0132,.Evolvix.Internal_Rep."
-    "Protobuf.Number_Source\022\027\n\017InitialStepsiz"
-    "e\030\002 \001(\001\022N\n\030RelativeTolerance_Source\030\003 \001("
+    "ation_Parameter\022v\n\013Output_Rate\030\005 \003(\0132a.E"
+    "volvix.Internal_Rep.Protobuf.Field_Rate_"
+    "Equation_ExponentialWaitingTime.Rate_Equ"
+    "ation_Parameter\022T\n\036Computation_SubEquati"
+    "on_Source\030\n \003(\0132,.Evolvix.Internal_Rep.P"
+    "rotobuf.String_Source\022\"\n\032Equation_Templa"
+    "te_MuParser\030\013 \001(\t\022R\n\034Equation_Template_L"
+    "atexShort\030\014 \001(\0132,.Evolvix.Internal_Rep.P"
+    "rotobuf.String_Source\022U\n\037Equation_Templa"
+    "te_LatexSpeaking\030\r \001(\0132,.Evolvix.Interna"
+    "l_Rep.Protobuf.String_Source\032\317\004\n\027Rate_Eq"
+    "uation_Parameter\022G\n\rName_Speaking\030\001 \001(\0132"
+    "0.Evolvix.Internal_Rep.Protobuf.Identifi"
+    "er_Source\022D\n\nName_Short\030\002 \001(\01320.Evolvix."
+    "Internal_Rep.Protobuf.Identifier_Source\022"
+    "H\n\022Limit_Upper_Source\030\003 \001(\0132,.Evolvix.In"
+    "ternal_Rep.Protobuf.Number_Source\022\033\n\013Lim"
+    "it_Upper\030\004 \001(\001:\0061e+300\022H\n\022Limit_Lower_So"
+    "urce\030\005 \001(\0132,.Evolvix.Internal_Rep.Protob"
+    "uf.Number_Source\022\034\n\013Limit_Lower\030\006 \001(\001:\007-"
+    "1e+300\022J\n\024Value_Missing_Source\030\007 \001(\0132,.E"
+    "volvix.Internal_Rep.Protobuf.Number_Sour"
+    "ce\022\036\n\rValue_Missing\030\010 \001(\001:\007-1e+301\022J\n\024Va"
+    "lue_Invalid_Source\030\t \001(\0132,.Evolvix.Inter"
+    "nal_Rep.Protobuf.Number_Source\022\036\n\rValue_"
+    "Invalid\030\n \001(\001:\007-1e+302\"\234\020\n\037Field_TimeSer"
+    "ies_Amount_Details\0221\n\"TimeSeries_Is_Flux"
+    "_Through_Actions\030\001 \001(\010:\005false\022*\n\"TimeSer"
+    "ies_Is_PhaseDiagram_Not_Sum\030\002 \001(\010\022c\n\rObs"
+    "erved_Part\030\003 \003(\0132L.Evolvix.Internal_Rep."
+    "Protobuf.Field_TimeSeries_Amount_Details"
+    ".Observed_Item\022d\n\016Observed_Group\030\004 \001(\0132L"
+    ".Evolvix.Internal_Rep.Protobuf.Field_Tim"
+    "eSeries_Amount_Details.Observed_Item\022e\n\017"
+    "Observed_Action\030\005 \001(\0132L.Evolvix.Internal"
+    "_Rep.Protobuf.Field_TimeSeries_Amount_De"
+    "tails.Observed_Item\022r\n\034Observed_UnknownC"
+    "ategoryItem\030\006 \001(\0132L.Evolvix.Internal_Rep"
+    ".Protobuf.Field_TimeSeries_Amount_Detail"
+    "s.Observed_Item\022F\n\020StartTime_Source\030\007 \003("
     "\0132,.Evolvix.Internal_Rep.Protobuf.Number"
-    "_Source\022!\n\021RelativeTolerance\030\005 \001(\001:\0061e-0"
-    "10\022X\n\"DAE_Equation_MuParserString_Source"
-    "\030\010 \003(\0132,.Evolvix.Internal_Rep.Protobuf.S"
-    "tring_Source\022#\n\033DAE_Equation_MuParserStr"
-    "ing\030\t \003(\t", 12089);
+    "_Source\022\021\n\tStartTime\030\010 \001(\001\022E\n\017StopTime_S"
+    "ource\030\t \003(\0132,.Evolvix.Internal_Rep.Proto"
+    "buf.Number_Source\022\020\n\010StopTime\030\n \001(\001\022F\n\020U"
+    "nit_Time_Source\030\013 \001(\0132,.Evolvix.Internal"
+    "_Rep.Protobuf.String_Source\022K\n\025StartCond"
+    "ition_Source\030\014 \003(\0132,.Evolvix.Internal_Re"
+    "p.Protobuf.String_Source\022(\n StartConditi"
+    "on_Equation_MuParser\030\r \001(\t\022J\n\024StopCondit"
+    "ion_Source\030\016 \003(\0132,.Evolvix.Internal_Rep."
+    "Protobuf.String_Source\022\'\n\037StopCondition_"
+    "Equation_MuParser\030\017 \001(\t\022G\n\021LowerLimit_So"
+    "urce\030\020 \003(\0132,.Evolvix.Internal_Rep.Protob"
+    "uf.Number_Source\022\032\n\nLowerLimit\030\021 \001(\001:\0060."
+    "1234\022G\n\021UpperLimit_Source\030\022 \003(\0132,.Evolvi"
+    "x.Internal_Rep.Protobuf.Number_Source\022\032\n"
+    "\nUpperLimit\030\023 \001(\001:\0060.1234\022K\n\025Unit_of_Lim"
+    "its_Source\030\024 \001(\0132,.Evolvix.Internal_Rep."
+    "Protobuf.String_Source\022d\n.ContinuouslyMo"
+    "nitored_ExclusionCriteria_Source\030\025 \003(\0132,"
+    ".Evolvix.Internal_Rep.Protobuf.String_So"
+    "urce\022A\n9ContinuouslyMonitored_ExclusionC"
+    "riteria_Equation_MuParser\030\026 \001(\t\022M\n\017Accur"
+    "acy_Source\030\027 \001(\01324.Evolvix.Internal_Rep."
+    "Protobuf.ErrorTolerance_Source\022\031\n\016Accura"
+    "cyMethod\030\030 \001(\005:\0010\022\023\n\010Accuracy\030\031 \001(\001:\0010\022\025"
+    "\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n\026ReportingTime_I"
+    "nterval\030\033 \001(\001:\0010\022(\n Record_Value_When_Cr"
+    "ossing_Times\030\034 \003(\001\022)\n!Record_Time_When_C"
+    "rossing_Amounts\030\035 \003(\001\022\021\n\tFile_Name\030\036 \001(\t"
+    "\032\252\002\n\rObserved_Item\022F\n\020Item_Name_Source\030\001"
+    " \001(\0132,.Evolvix.Internal_Rep.Protobuf.Str"
+    "ing_Source\022<\n\007Item_ID\030\002 \001(\0132+.Evolvix.In"
+    "ternal_Rep.Protobuf.Item_ID_Core\022J\n\024Item"
+    "_Category_Source\030\003 \001(\0132,.Evolvix.Interna"
+    "l_Rep.Protobuf.String_Source\022G\n\rItem_Cat"
+    "egory\030\004 \001(\01620.Evolvix.Internal_Rep.Proto"
+    "buf.ItemCategory_Enum\"\264\001\n Field_Simulati"
+    "on_Details_SSA_SDM\022O\n\021LazyUpdate_Source\030"
+    "\001 \001(\01324.Evolvix.Internal_Rep.Protobuf.Er"
+    "rorTolerance_Source\022\?\n\010Accuracy\030\002 \001(\0132-."
+    "Evolvix.Internal_Rep.Protobuf.ErrorToler"
+    "ance\"\201\003\n\'Field_Simulation_Details_DAE_ID"
+    "AS_dense\022L\n\026InitialStepsize_Source\030\001 \001(\013"
+    "2,.Evolvix.Internal_Rep.Protobuf.Number_"
+    "Source\022\027\n\017InitialStepsize\030\002 \001(\001\022N\n\030Relat"
+    "iveTolerance_Source\030\003 \001(\0132,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.Number_Source\022 \n\021Relat"
+    "iveTolerance\030\005 \001(\001:\0051e-10\022X\n\"DAE_Equatio"
+    "n_MuParserString_Source\030\010 \003(\0132,.Evolvix."
+    "Internal_Rep.Protobuf.String_Source\022#\n\033D"
+    "AE_Equation_MuParserString\030\t \003(\t", 13152);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Special.proto", &protobuf_RegisterTypes);
   Model_Sections::default_instance_ = new Model_Sections();
+  MassActionAlgebra_Model::default_instance_ = new MassActionAlgebra_Model();
+  MassActionAlgebra_Compartment::default_instance_ = new MassActionAlgebra_Compartment();
+  MassActionAlgebra_Part::default_instance_ = new MassActionAlgebra_Part();
   Query_Sections::default_instance_ = new Query_Sections();
   Task_Sections::default_instance_ = new Task_Sections();
   Part_Sections::default_instance_ = new Part_Sections();
@@ -1231,6 +1348,9 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
   Field_Simulation_Details_SSA_SDM::default_instance_ = new Field_Simulation_Details_SSA_SDM();
   Field_Simulation_Details_DAE_IDAS_dense::default_instance_ = new Field_Simulation_Details_DAE_IDAS_dense();
   Model_Sections::default_instance_->InitAsDefaultInstance();
+  MassActionAlgebra_Model::default_instance_->InitAsDefaultInstance();
+  MassActionAlgebra_Compartment::default_instance_->InitAsDefaultInstance();
+  MassActionAlgebra_Part::default_instance_->InitAsDefaultInstance();
   Query_Sections::default_instance_->InitAsDefaultInstance();
   Task_Sections::default_instance_->InitAsDefaultInstance();
   Part_Sections::default_instance_->InitAsDefaultInstance();
@@ -1550,6 +1670,1316 @@ void Model_Sections::Swap(Model_Sections* other) {
   ::google::protobuf::Metadata metadata;
   metadata.descriptor = Model_Sections_descriptor_;
   metadata.reflection = Model_Sections_reflection_;
+  return metadata;
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int MassActionAlgebra_Model::kModelInfoBlockFieldNumber;
+const int MassActionAlgebra_Model::kModelErrorsFieldNumber;
+const int MassActionAlgebra_Model::kTimeCurrentSimulatedFieldNumber;
+const int MassActionAlgebra_Model::kCompartmentFieldNumber;
+#endif  // !_MSC_VER
+
+MassActionAlgebra_Model::MassActionAlgebra_Model()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+}
+
+void MassActionAlgebra_Model::InitAsDefaultInstance() {
+}
+
+MassActionAlgebra_Model::MassActionAlgebra_Model(const MassActionAlgebra_Model& from)
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  MergeFrom(from);
+}
+
+void MassActionAlgebra_Model::SharedCtor() {
+  _cached_size_ = 0;
+  model_infoblock_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  model_errors_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  time_current_simulated_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+MassActionAlgebra_Model::~MassActionAlgebra_Model() {
+  SharedDtor();
+}
+
+void MassActionAlgebra_Model::SharedDtor() {
+  if (model_infoblock_ != &::google::protobuf::internal::kEmptyString) {
+    delete model_infoblock_;
+  }
+  if (model_errors_ != &::google::protobuf::internal::kEmptyString) {
+    delete model_errors_;
+  }
+  if (this != default_instance_) {
+  }
+}
+
+void MassActionAlgebra_Model::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* MassActionAlgebra_Model::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return MassActionAlgebra_Model_descriptor_;
+}
+
+const MassActionAlgebra_Model& MassActionAlgebra_Model::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  return *default_instance_;
+}
+
+MassActionAlgebra_Model* MassActionAlgebra_Model::default_instance_ = NULL;
+
+MassActionAlgebra_Model* MassActionAlgebra_Model::New() const {
+  return new MassActionAlgebra_Model;
+}
+
+void MassActionAlgebra_Model::Clear() {
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (has_model_infoblock()) {
+      if (model_infoblock_ != &::google::protobuf::internal::kEmptyString) {
+        model_infoblock_->clear();
+      }
+    }
+    if (has_model_errors()) {
+      if (model_errors_ != &::google::protobuf::internal::kEmptyString) {
+        model_errors_->clear();
+      }
+    }
+    time_current_simulated_ = 0;
+  }
+  compartment_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+bool MassActionAlgebra_Model::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+  ::google::protobuf::uint32 tag;
+  while ((tag = input->ReadTag()) != 0) {
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string Model_InfoBlock = 1;
+      case 1: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_model_infoblock()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+            this->model_infoblock().data(), this->model_infoblock().length(),
+            ::google::protobuf::internal::WireFormat::PARSE);
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(18)) goto parse_Model_Errors;
+        break;
+      }
+
+      // optional string Model_Errors = 2;
+      case 2: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+         parse_Model_Errors:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_model_errors()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+            this->model_errors().data(), this->model_errors().length(),
+            ::google::protobuf::internal::WireFormat::PARSE);
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(25)) goto parse_Time_Current_Simulated;
+        break;
+      }
+
+      // optional double Time_Current_Simulated = 3 [default = 0];
+      case 3: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Time_Current_Simulated:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &time_current_simulated_)));
+          set_has_time_current_simulated();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(34)) goto parse_Compartment;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 4;
+      case 4: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+         parse_Compartment:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_compartment()));
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(34)) goto parse_Compartment;
+        if (input->ExpectAtEnd()) return true;
+        break;
+      }
+
+      default: {
+      handle_uninterpreted:
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          return true;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+  return true;
+#undef DO_
+}
+
+void MassActionAlgebra_Model::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // optional string Model_InfoBlock = 1;
+  if (has_model_infoblock()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->model_infoblock().data(), this->model_infoblock().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      1, this->model_infoblock(), output);
+  }
+
+  // optional string Model_Errors = 2;
+  if (has_model_errors()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->model_errors().data(), this->model_errors().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      2, this->model_errors(), output);
+  }
+
+  // optional double Time_Current_Simulated = 3 [default = 0];
+  if (has_time_current_simulated()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(3, this->time_current_simulated(), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 4;
+  for (int i = 0; i < this->compartment_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->compartment(i), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+}
+
+::google::protobuf::uint8* MassActionAlgebra_Model::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // optional string Model_InfoBlock = 1;
+  if (has_model_infoblock()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->model_infoblock().data(), this->model_infoblock().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->model_infoblock(), target);
+  }
+
+  // optional string Model_Errors = 2;
+  if (has_model_errors()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->model_errors().data(), this->model_errors().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        2, this->model_errors(), target);
+  }
+
+  // optional double Time_Current_Simulated = 3 [default = 0];
+  if (has_time_current_simulated()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->time_current_simulated(), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 4;
+  for (int i = 0; i < this->compartment_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->compartment(i), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  return target;
+}
+
+int MassActionAlgebra_Model::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string Model_InfoBlock = 1;
+    if (has_model_infoblock()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->model_infoblock());
+    }
+
+    // optional string Model_Errors = 2;
+    if (has_model_errors()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->model_errors());
+    }
+
+    // optional double Time_Current_Simulated = 3 [default = 0];
+    if (has_time_current_simulated()) {
+      total_size += 1 + 8;
+    }
+
+  }
+  // repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 4;
+  total_size += 1 * this->compartment_size();
+  for (int i = 0; i < this->compartment_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->compartment(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void MassActionAlgebra_Model::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const MassActionAlgebra_Model* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const MassActionAlgebra_Model*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}
+
+void MassActionAlgebra_Model::MergeFrom(const MassActionAlgebra_Model& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  compartment_.MergeFrom(from.compartment_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_model_infoblock()) {
+      set_model_infoblock(from.model_infoblock());
+    }
+    if (from.has_model_errors()) {
+      set_model_errors(from.model_errors());
+    }
+    if (from.has_time_current_simulated()) {
+      set_time_current_simulated(from.time_current_simulated());
+    }
+  }
+  mutable_unknown_fields()->MergeFrom(from.unknown_fields());
+}
+
+void MassActionAlgebra_Model::CopyFrom(const ::google::protobuf::Message& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void MassActionAlgebra_Model::CopyFrom(const MassActionAlgebra_Model& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool MassActionAlgebra_Model::IsInitialized() const {
+
+  return true;
+}
+
+void MassActionAlgebra_Model::Swap(MassActionAlgebra_Model* other) {
+  if (other != this) {
+    std::swap(model_infoblock_, other->model_infoblock_);
+    std::swap(model_errors_, other->model_errors_);
+    std::swap(time_current_simulated_, other->time_current_simulated_);
+    compartment_.Swap(&other->compartment_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::Metadata MassActionAlgebra_Model::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MassActionAlgebra_Model_descriptor_;
+  metadata.reflection = MassActionAlgebra_Model_reflection_;
+  return metadata;
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int MassActionAlgebra_Compartment::kDimensionFieldNumber;
+const int MassActionAlgebra_Compartment::kRelativeSizeCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kRelativeSizeBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kRelativeSizeInactiveCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kRelativeSizeInactiveBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kRelativeTemperatureCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kRelativeTemperatureBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kSpeedMeanOfAllParticlesInCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kSpeedMeanOfAllParticlesInBoundaryFieldNumber;
+#endif  // !_MSC_VER
+
+MassActionAlgebra_Compartment::MassActionAlgebra_Compartment()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+}
+
+void MassActionAlgebra_Compartment::InitAsDefaultInstance() {
+}
+
+MassActionAlgebra_Compartment::MassActionAlgebra_Compartment(const MassActionAlgebra_Compartment& from)
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  MergeFrom(from);
+}
+
+void MassActionAlgebra_Compartment::SharedCtor() {
+  _cached_size_ = 0;
+  dimension_ = 0;
+  relative_size_core_ = 1;
+  relative_size_boundary_ = 1;
+  relative_sizeinactive_core_ = 0;
+  relative_sizeinactive_boundary_ = 0;
+  relative_temperature_core_ = 1;
+  relative_temperature_boundary_ = 1;
+  speed_meanof_allparticlesin_core_ = 1;
+  speed_meanof_allparticlesin_boundary_ = 1;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+MassActionAlgebra_Compartment::~MassActionAlgebra_Compartment() {
+  SharedDtor();
+}
+
+void MassActionAlgebra_Compartment::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+void MassActionAlgebra_Compartment::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* MassActionAlgebra_Compartment::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return MassActionAlgebra_Compartment_descriptor_;
+}
+
+const MassActionAlgebra_Compartment& MassActionAlgebra_Compartment::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  return *default_instance_;
+}
+
+MassActionAlgebra_Compartment* MassActionAlgebra_Compartment::default_instance_ = NULL;
+
+MassActionAlgebra_Compartment* MassActionAlgebra_Compartment::New() const {
+  return new MassActionAlgebra_Compartment;
+}
+
+void MassActionAlgebra_Compartment::Clear() {
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    dimension_ = 0;
+    relative_size_core_ = 1;
+    relative_size_boundary_ = 1;
+    relative_sizeinactive_core_ = 0;
+    relative_sizeinactive_boundary_ = 0;
+    relative_temperature_core_ = 1;
+    relative_temperature_boundary_ = 1;
+    speed_meanof_allparticlesin_core_ = 1;
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    speed_meanof_allparticlesin_boundary_ = 1;
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+bool MassActionAlgebra_Compartment::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+  ::google::protobuf::uint32 tag;
+  while ((tag = input->ReadTag()) != 0) {
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional double Dimension = 1 [default = 0];
+      case 1: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &dimension_)));
+          set_has_dimension();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(17)) goto parse_Relative_Size_Core;
+        break;
+      }
+
+      // optional double Relative_Size_Core = 2 [default = 1];
+      case 2: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Size_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_size_core_)));
+          set_has_relative_size_core();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(25)) goto parse_Relative_Size_Boundary;
+        break;
+      }
+
+      // optional double Relative_Size_Boundary = 3 [default = 1];
+      case 3: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Size_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_size_boundary_)));
+          set_has_relative_size_boundary();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(33)) goto parse_Relative_SizeInactive_Core;
+        break;
+      }
+
+      // optional double Relative_SizeInactive_Core = 4 [default = 0];
+      case 4: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_SizeInactive_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_sizeinactive_core_)));
+          set_has_relative_sizeinactive_core();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(41)) goto parse_Relative_SizeInactive_Boundary;
+        break;
+      }
+
+      // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
+      case 5: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_SizeInactive_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_sizeinactive_boundary_)));
+          set_has_relative_sizeinactive_boundary();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(49)) goto parse_Relative_Temperature_Core;
+        break;
+      }
+
+      // optional double Relative_Temperature_Core = 6 [default = 1];
+      case 6: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Temperature_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_temperature_core_)));
+          set_has_relative_temperature_core();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(57)) goto parse_Relative_Temperature_Boundary;
+        break;
+      }
+
+      // optional double Relative_Temperature_Boundary = 7 [default = 1];
+      case 7: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Temperature_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_temperature_boundary_)));
+          set_has_relative_temperature_boundary();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(65)) goto parse_Speed_MeanOf_AllParticlesIn_Core;
+        break;
+      }
+
+      // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
+      case 8: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Speed_MeanOf_AllParticlesIn_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &speed_meanof_allparticlesin_core_)));
+          set_has_speed_meanof_allparticlesin_core();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(73)) goto parse_Speed_MeanOf_AllParticlesIn_Boundary;
+        break;
+      }
+
+      // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
+      case 9: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Speed_MeanOf_AllParticlesIn_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &speed_meanof_allparticlesin_boundary_)));
+          set_has_speed_meanof_allparticlesin_boundary();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectAtEnd()) return true;
+        break;
+      }
+
+      default: {
+      handle_uninterpreted:
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          return true;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+  return true;
+#undef DO_
+}
+
+void MassActionAlgebra_Compartment::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // optional double Dimension = 1 [default = 0];
+  if (has_dimension()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(1, this->dimension(), output);
+  }
+
+  // optional double Relative_Size_Core = 2 [default = 1];
+  if (has_relative_size_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(2, this->relative_size_core(), output);
+  }
+
+  // optional double Relative_Size_Boundary = 3 [default = 1];
+  if (has_relative_size_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(3, this->relative_size_boundary(), output);
+  }
+
+  // optional double Relative_SizeInactive_Core = 4 [default = 0];
+  if (has_relative_sizeinactive_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(4, this->relative_sizeinactive_core(), output);
+  }
+
+  // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
+  if (has_relative_sizeinactive_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relative_sizeinactive_boundary(), output);
+  }
+
+  // optional double Relative_Temperature_Core = 6 [default = 1];
+  if (has_relative_temperature_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(6, this->relative_temperature_core(), output);
+  }
+
+  // optional double Relative_Temperature_Boundary = 7 [default = 1];
+  if (has_relative_temperature_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(7, this->relative_temperature_boundary(), output);
+  }
+
+  // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
+  if (has_speed_meanof_allparticlesin_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(8, this->speed_meanof_allparticlesin_core(), output);
+  }
+
+  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
+  if (has_speed_meanof_allparticlesin_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(9, this->speed_meanof_allparticlesin_boundary(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+}
+
+::google::protobuf::uint8* MassActionAlgebra_Compartment::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // optional double Dimension = 1 [default = 0];
+  if (has_dimension()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(1, this->dimension(), target);
+  }
+
+  // optional double Relative_Size_Core = 2 [default = 1];
+  if (has_relative_size_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(2, this->relative_size_core(), target);
+  }
+
+  // optional double Relative_Size_Boundary = 3 [default = 1];
+  if (has_relative_size_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->relative_size_boundary(), target);
+  }
+
+  // optional double Relative_SizeInactive_Core = 4 [default = 0];
+  if (has_relative_sizeinactive_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(4, this->relative_sizeinactive_core(), target);
+  }
+
+  // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
+  if (has_relative_sizeinactive_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relative_sizeinactive_boundary(), target);
+  }
+
+  // optional double Relative_Temperature_Core = 6 [default = 1];
+  if (has_relative_temperature_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(6, this->relative_temperature_core(), target);
+  }
+
+  // optional double Relative_Temperature_Boundary = 7 [default = 1];
+  if (has_relative_temperature_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(7, this->relative_temperature_boundary(), target);
+  }
+
+  // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
+  if (has_speed_meanof_allparticlesin_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(8, this->speed_meanof_allparticlesin_core(), target);
+  }
+
+  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
+  if (has_speed_meanof_allparticlesin_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(9, this->speed_meanof_allparticlesin_boundary(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  return target;
+}
+
+int MassActionAlgebra_Compartment::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional double Dimension = 1 [default = 0];
+    if (has_dimension()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Size_Core = 2 [default = 1];
+    if (has_relative_size_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Size_Boundary = 3 [default = 1];
+    if (has_relative_size_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_SizeInactive_Core = 4 [default = 0];
+    if (has_relative_sizeinactive_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
+    if (has_relative_sizeinactive_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Temperature_Core = 6 [default = 1];
+    if (has_relative_temperature_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Temperature_Boundary = 7 [default = 1];
+    if (has_relative_temperature_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
+    if (has_speed_meanof_allparticlesin_core()) {
+      total_size += 1 + 8;
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
+    if (has_speed_meanof_allparticlesin_boundary()) {
+      total_size += 1 + 8;
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void MassActionAlgebra_Compartment::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const MassActionAlgebra_Compartment* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const MassActionAlgebra_Compartment*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}
+
+void MassActionAlgebra_Compartment::MergeFrom(const MassActionAlgebra_Compartment& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_dimension()) {
+      set_dimension(from.dimension());
+    }
+    if (from.has_relative_size_core()) {
+      set_relative_size_core(from.relative_size_core());
+    }
+    if (from.has_relative_size_boundary()) {
+      set_relative_size_boundary(from.relative_size_boundary());
+    }
+    if (from.has_relative_sizeinactive_core()) {
+      set_relative_sizeinactive_core(from.relative_sizeinactive_core());
+    }
+    if (from.has_relative_sizeinactive_boundary()) {
+      set_relative_sizeinactive_boundary(from.relative_sizeinactive_boundary());
+    }
+    if (from.has_relative_temperature_core()) {
+      set_relative_temperature_core(from.relative_temperature_core());
+    }
+    if (from.has_relative_temperature_boundary()) {
+      set_relative_temperature_boundary(from.relative_temperature_boundary());
+    }
+    if (from.has_speed_meanof_allparticlesin_core()) {
+      set_speed_meanof_allparticlesin_core(from.speed_meanof_allparticlesin_core());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_speed_meanof_allparticlesin_boundary()) {
+      set_speed_meanof_allparticlesin_boundary(from.speed_meanof_allparticlesin_boundary());
+    }
+  }
+  mutable_unknown_fields()->MergeFrom(from.unknown_fields());
+}
+
+void MassActionAlgebra_Compartment::CopyFrom(const ::google::protobuf::Message& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void MassActionAlgebra_Compartment::CopyFrom(const MassActionAlgebra_Compartment& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool MassActionAlgebra_Compartment::IsInitialized() const {
+
+  return true;
+}
+
+void MassActionAlgebra_Compartment::Swap(MassActionAlgebra_Compartment* other) {
+  if (other != this) {
+    std::swap(dimension_, other->dimension_);
+    std::swap(relative_size_core_, other->relative_size_core_);
+    std::swap(relative_size_boundary_, other->relative_size_boundary_);
+    std::swap(relative_sizeinactive_core_, other->relative_sizeinactive_core_);
+    std::swap(relative_sizeinactive_boundary_, other->relative_sizeinactive_boundary_);
+    std::swap(relative_temperature_core_, other->relative_temperature_core_);
+    std::swap(relative_temperature_boundary_, other->relative_temperature_boundary_);
+    std::swap(speed_meanof_allparticlesin_core_, other->speed_meanof_allparticlesin_core_);
+    std::swap(speed_meanof_allparticlesin_boundary_, other->speed_meanof_allparticlesin_boundary_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::Metadata MassActionAlgebra_Compartment::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MassActionAlgebra_Compartment_descriptor_;
+  metadata.reflection = MassActionAlgebra_Compartment_reflection_;
+  return metadata;
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int MassActionAlgebra_Part::kDimensionFieldNumber;
+const int MassActionAlgebra_Part::kRelativeSizeCoreFieldNumber;
+const int MassActionAlgebra_Part::kRelativeSizeBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kRelativeSizeInactiveCoreFieldNumber;
+const int MassActionAlgebra_Part::kRelativeSizeInactiveBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kRelativeTemperatureCoreFieldNumber;
+const int MassActionAlgebra_Part::kRelativeTemperatureBoundaryFieldNumber;
+#endif  // !_MSC_VER
+
+MassActionAlgebra_Part::MassActionAlgebra_Part()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+}
+
+void MassActionAlgebra_Part::InitAsDefaultInstance() {
+}
+
+MassActionAlgebra_Part::MassActionAlgebra_Part(const MassActionAlgebra_Part& from)
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  MergeFrom(from);
+}
+
+void MassActionAlgebra_Part::SharedCtor() {
+  _cached_size_ = 0;
+  dimension_ = 0;
+  relative_size_core_ = 1;
+  relative_size_boundary_ = 1;
+  relative_size_inactive_core_ = 0;
+  relative_size_inactive_boundary_ = 0;
+  relative_temperature_core_ = 1;
+  relative_temperature_boundary_ = 1;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+MassActionAlgebra_Part::~MassActionAlgebra_Part() {
+  SharedDtor();
+}
+
+void MassActionAlgebra_Part::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+void MassActionAlgebra_Part::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* MassActionAlgebra_Part::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return MassActionAlgebra_Part_descriptor_;
+}
+
+const MassActionAlgebra_Part& MassActionAlgebra_Part::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  return *default_instance_;
+}
+
+MassActionAlgebra_Part* MassActionAlgebra_Part::default_instance_ = NULL;
+
+MassActionAlgebra_Part* MassActionAlgebra_Part::New() const {
+  return new MassActionAlgebra_Part;
+}
+
+void MassActionAlgebra_Part::Clear() {
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    dimension_ = 0;
+    relative_size_core_ = 1;
+    relative_size_boundary_ = 1;
+    relative_size_inactive_core_ = 0;
+    relative_size_inactive_boundary_ = 0;
+    relative_temperature_core_ = 1;
+    relative_temperature_boundary_ = 1;
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+bool MassActionAlgebra_Part::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+  ::google::protobuf::uint32 tag;
+  while ((tag = input->ReadTag()) != 0) {
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional double Dimension = 1 [default = 0];
+      case 1: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &dimension_)));
+          set_has_dimension();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(17)) goto parse_Relative_Size_Core;
+        break;
+      }
+
+      // optional double Relative_Size_Core = 2 [default = 1];
+      case 2: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Size_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_size_core_)));
+          set_has_relative_size_core();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(25)) goto parse_Relative_Size_Boundary;
+        break;
+      }
+
+      // optional double Relative_Size_Boundary = 3 [default = 1];
+      case 3: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Size_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_size_boundary_)));
+          set_has_relative_size_boundary();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(33)) goto parse_Relative_Size_Inactive_Core;
+        break;
+      }
+
+      // optional double Relative_Size_Inactive_Core = 4 [default = 0];
+      case 4: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Size_Inactive_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_size_inactive_core_)));
+          set_has_relative_size_inactive_core();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(41)) goto parse_Relative_Size_Inactive_Boundary;
+        break;
+      }
+
+      // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
+      case 5: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Size_Inactive_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_size_inactive_boundary_)));
+          set_has_relative_size_inactive_boundary();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(49)) goto parse_Relative_Temperature_Core;
+        break;
+      }
+
+      // optional double Relative_Temperature_Core = 6 [default = 1];
+      case 6: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Temperature_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_temperature_core_)));
+          set_has_relative_temperature_core();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(57)) goto parse_Relative_Temperature_Boundary;
+        break;
+      }
+
+      // optional double Relative_Temperature_Boundary = 7 [default = 1];
+      case 7: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Relative_Temperature_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &relative_temperature_boundary_)));
+          set_has_relative_temperature_boundary();
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectAtEnd()) return true;
+        break;
+      }
+
+      default: {
+      handle_uninterpreted:
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          return true;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+  return true;
+#undef DO_
+}
+
+void MassActionAlgebra_Part::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // optional double Dimension = 1 [default = 0];
+  if (has_dimension()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(1, this->dimension(), output);
+  }
+
+  // optional double Relative_Size_Core = 2 [default = 1];
+  if (has_relative_size_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(2, this->relative_size_core(), output);
+  }
+
+  // optional double Relative_Size_Boundary = 3 [default = 1];
+  if (has_relative_size_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(3, this->relative_size_boundary(), output);
+  }
+
+  // optional double Relative_Size_Inactive_Core = 4 [default = 0];
+  if (has_relative_size_inactive_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(4, this->relative_size_inactive_core(), output);
+  }
+
+  // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
+  if (has_relative_size_inactive_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relative_size_inactive_boundary(), output);
+  }
+
+  // optional double Relative_Temperature_Core = 6 [default = 1];
+  if (has_relative_temperature_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(6, this->relative_temperature_core(), output);
+  }
+
+  // optional double Relative_Temperature_Boundary = 7 [default = 1];
+  if (has_relative_temperature_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(7, this->relative_temperature_boundary(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+}
+
+::google::protobuf::uint8* MassActionAlgebra_Part::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // optional double Dimension = 1 [default = 0];
+  if (has_dimension()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(1, this->dimension(), target);
+  }
+
+  // optional double Relative_Size_Core = 2 [default = 1];
+  if (has_relative_size_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(2, this->relative_size_core(), target);
+  }
+
+  // optional double Relative_Size_Boundary = 3 [default = 1];
+  if (has_relative_size_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->relative_size_boundary(), target);
+  }
+
+  // optional double Relative_Size_Inactive_Core = 4 [default = 0];
+  if (has_relative_size_inactive_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(4, this->relative_size_inactive_core(), target);
+  }
+
+  // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
+  if (has_relative_size_inactive_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relative_size_inactive_boundary(), target);
+  }
+
+  // optional double Relative_Temperature_Core = 6 [default = 1];
+  if (has_relative_temperature_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(6, this->relative_temperature_core(), target);
+  }
+
+  // optional double Relative_Temperature_Boundary = 7 [default = 1];
+  if (has_relative_temperature_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(7, this->relative_temperature_boundary(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  return target;
+}
+
+int MassActionAlgebra_Part::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional double Dimension = 1 [default = 0];
+    if (has_dimension()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Size_Core = 2 [default = 1];
+    if (has_relative_size_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Size_Boundary = 3 [default = 1];
+    if (has_relative_size_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Size_Inactive_Core = 4 [default = 0];
+    if (has_relative_size_inactive_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
+    if (has_relative_size_inactive_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Temperature_Core = 6 [default = 1];
+    if (has_relative_temperature_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Relative_Temperature_Boundary = 7 [default = 1];
+    if (has_relative_temperature_boundary()) {
+      total_size += 1 + 8;
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void MassActionAlgebra_Part::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const MassActionAlgebra_Part* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const MassActionAlgebra_Part*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}
+
+void MassActionAlgebra_Part::MergeFrom(const MassActionAlgebra_Part& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_dimension()) {
+      set_dimension(from.dimension());
+    }
+    if (from.has_relative_size_core()) {
+      set_relative_size_core(from.relative_size_core());
+    }
+    if (from.has_relative_size_boundary()) {
+      set_relative_size_boundary(from.relative_size_boundary());
+    }
+    if (from.has_relative_size_inactive_core()) {
+      set_relative_size_inactive_core(from.relative_size_inactive_core());
+    }
+    if (from.has_relative_size_inactive_boundary()) {
+      set_relative_size_inactive_boundary(from.relative_size_inactive_boundary());
+    }
+    if (from.has_relative_temperature_core()) {
+      set_relative_temperature_core(from.relative_temperature_core());
+    }
+    if (from.has_relative_temperature_boundary()) {
+      set_relative_temperature_boundary(from.relative_temperature_boundary());
+    }
+  }
+  mutable_unknown_fields()->MergeFrom(from.unknown_fields());
+}
+
+void MassActionAlgebra_Part::CopyFrom(const ::google::protobuf::Message& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void MassActionAlgebra_Part::CopyFrom(const MassActionAlgebra_Part& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool MassActionAlgebra_Part::IsInitialized() const {
+
+  return true;
+}
+
+void MassActionAlgebra_Part::Swap(MassActionAlgebra_Part* other) {
+  if (other != this) {
+    std::swap(dimension_, other->dimension_);
+    std::swap(relative_size_core_, other->relative_size_core_);
+    std::swap(relative_size_boundary_, other->relative_size_boundary_);
+    std::swap(relative_size_inactive_core_, other->relative_size_inactive_core_);
+    std::swap(relative_size_inactive_boundary_, other->relative_size_inactive_boundary_);
+    std::swap(relative_temperature_core_, other->relative_temperature_core_);
+    std::swap(relative_temperature_boundary_, other->relative_temperature_boundary_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::Metadata MassActionAlgebra_Part::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MassActionAlgebra_Part_descriptor_;
+  metadata.reflection = MassActionAlgebra_Part_reflection_;
   return metadata;
 }
 
@@ -5739,6 +7169,11 @@ const int Simulation_Does_Section_Fields::kTimeStartFieldNumber;
 const int Simulation_Does_Section_Fields::kTimeStopSourceFieldNumber;
 const int Simulation_Does_Section_Fields::kTimeStopFieldNumber;
 const int Simulation_Does_Section_Fields::kNumberOfRunsFieldNumber;
+const int Simulation_Does_Section_Fields::kMethodOfSimulationFieldNumber;
+const int Simulation_Does_Section_Fields::kSimulationTypeStochasticDeterministicFieldNumber;
+const int Simulation_Does_Section_Fields::kSimulationTypePreciseApproximationFieldNumber;
+const int Simulation_Does_Section_Fields::kComputingTimeMaxmumExpressionInSecFieldNumber;
+const int Simulation_Does_Section_Fields::kComputingTimeMaxmumInSecFieldNumber;
 #endif  // !_MSC_VER
 
 Simulation_Does_Section_Fields::Simulation_Does_Section_Fields()
@@ -5767,6 +7202,11 @@ void Simulation_Does_Section_Fields::SharedCtor() {
   time_stop_source_ = NULL;
   time_stop_ = 0;
   number_of_runs_ = GOOGLE_LONGLONG(0);
+  method_of_simulation_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  simulation_type_stochastic_deterministic_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  simulation_type_precise_approximation_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  computing_time_maxmum_expression_in_sec_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  computing_time_maxmum_in_sec_ = 0;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -5775,6 +7215,18 @@ Simulation_Does_Section_Fields::~Simulation_Does_Section_Fields() {
 }
 
 void Simulation_Does_Section_Fields::SharedDtor() {
+  if (method_of_simulation_ != &::google::protobuf::internal::kEmptyString) {
+    delete method_of_simulation_;
+  }
+  if (simulation_type_stochastic_deterministic_ != &::google::protobuf::internal::kEmptyString) {
+    delete simulation_type_stochastic_deterministic_;
+  }
+  if (simulation_type_precise_approximation_ != &::google::protobuf::internal::kEmptyString) {
+    delete simulation_type_precise_approximation_;
+  }
+  if (computing_time_maxmum_expression_in_sec_ != &::google::protobuf::internal::kEmptyString) {
+    delete computing_time_maxmum_expression_in_sec_;
+  }
   if (this != default_instance_) {
     delete time_duration_maxmum_source_;
     delete time_start_source_;
@@ -5818,6 +7270,29 @@ void Simulation_Does_Section_Fields::Clear() {
     }
     time_stop_ = 0;
     number_of_runs_ = GOOGLE_LONGLONG(0);
+    if (has_method_of_simulation()) {
+      if (method_of_simulation_ != &::google::protobuf::internal::kEmptyString) {
+        method_of_simulation_->clear();
+      }
+    }
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (has_simulation_type_stochastic_deterministic()) {
+      if (simulation_type_stochastic_deterministic_ != &::google::protobuf::internal::kEmptyString) {
+        simulation_type_stochastic_deterministic_->clear();
+      }
+    }
+    if (has_simulation_type_precise_approximation()) {
+      if (simulation_type_precise_approximation_ != &::google::protobuf::internal::kEmptyString) {
+        simulation_type_precise_approximation_->clear();
+      }
+    }
+    if (has_computing_time_maxmum_expression_in_sec()) {
+      if (computing_time_maxmum_expression_in_sec_ != &::google::protobuf::internal::kEmptyString) {
+        computing_time_maxmum_expression_in_sec_->clear();
+      }
+    }
+    computing_time_maxmum_in_sec_ = 0;
   }
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
@@ -5930,6 +7405,90 @@ bool Simulation_Does_Section_Fields::MergePartialFromCodedStream(
         } else {
           goto handle_uninterpreted;
         }
+        if (input->ExpectTag(66)) goto parse_Method_of_Simulation;
+        break;
+      }
+
+      // optional string Method_of_Simulation = 8;
+      case 8: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+         parse_Method_of_Simulation:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_method_of_simulation()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+            this->method_of_simulation().data(), this->method_of_simulation().length(),
+            ::google::protobuf::internal::WireFormat::PARSE);
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(74)) goto parse_Simulation_Type_Stochastic_Deterministic;
+        break;
+      }
+
+      // optional string Simulation_Type_Stochastic_Deterministic = 9;
+      case 9: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+         parse_Simulation_Type_Stochastic_Deterministic:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_simulation_type_stochastic_deterministic()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+            this->simulation_type_stochastic_deterministic().data(), this->simulation_type_stochastic_deterministic().length(),
+            ::google::protobuf::internal::WireFormat::PARSE);
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(82)) goto parse_Simulation_Type_Precise_Approximation;
+        break;
+      }
+
+      // optional string Simulation_Type_Precise_Approximation = 10;
+      case 10: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+         parse_Simulation_Type_Precise_Approximation:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_simulation_type_precise_approximation()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+            this->simulation_type_precise_approximation().data(), this->simulation_type_precise_approximation().length(),
+            ::google::protobuf::internal::WireFormat::PARSE);
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(90)) goto parse_Computing_Time_Maxmum_Expression_in_Sec;
+        break;
+      }
+
+      // optional string Computing_Time_Maxmum_Expression_in_Sec = 11;
+      case 11: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+         parse_Computing_Time_Maxmum_Expression_in_Sec:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_computing_time_maxmum_expression_in_sec()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+            this->computing_time_maxmum_expression_in_sec().data(), this->computing_time_maxmum_expression_in_sec().length(),
+            ::google::protobuf::internal::WireFormat::PARSE);
+        } else {
+          goto handle_uninterpreted;
+        }
+        if (input->ExpectTag(97)) goto parse_Computing_Time_Maxmum_in_Sec;
+        break;
+      }
+
+      // optional double Computing_Time_Maxmum_in_Sec = 12;
+      case 12: {
+        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+         parse_Computing_Time_Maxmum_in_Sec:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &computing_time_maxmum_in_sec_)));
+          set_has_computing_time_maxmum_in_sec();
+        } else {
+          goto handle_uninterpreted;
+        }
         if (input->ExpectAtEnd()) return true;
         break;
       }
@@ -5990,6 +7549,47 @@ void Simulation_Does_Section_Fields::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormatLite::WriteInt64(7, this->number_of_runs(), output);
   }
 
+  // optional string Method_of_Simulation = 8;
+  if (has_method_of_simulation()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->method_of_simulation().data(), this->method_of_simulation().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      8, this->method_of_simulation(), output);
+  }
+
+  // optional string Simulation_Type_Stochastic_Deterministic = 9;
+  if (has_simulation_type_stochastic_deterministic()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->simulation_type_stochastic_deterministic().data(), this->simulation_type_stochastic_deterministic().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      9, this->simulation_type_stochastic_deterministic(), output);
+  }
+
+  // optional string Simulation_Type_Precise_Approximation = 10;
+  if (has_simulation_type_precise_approximation()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->simulation_type_precise_approximation().data(), this->simulation_type_precise_approximation().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      10, this->simulation_type_precise_approximation(), output);
+  }
+
+  // optional string Computing_Time_Maxmum_Expression_in_Sec = 11;
+  if (has_computing_time_maxmum_expression_in_sec()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->computing_time_maxmum_expression_in_sec().data(), this->computing_time_maxmum_expression_in_sec().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      11, this->computing_time_maxmum_expression_in_sec(), output);
+  }
+
+  // optional double Computing_Time_Maxmum_in_Sec = 12;
+  if (has_computing_time_maxmum_in_sec()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(12, this->computing_time_maxmum_in_sec(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -6037,6 +7637,51 @@ void Simulation_Does_Section_Fields::SerializeWithCachedSizes(
   // optional int64 Number_Of_Runs = 7;
   if (has_number_of_runs()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(7, this->number_of_runs(), target);
+  }
+
+  // optional string Method_of_Simulation = 8;
+  if (has_method_of_simulation()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->method_of_simulation().data(), this->method_of_simulation().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        8, this->method_of_simulation(), target);
+  }
+
+  // optional string Simulation_Type_Stochastic_Deterministic = 9;
+  if (has_simulation_type_stochastic_deterministic()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->simulation_type_stochastic_deterministic().data(), this->simulation_type_stochastic_deterministic().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        9, this->simulation_type_stochastic_deterministic(), target);
+  }
+
+  // optional string Simulation_Type_Precise_Approximation = 10;
+  if (has_simulation_type_precise_approximation()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->simulation_type_precise_approximation().data(), this->simulation_type_precise_approximation().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        10, this->simulation_type_precise_approximation(), target);
+  }
+
+  // optional string Computing_Time_Maxmum_Expression_in_Sec = 11;
+  if (has_computing_time_maxmum_expression_in_sec()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->computing_time_maxmum_expression_in_sec().data(), this->computing_time_maxmum_expression_in_sec().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        11, this->computing_time_maxmum_expression_in_sec(), target);
+  }
+
+  // optional double Computing_Time_Maxmum_in_Sec = 12;
+  if (has_computing_time_maxmum_in_sec()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(12, this->computing_time_maxmum_in_sec(), target);
   }
 
   if (!unknown_fields().empty()) {
@@ -6093,6 +7738,41 @@ int Simulation_Does_Section_Fields::ByteSize() const {
           this->number_of_runs());
     }
 
+    // optional string Method_of_Simulation = 8;
+    if (has_method_of_simulation()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->method_of_simulation());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional string Simulation_Type_Stochastic_Deterministic = 9;
+    if (has_simulation_type_stochastic_deterministic()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->simulation_type_stochastic_deterministic());
+    }
+
+    // optional string Simulation_Type_Precise_Approximation = 10;
+    if (has_simulation_type_precise_approximation()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->simulation_type_precise_approximation());
+    }
+
+    // optional string Computing_Time_Maxmum_Expression_in_Sec = 11;
+    if (has_computing_time_maxmum_expression_in_sec()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->computing_time_maxmum_expression_in_sec());
+    }
+
+    // optional double Computing_Time_Maxmum_in_Sec = 12;
+    if (has_computing_time_maxmum_in_sec()) {
+      total_size += 1 + 8;
+    }
+
   }
   if (!unknown_fields().empty()) {
     total_size +=
@@ -6141,6 +7821,23 @@ void Simulation_Does_Section_Fields::MergeFrom(const Simulation_Does_Section_Fie
     if (from.has_number_of_runs()) {
       set_number_of_runs(from.number_of_runs());
     }
+    if (from.has_method_of_simulation()) {
+      set_method_of_simulation(from.method_of_simulation());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_simulation_type_stochastic_deterministic()) {
+      set_simulation_type_stochastic_deterministic(from.simulation_type_stochastic_deterministic());
+    }
+    if (from.has_simulation_type_precise_approximation()) {
+      set_simulation_type_precise_approximation(from.simulation_type_precise_approximation());
+    }
+    if (from.has_computing_time_maxmum_expression_in_sec()) {
+      set_computing_time_maxmum_expression_in_sec(from.computing_time_maxmum_expression_in_sec());
+    }
+    if (from.has_computing_time_maxmum_in_sec()) {
+      set_computing_time_maxmum_in_sec(from.computing_time_maxmum_in_sec());
+    }
   }
   mutable_unknown_fields()->MergeFrom(from.unknown_fields());
 }
@@ -6171,6 +7868,11 @@ void Simulation_Does_Section_Fields::Swap(Simulation_Does_Section_Fields* other)
     std::swap(time_stop_source_, other->time_stop_source_);
     std::swap(time_stop_, other->time_stop_);
     std::swap(number_of_runs_, other->number_of_runs_);
+    std::swap(method_of_simulation_, other->method_of_simulation_);
+    std::swap(simulation_type_stochastic_deterministic_, other->simulation_type_stochastic_deterministic_);
+    std::swap(simulation_type_precise_approximation_, other->simulation_type_precise_approximation_);
+    std::swap(computing_time_maxmum_expression_in_sec_, other->computing_time_maxmum_expression_in_sec_);
+    std::swap(computing_time_maxmum_in_sec_, other->computing_time_maxmum_in_sec_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
     _unknown_fields_.Swap(&other->_unknown_fields_);
     std::swap(_cached_size_, other->_cached_size_);
@@ -13636,7 +15338,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SharedCtor() {
   initialstepsize_source_ = NULL;
   initialstepsize_ = 0;
   relativetolerance_source_ = NULL;
-  relativetolerance_ = 1e-010;
+  relativetolerance_ = 1e-10;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -13681,7 +15383,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::Clear() {
     if (has_relativetolerance_source()) {
       if (relativetolerance_source_ != NULL) relativetolerance_source_->::Evolvix::Internal_Rep::Protobuf::Number_Source::Clear();
     }
-    relativetolerance_ = 1e-010;
+    relativetolerance_ = 1e-10;
   }
   dae_equation_muparserstring_source_.Clear();
   dae_equation_muparserstring_.Clear();
@@ -13738,7 +15440,7 @@ bool Field_Simulation_Details_DAE_IDAS_dense::MergePartialFromCodedStream(
         break;
       }
 
-      // optional double RelativeTolerance = 5 [default = 1e-010];
+      // optional double RelativeTolerance = 5 [default = 1e-10];
       case 5: {
         if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
@@ -13823,7 +15525,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
       3, this->relativetolerance_source(), output);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relativetolerance(), output);
   }
@@ -13870,7 +15572,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
         3, this->relativetolerance_source(), target);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relativetolerance(), target);
   }
@@ -13921,7 +15623,7 @@ int Field_Simulation_Details_DAE_IDAS_dense::ByteSize() const {
           this->relativetolerance_source());
     }
 
-    // optional double RelativeTolerance = 5 [default = 1e-010];
+    // optional double RelativeTolerance = 5 [default = 1e-10];
     if (has_relativetolerance()) {
       total_size += 1 + 8;
     }

@@ -177,7 +177,7 @@ struct DAE_Fixture {
         Field_Simulation_Details_DAE_IDAS_dense *DAE_IDAS_ProtoBuf = new Field_Simulation_Details_DAE_IDAS_dense;
         Item_ID_Core *Item_ProtoBuf = new Item_ID_Core;
         
-        SimCat_ProtoBuf =  Quest_ProtoBuf.add_simulation();
+        SimCat_ProtoBuf =  Quest_ProtoBuf.add_simulation(); // Use the new Call 2014: create a new EIR_2014::SimulationTask (QuestRun_ptr) ...
         
         Item_ProtoBuf->set_current_id(Quest_ProtoBuf.simulation_size()-1);
         Quest_ProtoBuf.mutable_simulation(Quest_ProtoBuf.simulation_size()-1)
