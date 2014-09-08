@@ -1,5 +1,5 @@
 ****************************************************************************************** 
-Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action
+Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass action
 ****************************************************************************************** 
 
 by Jacob GoldFinger 
@@ -19,7 +19,7 @@ Evolvix Quest allows us to obtain information about the model of a biological sy
 by simulating it with the goal to answer a question.
 
 A mathematical model describes a system in a particular mathematical
-form that builds on well defined assumptions and facilitates the computation of
+form that builds on well-defined assumptions and facilitates the computation of
 various properties of interest. There are various mathematical forms
 that are frequently used for building models of biological (and other) systems.
 Some of them are easier to compose than others. 
@@ -29,8 +29,10 @@ Once described in Evolvix, a particular model can be converted automatically int
 various mathematical forms that facilitate particular 
 specific analyses or simulation techniques.
 
+.. For Laurence: Does this mean that if I were to write a clock model in E, I could somehow get the corresponding ODEs for that model?
+
 It is important when building and analyzing mathematical models
-to keep the question in mind that motivated the construction of the model, 
+to keep in mind the question that motivated the construction of the model, 
 otherwise we risk creating a model that answers a question that nobody asked. 
 Our question is what we seek to know about a system and if we build a good model,
 this question will profoundly affect what we include into our model and what we abstract away 
@@ -86,7 +88,7 @@ documenting our **Question**:
 Here we have declared that our Quest is devoted to answering the question specified.
 A one-line-summary of the Question is provided first (in single-double quotes) and
 additional details are provided later (in triple-double quotes). Later we will 
-learn that this structure here is called an "InfoBlock" and that it 
+learn that this structure is called an "InfoBlock" and that it 
 can carry a great amount of details.
 
 Now that we have begun our Quest by defining our Question, we are ready to
@@ -114,6 +116,8 @@ In Evolvix we can do this with the "**Initial Amount**" phrase. It specifies
 
    - a Part identifier and
    - an Amount, which is assigned to the Part at the start of a simulation.
+   
+.. For Laurence: Maybe it would be good to explain the definition of an identifier here   
 
 Formally:
 
@@ -195,7 +199,7 @@ need to model vegetation either.
 
 These assumptions lead us to create four Actions for our Quest which
 implements what is known as the "Lotka-Volterra model of predator-prey dynamics" 
-(see the more info on this model at the end of this lesson).
+(see "Supplementary Info" at the end of this lesson).
 
 
 In qualitative terms, these Actions are:
@@ -206,7 +210,7 @@ In qualitative terms, these Actions are:
 4.  The Lynx population decreases due to some Lynx dying of starvation
 
 Let's convert these qualitative descriptions into valid Evolvix Actions by
-using the Action blue-print presented above. Details on how we obtained the
+using the Action blueprint presented above. Details on how we obtained the
 the following rates are discussed at the end of this lesson.
 
 **Action 1**: The Hares population increases due to the Hares breeding

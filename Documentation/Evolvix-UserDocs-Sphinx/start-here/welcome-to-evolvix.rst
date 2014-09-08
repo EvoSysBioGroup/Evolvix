@@ -7,8 +7,8 @@ Hello and welcome to Evolvix
 Quick-start for the impatient
 ------------------------------------------------------------------------------------------
 
-A quick quide on basic use of Evolvix is in section 
-`How to get started with Evolvix <how-to-get-started-with-evolvix.html>`_.
+A quick guide on basic use of Evolvix is in the section titled 
+"`How to get started with Evolvix <how-to-get-started-with-evolvix.html>`_."
 
 In a new Evolvix installation the file:: 
     
@@ -41,6 +41,8 @@ Our goal:
 And that's right in the middle an Evolvix session where you 
 forgot the syntax of some feature you know exists.
 
+.. For Laurence: What does the previous sentence mean?
+
 Evolvix is being designed to **maximize ease of reading**, 
 as code is read more often than written. 
 That comes with a trade-off: it is a bit harder to write such code, 
@@ -72,7 +74,7 @@ additional information may have become available on http://evolvix.org
 
   * more example models
   * hot updates on quirks or known bugs of this release, while it is maintained
-  * new general tricks on how one can use Evolvix in general
+  * new general tricks on how one can use Evolvix
   * new releases of Evolvix
 
 

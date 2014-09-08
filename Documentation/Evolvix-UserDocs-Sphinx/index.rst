@@ -14,12 +14,14 @@ implement, but that shouldn't overshadow your input. To make Evolvix usable,
 we need *your* input as well.
 
 
-`Quick-start instructions for the impatient are here 
+`Quick-start instructions for the impatient are here .. not a link in pdf form
 <start-here/welcome-to-evolvix.html#quick-start-for-the-impatient>`_.
 
 If you have feedback or suggestions for improvement, please contact us here:
 
     http://evolvix.org/contact/ 
+
+.. For Laurence: link doesn't work in pdf format
 
 | We'd like to hear about what you need to work productively in Evolvix.
 | We'd like to hear especially about what problems you have with Evolvix.

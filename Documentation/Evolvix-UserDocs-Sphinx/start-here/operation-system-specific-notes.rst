@@ -8,7 +8,7 @@ If porting Evolvix to an operating system that is not listed here would be
 hugely helpful to you and others, please let us know. 
 We will then see what we might be able to do. 
 
-We are currently focussing more on future developments and technologies to 
+We are currently focusing more on future developments and technologies to 
 help us set up the best system we can develop.
 This means we have less resources for porting our system to older platforms. 
 While we try to develop as platform independent as we can,

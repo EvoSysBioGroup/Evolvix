@@ -62,7 +62,7 @@ Help document why we do what we do.
 
 Model quality stands and falls to a very large degree with the 
 question that is being asked.
-Thus Evolvix provides a prominent place where to document the 
+Thus Evolvix provides a prominent place to document the 
 
     Question or
     Purpose or
@@ -333,6 +333,9 @@ optional *Stoichiometry*
     Any number >0, negative rates make no sense. 
     
     It can currently only accept a floating point number and not a parameter name. 
+    
+.. For Laurence: What is a floating point number?    
+    
     While we work to changes this, here is a trick to effectively have 
     parameters in Evolvix 0.2.0:
     
@@ -506,6 +509,8 @@ This "sentence" as most in Evolvix 0.2.0 is case-sensitive and due to parser res
 The times for  “Report values when crossing times” must be after or when the 
 simulation starts and before it stops. Note that these time values 
 can be greater than STOPVAL.
+
+.. For Laurence: What is STOPVAL?
 
 If the user specifies a query, then she must specify what Parts she wants to observe in 
 ListOf_CommaSeparated_PartNames. 
