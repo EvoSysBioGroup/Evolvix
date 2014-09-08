@@ -58,7 +58,7 @@ namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace Evolvix {
     class Coordinator {
     public:
-        Coordinator();
+        Coordinator(BFS::path);
         
 		~Coordinator();
         
@@ -69,6 +69,7 @@ namespace Evolvix {
         
     private:
         void Write_EPB_To_File(EPB::Quest*, BFS::path);
+        BFS::path Application_File_Path;
     };
 }
 #endif	/* COORDINATOR_H */

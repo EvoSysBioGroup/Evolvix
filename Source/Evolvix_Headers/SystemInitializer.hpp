@@ -45,6 +45,10 @@
 #include "Evolvix_Headers/SystemInitializer/SI_Exception.hpp"
 
 #include <boost/program_options.hpp>
+#include <boost/filesystem.hpp>
+
+namespace BFS = ::boost::filesystem;
+
 
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -73,6 +77,7 @@ private:
         void Define_Basic_Opts(int argc, char* argv[]);     ///<  @brief     Describe the command line options
         bool Help_Opt_Used() const;                         ///<  @brief     Determines if the help command was passed on the command line
         void Load_Configuration_Files();                    ///<  @brief     Pull in configuration settings from config files.
+        BFS::path Application_File_Path;
     };
 }
 #endif	/* EVOLVIX_SYSTEMINITIALIZER_H */

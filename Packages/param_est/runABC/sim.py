@@ -1,24 +1,32 @@
 #!/usr/bin/env python
 
 from __future__ import print_function
-import argparse
 import pprint
+import math
 import os
 import glob
-import numpy as np
+import argparse
 
-SRC_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_NAME = None
+BIN_DIR = os.path.dirname(os.path.abspath(__file__))
+QST_DIR = None
+
+QUEST_NAME = None
 
 def main():
     args = parseArgs()
-    global MODEL_NAME
-    MODEL_NAME = args.model
+    global QUEST_NAME
+    QUEST_NAME = args.quest
+    QST_DIR = '{0}/Quests/{1}'.format(os.path.abspath(BIN_DIR + '/..'), QUEST_NAME)
 
     paramsArg = getParamsArg()
-    os.system(SRC_DIR + '/Worker_SSA_SDM {0}Quest.epb {1} >> /dev/null'.format(MODEL_NAME, paramsArg))
+    if os.path.isfile('Worker_SSA_SDM'):
+        workerPath = './Worker_SSA_SDM'
+    else:
+        workerPath = BIN_DIR + '/Worker_SSA_SDM'
+ 
+    os.system('{0} {1}Quest.epb {2} >> /dev/null'.format(workerPath, QUEST_NAME, paramsArg))
 
-    obsData = getData([MODEL_NAME + 'Data.txt'])
+    obsData = getData([QUEST_NAME + 'Data.txt'])
     simData = getData(glob.glob('TS*.txt'))
     dist = getDist(obsData, simData)
     with open('summary_stats_temp.txt', 'w') as f:
@@ -26,11 +34,11 @@ def main():
 
 def parseArgs():
     parser = argparse.ArgumentParser(description='Run a simulation.')
-    parser.add_argument('model', type=str, help='Name of the model.') 
+    parser.add_argument('quest', type=str, help='Name of the Quest.')
     return parser.parse_args()
 
 def getParamsArg():
-    paramsFile = open(MODEL_NAME + '-temp.par', 'r')
+    paramsFile = open(QUEST_NAME + '-temp.par', 'r')
     params = []
     for line in paramsFile:
         fields = [x.strip() for x in  line.split(':')]
@@ -53,7 +61,7 @@ def getData(filePaths):
 
 def mergeData(data, newData):
     if 'Time' in data:
-        if(data['Time'] != newData['Time']):
+        if data['Time'] != newData['Time']:
             raise Exception('Times do not match while merging data.')   
     else:
         data['Time'] = newData['Time']
@@ -66,16 +74,24 @@ def mergeData(data, newData):
 
 def getDist(a, b):
     distances = {}
-    if(a.keys() != b.keys()):
+    if a.keys() != b.keys():
         raise Exception('Keys must be equal when calculating the distance.')
-    if(a['Time'] != b['Time']):
+    if a['Time'] != b['Time']:
         raise Exception('Times must be equal when calculating the distance.')
     for key in a:
         if key == 'Time': continue
-        distances[key] = np.linalg.norm(np.array(a[key]) - np.array(b[key]))
+        distances[key] = calculateL2Dist(a[key], b[key])
     dist = 0
     for key in distances:
         dist  += distances[key]
     return dist
+
+def calculateL2Dist(x, y):
+    if len(x) != len(y):
+        raise Exception("L2 norm requires vectors of the same length")
+    dist = 0
+    for i in range(0, len(x)):
+        dist += math.pow(x[i] - y[i], 2)
+    return math.sqrt(dist)
     
 main()

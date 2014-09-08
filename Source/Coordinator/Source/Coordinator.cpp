@@ -87,9 +87,10 @@
 
 namespace E   = Evolvix;
 
-E::Coordinator::Coordinator() {
-
-}
+E::Coordinator::Coordinator(BFS::path application_file_path)
+:
+Application_File_Path(application_file_path)
+{}
 
 E::Coordinator::~Coordinator() {
     
@@ -175,7 +176,6 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
         output.close();
     }
     
-    BFS::path Application_File_Path( BFS::initial_path<BFS::path>() );
     
      ////
      //   Set up run command and execute simulator

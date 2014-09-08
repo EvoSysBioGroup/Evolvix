@@ -43,11 +43,8 @@
 #include "Evolvix_Headers/CommandLineUI/CLUI_Exception.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
-#include <boost/filesystem.hpp>
-
 
 namespace E = ::Evolvix;
-namespace BFS = ::boost::filesystem;
 namespace BPO = ::boost::program_options;
 
 E::CommandLineUI::CommandLineUI()
@@ -57,11 +54,13 @@ E::CommandLineUI::~CommandLineUI(){}
 
 E::CommandLineUI::CommandLineUI(BPO::options_description opt_desc_in,
                                 BPO::positional_options_description pos_opt_desc_in,
-                                BPO::variables_map var_map_in)
+                                BPO::variables_map var_map_in,
+                                BFS::path application_file_path)
 :
 Opts_Desc(opt_desc_in),
 Pos_Opts_Desc(pos_opt_desc_in),
-Var_Map(var_map_in)
+Var_Map(var_map_in),
+Application_File_Path(application_file_path)
 {}
 
 E::CommandLineUI::CommandLineUI(int argc, char* argv[]) {
@@ -167,6 +166,8 @@ void E::CommandLineUI::Run() {
     }
 
     std::cout << "Processing quest file: " << quest_file_path << std::endl << std::endl;
+
+    Evolvix::Coordinator local_coord(Application_File_Path);
 
     if (Var_Map.count("parse_only")){
         local_coord.Parse_Quest(quest_file_path, BFS::path(Var_Map["parse_only"].as<std::string>()));
