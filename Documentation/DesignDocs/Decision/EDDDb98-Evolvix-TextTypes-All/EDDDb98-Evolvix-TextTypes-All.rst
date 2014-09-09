@@ -215,12 +215,178 @@ Evolvix Text Types: Parser Rules for recognizing....
 ********************************************************************************
 
 
+                                
+                
+                ByteSequence   = 601 ;
+                Text           = 602 ;        // By default UTF-8
+                Text_UTF8      = 602 ;        // Maps to same ID as Text
+                Text_7bit      = 603 ; 
+                Text_6bit      = 604 ;
+                Text_5bit      = 605 ;
+                Text_4bit      = 606 ; 
+                Text_2bit      = 607 ;
+                Text_1bit      = 608 ;
+                
+                ByteSequence_Pair   = 611 ;
+                Text_Pair           = 612 ;        // By default UTF-8
+                Text_UTF8_Pair      = 612 ;        // Maps to same ID as Text
+                Text_7bit_Pair      = 613 ; 
+                Text_6bit_Pair      = 614 ;
+                Text_5bit_Pair      = 615 ;
+                Text_4bit_Pair      = 616 ; 
+                Text_2bit_Pair      = 617 ;
+                Text_1bit_Pair      = 618 ;
+                
+                ByteSequence_Triple    = 621 ;
+                Text_Triple            = 622 ;        // By default UTF-8
+                Text_UTF8_Triple       = 622 ;        // Maps to same ID as Text
+                Text_7bit_Triple       = 623 ; 
+                Text_6bit_Triple       = 624 ;
+                Text_5bit_Triple       = 625 ;
+                Text_4bit_Triple       = 626 ; 
+                Text_2bit_Triple       = 627 ;
+                Text_1bit_Triple       = 628 ;
+                
+                ByteSequence_Quad   = 631 ;
+                Text_Quad           = 632 ;        // By default UTF-8
+                Text_UTF8_Quad      = 632 ;        // Maps to same ID as Text
+                Text_7bit_Quad      = 633 ; 
+                Text_6bit_Quad      = 634 ;
+                Text_5bit_Quad      = 635 ;
+                Text_4bit_Quad      = 636 ; 
+                Text_2bit_Quad      = 637 ;
+                Text_1bit_Quad      = 638 ;
+                
+                ByteSequence_List   = 641 ;
+                Text_List           = 642 ;        // By default UTF-8
+                Text_UTF8_List      = 642 ;        // Maps to same ID as Text
+                Text_7bit_List      = 643 ; 
+                Text_6bit_List      = 644 ;
+                Text_5bit_List      = 645 ;
+                Text_4bit_List      = 646 ; 
+                Text_2bit_List      = 647 ;
+                Text_1bit_List      = 648 ;
+                
+                
+                
+                
+
+
+
+                
+                Text           = 1 ;        // By default UTF-8
+                TextPair       = 2 ;        // By default UTF-8
+                TextList       = 3 ;        // By default UTF-8
+                Text_UTF8      = 1 ;        // Maps to same ID as Text
+                Text_UTF8_Pair = 2 ;        // Maps to same ID as Text
+                Text_UTF8_List = 3 ;        // Maps to same ID as Text
+                
+                Text_7bit      = 4 ; 
+                Text_7bit_Pair = 5 ; 
+                Text_7bit_List = 6 ; 
+                Text_6bit      = 7 ;
+                Text_6bit_Pair = 8 ;
+                Text_6bit_List = 9 ;
+                Text_5bit      = 10 ;
+                Text_5bit_Pair = 11 ;
+                Text_5bit_List = 12 ;
+                Text_4bit      = 13 ; 
+                Text_4bit_Pair = 14 ; 
+                Text_4bit_List = 15 ; 
+                Text_2bit      = 16 ;
+                Text_2bit_Pair = 17 ;
+                Text_2bit_List = 18 ;
+                Text_1bit      = 19 ;
+                Text_1bit_Pair = 20 ;
+                Text_1bit_List = 21 ;
+                
+
+
+     
+    Text_UTF8  === Text
+    Text_7bit  txt7     ===  7bit ASCII, but could be something else too...  eg  :EvolvixCode:English:Explicit
+    Text_6bit  txt6     === LLVM identifier se
+    Text_5bit           === base 32 char set
+    Text_4bit           === Generic Type for :Hex, :DNA_Sequence_4bit, ...
+    Text_2bit           === Generic Type for DNA_Sequence_4bit  == ATCG
+    Text_1bit  txt1     === Generic Text representation of bit field. 
+
+                            Text_7bit
+                            Text_Quoted ...
+                            ....
+                            Bool
+                            ....
+                            URL
+                            URI
+                            TimeStamp_NTPv4_128bit
+
+
+
+
+
+
+
+
+
+        
+            // The enums above determine how the following actual data is to be interpreted (or ignored)
+            // Total size of fragment on 64 bit machine:  8byte enum; 22byte string, 22byte bytes, 4x8byte for the 4 int64, 8byte float64, 4 byte float32, maybe later extend by 16byte float128
+            
+
+    Text_UTF8  === Text
+    Text_7bit  txt7     ===  7bit ASCII, but could be something else too...  eg  :EvolvixCode:English:Explicit
+    Text_6bit  txt6     === LLVM identifier se
+    Text_5bit           === base 32 char set
+    Text_4bit           === Generic Type for :Hex, :DNA_Sequence_4bit, ...
+    Text_2bit           === Generic Type for DNA_Sequence_4bit  == ATCG
+    Text_1bit  txt1     === Generic Text representation of bit field. 
+        For the 1-7 bit types  :
+        - The bits specify the character length;
+        - There is type info that specifies what each int means in UTF8
+        - No ambiguity is allowed in these texts
+        - each Generic Type of xbit text has a default specific type 
+            (e.g. 6bit LLVM, 4bit: Hex, 2bit: ATCG, 1bit= 01)  
+        - 8bit texts is missing yet. Must sort out UTF/encoding/ etc issues.
+          (use bytes in the mean time)     
+        
+Parser Relevant:
+            
+            
+    TextFloatNumbers.....        
+            
+    Text_Digits_0to9    // contains only digits, no space, (could be Integer or other)
+    Text_Characters_Lower_atoz  // only Lower case a...z
+    Text_Characters_Upper_AtoZ  // only Upper case A...Z
+    Text_Identifier     // Any Text qualifying as an Identifier (incl Quoted ones)
+    
+    
+    // keep quotes separately in separate fragment because it is nothing on the content...  (Think about this...)
+    Text_Quote                      is any of the following...
+    Text_Quote_in_1x_SingleQuote
+    Text_Quote_in_3x_SingleQuote
+    Text_Quote_in_1x_DoubleQuote
+    Text_Quote_in_3x_DoubleQuote
+      
+
+
+
+
+
+
+
+
 
 
 
 Parser Rules for Recognizing Quoted Text
 --------------------------------------------------------------------------------
 
+
+
+TODO: clean up below:   quotes...  need to be in Punctuation Fragments....
+
+
+----
 This is a quoted heading.
 
 Rest below is to be cleaned up....              
