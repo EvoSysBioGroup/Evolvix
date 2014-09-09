@@ -10,6 +10,17 @@
 // for now put this in the QuestFile. Later we will find how and where to store this...
 
 
+
+
+ // TODO: Fix running numbers: 
+                 
+// TODO forgot 3bit: need to adjust....            
+                
+
+
+
+
+
 ////////////////////////////////////////////////////////////////////////////////
 
 message ExpressionList_Message {
@@ -479,8 +490,14 @@ message ExpressionFragment_ContentType_ID {
                 Text_6bit_List      = 644 ;
                 Text_5bit_List      = 645 ;
                 Text_4bit_List      = 646 ; 
-                Text_2bit_List      = 647 ;
-                Text_1bit_List      = 648 ;
+                Text_3bit_List      = 647 ;
+                
+                
+// TODO forgot 3bit: need to adjust....            
+                
+                
+                Text_2bit_List      = 648 ;
+                Text_1bit_List      = 649 ;
                 
                 
                 
@@ -491,6 +508,9 @@ message ExpressionFragment_ContentType_ID {
                 Text_Characters_Upper_AtoZ_ASCII        = 701;  // ASCII only
                 Text_Characters_Lower_atoz_ASCII        = 701;  // ASCII only
                 Text_Digit_ASCII                        = 702;  // ASCII only
+
+ // TODO: Fix running numbers: 
+                 
 
                 
                 Text_Identifier             = 701;

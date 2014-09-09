@@ -20,7 +20,7 @@ DesignDoc Scope :
     
         
 Filename        : EDDDb97-Evolvix-NumericTypes-All.rst     
-Version         : v0r3c0 (SemanticVersion)
+Version         : v0r3c1 (SemanticVersion)
 Date            : 2014-07-31
 Stability       : Testing    
 Importance      : Highest = Longterm Essential Core Infrastructure    
@@ -380,6 +380,7 @@ Numeric Types in other systems: C++
 ********************************************************************************
 
 http://www.boost.org/doc/libs/1_55_0/libs/integer/doc/html/boost_integer/cstdint.html
+http://www.boost.org/doc/libs/1_56_0/libs/integer/doc/html/boost_integer/cstdint.html
 
 
 For writing Numbers as Text 
