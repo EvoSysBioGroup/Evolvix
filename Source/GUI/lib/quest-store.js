@@ -24,14 +24,6 @@ function generateUUID() {
   }).join('');
 }
 
-function safeParse(str) {
-  try {
-    return JSON.parse(str);
-  } catch (e) {
-    return;
-  }
-}
-
 function createRatchet(clicks, callback) {
   var i = 0;
   return function () {
@@ -356,7 +348,8 @@ function runQuest(runPath) {
   var runScript = (platform === 'darwin') ? MAC_RUN_SCRIPT :
                   (platform === 'win32') ?  WIN_RUN_SCRIPT :
                   'invalid_platform';
-  exec([runScript, runPath].join(' '), function (err, stdout, stderr) {
+  var command = '"' + runScript +'" "' + runPath + '"';
+  exec(command, function (err, stdout, stderr) {
     if (err) return err;
     updateInfo(runPath, {
       status: 'complete',
