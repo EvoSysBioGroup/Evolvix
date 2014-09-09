@@ -1,0 +1,213 @@
+Type sysetm for Tasks
+
+
+
+
+From 2014-04 29 April Onward paper
+
+
+
+
+%
+%
+%
+% \begin{itemize}
+%\item 
+%
+%\item 
+%
+%\item 
+%figure parser + table on syntax.
+%\item 
+%
+%
+%\end{itemize}
+%
+%\section{ Type System for Tasks}
+%\subsection{Type System for Tasks}
+%figure  vm
+%
+%
+%Legend for TaskTypes in Evolvix. 
+
+%The following foundational Types of TaskTypes can be used in Evolvix and are declared by a Speaking Sentence like the following:
+
+%
+
+%(These types can be virtual types like enums, Evolvix will give them but could be filled with local default values if users choose to do so.)
+
+%
+
+%Type :TaskType Is a more General Type Including 
+
+%:TaskType :GrammarType
+
+%:TaskType :RunPhaseType
+
+%:TaskType :RunPriorityType
+
+%:TaskType :ParseGraphCodeScatter
+
+%:TaskType :ParseGraphDependencyCodeScatter
+
+%:TaskType :ContentGraphCodeScatter  (determines lexical namespaces)
+
+%:TaskType :TypeGraphCodeScatter 
+
+%:TaskType :TransformGraphCodeScatter 
+
+%
+
+%:TaskType :TypeGraphCodeScatter 
+
+%:TaskType :TypeGraphCodeScatter 
+
+%:TaskType :TypeGraphCodeScatter 
+
+%:TaskType :TypeGraphCodeScatter 
+
+%
+
+%
+
+%
+
+%ContextType (Local, 
+
+%
+
+%:CheckExpression 
+
+
+
+
+% (triggering specific checks defined)
+
+%
+
+
+
+
+
+
+% :TaskType  
+
+%
+
+%= GrammarType 
+
+%+ RunPhaseType + RunPriorityType + CodeContextType 
+
+%
+
+%
+
+%
+
+%RunType (=Execution timing as if this was the whole program) 
+
+%
+
+%CodeContext (Local fn vs Quest)
+
+%
+
+%
+%
+%\section{Data Shoveling in VMs and Tables}
+%
+%
+%:CodeScatter
+
+%
+
+%
+
+%Or Graph Scatter? 
+
+%
+
+%OneAtomicExpressionOnly
+
+%OneSingleExpressionOnly
+
+%OneComplexExpressionOnly
+
+%OnePhraseOnly
+
+%OneFunctionCallOnly
+
+%OneSentenceOnly
+
+%OneParagraphOnly
+
+%OneSubSectionOnly
+
+%OneSectionOnly
+
+%OneGrammarDefinitionOnly
+
+%OneMethodDefinitionOnly
+
+%OneFunctionDefinitionOnly
+
+%OneFeatureOnly
+
+%OneConstructOnly
+
+%OneClauseOnly !l list them: Info, Try, Test, ...
+
+%!l give any general code construct in Evolvix a type here....
+
+%
+
+%OneFileOnly
+
+%OneModuleOnly
+
+%OneLibraryOnly
+
+%OneQuestOnly
+
+%OnelRecommendedLibraryOnly OneEvolvixStandardLibraryOnly 
+
+%EvolvixCoreVersion0
+
+%
+%
+%
+%
+%figure table
+%
+%File null pointers.
+%
+% \begin{itemize} 
+%\item 
+%Transformer Fast functional, good tree checker, slow imperative. = apply rules + checks to trees
+
+%Checker = guaranteed to only apply checks and rule out invalid nodes, but not change anything else
+
+%
+
+%
+
+%Runner = Fast Imperative Turing Machine, slow functional
+
+%Parser = PDA
+
+%Reader = Unicode 2 ParseNode transformer.
+
+%Loader = EIR code or data Module Loader
+
+%VM = FunctionExecutor for everyting
+
+%
+
+%
+%\item 
+%
+%\end{itemize}
+%
+%
+
+

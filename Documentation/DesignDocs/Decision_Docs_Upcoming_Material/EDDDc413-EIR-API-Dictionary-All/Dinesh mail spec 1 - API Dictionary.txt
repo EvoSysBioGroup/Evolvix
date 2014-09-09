@@ -1,0 +1,65 @@
+
+
+History: Laurence Loewe in email to Dinesh Thangavel August 12, 2014  
+ 
+API for "Dictionary" in Evolvix.
+-----------------------------------
+
+At a very high level, it needs to deliver the following functionality:
+1. Have the fastest possible lookup times for
+	a) hashes (of arbitrary length)
+	b) UTF-8 Text strings (of arbitrary length)
+	c) integer numbers
+	d) double floating-point numbers (ideally sorted in size, 
+          i.e. use exponent first in a trie, if possible)
+	e) IFF not too hard, allow efficient use of 2 dimensions 
+          (or maybe even 3 or 4 but certainly not more than 5 for now).
+          Use case: sort time, space ... other dimensions at same time.
+2. Support lookups for all of these and make it easy to do autocomplete.
+3. Enable easy persistent storage using Protocol Buffers (from Google)
+4. Be as memory efficient as we can make it (which will be a trade-off
+with the other requirements)
+5. Be threat-safe, and written in a readable and maintainable way.
+
+The most efficient data structure for implementing this might be an
+ideal virtual hash trie
+(see http://lampwww.epfl.ch/papers/idealhashtrees.pdf). I suspect that
+something like that may already exist as BSD-style-licenced open-source
+cross-platform thread-safe high-quality C++ code, possibly in multiple
+implementations. If it does, then we need to find all C++ implementations
+that would be serious high-quality candidates for use and evaluate, if we
+can actually use one of them. If not, then it would be your task to
+implement a very efficient version of this. Since these dictionaries also
+need to persist in a way that is fast to load and store, there is a 
+very good chance that we might want to implement the persistency layer 
+in Protocol Buffers.
+
+TODOs:
+1- Learn how to use Protocol Buffers
+2- Read the paper http://lampwww.epfl.ch/papers/idealhashtrees.pdf to the
+point you understand the data structures well enough so you would know
+how to implement it (but don't start implementing it yet)
+3- Do some research to find out, whether algorithm developers have found
+algorithms that would generally be considered an improvement over this
+paper from 2001 (I will be asking for references). Look at what Knuth
+says on this in the Art of Programming (see library...).To make this specific,
+identify the three most promising candidates and argue why the advantages
+and disadvantages of each in writing, so we can make informed decisions
+about what to actually implement.  It would be particularly interesting
+to know if there are trie algorithms out there that would work for 2 or 3
+(maybe even up to 5) dimensional data; this would be really great for our
+simulations; 
+4- Identify the 3 best C++ implementations that we might want to consider
+using (if any).
+
+Please do not start implementing, we need to discuss the design first.
+
+We will need this Dictionary very much in Evolvix, so I want to make sure
+we do a god job at implementing it, so it is stable in the long term.
+
+
+For reference, 
+this text is part of developing Evolvix Design Doc Decision EDDDc413
+
+
+

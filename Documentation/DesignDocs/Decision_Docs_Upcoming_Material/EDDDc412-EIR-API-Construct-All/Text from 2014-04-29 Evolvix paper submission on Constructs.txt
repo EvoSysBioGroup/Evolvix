@@ -1,0 +1,252 @@
+
+
+
+
+Text on Construct from April 2014 Evolvix Paper
+
+
+
+
+
+
+%\section{Constructs in the Evolivx Internal Representation}
+%
+%The most important complex data structure in Evolvix is a Construct. We chose the name to emphasize that these structures can construct many things, including object-oriented classes. We didn't chose the name "Class" to differentiate them more readily from the classes of the underlying C++ implementation and to highlight their more dynamic and in many other ways different nature.
+%
+%Constructs   are Expressions that can be evaluated in some standard or customizable way. They can contain other constructs or  Features, which are  Expressions that retrieve the Content of Variables or  the ReturnContent of FunctionCalls. Thus they have some conceptual similarities with folders in filesystems. Some filesystems use what is sometimes called 'inodes' as dedicated data structure for managing access and navigation through folders, folders and their data. 
+%
+%A similar role is played by  Symbols in Evolvix. All Symbols of a local VM are stored in a big sequential Array, that defines the Symbol\_ID as the index in that array. While the Evolvix source code defines the identity of all other Constructs, the Construct behind Symbol\_ID  = 0 is defined as the empty set under the BES keyword Names   `na`= `Empty` =  `EmptySet`  with the Synonym "Missing" (a leading colon accesses their  Types  by the same name eg.: `:na`)
+%
+%
+%\subsection{Identities, References and IDs in Evolvix}
+%To identify anything in Evolvix a system of integer references is used. These are defined  as the index of whatever they reference in arrays that contain what is being referenced and thus facilitate quick access in what could otherwise be a complicated navigation exercises. To make this system as efficient and simple as possible, we use the following components:
+%
+%\begin{itemize}
+%\item One Array of Symbols local to One Evolvix VirtualMachine Core.
+%
+%This array stores the core of what holds together the management of Symbols in Evolvix. It is designed to be as small and flexible as possible. An element  in this Array is referred to by its Symbol\_ID.
+%
+%
+%
+%\item 
+%MemoryTypes: Symbol, Context, Content   
+%
+%
+%inode, block   file folder,    class static  dynamic Typeinfo 
+%Exploit locality => put content to Symbol (== of different Type = just Changing data, not full class info...?
+%
+%\item 
+%References:
+%
+%StackRef = Local to frame   SID== 
+%
+%ID local to VM  == counter in array can be mapped to different memories later, but this is a clear unhashed etc array index ID within this VM. (=> VM job to distribute / share memory etc....)
+%
+%Which MemoryType = each a big array in VM + HDF5
+%
+%VM ID == UUID for Timespacecontinuum that (who ran this. == fine, but Create Modify Review...VMs?? What is with them?  ==> reopening can't cange identity..... neither should moving to a new something 
+%
+%The history of an item may be storable in its Context (Historic..! log...) BUT is not the same as its identity...
+%
+%==> make all SymbolIDs that exist locally (and do not store their identity in themselves as its stored in Context)  ==> make them store a UUID in ther Context  ==> store along with all other data... 
+%
+%Which VM == machine ID is same, but each start of a VM is a different VM, even if on same machine...(ImmutableVMID... , when did execution start execution instance
+%
+%
+%\item 
+%
+%Dependency tree...?  could have UUID info!   
+%1. Any info that is he same from parse until report will not need new UUIDs, (even if state is changed...) e.g. a Model has its UUID that does not change...
+%2. any new info that is generated after parsing is complete, and that may need such longerm refs (not all needit)  => could be added to the parse tree?
+%
+%3. Why parse tree?  => there are many nodes that may belong to containers, where all that is needed for ID is 1. the global container ID + the local ID + the knowledge that these two belong together... 
+%
+%Not Parse tree; (= is about source locations..) use Dependency tree. == about who depends on the def and computing of whom. model depends on action, but action also depends on model. => both are linked. => if the Model stores a UUID AND we preserve the link (= local link is NOTOK, since it changes not when loading VM again, but even when reorganizing memory...)   all this doesnt work...
+%
+%
+%Why did I want to do this: Avoid having to store many UUIDs for objects that I later want to be able to uniquely identify. Why does it not work? If a UUID changes, it may or may not change the identity of its container.... But UUIDs are there to track identity NOT state changes...
+%
+%==> as longas I can get all CURRENT content of something just from an UUID, I'm OK (never mind duplication in distributed data stores...) ==> include Timestamp in UUID; but if changes are independent and conflict (which they probably do often), then merging is hard...althought the most common use case is that new (independent results get added to a table...) => timestamp maybe enough to sort out who came last...   How about : Timestame Create, Timestamp las modify. == useless, if timestamp unless there is a timestamp last sync which is hard to get in a meaningful way. .. How about this:
+%
+%UUID random RND = quick to allocate.
+% "Timestamp Create == Compilerallocated once finalized...  or VM created object...." = quick to allocate.
+%"Timestamp modify (would be good, to know if sometihng changed if I have two different ones?  PROBLEM: this is the last verified modify....= hard as it could mean walking a big tree... == same as computing a contenthash  maybe : compute HashCrypto + timestamp of hash + hash algorithm => makes it quick to check if the two are different. ==> timestamp modify does not matter. hasdate does.)
+%
+%Timestamp last read. + from which VMID source == stored in References to UUIDs, not in UUIDs themselves.
+%Last modify by (VMID) Create by VMID reviewed by VMID. Last reorganization of Memory. == CleanUp
+%
+%Allow for each EvolvixIdentity to have a current relative base address that does not change. ==> all SymbolIDs are computed relative to that address... UUIDConstruct to have 
+%
+%=> walking up the dependency tree in a hdf5 file for an item will get me to the model with its global id. 
+%
+%
+%EID = Evolvix\_Global\_Identifier     Do not use UID (= unique in a set) UUID = only UUID and not extra info... or Evolvix\_UUID  because it has more than jus a special UUID...
+%
+%
+%ID  or AID == Evolvix\_AbsoluteLocal\_Identifier = Absolute fast access to element no extra compute = 64bit int directly usable without any checks on negative etc..(checks are for header bitmap)
+%
+%RID = Evolvix\_RelativeLocal\_Identifier  == must look up and add base address for getting the AID. Do that at loading time / initialization time. ==> compute the AID for direct use... 
+%However, it would be nice to be able to reference RIDs, so code doesn't have to bother with the relativity....
+%RID cold store a module identity (MID that does not change between loadings?)
+%
+%Reference needs AID + Module-AID + RID PROBLEM: how to keep semantics of MODULE AID?
+%
+%How about at loading time Loader must walk through all REFs and compute their AIDs. 
+%==> then
+%
+%LastingReferece = AID + RID
+%QuickRef = AID only, does not last until next Memory reorganization == PROBLEM, may happen within RUN at any time... =>  allow only locally => mark as special == LID (LocalID) or LTID = LocalTimelimitedID
+%wheras ID = for RefID = AID (=LTID) + offsett info. 
+%
+%Symbol ID = then RID or LTID? or AID?  AID sounds nice, but Absolute names= evil... LID is OK (no need to addthe time... maybe)
+%
+%PROBLEM: Ref has LID= often used and RID rare use, only at init... => want to hide in Context...
+%=> store LIDs in Symbols, but since each symbol also has a Context, the RID is near... => upon loading the loader computes the LID from the RID and the new base address and all references are adjusted to the newLIDs.
+%
+%Reference == expression (LID, RID) returns LID when called, and RID if asked for by \%RID(ref).... 
+%setting ref by LID auto updates the  RID part as well. => loading is oK.
+%
+%when hash computing, leave out the LIDs OR compute a LID hash and a RID has.h..
+%
+%
+%
+%\item 
+%\end{itemize}
+%
+%
+%\subsection{Data stored for each Symbol}
+%Symbols are designed to be as lightweight as possible, while making sure access to the most commonly used data is really fast. Thus each Symbol stores:
+%\begin{itemize}
+%\item  Context\_ID (64bit). % was AnnotationContextID  == VM local context ID (not global! else 64 bit are not enough...) What exactly is meant by local can be seen later   problem: LocalContext is imprecise! could be local construct...   problem is not the context. the problem is the ID... 
+%
+%
+% rethink _ID system:  ==> see that section...
+%
+%
+%
+%
+%Stores the index to the Array of Contexts that are local to this VirtualMachine Process.  This link is important, as much of the  less frequently accessed, but equally important information about a Construct and other Symbols is stored in its LocalContext (see below).
+%
+%If the Construct is repeated, then each individual construct still needs to store a pointer to its Context. However, different situations may require different strategies for allocating these Context structures that can amount to more storage space than small Constructs. In this case it is permissible to specify a negative ContextID, which is then interpreted as follows (i) No separate ContextID was allocated for this Construct, (ii) In the (presumably expectedly) rare cases that require the recording of information about this Construct, it is possible to flip the negative number into a positive one, which shall then point to the ContextID of the first Construct that exists in this series. (iii) Should the program decide that a separate Context is needed, it can always be allocated later, which requires a change of the ContextID stored in the SymbolArrayElement to the new specific ContextID. 
+%
+%\item  HeaderStatusFlags:
+%
+%- MemoryManagement Bits: White, Grey, Black (Translate maybe add MM-error? maybe indicate that this contains a mix and hence does need to be checked occasionally? maybe add generational MM bits....
+%- allocated since last stack change ?? or allocated since last generational marker? (no....
+%Black: is linked to
+%White is not linked to (or other way round)
+%Grey not clear if this is linked to
+%
+%lila... All elements in this Construct don't need to be followed, they are all OK. == All subelementsOKFlag
+%
+%Generatonal MM has to be done elsewhere...
+%
+%- Mark "Consolidation required. " i.e. as soon as it is clear that all these are unique, then no need to re-run... 
+%
+%
+%
+%) (changes how links are interpreted, as they can be recycled into a singly linked list for MM purposes...)
+%
+%- OwnsUniqueContextID (== not shared...)
+%
+%- LeadsSharedContextID (shared with leader...)
+%
+%- FollowsSharedContextID (
+%
+%-- Is an Array (=> watch for element that shows the range)
+%
+%Contains an Array (=> watch for elements that contain er range....)
+%
+%contains a hasmap  (==> ind addiition to Array multidim...)
+%
+%Bit for : This is the element of an array, do not bother... 
+%
+%Lastly, if the 3x 3x64 bits of all the Array+hash management are not needed, then . allow for bitfields that can store values in there (=> e.g 9x64= 1+9 bits...    =! alsmost 512 bits 72 bytes === 
+%
+%- short string, or bytes
+%
+%- small array of int 16, 32, 64...
+%
+%- floats? need casting?? how fast?... === can be float, as long as style.... 
+%
+%
+%FAST ContentGraph == most frequently needed access method (2-4 chains, 1-N nodes) sideways is for space eg. but space could also be added extra => 6 chains and I'm sure it is possible to think of more...
+%
+%==> 
+%
+%
+%
+%\item  ha = Hash = HashCollisionAvoidanceNode\_ID  (= next link to disambiguate)
+%
+%\item nx = Next = NextElementInConstruct  (Allows ordering Hasmaps that are otherwise unordered)
+%
+%(( don't put up = Zoomout = ContainingNode here... This can go into Context as we doN t really know...))
+%
+%\item  2x+1 Array Locations for reall array or hasmaps:  
+%
+%- Range start + Range end + Link to element after this range (to make walking over easy...)
+%
+%
+%
+%
+%\end{itemize}
+%
+%
+%
+%\subsection{Construct Header}
+%
+%
+%1. They have a header that stores:
+%
+%Bit- HasAnnotations (for storing literals of names etc, AND the SymbolsID of SELF)
+%Bit- HasDictionary (for finding all names)
+%Bit- HasParser      (for Parsing if needed)
+%Bit- HasSemanticChecker  (for TreeGrammarEvaluation and etc checks )
+%Bit- HasCompiler  (for Compiling LLVM or EIR code ...and optimizing as needed... )
+%Bit- HasLenses   (for bidirectional transformations... that are not standard)
+%Bit- HasPrettyPrinter ( for nice output of source code...)
+%Bit- HasMainFunction (evaluated if just a ref to the Construct is found in an expression; default: return a Reference to Construct)
+%Bit- HasLocalStack (
+%Bit- HasEVMCore (i.e. can be called for executing its own code, (by calling other code...))
+%Bit- HasLocalInputFiles  (... manage access) => need read access
+%Bit- HasLocalITemporaryFiles  (... manage access) => need readWrite access
+%Bit- HasLocalResultsFiles  (... manage access) ==> need write...
+%Bit- HasSeparateMainMemory (...) separate from containing Construct. Normally only true for Quest.
+%Bit- HasDistributedComputingFunctions (...)
+%Bit- HasDistributedMainMemory (supercomputers...)
+%Bit- HasDistributedFileInfo
+%Bit- HasNetworkConnectivity...
+%Bit- HasAccessPermissions to manage  (check at some central point for permissions...)
+%
+%Bit - Has only VMlocal IDs (i.e. symbolid...) or has UUIDs  (== no need for VM ref to be unique)
+%.
+%
+%2. They have Pointers to all the content identified above...
+%.
+%
+%
+%3. They all have the Standard Graphs:  (most of them do well to be stored in the Context). 
+%
+%
+%FAST ContentGraph == most frequently needed access method (2-4 chains, 1-N nodes) sideways is for space eg. but space could also be added extra => 6 chains and I'm sure it is possible to think of more...
+%
+%==> 
+%
+%
+%
+%
+%ParseGraph (4 Chains, N nodes) == Slow
+%
+%ErrorGraph (= highlighting all execution nodes that had errors occur and what lead up to them. == Slow
+%
+%All these can be slow too... => put into ContextID and allocate as needed. => use protobuff for flexibility...maybe...
+%
+%TypeGraph (2 chains, 1-n nodes)   (compiletime check = fast = no need to do later => do slow if at all. 
+%RunGraph (4 chains, n nodes)  (Pre-code macros, Transform + Instructional)  
+%InfoGraph (4 chains, n nodes
+%GrammarGraph (... which rule cals which...)  (Parse + TAG)
+%ResultsDependencyGraph (2x code , 2x data I depend on x or x depends on me)
+%Backwardscompatibility (= in results dept graph?)
+%
+
+
