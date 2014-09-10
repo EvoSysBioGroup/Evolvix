@@ -18,12 +18,12 @@ var Editor = React.createClass({
       <div>
         <div className='navbar navbar-inverse navbar-fixed-top'>
           <div className='navbar-header'>
-          <button type='button' className='navbar-toggle collapsed'
-                  data-toggle='collapse' data-target='.navbar-collapse'>
-            <span className='icon-bar'></span>
-            <span className='icon-bar'></span>
-            <span className='icon-bar'></span>
-          </button>
+            <button type='button' className='navbar-toggle collapsed'
+                    data-toggle='collapse' data-target='.navbar-collapse'>
+              <span className='icon-bar'></span>
+              <span className='icon-bar'></span>
+              <span className='icon-bar'></span>
+            </button>
             <a href='http://evolvix.org/' target='_blank' className='navbar-brand'>Evolvix</a>
           </div>
           <div className='navbar-collapse collapse'>
@@ -213,6 +213,6 @@ var TextAreaFrame = React.createClass({
   render: function () {
     return (<div className='editor' />);
   }
-}); 
+});
 
 React.renderComponent(<Editor id={id} />, document.body);
