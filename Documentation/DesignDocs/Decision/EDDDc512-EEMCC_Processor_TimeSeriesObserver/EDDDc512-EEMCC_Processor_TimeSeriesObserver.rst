@@ -101,8 +101,16 @@ Introduction
 
 
 
+----------------------------
 
+    Decision: 2014-09-08  Iratxo + Laurence:
+    
+    For this EEMCC :
+    
+        ExpressionList_Message  ==== TimeSeriesValuesQuery    
+            (== 1 TimeSeries ... Syntax construct in the Parser)
 
+----------------------------
 
 
 

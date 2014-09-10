@@ -31,6 +31,23 @@ message ExpressionList_Message {
                             // Each Expression in this can stand on its own
                             // (but may have context that the compiler needs to check).
         
+
+
+                            optional 
+                            Evolvix_Expression_Message_CallingConvention_ID       
+    CallingConvention       = 2 [default = EEMCC_Undefined ] ;        
+                            // All other info such as Names, etc. is encoded as Fragments according to
+                            // the Evolvix Calling Convention that is defined here...
+                            // ==> no       repeated string    Name    = 5 ;
+                            // BEST Names for this expression
+                            // explicit or implicit identification info
+
+
+        CallingConventionDefault        // allows other CC in Expression, but if non is given otherwise, then the default is used...
+        CallingConventionRequirement    // any other CC for an Expression is a Compiler error.
+        
+        
+        
     
     // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
                     
@@ -117,7 +134,7 @@ message Expression_Message {
 
 message enum Evolvix_Expression_Message_CallingConvention_ID { // = EEMCC
     EEMCC_Invalid_CallingConvention         = 0   ; // Whole message is invalid, no need to look further.
-    EEMCC_Unknown_CallingConvention         = 1   ; // Message is valid, but calling convention is Unknown. Try figure it out.
+    EEMCC_Unknown_CallingConvention         = 1   ; // Message is valid, but calling convention is Unknown. Or MessageListTry figure it out.
     EEMCC_Processor_TimeSeriesObserver      = 2   ; // Work of Iratxo
     EEMCC_Processor_ZeroMQ_Transaction      = 3   ; // Work of Kurt and Tanner
     EEMCC_Processor_SetProcessor            = 4   ; // Work of Laurence
@@ -247,6 +264,13 @@ message ExpressionFragment_ContentType_ID {
                 InvalidFragment      = 0 ;  // Undefined
                 UnknownFragment      = 1 ;  // AnyType
                 
+
+
+
+
+
+TODO add ration al numbers.. 
+
 
                 Bool            = 2 ;        
                 TriState        = 3 ;
