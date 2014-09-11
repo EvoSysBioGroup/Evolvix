@@ -14,7 +14,8 @@ In Scope
     
 Out of Scope 
     This just describes the Calling Convention, not the full
-    TimeSeriesObserver and also not the Processor_TimeSeriesObserver.
+    TimeSeriesObserver and also not the Processor_TimeSeriesObserver, which 
+    is described in EDDDb93-Processor_TimeSeriesObserver.
     
 RevisionInfo:
 | Filename       : EDDDc512-EEMCC_Processor_TimeSeriesObserver.rst (see EDDDb31_)                           (see EDDDb31_ )
@@ -96,6 +97,9 @@ Introduction
 
 
 
+    Full description of the Processor should go here:
+    
+                    EDDDb93-Processor_TimeSeriesObserver ...
 
 
 

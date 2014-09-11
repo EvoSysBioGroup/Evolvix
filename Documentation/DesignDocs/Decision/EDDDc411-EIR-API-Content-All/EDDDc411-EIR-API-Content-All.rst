@@ -2,7 +2,7 @@
 |  _`EDDDc411-EIR-API-Content-All`                              = explicit stable EDD link target
 
 ################################################################################
-EIR API Content: Overview of all C++ API Interface Classes
+EIR API: Overview of All C++ Evolvix Internal Representation Interface Classes
 ################################################################################
 
 
@@ -127,7 +127,7 @@ Classes that facilitate performing what is needed to execute that stage.
 Examples for ExecutionStages: Reading, Parsing, Compiling, Testing, ...
 (See April 2014 Evolvix Overview paper Table on VM stages of execution).
 
-What makes a class in the C++ API?
+What is a class in the C++ API?
 ================================================================================
 
  * Each Keyword in Evolvix gets a dedicated C++ API ContentClass
@@ -157,15 +157,26 @@ Examples:
     *  
       
       
-Expressions exist in the following ExpressionForms that can be seen as Types of Expressions (:Expression:Basic)     
+Expressions exist in the following ExpressionForms that can be seen as 
+Types of Expressions (:Expression:Basic)     
 
 Expressions ultimately either
 
-Define      Stores  Definition for Calling elsewhere
-Transform   Stored  Definition for Calling elsewhere  (substituting x by y...)
-Do          Call    Definition (with parameters, and variable capture and half-executed waiting for finish...) for Execution elsewhere
-Assign      Stores  Something under a new name.
-Group       Stores  individual Content together, so it can be used as a Group.
+**Define**      
+    Stores  Definition for Calling elsewhere
+    
+**Transform**   
+    Change Definition for Calling elsewhere  (substituting x by y...)
+
+**Do**          
+    Call Definition (with parameters, and variable capture and 
+    half-executed waiting for finish...) for Execution elsewhere
+    
+**Assign**      
+    Stores  Something under a new name.
+
+**Group**       
+    Stores  individual Content together, so it can be used as a Group.
     
     
     
@@ -234,6 +245,10 @@ ExpressionFunction
 expression just for computing speed, as it is clear that some of these are not
 needed):
 
+
+
+EVERY Symbol Must have this....
+
     *   Tag             List of all tags that ARE APPLIED to this Expression (is not the List of BEST Tags that exist!)
     *   Keyword         List of all Keywords AS UsedInSource in order used  NOT List of all BEST Keywords (can be added to the :Type of the Expression, but is special since used in Source)
     *   UserIndex   
@@ -272,7 +287,113 @@ Expressions are grouped into Constructs
         stored in the ZoomedOutConstruct.
 
 
-List of all Classes in EIR C++ API 
+2014-09 Short-Term  List of Messages +  Classes in EIR C++ API -------  Short-term....
+################################################################################
+
+EIR now needs the following classes:
+
+
+C++  Class                      wraps           ProtoBuff Message
+
+QuestRun                        wraps           QuestRun_Message
+
+        
+
+        
+ExpressionListMemory            wraps           ExpressionListMemory_Message
+  ExpressionList                wraps             ExpressionList_Message
+    Expression                  wraps               Expression_Message
+      Expression Fragment       wraps                 ExpressionFragment_Message
+
+
+
+Symbol                          wraps            Symbol_Message
+
+
+
+
+   #### no
+    Interface
+    Requirement
+    Guarantee
+    CodeBlock...
+    Function.... (see above)
+    Binary
+    UnaryPrefix
+    Assignment
+    
+Equation
+Relation    (inequalities or databases??)
+Distribution
+
+
+
+QuestRun
+    Cost            // may be defined by context...
+    Limit
+    Identity
+    InfoBlockMain
+
+Model               Reserved: 0 = Invalid, 1 = "GlobalDefaultModel";  As Needed:  2,3,4... are specific named constructs
+    Action
+        ActionZone
+            ActionEvent
+                ActionEventFragment
+        
+        Does the RandomTimeChangeRepresentation change the following bits?        
+        Action_Rate           = Directest multiply into MAA. And everybody does it.                 Default=1    assume same :["1 Event/TimeUnit"] 
+        Action_DoublingTime  !L make conversions automatically to Rate assume same :["TimeUnit"]    Default=Inf = Rate = 1
+        Action_HalflifeTime  !L make conversions automatically to Rate assume same :["TimeUnit"]    Default=Inf = Rate = 1     
+        Action_WaitingTime  (Mean = implicit, we don't add mean to Doubling time either) assume same :["TimeUnit"]    Default=1 = 1/1 at Rate 1
+                   !L = expected waiting time between events = mean of exponential distribution  = http://en.wikipedia.org/wiki/Exponential_distribution  
+                    No Needed: ActionScale         !L = 1/Rate  see http://en.wikipedia.org/wiki/Scale_parameter  == same as Action_WaitingTime!
+                
+    Part
+
+Query               Reserved: 0 = Invalid, 1 = "GlobalDefaultQuery";  As Needed:  2,3,4... are specific named constructs
+    TimeSeries
+    
+Task                Reserved: 0 = Invalid, 1 = "GlobalDefaultTask";   As Needed:  2,3,4... are specific named constructs
+    Simulate
+    Analyze
+    Plot
+    Search...
+    
+    Simulation Deterministic  of Model x Answering QueryName
+    
+Report              Reserved: 0 = Invalid, 1 = "GlobalDefaultReport"; As Needed:  2,3,4... are specific named constructs
+
+Data =          stateful Construct of ANYTHING (input, output, code, whatever...) just to have a place to put unnamed "other". 
+Construct           Reserved: 0 = Invalid, 1 = "Data" = GlobalDefaultConstruct; As Needed:  2,3,4... are specific named constructs  Contain Data Now...
+        anything in Construct and Data...
+
+Result  == IMMUTABLE WRITE ONLY ONCE             Reserved: 0 = Invalid, 1 = "GlobalDefaultResult", eg, of a Global Default Task; As Needed:  2,3,4... are specific named constructs
+
+Infoblock
+Input  = not changeable
+Output = Immutable WORM
+Error
+Warning
+
+
+Initial         Initiazlize....
+Complete        Terminate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+List of all Classes in EIR C++ API     --- Long-term to review....
 ################################################################################
 
 EIR now needs the following classes:
