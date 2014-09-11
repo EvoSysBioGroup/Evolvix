@@ -17,6 +17,11 @@ To release:
          - Manual
          - CheatSheet
          - Release_Readme_Files
+         
+         
+            Do not forget the invisible .gitignore file!
+            
+            
 
 2. Make sure the "help" and "index" files link to the corresponding landing pages.
 
