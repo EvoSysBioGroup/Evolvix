@@ -24,9 +24,33 @@ This will cause Evolvix to parse the default Quest file,
 run the simulations, write the raw data to the results folder
 and call the statistical programming language R (if installed) to plot the results.
 
-From time to time updates and new tutorials will be published at
+From time to time updates and new tutorials may be published at
 
     http://evolvix.org/tutorial
+
+
+There is now a BrowserBased GUI version of Evolvix
+------------------------------------------------------------------------------------------
+
+Please try it out by starting the corresponding file "start-me" in the Evolvix folder.
+
+The GUI version of Evolvix was not made for User interactions in its Evolvix home folder.
+
+We are in the process of decidin how to next develop this, so please let us 
+know if you have particular 
+preferences.
+
+
+
+
+The Rest of the Documentation is on the CommandLine Version of Evolvix
+------------------------------------------------------------------------------------------
+
+Not everything has been updated to the latest changes yet 
+(this is an alpha version, of a prototype...).
+
+We will update the documentation in the following weeks.
+
 
 
 How to use the online help 
