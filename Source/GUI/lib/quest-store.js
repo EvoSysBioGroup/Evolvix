@@ -38,10 +38,11 @@ function getInfo(filePath, callback) {
 }
 
 function updateInfo(filePath, data, callback) {
+  var infoPath = path.join(filePath, 'info.json');
   getInfo(filePath, function (err, info) {
     if (err) return callback(err);
     for (var i in data) info[i] = data[i];
-    fs.writeJSON(filePath, info, callback);
+    fs.writeJSON(infoPath, info, callback);
   });
 }
 
@@ -221,7 +222,7 @@ function newRun(questId, callback) {
         if (err) return callback(err);
         fs.copy(srcPath, snapshotPath, function (err) {
           if (err) return callback(err);
-          callback(null, token);
+          callback(null, info);
           runQuest(runPath);
         });
       });
@@ -293,6 +294,7 @@ function deleteRuns(questId, runIds, callback) {
 function isRunComplete(questId, runId, callback) {
   getRun(questId, runId, function (err, run) {
     if (err) return callback(err);
+    console.log(run.status);
     callback(null, run.status === 'complete');
   });
 }
@@ -355,6 +357,7 @@ function runQuest(runPath) {
       status: 'complete',
       log: stdout,
     }, function (err) {
+      console.log(err);
       if (err) return err;
     });
   });

@@ -77,6 +77,10 @@ var Viewer = React.createClass({displayName: 'Viewer',
           ),
           React.DOM.div( {className:"navbar-collapse collapse"}, 
             React.DOM.p( {className:"navbar-text annotation-bar"}, this.state.annotation),
+            React.DOM.ul( {className:"nav navbar-nav navbar-right"}, 
+              React.DOM.li(null, React.DOM.a( {href:"/docs", target:"_blank"}, "Help")),
+              React.DOM.li(null, React.DOM.a(null ))
+            ),
             React.DOM.form( {className:"navbar-form navbar-right annotate-form", onSubmit:this.setAnnotation}, 
               React.DOM.div( {className:"form-group"}, 
                 React.DOM.input( {name:"val", type:"text", ref:"annotationInput", className:"form-control", placeholder:"Annotation"} )
@@ -205,7 +209,7 @@ var SnapShotView = React.createClass({displayName: 'SnapShotView',
   getInitialState: function () {
     return {doc: new ace.EditSession('')};
   },
-  componentDidMount: function () {    
+  componentDidMount: function () {
     var editor = ace.edit(this.getDOMNode());
     editor.setReadOnly(true);
     editor.setSession(this.state.doc);
