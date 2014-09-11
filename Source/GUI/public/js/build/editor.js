@@ -24,11 +24,10 @@ var Editor = React.createClass({displayName: 'Editor',
             React.DOM.span( {className:"icon-bar"}),
             React.DOM.span( {className:"icon-bar"})
           ),
-            React.DOM.a( {href:"http://evolvix.org/", target:"_blank", className:"navbar-brand"}, "Evolvix")
+            React.DOM.a( {href:"/", className:"navbar-brand"}, React.DOM.i( {className:"fa fa-home"})," Evolvix")
           ),
           React.DOM.div( {className:"navbar-collapse collapse"}, 
             React.DOM.ul( {className:"nav navbar-nav"}, 
-              React.DOM.li(null, React.DOM.a( {href:"/"}, "Quests")),
               React.DOM.li(null, React.DOM.a( {href:"#", onClick:this.handleSave}, "Save")),
               React.DOM.li(null, React.DOM.a( {href:"#", onClick:this.handleRun}, "Run")),
               React.DOM.li(null, React.DOM.a( {href:[this.state.url, 'all'].join('/')}, "Export"))
@@ -213,6 +212,6 @@ var TextAreaFrame = React.createClass({displayName: 'TextAreaFrame',
   render: function () {
     return (React.DOM.div( {className:"editor"} ));
   }
-}); 
+});
 
 React.renderComponent(Editor( {id:id} ), document.body);

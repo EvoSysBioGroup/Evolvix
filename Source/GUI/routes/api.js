@@ -1,14 +1,7 @@
-'use strict';
 var express = require('express');
-var tar = require('tar-fs');
 var path = require('path');
-var fs = require('fs-extra');
-var store = require(path.join(__dirname, '..', 'lib', 'quest-store'));
-
-var questsDir = path.join(__dirname, '..', 'quests');
-var tmpDir    = path.join(__dirname, '..', 'tmp');
-
 var router = express.Router();
+var store = require(path.join('..', 'lib', 'quest-store'));
 
 router.get('/', function (req, res) {
   store.getQuests(function (err, quests) {
@@ -18,7 +11,7 @@ router.get('/', function (req, res) {
 });
 
 router.post('/', function (req, res) {
-  store.createQuest(req.body.questName, function (err, quest) {
+  store.newQuest(req.body.questName, function (err, quest) {
     if (err) return res.send({err: err.message});
     res.send(quest);
   });
@@ -33,39 +26,9 @@ router.delete('/', function (req, res) {
 
 router.post('/import', function (req, res) {
   var file = req.body.file.split('base64,')[1];
-  var tmpPath = path.join(tmpDir, 'tmp');
-  var buffer = new Buffer(file, 'base64');
-  fs.writeFile(tmpPath, buffer, function (err) {
-    if (err) return res.send({err: err.message});
-    var tarFile = fs.createReadStream(tmpPath);
-    tarFile.on('end', function () {
-      var infoPath = path.join(tmpDir, 'info.json');
-      fs.readFile(infoPath, 'utf8', function (err, content) {
-        if (err) return res.send({err: err.message});
-        var info = store.safeParse(content);
-        if (!info || !info.name) return res.send({err: 'invalid quest'});
-        store.createQuest(info.name, function (err, token) {
-          if (err) return res.send({err: err.message});
-          store.getDir(token.id, function (err, dirName) {
-            if (err) return res.send({err: err.message});
-            var newRunsPath = path.join(questsDir, dirName, 'runs');
-            var oldRunsPath = path.join(tmpDir, 'runs');
-            var newSrcPath = path.join(questsDir, dirName, 'src');
-            var oldSrcPath = path.join(tmpDir, 'src');
-            fs.copy(oldRunsPath, newRunsPath, function (err) {
-              if (err) return res.send({err: err.message});
-              fs.copy(oldSrcPath, newSrcPath, function (err) {
-                if (err) return res.send({err: err.message});
-                return res.send(token);
-              });
-            });
-          });
-        });
-      });
-    });
-    tarFile.pipe(tar.extract(tmpDir).on('error', function (err) {
-      return null;
-    }));
+  store.importQuest(file, function (err, token) {
+    if (err) res.send({err: err.message});
+    res.send(token);
   });
 });
 
@@ -77,30 +40,14 @@ router.get('/:questId', function (req, res) {
 });
 
 router.get('/:questId/all', function (req, res) {
-  store.getDir(req.params.questId, function (err, dirName) {
-    if(err) return res.send({err: err.message});
-    var questPath = path.join(questsDir, dirName);
-    var infoPath = path.join(questPath, 'info.json');
-    fs.readFile(infoPath, 'utf8', function (err, infoString) {
-      if (err) return res.send({err: err.message});
-      var info = store.safeParse(infoString);
-      var fileName = [info.name, 'quest'].join('.');
-      var writeStream = fs.createWriteStream(fileName);
-      writeStream.on('finish', function () {
-        res.download(fileName, function (err) {
-          if (err) return console.log(err);
-          fs.unlink(fileName, function (err) {
-            if (err) return console.log(err);
-          });
-        });
-      });
-      tar.pack(questPath).pipe(writeStream);
-    });
+  store.exportQuest(req.params.questId, function (err, file) {
+    if (err) return res.send({err: err.message});
+    res.download(file);
   });
 });
 
 router.put('/:questId', function (req, res) {
-  store.updateSrc(req.params.questId, req.body.src, function (err) {
+  store.updateQuestSrc(req.params.questId, req.body.src, function (err) {
     if (err) return res.send({err: err.message});
     res.send({});
   });
@@ -114,7 +61,7 @@ router.get('/:questId/run', function (req, res) {
 });
 
 router.post('/:questId/run', function (req, res) {
-  store.startRun(req.params.questId, function (err, run) {
+  store.newRun(req.params.questId, function (err, run) {
     if (err) return res.send({err: err.message});
     res.send(run);
   });
@@ -130,44 +77,56 @@ router.delete('/:questId/run', function (req, res) {
 });
 
 router.get('/:questId/run/:runId/src', function (req, res) {
-  store.getRunSrc(req.params.questId, req.params.runId, function (err, src) {
+  var questId = req.params.questId;
+  var runId = req.params.runId;
+  store.getRunSrc(questId, runId, function (err, src) {
     if (err) return res.send({err: err.message});
     res.send({src: src});
   });
 });
 
 router.post('/:questId/run/:runId/annotation', function (req, res) {
-  store.setAnnotation(req.params.questId, req.params.runId, req.body.annotation, function (err) {
+  var questId = req.params.questId;
+  var runId = req.params.runId;
+  var annotation = req.body.annotation;
+  store.setAnnotation(questId, runId, annotation, function (err) {
     if (err) return res.send({err: err.message});
     res.send({});
-  })
+  });
 });
 
 router.get('/:questId/run/:runId/annotation', function (req, res) {
-  store.getAnnotation(req.params.questId, req.params.runId, function (err, text) {
+  var questId = req.params.questId;
+  var runId = req.params.runId;
+  store.getAnnotation(questId, runId, function (err, text) {
     if (err) return res.send({err: err.message});
     res.send({annotation: text});
-  })
+  });
 });
 
 router.get('/:questId/run/:runId/plot', function (req, res) {
-  store.getPlotList(req.params.questId, req.params.runId, function (err, plotList) {
+  var questId = req.params.questId;
+  var runId = req.params.runId;
+  store.getPlots(questId, runId, function (err, plotList) {
     if (err) return res.send({err: err.message});
     res.send({plots: plotList});
   });
 });
 
 router.get('/:questId/run/:runId/console', function (req, res) {
-  store.getRunOutput(req.params.questId, req.params.runId, function (err, output) {
+  var questId = req.params.questId;
+  var runId = req.params.runId;
+  store.getRunOutput(questId, runId, function (err, output) {
     if (err) return res.send({err: err.message});
     res.send({output: output});
   });
 });
 
 router.get('/:questId/run/:runId/plot/:plotName', function (req, res) {
-  var params = req.params;
-  var plotName = decodeURIComponent(params.plotName);
-  store.getPlot(params.questId, params.runId, plotName, function (err, plot) {
+  var questId = req.params.questId;
+  var runId = req.params.runId;
+  var plotName = decodeURIComponent(req.params.plotName);
+  store.getPlot(questId, runId, plotName, function (err, plot) {
     if (err) return res.send({err: err.message});
     res.send({plot: plot});
   });

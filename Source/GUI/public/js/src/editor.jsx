@@ -24,11 +24,10 @@ var Editor = React.createClass({
             <span className='icon-bar'></span>
             <span className='icon-bar'></span>
           </button>
-            <a href='http://evolvix.org/' target='_blank' className='navbar-brand'>Evolvix</a>
+            <a href='/' className='navbar-brand'><i className='fa fa-home'/>&nbsp;Evolvix</a>
           </div>
           <div className='navbar-collapse collapse'>
             <ul className='nav navbar-nav'>
-              <li><a href='/'>Quests</a></li>
               <li><a href='#' onClick={this.handleSave}>Save</a></li>
               <li><a href='#' onClick={this.handleRun}>Run</a></li>
               <li><a href={[this.state.url, 'all'].join('/')}>Export</a></li>
@@ -213,6 +212,6 @@ var TextAreaFrame = React.createClass({
   render: function () {
     return (<div className='editor' />);
   }
-}); 
+});
 
 React.renderComponent(<Editor id={id} />, document.body);

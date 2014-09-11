@@ -28,25 +28,53 @@ var Landing = React.createClass({
       <div>
         <div className='navbar navbar-inverse navbar-fixed-top'>
           <div className='navbar-header'>
-          <button type='button' className='navbar-toggle collapsed'
-                  data-toggle='collapse' data-target='.navbar-collapse'>
-            <span className='icon-bar'></span>
-            <span className='icon-bar'></span>
-            <span className='icon-bar'></span>
-          </button>
-            <a href='http://evolvix.org/' target='_blank' className='navbar-brand'>Evolvix</a>
+            <button type='button' className='navbar-toggle collapsed'
+                    data-toggle='collapse' data-target='.navbar-collapse'>
+              <span className='icon-bar'></span>
+              <span className='icon-bar'></span>
+              <span className='icon-bar'></span>
+            </button>
+            <a href='/' className='navbar-brand'><i className='fa fa-home' />&nbsp;Evolvix</a>
           </div>
           <div className='navbar-collapse collapse'>
             <ul className='nav navbar-nav'>
-              <li><a href='/'>Quests</a></li>
               <li><a href='#' onClick={this.handleImport}>Import</a></li>
+            </ul>
+            <ul className='nav navbar-nav navbar-right'>
+              <li><a href='/docs' target='_blank'>Help</a></li>
+              <li><a /></li>
             </ul>
           </div>
         </div>
         <div className='container-fluid'>
           <div className='row'>
+            <ul className='nav nav-pills ' >
+              <li>
+                <a href='/docs'>
+                  <i style={{fontSize: '72px', display: 'table-cell'}} className='fa fa-book' />
+                  <span style={{display: 'table-cell',
+                                verticalAlign: 'middle'}}>&nbsp;Read the user interface documentation</span>
+                </a>
+              </li>
+              <li>
+                <a href='/lang'>
+                  <i style={{fontSize: '72px', display: 'table-cell'}} className='fa fa-cogs' />
+                  <span style={{display: 'table-cell',
+                                verticalAlign: 'middle'}
+                  }>&nbsp;Read the Evolvix language documentation</span>
+                </a>
+              </li>
+              <li>
+                <a href='/lang' target='_blank'>
+                  <i style={{fontSize: '72px', display: 'table-cell'}} className='fa fa-bookmark-o' />
+                  <span style={{display: 'table-cell',
+                                verticalAlign: 'middle'}
+                  }>&nbsp;Visit the Evolvix website</span>
+                </a>
+              </li>
+            </ul>
             <NewQuestForm />
-            <QuestList ref='questList' url='/quest'/>
+            <QuestList ref='questList' url='/quest' />
           </div>
         </div>
       </div>

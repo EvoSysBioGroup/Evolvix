@@ -77,6 +77,10 @@ var Viewer = React.createClass({
           </div>
           <div className='navbar-collapse collapse'>
             <p className='navbar-text annotation-bar'>{this.state.annotation}</p>
+            <ul className='nav navbar-nav navbar-right'>
+              <li><a href='/docs' target='_blank'>Help</a></li>
+              <li><a /></li>
+            </ul>
             <form className='navbar-form navbar-right annotate-form' onSubmit={this.setAnnotation}>
               <div className="form-group">
                 <input name='val' type="text" ref='annotationInput' className="form-control" placeholder='Annotation' />
@@ -205,7 +209,7 @@ var SnapShotView = React.createClass({
   getInitialState: function () {
     return {doc: new ace.EditSession('')};
   },
-  componentDidMount: function () {    
+  componentDidMount: function () {
     var editor = ace.edit(this.getDOMNode());
     editor.setReadOnly(true);
     editor.setSession(this.state.doc);

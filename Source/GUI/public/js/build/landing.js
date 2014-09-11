@@ -28,25 +28,53 @@ var Landing = React.createClass({displayName: 'Landing',
       React.DOM.div(null, 
         React.DOM.div( {className:"navbar navbar-inverse navbar-fixed-top"}, 
           React.DOM.div( {className:"navbar-header"}, 
-          React.DOM.button( {type:"button", className:"navbar-toggle collapsed",
-                  'data-toggle':"collapse", 'data-target':".navbar-collapse"}, 
-            React.DOM.span( {className:"icon-bar"}),
-            React.DOM.span( {className:"icon-bar"}),
-            React.DOM.span( {className:"icon-bar"})
-          ),
-            React.DOM.a( {href:"http://evolvix.org/", target:"_blank", className:"navbar-brand"}, "Evolvix")
+            React.DOM.button( {type:"button", className:"navbar-toggle collapsed",
+                    'data-toggle':"collapse", 'data-target':".navbar-collapse"}, 
+              React.DOM.span( {className:"icon-bar"}),
+              React.DOM.span( {className:"icon-bar"}),
+              React.DOM.span( {className:"icon-bar"})
+            ),
+            React.DOM.a( {href:"/", className:"navbar-brand"}, React.DOM.i( {className:"fa fa-home"} )," Evolvix")
           ),
           React.DOM.div( {className:"navbar-collapse collapse"}, 
             React.DOM.ul( {className:"nav navbar-nav"}, 
-              React.DOM.li(null, React.DOM.a( {href:"/"}, "Quests")),
               React.DOM.li(null, React.DOM.a( {href:"#", onClick:this.handleImport}, "Import"))
+            ),
+            React.DOM.ul( {className:"nav navbar-nav navbar-right"}, 
+              React.DOM.li(null, React.DOM.a( {href:"/docs", target:"_blank"}, "Help")),
+              React.DOM.li(null, React.DOM.a(null ))
             )
           )
         ),
         React.DOM.div( {className:"container-fluid"}, 
           React.DOM.div( {className:"row"}, 
+            React.DOM.ul( {className:"nav nav-pills " } , 
+              React.DOM.li(null, 
+                React.DOM.a( {href:"/docs"}, 
+                  React.DOM.i( {style:{fontSize: '72px', display: 'table-cell'}, className:"fa fa-book"} ),
+                  React.DOM.span( {style:{display: 'table-cell',
+                                verticalAlign: 'middle'}}, " Read the user interface documentation")
+                )
+              ),
+              React.DOM.li(null, 
+                React.DOM.a( {href:"/lang"}, 
+                  React.DOM.i( {style:{fontSize: '72px', display: 'table-cell'}, className:"fa fa-cogs"} ),
+                  React.DOM.span( {style:{display: 'table-cell',
+                                verticalAlign: 'middle'}
+                  }, " Read the Evolvix language documentation")
+                )
+              ),
+              React.DOM.li(null, 
+                React.DOM.a( {href:"/lang", target:"_blank"}, 
+                  React.DOM.i( {style:{fontSize: '72px', display: 'table-cell'}, className:"fa fa-bookmark-o"} ),
+                  React.DOM.span( {style:{display: 'table-cell',
+                                verticalAlign: 'middle'}
+                  }, " Visit the Evolvix website")
+                )
+              )
+            ),
             NewQuestForm(null ),
-            QuestList( {ref:"questList", url:"/quest"})
+            QuestList( {ref:"questList", url:"/quest"} )
           )
         )
       )
