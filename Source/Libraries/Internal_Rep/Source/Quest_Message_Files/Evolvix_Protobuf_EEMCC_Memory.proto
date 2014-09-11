@@ -1,0 +1,247 @@
+// Purpose of file: Define all Enums for EEMCC
+
+
+// TODO add proper file header for E files...
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
+//  The following line determines the namespace.  
+// package Evolvix.Internal_Representation.Protobuf;  // New
+package Evolvix.Internal_Rep.Protobuf;   // Old ... Switch over later
+
+// Imported files
+// None here:   
+// None here:   import "Evolvix_Protobuf_Basic.proto";
+// None here:   import "Evolvix_Protobuf_General.proto";
+
+
+/////////////////////////// Category specific section composition ////////////////////// 
+ 
+
+
+message ExpressionListMemory_Message {
+
+                            repeated  ExpressionList_Message                 
+    ExpressionList          = 1 ; 
+                            // ExpressionLists are independent and the Compiler
+                            // may have many in the future.
+                            // Still these lists may have context that 
+                            // the compiler needs to check.
+                      
+                            
+    // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
+            
+            // MemoryLimits etc go here...  later.    
+            // No need for any content here; all that is in the ExpressionLists.            
+
+}          
+
+
+
+
+message ExpressionList_Message {
+
+                            repeated  uint64                 
+    Symbol_ID               = 1 ; 
+                            // Potential Names, Types, Context or other Info
+                            // information for the List can be stored in the 
+                            // Symbol_ID_Message here with the Symbol_ID given 
+                            // here. (Use only the "Symbol" access class for
+                            // access; later we may store this Info in HDF5)
+                            // Alternatively, they can be more implicitly conveyed 
+                            // by the CallingConvention definition,
+                            // or be more explicitly stored as part of it.
+                            // ==> no need for extra fields.
+                            // The Symbol_ID here is important for all such 
+                            // MetaInfo.
+
+                            repeated    Expression_Message                 
+    Expression              = 2 ; 
+                            // Each Expression in this can stand on its own
+                            // (but may have context that the compiler needs to check).
+        
+
+                            optional    Evolvix_Expression_Message_CallingConvention_ID_EnumMsg    
+                            //   
+    CallingConvention_ID_Default  = 3 [default = EEMCC_CallingConvention_KO_Invalid ] ;       
+                            //
+                            // ==> Default: there is no recommended Default for
+                            //              this ExpressionList.
+                            //     The CallingConventionDefault will be copied
+                            //     to the CallingConvention of individual 
+                            //     Messages, when these are appended, unless
+                            //     another CC is specified.
+                            //
+                            // Encode all other info such as Names, etc. 
+                            // in Fragments unless accessible by Symbol_ID.
+                            // Store according to the sequences laid down in
+                            // the Evolvix Calling Convention that is named 
+                            // here...
+                            // ==> no need for special constructs like:
+                            //     repeated string    Name    = 5 ; etc.
+                            //     no BEST Names for this expression
+                            //     no explicit or implicit identification info ... 
+                            //     All this will be in the Calling Convention defs as needed.
+
+                            optional  Evolvix_Expression_Message_CallingConvention_ID_EnumMsg   
+                            //    
+    CallingConvention_ID_Requirement  = 4 [default = EEMCC_CallingConvention_KO_Invalid ] ;        
+                            // Same as above, only now it is an error if an Expression has
+                            // a different calling convention.
+
+
+                            // Iratxo, you have to set the ID above to :  
+                               
+                            //              EEMCC_Processor_TimeSeriesObserver
+                            
+                            // to conform to the Specs of the new EIR.
+    
+        
+        
+    
+    // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
+                    
+                                        optional  uint64  // Symbol_ID                           
+                SourceFile_Default_ID   = 3      [default = 0 ] ; // 0 = undefined-missing
+                                        // Each Expression can have its own Source attached, but to avoid
+                                        // repetition, a Default can be set for Sources for the whole List,
+                                        // which then can remain empty (unless different).
+                    
+                                        optional  Global_ID                          
+                EvolvixMachineSource    = 3 ; 
+                
+                                        optional  Global_ID                          
+                EvolvixMachineTarget    = 4 ; 
+                                        // Who put this list together and who is to interpret it?
+                                        // Follow clear conventions (to be defined in Design Docs) to avoid chaos.
+                
+                                        optional 
+                                        Expression_Execution_Stage_ID_EnumMsg          
+                ExecutionStage          = 5 ;   
+                                        // Document compiler progress.... To be fully defined in EDDD
+            
+                    
+}                           // ExpressionList_Message
+
+                 
+                // 2014-09-07 LL: please leave the following in place for later. Design under construction. 
+                   
+                message enum Expression_Execution_Stage_ID_EnumMsg {
+                                                        Undefined   = 0   ; 
+                                                        Parsing     = 100 ;
+                                                        Compiling   = 200 ;
+                                                        Running     = 300 ;
+                                                        // .... to be spelled out ...
+                                            }
+
+////////////////////////////////////////////////////////////////////////////////
+
+message Expression_Message {
+
+                            repeated  ExpressionFragment_Message         
+    Fragment                = 1 ; 
+
+
+                            optional  Evolvix_Expression_Message_CallingConvention_ID_EnumMsg       
+    CallingConvention_ID    = 2 [default = EEMCC_CallingConvention_KO_Invalid ] ;        
+                            // See comments above in the ExpressionsList.
+                            // This CC_ID makes it easy to map to each 
+                            // Expression to a different CC if needed.
+
+
+    // Iratxo, you have to set the ID above to :  
+       
+    //              EEMCC_Processor_TimeSeriesObserver
+    
+    // to conform to the Specs of the new EIR.
+    
+    
+
+            // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
+
+                                            optional  uint64  // Symbol_ID                           
+                    SourceFile_ID           = 3       [default = 0 ] ; // 0 = undefined-missing
+                                            // Usually the Symbol_ID of one Source Code File Construct
+                                            // that stores its Global_ID; No need to repeat Global_ID here. 
+                                            // Assumption: 1 single basic Expression is not spread across 
+                                            // multiple files (although a sequence of Expression might be).
+                                            // Any Global_ID Link can serve as Expression Source, as long as it can 
+                                            // interpet the Line and LinePosition that produced the Expression.
+                    
+                    // TODO: Add Source Code Positions  = 4 ;    repeated   (allows expressions to be pieced together...)
+                        
+                                            optional   Memory_ID                          
+                    EvolvixVM_FunctionCall  = 10 ;        
+                                            // If there is a Function that can be called, to evaluate this Expression,
+                                            // it should be stored here ( to save another lookup by the VM dicionary )
+                                            //
+                                            // TODO: Decide: if this is an Evolvix Binary FunctionCall, or what else. There will be several...
+
+}                           // End Expression_Message
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+message ExpressionFragment_Message {
+
+                            optional    ExpressionFragment_ContentType_ID_EnumMsg    
+     ContentType            = 1         [default = Undefined]; 
+                            // 
+                            // No DefaultType to ensure this is set all the time.
+                            // Unclear, if Default would be Text for Float or Int...
+                            // 
+                            // This EnumMsg replaces the need for an 
+                            // Expression_Fragment_LinkType_Enumeration  LinkType
+                            // (These are just special ContentTypes)
+                            //
+                            // Expression_Fragment_Punctuation_Enumeration  Punctuation
+                            // is not needed, since ContentType PunctuationSequence is more efficient.   
+
+                            repeated    string              
+     Text                   = 2         [default = ""] ; // All TextTypes
+                    
+                            repeated    bytes               
+     Bytes                  = 3         [default = ""] ; // All Data that doesn't fit else where  
+
+                            repeated    double              
+     Float64                = 4         [default = 0] ;  // Includes Float32 etc.; bigger floats are bytes.
+
+                            repeated    varint              
+     Uint64                 = 5         [default = 0] ;  // Varint optimal for positive ints below 56 bit. 
+                 
+                            repeated    svarint             
+     Sint64                 = 6         [default = 0] ;  // Varint optimal for negative-positive int mix.
+     
+     
+     // No other Integers   Not Needed generally; create special messages for these types as needed.   
+    
+                            // Add Later  optional Expression_Fragment_PermissionType_ID_EnumMsg    
+     // Permissions         = 1    [default = DefaultType];  (context must define Default Permissions)
+        
+     
+}                           // End ExpressionFragment_Message
+
+
+
+
+
+
+

@@ -1,0 +1,110 @@
+// Purpose of file: Define all Enums for EEMCC et al.
+// Put all CallingConvention_ID_EnumMsg in this file, as they get implemented.
+
+
+// TODO add proper file header for E files...
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
+//  The following line determines the namespace.  
+// package Evolvix.Internal_Representation.Protobuf;  // New
+package Evolvix.Internal_Rep.Protobuf;   // Old ... Switch over later
+
+// Imported files
+// None here:   
+// None here:   import "Evolvix_Protobuf_Basic.proto";
+// None here:   import "Evolvix_Protobuf_General.proto";
+
+
+/////////////////////////// Category specific section composition ////////////////////// 
+ 
+
+
+
+enum Evolvix_Expression_Message_CallingConvention_ID_EnumMsg { // = EEMCC
+
+        
+        option allow_alias = true;  // Now several symbols can point to one number.
+        
+
+    //////// Specific Calling Conventions: Most frequently used at the top:
+    
+    EEMCC_Processor_TimeSeriesObserver      = 11   ; // Work of Iratxo, see     EDDDc512-EEMCC_Processor_TimeSeriesObserver
+    EEMCC_Processor_ZeroMQ_Transaction      = 12   ; // Work of Kurt and Tanner EDDDc513-EEMCC_Processor_ZeroMQ_Transaction
+    EEMCC_Worker_Parser_EvolvixA            = 13   ; // Current Parser Antlr3   EDDDc515-EEMCC_Worker_ParserA      
+
+
+
+
+
+
+    //////// Start from 0 ...
+
+    Invalid         = 0 ; // All map to the same ID...
+    Valid           = 1 ; //  
+    
+    Type_is_KO      = 0 ; // Invalid == False == HasTooManyErrors...
+    Type_is_OK      = 1 ; // Valid   == Consistent   == True  == AllPerfect, No need to spell out; details are stored elsewhere ...
+    Type_is_OKO     = 2 ; // Between OK and KO; hard to decide; Inconsistent Conflicting Integrity Info.
+    
+    Type_is_Unknown = 3 ; // = Undefined = Could be AnyType, or known Type or Invalid
+    AnyType         = 4 ; // Known to be AnyType
+
+    DefaultType     = 5 ; 
+        // Important for later extensions, where older messages will be assumed to have this value.
+
+
+    EEMCC_CallingConvention_KO_Invalid                  = 0   ; // Whole message is invalid, no need to look further.
+    
+    EEMCC_CallingConvention_OK_DefinedElsewhere         = 1   ; // Message is valid; but Calling Convention is stored elsewhere, e.g. in the ExpressionList.
+    EEMCC_CallingConvention_OKO_BreaksExpectation       = 2   ; // Message is invalid, but still readable in part.
+
+    EEMCC_CallingConvention_Unknown                     = 3   ; // Message is valid, but calling convention is Unknown. 
+    EEMCC_CallingConvention_Accepts_AnyType             = 4   ; // Message is valid, and calling convention can be any type.
+    EEMCC_CallingConvention_Default_EvolvixExpression   = 5   ; // The Standard Evolvix Message can be used as default.
+
+    
+    
+                
+              // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
+    
+                    EEMCC_Processor_SetProcessor        = 14   ;  // EDDDc514-EEMCC_Processor_SetProcessor
+
+                    EEMCC_Coordinator           = 20   ; 
+                    EEMCC_Compiler              = 30   ; 
+                    EEMCC_VirtualMachine        = 40   ; 
+                    EEMCC_Worker_General        = 50   ; 
+                    
+                 
+}
+
+
+                 
+                // 2014-09-07 LL: please leave the following in place for later. Design under construction. 
+                   
+                enum Expression_Execution_Stage_ID_EnumMsg {
+                                                        Undefined   = 0   ; 
+                                                        Parsing     = 100 ;
+                                                        Compiling   = 200 ;
+                                                        Running     = 300 ;
+                                                        // .... to be spelled out ...
+                                            }
+
+
+
+

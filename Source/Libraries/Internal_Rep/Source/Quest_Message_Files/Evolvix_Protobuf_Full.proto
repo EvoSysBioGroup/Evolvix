@@ -29,15 +29,29 @@
 package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
-import "Evolvix_Protobuf_Basic.proto";
+// import "Evolvix_Protobuf_EEMCC_Memory.proto";
+// import "Evolvix_Protobuf_Enums.proto";
+// import "Evolvix_Protobuf_Symbol_and_IDs.proto";
+
 import "Evolvix_Protobuf_General.proto";
 import "Evolvix_Protobuf_Special.proto";
+
+// import "Evolvix_Protobuf_EEMCC_Memory.proto";
+import "Evolvix_Protobuf_Enum_BasicTypes.proto";
+// import "Evolvix_Protobuf_Enum_CallingC.proto";
+// import "Evolvix_Protobuf_Symbol_and_IDs.proto";
  
 
 //////////////////////////  Protobuf defs of Quest and all Categories  /////////////////// 
 
 
 message Quest {  
+
+
+ //    repeated QuestRun_Message               QuestRun          = 12;    
+            //  New EIR lives in a QuestRun for now until we integrate HDF5...
+            //  This does not clash with the old EIR...
+    
 
     repeated string                         SourceFile         = 1;    //  all files parsed as part of this Quest
     optional InfoBlock_Source               Info               = 2;    //
@@ -53,7 +67,33 @@ message Quest {
     repeated TimeSeries_Category            TimeSeries         = 9;    // 
      
     repeated Simulation_Category            Simulation         = 10;   //  
+    
+    
+    
+    
+    
+    
 }
+
+
+
+
+ // message QuestRun_Message {
+ //                             repeated  ExpressionListMemory_Message                 
+ //     repeated  ExpressionListMemory    = 1 ; 
+ //                             // Maintain multiple as needed; At least 2 should be possible
+ //                             // to facilitate garbage collection.     
+ //         
+ //         SymbolListMemory_Message
+ //         
+ // }
+
+
+
+
+
+
+
 
 message Model_Category {  
     optional Item_Sections                  General            = 1;    //  
