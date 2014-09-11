@@ -42,13 +42,12 @@ The following symbols can be used for commenting::
     
     !--  A  !--  nestable  --!    multi-line comment that works --!
     
+    
+..
     !Info (  "Put a OneLineSummary of your Details here at the beginning"
-    
         """ Here is a long list of "Details" that we plan to share..."""
-    
         !L This is a comment inside of an InfoBlock, 
         !L which is a bigger and better organized comment
-    
     )
 
 Do not put any of these inside of a TimeSeries statement (else the parser will
@@ -92,8 +91,8 @@ This must be present in every Quest.
         Evolvix Quest ( 
             InfoType: "OneLineSummary" "Details" AuthorLines  (
                 InfoBlockList
-            } 
-        }
+            ) 
+        )
     
     
     **Arguments**
@@ -163,7 +162,7 @@ This must be present in every Quest.
     
     Code::
     
-        Evolvix Quest { 
+        Evolvix Quest ( 
             Question: "What do foxes and rabbits to after some time?" 
             """
             This is the completely optional DetailsText. 
@@ -175,7 +174,7 @@ This must be present in every Quest.
             Modified by AuthorY   on 2014-03-63 version v0r2c0  
             Created by  AuthorX   on 2014-01-23 version v0r1c0 
             
-            {
+            (
                 Hypothesis: """Oscillations do not overlap"""  
                             "  Details: how different will they be? " 
                 Created by Researcher_NoSpaces  on 2014-07-17 version v0r2c0 
@@ -183,8 +182,8 @@ This must be present in every Quest.
                 Created by Researcher_2  on 2014-07-17 version v0r2c0 
                 Unknown: "Their Dynamics"  """ Detailed questions """
                 Created by Someone  on 2014-07-17 version v0r2c0 
-            }
-        }
+            )
+        )
     
 
  
@@ -488,207 +487,3 @@ as discussed more below.
     The default for ListOf_CommaSeparated_Values is an empty list. 
 
             
-            
-..  
-  
-   All the following has been outcommented, because it needs updates.            
-            
-            *Value*, *ValueMin*, *ValueMax*, *ListOf_CommaSeparated_Values*
-                Any number allowed, negative Part Amounts make no sense, but negative fluxes do.
-                The ValueUnit will specify more details about the meaning of the Values                
-                The List must contain only numbers, each separated by a comma and nothing else
-                else Evolvix 0.2.0 would crash.
-                ValueMin must be smaller than ValueMax, both default to +-1e100
-                The default for ListOf_CommaSeparated_Values is an empty list. 
-            
-            
-            *DifferenceMeasure*, *DifferenceType*
-                The DifferenceMeasure(s) provide a quantitative cutoff for
-                the difference between current value and last recorded value.
-                DifferenceMeasure must be >= 0 and defaults to 0.05.
-                DifferenceType can be any of the known methods: 
-                
-                *    % Relative Difference  = see relative error definition.
-                    
-                *    Absolute Difference  = same units as observed values. 
-                    
-                *    Magnitudinal Difference  = decadic logarithm of ratio of differences (see Error of Magnitude in Loewe 2007, SWP&E)
-            
-                *    RelAbsMix Difference  = mixes relative and absolute differences (Weighted Root Mean Square, see SunDials manual)
-                    
-                and defaults to Magnitudinal.
-                
-                You can use one of the following lines to specify both:
-                  
-                *    Report whenever values change by    5 [% Relative Difference ]   
-                *    Report whenever values change by  100 [  Absolute Difference ]  
-                *    Report whenever values change by  0.05 [  Magnitudinal Difference ]  
-                *    Report whenever values change by  0.1, 0.2 [  RelAbsMix Difference ]  
-            
-                
-            
-            
-            **Details**
-            
-            This "sentence" as most in Evolvix 0.2.0 is case-sensitive and due to parser restrictions
-            (see below) you cannot add comments or change the order of the statements.
-            
-            The times for  “Report values when crossing times” must be after or when the 
-            simulation starts and before it stops. Note that these time values 
-            can be greater than STOPVAL.
-            
-            If the user specifies a query, then she must specify what Parts she wants to observe in 
-            ListOf_CommaSeparated_PartNames. 
-            If the user does not specify one of the other inputs, Evolvix will use one of the default values 
-            in its place.
-            
-            "Ignore values" may not work for deterministic simulations if the values are greater or equal to 1000.
-            
-            **Example**
-            
-            Code::
-            
-                
-                TimeSeries 1   {
-                    Report Simultaneously the Amount of Part        Lynx, Hares
-                    From                                         5 
-                    Until                                       100	 
-                    Ignore values below                         200	
-                    Ignore values above                         10000 
-                    Report whenever values change by            100   [ Absolute Difference ]  
-                    Report times when crossing values           200, 9000, 683
-                    Report values when crossing times           5,22,25,27,30
-                }
-                
-                TimeSeries 2   {  
-                    Report Simultaneously the Amount of Part        Hares 
-                    From                    0    ["years"] 
-                    Until                   100  ["years"]    
-                    Report whenever values change by 20 [% Relative Difference]   
-                }
-                
-            It is possible to report Flux::
-            
-                TimeSeries  {  
-                        Report Separately the Flux of Part           Lynx, Hares 
-                } 
-            
-            
-             
-            
-            
-            
-            
-            TimeSeries of Amounts Separately 
-            --------------------------------------------------------------------------------
-            
-            This way of recording TimeSeries saves most time and space but is also less convenient
-            for some tasks, especially those that assume that all TimeSeries have the 
-            same length. Here is how to Report these:
-            
-            
-            Code::
-                
-                TimeSeries UserIndex Name {  
-                    Report Separately the Amount of Part        ListOf_CommaSeparated_PartNames
-                    From                                        StartTime           ["TimeUnit"] 
-                    Until                                       StopTime            ["TimeUnit"]
-                    Ignore values below                         ValueMin            [“ValueUnit”]
-                    Ignore values above                         ValueMax            [“ValueUnit”]
-                    Report whenever values change by            100                 [ Absolute Difference ]  
-                    Report times when crossing values		    ListOf_CommaSeparated_Times
-                    Report values when crossing times 	        ListOf_CommaSeparated_Values
-                } 
-                
-            See above for Argument explanations. 
-            
-            "Separately" as an option is switched on by default if no other time series query is specified.
-            
-            It is possible to report Flux::
-            
-                TimeSeries  {  
-                        Report Separately the Flux of Part           Lynx, Hares 
-                } 
-            
-                
-                
-            
-            
-            TimeSeries Regular  
-            --------------------------------------------------------------------------------
-            
-            The time series observations above are clever in that they guarantee that no
-            big changes will be missed (within the specified accuracy) and that
-            only the data necessary is reported and not more.
-            
-            However sometimes value readings are needed at regular time intervals. 
-            
-            This can be obtained with the following query:
-            
-            Code::
-            
-                 Report whenever times change by 20 [ "years" ] // interval length
-                     
-            It is still possible to add requests for additional times or the crossing of
-            special values:
-            
-            Code::
-            
-                Report values when crossing times           10,90
-            
-            
-            **Example**
-            
-            This simple example combines it all. 
-            
-            Code::
-            
-                 TimeSeries 3 {  
-                    Report Separately the Amount of Part Lynx  
-                    Report whenever times change by 2 [ "min" ] //this is by interval  
-                    Report values when crossing times           10,90
-                }
-            
-            It is not possible to set Lower or Upper value limits for this way of observing Timeseries. 
-            
-            
-            In this case no other filters are available and trying to use them will not work. 
-            
-            
-            Default Values for regular time steps 1/2000th of the simulation end time.
-            
-            
-            
-            TimeSeries Parser Problems  
-            --------------------------------------------------------------------------------
-            
-            **Bad Code Examples to help you Debug Evolvix 0.2.0 code**
-            
-            Due to some deficiencies in the parser  
-            
-                1. you cannot swap the order of statement in a TimeSeries query and
-                2. you cannot add comments inside of any list of Times, Values or 
-                   PartsNames that are accepted by TimeSeries
-                
-            
-            The following code will lead to a parser error and will 
-            not report what it should, or even crash. 
-            We plan to fix this in the next release.
-            Here is what you should NOT do:
-            
-            Code::
-            
-                 TimeSeries BAD_CODE_EXAMPLE  {  
-                    Report Separately the Amount of Part Lynx  
-                    Report values when crossing times           10,90
-                    Report whenever times change by 2 [ "min" ] // the order is wrong    
-                }
-            
-            
-                 TimeSeries REALLY_BAD_CODE_EXAMPLE_WILL_CRASH_THE_PARSER {  
-                    Report Separately the Amount of Part Lynx  // this comment is fatal
-                    Report values when crossing times      10,90  // this comment is fatal
-                    // This comment is fatal too, the new line does not help.
-                    // Essentially, whenever the TimeSeries expects a list of Times, Values or PartsNames,
-                    // you cannot add a comment without crashing the parser. 
-                 }
