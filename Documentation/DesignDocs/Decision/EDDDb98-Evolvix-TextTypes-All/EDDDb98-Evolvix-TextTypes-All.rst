@@ -215,90 +215,44 @@ Evolvix Text Types: Parser Rules for recognizing....
 ********************************************************************************
 
 
-                                
-                
-                ByteSequence   = 601 ;
-                Text           = 602 ;        // By default UTF-8
-                Text_UTF8      = 602 ;        // Maps to same ID as Text
-                Text_7bit      = 603 ; 
-                Text_6bit      = 604 ;
-                Text_5bit      = 605 ;
-                Text_4bit      = 606 ; 
-                Text_2bit      = 607 ;
-                Text_1bit      = 608 ;
-                
-                ByteSequence_Pair   = 611 ;
-                Text_Pair           = 612 ;        // By default UTF-8
-                Text_UTF8_Pair      = 612 ;        // Maps to same ID as Text
-                Text_7bit_Pair      = 613 ; 
-                Text_6bit_Pair      = 614 ;
-                Text_5bit_Pair      = 615 ;
-                Text_4bit_Pair      = 616 ; 
-                Text_2bit_Pair      = 617 ;
-                Text_1bit_Pair      = 618 ;
-                
-                ByteSequence_Triple    = 621 ;
-                Text_Triple            = 622 ;        // By default UTF-8
-                Text_UTF8_Triple       = 622 ;        // Maps to same ID as Text
-                Text_7bit_Triple       = 623 ; 
-                Text_6bit_Triple       = 624 ;
-                Text_5bit_Triple       = 625 ;
-                Text_4bit_Triple       = 626 ; 
-                Text_2bit_Triple       = 627 ;
-                Text_1bit_Triple       = 628 ;
-                
-                ByteSequence_Quad   = 631 ;
-                Text_Quad           = 632 ;        // By default UTF-8
-                Text_UTF8_Quad      = 632 ;        // Maps to same ID as Text
-                Text_7bit_Quad      = 633 ; 
-                Text_6bit_Quad      = 634 ;
-                Text_5bit_Quad      = 635 ;
-                Text_4bit_Quad      = 636 ; 
-                Text_2bit_Quad      = 637 ;
-                Text_1bit_Quad      = 638 ;
-                
-                ByteSequence_List   = 641 ;
-                Text_List           = 642 ;        // By default UTF-8
-                Text_UTF8_List      = 642 ;        // Maps to same ID as Text
-                Text_7bit_List      = 643 ; 
-                Text_6bit_List      = 644 ;
-                Text_5bit_List      = 645 ;
-                Text_4bit_List      = 646 ; 
-                Text_2bit_List      = 647 ;
-                Text_1bit_List      = 648 ;
-                
-                
-                
-                
+
+        Text                    = 20 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+        Text_List               = 21 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+        
+
+        Text_PunctuationSequence            = 22 ;  //  
+        Text_Characters_Upper_AtoZ_ASCII    = 23 ;  //   
+        Text_Characters_Lower_atoz_ASCII    = 24 ;  //   
+        Text_Digit_ASCII                    = 25 ;  //    
+        
+        
+        Text_Identifier                     = 26 ;  //    
+        Text_Identifier_List                = 27 ;  //    
+        Text_Number                         = 28 ;  //   incl float; any conversion; but only 1 single number...  
+        Text_Number_List                    = 29 ;  //    
+        Text_UserIndex                      = 30 ;  //    
+        Text_UserIndex_List                 = 31 ;  //   
+         
+        Text_SemanticVersion                = 32 ;  //    
+        Text_URL                            = 33 ;  //    
+        Text_URI                            = 34 ;  //    
+        
+        TimeStamp_Text                      = 40 ;  //    
+        TimeStamp_NTPv4_128bit              = 41 ;  //   Raw time bits  
 
 
-
+        Link_Global_ID_Text         = 50;   // For mapping textual representations in source code...
+        Link_QuestWide_ID_Text      = 51;
+        Link_Memory_ID_Text         = 52;
+        Link_Symbol_ID_Text         = 53;
+        Link_Local_ID_Text          = 54;
+        
+        Link_Global_ID              = 55;   // binary most efficient link storage...
+        Link_QuestWide_ID           = 56;
+        Link_Memory_ID              = 57;
+        Link_Symbol_ID              = 58;
+        Link_Local_ID               = 59;
                 
-                Text           = 1 ;        // By default UTF-8
-                TextPair       = 2 ;        // By default UTF-8
-                TextList       = 3 ;        // By default UTF-8
-                Text_UTF8      = 1 ;        // Maps to same ID as Text
-                Text_UTF8_Pair = 2 ;        // Maps to same ID as Text
-                Text_UTF8_List = 3 ;        // Maps to same ID as Text
-                
-                Text_7bit      = 4 ; 
-                Text_7bit_Pair = 5 ; 
-                Text_7bit_List = 6 ; 
-                Text_6bit      = 7 ;
-                Text_6bit_Pair = 8 ;
-                Text_6bit_List = 9 ;
-                Text_5bit      = 10 ;
-                Text_5bit_Pair = 11 ;
-                Text_5bit_List = 12 ;
-                Text_4bit      = 13 ; 
-                Text_4bit_Pair = 14 ; 
-                Text_4bit_List = 15 ; 
-                Text_2bit      = 16 ;
-                Text_2bit_Pair = 17 ;
-                Text_2bit_List = 18 ;
-                Text_1bit      = 19 ;
-                Text_1bit_Pair = 20 ;
-                Text_1bit_List = 21 ;
                 
 
 
@@ -372,7 +326,65 @@ Parser Relevant:
 
 
 
-
+                
+        ////////////////  Texts and Sequences                
+                
+        //      ByteSequence    = 701 ;  //   == Designated FrequentlyUsed => Near the Top with smaller number
+        //      Text            = 702 ;  //   == Designated FrequentlyUsed => Near the Top with smaller number
+                Text_UTF8       = 702 ;  // By default UTF-8 Maps to same ID as Text
+                Text_7bit       = 703 ; 
+                Text_6bit       = 704 ;
+                Text_5bit       = 705 ;
+                Text_4bit       = 706 ; 
+                Text_3bit       = 707 ;
+                Text_2bit       = 708 ;
+                Text_1bit       = 709 ;
+                
+                ByteSequence_Pair    = 711 ;
+                Text_Pair            = 712 ;        // By default UTF-8
+                Text_UTF8_Pair       = 712 ;        // Maps to same ID as Text
+                Text_7bit_Pair       = 713 ; 
+                Text_6bit_Pair       = 714 ;
+                Text_5bit_Pair       = 715 ;
+                Text_4bit_Pair       = 716 ; 
+                Text_3bit_Pair       = 717 ;
+                Text_2bit_Pair       = 718 ;
+                Text_1bit_Pair       = 719 ;
+                
+                ByteSequence_Triple     = 721 ;
+                Text_Triple             = 722 ;        // By default UTF-8
+                Text_UTF8_Triple        = 722 ;        // Maps to same ID as Text
+                Text_7bit_Triple        = 723 ; 
+                Text_6bit_Triple        = 724 ;
+                Text_5bit_Triple        = 725 ;
+                Text_4bit_Triple        = 726 ; 
+                Text_3bit_Triple        = 727 ;
+                Text_2bit_Triple        = 728 ;
+                Text_1bit_Triple        = 729 ;
+                
+                ByteSequence_Quad    = 731 ;
+                Text_Quad            = 732 ;        // By default UTF-8
+                Text_UTF8_Quad       = 732 ;        // Maps to same ID as Text
+                Text_7bit_Quad       = 733 ; 
+                Text_6bit_Quad       = 734 ;
+                Text_5bit_Quad       = 735 ;
+                Text_4bit_Quad       = 736 ; 
+                Text_3bit_Quad       = 737 ;
+                Text_2bit_Quad       = 738 ;
+                Text_1bit_Quad       = 739 ;
+                
+      //        ByteSequence_List    = 741 ;  //   == Designated FrequentlyUsed => Near the Top with smaller number
+      //        Text_List            = 742 ;  //   == Designated FrequentlyUsed => Near the Top with smaller number
+                Text_UTF8_List       = 742 ;  // By default UTF-8 Maps to same ID as Text
+                Text_7bit_List       = 743 ; 
+                Text_6bit_List       = 744 ;
+                Text_5bit_List       = 745 ;
+                Text_4bit_List       = 746 ; 
+                Text_3bit_List       = 747 ;
+                Text_2bit_List       = 748 ;
+                Text_1bit_List       = 749 ;
+                
+                
 
 
 
