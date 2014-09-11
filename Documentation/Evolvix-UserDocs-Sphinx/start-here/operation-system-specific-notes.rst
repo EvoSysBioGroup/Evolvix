@@ -59,8 +59,9 @@ Linux: Compatibility notice
 This version is currently available in 64bit-release compiled form for
 
     - Ubuntu 14.04 LTS ("Trusty Tahr")
+    
 
-We have not tested other distributions.
+We can get you a RedHat version, but have not tested other distributions.
 We are interested in making Evolvix compatible with other 
 Linux distributions in the future. 
 
