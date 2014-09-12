@@ -152,19 +152,19 @@ If Semantic Versioning is used, then the following format is recommended::
 
 Code::
 
-    Evolvix Quest { 
+    Evolvix Quest ( 
         Question: "What do foxes and rabbits to after some time?" 
         """
         This is the completely optional DetailsText. 
         You can write whatever you want here, using any 7bit ASCII characters you want, eg. *$*Q#$&*2434 () {}
         Use triple quotes to encapsulate the DetailsText, in order to allow for including "Quotes".
         """
-        // AuthorLines
+        !L AuthorLines
         Reviewed by AuthorZ   on 2014-07-17 version 45.234.2.1  
         Modified by AuthorY   on 2014-03-63 version v0r2c0  
         Created by  AuthorX   on 2014-01-23 version v0r1c0 
         
-        {
+        (
             Hypothesis: """Oscillations do not overlap"""  
                         "  Details: how different will they be? " 
             Created by Researcher_NoSpaces  on 2014-07-17 version v0r2c0 
@@ -172,10 +172,10 @@ Code::
             Created by Researcher_2  on 2014-07-17 version v0r2c0 
             Unknown: "Their Dynamics"  """ Detailed questions """
             Created by Someone  on 2014-07-17 version v0r2c0 
-        }
-    }
+        )
+    )
 
-
+.. For Laurence: I thought comments were using the /!! !!/ format, but the parser complained when I wrote that. It did, however, accept a comment using !L. The rest of the comments in this manual are in the // format. Once I know for sure which syntax you would like to use for comments, I can change the rest of the comments in this manual.
  
 
 Initial Amount
@@ -391,10 +391,10 @@ Currently Actions are not reversible.
 
 Code::
 
-    Action {   A + B              ---[ Rate = 1 ]--->              C }
+    Action (   A + B              ---[ Rate = 1 ]--->              C )
            
     Action 23.5 MyExampleAction 
-    {   
+    (   
         A_Very_Long_Chemical_Name_Following_Some_Standard_Or_Encoding_Space
     +   B_Shorter_PartName
     +   C_PartName_Makes_Sure_This_ActionCertainlyDoesNotFitInALine
@@ -404,7 +404,7 @@ Code::
     ]-----------------------------------------------------------------------> 
         ParameterX 
     +   D_Product 
-    }
+    )
 
 
 
@@ -524,7 +524,7 @@ in its place.
 Code::
 
     
-    TimeSeries 1   {
+    TimeSeries 1   (
         Report Simultaneously the Amount of Part        Lynx, Hares
         From                                         5 
         Until                                       100	 
@@ -533,20 +533,22 @@ Code::
         Report whenever values change by            100   [ Absolute Difference ]  
         Report times when crossing values           200, 9000, 683
         Report values when crossing times           5,22,25,27,30
-    }
+    )
     
-    TimeSeries 2   {  
+    TimeSeries 2   (  
         Report Simultaneously the Amount of Part        Hares 
         From                    0    ["years"] 
         Until                   100  ["years"]    
         Report whenever values change by 20 [% Relative Difference]   
-    }
+    )
+    
+.. For Laurence: When I copy and paste the above two TimeSeries into the default quest, the parser complains about the brackets around the word "years" in the "From" line. It also complains about the square brackets for units in other examples of code in this manual. 
     
 It is possible to report Flux::
 
-    TimeSeries  {  
+    TimeSeries  (  
             Report Separately the Flux of Part           Lynx, Hares 
-    } 
+    ) 
 
 
  
@@ -618,11 +620,11 @@ This simple example combines it all.
 
 Code::
 
-     TimeSeries 3 {  
+     TimeSeries 3 (  
         Report Separately the Amount of Part Lynx  
         Report whenever times change by 2 [ "min" ] //this is by interval  
         Report values when crossing times           10,90
-    }
+     )
 
 It is not possible to set Lower or Upper value limits for this way of observing Timeseries. 
 

@@ -2,6 +2,8 @@
 Operating System specific notes on Evolvix
 ********************************************************************************
 
+.. For Laurence: I believe this document appears twice in the pdf file - once on page five, and again on page 31
+
 Below is a list of supported operating systems. 
 
 If porting Evolvix to an operating system that is not listed here would be

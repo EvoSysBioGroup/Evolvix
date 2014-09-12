@@ -104,7 +104,8 @@ you can always find it here:
           type "xdg-open help.html"
           (or only "xdg-open help" or less and hit the "tab" key to auto-complete)
           hit "enter" to start your default browser
-          
+
+.. For Laurence: when I type "open help.html" and hit enter, nothing happens.          
 
 | We aim to find the best possible way for making Evolvix help as accessible as possible. 
 | So if you would like to see a particular improvement, please do let us know. 

@@ -84,6 +84,7 @@ documenting our **Question**:
 	      """
     } 
 
+.. For Laurence: if I remember our conversation correctly from this afternoon, the curly brackets will rain for quests?
 
 Here we have declared that our Quest is devoted to answering the question specified.
 A one-line-summary of the Question is provided first (in single-double quotes) and
@@ -299,10 +300,10 @@ Let's look at the complete **Quest**:
 	**Initial Amount** of Hares = 27000
 	**Initial Amount** of Lynx = 8500
 	
-	**Action** Hares_Breeding { 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares}
-	**Action** Lynx_Eating    { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
-	**Action** Lynx_Breeding  { 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx }
-	**Action** Lynx_Dying     {           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx }
+	**Action** Hares_Breeding ( 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares)
+	**Action** Lynx_Eating    ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx )
+	**Action** Lynx_Breeding  ( 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx )
+	**Action** Lynx_Dying     (           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx )
 	
 	**Simulate** deterministically until 5
 

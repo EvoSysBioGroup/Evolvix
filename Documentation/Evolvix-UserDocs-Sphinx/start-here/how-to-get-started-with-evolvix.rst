@@ -119,6 +119,7 @@ MacOSX, Linux and other Unix systems::
   
   cd "file path"/Evolvix
 
+.. For Laurence: Is there a way to make a page break here so that the next two lines are together on the page?
 
 Windows::
  
@@ -344,8 +345,7 @@ Evolvix produces the following sample output on the command line (with a bit mor
 It shows the various phases of a run and can be helpful for determining, 
 where something went wrong. 
 
-
-
+.. For Laurence: it might be worth it to say something about timeseries here, as they automatically pop up after successfully running a Quest
 
 Navigating Evolvix
 ------------------------------------------------------------------------------------------
