@@ -169,7 +169,7 @@ This must be present in every Quest.
             You can write whatever you want here, using any 7bit ASCII characters you want, eg. *$*Q#$&*2434 () {}
             Use triple quotes to encapsulate the DetailsText, in order to allow for including "Quotes".
             """
-            // AuthorLines
+            !L AuthorLines
             Reviewed by AuthorZ   on 2014-07-17 version 45.234.2.1  
             Modified by AuthorY   on 2014-03-63 version v0r2c0  
             Created by  AuthorX   on 2014-01-23 version v0r1c0 
