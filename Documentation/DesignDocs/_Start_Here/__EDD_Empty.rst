@@ -1,6 +1,10 @@
 |  _`EDD_Empty`                                   = brief stable EDD link target 
 |  _`__EDD_Empty`                              = explicit stable EDD link target
 
+.. Please Scroll to the great white space at ca line 100-150. Start typing there.
+   Ignore the following header (unless you learned how to read it).
+
+
 .. DELETE Below THIS LINE until you see a similar Line DELETE Below THIS LINE DELETE Below THIS LINE DELETE Below THIS LINE 
  
 ###############################################
@@ -150,6 +154,7 @@ Created  by AuthorName   on 2014-00-00 version v0r0c1 "Brief_comment_on_what_was
 ..     * List all TODOs here.
 ..     * Get stable EDD Identifier approved
 ..     * Do pre-review consultation(s) with _________________ 
+..     * Adjust Header above... 
 ..     * Review and grading 
 ..     * TODO: Adjust Links + commit address!
 ..     * Deletable Comment on using TODO lists: 
@@ -161,6 +166,82 @@ Created  by AuthorName   on 2014-00-00 version v0r0c1 "Brief_comment_on_what_was
 
 Introduction 
 ################################################################################
+
+
+
+
+
+
+
+
+
+
+
+        Start Typing Here....
+        
+        Don't worry about formatting for now.
+        
+        Just get started writing.
+        
+        Commit to your Git space with EDDD Title in commit and KO after its name 
+        (unless your texts are ready for reviewing, see EDDDa4_ ).
+        
+        
+        
+        If you want to format, 
+        stick to 80 characters per line and 
+        use instructions on reStructuredText in links at the bottom of file ...
+        
+        
+        Ignore header above
+        (unless you already know how to navigate it).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 See ``Documentation/DesignDocs/_Start_Here/Evolvix_DesignDocs_Quickstart.rst``
