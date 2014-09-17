@@ -1,0 +1,20 @@
+extends layout
+block main
+  ul.help-banner
+    li.help-banner-item
+      a(href='/docs')
+        span
+          i.fa.fa-book
+          span Read the user interface documentation
+    li.help-banner-item
+      a(href='/lang')
+        span
+          i.fa.fa-cogs
+          span Read the Evolvix language documentation
+    li.help-banner-item
+      a(href='http://evolvix.org', target='_blank')
+        span
+          i.fa.fa-bookmark-o
+          span Visit the Evolvix website
+  #main
+  script(src='/js/home.js')

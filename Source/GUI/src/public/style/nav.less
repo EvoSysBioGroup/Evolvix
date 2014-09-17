@@ -2,16 +2,38 @@
 @import 'bootstrap/mixins.less';
 
 
-.e-navbar {
+navbar {
   .navbar;
   .navbar-inverse;
   .navbar-fixed-top;
+
+  a {
+    .navbar-inverse .navbar-brand;
+  }
+
+  button {
+    .navbar-inverse .navbar-toggle;
+  }
 }
 
-.e-navbar-header {
+navbar-header {
   .navbar-header;
-}
 
-a {
-  .navbar-brand;
+  a {
+    .navbar-brand;
+  }
+  button {
+    .navbar-toggle;
+  }
+}
+nav {
+  .navbar-collapse;
+  ul {
+    .nav;
+    .navbar-nav;
+  }
+
+  ul>li>a:hover, ul>li>a:focus {
+    background-color: transparent;
+  }
 }

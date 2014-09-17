@@ -1,3 +1,5 @@
 quests/**
 bin/**
 tmp/**
+node_modules/**
+build/**

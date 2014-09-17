@@ -11,6 +11,7 @@ router.get('/', function (req, res) {
 });
 
 router.post('/', function (req, res) {
+  console.log(req.body);
   store.newQuest(req.body.questName, function (err, quest) {
     if (err) return res.send({err: err.message});
     res.send(quest);

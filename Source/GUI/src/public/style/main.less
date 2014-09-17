@@ -6,3 +6,72 @@
 @import "nav.less";
 @import "header.less";
 @import "footer.less";
+
+body {
+  padding-top: 50px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #959595;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.help-banner {
+  .nav;
+  .nav-pills;
+  &>li+li {
+    margin-left: 0;
+  }
+}
+
+.help-banner-item {
+  .make-md-column(4);
+  a {
+    color: #222;
+    span {
+      display: inline;
+      i {
+        vertical-align: middle;
+        font-size: 480%;
+      }
+      span {
+        vertical-align: middle;
+        padding-left: 1em;
+      }
+    }
+  }
+}
+
+.new-quest-form {
+  .make-md-column(6);
+  padding-top: 2em;
+  form {
+    div {
+      .input-group;
+      input {
+        .form-control;
+        .input-group .form-control;
+      }
+    }
+    .err {
+        .has-error .form-control;
+    }
+  }
+}
+
+.quest-list {
+  .make-md-column(6);
+  padding-top: 2em;
+  ul {
+    li {
+      .make-md-column(12);
+      a span {
+        color: #222;
+        padding-left: 1em;
+      }
+    }
+  }
+}

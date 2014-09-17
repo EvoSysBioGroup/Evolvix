@@ -33,11 +33,13 @@ app.use(less(path.join(__dirname, 'src', 'public'), {
 }));
 
 app.use(express.static(path.join(__dirname, 'build', 'public')));
+app.use(express.static(path.join(__dirname, 'include', 'public')));
+
 
 app.use('/quest', api);
 
 app.get('/', function (req, res) {
-  res.render('landing');
+  res.render('home', {title: 'Home'});
 });
 
 app.get('/test', function (req, res) {
