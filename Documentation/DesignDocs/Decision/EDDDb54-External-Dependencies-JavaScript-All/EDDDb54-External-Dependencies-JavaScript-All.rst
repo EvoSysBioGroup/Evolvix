@@ -135,6 +135,8 @@ Introduction
 
 
 
+        If you just have raw material that you are happy to commit to the repository 
+        please add it below.
 
 
 
@@ -157,6 +159,33 @@ Introduction
 
 
 
+--- Raw Material for this-------------------
+
+LL to Vaibhav and everybody else (email 2014-09-17 excerpts):
+
+Here is a summary on plotting in Evolvix. Some thought already went into preselecting D3 
+and related multi-dimensional data extensions (I searched for quite some time over the last year). Here are the links to what I currently consider the best available:
+
+	http://d3js.org
+	http://dc-js.github.io/dc.js/
+	http://square.github.io/crossfilter/
+	https://github.com/dc-js
+
+Ideally, the goal is to find a CallingConvention that allows Evolvix expressions 
+to be mapped to Javascript in such a way that this is safe to do and that we can 
+call most or all of the library functions in these libraries. That would enable 
+Evolvix users to direct the construction of their graphs in JavaScript and would
+ be ultimately cool. 
+
+Tanner and I had some early sessions on how this might work, but much needs 
+to be done to flesh that out. In the mean time other less elegant solutions 
+(e.g. like the stopgap R solution) might help us stay functional.
+
+Any plotting library that would want to be considered at that level will 
+have to be very advanced; Maybe there is a Graphical Grammars Plotting 
+solution out there that would be worth considering, but last time I checked 
+this wasn't available in Javascript and R unfortunately didn't make the long-term 
+cut to be at the core of Evolvix for various reasons.
 
 
 

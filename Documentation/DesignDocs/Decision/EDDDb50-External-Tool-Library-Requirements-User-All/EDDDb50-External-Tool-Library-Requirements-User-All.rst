@@ -135,8 +135,47 @@ Introduction
 
 
 
+        If you just have raw material that you are happy to commit to the repository 
+        please add it below.
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-------- Raw text -----------------
+
+LL to Vaibhav and everybody else (email 2014-09-17 excerpts):
 
 
 These docs:
@@ -156,34 +195,43 @@ in here that it is really want we need and that we can afford to have that depen
 
 
 
+The purpose of this document and the next few EDDDs is to
+facilitate any such discussions and long-term points to be made about tool selection.
+
+They should become the long-term home of content 
+from this Confluence page:
+
+	https://evosysbio.atlassian.net/wiki/display/EDOCS/Tool+Requirements+and+Selection
+
+where less stable point might want to be made. If you have any points you want to 
+make about: Requirements for Evolvix Dependencies, Tool and Library selection etc, 
+please add your points there. 
+
+Any 3rd party code you seriously consider using should be discussed there. 
+Frequently suggested solutions that we do NOT use but have looked into should 
+list our main reasons for why we do not use them (in a polite way); this is 
+to save us and all developers after us the time to reiterate points long made...
+
+Overall, we should strive to minimize the external dependencies, and make sure 
+they are all top quality and integrate well with Evolvix. 
+
+Why we need codebase X, why it is the best solution we can choose and why we 
+didn't choose Y should all be documented in these following decision documents:
+
+	/EDDDb50-External-Tool-Library-Requirements-User-All.rst
+	/EDDDb51-External-Tool-Library-Requirements-Dev-All.rst
+	/EDDDb52-External-Dependencies-LLVM-All.rst
+	/EDDDb53-External-Dependencies-C++-All.rst
+	/EDDDb54-External-Dependencies-JavaScript-All.rst
+	/EDDDb55-External-Dependencies-HTML-CSS-All.rst
+	/EDDDb56-External-Dependencies-Visualization-All.rst
+
+Any code-review and peer review of external tools that we consider as 
+long-term dependency will be particularly stringent, hence the need 
+for decision documents.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+-------------------------------------------------
 
 
 
