@@ -10,8 +10,6 @@ var store = require(path.join(__dirname, 'lib', 'quest-store'));
 var api = require(path.join(__dirname, 'routes', 'api'));
 var app = express();
 
-app.set('env', 'development');
-
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
 
