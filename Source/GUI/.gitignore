@@ -1,3 +1,4 @@
 quests/**
-bin/**
+bin/mac/**
+bin/win/**
 tmp/**

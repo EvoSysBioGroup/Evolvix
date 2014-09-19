@@ -34,12 +34,13 @@ module.exports = function (port, callback) {
   AppDelegate.addMethod('openInBrowser:', 'v@:@', openInBrowser);
   AppDelegate.register();
 
+  callback();
+
   var delegate = AppDelegate('alloc')('init');
   app('setDelegate', delegate);
   app('activateIgnoringOtherApps', true);
   app('run');
   pool('release');
-  callback();
 
   function appDidFinishLaunching() {
     var systemStatusBar = $.NSStatusBar('systemStatusBar');
