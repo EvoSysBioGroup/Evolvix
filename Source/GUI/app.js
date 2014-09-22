@@ -1,4 +1,3 @@
-'use strict';
 var express = require('express');
 var path = require('path');
 var favicon = require('serve-favicon');
@@ -24,6 +23,10 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/quest', api);
+
+app.get('/start', function (req, res) {
+  res.render('start');
+});
 
 app.get('/', function (req, res) {
   res.render('landing');

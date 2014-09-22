@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 var os = require('os');
 var exec = require('child_process').exec;
-var debug = require('debug')('Evolvix');
 var app = require('../app');
 
 var platform = os.platform();
@@ -13,7 +12,7 @@ if (platform === 'darwin') {
   var statusbar = require('../lib/statusbar-mac.js');
   statusbar(port, function () {
     app.listen(port, function () {
-      var command = 'open http://localhost:' + port;
+      var command = 'open http://localhost:' + port + '/start';
       exec(command, function (err, stdout, stderr) {
         if (err) console.log(err);
       }, function (err) {
@@ -27,7 +26,7 @@ if (platform === 'darwin') {
     port: port,
     callback: function () {
       app.listen(port, function() {
-        var command = 'START http://localhost:' + port;
+        var command = 'START http://localhost:' + port + '/start';
         exec(command, function (err, stdout, stderr) {
           if (err) console.log(err);
         }, function (err) {
