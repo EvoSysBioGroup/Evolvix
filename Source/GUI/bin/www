@@ -14,7 +14,6 @@ if (platform === 'darwin') {
   statusbar(port, function () {
     app.listen(port, function () {
       var command = 'open http://localhost:' + port;
-      console.log(command);
       exec(command, function (err, stdout, stderr) {
         if (err) console.log(err);
       }, function (err) {
@@ -23,7 +22,20 @@ if (platform === 'darwin') {
     });
   });
 } else {
-  app.listen(port, function() {
-    debug('Express server listening on port ' + port);
+  var trayicon = require('../lib/tray-icon-win.js');
+  trayicon({
+    port: port,
+    callback: function () {
+      app.listen(port, function() {
+        var command = 'START http://localhost:' + port;
+        exec(command, function (err, stdout, stderr) {
+          if (err) console.log(err);
+        }, function (err) {
+          console.log(err);
+        });
+      });
+    }
+  }, function (error, result) {
+      if (error) throw error;
   });
 }
