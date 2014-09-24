@@ -1,8 +1,6 @@
 var express = require('express');
 var path = require('path');
-var favicon = require('serve-favicon');
 var logger = require('morgan');
-var cookieParser = require('cookie-parser');
 var bodyParser = require('body-parser');
 var store = require(path.join(__dirname, 'lib', 'quest-store'));
 
@@ -12,14 +10,15 @@ var app = express();
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
 
-//  app.use(favicon(path.join(__dirname, 'favicon')));
 app.use(logger('dev'));
+
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({
   limit: '500mb',
   extended: true
 }));
-app.use(cookieParser());
+
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/quest', api);
@@ -33,11 +32,11 @@ app.get('/', function (req, res) {
 });
 
 app.get('/:questId', function (req, res) {
-  store.hasQuest(req.params.questId, function (err, exists) {
-    if (!exists || err) {
+  store.getQuest(req.params.questId, function (err, info) {
+    if (err || !info) {
       res.render('error');
     } else {
-      res.render('editor', {id: req.params.questId});
+      res.render('editor', {id: info.id, name: info.name});
     }
   });
 });
@@ -45,14 +44,17 @@ app.get('/:questId', function (req, res) {
 app.get('/:questId/:runId', function (req, res) {
   var questId = req.params.questId;
   var runId = req.params.runId;
-  store.hasRun(questId, runId, function (err, exists) {
-    if (err || !exists) return res.render('error');
-    store.isRunComplete(questId, runId, function (err, isComplete) {
-      if (err) return res.render('error');
-      if (!isComplete) return res.render('running');
-      res.render('viewer', {
-        questId: req.params.questId,
-        runId: req.params.runId
+  store.getQuest(questId, function (err, questInfo) {
+    store.getRun(questId, runId, function (err, runInfo) {
+      if (err || !runInfo) return res.render('error');
+      store.isRunComplete(questId, runId, function (err, isComplete) {
+        if (err) return res.render('error');
+        if (!isComplete) return res.render('running');
+        res.render('viewer', {
+          name: [questInfo.name, runInfo.timestamp].join(' - '),
+          questId: questId,
+          runId: runId
+        });
       });
     });
   });

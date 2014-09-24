@@ -73,7 +73,7 @@ var Viewer = React.createClass({
             <span className='icon-bar'></span>
             <span className='icon-bar'></span>
           </button>
-            <a href='http://evolvix.org/' target='_blank' className='navbar-brand'>Evolvix</a>
+            <a href='/' className='navbar-brand'><i className='fa fa-home'/>&nbsp;Evolvix</a>
           </div>
           <div className='navbar-collapse collapse'>
             <p className='navbar-text annotation-bar'>{this.state.annotation}</p>
