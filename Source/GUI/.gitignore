@@ -2,6 +2,8 @@ quests/**
 public/js/build/**
 bin/mac/**
 bin/win/**
+bin/linux/**
 tmp/**
 build/**
 node_modules/**
+.directory

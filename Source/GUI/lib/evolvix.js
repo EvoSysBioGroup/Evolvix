@@ -2,10 +2,18 @@ var express = require('express');
 var path = require('path');
 var logger = require('morgan');
 var bodyParser = require('body-parser');
-var store = require(path.join(__dirname, 'lib', 'quest-store'));
 
-var api = require(path.join(__dirname, 'routes', 'api'));
+var systemIcon = require('./system-icon');
+var launchBrowser = require('./launch-browser');
+var store = require('./quest-store');
+
+var api = require(path.join(__dirname, '..', 'routes', 'api'));
+
 var app = express();
+
+var port = process.env.PORT || 3000;
+var url = ['http://localhost:', port, '/start'].join('');
+
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
@@ -67,26 +75,16 @@ app.use(function (req, res, next) {
   next(err);
 });
 
-// development error handler
-// will print stacktrace
-if (app.get('env') === 'development') {
-  app.use(function (err, req, res, next) {
-    res.status(err.status || 500);
-    res.render('error', {
-      message: err.message,
-      error: err
-    });
-  });
-}
-
-// production error handler
-// no stacktraces leaked to user
 app.use(function (err, req, res, next) {
   res.status(err.status || 500);
   res.render('error', {
     message: err.message,
-    error: {}
+    error: err
   });
 });
 
-module.exports = app;
+systemIcon(url, function () {
+  app.listen(port, function () {
+    launchBrowser(url);
+  });
+});

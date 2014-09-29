@@ -1,6 +1,6 @@
 var $ = require('NodObjC');
 var path = require('path');
-var exec = require('child_process').exec;
+var launchBrowser = require('./launch-browser');
 
 require('uvcf').ref();
 
@@ -23,9 +23,7 @@ function newMenuItem(name, action, shortcut) {
   )('autorelease');
 }
 
-
-module.exports = function (port, callback) {
-  port = port || 3000;
+module.exports = function (url, callback) {
   var pool = $.NSAutoreleasePool('alloc')('init');
   var app  = $.NSApplication('sharedApplication');
   var AppDelegate = $.NSObject.extend('AppDelegate');
@@ -58,11 +56,6 @@ module.exports = function (port, callback) {
   }
 
   function openInBrowser() {
-    var command = 'open http://localhost:' + port;
-    exec(command, function (err, stdout, stderr) {
-      if (err) console.log(err);
-    }, function (err) {
-      console.log(err);
-    });
+    launchBrowser(url);
   }
 };

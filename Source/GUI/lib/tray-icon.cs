@@ -11,32 +11,32 @@ using System;
 public class Startup {
   public async Task<object> Invoke(dynamic data) {
     var callback = (Func<object, Task<object>>)data.callback;
-    var port = (int)data.port;
-    makeTrayIcon(port);
+    var url = (string)data.url;
+    makeTrayIcon(url);
     await callback(null);
     return null;
   }
 
-	public void makeTrayIcon(int port) {
+	public void makeTrayIcon(string url) {
 		var ts = new ThreadStart(() => {
 			var app = new System.Windows.Application();
       var trayMenu = new ContextMenu();
-      
+
       trayMenu.MenuItems.Add("Open in browser", (x,y) => {
-        Process.Start("http://localhost:" + port);
+        Process.Start(url);
       });
 
       trayMenu.MenuItems.Add("Quit", (x,y) => {
         Process.GetCurrentProcess().Kill();
       });
- 
+
       var trayIcon  = new NotifyIcon();
       trayIcon.Text = "Evolvix";
       trayIcon.Icon = Icon.ExtractAssociatedIcon("public\\img\\logo-xs-alt.ico");
   
       trayIcon.ContextMenu = trayMenu;
       trayIcon.Visible     = true;
-      
+
 			app.Run();
 		});
 
