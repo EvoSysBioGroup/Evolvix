@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
-    <title>Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action &mdash; Evolvix 0.2.0 documentation</title>
+    <title>Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action &mdash; Evolvix 0.3.0-beta documentation</title>
     
     <link rel="stylesheet" href="../_static/default.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -14,7 +14,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    '../',
-        VERSION:     '0.2.0',
+        VERSION:     '0.3.0-beta',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  true
@@ -24,8 +24,8 @@
     <script type="text/javascript" src="../_static/underscore.js"></script>
     <script type="text/javascript" src="../_static/doctools.js"></script>
     <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    <link rel="top" title="Evolvix 0.2.0 documentation" href="../index.html" />
-    <link rel="next" title="Evolvix-0.2.0 Mini-Syntax-Manual" href="../Evolvix-0.2.0-mini-manual.html" />
+    <link rel="top" title="Evolvix 0.3.0-beta documentation" href="../index.html" />
+    <link rel="next" title="Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual" href="../Evolvix-0.3.0-mini-manual.html" />
     <link rel="prev" title="How to get started with Evolvix" href="../start-here/how-to-get-started-with-evolvix.html" /> 
   </head>
   <body>
@@ -36,12 +36,12 @@
           <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="../Evolvix-0.2.0-mini-manual.html" title="Evolvix-0.2.0 Mini-Syntax-Manual"
+          <a href="../Evolvix-0.3.0-mini-manual.html" title="Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
              accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">Evolvix 0.2.0 documentation</a> &raquo;</li> 
+        <li><a href="../index.html">Evolvix 0.3.0-beta documentation</a> &raquo;</li> 
       </ul>
     </div>  
 
@@ -52,7 +52,7 @@
             
   <div class="section" id="tutorial-start-modeling-with-evolvix-a-very-simple-model-of-predator-prey-mass-action">
 <h1>Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action<a class="headerlink" href="#tutorial-start-modeling-with-evolvix-a-very-simple-model-of-predator-prey-mass-action" title="Permalink to this headline">¶</a></h1>
-<p>by Jacob GoldFinger</p>
+<p>by Jacob Goldfinger</p>
 <p>Here we will cover:</p>
 <ul class="simple">
 <li>A very brief introduction to Evolvix and mathematical modeling</li>
@@ -105,7 +105,7 @@ after five years if we start with 27000 hares and 8500 lynx.</p>
 <p>Let&#8217;s begin by defining an <strong>Evolvix Quest</strong> and
 documenting our <strong>Question</strong>:</p>
 <pre class="literal-block">
-    <strong>Evolvix Quest</strong> {
+    <strong>Evolvix Quest</strong> (
           <strong>Question</strong>: &quot;How many hares and lynx will there be in five years?&quot;
           &quot;&quot;&quot;
           We assume a starting point of
@@ -118,7 +118,7 @@ documenting our <strong>Question</strong>:</p>
           our birth and death rates are correct and don't change over the
           time horizon we are interested in.
           &quot;&quot;&quot;
-}
+)
 </pre>
 <p>Here we have declared that our Quest is devoted to answering the question specified.
 A one-line-summary of the Question is provided first (in single-double quotes) and
@@ -188,7 +188,7 @@ system consists of four Actions and we will cover each of them in detail.</p>
 <p>Indeed, Evolvix is using a syntax that mimics this way of writing chemical reactions.
 The reaction above would be written as the following Action in Evolvix:</p>
 <pre class="literal-block">
-<strong>Action</strong>  { Input_Molecule_A  + B  ------&gt;   Output_Molecule_C }
+<strong>Action</strong>  ( Input_Molecule_A  + B  ------&gt;   Output_Molecule_C )
 </pre>
 <p>Note that neither of the Actions above had specified a Rate. In Evolvix this would mean that
 we can automatically assume a standard rate of 1.</p>
@@ -199,9 +199,15 @@ we are discussing, then we can also specify a:</p>
 <li><tt class="docutils literal"><span class="pre">UserIndex</span></tt> which can just number all actions in the model in a sequence.</li>
 </ul>
 <p>This translates into the following syntax example, where we made the standard rate explicit:</p>
-<pre class="literal-block">
-<strong>Action</strong> UserIndex UserName { Input_Consumed_1 + Input_Consumed_2 ---[ Rate = 1 ]---&gt; Output_Produced }
-</pre>
+<div class="highlight-python"><div class="highlight"><pre>Action UserIndex UserName (
+
+        Input_Consumed_1 + Input_Consumed_2
+        ----------[ Rate = 1 ]------------&gt;
+        Output_Produced
+
+)
+</pre></div>
+</div>
 <p>Now back to hares and lynx. Before we code our Actions, it is important to
 think about the Question we are asking and the assumptions we make.
 We listed the most important assumptions as part of the details of the Question we
@@ -227,19 +233,19 @@ using the Action blue-print presented above. Details on how we obtained the
 the following rates are discussed at the end of this lesson.</p>
 <p><strong>Action 1</strong>: The Hares population increases due to the Hares breeding</p>
 <pre class="literal-block">
-<strong>Action</strong> 1 Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---&gt; 2 Hares }
+<strong>Action</strong> 1 Hares_Breeding ( 1 Hares ---[ Rate = 1.5 ]---&gt; 2 Hares )
 </pre>
 <p>This Action states that on average Hares reproduce into two Hares at an
 effective rate of 1.5 times per year.</p>
 <p><strong>Action 2</strong>: The Hares population decreases due to Lynx killing Hares</p>
 <pre class="literal-block">
-<strong>Action</strong> 2 Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---&gt; 1 Lynx }
+<strong>Action</strong> 2 Lynx_Eating ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---&gt; 1 Lynx )
 </pre>
 <p>This Action states that on average at a rate of 0.000225 times a year,
 one of the Lynx kills one of the Hares.</p>
 <p><strong>Action 3</strong>: The Lynx population increases due to Lynx eating Hares</p>
 <pre class="literal-block">
-<strong>Action</strong> Lynx_Breeding { 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---&gt; 2 Lynx }
+<strong>Action</strong> Lynx_Breeding ( 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---&gt; 2 Lynx )
 </pre>
 <p>This Action states that on average at a rate of 0.000045 times a year,
 one of the Lynx consumes one of the Hares to produces an additional
@@ -247,7 +253,7 @@ Lynx. This may be confusing; note that this Action is very similar to
 Action 2. This will also be addressed in the supplement.</p>
 <p><strong>Action 4</strong>: The Lynx population decreases due to some Lynx dying from starvation</p>
 <pre class="literal-block">
-<strong>Action</strong> Lynx_Dying { 1 Lynx ---[ Rate = 0.225]---&gt; 0 Lynx }
+<strong>Action</strong> Lynx_Dying ( 1 Lynx ---[ Rate = 0.225]---&gt; 0 Lynx )
 </pre>
 <p>This Action states that on average at a rate of 0.225 times year, a Lynx
 will die from starvation.</p>
@@ -291,15 +297,15 @@ two and three convert that system into a usable format. Step four
 simulates the system to get us the information we want to know.</p>
 <p>Let&#8217;s look at the complete <strong>Quest</strong>:</p>
 <pre class="literal-block">
-<strong>Evolvix Quest</strong> { <strong>Question</strong>: How many hares and lynx will there be in five years? }
+<strong>Evolvix Quest</strong> ( <strong>Question</strong>: How many hares and lynx will there be in five years? )
 
 <strong>Initial Amount</strong> of Hares = 27000
 <strong>Initial Amount</strong> of Lynx = 8500
 
-<strong>Action</strong> Hares_Breeding { 1 Hares          ---[ Rate = 1.5      ]---&gt; 2 Hares}
-<strong>Action</strong> Lynx_Eating    { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---&gt; 1 Lynx }
-<strong>Action</strong> Lynx_Breeding  { 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---&gt; 2 Lynx }
-<strong>Action</strong> Lynx_Dying     {           1 Lynx ---[ Rate = 0.225    ]---&gt; 0 Lynx }
+<strong>Action</strong> Hares_Breeding ( 1 Hares          ---[ Rate = 1.5      ]---&gt; 2 Hares)
+<strong>Action</strong> Lynx_Eating    ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---&gt; 1 Lynx )
+<strong>Action</strong> Lynx_Breeding  ( 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---&gt; 2 Lynx )
+<strong>Action</strong> Lynx_Dying     (           1 Lynx ---[ Rate = 0.225    ]---&gt; 0 Lynx )
 
 <strong>Simulate</strong> deterministically until 5
 </pre>
@@ -387,8 +393,8 @@ rate of 0.225.</p>
   <p class="topless"><a href="../start-here/how-to-get-started-with-evolvix.html"
                         title="previous chapter">How to get started with Evolvix</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="../Evolvix-0.2.0-mini-manual.html"
-                        title="next chapter">Evolvix-0.2.0 Mini-Syntax-Manual</a></p>
+  <p class="topless"><a href="../Evolvix-0.3.0-mini-manual.html"
+                        title="next chapter">Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual</a></p>
   <h3>This Page</h3>
   <ul class="this-page-menu">
     <li><a href="../_sources/tutorial/lesson-01-quest-predator-prey.txt"
@@ -418,12 +424,12 @@ rate of 0.225.</p>
           <a href="../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="../Evolvix-0.2.0-mini-manual.html" title="Evolvix-0.2.0 Mini-Syntax-Manual"
+          <a href="../Evolvix-0.3.0-mini-manual.html" title="Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual"
              >next</a> |</li>
         <li class="right" >
           <a href="../start-here/how-to-get-started-with-evolvix.html" title="How to get started with Evolvix"
              >previous</a> |</li>
-        <li><a href="../index.html">Evolvix 0.2.0 documentation</a> &raquo;</li> 
+        <li><a href="../index.html">Evolvix 0.3.0-beta documentation</a> &raquo;</li> 
       </ul>
     </div>
     <div class="footer">

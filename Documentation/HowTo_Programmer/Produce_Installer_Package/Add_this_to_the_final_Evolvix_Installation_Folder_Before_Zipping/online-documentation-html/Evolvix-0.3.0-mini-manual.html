@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     
-    <title>Evolvix-0.2.0 Mini-Syntax-Manual &mdash; Evolvix 0.2.0 documentation</title>
+    <title>Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual &mdash; Evolvix 0.3.0-beta documentation</title>
     
     <link rel="stylesheet" href="_static/default.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
@@ -14,7 +14,7 @@
     <script type="text/javascript">
       var DOCUMENTATION_OPTIONS = {
         URL_ROOT:    './',
-        VERSION:     '0.2.0',
+        VERSION:     '0.3.0-beta',
         COLLAPSE_INDEX: false,
         FILE_SUFFIX: '.html',
         HAS_SOURCE:  true
@@ -24,7 +24,7 @@
     <script type="text/javascript" src="_static/underscore.js"></script>
     <script type="text/javascript" src="_static/doctools.js"></script>
     <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    <link rel="top" title="Evolvix 0.2.0 documentation" href="index.html" />
+    <link rel="top" title="Evolvix 0.3.0-beta documentation" href="index.html" />
     <link rel="next" title="Operating System specific notes on Evolvix" href="start-here/operation-system-specific-notes.html" />
     <link rel="prev" title="Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action" href="tutorial/lesson-01-quest-predator-prey.html" /> 
   </head>
@@ -41,7 +41,7 @@
         <li class="right" >
           <a href="tutorial/lesson-01-quest-predator-prey.html" title="Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action"
              accesskey="P">previous</a> |</li>
-        <li><a href="index.html">Evolvix 0.2.0 documentation</a> &raquo;</li> 
+        <li><a href="index.html">Evolvix 0.3.0-beta documentation</a> &raquo;</li> 
       </ul>
     </div>  
 
@@ -50,8 +50,8 @@
         <div class="bodywrapper">
           <div class="body">
             
-  <div class="section" id="evolvix-0-2-0-mini-syntax-manual">
-<h1>Evolvix-0.2.0 Mini-Syntax-Manual<a class="headerlink" href="#evolvix-0-2-0-mini-syntax-manual" title="Permalink to this headline">¶</a></h1>
+  <div class="section" id="evolvix-0-3-0-alpha-2-mini-syntax-manual">
+<h1>Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual<a class="headerlink" href="#evolvix-0-3-0-alpha-2-mini-syntax-manual" title="Permalink to this headline">¶</a></h1>
 <dl class="docutils">
 <dt>by Laurence Loewe, Jacob Goldfinger and Iratxo Flores-Lorca</dt>
 <dd><div class="first last line-block">
@@ -64,8 +64,8 @@
 <p>This page briefly describes some of the key syntactic constructs of:</p>
 <blockquote>
 <div><div class="line-block">
-<div class="line">Evolvix 0.2.0</div>
-<div class="line">Release date 2014-07-18</div>
+<div class="line">Evolvix 0.3.0  alpha-2</div>
+<div class="line">Release date 2014-09-10</div>
 </div>
 </div></blockquote>
 <p>Some of the syntax given below will only work with this version.
@@ -74,18 +74,19 @@ start only with Evolvix Version 1, as we use semantic versioning
 (<a class="reference external" href="http://semver.org">http://semver.org</a>).</p>
 <p>To enable a simpler and more regular grammar some of the syntax documented here
 will be replaced in future versions of Evolvix. For more details, please see
-<a class="reference external" href="http://evolvix.org/">http://evolvix.org/</a> and these <a class="reference external" href="release-notes/syntax-changes-future.html#future-changes-after-evolvix-0-2-0">notes on changes to be expected in the next
+<a class="reference external" href="http://evolvix.org/">http://evolvix.org/</a> and these <a class="reference external" href="release-notes/syntax-changes-future.html#future-changes-after-evolvix-0-3-0">notes on changes to be expected in the next
 releases of Evolvix</a>.</p>
 <p>The rest of this document will give in a brief overview of various syntax
-constructs that are used to specify which model Evolvix 0.2.0
+constructs that are used to specify which model Evolvix 0.3.0
 should simulate and what
 data should be recorded during simulations.</p>
-<div class="section" id="evolvix-comments">
-<h2>Evolvix Comments<a class="headerlink" href="#evolvix-comments" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="evolvix-comments-all-start-with-exclamationmarks">
+<h2>Evolvix Comments all start with ExclamationMarks: !<a class="headerlink" href="#evolvix-comments-all-start-with-exclamationmarks" title="Permalink to this headline">¶</a></h2>
 <p>The following symbols can be used for commenting:</p>
-<div class="highlight-python"><div class="highlight"><pre>// A one line comment
+<div class="highlight-python"><div class="highlight"><pre>!L A one line comment
+!l Also a one line comment
 
-/!!  A  /!! nestable    !!/  multi-line comment that works !!/
+!--  A  !--  nestable  --!    multi-line comment that works --!
 </pre></div>
 </div>
 <p>Do not put any of these inside of a TimeSeries statement (else the parser will
@@ -107,13 +108,14 @@ Motivation or
 Hypothesis</div></blockquote>
 <p>that defines what a Quest is all about.
 This must be present in every Quest.</p>
-<p><strong>Usage</strong></p>
+<blockquote>
+<div><p><strong>Usage</strong></p>
 <p>A fully specified default expression looks like this:</p>
-<div class="highlight-python"><div class="highlight"><pre>Evolvix Quest {
-    InfoType: &quot;OneLineSummary&quot; &quot;Details&quot; AuthorLines  {
+<div class="highlight-python"><div class="highlight"><pre>Evolvix Quest (
+    InfoType: &quot;OneLineSummary&quot; &quot;Details&quot; AuthorLines  (
         InfoBlockList
-    }
-}
+    )
+)
 </pre></div>
 </div>
 <p><strong>Arguments</strong></p>
@@ -171,19 +173,19 @@ affect either v or c, depending on gravity.
 </div>
 <p><strong>Example</strong></p>
 <p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre>Evolvix Quest {
+<div class="highlight-python"><div class="highlight"><pre>Evolvix Quest (
     Question: &quot;What do foxes and rabbits to after some time?&quot;
     &quot;&quot;&quot;
     This is the completely optional DetailsText.
     You can write whatever you want here, using any 7bit ASCII characters you want, eg. *$*Q#$&amp;*2434 () {}
     Use triple quotes to encapsulate the DetailsText, in order to allow for including &quot;Quotes&quot;.
     &quot;&quot;&quot;
-    // AuthorLines
+    !L AuthorLines
     Reviewed by AuthorZ   on 2014-07-17 version 45.234.2.1
     Modified by AuthorY   on 2014-03-63 version v0r2c0
     Created by  AuthorX   on 2014-01-23 version v0r1c0
 
-    {
+    (
         Hypothesis: &quot;&quot;&quot;Oscillations do not overlap&quot;&quot;&quot;
                     &quot;  Details: how different will they be? &quot;
         Created by Researcher_NoSpaces  on 2014-07-17 version v0r2c0
@@ -191,10 +193,11 @@ affect either v or c, depending on gravity.
         Created by Researcher_2  on 2014-07-17 version v0r2c0
         Unknown: &quot;Their Dynamics&quot;  &quot;&quot;&quot; Detailed questions &quot;&quot;&quot;
         Created by Someone  on 2014-07-17 version v0r2c0
-    }
-}
+    )
+)
 </pre></div>
 </div>
+</div></blockquote>
 </div>
 <div class="section" id="initial-amount">
 <h2>Initial Amount<a class="headerlink" href="#initial-amount" title="Permalink to this headline">¶</a></h2>
@@ -220,6 +223,14 @@ if Actions are set up accordingly (i.e. never change the parameter).</dd>
 </dl>
 <p><strong>Details</strong></p>
 <p>This &#8220;sentence&#8221; as most in Evolvix is case-sensitive.</p>
+<p>What is the logic behind this? Simple:</p>
+<blockquote>
+<div>&#8220;Capitalized words are Essential For the Parser&#8221;,
+but lower-case words are just for reading convenience.
+For example in the quoted text, &#8220;words&#8221;, &#8220;are&#8221;, and &#8220;the&#8221; could be dropped,
+without any complaints by the Parser, such that
+&#8220;Capitalized Essential For Parser&#8221;
+would have exactly the same effect (but is less readable).</div></blockquote>
 <p><strong>Example</strong></p>
 <p>Code:</p>
 <div class="highlight-python"><div class="highlight"><pre>Initial Amount of Rabbits = 500
@@ -232,14 +243,14 @@ if Actions are set up accordingly (i.e. never change the parameter).</dd>
 <p>Specify the simulation task.</p>
 <p><strong>Usage</strong></p>
 <p>A fully specified default expression looks like this:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="n">Simulate</span>   <span class="o">*</span><span class="n">ApproachUsed</span><span class="o">*</span>  <span class="n">until</span> <span class="o">*</span><span class="n">Time</span><span class="o">*</span>  <span class="p">[</span><span class="s">&quot;Units&quot;</span><span class="p">]</span>
+<div class="highlight-python"><div class="highlight"><pre>Simulate   *ApproachUsed*  until *Time*  :[&quot;Units&quot;]
 </pre></div>
 </div>
 <p><strong>Arguments</strong></p>
 <dl class="docutils">
 <dt><em>ApproachUsed</em> must be one of these:</dt>
-<dd>deterministically
-stochastically</dd>
+<dd>Deterministically
+Stochastically</dd>
 <dt><em>Time</em></dt>
 <dd>Any number &gt;0; negative Times are not allowed as they crash the
 deterministic ODE solver.</dd>
@@ -251,8 +262,8 @@ For documentation purposes, currently not enforced.</dd>
 <p>This &#8220;sentence&#8221; as most in Evolvix is case-sensitive.</p>
 <p><strong>Example</strong></p>
 <p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre>Simulate stochastically     until 100
-Simulate deterministically  until 100
+<div class="highlight-python"><div class="highlight"><pre>Simulate Stochastically     until 100
+Simulate Deterministically  until 100
 </pre></div>
 </div>
 </div>
@@ -261,8 +272,9 @@ Simulate deterministically  until 100
 <p><strong>OneLineSummary of Purpose</strong></p>
 <p>Specify an Action by listing all the Parts that interact in this Action.</p>
 <p><strong>Usage</strong></p>
-<p>A fully specified default expression looks like this:</p>
-<div class="highlight-python"><div class="highlight"><pre>Action UserIndex Name  {
+<p>A fully specified default expression with text to be replaced by numbers
+looks like this:</p>
+<div class="highlight-python"><div class="highlight"><pre>Action UserIndex Name  (
 
       Stoichiometry PartName
     + Stoichiometry PartName
@@ -273,7 +285,7 @@ Simulate deterministically  until 100
     + Stoichiometry PartName
     + Stoichiometry PartName
         ...
-}
+)
 </pre></div>
 </div>
 <p>where &#8221;...&#8221; stands for &#8220;more of the same&#8221;.</p>
@@ -313,11 +325,11 @@ parameters in Evolvix 0.2.0:</p>
 but must be positive (is true for Rates and Amounts in MassActionModels.)</p>
 </li>
 <li><p class="first">Add ParameterX to both sides of an Action, transforming:</p>
-<div class="highlight-python"><div class="highlight"><pre>Action {   A + B              ---[ Rate = 1 ]---&gt;              C }
+<div class="highlight-python"><div class="highlight"><pre>Action (   A + B              ---[ Rate = 1 ]---&gt;              C )
 </pre></div>
 </div>
 <p>into:</p>
-<div class="highlight-python"><div class="highlight"><pre>Action {   A + B + ParameterX ---[ Rate = 1 ]---&gt; ParameterX + C }
+<div class="highlight-python"><div class="highlight"><pre>Action (   A + B + ParameterX ---[ Rate = 1 ]---&gt; ParameterX + C )
 </pre></div>
 </div>
 <p>which does not change ParameterX (subtract + add cancels out when
@@ -347,10 +359,10 @@ versions will relax this restriction.</p>
 <p>Currently Actions are not reversible.</p>
 <p><strong>Example</strong></p>
 <p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre>Action {   A + B              ---[ Rate = 1 ]---&gt;              C }
+<div class="highlight-python"><div class="highlight"><pre>Action (   A + B              ---[ Rate = 1 ]---&gt;              C )
 
 Action 23.5 MyExampleAction
-{
+(
     A_Very_Long_Chemical_Name_Following_Some_Standard_Or_Encoding_Space
 +   B_Shorter_PartName
 +   C_PartName_Makes_Sure_This_ActionCertainlyDoesNotFitInALine
@@ -360,7 +372,7 @@ Rate = 1
 ]-----------------------------------------------------------------------&gt;
     ParameterX
 +   D_Product
-}
+)
 </pre></div>
 </div>
 </div>
@@ -374,16 +386,11 @@ In other words: remove whatever we don&#8217;t need. However, in difference to
 so no value is ever left without its simultaneous peers.</p>
 <p><strong>Usage</strong></p>
 <p>A fully specified default expression looks like this:</p>
-<div class="highlight-python"><div class="highlight"><pre>TimeSeries UserIndex Name {
+<div class="highlight-python"><div class="highlight"><pre>TimeSeries UserIndex Name (
     Report Simultaneously the Amount of Part    ListOf_CommaSeparated_PartNames
-    From                                        StartTime           [&quot;TimeUnit&quot;]
-    Until                                       StopTime            [&quot;TimeUnit&quot;]
-    Ignore values below                         ValueMin            [“ValueUnit”]
-    Ignore values above                         ValueMax            [“ValueUnit”]
-    Report whenever values change by            DifferenceMeasure   [  DifferenceType ]
-    Report times when crossing values                   ListOf_CommaSeparated_Times
-    Report values when crossing times               ListOf_CommaSeparated_Values
-}
+    From                                        StartTime           :[&quot;TimeUnit&quot;]
+    Until                                       StopTime            :[&quot;TimeUnit&quot;]
+)
 </pre></div>
 </div>
 <p>Warning: Due to some parser problem the sequence of most of these statements cannot be changed,
@@ -404,165 +411,9 @@ as discussed more below.</p>
 StopTime must be larger than StartTime. Both default to the simulation start and stop time.
 The TimeUnit will specify more details about the meaning of the times.
 The List must contain only numbers, each separated by a comma and nothing else
-else Evolvix 0.2.0 would crash.
+else Evolvix 0.3.0 would crash.
 The default for ListOf_CommaSeparated_Values is an empty list.</dd>
-<dt><em>Value</em>, <em>ValueMin</em>, <em>ValueMax</em>, <em>ListOf_CommaSeparated_Values</em></dt>
-<dd>Any number allowed, negative Part Amounts make no sense, but negative fluxes do.
-The ValueUnit will specify more details about the meaning of the Values
-The List must contain only numbers, each separated by a comma and nothing else
-else Evolvix 0.2.0 would crash.
-ValueMin must be smaller than ValueMax, both default to +-1e100
-The default for ListOf_CommaSeparated_Values is an empty list.</dd>
-<dt><em>DifferenceMeasure</em>, <em>DifferenceType</em></dt>
-<dd><p class="first">The DifferenceMeasure(s) provide a quantitative cutoff for
-the difference between current value and last recorded value.
-DifferenceMeasure must be &gt;= 0 and defaults to 0.05.
-DifferenceType can be any of the known methods:</p>
-<ul class="simple">
-<li>% Relative Difference  = see relative error definition.</li>
-<li>Absolute Difference  = same units as observed values.</li>
-<li>Magnitudinal Difference  = decadic logarithm of ratio of differences (see Error of Magnitude in Loewe 2007, SWP&amp;E)</li>
-<li>RelAbsMix Difference  = mixes relative and absolute differences (Weighted Root Mean Square, see SunDials manual)</li>
-</ul>
-<p>and defaults to Magnitudinal.</p>
-<p>You can use one of the following lines to specify both:</p>
-<ul class="last simple">
-<li>Report whenever values change by    5 [% Relative Difference ]</li>
-<li>Report whenever values change by  100 [  Absolute Difference ]</li>
-<li>Report whenever values change by  0.05 [  Magnitudinal Difference ]</li>
-<li>Report whenever values change by  0.1, 0.2 [  RelAbsMix Difference ]</li>
-</ul>
-</dd>
 </dl>
-<p><strong>Details</strong></p>
-<p>This &#8220;sentence&#8221; as most in Evolvix 0.2.0 is case-sensitive and due to parser restrictions
-(see below) you cannot add comments or change the order of the statements.</p>
-<p>The times for  “Report values when crossing times” must be after or when the
-simulation starts and before it stops. Note that these time values
-can be greater than STOPVAL.</p>
-<p>If the user specifies a query, then she must specify what Parts she wants to observe in
-ListOf_CommaSeparated_PartNames.
-If the user does not specify one of the other inputs, Evolvix will use one of the default values
-in its place.</p>
-<p>&#8220;Ignore values&#8221; may not work for deterministic simulations if the values are greater or equal to 1000.</p>
-<p><strong>Example</strong></p>
-<p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre>TimeSeries 1   {
-    Report Simultaneously the Amount of Part        Lynx, Hares
-    From                                         5
-    Until                                       100
-    Ignore values below                         200
-    Ignore values above                         10000
-    Report whenever values change by            100   [ Absolute Difference ]
-    Report times when crossing values           200, 9000, 683
-    Report values when crossing times           5,22,25,27,30
-}
-
-TimeSeries 2   {
-    Report Simultaneously the Amount of Part        Hares
-    From                    0    [&quot;years&quot;]
-    Until                   100  [&quot;years&quot;]
-    Report whenever values change by 20 [% Relative Difference]
-}
-</pre></div>
-</div>
-<p>It is possible to report Flux:</p>
-<div class="highlight-python"><div class="highlight"><pre>TimeSeries  {
-        Report Separately the Flux of Part           Lynx, Hares
-}
-</pre></div>
-</div>
-</div>
-<div class="section" id="timeseries-of-amounts-separately">
-<h2>TimeSeries of Amounts Separately<a class="headerlink" href="#timeseries-of-amounts-separately" title="Permalink to this headline">¶</a></h2>
-<p>This way of recording TimeSeries saves most time and space but is also less convenient
-for some tasks, especially those that assume that all TimeSeries have the
-same length. Here is how to Report these:</p>
-<p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre>TimeSeries UserIndex Name {
-    Report Separately the Amount of Part        ListOf_CommaSeparated_PartNames
-    From                                        StartTime           [&quot;TimeUnit&quot;]
-    Until                                       StopTime            [&quot;TimeUnit&quot;]
-    Ignore values below                         ValueMin            [“ValueUnit”]
-    Ignore values above                         ValueMax            [“ValueUnit”]
-    Report whenever values change by            100                 [ Absolute Difference ]
-    Report times when crossing values                   ListOf_CommaSeparated_Times
-    Report values when crossing times               ListOf_CommaSeparated_Values
-}
-</pre></div>
-</div>
-<p>See above for Argument explanations.</p>
-<p>&#8220;Separately&#8221; as an option is switched on by default if no other time series query is specified.</p>
-<p>It is possible to report Flux:</p>
-<div class="highlight-python"><div class="highlight"><pre>TimeSeries  {
-        Report Separately the Flux of Part           Lynx, Hares
-}
-</pre></div>
-</div>
-</div>
-<div class="section" id="timeseries-regular">
-<h2>TimeSeries Regular<a class="headerlink" href="#timeseries-regular" title="Permalink to this headline">¶</a></h2>
-<p>The time series observations above are clever in that they guarantee that no
-big changes will be missed (within the specified accuracy) and that
-only the data necessary is reported and not more.</p>
-<p>However sometimes value readings are needed at regular time intervals.</p>
-<p>This can be obtained with the following query:</p>
-<p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre>Report whenever times change by 20 [ &quot;years&quot; ] // interval length
-</pre></div>
-</div>
-<p>It is still possible to add requests for additional times or the crossing of
-special values:</p>
-<p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre>Report values when crossing times           10,90
-</pre></div>
-</div>
-<p><strong>Example</strong></p>
-<p>This simple example combines it all.</p>
-<p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre> TimeSeries 3 {
-    Report Separately the Amount of Part Lynx
-    Report whenever times change by 2 [ &quot;min&quot; ] //this is by interval
-    Report values when crossing times           10,90
-}
-</pre></div>
-</div>
-<p>It is not possible to set Lower or Upper value limits for this way of observing Timeseries.</p>
-<p>In this case no other filters are available and trying to use them will not work.</p>
-<p>Default Values for regular time steps 1/2000th of the simulation end time.</p>
-</div>
-<div class="section" id="timeseries-parser-problems">
-<h2>TimeSeries Parser Problems<a class="headerlink" href="#timeseries-parser-problems" title="Permalink to this headline">¶</a></h2>
-<p><strong>Bad Code Examples to help you Debug Evolvix 0.2.0 code</strong></p>
-<p>Due to some deficiencies in the parser</p>
-<blockquote>
-<div><ol class="arabic simple">
-<li>you cannot swap the order of statement in a TimeSeries query and</li>
-<li>you cannot add comments inside of any list of Times, Values or
-PartsNames that are accepted by TimeSeries</li>
-</ol>
-</div></blockquote>
-<p>The following code will lead to a parser error and will
-not report what it should, or even crash.
-We plan to fix this in the next release.
-Here is what you should NOT do:</p>
-<p>Code:</p>
-<div class="highlight-python"><div class="highlight"><pre> TimeSeries BAD_CODE_EXAMPLE  {
-    Report Separately the Amount of Part Lynx
-    Report values when crossing times           10,90
-    Report whenever times change by 2 [ &quot;min&quot; ] // the order is wrong
-}
-
-
- TimeSeries REALLY_BAD_CODE_EXAMPLE_WILL_CRASH_THE_PARSER {
-    Report Separately the Amount of Part Lynx  // this comment is fatal
-    Report values when crossing times      10,90  // this comment is fatal
-    // This comment is fatal too, the new line does not help.
-    // Essentially, whenever the TimeSeries expects a list of Times, Values or PartsNames,
-    // you cannot add a comment without crashing the parser.
- }
-</pre></div>
-</div>
 </div>
 </div>
 
@@ -574,16 +425,13 @@ Here is what you should NOT do:</p>
         <div class="sphinxsidebarwrapper">
   <h3><a href="index.html">Table Of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">Evolvix-0.2.0 Mini-Syntax-Manual</a><ul>
-<li><a class="reference internal" href="#evolvix-comments">Evolvix Comments</a></li>
+<li><a class="reference internal" href="#">Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual</a><ul>
+<li><a class="reference internal" href="#evolvix-comments-all-start-with-exclamationmarks">Evolvix Comments all start with ExclamationMarks: !</a></li>
 <li><a class="reference internal" href="#evolvix-quest-question">Evolvix Quest Question</a></li>
 <li><a class="reference internal" href="#initial-amount">Initial Amount</a></li>
 <li><a class="reference internal" href="#simulate">Simulate</a></li>
 <li><a class="reference internal" href="#action">Action</a></li>
 <li><a class="reference internal" href="#timeseries-intelligent-simultaneously">TimeSeries Intelligent Simultaneously</a></li>
-<li><a class="reference internal" href="#timeseries-of-amounts-separately">TimeSeries of Amounts Separately</a></li>
-<li><a class="reference internal" href="#timeseries-regular">TimeSeries Regular</a></li>
-<li><a class="reference internal" href="#timeseries-parser-problems">TimeSeries Parser Problems</a></li>
 </ul>
 </li>
 </ul>
@@ -596,7 +444,7 @@ Here is what you should NOT do:</p>
                         title="next chapter">Operating System specific notes on Evolvix</a></p>
   <h3>This Page</h3>
   <ul class="this-page-menu">
-    <li><a href="_sources/Evolvix-0.2.0-mini-manual.txt"
+    <li><a href="_sources/Evolvix-0.3.0-mini-manual.txt"
            rel="nofollow">Show Source</a></li>
   </ul>
 <div id="searchbox" style="display: none">
@@ -628,7 +476,7 @@ Here is what you should NOT do:</p>
         <li class="right" >
           <a href="tutorial/lesson-01-quest-predator-prey.html" title="Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action"
              >previous</a> |</li>
-        <li><a href="index.html">Evolvix 0.2.0 documentation</a> &raquo;</li> 
+        <li><a href="index.html">Evolvix 0.3.0-beta documentation</a> &raquo;</li> 
       </ul>
     </div>
     <div class="footer">

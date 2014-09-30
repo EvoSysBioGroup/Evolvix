@@ -7,6 +7,59 @@ Hello and welcome to Evolvix
 Quick-start for the impatient
 ------------------------------------------------------------------------------------------
 
+1.  Do you want to work with the Browser based version of Evolvix?
+    Go read that `documentation here. <../index.html#getting-started-browser>`_ 
+
+    -    You gain: Windows, mouse, clicks of buttons. 
+    -    You lose: The power of the command line and more direct access to results.
+
+2.  Do you want to work with the Command-Line based version of Evolvix?
+    Go read that documentation below. 
+    
+    -    You gain: the power of the command line and more direct access to results,
+         access to the R script and other details; great for python scripting. 
+    -    You lose: Windows, mouse, clicks of buttons. 
+
+
+**What is a Quest?**
+
+A Quest in Evolvix is a collection of simulation input and output that documents
+your modeling work as you proceed on your Quest to answer the Quest-ion
+that motivated you to build a model in the first place.
+
+**Before you do anything**
+
+Run the Default Quest example that is provided for both each version of Evolvix.
+
+This shows that the installation went OK enough to show you a picture.
+If you can't see that, go to trouble shooting or let us know.
+
+
+There is now a BrowserBased GUI version of Evolvix
+------------------------------------------------------------------------------------------
+
+`Instructions for using Evolvix with your web browser 
+<../index.html#getting-started-browser>`_ 
+
+
+.. Please try it out by starting the corresponding file "start-me" in the Evolvix folder.
+
+This GUI version of Evolvix was not made for User to look at results directly.
+Use the command line version if you need that capability for now.
+
+.. interactions in its Evolvix home folder.
+
+We are in the process of deciding how to next develop this, so please let us 
+know if you have particular 
+preferences.
+
+
+
+
+Quick-start the Command-Line based version of Evolvix
+------------------------------------------------------------------------------------------
+
+
 A quick quide on basic use of Evolvix is in section 
 `How to get started with Evolvix <how-to-get-started-with-evolvix.html>`_.
 
@@ -24,9 +77,20 @@ This will cause Evolvix to parse the default Quest file,
 run the simulations, write the raw data to the results folder
 and call the statistical programming language R (if installed) to plot the results.
 
-From time to time updates and new tutorials will be published at
+From time to time updates and new tutorials may be published at
 
     http://evolvix.org/tutorial
+
+
+
+The Rest of the Documentation here is for the CommandLine Version of Evolvix
+------------------------------------------------------------------------------------------
+
+Not everything has been updated to the latest changes yet 
+(this is an beta version of a prototype...).
+
+We will update the documentation in the following weeks.
+
 
 
 How to use the online help 
