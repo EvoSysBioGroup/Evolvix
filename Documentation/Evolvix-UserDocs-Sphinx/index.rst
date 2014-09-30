@@ -2,36 +2,39 @@
    Adapt this file to your liking, but leave the root `toctree` directive.
 
 
-Welcome to the Evolvix 0.3.0-alpha-2 Prototype Online Help!
+Welcome to the Evolvix 0.3.0-beta Prototype Online Help!
 ==========================================================================================
 
-The Evolvix vision is to make rigorous modeling easy.
+The Evolvix vision is to make accurate modeling easy.
 
-This documentation is one step in that direction. We know we have a long way to
-go, which is why this release and documentation is still in the prototype stage.
-We have tons of ideas and a great lineup of features that we are working to
-implement, but that shouldn't overshadow your input. To make Evolvix usable,
-we need *your* input as well.
+If you are new to Evolvix, read in our 
+`Quick-start instructions for the impatient 
+<start-here/welcome-to-evolvix.html#quick-start-for-the-impatient>`_ 
+about how to get started with building your own simulation models with Evolvix.  
 
+We have a way to go before we can make accurate modeling really easy; 
+thus we can only provide you with a prototype today.
 
-`Quick-start instructions for the impatient are here 
-<start-here/welcome-to-evolvix.html#quick-start-for-the-impatient>`_.
+While we work on implementing the next round of new features, please let us
+know, what you think would make your modeling more accurate and easier:
 
-If you have feedback or suggestions for improvement, please contact us here:
-
-    http://evolvix.org/contact/ 
+-    General ideas:  http://evolvix.org/contact/general-feedback
+-    Bug reports:    http://evolvix.org/contact/bug-report
+-    Other feedback: http://evolvix.org/contact/ 
 
 | We'd like to hear about what you need to work productively in Evolvix.
 | We'd like to hear especially about what problems you have with Evolvix.
 
+*Your* input counts.
 We appreciate your help and patience while we work through the many issues and 
-inconveniences that come with prototypes. We believe it will be worth the wait and the effort.
+inconveniences that come with prototypes. 
+We believe it will be worth the wait and the effort.
 
 The version of Evolvix installed in this folder is::
 
  
- | Evolvix 0.3.0 -alpha-2   
- | Release date 2014-09-10
+ | Evolvix 0.3.0-beta   
+ | Release date 2014-09-30
  | 
  | Brought to you by 
  | 
@@ -43,8 +46,9 @@ The version of Evolvix installed in this folder is::
  | + Seth Keel, Lead Developer, Systems Integration
  | + Kurt Ehlert, Core Developer, Diverse Algorithms and Stochastic Simulator
  | + Iratxo Flores-Lorca, Core Developer, Deterministic Simulator, TimeSeries, R-Plots
- | + Tanner Engbretson, Core Developer, Graphical User Interface for Browser
- | + Jacob Goldfinger, Documentation writing and generation setup, Usability Testing
+ | + Tanner Engbretson, Core Developer, Graphical User Interface for browser
+ | + Jacob Goldfinger, Documentation writing and generation setup, usability testing
+ | + Kate Scheuer, Syntax testing, documentation, usability testing.
 
 More details and updates can be found here:
 
@@ -54,7 +58,23 @@ More details and updates can be found here:
 |    Contacts        http://evolvix.org/contact/ 
     
 
-Getting started 
+Getting started - Browser
+------------------------------------------------------------------------------------------ 
+
+.. toctree::
+    :maxdepth: 2
+   
+    install_evolvix 
+    intro
+    create_and_edit_quest
+    run_quest
+    share_quest
+    
+..    syntax
+..    faqs
+
+
+Getting started - Command Line 
 ------------------------------------------------------------------------------------------ 
 
 
