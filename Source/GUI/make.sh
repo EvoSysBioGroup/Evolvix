@@ -21,14 +21,11 @@ cp -r lib          "${RESOURCE_DIR}"
 
 mkdir -p           "${RESOURCE_DIR}/bin"
 cp -r bin/mac      "${RESOURCE_DIR}/bin"
-cp    bin/www      "${RESOURCE_DIR}/bin"
 cp -r bin/scripts  "${RESOURCE_DIR}/bin"
-
 cp -r public       "${RESOURCE_DIR}"
 cp -r routes       "${RESOURCE_DIR}"
 cp -r views        "${RESOURCE_DIR}"
-cp -r app.js       "${RESOURCE_DIR}"
-cp -r package.json "${RESOURCE_DIR}"
+cp    package.json "${RESOURCE_DIR}"
 
 mkdir -p "${RESOURCE_DIR}/tmp"
 

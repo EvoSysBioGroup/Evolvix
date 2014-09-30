@@ -15,7 +15,7 @@ var port = process.env.PORT || 3000;
 var url = ['http://localhost:', port, '/start'].join('');
 
 
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(__dirname, '..', 'views'));
 app.set('view engine', 'jade');
 
 app.use(logger('dev'));
@@ -27,7 +27,7 @@ app.use(bodyParser.urlencoded({
 }));
 
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use('/quest', api);
 
