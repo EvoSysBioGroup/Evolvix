@@ -125,7 +125,7 @@ var RunList = React.createClass({
     }.bind(this));
     return (
       <div>
-        <div className='navbar run-nav'>
+        <div className='nav run-nav'>
         <span className='label'>Runs</span>
         <button type='button' className='btn btn-default pull-right' onClick={this.deleteRuns}>
           <span className="glyphicon glyphicon-trash" /> Delete</button>
@@ -145,7 +145,10 @@ var RunListItem = React.createClass({
   render: function () {
     function openInNewTab() {
       var url = [this.props.id, this.props.key].join('/');
-      var opts = 'toolbar=0,location=0,menubar=0,width=1000,height=800';
+      // get Window height, make room for taskbar or menubar.
+      // 48 ought to do it
+      var popupHeight = window.screen.height - 48;
+      var opts = 'toolbar=0,location=0,menubar=0,width=760,height=' + popupHeight;
       var child = window.open(url, Math.random().toString(), opts);
       child.addEventListener('submit', function (e) {
         this.props.run.annotation = e.target.val.value;
