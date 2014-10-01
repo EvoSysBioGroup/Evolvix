@@ -7,31 +7,45 @@ Hello and welcome to Evolvix
 Quick-start for the impatient
 ------------------------------------------------------------------------------------------
 
-1.  Do you want to work with the Browser based version of Evolvix?
-    Go read that `documentation here. <../index.html#getting-started-browser>`_ 
+There are three things you need to start using Evolvix on your computer:
+one you need to know, one you need to decide and one you need to do.
+
+
+**What is a Quest?**
+
+A Quest in Evolvix is a collection of input and output files documenting
+your modeling work as you proceed on your Quest to answer the Quest-ion
+that motivated you to build a model in the first place. You can think of it
+as the closest Evolvix has to "programs" or "projects" you may know from
+other systems, but neither of these analogies fit and modeling is always an 
+adventure. 
+So we decided to define a Quest as the collection of all files that get used and 
+produced while working on a model to answer a question. Evolvix keeps a log of your
+activities while you work on a Quest.  
+
+**Which form of Evolvix do you want to use?**
+
+1.  Work with the Browser based version of Evolvix?
+    Read the `documentation here. <../index.html#getting-started-browser>`_ 
 
     -    You gain: Windows, mouse, clicks of buttons. 
     -    You lose: The power of the command line and more direct access to results.
 
-2.  Do you want to work with the Command-Line based version of Evolvix?
-    Go read that documentation below. 
+2.  Work with the CommandLine based version of Evolvix?
+    Read the documentation below. 
     
     -    You gain: the power of the command line and more direct access to results,
          access to the R script and other details; great for python scripting. 
     -    You lose: Windows, mouse, clicks of buttons. 
 
 
-**What is a Quest?**
+**Is Evolvix working as it should?**
 
-A Quest in Evolvix is a collection of simulation input and output that documents
-your modeling work as you proceed on your Quest to answer the Quest-ion
-that motivated you to build a model in the first place.
+To test your installation of Evolvix,
+run the Default Quest example that is provided for both each version of Evolvix.
 
-**Before you do anything**
-
-Run the Default Quest example that is provided for both each version of Evolvix.
-
-This shows that the installation went OK enough to show you a picture.
+If you see a plot (or a PDF is produced after you installed R for the 
+CommandLine version), then the installation is working.
 If you can't see that, go to trouble shooting or let us know.
 
 
@@ -136,7 +150,7 @@ additional information may have become available on http://evolvix.org
 
   * more example models
   * hot updates on quirks or known bugs of this release, while it is maintained
-  * new general tricks on how one can use Evolvix in general
+  * new general tricks on how one can use Evolvix
   * new releases of Evolvix
 
 
@@ -166,7 +180,8 @@ you can always find it here:
           type "xdg-open help.html"
           (or only "xdg-open help" or less and hit the "tab" key to auto-complete)
           hit "enter" to start your default browser
-          
+
+.. For Laurence: when I type "open help.html" and hit enter, nothing happens.          
 
 | We aim to find the best possible way for making Evolvix help as accessible as possible. 
 | So if you would like to see a particular improvement, please do let us know. 
