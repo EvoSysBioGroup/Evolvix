@@ -1,6 +1,6 @@
 
 
-Evolvix-0.3.0 alpha-2 Mini-Syntax-Manual  
+Evolvix-0.3.0 Mini-Syntax-Manual  
 ================================================================================ 
 
 by Laurence Loewe, Jacob Goldfinger and Iratxo Flores-Lorca 
@@ -10,8 +10,8 @@ by Laurence Loewe, Jacob Goldfinger and Iratxo Flores-Lorca
 
 This page briefly describes some of the key syntactic constructs of: 
 
- | Evolvix 0.3.0  alpha-2     
- | Release date 2014-09-10
+ | Evolvix 0.3.0 beta     
+ | Release date 2014-09-30
 
 Some of the syntax given below will only work with this version. 
 Evolvix backwards compatibility will 
@@ -131,8 +131,10 @@ This must be present in every Quest.
     
     The OneLineSummary, well, should only be one line.
     
-    The DetailsText and all AuthorLines are optional. DetailsText is encapsulated by triple quotes (""") 
-    and can be as long as you want. It can contain any combination of characters except for 
+    The DetailsText and all AuthorLines are optional. DetailsText is 
+    encapsulated by triple quotes (""") 
+    and can be as long as you want. It can contain any combination 
+    of characters except for 
     triple quotes, which by definition ends this.
     
     
@@ -144,14 +146,20 @@ This must be present in every Quest.
     Dates must be given in YYYY-MM-DD format, to avoid the confusion from the 
     various existing permutations that are internationally in use. 
     
-    Version info can be specified in various ways, including as UserIndex ("2.3.4.3.5.4", see below).
+    Version info can be specified in various ways, including as UserIndex 
+    ("2.3.4.3.5.4", see below).
     If Semantic Versioning is used, then the following format is recommended::
     
         v1r2c3 which stands for
         
-        v = Version 1 ; A change here breaks the backwards compatibility of the meaning of what was used before.
-        r = Release 2 ; A change here adds significant new features, but does not change existing meaning (i.e. the old code still works as intended = backwards compatibility is maintained)
-        c = Change  3 ; Any small change that does not add any substantial new feature; 
+        v = Version 1 ; A change here breaks the backwards compatibility 
+                        of the meaning of what was used before.
+        r = Release 2 ; A change here adds significant new features, 
+                        but does not change existing meaning 
+                        (i.e. the old code still works as intended = 
+                        backwards compatibility is maintained)
+        c = Change  3 ; Any small change that does not add any 
+                        substantial new feature; 
         
         Bugfixes to bring the actual code in accord with the official specification  
         affect either v or c, depending on gravity.
@@ -166,8 +174,10 @@ This must be present in every Quest.
             Question: "What do foxes and rabbits to after some time?" 
             """
             This is the completely optional DetailsText. 
-            You can write whatever you want here, using any 7bit ASCII characters you want, eg. *$*Q#$&*2434 () {}
-            Use triple quotes to encapsulate the DetailsText, in order to allow for including "Quotes".
+            You can write whatever you want here, using any 7bit ASCII 
+            characters you want, eg. *$*Q#$&*2434 () {}
+            Use triple quotes to encapsulate the DetailsText, in 
+            order to allow for including "Quotes".
             """
             !L AuthorLines
             Reviewed by AuthorZ   on 2014-07-17 version 45.234.2.1  

@@ -14,12 +14,24 @@
 
 import sys
 import os
+import re
+import sphinx
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #sys.path.insert(0, os.path.abspath('.'))
 sys.path.append(os.path.abspath('MathJax'))
+
+
+
+
+# make sure todos are reported.
+todo_include_todos = True
+
+autodoc_member_order = 'groupwise'
+
+
 
 # -- General configuration ------------------------------------------------
 
@@ -29,7 +41,10 @@ sys.path.append(os.path.abspath('MathJax'))
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
-extensions = ['sphinx.ext.mathjax', 'sphinx.ext.graphviz']
+extensions = [  'sphinx.ext.mathjax', 'sphinx.ext.graphviz',
+                'sphinx.ext.autodoc', 
+                'sphinx.ext.doctest', 'sphinx.ext.todo',
+                'sphinx.ext.autosummary', 'sphinx.ext.extlinks']
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
@@ -90,6 +105,7 @@ pygments_style = 'sphinx'
 
 # A list of ignored prefixes for module index sorting.
 #modindex_common_prefix = []
+modindex_common_prefix = ['evolvix.']
 
 # If true, keep warnings as "system message" paragraphs in the built documents.
 #keep_warnings = False
@@ -98,8 +114,9 @@ pygments_style = 'sphinx'
 # -- Options for HTML output ----------------------------------------------
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
-# a list of builtin themes.
+# a list of builtin themes.     http://sphinx-doc.org/theming.html
 html_theme = 'default'
+#html_theme = 'evolvix'
 
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the
@@ -108,6 +125,8 @@ html_theme = 'default'
 
 # Add any paths that contain custom themes here, relative to this directory.
 #html_theme_path = []
+#html_theme_path = ['_themes']
+
 
 # The name for this set of Sphinx documents.  If None, it defaults to
 # "<project> v<release> documentation".
@@ -145,10 +164,12 @@ html_static_path = ['_static']
 
 # Custom sidebar templates, maps document names to template names.
 #html_sidebars = {}
+#html_additional_pages = {'index': 'index.html'}
 
 # Additional templates that should be rendered to pages, maps page names to
 # template names.
 #html_additional_pages = {}
+#html_sidebars = {'index': ['indexsidebar.html', 'searchbox.html']}
 
 # If false, no module index is generated.
 #html_domain_indices = True
@@ -163,7 +184,7 @@ html_static_path = ['_static']
 #html_show_sourcelink = True
 
 # If true, "Created using Sphinx" is shown in the HTML footer. Default is True.
-#html_show_sphinx = True
+html_show_sphinx = False
 
 # If true, "(C) Copyright ..." is shown in the HTML footer. Default is True.
 #html_show_copyright = True
@@ -172,19 +193,20 @@ html_static_path = ['_static']
 # contain a <link> tag referring to it.  The value of this option must be the
 # base URL from which the finished HTML is served.
 #html_use_opensearch = ''
+#html_use_opensearch = 'http://evolvix.org'
 
 # This is the file name suffix for HTML files (e.g. ".xhtml").
 #html_file_suffix = None
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'Evolvix_help_html_base'
+htmlhelp_basename = 'Evolvix_help_base_html'
 
 
 # -- Options for LaTeX output ---------------------------------------------
 
 latex_elements = {
 # The paper size ('letterpaper' or 'a4paper').
-#'papersize': 'letterpaper',
+'papersize': 'letterpaper',
 
 # The font size ('10pt', '11pt' or '12pt').
 #'pointsize': '10pt',
@@ -203,7 +225,7 @@ latex_documents = [
 
 # The name of an image file (relative to this directory) to place at the top of
 # the title page.
-#latex_logo = None
+latex_logo = '_static/logo.png'
 
 # For "manual" documents, if this is true, then toplevel headings are parts,
 # not chapters.
@@ -214,6 +236,8 @@ latex_documents = [
 
 # If true, show URL addresses after external links.
 #latex_show_urls = False
+latex_show_urls = 'footnote'
+
 
 # Documents to append as an appendix to all manuals.
 #latex_appendices = []
@@ -221,6 +245,8 @@ latex_documents = [
 # If false, no module index is generated.
 #latex_domain_indices = True
 
+latex_elements = {   'fontpkg': '\\usepackage{palatino}'  }
+# font that works on Mac:                     palatino
 
 # -- Options for manual page output ---------------------------------------
 
@@ -242,7 +268,7 @@ man_pages = [
 #  dir menu entry, description, category)
 texinfo_documents = [
   ('index', 'Evolvix_0.3.0_Manual', u'Evolvix 0.3.0 Documentation',
-   u'The Evolvix Team', 'Manual', 'Evolvix: making rigorous modeling easy.',
+   u'The Evolvix Team', 'Manual', 'Evolvix: making accurate modeling easy.',
    'Manual')
 ]
 

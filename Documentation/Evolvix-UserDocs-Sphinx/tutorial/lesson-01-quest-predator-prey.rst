@@ -64,22 +64,25 @@ In this example, we want to know how many hares and lynx there will be
 after five years if we start with 27000 hares and 8500 lynx.
 
 Let's begin by defining an **Evolvix Quest** and
-documenting our **Question**: 
+documenting our **Question**:: 
 
-.. parsed-literal::
-	**Evolvix Quest** ( 
-	      **Question**: "How many hares and lynx will there be in five years?"
-	      """
-	      We assume a starting point of 
-	         27000 Snowshoe Hares (have always enough to eat) and  
-	         8500 Canada Lynx (only eat Hares)
-	      in the study area, which we assume to be closed 
-	      (no migration in our out of that part of Canada). 
-	      We also assume that no other species interact with either and
-	      that the environment is constant enough and that
-	      our birth and death rates are correct and don't change over the 
-	      time horizon we are interested in. 
-	      """
+
+    Evolvix Quest ( 
+    
+	    Question: "How many hares and lynx will there be in five years?"
+	      
+        """
+        Details: 
+        We assume a starting point of 
+         27000 Snowshoe Hares (have always enough to eat) and  
+         8500 Canada Lynx (only eat Hares)
+        in the study area, which we assume to be closed 
+        (no migration in our out of that part of Canada). 
+        We also assume that no other species interact with either and
+        that the environment is constant enough and that
+        our birth and death rates are correct and don't change over the 
+        time horizon we are interested in. 
+        """
     ) 
 
 
@@ -293,20 +296,19 @@ Step one asks what we want to know about our biological system. Steps
 two and three convert that system into a usable format. Step four
 simulates the system to get us the information we want to know.
 
-Let's look at the complete **Quest**:
-
-.. parsed-literal::
-	**Evolvix Quest** ( **Question**: How many hares and lynx will there be in five years? )
+Let's look at the complete **Quest**::
+ 
+ 	Evolvix Quest ( Question: "How many hares and lynx will there be in five years?" )
 	
-	**Initial Amount** of Hares = 27000
-	**Initial Amount** of Lynx = 8500
+	Initial Amount of Hares = 27000
+	Initial Amount of Lynx = 8500
 	
-	**Action** Hares_Breeding ( 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares)
-	**Action** Lynx_Eating    ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx )
-	**Action** Lynx_Breeding  ( 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx )
-	**Action** Lynx_Dying     (           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx )
+	Action Hares_Breeding ( 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares)
+	Action Lynx_Eating    ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx )
+	Action Lynx_Breeding  ( 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx )
+	Action Lynx_Dying     (           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx )
 	
-	**Simulate** deterministically until 5
+	Simulate deterministically until 5
 
 
 Supplementary Info
@@ -315,7 +317,7 @@ Supplementary Info
 We used the Lotka-Volterra equations for predator-prey dynamics to create the Actions in this lesson. 
 
 .. math::
-	\frac{dHares}{dt} = (1.5 * Hares) - (0.000225* Hares * Lynx)
+	\frac{dHares}{dt} = (1.5 * Hares) - (0.000225 * Hares * Lynx)
 	
 
 	\frac{dLynx}{dt} = (0.000045 * Hares * Lynx) - (0.225 * Lynx)

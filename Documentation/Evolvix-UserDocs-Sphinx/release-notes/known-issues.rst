@@ -95,8 +95,8 @@ When reporting problems
 Please state clearly the specific problem, include the Quest file and
 quote the following info that specifies which version of Evolvix is installed in this folder:
 
-     | Evolvix 0.2.0    
-     | Release date 2014-07-18
+     | Evolvix 0.3.0    
+     | Release date 2014-09-30
 
 You can report any bugs, issues, problems, questions, ideas, and feature-requests to:
 
