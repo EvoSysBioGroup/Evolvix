@@ -2,13 +2,15 @@
 Operating System specific notes on Evolvix
 ********************************************************************************
 
+.. For Laurence: I believe this document appears twice in the pdf file - once on page five, and again on page 31
+
 Below is a list of supported operating systems. 
 
 If porting Evolvix to an operating system that is not listed here would be
 hugely helpful to you and others, please let us know. 
 We will then see what we might be able to do. 
 
-We are currently focussing more on future developments and technologies to 
+We are currently focusing more on future developments and technologies to 
 help us set up the best system we can develop.
 This means we have less resources for porting our system to older platforms. 
 While we try to develop as platform independent as we can,
