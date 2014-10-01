@@ -147,7 +147,7 @@ body {
   letter-spacing: 1px;
 }
 
-.console-output {
+.console-well {
   height: 100%;
   width: 100%;
   white-space: pre-line;
