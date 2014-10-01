@@ -531,13 +531,13 @@ message Field_Rate_Equation_ExponentialWaitingTime {
         // TODO: for the default limits pick better numbers...  Default strings are all empty (i.e. user specified nothing); Thus (almost) the maximal range is used. 
         // TODO: implement these checks on static (and possibly later also on dynamic) values for these parameters...
         optional Number_Source          Limit_Upper_Source      = 3 ;
-        optional double                 Limit_Upper             = 4  [ default = 1e300  ];  // TODO: Pick better representation for  infinity (make independent from bits in float.
+        optional double                 Limit_Upper             = 4  [ default = 1.0e300  ];  // TODO: Pick better representation for  infinity (make independent from bits in float.
         optional Number_Source          Limit_Lower_Source      = 5 ; 
-        optional double                 Limit_Lower             = 6  [ default = -1e300  ];   // TODO: Pick better representation for -infinity (make independent from bits in float.
+        optional double                 Limit_Lower             = 6  [ default = -1.0e300  ];   // TODO: Pick better representation for -infinity (make independent from bits in float.
         optional Number_Source          Value_Missing_Source    = 7 ; 
-        optional double                 Value_Missing           = 8  [ default = -1e301  ];   // TODO: Pick better representation, see standard.
+        optional double                 Value_Missing           = 8  [ default = -1.0e301  ];   // TODO: Pick better representation, see standard.
         optional Number_Source          Value_Invalid_Source    = 9 ; 
-        optional double                 Value_Invalid           = 10  [ default = -1e302  ];  // TODO: Pick better representation, see standard.
+        optional double                 Value_Invalid           = 10  [ default = -1.0e302  ];  // TODO: Pick better representation, see standard.
 
     }
     
