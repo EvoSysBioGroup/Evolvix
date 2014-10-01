@@ -212,6 +212,7 @@ var SnapShotView = React.createClass({displayName: 'SnapShotView',
   componentDidMount: function () {
     var editor = ace.edit(this.getDOMNode());
     editor.setReadOnly(true);
+    editor.setFontSize(10);
     editor.setSession(this.state.doc);
     $.ajax({
       url: this.props.url,
