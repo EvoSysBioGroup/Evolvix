@@ -147,9 +147,7 @@ body {
   letter-spacing: 1px;
 }
 
-.console-output {
-  height: 100%;
-  width: 100%;
+.console-well {
   white-space: normal;
   font-size: 10px;
 }
