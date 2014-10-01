@@ -2,8 +2,6 @@ var $ = require('NodObjC');
 var path = require('path');
 var launchBrowser = require('./launch-browser');
 
-require('uvcf').ref();
-
 var assetPath = path.join(__dirname, '..', 'public', 'img');
 var logoPath = path.join(assetPath, 'logo-xs.tiff');
 var altLogoPath = path.join(assetPath, 'logo-xs-alt.tiff');
@@ -22,8 +20,10 @@ function newMenuItem(name, action, shortcut) {
     'keyEquivalent', $(shortcut)
   )('autorelease');
 }
-
-module.exports = function (url, callback) {
+// Assign URL to the argument passed when it is forked.
+var url = process.argv[2];
+// When NodObjC gets it's act together we should be able to use the export directly...
+//module.exports = function (url) {
   var pool = $.NSAutoreleasePool('alloc')('init');
   var app  = $.NSApplication('sharedApplication');
   var AppDelegate = $.NSObject.extend('AppDelegate');
@@ -31,8 +31,6 @@ module.exports = function (url, callback) {
   AppDelegate.addMethod('applicationDidFinishLaunching:', 'v@:@', appDidFinishLaunching);
   AppDelegate.addMethod('openInBrowser:', 'v@:@', openInBrowser);
   AppDelegate.register();
-
-  callback();
 
   var delegate = AppDelegate('alloc')('init');
   app('setDelegate', delegate);
@@ -58,4 +56,4 @@ module.exports = function (url, callback) {
   function openInBrowser() {
     launchBrowser(url);
   }
-};
+//};

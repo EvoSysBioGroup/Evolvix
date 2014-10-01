@@ -16,7 +16,7 @@ cp -r dist/mac/Evolvix.app build
 
 RESOURCE_DIR="${WORKING}/build/Evolvix.app/Contents/Resources"
 
-cp -r dist/quests  "${RESOURCE_DIR}"
+cp -r dist/quests  build
 cp -r lib          "${RESOURCE_DIR}"
 
 mkdir -p           "${RESOURCE_DIR}/bin"
@@ -31,7 +31,8 @@ mkdir -p "${RESOURCE_DIR}/tmp"
 
 pushd build/Evolvix.app/Contents/Resources >> /dev/null
 
+ln -s ../../../quests/ quests
+
 NPM="${RESOURCE_DIR}/bin/mac/node/lib/node_modules/npm/bin/npm-cli.js"
 $NPM install
 $NPM install NodObjC
-$NPM install uvcf

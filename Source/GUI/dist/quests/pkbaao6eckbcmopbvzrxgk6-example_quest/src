@@ -1,10 +1,6 @@
-Evolvix Quest DoubleOscillation_Dynamics  (
+Evolvix Quest Default_Test_EvolvixQuest  (
 
-        Question :   "What are the dynamics of two independent oscillators?"
-
-        !L Combine the following two models and
-        !L observe joint timeseries and phase diagrams,
-        !L purely for demonstrating how it works.
+        Question :   "Does this installation of Evolvix work?"
 
         !L Model1:
         !L Based on parameters estimated
@@ -16,17 +12,15 @@ Evolvix Quest DoubleOscillation_Dynamics  (
 
 )
 
+!L  Simulate stochastically until 100
+Simulate deterministically until 100
+ 
 
- Simulate stochastically until 100
-!L Simulate deterministically until 100
-
-
-Initial Amount of Lynx          = 850
-Initial Amount of Hares         = 6800   
+Initial Amount of Lynx          = 8500    
+Initial Amount of Hares         = 26800   
 
 Initial Amount of Foxes         = 40
 Initial Amount of Rabbits       = 150
-
 
 
 
@@ -36,6 +30,7 @@ TimeSeries  (
 )
 TimeSeries  (
         Report Separately the Amount of Part         Lynx, Hares , Foxes, Rabbits
+        Report whenever values change by      0.01   [ Magnitudinal Difference ]
 )
 TimeSeries  (
         Report Separately the Flux of Part           Lynx, Hares , Foxes, Rabbits
@@ -64,7 +59,7 @@ Action  3   Lynx_Dying         (
     Lynx                -----[ Rate = 0.225       ]-----> 0  Lynx
 )
 
-Action  4   Foxes_Playing_With_Food (
+Action  4   Lynx_Playing_With_Food (
 
     Hares   +   Lynx    -----[ Rate = 0.000225    ]----->    Lynx
 )

@@ -4,6 +4,6 @@ var noIcon = function (url, callback) {
   return callback();
 };
 
-module.exports = (platform === 'darwin') ? require('./icon-mac')
+module.exports = (platform === 'darwin') ? require('./icon-handler-mac')
                : (platform === 'win32')  ? require('./icon-win')
                : noIcon;

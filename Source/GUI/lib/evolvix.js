@@ -84,6 +84,7 @@ app.use(function (err, req, res, next) {
 });
 
 systemIcon(url, function () {
+  process.title = 'Evolvix';
   app.listen(port, function () {
     launchBrowser(url);
   });
