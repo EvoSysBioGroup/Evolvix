@@ -148,7 +148,7 @@ var RunListItem = React.createClass({displayName: 'RunListItem',
       // get Window height, make room for taskbar or menubar.
       // 48 ought to do it
       var popupHeight = window.screen.height - 48;
-      var opts = 'toolbar=0,location=0,menubar=0,width=760,height=' + popupHeight;
+      var opts = 'toolbar=0,location=0,menubar=0,width=866,height=' + popupHeight;
       var child = window.open(url, Math.random().toString(), opts);
       child.addEventListener('submit', function (e) {
         this.props.run.annotation = e.target.val.value;

@@ -91,7 +91,7 @@ var Viewer = React.createClass({displayName: 'Viewer',
         ), 
         React.DOM.div({className: "container-fluid"}, 
           React.DOM.div({className: "row"}, 
-            React.DOM.div({className: "col-sm-3 col-md-2 sidebar"}, 
+            React.DOM.div({className: "col-sm-3 col-md-2 run-sidebar"}, 
             TSList({setPlot: this.setPlot, setName: this.setName, url: [url, 'plot'].join('/')})
             ), 
             React.DOM.div({className: "col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main"}, 
