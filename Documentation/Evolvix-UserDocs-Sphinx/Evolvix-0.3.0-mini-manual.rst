@@ -564,8 +564,8 @@ A fully specified TimeSeries phrase looks like this::
             Ignore values below                         ValueMin            :[“ValueUnit”]
             Ignore values above                         ValueMax            :[“ValueUnit”]
             Report whenever values change by            DifferenceMeasure   :[  DifferenceType ]  
-            Report times when crossing values		    ListOf_CommaSeparated_Times
-            Report values when crossing times 	        ListOf_CommaSeparated_Values
+            Report times when crossing values           ListOf_CommaSeparated_Times
+            Report values when crossing times           ListOf_CommaSeparated_Values
     ) 
 
 
@@ -580,18 +580,14 @@ which is likely to change in the near future.
 
 
 *ListOf_CommaSeparated_PartNames* 
-    -Names must be separated by comma
-    -No comments allowed here or in any such list.
-    -Names must contain only valid Evolvix Identifiers meaning:
-    -only letters, digits, and underscore
-    -can not begin with a digit or underscore
-    -can not be a keyword 
-    -these will be reported simultaneously,
-    -to "Report Simultaneously" in older versions of Evolvix, 
-     a list of pairs has to be given, one for each 
-     phase diagram requested.
-    -to "Report Separately" and in newer versions of Evolvix, all Part Names
-     are just listed once: Example: Part_1, Part_2, Part_3 , Foxes, Rabbits 
+    - Names must be separated by comma
+    - No comments allowed here or in any such list.
+    - Names must contain only valid Evolvix Names (see above)
+    - these will be reported simultaneously,
+    - to "Report Simultaneously" in older versions of Evolvix, 
+      a list of pairs has to be given, one for each phase diagram requested.
+    - to "Report Separately" and in newer versions of Evolvix, all Part Names
+      are just listed once: Example: Part_1, Part_2, Part_3 , Foxes, Rabbits 
 
 *Time*, StartTime, StopTime, *ListOf_CommaSeparated_Times*
     Any time allowed, but ODE solvers only work with positive times. 
@@ -714,8 +710,8 @@ Code::
         Ignore values below                         ValueMin            :[“ValueUnit”]
         Ignore values above                         ValueMax            :[“ValueUnit”]
         Report whenever values change by            100                 [ Absolute Difference ]  
-        Report times when crossing values		    ListOf_CommaSeparated_Times
-        Report values when crossing times 	        ListOf_CommaSeparated_Values
+        Report times when crossing values           ListOf_CommaSeparated_Times
+        Report values when crossing times           ListOf_CommaSeparated_Values
     ) 
     
 See above for Argument explanations. 

@@ -137,7 +137,7 @@ html_theme = 'default'
 
 # The name of an image file (relative to this directory) to place at the top
 # of the sidebar.
-#html_logo = None
+html_logo   = '_static/logo.png'
 
 # The name of an image file (within the static path) to use as favicon of the
 # docs.  This file should be a Windows icon file (.ico) being 16x16 or 32x32
@@ -165,6 +165,8 @@ html_static_path = ['_static']
 # Custom sidebar templates, maps document names to template names.
 #html_sidebars = {}
 #html_additional_pages = {'index': 'index.html'}
+#html_sidebars = {'index': ['indexsidebar.html', 'searchbox.html']}
+
 
 # Additional templates that should be rendered to pages, maps page names to
 # template names.
