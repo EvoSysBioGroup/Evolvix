@@ -91,10 +91,10 @@ var Viewer = React.createClass({displayName: 'Viewer',
         ), 
         React.DOM.div({className: "container-fluid"}, 
           React.DOM.div({className: "row"}, 
-            React.DOM.div({className: "col-sm-3 col-md-2 run-sidebar"}, 
+            React.DOM.div({className: "col-xs-3 run-sidebar"}, 
             TSList({setPlot: this.setPlot, setName: this.setName, url: [url, 'plot'].join('/')})
             ), 
-            React.DOM.div({className: "col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main"}, 
+            React.DOM.div({className: "col-xs-9 col-xs-offset-3 main"}, 
               React.DOM.div({className: "row fill main-content"}, 
                 React.DOM.div({className: "col-md-6 plot-frame"}, 
                   React.DOM.img({className: "plot", src: this.state.plot}), 
@@ -195,7 +195,7 @@ var TSList = React.createClass({displayName: 'TSList',
       );
     }.bind(this));
     return (
-      React.DOM.div(null, 
+      React.DOM.div({className: "row"}, 
         React.DOM.span({className: "label"}, "Plots"), 
         React.DOM.ul({className: "nav nav-sidebar"}, 
           plots

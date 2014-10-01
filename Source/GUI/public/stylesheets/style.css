@@ -50,7 +50,7 @@ body {
 }
 
 .run-sidebar {
-  position: fixed;
+  position: absolute;
   top: 51px;
   bottom: 0;
   left: 0;

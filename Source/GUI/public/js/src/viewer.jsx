@@ -91,10 +91,10 @@ var Viewer = React.createClass({
         </div>
         <div className='container-fluid'>
           <div className='row'>
-            <div className='col-sm-3 col-md-2 run-sidebar'>
+            <div className='col-xs-3 run-sidebar'>
             <TSList setPlot={this.setPlot} setName={this.setName} url={[url, 'plot'].join('/')} />
             </div>
-            <div className='col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main'>
+            <div className='col-xs-9 col-xs-offset-3 main'>
               <div className='row fill main-content'>
                 <div className='col-md-6 plot-frame'>
                   <img className='plot' src={this.state.plot} />
@@ -195,7 +195,7 @@ var TSList = React.createClass({
       );
     }.bind(this));
     return (
-      <div>
+      <div className='row'>
         <span className='label'>Plots</span>
         <ul className='nav nav-sidebar'>
           {plots}
