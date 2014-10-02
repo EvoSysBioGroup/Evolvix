@@ -72,5 +72,5 @@ add_custom_command(
 
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-            "${EVOLVIX_BUILD_PARSER_DIR}/Debug/Quest_Files"
+            "${EVOLVIX_BUILD_PARSER_DIR}/${CMAKE_CFG_INTDIR}/Quest_Files"
 )
