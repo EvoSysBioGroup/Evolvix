@@ -65,43 +65,43 @@ var Viewer = React.createClass({displayName: 'Viewer',
     ].join('/');
     return (
       React.DOM.div(null, 
-        React.DOM.div( {className:"navbar navbar-inverse navbar-fixed-top"}, 
-          React.DOM.div( {className:"navbar-header"}, 
-          React.DOM.button( {type:"button", className:"navbar-toggle collapsed",
-                  'data-toggle':"collapse", 'data-target':".navbar-collapse"}, 
-            React.DOM.span( {className:"icon-bar"}),
-            React.DOM.span( {className:"icon-bar"}),
-            React.DOM.span( {className:"icon-bar"})
-          ),
-            React.DOM.a( {href:"http://evolvix.org/", target:"_blank", className:"navbar-brand"}, "Evolvix")
-          ),
-          React.DOM.div( {className:"navbar-collapse collapse"}, 
-            React.DOM.p( {className:"navbar-text annotation-bar"}, this.state.annotation),
-            React.DOM.ul( {className:"nav navbar-nav navbar-right"}, 
-              React.DOM.li(null, React.DOM.a( {href:"/docs", target:"_blank"}, "Help")),
-              React.DOM.li(null, React.DOM.a(null ))
-            ),
-            React.DOM.form( {className:"navbar-form navbar-right annotate-form", onSubmit:this.setAnnotation}, 
-              React.DOM.div( {className:"form-group"}, 
-                React.DOM.input( {name:"val", type:"text", ref:"annotationInput", className:"form-control", placeholder:"Annotation"} )
-              ),
-              React.DOM.button( {type:"submit", className:"btn btn-default"}, "Set")
+        React.DOM.div({className: "navbar navbar-inverse navbar-fixed-top"}, 
+          React.DOM.div({className: "navbar-header"}, 
+          React.DOM.button({type: "button", className: "navbar-toggle collapsed", 
+                  'data-toggle': "collapse", 'data-target': ".navbar-collapse"}, 
+            React.DOM.span({className: "icon-bar"}), 
+            React.DOM.span({className: "icon-bar"}), 
+            React.DOM.span({className: "icon-bar"})
+          ), 
+            React.DOM.a({href: "/", className: "navbar-brand"}, React.DOM.i({className: "fa fa-home"}), " Evolvix")
+          ), 
+          React.DOM.div({className: "navbar-collapse collapse"}, 
+            React.DOM.p({className: "navbar-text annotation-bar"}, this.state.annotation), 
+            React.DOM.ul({className: "nav navbar-nav navbar-right"}, 
+              React.DOM.li(null, React.DOM.a({href: "/docs", target: "_blank"}, "Help")), 
+              React.DOM.li(null, React.DOM.a(null))
+            ), 
+            React.DOM.form({className: "navbar-form navbar-right annotate-form", onSubmit: this.setAnnotation}, 
+              React.DOM.div({className: "form-group"}, 
+                React.DOM.input({name: "val", type: "text", ref: "annotationInput", className: "form-control", placeholder: "Annotation"})
+              ), 
+              React.DOM.button({type: "submit", className: "btn btn-default"}, "Set")
             )
           )
-        ),
-        React.DOM.div( {className:"container-fluid"}, 
-          React.DOM.div( {className:"row"}, 
-            React.DOM.div( {className:"col-sm-3 col-md-2 sidebar"}, 
-            TSList( {setPlot:this.setPlot, setName:this.setName, url:[url, 'plot'].join('/')} )
-            ),
-            React.DOM.div( {className:"col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main"}, 
-              React.DOM.div( {className:"row fill main-content"}, 
-                React.DOM.div( {className:"col-md-6 plot-frame"}, 
-                  React.DOM.img( {className:"plot", src:this.state.plot} ),
-                  ConsoleOutput( {url:[url, 'console'].join('/')} )
-                ),
-                React.DOM.div( {className:"col-md-6 snapshot-frame"}, 
-                  SnapShotView( {url:[url, 'src'].join('/')} )
+        ), 
+        React.DOM.div({className: "container-fluid"}, 
+          React.DOM.div({className: "row"}, 
+            React.DOM.div({className: "col-xs-3 run-sidebar"}, 
+            TSList({setPlot: this.setPlot, setName: this.setName, url: [url, 'plot'].join('/')})
+            ), 
+            React.DOM.div({className: "col-xs-9 col-xs-offset-3 main"}, 
+              React.DOM.div({className: "row fill main-content"}, 
+                React.DOM.div({className: "col-md-6 plot-frame"}, 
+                  React.DOM.img({className: "plot", src: this.state.plot}), 
+                  ConsoleOutput({url: [url, 'console'].join('/')})
+                ), 
+                React.DOM.div({className: "col-md-6 snapshot-frame"}, 
+                  SnapShotView({url: [url, 'src'].join('/')})
                 )
               )
             )
@@ -137,12 +137,12 @@ var ConsoleOutput = React.createClass({displayName: 'ConsoleOutput',
     if (cleanLog) {
       return (
         React.DOM.div(null, 
-          React.DOM.span( {className:"label"}, "Console Output"),
-          React.DOM.pre( {className:"console-well"}, cleanLog)
+          React.DOM.span({className: "label"}, "Console Output"), 
+          React.DOM.pre({className: "console-well"}, cleanLog)
         )
       );
     } else {
-      return React.DOM.div(null )
+      return React.DOM.div(null)
     }
   }
 });
@@ -190,14 +190,14 @@ var TSList = React.createClass({displayName: 'TSList',
                                   .replace(/\.png/g, '');
       return (
         React.DOM.li(null, 
-          React.DOM.a( {href:"#", key:plotName, onClick:this.itemClicked.bind(null, plotName)}, cleanPlotName)
+          React.DOM.a({href: "#", key: plotName, onClick: this.itemClicked.bind(null, plotName)}, cleanPlotName)
         )
       );
     }.bind(this));
     return (
-      React.DOM.div(null, 
-        React.DOM.span( {className:"label"}, "Plots"),
-        React.DOM.ul( {className:"nav nav-sidebar"}, 
+      React.DOM.div({className: "row"}, 
+        React.DOM.span({className: "label"}, "Plots"), 
+        React.DOM.ul({className: "nav nav-sidebar"}, 
           plots
         )
       )
@@ -212,6 +212,7 @@ var SnapShotView = React.createClass({displayName: 'SnapShotView',
   componentDidMount: function () {
     var editor = ace.edit(this.getDOMNode());
     editor.setReadOnly(true);
+    editor.setFontSize(10);
     editor.setSession(this.state.doc);
     $.ajax({
       url: this.props.url,
@@ -228,11 +229,11 @@ var SnapShotView = React.createClass({displayName: 'SnapShotView',
   },
   render: function () {
     return (
-      React.DOM.div( {className:"editor read-only"} )
+      React.DOM.div({className: "editor read-only"})
     );
   }
 });
 
 
 
-React.renderComponent(Viewer( {questId:questId, runId:runId} ), document.body);
+React.renderComponent(Viewer({questId: questId, runId: runId}), document.body);

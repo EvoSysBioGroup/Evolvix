@@ -1,5 +1,5 @@
 ****************************************************************************************** 
-Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action
+Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass action
 ****************************************************************************************** 
 
 by Jacob Goldfinger 
@@ -19,7 +19,7 @@ Evolvix Quest allows us to obtain information about the model of a biological sy
 by simulating it with the goal to answer a question.
 
 A mathematical model describes a system in a particular mathematical
-form that builds on well defined assumptions and facilitates the computation of
+form that builds on well-defined assumptions and facilitates the computation of
 various properties of interest. There are various mathematical forms
 that are frequently used for building models of biological (and other) systems.
 Some of them are easier to compose than others. 
@@ -30,7 +30,7 @@ various mathematical forms that facilitate particular
 specific analyses or simulation techniques.
 
 It is important when building and analyzing mathematical models
-to keep the question in mind that motivated the construction of the model, 
+to keep in mind the question that motivated the construction of the model, 
 otherwise we risk creating a model that answers a question that nobody asked. 
 Our question is what we seek to know about a system and if we build a good model,
 this question will profoundly affect what we include into our model and what we abstract away 
@@ -64,29 +64,32 @@ In this example, we want to know how many hares and lynx there will be
 after five years if we start with 27000 hares and 8500 lynx.
 
 Let's begin by defining an **Evolvix Quest** and
-documenting our **Question**: 
+documenting our **Question**:: 
 
-.. parsed-literal::
-	**Evolvix Quest** ( 
-	      **Question**: "How many hares and lynx will there be in five years?"
-	      """
-	      We assume a starting point of 
-	         27000 Snowshoe Hares (have always enough to eat) and  
-	         8500 Canada Lynx (only eat Hares)
-	      in the study area, which we assume to be closed 
-	      (no migration in our out of that part of Canada). 
-	      We also assume that no other species interact with either and
-	      that the environment is constant enough and that
-	      our birth and death rates are correct and don't change over the 
-	      time horizon we are interested in. 
-	      """
+
+    Evolvix Quest ( 
+    
+	    Question: "How many hares and lynx will there be in five years?"
+	      
+        """
+        Details: 
+        We assume a starting point of 
+         27000 Snowshoe Hares (have always enough to eat) and  
+         8500 Canada Lynx (only eat Hares)
+        in the study area, which we assume to be closed 
+        (no migration in our out of that part of Canada). 
+        We also assume that no other species interact with either and
+        that the environment is constant enough and that
+        our birth and death rates are correct and don't change over the 
+        time horizon we are interested in. 
+        """
     ) 
 
 
 Here we have declared that our Quest is devoted to answering the question specified.
 A one-line-summary of the Question is provided first (in single-double quotes) and
 additional details are provided later (in triple-double quotes). Later we will 
-learn that this structure here is called an "InfoBlock" and that it 
+learn that this structure is called an "InfoBlock" and that it 
 can carry a great amount of details.
 
 Now that we have begun our Quest by defining our Question, we are ready to
@@ -106,16 +109,17 @@ A model in Evolvix consists of Parts and Actions.
    - **Actions** are the events within the system that change the
      Amounts of our Parts. We will discuss Actions in the next section.
 
-Our Question is asking about the Amount of Hares and Lynx that 
+Our Question is about the Amount of Hares and Lynx that 
 will be there in five years. To compute this, we  need to define somewhere in our Quest
 how many Hares and Lynx there are now. 
 
-In Evolvix we can do this with the "**Initial Amount**" phrase. It specifies
+In Evolvix we can do this with an "**Initial Amount**" phrase. It gives
 
-   - a Part identifier and
-   - an Amount, which is assigned to the Part at the start of a simulation.
+   - the Name of a Part and
+   - an Amount, which is assigned to the named Part at the start of a simulation.
 
-Formally:
+The Name of a Part is an Identifier that unambiguously identifies a given Part
+in an Evolvix Model.  Formally, in Evolvix we write:
 
 .. parsed-literal::
    Initial Amount of *PartName* = *AmountNumber*  
@@ -186,8 +190,15 @@ This translates into the following syntax example, where we made the standard ra
 	        Output_Produced 
 	        
 	)
+	
+If you add a consumed Part *and* a produced part, then the Part Amount is
+not changed, but it affects the overall rate of this Action. This can be used
+to model what catalysts do for an Action and can also be used to give 
+parameters a name. Setting such named parameters to an Amount of 0 will switch
+off an Action, setting them to an Amount of 1, will make the effects of the 
+parameter disappear.  
 
-Now back to hares and lynx. Before we code our Actions, it is important to 
+Now back to Hares and Lynx. Before we code our Actions, it is important to 
 think about the Question we are asking and the assumptions we make.
 We listed the most important assumptions as part of the details of the Question we 
 specified when defining our Quest. 
@@ -201,7 +212,7 @@ need to model vegetation either.
 
 These assumptions lead us to create four Actions for our Quest which
 implements what is known as the "Lotka-Volterra model of predator-prey dynamics" 
-(see the more info on this model at the end of this lesson).
+(see "Supplementary Info" at the end of this lesson).
 
 
 In qualitative terms, these Actions are:
@@ -212,7 +223,7 @@ In qualitative terms, these Actions are:
 4.  The Lynx population decreases due to some Lynx dying of starvation
 
 Let's convert these qualitative descriptions into valid Evolvix Actions by
-using the Action blue-print presented above. Details on how we obtained the
+using the Action blueprint presented above. Details on how we obtained the
 the following rates are discussed at the end of this lesson.
 
 **Action 1**: The Hares population increases due to the Hares breeding
@@ -267,15 +278,22 @@ deterministic simulations do not. This means that every time we run the
 same deterministic simulation of the same system, we will get the same
 results. For this tutorial, we will use a deterministic simulation.
 
-Our Question asked: "how many Lynx and Hares will there be in five
+Our Question asked: "How many Lynx and Hares will there be in five
 years?". We will Simulate our system deterministically for five years to
 answer this Question:
 
 .. parsed-literal::
 	**Simulate** deterministically until 5 
 	
-And that's it! The Simulation we have defined is sufficient to answer
-our Question. We have now completed our Quest!
+That's it! The Simulation we have defined is sufficient to answer
+our Question. We have now specified the source code for our Quest
+and when we run it in Evolvix, it will by default produce a plot that
+allows us to read off the Amounts for a given time.
+
+We have now completed our first very simple Quest! 
+We have covered enough ground to have a starting point for 
+exploring the many possibilities 
+of how to analyze models using Evolvix.
 
 Summary
 ------------------------------------------------------------------------------------------
@@ -293,20 +311,19 @@ Step one asks what we want to know about our biological system. Steps
 two and three convert that system into a usable format. Step four
 simulates the system to get us the information we want to know.
 
-Let's look at the complete **Quest**:
-
-.. parsed-literal::
-	**Evolvix Quest** ( **Question**: How many hares and lynx will there be in five years? )
+Let's look at the complete **Quest**::
+ 
+ 	Evolvix Quest ( Question: "How many hares and lynx will there be in five years?" )
 	
-	**Initial Amount** of Hares = 27000
-	**Initial Amount** of Lynx = 8500
+	Initial Amount of Hares = 27000
+	Initial Amount of Lynx = 8500
 	
 	**Action** Hares_Breeding ( 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares)
 	**Action** Lynx_Eating    ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx )
 	**Action** Lynx_Breeding  ( 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx )
 	**Action** Lynx_Dying     (           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx )
 	
-	**Simulate** deterministically until 5
+	Simulate deterministically until 5
 
 
 Supplementary Info
@@ -315,7 +332,7 @@ Supplementary Info
 We used the Lotka-Volterra equations for predator-prey dynamics to create the Actions in this lesson. 
 
 .. math::
-	\frac{dHares}{dt} = (1.5 * Hares) - (0.000225* Hares * Lynx)
+	\frac{dHares}{dt} = (1.5 * Hares) - (0.000225 * Hares * Lynx)
 	
 
 	\frac{dLynx}{dt} = (0.000045 * Hares * Lynx) - (0.225 * Lynx)

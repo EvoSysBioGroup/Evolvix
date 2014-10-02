@@ -2,6 +2,8 @@
 Organization of Evolvix Home Folder
 ******************************************************************************************
 
+This is for the CommandLine version only.
+
 
 Description of Files and Folders 
 ------------------------------------------------------------------------------------------ 

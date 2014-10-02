@@ -52,7 +52,7 @@ If a Quest completes computation, but plotting either crashes or takes too long
    - You didn't adjust the axes for your plot to demand non-existent logs of negative values.
    
 Our plotting code works with the latest R intall (3.1.1), but not with the one before (3.1.0)
-whereas older ones where OK mostly. Of couse you can write your own R scripts as all the raw
+whereas older ones were OK mostly. Of couse you can write your own R scripts as all the raw
 time series data is accessible in the files of a QuestRun.
 
 
@@ -107,6 +107,8 @@ It is very important and is referred to throughout the documentation by names su
     * Evolvix main folder
     * Evolvix main directory
 
+.. For Laurence: Why not just choose one name and stick to that throughout?
+
 If you know how to use the command line, that is all you need to know.
 For all others, here is how that works: 
 
@@ -117,6 +119,7 @@ MacOSX, Linux and other Unix systems::
   
   cd "file path"/Evolvix
 
+.. For Laurence: Is there a way to make a page break here so that the next two lines are together on the page?
 
 Windows::
  
@@ -253,8 +256,8 @@ information on a QuestRun.
 
 Modeling Errors.
 
-These are the hardest to catch, as they require a solid understanding of 
-complex dynamic biological networks if that is being modeled. 
+These are the hardest to catch, as they require a solid understanding of the
+complex dynamic biological networks which are being modeled. 
 Often small parameter combination changes can have huge effects in terms of
 population sizes and computing times. 
 
@@ -272,6 +275,8 @@ But for now it is up to the modeler to ensure that all spellings are correct.
 
 
 Parser Errors.
+
+.. For Laurence: Maybe it would be worth explaining what a parser is/does?
 
 If there are any typos or wrong syntax statements in the Quest, the parser
 will spit out Error Messages. 
@@ -340,8 +345,7 @@ Evolvix produces the following sample output on the command line (with a bit mor
 It shows the various phases of a run and can be helpful for determining, 
 where something went wrong. 
 
-
-
+.. For Laurence: it might be worth it to say something about timeseries here, as they automatically pop up after successfully running a Quest
 
 Navigating Evolvix
 ------------------------------------------------------------------------------------------
@@ -385,6 +389,8 @@ ________________________________________________________________________________
 Move any Quest folders that you want to keep to the folder 
 
     Saved_(=moved_here_by_you)
+    
+.. For Laurence: Isn't this folder called Save_Your_Key_Results_Here?
     
 or some equivalent folder of your choice.
 
