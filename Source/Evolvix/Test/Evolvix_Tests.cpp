@@ -46,7 +46,6 @@
 #include <boost/regex.hpp>
 #include <boost/filesystem.hpp>
 
-
 namespace BFS = ::boost::filesystem;
 
 //since Build_Dir is in an unnamed namespace, it is not accessible outside the
@@ -76,39 +75,41 @@ int main(int argc, char **argv) {
 class Prog_Opts_Tests : public ::testing::Test {
 protected:
     virtual void SetUp() {
-        Run_Regex = boost::regex("script completed.  Exiting.");
+        Run_Regex = boost::regex("completed.  Exiting.");
 
         BFS::current_path(Build_Dir);
     }
 
     static std::pair<int, std::string> Get_Ret_Code_And_Output(std::string Command) {
 		FILE* Pipe;
-		#if defined(__linux__) || defined(__APPLE__)
-			Pipe = popen(Command.c_str(), "r");
-		#elif _WIN32
-			Pipe = _popen(Command.c_str(), "r");
-		#else
-			ELOG(WARNING) << "Can't detect the OS.";
-		#endif
+#if defined(__linux__) || defined(__APPLE__)
+		Pipe = popen((std::string("./") + Command).c_str(), "r");
+#elif _WIN32
+		Pipe = _popen(Command.c_str(), "r");
+#else
+		ELOG(WARNING) << "Can't detect the OS.";
+#endif
 
-        if (!Pipe) return std::make_pair<>(1, "");
+		if (!Pipe) return std::make_pair<>(1, "");
 
-        char Buffer[128];
-        std::string Output = "";
-        while(!feof(Pipe)) {
-            if(fgets(Buffer, 128, Pipe) != NULL)
-                Output += Buffer;
-        }
-        //ret value of command is pclose(Pipe)/256
+		char Buffer[128];
+		std::string Output = "";
+		while (!feof(Pipe)) {
+			if (fgets(Buffer, 128, Pipe) != NULL)
+				Output += Buffer;
+		}
 
-		#if defined(__linux__) || defined(__APPLE__)
-			return std::make_pair<>(pclose(Pipe)/256, Output);
-		#elif _WIN32
-			return std::make_pair<>(_pclose(Pipe)/256, Output);
-		#endif
-		throw std::runtime_error("Failed test");
-		return std::make_pair<>(0, "");
-    }
+		int returnCode = 1;
+#if defined(__linux__) || defined(__APPLE__)
+		returnCode = pclose(Pipe)/256;
+#elif _WIN32
+		returnCode = _pclose(Pipe);
+#else
+		throw std::runtime_error("Failed test due to unknown system");
+		return std::make_pair<>(returnCode, "");
+#endif
+		return std::make_pair<>(returnCode, Output);
+	}
 
     static bool Regex_Found(const std::string& Output_rpar,
                             const boost::regex& Regex_rpar) {
@@ -120,8 +121,8 @@ protected:
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
-    auto Run_Info_Long_Opt  = Get_Ret_Code_And_Output("./Evolvix --help");
-    auto Run_Info_Short_Opt = Get_Ret_Code_And_Output("./Evolvix -h");
+    auto Run_Info_Long_Opt  = Get_Ret_Code_And_Output("Evolvix --help");
+    auto Run_Info_Short_Opt = Get_Ret_Code_And_Output("Evolvix -h");
 
     // Return code should be 0
     EXPECT_EQ(0, Run_Info_Long_Opt.first);
@@ -136,16 +137,19 @@ TEST_F(Prog_Opts_Tests, Help) {
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
-    auto Run_Info = Get_Ret_Code_And_Output("./Evolvix 2>&1");
+    auto Run_Info = Get_Ret_Code_And_Output("Evolvix 2>&1");
 
     EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("No default file")));
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
-    BFS::copy("./Quest_Files/Default_Quest.Evolvix.txt",
-             "./Default_Quest.Evolvix.txt");
-    auto Run_Info = Get_Ret_Code_And_Output("./Evolvix");
-    BFS::remove("./Default_Quest.Evolvix.txt");
+	BFS::copy("Quest_Files/Default_Quest.Evolvix.txt",
+             "Default_Quest.Evolvix.txt");
+	
+    auto Run_Info = Get_Ret_Code_And_Output("Evolvix");
+	BFS::remove("Default_Quest.Evolvix.txt");
+
+	std::cerr << "cout: " << Run_Info.second << std::endl;
 
     //check that the worker ran successfully
     EXPECT_EQ(0, Run_Info.first); //ret code should be 0
@@ -153,7 +157,7 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
 }
 
 TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
-    auto Run_Info = Get_Ret_Code_And_Output("./Evolvix Bad_Path.txt 2>&1");
+    auto Run_Info = Get_Ret_Code_And_Output("Evolvix Bad_Path.txt 2>&1");
     
     std::string Regex_str("The quest file: \"Bad_Path.txt\" was not found.");
     boost::regex Regex(Regex_str);
@@ -161,13 +165,13 @@ TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
 }
 
 TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
-    BFS::copy("./Quest_Files/Default_Quest.Evolvix.txt",
-              "./Not_Default.txt");
-    std::string Cmd1 = "./Evolvix Not_Default.txt";
+    BFS::copy("Quest_Files/Default_Quest.Evolvix.txt",
+              "Not_Default.txt");
+    std::string Cmd1 = "Evolvix Not_Default.txt";
     auto Info_Positional
         = Get_Ret_Code_And_Output(Cmd1.c_str());
 
-    std::string Cmd2 = "./Evolvix -qNot_Default.txt";
+    std::string Cmd2 = "Evolvix -qNot_Default.txt";
     auto Info_Explicit
         = Get_Ret_Code_And_Output(Cmd2.c_str());
     BFS::remove("./Not_Default.txt");
@@ -181,7 +185,7 @@ TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
 
 TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
     auto Run_Info
-    = Get_Ret_Code_And_Output("./Evolvix -h ./Quest_Files/Default_Quest.Evolvix.txt");
+    = Get_Ret_Code_And_Output("Evolvix -h Quest_Files/Default_Quest.Evolvix.txt");
     EXPECT_EQ(0, Run_Info.first);
     
     //checks that the help menu displays and that Worker_Mock's
@@ -195,14 +199,14 @@ TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
 
 TEST_F(Prog_Opts_Tests, Parse_Quest_Only) {
     auto Run_Info
-    = Get_Ret_Code_And_Output("./Evolvix --quest ./Quest_Files/Default_Quest.Evolvix.txt --parse_only ./parsed_quest.epb");
+    = Get_Ret_Code_And_Output("Evolvix --quest Quest_Files/Default_Quest.Evolvix.txt --parse_only parsed_quest.epb");
     EXPECT_EQ(0, Run_Info.first);
     
     //checks that the help menu displays and that Worker_Mock's
     //Define_Extra_Opts function is called.
-    EXPECT_TRUE(BFS::exists(BFS::path("./parsed_quest.epb")));
+    EXPECT_TRUE(BFS::exists(BFS::path("parsed_quest.epb")));
 
-    BFS::remove("./Default_Quest.Evolvix.txt");
+    BFS::remove("Default_Quest.Evolvix.txt");
 
     //check that the worker did not run
     EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
