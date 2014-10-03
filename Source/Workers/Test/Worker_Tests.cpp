@@ -84,7 +84,7 @@ protected:
     static std::pair<int, std::string> Get_Ret_Code_And_Output(std::string Command) {
 		FILE* Pipe;
 		#if defined(__linux__) || defined(__APPLE__)
-			Pipe = popen(Command.c_str(), "r");
+			Pipe = popen((std::string("./") + Command).c_str(), "r");
 		#elif _WIN32
 			Pipe = _popen(Command.c_str(), "r");
 		#else
@@ -99,15 +99,18 @@ protected:
             if(fgets(Buffer, 128, Pipe) != NULL)
                 Output += Buffer;
         }
-        //ret value of command is pclose(Pipe)/256
 
-		#if defined(__linux__) || defined(__APPLE__)
-			return std::make_pair<>(pclose(Pipe)/256, Output);
-		#elif _WIN32
-			return std::make_pair<>(_pclose(Pipe)/256, Output);
-		#endif
-		throw std::runtime_error("Failed test");
+		int returnCode = 1;
+#if defined(__linux__) || defined(__APPLE__)
+		returnCode = pclose(Pipe)/256;
+#elif _WIN32
+		returnCode = _pclose(Pipe);
+#else
+		throw std::runtime_error("Failed test due to unknown system");
 		return std::make_pair<>(0, "");
+#endif
+
+		return std::make_pair<>(returnCode, Output);
     }
 
     static bool Regex_Found(const std::string& Output_rpar,
@@ -120,8 +123,8 @@ protected:
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
-    auto Info_Long_Opt  = Get_Ret_Code_And_Output("./Worker_Mock --Help");
-    auto Info_Short_Opt = Get_Ret_Code_And_Output("./Worker_Mock -h");
+    auto Info_Long_Opt  = Get_Ret_Code_And_Output("Worker_Mock --Help");
+    auto Info_Short_Opt = Get_Ret_Code_And_Output("Worker_Mock -h");
 
     EXPECT_EQ(0, Info_Long_Opt.first);
     EXPECT_EQ(0, Info_Short_Opt.first);
@@ -135,14 +138,17 @@ TEST_F(Prog_Opts_Tests, Help) {
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
-    auto Info = Get_Ret_Code_And_Output("./Worker_Mock");
+    auto Info = Get_Ret_Code_And_Output("Worker_Mock 2>&1");
     EXPECT_EQ(1, Info.first); //ret code is 1 because default quest not found
+	std::string Regex_str("Could not find Quest file at *");
+	boost::regex Regex(Regex_str);
+	EXPECT_TRUE(Regex_Found(Info.second, Regex));
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
-    BFS::copy("./Quest_Files/Default_Quest.Evolvix.epb",
-              "./Default_Quest.Evolvix.epb");
-    auto Info = Get_Ret_Code_And_Output("./Worker_Mock");
+    BFS::copy("Quest_Files/Default_Quest.Evolvix.epb",
+              "Default_Quest.Evolvix.epb");
+    auto Info = Get_Ret_Code_And_Output("Worker_Mock");
     BFS::remove("./Default_Quest.Evolvix.epb");
 
     //check that the worker ran successfully
@@ -151,16 +157,16 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
 }
 
 TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
-    auto Info = Get_Ret_Code_And_Output("./Worker_Mock Bad_Path.epb");
+    auto Info = Get_Ret_Code_And_Output("Worker_Mock Bad_Path.epb");
     EXPECT_EQ(1, Info.first);
 }
 
 TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
-    std::string Cmd1 = "./Worker_Mock Quest_Files/Transcription_Translation.epb";
+    std::string Cmd1 = "Worker_Mock Quest_Files/Transcription_Translation.epb";
     auto Info_Positional
         = Get_Ret_Code_And_Output(Cmd1.c_str());
 
-    std::string Cmd2 = "./Worker_Mock -qQuest_Files/Transcription_Translation.epb";
+    std::string Cmd2 = "Worker_Mock -qQuest_Files/Transcription_Translation.epb";
     auto Info_Explicit
         = Get_Ret_Code_And_Output(Cmd2.c_str());
 
@@ -173,7 +179,7 @@ TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
 
 TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
     auto Info
-        = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb -h");
+        = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb -h");
     EXPECT_EQ(0, Info.first);
 
     //checks that the help menu displays and that Worker_Mock's
@@ -188,68 +194,68 @@ TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
 //in the future, check warning for "overriding initial amount of mRNA"
 TEST_F(Prog_Opts_Tests, Change_Model_Single_Token) {
     auto Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5");
     EXPECT_EQ(0, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5=");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model \"mRNA 5\"");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA-");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5=10");
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=ABC");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA= 1");
     EXPECT_EQ(1, Info.first);
 }
 
 TEST_F(Prog_Opts_Tests, Change_Model_Multi_Token) {
     auto Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5 Protein=2 Gene=6");
     EXPECT_EQ(0, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5TF=2");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("./Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5,TF=2");
     EXPECT_EQ(1, Info.first);
 }

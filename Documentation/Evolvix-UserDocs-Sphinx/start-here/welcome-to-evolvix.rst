@@ -7,6 +7,73 @@ Hello and welcome to Evolvix
 Quick-start for the impatient
 ------------------------------------------------------------------------------------------
 
+There are three things you need to start using Evolvix on your computer:
+one you need to know, one you need to decide and one you need to do.
+
+
+**What is a Quest?**
+
+A Quest in Evolvix is a collection of input and output files documenting
+your modeling work as you proceed on your Quest to answer the Quest-ion
+that motivated you to build a model in the first place. You can think of it
+as the closest Evolvix has to "programs" or "projects" you may know from
+other systems, but neither of these analogies fit and modeling is always an 
+adventure. 
+So we decided to define a Quest as the collection of all files that get used and 
+produced while working on a model to answer a question. Evolvix keeps a log of your
+activities while you work on a Quest.  
+
+**Which form of Evolvix do you want to use?**
+
+1.  Work with the Browser based version of Evolvix?
+    Read the `documentation here. <../index.html#getting-started-browser>`_ 
+
+    -    You gain: Windows, mouse, clicks of buttons. 
+    -    You lose: The power of the command line and more direct access to results.
+
+2.  Work with the CommandLine based version of Evolvix?
+    Read the documentation below. 
+    
+    -    You gain: the power of the command line and more direct access to results,
+         access to the R script and other details; great for python scripting. 
+    -    You lose: Windows, mouse, clicks of buttons. 
+
+
+**Is Evolvix working as it should?**
+
+To test your installation of Evolvix,
+run the Default Quest example that is provided for both each version of Evolvix.
+
+If you see a plot (or a PDF is produced after you installed R for the 
+CommandLine version), then the installation is working.
+If you can't see that, go to trouble shooting or let us know.
+
+
+There is now a BrowserBased GUI version of Evolvix
+------------------------------------------------------------------------------------------
+
+`Instructions for using Evolvix with your web browser 
+<../index.html#getting-started-browser>`_ 
+
+
+.. Please try it out by starting the corresponding file "start-me" in the Evolvix folder.
+
+This GUI version of Evolvix was not made for User to look at results directly.
+Use the command line version if you need that capability for now.
+
+.. interactions in its Evolvix home folder.
+
+We are in the process of deciding how to next develop this, so please let us 
+know if you have particular 
+preferences.
+
+
+
+
+Quick-start the Command-Line based version of Evolvix
+------------------------------------------------------------------------------------------
+
+
 A quick quide on basic use of Evolvix is in section 
 `How to get started with Evolvix <how-to-get-started-with-evolvix.html>`_.
 
@@ -29,25 +96,12 @@ From time to time updates and new tutorials may be published at
     http://evolvix.org/tutorial
 
 
-There is now a BrowserBased GUI version of Evolvix
-------------------------------------------------------------------------------------------
 
-Please try it out by starting the corresponding file "start-me" in the Evolvix folder.
-
-The GUI version of Evolvix was not made for User interactions in its Evolvix home folder.
-
-We are in the process of decidin how to next develop this, so please let us 
-know if you have particular 
-preferences.
-
-
-
-
-The Rest of the Documentation is on the CommandLine Version of Evolvix
+The Rest of the Documentation here is for the CommandLine Version of Evolvix
 ------------------------------------------------------------------------------------------
 
 Not everything has been updated to the latest changes yet 
-(this is an alpha version, of a prototype...).
+(this is an beta version of a prototype...).
 
 We will update the documentation in the following weeks.
 
@@ -96,7 +150,7 @@ additional information may have become available on http://evolvix.org
 
   * more example models
   * hot updates on quirks or known bugs of this release, while it is maintained
-  * new general tricks on how one can use Evolvix in general
+  * new general tricks on how one can use Evolvix
   * new releases of Evolvix
 
 
@@ -126,7 +180,8 @@ you can always find it here:
           type "xdg-open help.html"
           (or only "xdg-open help" or less and hit the "tab" key to auto-complete)
           hit "enter" to start your default browser
-          
+
+.. For Laurence: when I type "open help.html" and hit enter, nothing happens.          
 
 | We aim to find the best possible way for making Evolvix help as accessible as possible. 
 | So if you would like to see a particular improvement, please do let us know. 

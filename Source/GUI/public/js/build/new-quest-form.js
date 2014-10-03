@@ -40,21 +40,21 @@ var NewQuestForm = React.createClass({displayName: 'NewQuestForm',
       };
     }
     var fields = this.state.fields.map(function (field, index) {
-      return FormField( {className:field.className,
-                  value:field.value, ref:field.ref,
-                  label:field.label, key:index,
-                  valueState:valueStateSetter()});
+      return FormField({className: field.className, 
+                  value: field.value, ref: field.ref, 
+                  label: field.label, key: index, 
+                  valueState: valueStateSetter()});
     });
 
     return (
-      React.DOM.form( {className:"new-quest-form", name:"newQuestForm"}, 
-        fields,
-        React.DOM.button( {className:"btn btn-default",
-                disabled:!this.state.fields
+      React.DOM.form({className: "new-quest-form", name: "newQuestForm"}, 
+        fields, 
+        React.DOM.button({className: "btn btn-default", 
+                disabled: !this.state.fields
                           .map(function (a) {return a.valid;})
-                          .reduce(function (a,b) {return (a && b);}),
-                type:"button",
-                onClick:this.post}, "Create")
+                          .reduce(function (a,b) {return (a && b);}), 
+                type: "button", 
+                onClick: this.post}, "Create")
       )
     );
   }
@@ -89,12 +89,12 @@ var FormField = React.createClass({displayName: 'FormField',
     };
     classes[this.props.className] = true;
     return (
-      React.DOM.div( {className:React.addons.classSet(classes)}, 
-        React.DOM.label( {className:"label"}, this.props.label),
-        React.DOM.input( {className:"form-control",
-               type:"text", value:this.props.value,
-               onChange:this.handleChange,
-               onKeyPress:this.blockReturn} )
+      React.DOM.div({className: React.addons.classSet(classes)}, 
+        React.DOM.label({className: "label"}, this.props.label), 
+        React.DOM.input({className: "form-control", 
+               type: "text", value: this.props.value, 
+               onChange: this.handleChange, 
+               onKeyPress: this.blockReturn})
       )
     );
   }

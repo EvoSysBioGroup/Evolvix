@@ -1,6 +1,4 @@
 /** @jsx React.DOM */
-'use strict';
-
 var Landing = React.createClass({
   handleImport: function () {
     var fileInput = document.createElement('input');
@@ -53,19 +51,12 @@ var Landing = React.createClass({
                 <a href='/docs'>
                   <i style={{fontSize: '72px', display: 'table-cell'}} className='fa fa-book' />
                   <span style={{display: 'table-cell',
-                                verticalAlign: 'middle'}}>&nbsp;Read the user interface documentation</span>
-                </a>
-              </li>
-              <li>
-                <a href='/lang'>
-                  <i style={{fontSize: '72px', display: 'table-cell'}} className='fa fa-cogs' />
-                  <span style={{display: 'table-cell',
                                 verticalAlign: 'middle'}
-                  }>&nbsp;Read the Evolvix language documentation</span>
+                  }>&nbsp;Read the Evolvix documentation</span>
                 </a>
               </li>
               <li>
-                <a href='/lang' target='_blank'>
+                <a href='http://evolvix.org' target='_blank'>
                   <i style={{fontSize: '72px', display: 'table-cell'}} className='fa fa-bookmark-o' />
                   <span style={{display: 'table-cell',
                                 verticalAlign: 'middle'}
