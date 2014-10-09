@@ -48,9 +48,11 @@ file(GLOB CFD_Tests_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
 add_executable(CFD_Tests
     ${CFD_Tests_CPP_Files}
-    "${EVOLVIX_HEADER_DIR}/Tool/Mock_Random_Number_Generator")
+    "${EVOLVIX_HEADER_DIR}/Tool/mock_random_number_generator")
 
 add_dependencies(CFD_Tests gmock gtest)
+
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 
 target_link_libraries(CFD_Tests
                       CFD_Lib

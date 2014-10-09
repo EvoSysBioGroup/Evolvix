@@ -47,12 +47,9 @@ Set_Up_External_Project_gmock()
 Set_Up_External_Project_boost()
 
 set(Common_Worker_Test_Libs
-    debug ${BOOST_FILESYSTEM_LIB_D}
-    debug ${BOOST_SYSTEM_LIB_D}
-    debug ${BOOST_PROGRAM_OPTIONS_LIB_D}
-    optimized ${BOOST_FILESYSTEM_LIB}
-    optimized ${BOOST_SYSTEM_LIB}
-    optimized ${BOOST_PROGRAM_OPTIONS_LIB}
+    BOOST_FILESYSTEM_LIB
+    BOOST_SYSTEM_LIB
+    BOOST_PROGRAM_OPTIONS_LIB
     gmock
     gtest_main
     gtest
@@ -81,8 +78,7 @@ add_dependencies(Worker_Tests
 target_link_libraries(Worker_Tests
 	${Common_Worker_Test_Libs}
 	Worker_Lib
-    debug     ${BOOST_REGEX_LIB_D}
-    optimized ${BOOST_REGEX_LIB}
+    BOOST_REGEX_LIB
 )
 
 add_test(Worker_Tests Worker_Tests
@@ -138,6 +134,8 @@ add_dependencies(Worker_SSA_SDM_Tests
 	boost
 )
 
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
+
 target_link_libraries(Worker_SSA_SDM_Tests
 	${Common_Worker_Test_Libs}
 	SSA_SDM_Lib
@@ -158,6 +156,8 @@ project(Worker_SSA_NRM_Tests)
 add_executable(Worker_SSA_NRM_Tests
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM_Tests.cpp"
 )
+
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 
 add_dependencies(Worker_SSA_NRM_Tests
 	Worker_Lib
@@ -188,6 +188,8 @@ project(Worker_CFD_Tests)
 add_executable(Worker_CFD_Tests
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
 )
+
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 
 add_dependencies(Worker_CFD_Tests
 	Worker_Lib
@@ -261,6 +263,8 @@ project(Worker_DAE_IDAS_Tests)
 add_executable(Worker_DAE_IDAS_Tests
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense_Tests.cpp"
 )
+
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 
 add_dependencies(Worker_DAE_IDAS_Tests
 	Worker_Lib

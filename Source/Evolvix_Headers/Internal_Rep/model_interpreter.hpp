@@ -1,0 +1,100 @@
+//
+//  modelparser.h
+//  Evolvix
+//
+//  Created by Iratxo on 9/25/14.
+//
+//
+
+#ifndef Evolvix_model_interpreter_h
+#define Evolvix_model_interpreter_h
+
+namespace tool = Evolvix::Tool;
+
+namespace Evolvix {
+    namespace Internal_Rep {
+                
+        struct ModelInterpreter {
+            ModelInterpreter(SymbolContainer_ptr symbol_memory):
+            symbol_memory(symbol_memory){
+                current_model = std::make_shared<Model>();
+                current_model->name = "myModel";
+                defineMainFunctions();
+            }
+        
+        void parse(Expression& proto_message){
+            std::string main_command = proto_message.fragments(0).text();
+            main_functions[main_command](*this, proto_message);
+        }
+        
+        Model_ptr getModel(){ return current_model;}
+        
+        private:
+            void addPart(Expression& msg){
+                auto symbol = symbol_memory->at(msg.fragments(1).text());
+                symbol->calculated = false;
+                current_model->addPart(symbol);
+            }
+            
+            void setValue(Expression& msg){
+                auto symbol = symbol_memory->at(msg.fragments(1).text());
+                auto value  = tool::cast<double>(msg.fragments(2).text());
+                symbol->value = value;
+            }
+            
+            void addAction(Expression& msg){
+                auto name = msg.fragments(1).text();
+                if(name == "unnamed") name = name + "_" + std::to_string(current_model->actions.size());
+                
+                current_action = std::make_shared<Action>();
+                current_action->name = name;
+                current_model->addAction(current_action);
+            }
+            
+            void addToLHS(Expression& msg){
+                auto symbol = symbol_memory->at(msg.fragments(1).text());
+                auto value  = tool::cast<size_t>(msg.fragments(2).text());
+                
+                symbol->calculated = false;
+                current_action->lhs_parts[symbol] += value;
+                current_model->linkPartAction(symbol, current_action);
+            }
+            
+            void addToRHS(Expression& msg){
+                auto symbol = symbol_memory->at(msg.fragments(1).text());
+                auto value  = tool::cast<size_t>(msg.fragments(2).text());
+                
+                symbol->calculated = false;
+                current_action->rhs_parts[symbol] += value;
+                current_model->linkPartAction(symbol, current_action);
+            }
+            
+            void setRate(Expression& msg){
+                auto rate = msg.fragments(1).text();
+                auto reversible = tool::cast<bool>(msg.fragments(2).text());
+                
+                current_action->rate_expression = rate;
+                current_action->reversible      = reversible;
+            }
+            
+            void defineMainFunctions(){
+                main_functions["addPart"]   = &ModelInterpreter::addPart;
+                main_functions["setValue"]  = &ModelInterpreter::setValue;
+                
+                main_functions["addAction"] = &ModelInterpreter::addAction;
+                main_functions["addToLHS"]  = &ModelInterpreter::addToLHS;
+                main_functions["addToRHS"]  = &ModelInterpreter::addToRHS;
+                main_functions["setRate"]   = &ModelInterpreter::setRate;
+            }
+            
+            SymbolContainer_ptr symbol_memory;
+            
+            Action_ptr current_action;
+            Model_ptr current_model;
+            
+            std::map<std::string, std::function<void(ModelInterpreter&, Expression&)>> main_functions;
+        };
+    }
+}
+
+#endif

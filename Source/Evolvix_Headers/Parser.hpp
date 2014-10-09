@@ -43,133 +43,22 @@
 #define Parser_hpp
 
 #include <string>
-
-#include "Evolvix_Headers/Internal_Rep.hpp"
+#include <iostream>
+#include "Evolvix_Headers/internal_rep.hpp"
+#include "boost/filesystem.hpp"
 
 #include "Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
 #include "Parser/Evolvix_Language_Definition_ANTLRParser.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
-namespace EIR = Evolvix::Internal_Rep;
 
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-///  @brief   Top level namespace for the Evolvix project
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 namespace Evolvix {
-
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief   ￼
-    ///  @details ￼
-    ///  @sa      ￼
-    ////////////////////////////////////////////////////////////////////////////////
     class Parser {
-
-        // Quest *currentQuest;
-
-         ///< The path of the Evolvix Quest file to parse
-        
-        public:
-        
-            // Constructors
-
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Parser class constructor
-            ///  @details   The Parser is where an Evolvix Quest file is processed from text into the Internal Representation
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            Parser ();
-        
-            
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Parser class constructor
-            ///  @details   The Parser is where an Evolvix Quest file is processed from text into the Internal Representation
-            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            Parser (char  Input_File_Name[]);
-
-            
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Parser class constructor
-            ///  @details   The Parser is where an Evolvix Quest file is processed from text into the Internal Representation
-            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            Parser(Evolvix::Internal_Rep::Protobuf::Quest*);
-        
-        
-        
-            ~Parser();
-            
-
-            ////////////////////////////////////////////////////////////////////////////////
-			///  @brief     Calls the actual code to parse a Quest
-			///  @details   <#ToDo_detailed_description#>
-			///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-			///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
-			///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
-			///  @sa        <#ToDo_see_also_name#>
-			///
-            EPB::Quest* Evolvix_File_Parsing_glob(const std::string);
-
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Initalize the Quest file to Parse
-            ///  @details   ￼
-            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            void Set_Quest(char  Input_File_Name[]);
-        
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Get the file path of current Evolvix Quest
-            ///  @details   ￼
-            ///  @return    ToDo_return_parameter ￼
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            const std::string Quest_File_Path();
-        
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Initalize the Quest file to Parse
-            ///  @details   ￼
-            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            // quest_pb_message_or_interface_object Parse()
-
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Initalize the Quest file to Parse
-            ///  @details   ￼
-            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            // quest_pb_message_or_interface_object Parse(Input_File_Name)
-        
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Populates a protobuf message with a mock model for testing
-            ///  @details   <#ToDo_detailed_description#>
-            ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-            ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
-            ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
-            ///  @sa        <#ToDo_see_also_name#>
-            ///
-            EPB::Quest* Create_Predator_Prey_Internal_Rep();
-
-            
-        private:
-            EIR::Interface_Input Interface_In;
-
+    public:
+        EPB::Quest* parseEvolvixFile(const std::string quest_file_path);
+    private:
+        bool fileExistence(const std::string quest_file_path);
     };
-
 }
 
 #endif

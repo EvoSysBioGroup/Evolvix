@@ -46,6 +46,7 @@
 #include <Evolvix_Headers/Evolvix.hpp>
 
 #include <vector>
+#include <map>
 
 
 //
@@ -59,7 +60,7 @@
 
 
 namespace Evolvix {
-    namespace Model_Analyzer {
+    namespace Analyzers {
         namespace NRM {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Stores information about a Part.
@@ -146,28 +147,20 @@ namespace Evolvix {
         ///
         double Event_Time(Evolvix::Event_ID) const;
 
+        const std::size_t NULL_EVENT;
+
+
         
     private:
 
-        // The basic event container (might be better as a class, but is too simple for now to warrant it)
-        struct Event {
-            std::size_t     index = (std::size_t) - 1;
+        // This could be bad if events have either sparse or very high ID's. A map would be better
+        // in those cases.  However, currently they do not and performance is better by accessing an index.
+        std::vector<double> events; ///< The list of events and their times, indexed by event id
 
-            std::size_t     next_event = (std::size_t) -1;
-            std::size_t     previous_event = (std::size_t) -1;
-
-            double          time = -1.0;
-        };
-
-        std::vector<Event> events;
-
-        std::size_t         first_event;
-        std::size_t         last_event;
-
-        const std::size_t         NULL_EVENT;
+        std::multimap<double, Evolvix::Event_ID> schedule;
 
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Resizes the event vector and initializes any new events with nullptr
+        ///  @details   Resizes the event vector and initializes any new events with -1 times.
         ///  @param     number_of_events tells the schedule how many events to plan for
         ///
         void resize_Event_List(const std::size_t);
@@ -177,20 +170,6 @@ namespace Evolvix {
         ///  @param     event_id is the index of the event to extract
         ///
         void extract_Event_From_List(const Evolvix::Event_ID);
-
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Inserts an Event after the the specified Event
-        ///  @param     event_to_insert is the event to insert
-        ///  @param     after_event is the Event to insert the event_to_insert after
-        ///
-        void insert_After_Event(const Evolvix::Event_ID, const Evolvix::Event_ID);
-
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Inserts an Event before the the specified Event
-        ///  @param     event_to_insert is the event to insert
-        ///  @param     before_event is the Event to insert the event_to_insert before
-        ///
-        void insert_Before_Event(const Evolvix::Event_ID, const Evolvix::Event_ID);
     };
 }}}
 

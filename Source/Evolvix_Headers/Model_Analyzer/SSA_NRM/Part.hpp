@@ -42,11 +42,11 @@
 #ifndef SSA_NRM_Part_hpp
 #define SSA_NRM_Part_hpp
 
-#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
-#include <Evolvix_Headers/Evolvix.hpp>
+#include <Evolvix_Headers/Workers/worker_exception.hpp>
+#include <Evolvix_Headers/evolvix.hpp>
 
 namespace Evolvix {
-    namespace Model_Analyzer {
+    namespace Analyzers {
         namespace NRM {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Stores information about a Part.

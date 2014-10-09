@@ -104,6 +104,12 @@ set(CMAKE_INSTALL_PREFIX        "${EVOLVIX_INSTALL_PREFIX}"             CACHE IN
 #
 #########
 
+# Evolvix binary
+set(EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR  ${EVOLVIX_SOURCE_DIR}/Evolvix/Source                   CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_EVOLVIX_TEST_DIR    ${EVOLVIX_SOURCE_DIR}/Evolvix/Test                     CACHE INTERNAL "")
+set(EVOLVIX_BUILD_EVOLVIX_DIR          ${EVOLVIX_BUILD_DIR}/Evolvix                           CACHE INTERNAL "")
+set(EVOLVIX_TEST_EVOLVIX_DIR           ${EVOLVIX_BUILD_EVOLVIX_DIR}/Test                      CACHE INTERNAL "")
+
 # Internal Representation
 set(EVOLVIX_HEADER_INTREP_DIR   ${EVOLVIX_HEADER_DIR}/Internal_Rep                            CACHE INTERNAL "")
 set(EVOLVIX_SOURCE_INTREP_DIR   ${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep                        CACHE INTERNAL "")
@@ -121,9 +127,10 @@ set(EVOLVIX_SOURCE_WORKERS_DIR  ${EVOLVIX_SOURCE_DIR}/Workers                   
 set(EVOLVIX_BUILD_WORKERS_DIR   ${EVOLVIX_BUILD_DIR}/Workers                                  CACHE INTERNAL "")
 
 # Coordinator
-set(EVOLVIX_SOURCE_COORDINATOR_DIR ${EVOLVIX_SOURCE_DIR}/Coordinator/Source                   CACHE INTERNAL "")
-set(EVOLVIX_TEST_COORDINATOR_DIR   ${EVOLVIX_SOURCE_DIR}/Coordinator/Test                     CACHE INTERNAL "")
-set(EVOLVIX_BUILD_COORDINATOR_DIR  ${EVOLVIX_BUILD_DIR}/Coordinator                           CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR ${EVOLVIX_SOURCE_DIR}/Coordinator/Source            CACHE INTERNAL "")
+set(EVOLVIX_SOURCE_COORDINATOR_TEST_DIR   ${EVOLVIX_SOURCE_DIR}/Coordinator/Test              CACHE INTERNAL "")
+set(EVOLVIX_BUILD_COORDINATOR_DIR         ${EVOLVIX_BUILD_DIR}/Coordinator                    CACHE INTERNAL "")
+set(EVOLVIX_TEST_COORDINATOR_DIR          ${EVOLVIX_BUILD_COORDINATOR_DIR}/Test               CACHE INTERNAL "")
 
 # Internal Representation
 set(EVOLVIX_HEADER_QUEST_LIB_DIR   ${EVOLVIX_HEADER_INTREP_DIR}/Quest_Messages                CACHE INTERNAL "")

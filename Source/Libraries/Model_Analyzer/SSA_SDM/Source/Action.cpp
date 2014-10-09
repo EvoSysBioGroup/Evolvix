@@ -39,137 +39,79 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Action.hpp>
+#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/action.hpp>
 
-namespace EMA = ::Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Analyzers;
 namespace E   = ::Evolvix;
 
-EMA::Action::Action() {
-    throw E::Worker_Exception("Attempted to create an Action with the default constructor.");
-}
-
-EMA::Action::Action(const Evolvix::Action_ID ID_vpar) {
-    ID = ID_vpar;
-    Propensity_Function.DefineFun("nCr", nCr, false);
-    Propensity_Function.SetExpr("");
-    Propensity = NAN;
-}
-
-EMA::Action::~Action() {}
-
-double EMA::Action::Get_Propensity() const {
-    return Propensity;
-}
-
-Evolvix::Action_ID EMA::Action::Get_ID() const {
-    return ID;
-}
-
-void EMA::Action::Execute() {
-    std::vector<std::pair<Part*, double>>::iterator Pair_it = Affected_Parts.begin();
-    for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
-        Part* Part_ptr = Pair_it->first;
-        double Net_Change = Pair_it->second;
-        Part_ptr->Change_Amount(Net_Change);
+void EMA::Action::execute() {
+    for(auto& affected_part : affected_parts){
+        auto part = affected_part.first;
+        auto change = affected_part.second;
+        part->value += change;
     }
 }
 
-void EMA::Action::Update_Propensity() {
+void EMA::Action::updatePropensity(double& old_propensity, double& new_propensity) {
+
     try {
-        Propensity = Propensity_Function.Eval();
-    } catch(mu::Parser::exception_type &Exception) {
-        std::stringstream Msg;
-        Msg
+        old_propensity = propensity;
+        propensity = propensity_function.Eval();
+        new_propensity = propensity;
+    } catch(mu::Parser::exception_type &exception) {
+        std::stringstream msg;
+        msg
         << "Could not evaluate the propensity function." << std::endl
-        << Exception.GetMsg() << std::endl
-        << "Action: " << Get_ID() << std::endl
-        << "Function: " << Propensity_Function.GetExpr();
+        << exception.GetMsg() << std::endl
+        << "Function: " << propensity_function.GetExpr();
         
-        throw E::Worker_Exception(Msg.str());
+        throw E::Worker_Exception(msg.str());
     }
 
-    if(Propensity < 0 || !boost::math::isfinite(Propensity)) {
-        std::stringstream Msg;
-        Msg
+    if(propensity < 0 || !boost::math::isfinite(propensity)) {
+        std::stringstream msg;
+        msg
         << "The Propensity function returned an invalid value." << std::endl
-        << "Function: " << Propensity_Function.GetExpr() << std::endl
-        << "Returned: " << Propensity;
+        << "Function: " << propensity_function.GetExpr() << std::endl
+        << "Returned: " << propensity;
         
-        throw E::Worker_Exception(Msg.str());
+        throw E::Worker_Exception(msg.str());
     }
 }
 
-void EMA::Action::Update_Previous_Time_Step_Part_Amounts() {
-    std::vector<std::pair<Part*, double>>::iterator Pair_it = Affected_Parts.begin();
-    for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
-        Pair_it->first->Update_Previous_Amount();
-    }
+std::vector<Symbol_ptr> EMA::Action::getAffectedParts() const {
+    std::vector<Symbol_ptr> parts;
+    for(auto& pair : affected_parts) parts.push_back(pair.first);
+    return parts;
 }
 
-void EMA::Action::Add_Affected_Part(const std::pair<Part*, double>&  Affected_Part_Info_rpar) {
-    //push_back copies Affected_Part_Info_rpar into the vector, so passing by reference is ok
-    Affected_Parts.push_back(Affected_Part_Info_rpar);
-}
-
-std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
-    std::vector<Evolvix::Part_ID> IDs_Of_Affected_Parts;
-    std::vector<std::pair<Part*, double>>::const_iterator Pair_it = Affected_Parts.begin();
-    for(; Pair_it != Affected_Parts.end(); ++Pair_it) {
-        IDs_Of_Affected_Parts.push_back(Pair_it->first->Get_ID());
-    }
-    return IDs_Of_Affected_Parts;
-}
-
-void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,
-                                          std::vector<Part>& Parts_rpar,
-                                          const std::vector<std::string>& Memo_IDs_rpar) {
-    Propensity_Function.SetExpr(Expression_rpar);
-    Link_Variables_To_Amounts(Parts_rpar,
-                              Memo_IDs_rpar);
-    Update_Propensity();
-}
-
-void EMA::Action::Link_Variables_To_Amounts(std::vector<Part>& Parts_rpar,
-                                            const std::vector<
-                                                std::string
-                                            >& Memo_IDs_rpar) {
-    ::mu::varmap_type Variables;
+void EMA::Action::setPropensityFunction(const std::string expression,
+                                        SymbolContainer& parts) {
     
+    propensity_function.SetExpr(expression);
+    linkVariablesToAmounts(parts);
+    propensity = propensity_function.Eval();
+}
+
+void EMA::Action::linkVariablesToAmounts(SymbolContainer& parts) {
     try {
-        Variables = Propensity_Function.GetUsedVar();
-    } catch(const mu::Parser::exception_type& Ex_rpar) {
-        std::stringstream Msg;
-        Msg
-        << "Could not parse the variables." << std::endl
-        << Ex_rpar.GetMsg() << std::endl
-        << "Function: " << Propensity_Function.GetExpr();
+        auto variables = propensity_function.GetUsedVar();
         
-        throw Worker_Exception(Msg.str());
-    }
-    
-    ::mu::varmap_type::const_iterator Var_it = Variables.begin();
-    for(; Var_it != Variables.end(); ++Var_it) {
-        std::string Memo_ID = Var_it->first;
-        
-        //needs to be defined outside of the try-catch block
-        //otherwise ID goes out out scope, and Parts_rpar[ID] doesn't work
-        Part_ID ID;
-        try {
-            ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
-        } catch(const Worker_Exception& Ex_rpar) {
-            std::stringstream Msg;
-            Msg
-            << Ex_rpar.what() << std::endl
-            << "Function: " << Propensity_Function.GetExpr() << std::endl;
-            
-            throw Worker_Exception(Msg.str());
+        for(auto& variable : variables){
+            auto name = variable.first;
+            propensity_function.DefineVar(name, &parts[name]->value);
         }
         
-        double* Part_Amount_ptr = Parts_rpar[ID].Get_Amount_ptr();
-        Propensity_Function.DefineVar(Memo_ID, Part_Amount_ptr);
+    } catch(const mu::Parser::exception_type& Ex_rpar) {
+        std::stringstream msg;
+        msg
+        << "Could not parse the variables." << std::endl
+        << Ex_rpar.GetMsg() << std::endl
+        << "Function: " << propensity_function.GetExpr();
+        
+        throw Worker_Exception(msg.str());
     }
 }
 
-mu::Parser EMA::Action::Get_Propensity_Function() {
-    return Propensity_Function;
-}
+
+

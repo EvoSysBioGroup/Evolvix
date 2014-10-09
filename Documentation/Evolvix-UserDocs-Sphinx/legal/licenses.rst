@@ -21,7 +21,7 @@ License Agreement as described at http://evolvix.org/about/legal
 The license chosen for this file is the BSD-3-Clause (
 http://opensource.org/licenses/BSD-3-Clause )
 
-Copyright (c) 2013, Laurence Loewe, all rights reserved.
+Copyright (c) 2013,2014 Laurence Loewe and team, all rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification, are
 permitted provided that the following conditions are met:

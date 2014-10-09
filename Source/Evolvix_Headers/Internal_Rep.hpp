@@ -42,10 +42,26 @@
 #ifndef Internal_Rep_hpp
 #define Internal_Rep_hpp
 
-#include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Full.pb.h"
+#include <unordered_map>
+#include <algorithm>
+#include <string>
 
-#include "Internal_Rep/Interface_Input.hpp"
-#include "Internal_Rep/Interface_Output.hpp"
-#include "Internal_Rep/Interface_Transformer.hpp"
+#include "Evolvix_Headers/evolvix.hpp"
+#include "Evolvix_Headers/Tool/lexical_cast.hpp"
+
+#include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Quest.pb.h"
+
+namespace Evolvix {
+    namespace Internal_Rep {
+        typedef Protobuf::Expression_Message            Expression;
+        typedef Protobuf::ExpressionFragment_Message    Fragment;
+        typedef Protobuf::ExpressionListMemory_Message  ListMemory;
+        typedef Protobuf::Evolvix_Expression_Message_CallingConvention_ID_EnumMsg Convention;
+    }
+}
+
+#include "Internal_Rep/protobuf_writer.hpp"
+#include "Internal_Rep/internal_representation.hpp"
+
 
 #endif

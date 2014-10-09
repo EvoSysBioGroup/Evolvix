@@ -2,7 +2,7 @@
 Tutorial Start Modeling with Evolvix: A very simple model of predator-prey mass-action
 ****************************************************************************************** 
 
-by Jacob GoldFinger 
+by Jacob Goldfinger 
 
 Here we will cover:
 
@@ -67,7 +67,7 @@ Let's begin by defining an **Evolvix Quest** and
 documenting our **Question**: 
 
 .. parsed-literal::
-	**Evolvix Quest** { 
+	**Evolvix Quest** ( 
 	      **Question**: "How many hares and lynx will there be in five years?"
 	      """
 	      We assume a starting point of 
@@ -80,7 +80,7 @@ documenting our **Question**:
 	      our birth and death rates are correct and don't change over the 
 	      time horizon we are interested in. 
 	      """
-    } 
+    ) 
 
 
 Here we have declared that our Quest is devoted to answering the question specified.
@@ -165,7 +165,7 @@ Indeed, Evolvix is using a syntax that mimics this way of writing chemical react
 The reaction above would be written as the following Action in Evolvix:
 
 .. parsed-literal::
-	**Action**  { Input_Molecule_A  + B  ------>   Output_Molecule_C }
+	**Action**  ( Input_Molecule_A  + B  ------>   Output_Molecule_C )
 
 Note that neither of the Actions above had specified a Rate. In Evolvix this would mean that
 we can automatically assume a standard rate of 1. 
@@ -179,7 +179,13 @@ we are discussing, then we can also specify a:
 This translates into the following syntax example, where we made the standard rate explicit:
 
 .. parsed-literal::
-	**Action** UserIndex UserName { Input_Consumed_1 + Input_Consumed_2 ---[ Rate = 1 ]---> Output_Produced }
+	Action UserIndex UserName ( 
+	
+	        Input_Consumed_1 + Input_Consumed_2 
+	        ----------[ Rate = 1 ]------------> 
+	        Output_Produced 
+	        
+	)
 
 Now back to hares and lynx. Before we code our Actions, it is important to 
 think about the Question we are asking and the assumptions we make.
@@ -212,7 +218,7 @@ the following rates are discussed at the end of this lesson.
 **Action 1**: The Hares population increases due to the Hares breeding
 
 .. parsed-literal::
-	 **Action** 1 Hares_Breeding { 1 Hares ---[ Rate = 1.5 ]---> 2 Hares }
+	 **Action** 1 Hares_Breeding ( 1 Hares ---[ Rate = 1.5 ]---> 2 Hares )
 
 This Action states that on average Hares reproduce into two Hares at an 
 effective rate of 1.5 times per year.
@@ -220,7 +226,7 @@ effective rate of 1.5 times per year.
 **Action 2**: The Hares population decreases due to Lynx killing Hares
 
 .. parsed-literal::
-	**Action** 2 Lynx_Eating { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
+	**Action** 2 Lynx_Eating ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx )
 
 This Action states that on average at a rate of 0.000225 times a year,
 one of the Lynx kills one of the Hares.
@@ -228,7 +234,7 @@ one of the Lynx kills one of the Hares.
 **Action 3**: The Lynx population increases due to Lynx eating Hares
 
 .. parsed-literal::
-	**Action** Lynx_Breeding { 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---> 2 Lynx }
+	**Action** Lynx_Breeding ( 1 Lynx + 1 Hares ---[ Rate = 0.000045 ]---> 2 Lynx )
 
 This Action states that on average at a rate of 0.000045 times a year,
 one of the Lynx consumes one of the Hares to produces an additional
@@ -238,7 +244,7 @@ Action 2. This will also be addressed in the supplement.
 **Action 4**: The Lynx population decreases due to some Lynx dying from starvation
 
 .. parsed-literal::
-	**Action** Lynx_Dying { 1 Lynx ---[ Rate = 0.225]---> 0 Lynx }
+	**Action** Lynx_Dying ( 1 Lynx ---[ Rate = 0.225]---> 0 Lynx )
 
 This Action states that on average at a rate of 0.225 times year, a Lynx
 will die from starvation. 
@@ -290,15 +296,15 @@ simulates the system to get us the information we want to know.
 Let's look at the complete **Quest**:
 
 .. parsed-literal::
-	**Evolvix Quest** { **Question**: How many hares and lynx will there be in five years? }
+	**Evolvix Quest** ( **Question**: How many hares and lynx will there be in five years? )
 	
 	**Initial Amount** of Hares = 27000
 	**Initial Amount** of Lynx = 8500
 	
-	**Action** Hares_Breeding { 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares}
-	**Action** Lynx_Eating    { 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx }
-	**Action** Lynx_Breeding  { 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx }
-	**Action** Lynx_Dying     {           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx }
+	**Action** Hares_Breeding ( 1 Hares          ---[ Rate = 1.5      ]---> 2 Hares)
+	**Action** Lynx_Eating    ( 1 Hares + 1 Lynx ---[ Rate = 0.000225 ]---> 1 Lynx )
+	**Action** Lynx_Breeding  ( 1 Hares + 1 Lynx ---[ Rate = 0.000045 ]---> 2 Lynx )
+	**Action** Lynx_Dying     (           1 Lynx ---[ Rate = 0.225    ]---> 0 Lynx )
 	
 	**Simulate** deterministically until 5
 

@@ -53,51 +53,23 @@ include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 include_directories("${EVOLVIX_HEADER_PARSER_DIR}")
 
 # Put any headers here
-set(Evolvix_Parser_Header_Files
-    "${EVOLVIX_HEADER_DIR}/Parser.hpp"
-)
+set(Evolvix_Parser_Header_Files "${EVOLVIX_HEADER_DIR}/parser.hpp")
+
+# And any non-generated source files here
+set(Evolvix_Parser_Source_Files "${EVOLVIX_SOURCE_PARSER_DIR}/parser.cpp")
 
 # Grab all the grammar files
 file(GLOB_RECURSE Evolvix_Language_Grammar_Files "${EVOLVIX_SOURCE_GRAMMAR_DIR}/*.g")
 
-# And any non-generated source files here
-set(Evolvix_Parser_Source_Files
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_File_Parsing.cpp"
-)
+
 
 # And any generated files here
 file(GLOB_RECURSE Evolvix_Generated_Parser_Headers      "${EVOLVIX_HEADER_PARSER_DIR}/*.hpp")
 file(GLOB_RECURSE Evolvix_Generated_Parser_Sources      "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.cpp")
 file(GLOB_RECURSE Evolvix_Generated_Grammar_Token_Files "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.tokens")
 
-
-# Loop through each example Quest file to move to the Parser build dir
-set(Evolvix_Parser_Example_Quest_Files)
-foreach(file ${EVOLVIX_EXAMPLE_QUEST_FILES})
-
-    # Get the name of the file and it's new location
-    get_filename_component(temp_Evolvix_Example_File ${file} NAME)
-    set(temp_Evolvix_Example_File "${EVOLVIX_BUILD_PARSER_DIR}/lib/Debug/${temp_Evolvix_Example_File}")
-
-    # Now register it as output and move the file to the working directory
-    add_custom_command(
-        OUTPUT ${temp_Evolvix_Example_File}
-        COMMAND ${CMAKE_COMMAND} -E copy ${file} ${temp_Evolvix_Example_File}
-        DEPENDS ${file}
-    )
-
-    # Store the working file location for including in the library source files
-    set(Evolvix_Parser_Example_Quest_Files ${Evolvix_Parser_Example_Quest_Files} ${temp_Evolvix_Example_File})
-    break()
-endforeach()
-
-source_group(Quest_Examples\\Working FILES ${Evolvix_Parser_Example_Quest_Files})    
-source_group(Quest_Examples\\Source  FILES ${EVOLVIX_EXAMPLE_QUEST_FILES})
 source_group(Grammar_Files           FILES ${Evolvix_Language_Grammar_Files})
 source_group(Generated_Parser_Files  FILES ${Evolvix_Generated_Parser_Sources} ${Evolvix_Generated_Parser_Headers} ${Evolvix_Generated_Grammar_Token_Files} )
-
-# LLVM details
-add_definitions(${EVOLVIX_LLVM_COMPILE_FLAGS} ${EVOLVIX_LLVM_LINKER_FLAGS})
 
 #Construct the library
 add_library(Evolvix_Parser_Lib STATIC 
@@ -109,15 +81,11 @@ add_library(Evolvix_Parser_Lib STATIC
     ${Evolvix_Generated_Grammar_Token_Files}
     
     ${Evolvix_Language_Grammar_Files}
-    
-    ${Evolvix_Parser_Example_Quest_Files}
-    ${EVOLVIX_EXAMPLE_QUEST_FILES}    
 )
 
 target_link_libraries(Evolvix_Parser_Lib
     Internal_Rep_Lib
-    debug ${BOOST_FILESYSTEM_LIB_D}
-    optimized ${BOOST_FILESYSTEM_LIB}
+    BOOST_FILESYSTEM_LIB
 )
 
 add_dependencies(Evolvix_Parser_Lib ANTLR boost)

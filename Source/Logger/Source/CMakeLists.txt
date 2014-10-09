@@ -45,27 +45,21 @@ endif()
 Set_Up_External_Project_boost()
 
 add_library(Logger_Lib
-                "${CMAKE_CURRENT_SOURCE_DIR}/Logger.cpp"
-                "${CMAKE_CURRENT_SOURCE_DIR}/Record.cpp"
-                "${EVOLVIX_HEADER_DIR}/Logger.hpp"
-                "${EVOLVIX_HEADER_DIR}/Record.hpp"
+                "${CMAKE_CURRENT_SOURCE_DIR}/logger.cpp"
+                "${CMAKE_CURRENT_SOURCE_DIR}/record.cpp"
+                "${EVOLVIX_HEADER_DIR}/logger.hpp"
+                "${EVOLVIX_HEADER_DIR}/record.hpp"
 )
 
 add_dependencies(Logger_Lib boost)
 
 target_link_libraries(Logger_Lib
-                        debug ${BOOST_SYSTEM_LIB_D}
-                        debug ${BOOST_LOG_LIB_D}
-                        debug ${BOOST_FILESYSTEM_LIB_D} #need to go after BOOST_LOG_LIB
-                        debug ${BOOST_THREAD_LIB_D} #need to go after BOOST_LOG_LIB
-                        debug ${BOOST_DATE_TIME_LIB_D}
-                        debug ${BOOST_LOG_SETUP_LIB_D}
-                        optimized ${BOOST_SYSTEM_LIB}
-                        optimized ${BOOST_LOG_LIB}
-                        optimized ${BOOST_FILESYSTEM_LIB} #need to go after BOOST_LOG_LIB
-                        optimized ${BOOST_THREAD_LIB} #need to go after BOOST_LOG_LIB
-                        optimized ${BOOST_DATE_TIME_LIB}
-                        optimized ${BOOST_LOG_SETUP_LIB}
+    BOOST_SYSTEM_LIB
+    BOOST_LOG_LIB
+    BOOST_FILESYSTEM_LIB #need to go after BOOST_LOG_LIB
+    BOOST_THREAD_LIB #need to go after BOOST_LOG_LIB
+    BOOST_DATE_TIME_LIB
+    BOOST_LOG_SETUP_LIB
 )
 
 if(UNIX AND NOT APPLE) #if Linux

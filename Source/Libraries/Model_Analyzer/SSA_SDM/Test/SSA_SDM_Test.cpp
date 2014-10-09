@@ -45,10 +45,10 @@
 #include <boost/filesystem/operations.hpp>
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/timeseries_values_observer.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
 
-namespace EMA = Evolvix::Model_Analyzer;
+namespace EMA = Evolvix::Analyzers;
 namespace EIR = Evolvix::Internal_Rep;
 namespace E = ::Evolvix;
 
@@ -103,48 +103,49 @@ protected:
         IntRep.Set_Internal_Rep(Internal_Rep_ptr);
         Quest_Transform.Expand_Representation();
         IntRep.Set_EIR__Simulation__Simulation_ID(0);
-        TSM.Initialize(IntRep);
+        tso.initialize(interface_output, SDM_Sim);
     }
     
+    EIR::InterfaceOutput interface_output;
     EIR::Interface_Output IntRep;
-    E::Query::TimeSeries_Amounts_Manager TSM;
+    E::Query::EvolvixTSO tso;
     EMA::SSA_SDM SDM_Sim;
 };
 
 //does not have an associated issue
 TEST_F(Quest_Tests, Negative_Rate) {
-    EXPECT_THROW(SDM_Sim.Initialize(IntRep), E::Worker_Exception);
+    EXPECT_THROW(SDM_Sim.initialize(IntRep), E::Worker_Exception);
 }
 
 //see EWORKER-6
 TEST_F(Quest_Tests, All_Initial_Propensities_Zero) {
-    SDM_Sim.Initialize(IntRep);
-    SDM_Sim.Start(TSM);
+    SDM_Sim.initialize(IntRep);
+    SDM_Sim.start(tso);
     ELOG(INFO) << "Warning is expected as part of the test.";
 }
 
 //see ETOOLS-43
 TEST_F(Quest_Tests, First_Action_Zero_Propensity) {
-    SDM_Sim.Initialize(IntRep);
-    SDM_Sim.Start(TSM);
+    SDM_Sim.initialize(IntRep);
+    SDM_Sim.start(tso);
 }
 
 //see ETOOLS-40
 TEST_F(Quest_Tests, Stoich_Equal_To_10) {
-    SDM_Sim.Initialize(IntRep);
-    SDM_Sim.Start(TSM);
+    SDM_Sim.initialize(IntRep);
+    SDM_Sim.start(tso);
 }
 
 //see ESHARED-17
 TEST_F(Quest_Tests, LargeConstant_1000point2) {
-    SDM_Sim.Initialize(IntRep);
-    SDM_Sim.Start(TSM);
+    SDM_Sim.initialize(IntRep);
+    SDM_Sim.start(tso);
 }
 
 //see ESHARED-17
 TEST_F(Quest_Tests, LargeConstant_1000) {
-    SDM_Sim.Initialize(IntRep);
-    SDM_Sim.Start(TSM);
+    SDM_Sim.initialize(IntRep);
+    SDM_Sim.start(tso);
 }
 
 

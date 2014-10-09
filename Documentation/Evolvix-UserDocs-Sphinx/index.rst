@@ -2,7 +2,7 @@
    Adapt this file to your liking, but leave the root `toctree` directive.
 
 
-Welcome to the Evolvix 0.2.0 Prototype Online Help!
+Welcome to the Evolvix 0.3.0-alpha-2 Prototype Online Help!
 ==========================================================================================
 
 The Evolvix vision is to make rigorous modeling easy.
@@ -30,8 +30,8 @@ inconveniences that come with prototypes. We believe it will be worth the wait a
 The version of Evolvix installed in this folder is::
 
  
- | Evolvix 0.2.0    
- | Release date 2014-07-18
+ | Evolvix 0.3.0 -alpha-2   
+ | Release date 2014-09-10
  | 
  | Brought to you by 
  | 
@@ -43,6 +43,7 @@ The version of Evolvix installed in this folder is::
  | + Seth Keel, Lead Developer, Systems Integration
  | + Kurt Ehlert, Core Developer, Diverse Algorithms and Stochastic Simulator
  | + Iratxo Flores-Lorca, Core Developer, Deterministic Simulator, TimeSeries, R-Plots
+ | + Tanner Engbretson, Core Developer, Graphical User Interface for Browser
  | + Jacob Goldfinger, Documentation writing and generation setup, Usability Testing
 
 More details and updates can be found here:
@@ -74,19 +75,21 @@ Tutorial
 	tutorial/lesson-01-quest-predator-prey.rst
 
 
-A similar tutorial on a one page poster, 
-also using an assumed model of Hares and Lynx to demonstrate how to 
-define a simple Evolvix model in principle. 
-Before the next release of Evolvix, 
-more tutorials may become available online at http://evolvix.org/tutorial
+.. 
+    A similar tutorial on a one page poster, 
+    also using an assumed model of Hares and Lynx to demonstrate how to 
+    define a simple Evolvix model in principle. 
+    Before the next release of Evolvix, 
+    more tutorials may become available online at http://evolvix.org/tutorial
 
 
-.. image:: ./images/Evolvix_GettingStarted_v0r9c1-ScreenShot-Big.png
-   :alt:    Image descripion
-   :align:  center
-   :target: `Evolvix_GettingStarted_v0r9c1.pdf`_
+..  
+    --image:: ./images/Evolvix_GettingStarted_v0r9c1-ScreenShot-Big.png
+    :alt:    Image descripion
+    :align:  center
+    :target: `Evolvix_GettingStarted_v0r9c1.pdf`_
 
-.. _Evolvix_GettingStarted_v0r9c1.pdf: ./_images/Evolvix_GettingStarted_v0r9c1-BigPoster.pdf
+..  _Evolvix_GettingStarted_v0r9c1.pdf: ./_images/Evolvix_GettingStarted_v0r9c1-BigPoster.pdf
 
 
 
@@ -95,7 +98,7 @@ Mini Syntax Manual
 .. toctree::
    :maxdepth: 2
    
-   Evolvix-0.2.0-mini-manual.rst
+   Evolvix-0.3.0-mini-manual.rst
 
 
 

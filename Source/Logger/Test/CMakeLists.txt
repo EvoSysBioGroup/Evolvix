@@ -44,7 +44,7 @@ endif()
 
 Set_Up_External_Project_gmock()
 
-add_executable(Logger_Tests "${CMAKE_CURRENT_SOURCE_DIR}/Logger_Tests.cpp")
+add_executable(Logger_Tests "${CMAKE_CURRENT_SOURCE_DIR}/logger_tests.cpp")
 
 add_dependencies(Logger_Tests gmock)
 

@@ -43,8 +43,8 @@
 #define	WORKER_SSA_NRM_H
 
 #include "Evolvix_Headers/Workers/Worker.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_NRM/SSA_NRM.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
+//#include "Evolvix_Headers/Model_Analyzer/SSA_NRM/SSA_NRM.hpp"
+//#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
  
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -54,11 +54,7 @@
 namespace Evolvix {
     class Worker_SSA_NRM : public Worker {
     public:
-        Worker_SSA_NRM();
-        
-		virtual ~Worker_SSA_NRM();
-
-		virtual void Run();
+		virtual void Run(){}
     };
 }
 #endif	/* WORKER_SSA_NRM_H */

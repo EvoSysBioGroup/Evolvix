@@ -42,25 +42,22 @@
 #ifndef Propensity_Function_Utils_hpp
 #define Propensity_Function_Utils_hpp
 
-#include <Evolvix_Headers/Types.hpp>
-#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
-#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
+#include <Evolvix_Headers/types.hpp>
+#include <Evolvix_Headers/Workers/worker_exception.hpp>
 
 #include <vector>
 #include <sstream>
 #include <algorithm>
 
 namespace Evolvix {
-namespace Model_Analyzer {
+namespace Analyzers {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Translates a Memo_ID into a Part_ID.
     ///  @param     std::string is the Memo_ID to be translated
     ///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
     ///  @return    Part_ID contains the Part_ID corresponding to the Memo_ID.
     ///
-    Evolvix::Part_ID Translate_Memo_ID(const std::string& Memo_ID_rpar,
-                                       const std::vector<
-                                            std::string
-                                       >& Memo_IDs_rpar);
+    Evolvix::Part_ID translateMemoID(const std::string& Memo_ID_rpar,
+                                     const std::vector<std::string>& Memo_IDs_rpar);
 }}
 #endif

@@ -55,107 +55,31 @@ include_directories (${EVOLVIX_BUILD_PARSER_DIR})
 
 ## add headers below to make CMake add headers to projects.
 # define set of sources
-set(Evolvix_Coordinator_Sources
-    ${EVOLVIX_SOURCE_COORDINATOR_DIR}/Main.cpp
-    ${EVOLVIX_VERSION_FILE}
+file(GLOB Evolvix_Coordinator_Sources
+    "${EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR}/*.cpp"
+)
+file(GLOB Evolvix_Coordinator_Headers
+    "${EVOLVIX_HEADER_DIR}/coordinator.hpp"
+    "${EVOLVIX_HEADER_DIR}/Coordinator/*.hpp"
 )
 
-set(Evolvix_Coordinator_Run_and_Plot                ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Run_and_Plot)
-set(Evolvix_Coordinator_Plotting_R_Script           ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Plot_Time_Series_Data.R)
-set(Evolvix_Coordinator_Plotting_R_Script_Config    ${EVOLVIX_SOURCE_COORDINATOR_DIR}/scripts/Quest.Plot.Configuration.R)
-set(Evolvix_Coordinator_Source_Scripts
-    ${Evolvix_Coordinator_Run_and_Plot}.sh
-    ${Evolvix_Coordinator_Run_and_Plot}.bat
-    ${Evolvix_Coordinator_Plotting_R_Script}
-    ${Evolvix_Coordinator_Plotting_R_Script_Config}
-)
-
-set(Evolvix_Coordinator_Source_Demo_Quest   ${EVOLVIX_SOURCE_EXAMPLES_DIR}/Models/Demo/Default_Quest.Evolvix.txt)
-
-
-
-########################################################
-##
-#   Move the scripts and demo Quest file
-##
-
-# Demo Quest File
-# Build the output file path to use in the custom command OUTPUT option and the copy function
-set(temp_quest_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Default_Quest.Evolvix.txt)
-add_custom_command(
-    OUTPUT ${temp_quest_output_file}
-    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Source_Demo_Quest} ${temp_quest_output_file}
-    DEPENDS ${Evolvix_Coordinator_Source_Demo_Quest}
-)
-
-
-# Copy the Run and Plot script that actually calls the worker and then runs R to build the plots into the build dir so running from the IDE works correctly
-get_filename_component(temp_file_name ${Evolvix_Coordinator_Run_and_Plot} NAME)
-set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Scripts/${temp_file_name})
-set(Evolvix_Coordinator_Build_Scripts
-	${temp_script_output_file}.sh
-	${temp_script_output_file}.bat
-)
-add_custom_command(
-    OUTPUT ${temp_script_output_file}.sh ${temp_script_output_file}.bat
-    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Run_and_Plot}.sh ${temp_script_output_file}.sh
-    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Run_and_Plot}.bat ${temp_script_output_file}.bat
-    DEPENDS ${Evolvix_Coordinator_Run_and_Plot_sh}
-)
-
-
-# Copy the plotting script over to the build directory
-get_filename_component(temp_file_name ${Evolvix_Coordinator_Plotting_R_Script} NAME)
-set(temp_script_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Scripts/${temp_file_name})
-set(temp_script_config_output_file ${EVOLVIX_BUILD_COORDINATOR_DIR}/${CMAKE_CFG_INTDIR}/Quest.Plot.Configuration.R)
-set(Evolvix_Coordinator_Build_Scripts ${Evolvix_Coordinator_Build_Scripts} ${temp_script_output_file})
-add_custom_command(
-    OUTPUT ${temp_script_output_file} ${temp_script_config_output_file} 
-    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Plotting_R_Script} ${temp_script_output_file}
-    COMMAND ${CMAKE_COMMAND} -E copy ${Evolvix_Coordinator_Plotting_R_Script_Config} ${temp_script_config_output_file}
-    DEPENDS ${Evolvix_Coordinator_Plotting_R_Script}
-)
-
-
-########################################################
-##
-#   Set the file grouping for IDE's source browser
-##
-
-source_group(Quest_Examples\\Source  FILES ${Evolvix_Coordinator_Demo_Quest})    
-source_group(Quest_Examples\\Working FILES ${temp_quest_output_file})    
-
-source_group(Scripts\\Source  FILES ${Evolvix_Coordinator_Source_Scripts})    
-source_group(Scripts\\Working FILES ${Evolvix_Coordinator_Build_Scripts})    
-
-
-
-# Construct executables
-add_executable(Coordinator
-
+# Construct library
+add_library(Coordinator STATIC 
     ${Evolvix_Coordinator_Sources}
-
-    ${Evolvix_Coordinator_Source_Scripts}
-    ${Evolvix_Coordinator_Build_Scripts}
-
-    ${Evolvix_Coordinator_Source_Demo_Quest}
-    ${temp_quest_output_file}
+    ${Evolvix_Coordinator_Headers}
 )
 
-add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib Worker_SSA_SDM Worker_SSA_NRM Worker_DAE_IDAS_Dense EVOLVIX_VERSION_HEADER)
+add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib)
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
-target_link_libraries (
-		Coordinator
-		Evolvix_Parser_Lib
-		Internal_Rep_Lib
-		Lex_Cast_Lib
-		debug ${BOOST_FILESYSTEM_LIB_D}
-		debug ${BOOST_SYSTEM_LIB_D}
-		debug ${BOOST_LOG_LIB_D}
-		optimized ${BOOST_FILESYSTEM_LIB}
-		optimized ${BOOST_SYSTEM_LIB}
-		optimized ${BOOST_LOG_LIB}
+target_link_libraries (Coordinator
+    Evolvix_Parser_Lib
+    Internal_Rep_Lib
+    Logger_Lib
+    Lex_Cast_Lib
+    BOOST_FILESYSTEM_LIB
+    BOOST_SYSTEM_LIB
+    BOOST_LOG_LIB
 )
 
 

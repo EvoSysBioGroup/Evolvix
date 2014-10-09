@@ -44,17 +44,18 @@ endif()
 
 Set_Up_External_Project_muparser()
 
-set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
-set(Types_Header "${EVOLVIX_HEADER_DIR}/Types.hpp")
+set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/model_analyzer.hpp")
+set(Types_Header "${EVOLVIX_HEADER_DIR}/types.hpp")
 set(nCr_Header "${EVOLVIX_HEADER_DIR}/Tool/nCr.hpp")
-set(Propensity_Function_Utils_Header "${EVOLVIX_HEADER_DIR}/Tool/Propensity_Function_Utils.hpp")
-set(RNG_Header "${EVOLVIX_HEADER_DIR}/Tool/Random_Number_Generator.hpp")
+set(Propensity_Function_Utils_Header "${EVOLVIX_HEADER_DIR}/Tool/propensity_function_utils.hpp")
+set(RNG_Header "${EVOLVIX_HEADER_DIR}/Tool/random_number_generator.hpp")
 file(GLOB CFD_Headers "${EVOLVIX_HEADER_DIR}/Model_Analyzer/CFD/*.hpp")
 
 file(GLOB CFD_CPP_Files
     "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
-    "${EVOLVIX_SOURCE_LIB_DIR}/Tool/Random_Number_Generator.cpp"
-    "${EVOLVIX_SOURCE_LIB_DIR}/Tool/Propensity_Function_Utils.cpp")
+    "${EVOLVIX_SOURCE_LIB_DIR}/Tool/random_number_generator.cpp"
+    "${EVOLVIX_SOURCE_LIB_DIR}/Tool/propensity_function_utils.cpp"
+)
 
 #Construct the library
 add_library(CFD_Lib STATIC
@@ -68,6 +69,8 @@ add_library(CFD_Lib STATIC
 )
 
 add_dependencies(CFD_Lib muparser Internal_Rep_Lib)
+
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 
 target_link_libraries(CFD_Lib
     Internal_Rep_Lib

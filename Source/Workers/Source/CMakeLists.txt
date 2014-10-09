@@ -50,11 +50,11 @@ project(Workers)
 #Construct the library
 add_library(Worker_Lib STATIC
     "${EVOLVIX_VERSION_FILE}" 
-	"${EVOLVIX_HEADER_DIR}/Workers/Worker.hpp"
-	"${EVOLVIX_HEADER_DIR}/Workers/Worker_Exception.hpp"
-	"${EVOLVIX_HEADER_DIR}/Workers/Model_Change.hpp"
-	"${CMAKE_CURRENT_SOURCE_DIR}/Worker.cpp"
-	"${CMAKE_CURRENT_SOURCE_DIR}/Model_Change.cpp"
+	"${EVOLVIX_HEADER_DIR}/Workers/worker.hpp"
+	"${EVOLVIX_HEADER_DIR}/Workers/worker_exception.hpp"
+	"${EVOLVIX_HEADER_DIR}/Workers/model_change.hpp"
+	"${CMAKE_CURRENT_SOURCE_DIR}/worker.cpp"
+	"${CMAKE_CURRENT_SOURCE_DIR}/model_change.cpp"
 )
 	
 add_dependencies(Worker_Lib
@@ -64,30 +64,28 @@ add_dependencies(Worker_Lib
 )
 
 target_link_libraries(Worker_Lib
-                      Internal_Rep_Lib
-                      Logger_Lib
-                      debug ${BOOST_FILESYSTEM_LIB_D}
-                      debug ${BOOST_SYSTEM_LIB_D}
-                      debug ${BOOST_LOG_LIB_D}
-                      debug ${BOOST_THREAD_LIB_D}
-                      debug ${BOOST_LOG_SETUP_LIB_D}
-                      debug ${BOOST_CHRONO_LIB_D}
-                      debug ${BOOST_DATE_TIME_LIB_D}
-                      debug ${BOOST_PROGRAM_OPTIONS_LIB_D}
-                      optimized ${BOOST_FILESYSTEM_LIB}
-                      optimized ${BOOST_SYSTEM_LIB}
-                      optimized ${BOOST_LOG_LIB}
-                      optimized ${BOOST_THREAD_LIB}
-                      optimized ${BOOST_LOG_SETUP_LIB}
-                      optimized ${BOOST_CHRONO_LIB}
-                      optimized ${BOOST_DATE_TIME_LIB}
-                      optimized ${BOOST_PROGRAM_OPTIONS_LIB}
+    Internal_Rep_Lib
+    Logger_Lib
+    BOOST_FILESYSTEM_LIB
+    BOOST_SYSTEM_LIB
+    BOOST_LOG_LIB
+    BOOST_THREAD_LIB
+    BOOST_LOG_SETUP_LIB
+    BOOST_CHRONO_LIB
+    BOOST_DATE_TIME_LIB
+    BOOST_PROGRAM_OPTIONS_LIB
 )
 
 if(UNIX AND NOT APPLE) #if Linux
    target_link_libraries(Worker_Lib rt) #already checked that rt exists
 endif()
-        
+
+#######################
+##    
+#  TSO 
+## 
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
+    
 #######################
 ##
 #  TSM
@@ -95,46 +93,28 @@ endif()
 add_subdirectory(	"${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Source"
 					"${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/lib"
 )
-
 #######################
 ##
-#  DAE_IDAS
+#  MultiWorker
 ##
-project(Worker_DAE_IDAS_Dense)
+project(Worker_MultiWorker)
 
 add_subdirectory(	"${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source"              
 					"${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib"
 )
 
-add_executable(Worker_DAE_IDAS_Dense 
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_DAE_IDAS_Dense.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense.cpp"
-)
-
-target_link_libraries(Worker_DAE_IDAS_Dense
-	Worker_Lib
-	DAE_IDAS_Dense_Lib
-)
-
-#######################
-##
-#  SSA_SDM
-##
-
-project(Worker_SSA_SDM)
-
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source"
                  "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/lib"
 )
 
-add_executable(Worker_SSA_SDM
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_SSA_SDM.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM.cpp"
+add_executable(Worker_MultiWorker 
+    "${EVOLVIX_HEADER_DIR}/Workers/worker_multiworker.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/worker_multiworker.cpp"
 )
-
-target_link_libraries(Worker_SSA_SDM
-    Worker_Lib
-    SSA_SDM_Lib
+target_link_libraries(Worker_MultiWorker
+	Worker_Lib
+	SSA_SDM_Lib
+	DAE_IDAS_Dense_Lib
 )
 
 #######################
@@ -149,8 +129,8 @@ add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_NRM/Source"
 )
 
 add_executable(Worker_SSA_NRM
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_SSA_NRM.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/worker_ssa_nrm.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/worker_ssa_nrm.cpp"
 )
 
 target_link_libraries(Worker_SSA_NRM
@@ -170,8 +150,8 @@ add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Source"
 )
 
 add_executable(Worker_CFD
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_CFD.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/worker_cfd.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/worker_cfd.cpp"
 )
 
 target_link_libraries(Worker_CFD

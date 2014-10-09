@@ -39,46 +39,46 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include <Evolvix_Headers/Model_Analyzer/SSA_NRM/Action.hpp>
+#include <Evolvix_Headers/Model_Analyzer/SSA_NRM/action.hpp>
 
-namespace EMA = ::Evolvix::Model_Analyzer;
+namespace NRM = ::Evolvix::Analyzers::NRM;
 namespace E   = ::Evolvix;
 
-EMA::Action::Action() {
+NRM::Action::Action() {
     throw E::Worker_Exception("Attempted to create an Action with the default constructor.");
 }
 
-EMA::Action::Action(const Evolvix::Action_ID ID_vpar) {
+NRM::Action::Action(const Evolvix::Action_ID ID_vpar) {
     id = ID_vpar;
     Propensity_Function.DefineFun("nCr", nCr, false);
     Propensity_Function.SetExpr("");
     propensity = NAN;
 }
 
-EMA::Action::~Action() {}
+NRM::Action::~Action() {}
 
-double EMA::Action::Propensity() const {
+double NRM::Action::Propensity() const {
     return propensity;
 }
 
-Evolvix::Action_ID EMA::Action::ID() const {
+Evolvix::Action_ID NRM::Action::ID() const {
     return id;
 }
 
-void EMA::Action::Add_Affected_Part(std::pair<NRM::Part*, double>&  Affected_Part_Info_rpar) {
+void NRM::Action::Add_Affected_Part(NRM::Part* affected_part_ptr, double net_change) {
     //push_back copies Affected_Part_Info_rpar into the vector, so passing by reference is ok
-    Affected_Parts.push_back(Affected_Part_Info_rpar);
+    Affected_Parts.push_back(std::pair<NRM::Part*, double>(affected_part_ptr, net_change));
 
-    IDs_Of_Affected_Parts.insert(Affected_Part_Info_rpar.first->ID());
+    IDs_Of_Affected_Parts.insert(affected_part_ptr->ID());
 }
 
-std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
+std::vector<Evolvix::Part_ID> NRM::Action::Get_Affected_Parts() const {
     std::vector<Evolvix::Part_ID> IDs_Of_Affected_Parts;
     return IDs_Of_Affected_Parts;
 }
 
 
-void EMA::Action::Update_Propensity() {
+void NRM::Action::Update_Propensity() {
     try {
         propensity = Propensity_Function.Eval();
     } catch(mu::Parser::exception_type &Exception) {
@@ -103,7 +103,7 @@ void EMA::Action::Update_Propensity() {
     }
 }
 
-void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,
+void NRM::Action::Set_Propensity_Function(const std::string& Expression_rpar,
                                           std::vector<NRM::Part>& Parts_rpar,
                                           const std::vector<std::string>& Memo_IDs_rpar) {
     Propensity_Function.SetExpr(Expression_rpar);
@@ -112,7 +112,7 @@ void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,
     Update_Propensity();
 }
 
-void EMA::Action::Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
+void NRM::Action::Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
                                             const std::vector<
                                                 std::string
                                             >& Memo_IDs_rpar) {
@@ -137,7 +137,7 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
         //otherwise ID goes out out scope, and Parts_rpar[ID] doesn't work
         Part_ID ID;
         try {
-            ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
+            ID = Analyzers::translateMemoID(Memo_ID, Memo_IDs_rpar);
         } catch(const Worker_Exception& Ex_rpar) {
             std::stringstream Msg;
             Msg
@@ -156,6 +156,6 @@ void EMA::Action::Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
     }
 }
 
-mu::Parser EMA::Action::Get_Propensity_Function() {
+mu::Parser NRM::Action::Get_Propensity_Function() {
     return Propensity_Function;
 }

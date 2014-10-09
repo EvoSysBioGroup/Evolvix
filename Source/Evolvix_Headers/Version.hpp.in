@@ -39,8 +39,8 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Evolvix_Version_hpp
-#define Evolvix_Version_hpp
+#ifndef Evolvix_version_hpp
+#define Evolvix_version_hpp
 
 namespace Evolvix {
 #define EVOLVIX_VERSION_MAJOR   @EVOLVIX_VERSION_MAJOR@
