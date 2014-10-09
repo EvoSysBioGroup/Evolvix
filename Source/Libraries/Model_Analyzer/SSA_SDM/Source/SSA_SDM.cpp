@@ -128,12 +128,12 @@ bool EMA::SSA_SDM::checkForSharedPart(const std::vector<Symbol_ptr>& parts_affec
 }
 
 void EMA::SSA_SDM::start(Evolvix::Query::EvolvixTSO& tso) {
-   //tso.report(getTime());
+   tso.report(getTime());
     
     if(total_propensity == 0) {
         setCurrentTime(time_stop);
         auto time = getTime();
-        //tso.report( getTime());
+        tso.report( getTime());
         ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;
     }
@@ -142,7 +142,7 @@ void EMA::SSA_SDM::start(Evolvix::Query::EvolvixTSO& tso) {
         stepForwardInTime();
         if(getTime() > time_stop) {
             setCurrentTime(time_stop);
-            //tso.report( getTime());
+            tso.report( getTime());
             break;
         }
         
@@ -150,11 +150,11 @@ void EMA::SSA_SDM::start(Evolvix::Query::EvolvixTSO& tso) {
         next_action->execute();
         
         updatePropensities(next_action);
-        //tso.report(getTime());
+        tso.report(getTime());
         
         if(total_propensity == 0) {
             setCurrentTime(time_stop);
-            //tso.report(getTime());
+            tso.report(getTime());
             break;
         }
     }

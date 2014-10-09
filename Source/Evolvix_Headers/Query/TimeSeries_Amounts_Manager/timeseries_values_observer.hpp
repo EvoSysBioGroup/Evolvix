@@ -129,6 +129,10 @@ namespace Evolvix {
             }
             void report(const double& time){ tso.report(time);}
             
+            void reportWithHint(const double& time, SymbolContainer symbols){
+                tso.report(time, symbols);
+            }
+            
             void dumpToDisk(){ file_writer.createFiles();}
             
         private:
