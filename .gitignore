@@ -1,2 +1,6 @@
 Build/*
 .DS_Store
+DesignDocs/*
+!DesignDocs/.git
+Documentation/*
+!Documentation/.git
