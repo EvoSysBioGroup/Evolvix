@@ -129,8 +129,8 @@ namespace Evolvix {
             }
             void report(const double& time){ tso.report(time);}
             
-            void reportWithHint(const double& time, SymbolContainer symbols){
-                tso.report(time, symbols);
+            void reportWithHint(const double& time, const std::vector<Symbol_ptr>& symbols){
+                tso.reportWithHint(time, symbols);
             }
             
             void dumpToDisk(){ file_writer.createFiles();}

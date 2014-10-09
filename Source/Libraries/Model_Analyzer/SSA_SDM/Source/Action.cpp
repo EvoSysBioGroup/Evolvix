@@ -45,10 +45,10 @@ namespace EMA = ::Evolvix::Analyzers;
 namespace E   = ::Evolvix;
 
 void EMA::Action::execute() {
+    int i = 0;
     for(auto& affected_part : affected_parts){
-        auto part = affected_part.first;
-        auto change = affected_part.second;
-        part->value += change;
+        affected_part->value += net_changes[i];
+        i++;
     }
 }
 
@@ -79,10 +79,8 @@ void EMA::Action::updatePropensity(double& old_propensity, double& new_propensit
     }
 }
 
-std::vector<Symbol_ptr> EMA::Action::getAffectedParts() const {
-    std::vector<Symbol_ptr> parts;
-    for(auto& pair : affected_parts) parts.push_back(pair.first);
-    return parts;
+const std::vector<Symbol_ptr>& EMA::Action::getAffectedParts() const {
+    return affected_parts;
 }
 
 void EMA::Action::setPropensityFunction(const std::string expression,

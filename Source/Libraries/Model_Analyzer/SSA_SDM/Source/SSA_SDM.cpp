@@ -142,15 +142,15 @@ void EMA::SSA_SDM::start(Evolvix::Query::EvolvixTSO& tso) {
         stepForwardInTime();
         if(getTime() > time_stop) {
             setCurrentTime(time_stop);
-            tso.report( getTime());
+            tso.report(getTime());
             break;
         }
         
-        auto next_action = getNextAction();
-        next_action->execute();
+        auto action = getNextAction();
+        action->execute();
         
-        updatePropensities(next_action);
-        tso.report(getTime());
+        updatePropensities(action);
+        tso.reportWithHint(getTime(), action->getAffectedParts());
         
         if(total_propensity == 0) {
             setCurrentTime(time_stop);

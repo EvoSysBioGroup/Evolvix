@@ -85,13 +85,14 @@ namespace Analyzers {
         ///  @param     std::pair<Part*, double> is added to Affected_Parts.
         ///
         void addAffectedPart(Symbol_ptr part, int net_change) {
-            affected_parts.push_back(std::make_pair(part, net_change));
+            affected_parts.push_back(part);
+            net_changes.push_back(net_change);
         }
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Part_ID for each of the parts affected by the action.
         ///
-        std::vector<Symbol_ptr> getAffectedParts() const;
+        const std::vector<Symbol_ptr>& getAffectedParts() const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Matches the variables in a muParser expression to the corresponding Parts' amounts.
@@ -115,7 +116,9 @@ namespace Analyzers {
         std::vector<std::shared_ptr<Action>> getPropensityDependencies(){ return propensity_dependencies;}
     
     private:
-        std::vector<std::pair<Symbol_ptr, int>> affected_parts;
+        std::vector<int> net_changes; // WARNING: the index is synced with affected_parts;
+        std::vector<Symbol_ptr> affected_parts;
+        
         double propensity;
         mu::Parser propensity_function;
         std::vector<std::shared_ptr<Action>> propensity_dependencies;
