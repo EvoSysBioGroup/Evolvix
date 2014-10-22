@@ -137,7 +137,6 @@ void EMA::SSA_SDM::start(Evolvix::Query::EvolvixTSO& tso) {
         ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;
     }
-    
     while(true) {
         stepForwardInTime();
         if(getTime() > time_stop) {

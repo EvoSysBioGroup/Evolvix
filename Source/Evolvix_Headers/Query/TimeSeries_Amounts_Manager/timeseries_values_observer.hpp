@@ -123,7 +123,6 @@ namespace Evolvix {
                 tso.setDrainClass(file_writer);
                 
                 for(auto& query : task->queries){
-                    file_writer.checkIfSimultaneous(query);
                     tso.insertQuery(query);
                 }
             }

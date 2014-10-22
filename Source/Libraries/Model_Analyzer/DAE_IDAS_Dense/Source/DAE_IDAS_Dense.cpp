@@ -73,7 +73,7 @@ void EA::DAE_IDAS_Dense::initialize(Task_ptr task) {
     formatEquations(equations);
 
     N_Vector constraints = N_VNew_Serial(num_parts);
-    N_VConst(1.0,  constraints);
+    N_VConst(1.0,  constraints); //Constrained to the positive quadrant = 1.0
     
     ida_mem    = IDACreate();
     ida_status = IDASetUserData(ida_mem, this);

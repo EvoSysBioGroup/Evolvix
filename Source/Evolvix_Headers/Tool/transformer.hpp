@@ -25,6 +25,7 @@ namespace Evolvix {
                     } else {
                         expression << "*" << part_name;
                     }
+                    
                 }
                 return expression.str();
             }
@@ -41,6 +42,9 @@ namespace Evolvix {
                         equation << net_change << "*" << rate << " ";
                     }
                 }
+                if(equation.str().empty()) equation << part->value;
+                //if(equation.str().empty()) std::cout << "IS EMPTY " << part->name << std::endl;
+                //std::cout << equation.str() << "  :"  << part->name << std::endl;
                 return equation.str();
             }
             
@@ -89,7 +93,8 @@ namespace Evolvix {
             
             for(auto& part : parts){
                 auto actions = model->getActionsOfPart(part);
-                equations[part] = MassAction::constructDifferentialEquation(part, actions);
+                auto equation = MassAction::constructDifferentialEquation(part, actions);
+                if(!equation.empty()) equations[part] = equation;
             }
             return equations;
         }

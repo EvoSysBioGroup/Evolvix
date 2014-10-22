@@ -492,6 +492,9 @@ c_Action_Statement
 
 			// Initialize new Action item 
  			{  	
+ 				if($c_Action_Statement::UserIndex != ""){
+					$c_Action_Statement::UserName = $c_Action_Statement::UserName + "_" + $c_Action_Statement::UserIndex;
+				}
 				interface_input.call({"addAction", $c_Action_Statement::UserName});
 			
 			// DEBUG: 
