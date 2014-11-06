@@ -18,7 +18,7 @@
 ///   - Redistributions in binary form must reproduce the above copyright notice, 
 ///     this list of conditions and the following disclaimer in the documentation 
 ///     and/or other materials provided with the distribution.
-///   - Neither the names of authors nor the names of their organizations nor 
+///   - Neither the names of authors nor the names of their organizations nor
 ///     the names of other contributors to the project may be used to endorse or promote 
 ///     products derived from this software without specific prior written permission.
 ///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
@@ -42,7 +42,6 @@
 #ifndef SSA_NRM_Action_hpp
 #define SSA_NRM_Action_hpp
 
-#include <Evolvix_Headers/Model_Analyzer/SSA_NRM/part.hpp>
 #include <Evolvix_Headers/Tool/propensity_function_utils.hpp>
 #include <Evolvix_Headers/Tool/nCr.hpp>
 #include <Evolvix_Headers/Workers/worker_exception.hpp>
