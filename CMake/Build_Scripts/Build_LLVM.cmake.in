@@ -1,0 +1,109 @@
+#
+#  @file  Build_LLVM.cmake.in
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 3/29/14  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#/////////////////////////////////////////////////////////////////////////////
+
+include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+
+set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/llvm/linker.h")
+
+if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
+    set(BUILD_TYPE "${CFG_INTDIR}")
+endif()
+
+if("${BUILD_TYPE}" STREQUAL "Debug")
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
+elseif("${BUILD_TYPE}" STREQUAL Release)
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_llvm.cmake.in")
+endif()
+
+set(My_Build_Path "@EVOLVIX_BUILD_LLVM_DIR@/${BUILD_TYPE}")
+
+# Use a lib file and header file to determine if LLVM has been installed yet.  Not perfect, but it's going to work most of the time
+if(EXISTS "${My_Lib_Path}/libLLVMCore.a" AND EXISTS "${Successful_Install_Flag}")
+    message(STATUS "LLVM appears to have already been built.  Skipping config and compile.")
+    return()
+endif()
+
+set(My_CMake_Cmd_String
+    "-DCMAKE_INSTALL_PREFIX:PATH=@EVOLVIX_BUILD_DEPS_DIR@"
+     -DLLVM_ENABLE_CXX11:BOOL=ON
+     -DCMAKE_BUILD_TYPE:STRING=${BUILD_TYPE}
+     -DLLVM_LIBDIR_SUFFIX:STRING=/${BUILD_TYPE}
+     -DLLVM_TARGETS_TO_BUILD:STRING=X86
+)
+
+if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
+        
+    if(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 32)
+        set(My_Platform Win32)
+    elseif(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 64)
+        set(My_Platform x64)
+    else()
+        message(FATAL_ERROR "Address size: @EVOLVIX_TARGET_ADDRESS_MODEL@ not recognized in Cmake/Build_Scripts/Build_hdf5.cmake.in")
+    endif()
+
+    set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -GNMake\ Makefiles)
+
+    set(llvm_make_cmd /m)    
+
+else()
+    set(llvm_make_cmd -j32)    
+endif()
+
+# Make sure necessary directories exist
+execute_process(
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${My_Build_Path}"
+)
+
+# Perform meta-build
+execute_process(
+    WORKING_DIRECTORY "${My_Build_Path}"
+    COMMAND ${CMAKE_COMMAND} ${My_CMake_Cmd_String} "@EVOLVIX_SOURCE_LLVM_DIR@"
+    ERROR_FILE "${My_Build_Path}/meta_build_err.log"
+)
+
+if(DEFINED LLVM_BUILD_ONLY_TARGETS)
+    set(llvm_make_cmd ${llvm_make_cmd} ${LLVM_BUILD_ONLY_TARGETS})
+else()
+    set(llvm_make_cmd ${llvm_make_cmd} install)
+endif()
+
+# Now build and install (use LLVMConfig target to initialize the project)
+execute_process(
+    WORKING_DIRECTORY "${My_Build_Path}"
+    COMMAND ${CMAKE_COMMAND} --build . -- ${llvm_make_cmd}
+    ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
+)

@@ -1,0 +1,142 @@
+#
+#  @file  Build_hdf5.cmake.in
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 3/21/14  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#/////////////////////////////////////////////////////////////////////////////
+
+include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+
+set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/hdf5/hdf5.h")
+set(My_Build_Path "@EVOLVIX_BUILD_HDF5_DIR@")
+
+set(My_Lib_Names  @HDF5_LIB_NAMES@)
+
+if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
+    set(BUILD_TYPE "${CFG_INTDIR}")
+endif()
+
+if("${BUILD_TYPE}" STREQUAL Debug)
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
+    set(Debug_Flag -g)
+    set(SZIP_PATH "@SZIP_D_LIB@")
+    set(ZLIB_PATH "@ZLIB_D_LIB@")
+elseif("${BUILD_TYPE}" STREQUAL Release)
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
+    set(Debug_Flag)
+    set(SZIP_PATH "@SZIP_LIB@")
+    set(ZLIB_PATH "@ZLIB_LIB@")
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} and CFG_INTDIR: ${CFG_INTDIR} are not recognized in script Cmake/Build_Scripts/Build_hdf5.cmake.in")
+endif()
+
+Find_Files(My_Lib_Names ${My_Lib_Path}  My_Libs_Found)
+
+if(${My_Libs_Found} STREQUAL "TRUE" AND EXISTS "${Successful_Install_Flag}")
+    return()
+endif()
+
+# Make sure necessary directories exist
+execute_process(
+	COMMAND ${CMAKE_COMMAND} -E make_directory ${My_Build_Path}
+	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/include"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "${My_Lib_Path}"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
+)
+
+file(RELATIVE_PATH My_Relative_Lib_Path "@EVOLVIX_BUILD_DEPS_DIR@" "${My_Lib_Path}")
+
+set(My_CMake_Cmd_String "-C${My_Build_Path}/cacheinit.cmake")
+
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -DHDF5_EXTERNALLY_CONFIGURED:BOOL=ON)
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-DCMAKE_INSTALL_PREFIX:PATH=@EVOLVIX_BUILD_DEPS_DIR@")
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -DHDF5_INSTALL_INCLUDE_DIR:PATH=include/hdf5)
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-DHDF5_INSTALL_LIB_DIR:PATH=${My_Relative_Lib_Path}")
+
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-DSZIP_INCLUDE_DIR:PATH=@EVOLVIX_BUILD_DEPS_DIR@/include/szip")
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-DSZIP_LIBRARIES:FILEPATH=${SZIP_PATH}")
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -DSZIP_USE_EXTERNAL:BOOL=ON)
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -DSZIP_FOUND:BOOL=ON)
+
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-DZLIB_INCLUDE_DIRS:PATH=@EVOLVIX_BUILD_DEPS_DIR@/include/zlib")
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-DZLIB_LIBRARIES:FILEPATH=${ZLIB_PATH}")
+set(My_CMake_Cmd_String ${My_CMake_Cmd_String} "-DH5_ZLIB_HEADER:STRING=zlib.h")  #;#include <zconf.h>")
+
+
+if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
+        
+    if(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 32)
+        set(My_Platform Win32)
+    elseif(@EVOLVIX_TARGET_ADDRESS_MODEL@ EQUAL 64)
+        set(My_Platform x64)
+    else()
+        message(FATAL_ERROR "Address size: @EVOLVIX_TARGET_ADDRESS_MODEL@ not recognized in Cmake/Build_Scripts/Build_hdf5.cmake.in")
+    endif()
+    
+    set(My_Parallel_Compilation_Flag /m)
+
+    set(My_CMake_Cmd_String ${My_CMake_Cmd_String} -GNMake\ Makefiles)
+    
+else()
+
+    set(My_Parallel_Compilation_Flag -j32)
+
+    if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
+        set(CMAKE_CXX_FLAGS -std=c++11\ ${Debug_Flag})
+
+    elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+        set(CMAKE_CXX_FLAGS -std=c++11\ -stdlib=libc++\ ${Debug_Flag})
+
+	else()
+        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that hdf5 builds correctly using your build tool of choice.")
+	endif()
+
+endif()
+
+# Stage the cache file
+execute_process(
+    COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_HDF5_DIR@/config/cmake/cacheinit.cmake" "${My_Build_Path}/"
+)
+
+# Perform meta-build
+execute_process(
+    WORKING_DIRECTORY "${My_Build_Path}"
+    COMMAND ${CMAKE_COMMAND} ${My_CMake_Cmd_String} "@EVOLVIX_SOURCE_HDF5_DIR@"
+    ERROR_FILE "${My_Build_Path}/meta_build_err.log"
+)
+
+# Now build and install
+execute_process(
+    WORKING_DIRECTORY "${My_Build_Path}"
+    COMMAND ${CMAKE_COMMAND} --build . --config ${BUILD_TYPE} -- ${My_Parallel_Compilation_Flag} install
+    ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
+)
+
