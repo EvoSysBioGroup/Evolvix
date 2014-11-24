@@ -27,7 +27,7 @@ namespace Evolvix {
             
             void parse(Expression& proto_message){
                 std::string main_command = proto_message.fragments(0).text();
-                main_functions[main_command](*this, proto_message);
+                main_functions[main_command](proto_message);
             }
             
             std::list<TimeSeriesQuery_ptr> getQueries(){ return queries;}
@@ -56,7 +56,7 @@ namespace Evolvix {
             void addToOperation(Expression& msg){
                 std::string operation_name = msg.fragments(1).text();
                 Operation operation(operation_name);
-                operations[operation_name](*this, msg, operation);
+                operations[operation_name](msg, operation);
                 current->addToMentioned(operation.getMentioned());
                 current->addOperation(operation);
             }
@@ -144,24 +144,25 @@ namespace Evolvix {
             std::list<TimeSeriesQuery_ptr> queries;
             
             void defineMainFunctions(){
-                main_functions["defineTimeSeries"]  = &TSOInterpreter::defineTimeSeries;
-                main_functions["defineProcessType"] = &TSOInterpreter::defineProcessType;
-                main_functions["addToReports"]      = &TSOInterpreter::addToReports;
-                main_functions["addToOperation"]    = &TSOInterpreter::addToOperation;
+                main_functions["defineTimeSeries"]  = [this](Expression& msg){ defineTimeSeries(msg);};
+                main_functions["defineProcessType"] = [this](Expression& msg){ defineProcessType(msg);};
+                main_functions["addToReports"]      = [this](Expression& msg){ addToReports(msg);};
+                main_functions["addToOperation"]    = [this](Expression& msg){ addToOperation(msg);};
             }
             
             void defineOperations(){
                 operations["Calculate"]         = [this](Expression& msg, Operation& operation){ Calculate(msg, operation);};
                 operations["LimitTime"]         = [this](Expression& msg, Operation& operation){ Limit(msg, operation);};
-                operations["LimitValue"]        = &TSOInterpreter::Limit;
-                operations["Exclude"]           = &TSOInterpreter::Exclude;
-                operations["Derive"]            = &TSOInterpreter::Derive;
-                operations["Integrate"]         = &TSOInterpreter::Integrate;
-                operations["DiscretizeTime"]    = &TSOInterpreter::Discretize;
-                operations["DiscretizeValue"]   = &TSOInterpreter::Discretize;
-                operations["GetTime"]           = &TSOInterpreter::Get;
-                operations["GetValue"]          = &TSOInterpreter::Get;
+                operations["LimitValue"]        = [this](Expression& msg, Operation& operation){ Limit(msg, operation);};
+                operations["Exclude"]           = [this](Expression& msg, Operation& operation){ Exclude(msg, operation);};
+                operations["Derive"]            = [this](Expression& msg, Operation& operation){ Derive(msg, operation);};
+                operations["Integrate"]         = [this](Expression& msg, Operation& operation){ Integrate(msg, operation);};
+                operations["DiscretizeTime"]    = [this](Expression& msg, Operation& operation){ Discretize(msg, operation);};
+                operations["DiscretizeValue"]   = [this](Expression& msg, Operation& operation){ Discretize(msg, operation);};
+                operations["GetTime"]           = [this](Expression& msg, Operation& operation){ Get(msg, operation);};
+                operations["GetValue"]          = [this](Expression& msg, Operation& operation){ Get(msg, operation);};
             }
+            
             std::map<std::string, std::function<void(Expression&, Operation&)>> operations;
             std::map<std::string, std::function<void(Expression&)>> main_functions;
         };
