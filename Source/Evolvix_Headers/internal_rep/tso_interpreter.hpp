@@ -151,8 +151,8 @@ namespace Evolvix {
             }
             
             void defineOperations(){
-                operations["Calculate"]         = &TSOInterpreter::Calculate;
-                operations["LimitTime"]         = &TSOInterpreter::Limit;
+                operations["Calculate"]         = [this](Expression& msg, Operation& operation){ Calculate(msg, operation);};
+                operations["LimitTime"]         = [this](Expression& msg, Operation& operation){ Limit(msg, operation);};
                 operations["LimitValue"]        = &TSOInterpreter::Limit;
                 operations["Exclude"]           = &TSOInterpreter::Exclude;
                 operations["Derive"]            = &TSOInterpreter::Derive;
@@ -162,8 +162,8 @@ namespace Evolvix {
                 operations["GetTime"]           = &TSOInterpreter::Get;
                 operations["GetValue"]          = &TSOInterpreter::Get;
             }
-            std::map<std::string, std::function<void(TSOInterpreter&, Expression&, Operation&)>> operations;
-            std::map<std::string, std::function<void(TSOInterpreter&, Expression&)>> main_functions;
+            std::map<std::string, std::function<void(Expression&, Operation&)>> operations;
+            std::map<std::string, std::function<void(Expression&)>> main_functions;
         };
     }
 }
