@@ -30,7 +30,7 @@ namespace Evolvix {
                 main_functions[main_command](*this, proto_message);
             }
             
-            std::list<TimeSeries_ptr> getQueries(){ return queries;}
+            std::list<TimeSeriesQuery_ptr> getQueries(){ return queries;}
         private:
             void defineTimeSeries(Expression& msg){
                 auto name = msg.fragments(1).text();
@@ -140,8 +140,8 @@ namespace Evolvix {
             }
             
             SymbolContainer_ptr symbol_memory;
-            TimeSeries_ptr current;
-            std::list<TimeSeries_ptr> queries;
+            TimeSeriesQuery_ptr current;
+            std::list<TimeSeriesQuery_ptr> queries;
             
             void defineMainFunctions(){
                 main_functions["defineTimeSeries"]  = &TSOInterpreter::defineTimeSeries;

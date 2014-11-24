@@ -197,7 +197,7 @@ private:
     std::vector<Operation> operations;
 };
 
-typedef std::shared_ptr<TimeSeriesQuery> TimeSeries_ptr;
+typedef std::shared_ptr<TimeSeriesQuery> TimeSeriesQuery_ptr;
 
 struct Quantity {
     Quantity(): quantity(0){}
@@ -268,7 +268,7 @@ struct Task {
     
     Simulator_ptr simulator;
     Model_ptr model;
-    std::list<TimeSeries_ptr> queries;
+    std::list<TimeSeriesQuery_ptr> queries;
 };
 
 typedef std::shared_ptr<Task> Task_ptr;

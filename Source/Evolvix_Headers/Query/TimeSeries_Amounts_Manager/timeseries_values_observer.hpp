@@ -60,7 +60,7 @@ namespace Evolvix {
                 outputs[ts_name][symbol].report({time, value});
             }
             
-            void checkIfSimultaneous(TimeSeries_ptr query){
+            void checkIfSimultaneous(TimeSeriesQuery_ptr query){
                 if(query->process_type == "Simultaneously") single_file_query.insert(query->ts_name);
             }
             
