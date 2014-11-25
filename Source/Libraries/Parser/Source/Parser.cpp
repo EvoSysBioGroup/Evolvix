@@ -53,7 +53,10 @@ EPB::Quest* Evolvix::Parser::parseEvolvixFile(const std::string quest_file_path)
     eParser.c_QuestFile();
     std::cout << "             ========== Parse End   =========="  << std::endl;  //"<<=== Parse End"
     eParser.loadtoQuest(quest);
+    
+    std::cout << "      ========== ProtoBuff Stream Start =========="  << std::endl;
     std::cout << quest->DebugString();
+    std::cout << "      ========== ProtoBuff Stream End ============"  << std::endl;
     
     return quest;
 }

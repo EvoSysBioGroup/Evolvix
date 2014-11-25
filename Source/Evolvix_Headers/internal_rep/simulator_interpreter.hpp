@@ -19,7 +19,7 @@ namespace Evolvix {
             
             void parse(Expression& proto_message){
                 std::string main_command = proto_message.fragments(0).text();
-                main_functions[main_command](*this, proto_message);
+                main_functions[main_command](proto_message);
             }
             
             Simulator_ptr getSimulator(){ return current_simulator;}
@@ -42,12 +42,12 @@ namespace Evolvix {
             }
             
             void defineMainFunctions(){
-                main_functions["addSimulator"] = &SimulatorInterpreter::addSimulator;
-                main_functions["setTime"]      = &SimulatorInterpreter::setTime;
-                main_functions["setSimulatorOptions"] = &SimulatorInterpreter::setSimulatorOptions;
+                main_functions["addSimulator"]        = [this](Expression& msg){ addSimulator(msg);};
+                main_functions["setTime"]             = [this](Expression& msg){ setTime(msg);};
+                main_functions["setSimulatorOptions"] = [this](Expression& msg){ setSimulatorOptions(msg);};
             }
             
-            std::map<std::string, std::function<void(SimulatorInterpreter&, Expression&)>> main_functions;
+            std::map<std::string, std::function<void(Expression&)>> main_functions;
             Simulator_ptr current_simulator;
         };
     }

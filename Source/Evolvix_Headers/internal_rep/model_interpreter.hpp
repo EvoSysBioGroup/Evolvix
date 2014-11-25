@@ -24,7 +24,7 @@ namespace Evolvix {
         
         void parse(Expression& proto_message){
             std::string main_command = proto_message.fragments(0).text();
-            main_functions[main_command](*this, proto_message);
+            main_functions[main_command](proto_message);
         }
         
         Model_ptr getModel(){ return current_model;}
@@ -78,13 +78,13 @@ namespace Evolvix {
             }
             
             void defineMainFunctions(){
-                main_functions["addPart"]   = &ModelInterpreter::addPart;
-                main_functions["setValue"]  = &ModelInterpreter::setValue;
+                main_functions["addPart"]   = [this](Expression& msg) { addPart(msg);};
+                main_functions["setValue"]  = [this](Expression& msg) { setValue(msg);};
                 
-                main_functions["addAction"] = &ModelInterpreter::addAction;
-                main_functions["addToLHS"]  = &ModelInterpreter::addToLHS;
-                main_functions["addToRHS"]  = &ModelInterpreter::addToRHS;
-                main_functions["setRate"]   = &ModelInterpreter::setRate;
+                main_functions["addAction"] = [this](Expression& msg) { addAction(msg);};
+                main_functions["addToLHS"]  = [this](Expression& msg) { addToLHS(msg);};
+                main_functions["addToRHS"]  = [this](Expression& msg) { addToRHS(msg);};
+                main_functions["setRate"]   = [this](Expression& msg) { setRate(msg);};
             }
             
             SymbolContainer_ptr symbol_memory;
@@ -92,7 +92,7 @@ namespace Evolvix {
             Action_ptr current_action;
             Model_ptr current_model;
             
-            std::map<std::string, std::function<void(ModelInterpreter&, Expression&)>> main_functions;
+            std::map<std::string, std::function<void(Expression&)>> main_functions;
         };
     }
 }
