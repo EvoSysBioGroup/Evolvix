@@ -51,8 +51,8 @@ namespace Evolvix {
 #define EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE 999
 #define EVOLVIX_VERSION_DISPLAY "0.3.0 (ALPHA2)"
 
-#define EVOLVIX_GIT_BRANCH_RECENT "Features/ETOOLS-64"
-#define EVOLVIX_GIT_SHA1_RECENT   "73055ad"
+#define EVOLVIX_GIT_BRANCH_RECENT "Features/ETOOLS-65"
+#define EVOLVIX_GIT_SHA1_RECENT   "6acb7a7"
 #define EVOLVIX_GIT_USER_NAME     "Tanner Engbretson"
 }
 

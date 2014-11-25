@@ -111,7 +111,7 @@ set(EVOLVIX_SOURCE_GTEST_DIR            ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
 set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
 
 # Timeseries_Observer
-set(TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR ${EVOLVIX_SOURCE_PACKAGES_DIR}/TimeSeries_Observer/0.1.0/Source/include   CACHE INTERNAL "")
+set(TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR ${EVOLVIX_SOURCE_PACKAGES_DIR}/Timeseries_Observer/0.1.0/Source/include   CACHE INTERNAL "")
 
 
 function(Build_All_Evolvix_External_Dependencies)
