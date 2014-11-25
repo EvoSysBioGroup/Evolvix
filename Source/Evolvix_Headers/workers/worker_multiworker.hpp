@@ -45,10 +45,8 @@ namespace Evolvix {
     struct multiWorker : public Worker {
         
         multiWorker(){
-            analyzers["DAE_IDAS"] = &multiWorker::createAnalyzer<Analyzers::DAE_IDAS_Dense>;
-            analyzers["SSA_SDM"]  = &multiWorker::createAnalyzer<Analyzers::SSA_SDM>;
-        //    analyzers["SSA_NRM"]  = &ModelInterpreter::createAnalyzer<Analyzers::SSA_NRM>;
-        //    analyzers["CFD"]      = &ModelInterpreter::createAnalyzer<Analyzers::CFD>;
+			analyzers["DAE_IDAS"] = [this]() -> Analyzers::ModelAnalyzer_ptr { return createAnalyzer<Analyzers::DAE_IDAS_Dense>();};
+			analyzers["SSA_SDM"]  = [this]() -> Analyzers::ModelAnalyzer_ptr { return createAnalyzer<Analyzers::SSA_SDM>();};
         }
         
         template<typename Analyzer>
@@ -57,7 +55,7 @@ namespace Evolvix {
         void run() {
             
             auto task = internal_representation.getTask();
-            auto analyzer = analyzers[task->simulator->name](*this);
+            auto analyzer = analyzers[task->simulator->name]();
             
             Query::EvolvixTSO tso;
             
@@ -77,7 +75,7 @@ namespace Evolvix {
             ELOG(INFO) << "Worker finished.";
         }
 
-        std::map<std::string, std::function<Analyzers::ModelAnalyzer_ptr(multiWorker&)>> analyzers;
+        std::map<std::string, std::function<Analyzers::ModelAnalyzer_ptr()>> analyzers;
     };
 }
 #endif	/* WORKER_DAE_IDAS_DENSE_H */

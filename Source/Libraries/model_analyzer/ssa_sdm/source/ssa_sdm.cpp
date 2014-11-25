@@ -103,7 +103,7 @@ void EMA::SSA_SDM::initializeModel(Model_ptr model) {
 
 void EMA::SSA_SDM::setDependentPropensities(EMA::Action_ptr dependent_action) {
     std::vector<EMA::Action_ptr> dependent_propensities;
-    auto parts_affected = action->getAffectedParts();
+	auto parts_affected = dependent_action->getAffectedParts();
     
     //for each action, look to see if its propensity function uses any of the parts affected
     for(auto& action : actions) {

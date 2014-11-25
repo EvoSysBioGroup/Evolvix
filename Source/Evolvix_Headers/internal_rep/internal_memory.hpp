@@ -83,8 +83,7 @@ struct Operation {
         Argument(double double_value):
         double_values({double_value}){}
         
-        Argument(uint64_t integer_value):
-        uinteger_values({integer_value}){}
+        Argument(uint64_t integer_value){ uinteger_values.push_back(integer_value);}
         
         Argument(std::string name_value):
         name_values({name_value}){}

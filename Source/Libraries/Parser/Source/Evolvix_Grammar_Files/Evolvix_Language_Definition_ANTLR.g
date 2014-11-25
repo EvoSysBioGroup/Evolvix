@@ -227,7 +227,7 @@ namespace EPB = EIR::Protobuf;
 
 @members {
 	void Evolvix_Language_Definition_ANTLRParser::setDefaultVerbosity(){
-		Debug_Parser_Verbosity = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+		Debug_Parser_Verbosity              = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
         Debug_Verbosity_Max 				= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
 
         Debug_Parser_Verbosity_Max 			= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
