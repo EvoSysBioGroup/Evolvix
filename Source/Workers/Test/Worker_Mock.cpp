@@ -45,7 +45,7 @@ namespace E = ::Evolvix;
 
 int main(int argc, char* argv[]) {
     E::Worker_Mock myWorker;
-    return myWorker.Initialize_And_Run(argc, argv);
+    return myWorker.Run(argc, argv);
 }
 
 E::Worker_Mock::Worker_Mock() {}

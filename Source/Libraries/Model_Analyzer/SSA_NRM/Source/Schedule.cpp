@@ -50,27 +50,6 @@ NRM::Schedule::Schedule()
     resize_Event_List(20);
 }
 
-NRM::Schedule::Schedule(const Evolvix::Event_ID event_id, const double time)
-: NULL_EVENT((std::size_t) - 1)
-{
-
-    if (time < 0.0) {
-        throw E::Worker_Exception("An attempt to add an event with a negative time was made in the Schedule class. Negative times are not supported.");
-    }
-    if (event_id < 20) resize_Event_List(20);
-    else resize_Event_List(event_id * 2);
-
-    Add_Event(event_id, time);
-}
-
-NRM::Schedule::Schedule(const std::size_t number_of_events)
-: NULL_EVENT((std::size_t) - 1)
-{
-    resize_Event_List(number_of_events);
-}
-
-NRM::Schedule::~Schedule() {}
-
 void NRM::Schedule::Add_Event(const Evolvix::Event_ID event_id, const double time) {
 
     if (event_id + 1 > events.size()) resize_Event_List(events.size() + 10 * (event_id + 1 - events.size()));
@@ -173,10 +152,7 @@ bool NRM::Schedule::Scheduled_Event(const Evolvix::Event_ID event_id) {
 }
 
 Evolvix::Event_ID NRM::Schedule::Next_Event() const {
-
-    std::multimap<double, Evolvix::Event_ID>::const_iterator current_event = schedule.begin();
-
-    return ( (current_event == schedule.end()) ? ((std::size_t) -1) : (*current_event).second );
+    return ((schedule.begin() == schedule.end()) ? ((std::size_t) -1) : *schedule.begin().second);
 }
 
 double NRM::Schedule::Next_Event_Time() const {
@@ -194,10 +170,7 @@ double NRM::Schedule::Event_Time(Evolvix::Event_ID event_id) const {
     return events[event_id];
 }
 
-void NRM::Schedule::resize_Event_List(const std::size_t new_size) {
-
-    events.resize(new_size);
-}
+void NRM::Schedule::resize_Event_List(const std::size_t new_size) { events.resize(new_size);}
 
 void NRM::Schedule::extract_Event_From_List(const E::Event_ID event_to_extract) {
 

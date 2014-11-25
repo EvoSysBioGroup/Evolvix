@@ -42,13 +42,12 @@
 #ifndef SSA_NRM_Action_hpp
 #define SSA_NRM_Action_hpp
 
-#include <Evolvix_Headers/Tool/propensity_function_utils.hpp>
-#include <Evolvix_Headers/Tool/nCr.hpp>
-#include <Evolvix_Headers/Workers/worker_exception.hpp>
-
-#include <muParser/muParser.h>
-
 #include <boost/math/special_functions/fpclassify.hpp>
+
+#include "Evolvix_Headers/Tool/nCr.hpp"
+#include "muParser/muParser.h"
+#include "Evolvix_Headers/Internal_Rep/internal_memory.hpp"
+#include "Evolvix_Headers/Tool/propensity_function_utils.hpp"
 
 #include <vector>
 #include <set>
@@ -56,99 +55,80 @@
 
 namespace Evolvix {
 namespace Analyzers {
-    namespace NRM {
+namespace NRM {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Stores information about an Action.
     ////////////////////////////////////////////////////////////////////////////////
 
-        class Action {
-        public:
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Default constructor
-            ///
-            Action();
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Nondefault constructor.
-            ///  @param     Action_ID is used to set the action's ID.
-            ///
-            Action(const Action_ID);
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Destructor
-            ///
-            ~Action();
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @param     std::pair<Part*, double> is added to Affected_Parts.
-            ///
-            void Add_Affected_Part(NRM::Part*, double);
+    class Action {
+    public:
+        Action(){
+            propensity_function.DefineFun("nCr", nCr, false);
+            propensity_function.SetExpr("");
+            propensity = NAN;
+        }
 
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @return    Part_ID for each of the parts affected by the action.
-            ///
-            std::vector<Part_ID> Get_Affected_Parts() const;
-
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @return    Current propensity of the Action.
-            ///
-            double Propensity() const;
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @return    Action_ID        ///
-            Action_ID ID() const;
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Executes the Action.
-            ///  @details   Changes the amounts of the Parts consumed or produced by this Action.
-            ///
-            void Execute();
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Updates the propensity of the Action.
-            ///  @details   The propensity is determined by evaluation the Action's propensity function.
-            ///
-            void Update_Propensity();
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Updates all of the Previous_Amounts for the Parts in affected_parts.
-            ///
-            void Update_Previous_Time_Step_Part_Amounts();
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @param     mu::Parser object that serves as the propensity function
-            ///
-            void Set_Propensity_Function(const std::string& Expression_rpar,
-                                         std::vector<NRM::Part>& Parts_rpar,
-                                         const std::vector<std::string>& Memo_IDs_rpar);
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Matches the variables in a muParser expression to the corresponding Parts' amounts.
-            ///  @param     std::vector<Part> which is all the Parts in the model.
-            ///  @param     std::vector<std::string> contains all of the Memo_IDs
-            ///             sorted by their corresponding Part_IDs.
-            ///
-            void Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
-                                           const std::vector<
-                                                std::string
-                                           >& Memo_IDs_rpar);
-            
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @return    mu::Parser which is the propensity function
-            ///
-            mu::Parser Get_Propensity_Function();
-            
-        private:
-            Action_ID id; ///< Unique identifier of the action
-            
-            ///  @brief     Indicates which Parts are produced/consumed by the Action and the stoichiometry
-            std::vector<std::pair<NRM::Part*, double>> Affected_Parts;
-            std::set<Evolvix::Part_ID> IDs_Of_Affected_Parts;
-
-            double propensity; ///< The current propensity of the action.
-            
-            mu::Parser Propensity_Function; ///< Evaluating the function gives the current propensity of the action.
-        };
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Current propensity of the Action.
+        ///
+        double getPropensity() const { return propensity;}
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Executes the Action.
+        ///  @details   Changes the amounts of the Parts consumed or produced by this Action.
+        ///
+        void execute();
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Updates the propensity of the Action.
+        ///  @details   The propensity is determined by evaluation the Action's propensity function.
+        ///
+        void updatePropensity(double&, double&);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @param     std::pair<Part*, double> is added to Affected_Parts.
+        ///
+        void addAffectedPart(Symbol_ptr part, int net_change) {
+            affected_parts.push_back(part);
+            net_changes.push_back(net_change);
+        }
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    Part_ID for each of the parts affected by the action.
+        ///
+        const std::vector<Symbol_ptr>& getAffectedParts() const;
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief     Matches the variables in a muParser expression to the corresponding Parts' amounts.
+        ///  @param     std::vector<Part> which is all the Parts in the model.
+        ///  @param     std::vector<std::string> contains all of the Memo_IDs
+        ///             sorted by their corresponding Part_IDs.
+        ///
+        void linkVariablesToAmounts(SymbolContainer&);
+        
+        void setPropensityFunction(const std::string, SymbolContainer&);
+        
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @return    mu::Parser which is the propensity function
+        ///
+        mu::Parser getPropensityFunction() {return propensity_function;}
+        
+        void setPropensityDependencies(std::vector<std::shared_ptr<Action>> propensity_dependencies){
+            this->propensity_dependencies = propensity_dependencies;
+        }
+        
+        std::vector<std::shared_ptr<Action>> getPropensityDependencies(){ return propensity_dependencies;}
+        
+    private:
+        std::vector<int> net_changes; // WARNING: the index is synced with affected_parts;
+        std::vector<Symbol_ptr> affected_parts;
+        
+        double propensity;
+        mu::Parser propensity_function;
+        std::vector<std::shared_ptr<Action>> propensity_dependencies;
+    };
+    
+    typedef std::shared_ptr<Action> Action_ptr;
     }
 }}
 

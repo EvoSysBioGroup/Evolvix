@@ -101,7 +101,7 @@ void EMA::SSA_SDM::initializeModel(Model_ptr model) {
     for(auto& action : actions) setDependentPropensities(action);
 }
 
-void EMA::SSA_SDM::setDependentPropensities(EMA::Action_ptr action) {
+void EMA::SSA_SDM::setDependentPropensities(EMA::Action_ptr dependent_action) {
     std::vector<EMA::Action_ptr> dependent_propensities;
     auto parts_affected = action->getAffectedParts();
     
@@ -112,7 +112,7 @@ void EMA::SSA_SDM::setDependentPropensities(EMA::Action_ptr action) {
         
         if(checkForSharedPart(parts_affected, variables)) dependent_propensities.push_back(action);
     }
-    action->setPropensityDependencies(dependent_propensities);
+    dependent_action->setPropensityDependencies(dependent_propensities);
 }
 
 bool EMA::SSA_SDM::checkForSharedPart(const std::vector<Symbol_ptr>& parts_affected,
@@ -132,7 +132,6 @@ void EMA::SSA_SDM::start(Evolvix::Query::EvolvixTSO& tso) {
     
     if(total_propensity == 0) {
         setCurrentTime(time_stop);
-        auto time = getTime();
         tso.report( getTime());
         ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;

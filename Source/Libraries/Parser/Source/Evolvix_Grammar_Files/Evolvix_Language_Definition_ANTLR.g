@@ -177,12 +177,11 @@ namespace EPB = EIR::Protobuf;
 
 @context {
     private:
-        EPB::Quest* quest;
         EIR::InterfaceInput interface_input;
                 
     public:
     	void loadtoQuest(EPB::Quest* quest);
-                
+		void setDefaultVerbosity();                
         // The following debug verbosities are above individual files
         long	Debug_Verbosity_Max; 				// max for all executables like parser, transformers, analyzers.
         
@@ -227,10 +226,7 @@ namespace EPB = EIR::Protobuf;
 }
 
 @members {
-	void Evolvix_Language_Definition_ANTLRParser::loadtoQuest(EPB::Quest* quest){
-		if(quest == NULL ) return -1;
-		interface_input.loadtoQuestFile(quest);
-		
+	void Evolvix_Language_Definition_ANTLRParser::setDefaultVerbosity(){
 		Debug_Parser_Verbosity = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
         Debug_Verbosity_Max 				= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
 
@@ -241,7 +237,10 @@ namespace EPB = EIR::Protobuf;
         Debug_Analyzer_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
         Debug_Transformer_X_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
         Debug_Analyzer_X_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        
+    }
+    void Evolvix_Language_Definition_ANTLRParser::loadtoQuest(EPB::Quest* quest){
+		if(quest == NULL ) return;
+		interface_input.loadtoQuestFile(quest);
 	}  
 }
 

@@ -63,7 +63,6 @@ namespace Evolvix {
                 quest_ptr->mutable_expressionlistmemory(current_memory)->CopyFrom(list_memory);
                 list_memory.Clear();
                 current_list = -1;
-                std::cout << quest_ptr->DebugString();
             }
         
         private:

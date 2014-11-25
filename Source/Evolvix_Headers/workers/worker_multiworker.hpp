@@ -33,8 +33,8 @@
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef WORKER_DAE_IDAS_DENSE_H
-#define	WORKER_DAE_IDAS_DENSE_H
+#ifndef WORKER_MULTIWORKER_H
+#define	WORKER_MULTIWORKER_H
 
 #include "Evolvix_Headers/Workers/worker.hpp"
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/dae_idas_dense.hpp"
@@ -61,20 +61,20 @@ namespace Evolvix {
             
             Query::EvolvixTSO tso;
             
-            std::cout << "Initializing the DAE_IDAS_Dense Worker" << std::endl << std::endl;
-            ELOG(INFO) << "Initializing the DAE_IDAS_Dense Worker";
+            std::cout << "Initializing the Worker" << std::endl << std::endl;
+            ELOG(INFO) << "Initializing the Worker";
             analyzer->initialize(task);
             tso.initialize(task);
 
-            std::cout << "Starting the DAE_IDAS_Dense Worker" << std::endl << std::endl;
-            ELOG(INFO) << "Starting the DAE_IDAS_Dense Worker.";
+            std::cout << "Starting the Worker" << std::endl << std::endl;
+            ELOG(INFO) << "Starting the Worker.";
             analyzer->start(tso);
             
             std::cout << "Writing Output Files" << std::endl << std::endl;
             ELOG(INFO) << "Writing Output Files.";
             tso.dumpToDisk();
             
-            ELOG(INFO) << "DAE_IDAS_Dense Worker finished.";
+            ELOG(INFO) << "Worker finished.";
         }
 
         std::map<std::string, std::function<Analyzers::ModelAnalyzer_ptr(multiWorker&)>> analyzers;

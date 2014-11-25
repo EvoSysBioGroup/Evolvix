@@ -48,10 +48,12 @@ EPB::Quest* Evolvix::Parser::parseEvolvixFile(const std::string quest_file_path)
     
     EPB::Quest* quest = new EPB::Quest;
     
+    eParser.setDefaultVerbosity();
     std::cout << "             ========== Parse Start =========="  << std::endl;  //"<<=== Parse Start"
     eParser.c_QuestFile();
     std::cout << "             ========== Parse End   =========="  << std::endl;  //"<<=== Parse End"
     eParser.loadtoQuest(quest);
+    std::cout << quest->DebugString();
     
     return quest;
 }
