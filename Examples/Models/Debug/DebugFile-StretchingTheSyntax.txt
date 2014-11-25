@@ -1,0 +1,125 @@
+
+
+Evolvix Quest Hb_Equilibrium 345.567.78.456 {  Question 34.45 Myquest: "When will equilibrium be reached between Oxygen and Hemoglobin?" 
+
+    
+        Created by LL on 1030-04-23 version 1.1.1
+        Created  on 1030-04-23 by LL version 1.1.1
+        Created  on 1030-04-23  version 1.1.1 by LL
+        Created  version 1.1.1 by LL on 1030-04-23
+        Created  version 1.1.1 on 1030-04-23  by LL
+        Created By LL 
+        Created  on 1030-04-23 
+        Created  on 1030-04-23  version 1.1.1 
+        Created  version 1.1.1  
+        Created  version 1.1.1 on 1030-04-23  
+        Created  
+         by LL3 on 1030-04-23 version 1.1.1
+          on 1030-04-23 by LL3 version 1.1.1
+          on 1030-04-23  version 1.1.1 by LL3
+          version 1.1.1 by LL on 1030-04-23
+          version 1.1.1 on 1030-04-23  by LL3
+         by LL3 created
+          on 4440-04-23 created
+           on 4440-04-23 created  version 1.1.1 
+           version 1.1.1  
+           version 1.1.1 on 4440-04-23  
+
+ """ 
+     
+     
+     wekrjgklwehrkgjhekr
+     
+     wergwekjrglkjelrkgj
+     1 Details... 
+     
+     
+     
+     weg.wejkrlkjwelrkjvlekjfv
+     
+     
+     rejtlejrli
+     
+     
+     
+     """
+     
+     {   
+     
+         
+         Hypothesis  whatever 2.2.2.2  :  
+  "Can I nest this?"        """ 2 Detaildfs... """
+         Created by L2L on 2230-04-23 version 1.2.3.4.
+         
+         
+         Todo 3. etc  :  
+         "Can I nest this?"
+         """ 3 Details... """
+         Created by L3L on 3330-04-23 version 3.3.3 
+     
+     }
+
+}
+
+
+Action Bind 23 { Does { Transform {
+     1 O2 + 1.0 Hb ----[Rate = .001e2  ]----> 1.0 Oxyglobin 
+}}}
+
+
+Action 3.4 Release { Does { Transform {
+  1.0 Oxyglobin   ----[Rate = 2 ]----> 1.0 O2 + 1.0 Hb
+}}}
+
+
+Initial Amount of Oxyglobin   = 100
+Initial Amount of O2  = .2e3
+Initial Amount of Hb  = 1000
+
+        
+ Simulate  stochastically   
+  // Simulate  deterministically until 100 
+
+   
+// currently the results don't match!
+// - stochastic runs don't produce Ox, no idea where it goes?
+// - deterministic runs are OK 
+
+
+
+
+
+ 
+TimeSeries MyTSA { Does {
+        Record Separately the Amount of Part        O2 
+        From                    0 
+        Until                   100   
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+
+} }
+ 
+
+TimeSeries MyTSB { Does {
+        Record Separately the Amount of Part        Hb 
+        From                    0     
+        Until                   100  
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+
+
+} }
+
+
+TimeSeries MyTSC { Does {
+        Record Separately the Amount of Part        Oxyglobin  
+        From                    0     
+        Until                   100
+        Ignore values below     0
+        Ignore values above     3000
+        Report changes exceeding  10    [ Absolute ]     // Options are: "Relative" "Absolute" "ErrorOfMagnitude"
+        
+
+} }

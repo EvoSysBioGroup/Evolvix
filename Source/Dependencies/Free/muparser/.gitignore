@@ -1,0 +1,12 @@
+muparser_v*/build/*
+muparser_v*/lib/*
+muparser_v*/example1_example1.o.d
+muparser_v*/Makefile
+muparser_v*/bk-deps
+muparser_v*/muparser.pc
+muparser_v*/config.log
+muparser_v*/config.status
+muparser_v*/example1_example1.o
+muparser_v*/example1
+muparser_v*/shared-ld-sh
+

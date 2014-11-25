@@ -1,0 +1,117 @@
+
+
+Evolvix Quest HareLynx_Dynamics  {  
+        Question :   "Can we see simple predator prey cycles?" 
+        
+        // This model is based on parameters estimated 
+        // by Jacob Goldfinger 2013-08 
+        // from real Hare-Lynx time series.
+
+}
+
+    
+//  Simulate stochastically until 100
+Simulate deterministically until 100
+ 
+
+Initial Amount of Lynx          = 8500    
+Initial Amount of Hares         = 26800   
+ 
+Action  1   Hares_Breeding    
+{   
+    Hares               -----[ Rate =  1.5        ]-----> 2  Hares
+}
+
+Action  2   Lynx_Breeding      
+{ 
+    Hares   +   Lynx    -----[ Rate = 0.000045    ]-----> 2  Lynx
+} 
+
+Action  3   Lynx_Dying         
+{ 
+    Lynx                -----[ Rate = 0.225       ]-----> 0  Lynx
+}  
+
+Action  4   Foxes_Eating    
+{ 
+    Hares   +   Lynx    -----[ Rate = 0.000225    ]----->    Lynx
+}
+    
+
+ 
+TimeSeries  { 
+        Report Simultaneously   the Amount  ["Individuals"]         of Part	    Lynx, Hares  
+}
+TimeSeries  { 
+        Report Separately       the Amount  ["Individuals"]         of Part     Lynx, Hares 
+}
+TimeSeries  {  
+        Report Separately       the Flux    ["Individuals/Time"]    of Part     Lynx, Hares 
+} 
+TimeSeries  {  
+        Report Simultaneously   the Flux    ["Individuals/Time"]    of Part     Lynx, Hares  
+} 
+ 
+/!! Full options for TimeSeries:
+
+
+TimeSeries 1.2. MyTimeSeries_Name    {      // UserIndex and UserName
+
+    // CombinationType is   One of the following:
+    // Separately       =>  Efficient recording of time series => record different times => short files.
+    // Simultaneously   =>  Whenever any value is recorded, all values are recorded for phase-diagrams.
+    //
+    // DerivativeDegree is  One of the following: 
+    // Amount ["Units"] =>  Record a measure of the Amount of the Parts specified.
+    // Flux   ["Units"] =>  Record a measure of the Flux (net-flux = in - out) through the Parts specified.
+    //
+    // Part  A,B,C,D    =>  A list of parts to be recorded in this TimeSeries definition.
+    //                      Equivalent to defining a separate TimeSeries for each part.
+    //                      All Part Identifiers must be separated by comma (whitespace allowed, but no comments). 
+    //                      If phase diagrams are requested, then this list is interpreted as a list of pairs.
+    // 
+    
+    // The options above allow for the following examples:
+    //
+    Report Separately     the       Amount  ["Units"]  of    Part    Lynx, Hares  
+    Report Separately     the       Flux    ["Units"]  of    Part    Lynx, Hares  
+    Report Simultaneously the       Amount  ["Units"]  of    Part    Lynx, Hares  
+    Report Simultaneously the       Flux    ["Units"]  of    Part    Lynx, Hares  
+    
+    // Excluding uninteresting regions at the beginning or end of the simulation:
+    From                   0     ["years"]      // Default = beginning of simulation = 0
+    Until                  1000  ["years"]      // Default = specified end of the simulation
+    
+    // Excluding values below or above a threshold:
+    Ignore values below     0                   // Default = -1e100, Units are defined above
+    Ignore values above     2000                // Default = +1e100, Units are defined above
+    
+    // Excluding uninteresting values that are close to values already reported, can be done in various ways:
+    //
+    Report whenever values change by 2    [   Absolute     Difference]         // Units are defined above
+    Report whenever values change by 2    [ % Relative     Difference]         // Units are defined above
+    Report whenever values change by 0.05 [   Magnitudinal Difference]         // Units are defined above
+        // There is yet another difference measure "RelAbsMix", 
+        // which combines the relative and absolute differences
+        // using the Weighted Root Square Mean Norm (WRMS). 
+        // To specify this, you need to provide a relative and 
+        // an absolute difference which you are willing to accept. 
+        // To specify the absolute one, you need to know your model.
+    Report whenever times  change by 2    [ "TimeUnit" ]         // Units are defined above
+     
+ 	Report times when crossing values  50, 100, 200   // thresholds separated by comma (whitespace allowed, but no comments).
+	Report values when crossing times  50, 100, 200   // thresholds separated by comma (whitespace allowed, but no comments).
+
+}
+
+
+
+/!! 
+    
+      comments can be single-line, multi-line and nested multiline. 
+
+!!/
+ 
+
+
+!!/
