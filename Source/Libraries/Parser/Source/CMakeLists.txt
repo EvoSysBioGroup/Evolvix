@@ -44,6 +44,7 @@ endif()
 
 Set_Up_External_Project_boost()
 Set_Up_External_Project_ANTLR()
+Set_Up_External_Project_muparser()
 
 # Set the project name
 project(Evolvix_Parser_Lib)
@@ -86,7 +87,9 @@ add_library(Evolvix_Parser_Lib STATIC
 target_link_libraries(Evolvix_Parser_Lib
     Internal_Rep_Lib
     BOOST_FILESYSTEM_LIB
+    debug   ${MUPARSER_D_LIB}
+    optimized ${MUPARSER_LIB}
 )
 
-add_dependencies(Evolvix_Parser_Lib ANTLR boost)
+add_dependencies(Evolvix_Parser_Lib ANTLR boost muparser)
 

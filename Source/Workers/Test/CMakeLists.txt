@@ -253,33 +253,3 @@ add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
 
 
 
-#######################
-##
-#  DAE_IDAS
-##
-
-project(Worker_DAE_IDAS_Tests)
-
-add_executable(Worker_DAE_IDAS_Tests
-	"${CMAKE_CURRENT_SOURCE_DIR}/worker_dae_idas_dense_tests.cpp"
-)
-
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-
-add_dependencies(Worker_DAE_IDAS_Tests
-	Worker_Lib
-	DAE_IDAS_Dense_Lib
-	Worker_Tests
-	gmock
-	gtest
-	boost
-)
-
-target_link_libraries(Worker_DAE_IDAS_Tests
-	${Common_Worker_Test_Libs}
-    DAE_IDAS_Dense_Lib
-)
-
-add_test(Worker_DAE_IDAS_Tests Worker_DAE_IDAS_Tests
-    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
-)
