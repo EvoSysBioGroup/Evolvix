@@ -41,6 +41,13 @@
 
 #include "Evolvix_Headers/system_initializer.hpp"
 
+#ifndef _WIN32
+#include <unistd.h>
+#else
+#include <Winsock2.h>
+#include <Windows.h>
+#endif
+
 namespace E = ::Evolvix;
 namespace BPO = ::boost::program_options;
 

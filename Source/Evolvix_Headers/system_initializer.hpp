@@ -42,13 +42,6 @@
 #ifndef EVOLVIX_SYSTEMINITIALIZER_H
 #define	EVOLVIX_SYSTEMINITIALIZER_H
 
-#ifndef _WIN32
-#include <unistd.h>
-#else
-#include <stdio.h>
-#include <direct.h>
-#include <Windows.h>
-#endif
 
 #include "Evolvix_Headers/System_Initializer/si_exception.hpp"
 #include "Evolvix_Headers/commandline_ui.hpp"
