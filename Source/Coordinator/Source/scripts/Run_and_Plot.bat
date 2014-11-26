@@ -19,11 +19,8 @@ IF NOT EXIST %2%.epb (
     EXIT /b
 )
 
-REM Check for what type of worker to run
-IF [%3]==[] ECHO Not enough parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
-IF [%3]==[stochastic]    SET WORKER_EXECUTABLE=Worker_SSA_SDM.exe
-IF [%3]==[deterministic] SET WORKER_EXECUTABLE=Worker_DAE_IDAS_Dense.exe
-IF NOT DEFINED WORKER_EXECUTABLE ECHO Worker type not set correctly. "%3%" is not valid. Try "stochastic" or "deterministic". Exiting. && EXIT /b
+REM Set which type of worker to run
+SET WORKER_EXECUTABLE=Worker_MultiWorker.exe
 
 REM Get's the path of the batch file, not the current working directory
 SET COORD_ROOT_PATH=%~dp0..

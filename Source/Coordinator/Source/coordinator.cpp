@@ -138,6 +138,10 @@ std::string Evolvix::Coordinator::prepareFile(EPB::Quest* internal_representatio
     
     run_cmd << quest_file_path.string() << "\" \"" << base_filename.str() << "\" ";
     
+#ifdef _WIN32
+    run_cmd << "\"";
+#endif
+    
     writeProtoBuffToFile(internal_representation, BFS::path(filename.str()));
     writeDebugFile( base_filename.str(), internal_representation);
     
