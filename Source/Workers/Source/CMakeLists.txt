@@ -88,13 +88,6 @@ include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
     
 #######################
 ##
-#  TSM
-##
-add_subdirectory(	"${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Source"
-					"${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/lib"
-)
-#######################
-##
 #  MultiWorker
 ##
 project(Worker_MultiWorker)

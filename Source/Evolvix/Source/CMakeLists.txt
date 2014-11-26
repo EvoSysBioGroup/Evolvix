@@ -147,7 +147,7 @@ add_executable(Evolvix
 )
 #add_dependencies(Evolvix Coordinator boost Worker_SSA_SDM Worker_SSA_NRM Worker_MultiWorker EVOLVIX_VERSION_HEADER)
 
-add_dependencies(Evolvix Internal_Rep Coordinator boost EVOLVIX_VERSION_HEADER)
+add_dependencies(Evolvix Coordinator boost EVOLVIX_VERSION_HEADER)
 
 # Link the Evolvix binary to its various libraries (that link to other libraries...). 
 target_link_libraries (Evolvix

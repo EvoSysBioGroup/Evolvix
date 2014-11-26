@@ -45,6 +45,7 @@ endif()
 
 Set_Up_External_Project_gmock()
 Set_Up_External_Project_boost()
+Set_Up_External_Project_muparser()
 
 set(Common_Worker_Test_Libs
     BOOST_FILESYSTEM_LIB
@@ -55,6 +56,29 @@ set(Common_Worker_Test_Libs
     gtest
     ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
+
+
+#######################
+##
+#  Worker_Mock
+##
+add_executable(Worker_Mock
+    "${CMAKE_CURRENT_SOURCE_DIR}/worker_mock.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/worker_mock.hpp"
+)
+
+add_dependencies(Worker_Mock
+    Worker_Lib
+    muparser
+)
+
+target_link_libraries(Worker_Mock
+    Worker_Lib
+    debug     "${MUPARSER_D_LIB}"
+    optimized "${MUPARSER_LIB}"
+)
+
+set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
 
 
 #######################
@@ -94,24 +118,6 @@ add_custom_command(
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
 )
-
-
-#######################
-##
-#  Worker_Mock
-##
-#add_executable(Worker_Mock
-#    "${CMAKE_CURRENT_SOURCE_DIR}/worker_mock.cpp"
-#    "${EVOLVIX_HEADER_DIR}/Workers/worker_mock.hpp"
-#)
-
-#add_dependencies(Worker_Mock
-#    Worker_Lib
-#)
-
-#target_link_libraries(Worker_Mock Worker_Lib)
-
-#set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
 
 
 #######################

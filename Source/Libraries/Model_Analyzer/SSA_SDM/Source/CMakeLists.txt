@@ -69,11 +69,10 @@ add_library(SSA_SDM_Lib STATIC
 
 include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 
-add_dependencies(SSA_SDM_Lib muparser Internal_Rep_Lib TSM_Lib)
+add_dependencies(SSA_SDM_Lib muparser Internal_Rep_Lib)
 
 target_link_libraries(SSA_SDM_Lib
     Internal_Rep_Lib
-    TSM_Lib
     Logger_Lib
     debug     "${MUPARSER_D_LIB}"
     optimized "${MUPARSER_LIB}"
