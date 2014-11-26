@@ -52,8 +52,8 @@ namespace Evolvix {
 #define EVOLVIX_VERSION_DISPLAY "0.3.0 (ALPHA2)"
 
 #define EVOLVIX_GIT_BRANCH_RECENT "Features/ETOOLS-65"
-#define EVOLVIX_GIT_SHA1_RECENT   "6acb7a7"
-#define EVOLVIX_GIT_USER_NAME     "Tanner Engbretson"
+#define EVOLVIX_GIT_SHA1_RECENT   "04396b5"
+#define EVOLVIX_GIT_USER_NAME     "Seth A Keel"
 }
 
 #endif
