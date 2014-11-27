@@ -56,7 +56,7 @@ namespace Evolvix {
         
         virtual void Define_Extra_Opts(int argc, char* argv[]);
         
-        virtual void Run();
+        virtual void run();
     };
 }
 

@@ -1108,7 +1108,6 @@ c_TimeSeries_Statement
 		$c_TimeSeries_Statement::interpolator_type = "Continuous";
 		$c_TimeSeries_Statement::include_limits = "1";
 		$c_TimeSeries_Statement::operation = "addToOperation";
-		$c_TimeSeries_Statement::report = "addToReports";
 		$c_TimeSeries_Statement::queue_size = "10";
 		$c_TimeSeries_Statement::deriv_order = "1";
 
@@ -1116,14 +1115,13 @@ c_TimeSeries_Statement
 		$c_TimeSeries_Statement::UserIndex = "";
 		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
 		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = "";
-		$c_TimeSeries_Statement::timeseries_id = "0";
 		
 		$c_TimeSeries_Statement::Start_Time = "";
 		$c_TimeSeries_Statement::Stop_Time = "";
 		$c_TimeSeries_Statement::Lower_Limit ="";
 		$c_TimeSeries_Statement::Upper_Limit ="";
-		$c_TimeSeries_Statement::AccuracyMethod ="";
-		$c_TimeSeries_Statement::Accuracy  ="";
+		$c_TimeSeries_Statement::AccuracyMethod ="Absolute";
+		$c_TimeSeries_Statement::Accuracy  ="10";
 		$c_TimeSeries_Statement::ReportingTime_Interval ="";
 		$c_TimeSeries_Statement::Results_File_Name ="";
 			
@@ -1146,7 +1144,6 @@ c_TimeSeries_Statement
 				$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 				$c_TimeSeries_Statement::UserName = $b_UserName_UIUN.text; 
 				interface_input.setConvention("TimeSeries");
-				interface_input.call({"defineTimeSeries", $c_TimeSeries_Statement::UserName});
 
 				// DEBUG:
 				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
@@ -1160,7 +1157,6 @@ c_TimeSeries_Statement
 				$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 				$c_TimeSeries_Statement::UserName = $b_UserName_UNUI.text;
 				interface_input.setConvention("TimeSeries");
-				interface_input.call({"defineTimeSeries", $c_TimeSeries_Statement::UserName});
 
 				// DEBUG:
 				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
@@ -1173,15 +1169,13 @@ c_TimeSeries_Statement
 		 	{// Nothing is a valid option too.
 		 		$c_TimeSeries_Statement::UserName = "unnamed";
 				interface_input.setConvention("TimeSeries");
-				interface_input.call({"defineTimeSeries", $c_TimeSeries_Statement::UserName});
 			}
 		)	  
 	)
 	S_Bracket_Round_Open ws* { 	
 		// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName 
-			<< "   timeseries_id = "  << $c_TimeSeries_Statement::timeseries_id  << std::endl; 
+			std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl;
 		}
 	} 
 	// Branch to the various sections in order for now:
@@ -1194,6 +1188,112 @@ c_TimeSeries_Statement
 		)
 	) // end of sections
 	S_Bracket_Round_Close ws* {
+        interface_input.call({"defineTimeSeries",  $c_TimeSeries_Statement::UserName});
+        interface_input.call({"defineProcessType", $c_TimeSeries_Statement::CombinationType});
+        interface_input.call({"addToReports",      $c_TimeSeries_Statement::Parts_Identifier_List});
+        
+        if($c_TimeSeries_Statement::AccuracyMethod == "Time"){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "DiscretizeTime",
+                $c_TimeSeries_Statement::Accuracy,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        } else {
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "Exclude",
+                $c_TimeSeries_Statement::AccuracyMethod,
+                $c_TimeSeries_Statement::Accuracy
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Start_Time != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitTime", "Start",
+                $c_TimeSeries_Statement::Start_Time,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Stop_Time != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitTime", "Stop",
+                $c_TimeSeries_Statement::Stop_Time,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        if($c_TimeSeries_Statement::DerivativeOrder == "Flux"){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "Derive",
+                "DeriveAll",
+                "DeriveAll",
+                $c_TimeSeries_Statement::deriv_order,
+                $c_TimeSeries_Statement::queue_size
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Upper_Limit != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitValue", "Below",
+                $c_TimeSeries_Statement::Upper_Limit,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Lower_Limit != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitValue", "Above",
+                $c_TimeSeries_Statement::Lower_Limit,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Crossing_Value_List != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitValue", "Fixed",
+                $c_TimeSeries_Statement::Crossing_Value_List,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        if($c_TimeSeries_Statement::Crossing_Times_List != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitTime", "Fixed",
+                $c_TimeSeries_Statement::Crossing_Times_List,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
 	 	interface_input.setConvention("Model");
 	}
 ;
@@ -1217,7 +1317,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 			$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text;
 			// DEBUG: 
 	        if ( Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout << " TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does DerivativeOrder = " << $c_TimeSeries_Statement::DerivativeOrder << std::endl; 
+					std::cout << " TimeSeries (ID = "<< $c_TimeSeries_Statement::UserName << " ) Does DerivativeOrder = " << $c_TimeSeries_Statement::DerivativeOrder << std::endl;
 			}
 		}
 	)?
@@ -1247,7 +1347,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	 		 		$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
 	 		 		// DEBUG: 
 		        	if ( Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< " TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod << std::endl; 
+						std::cout 	<< " TimeSeries (ID = "<< $c_TimeSeries_Statement::UserName << " ) Does AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod << std::endl;
 					}
 	 			}
 	 		)  	// end times change...
@@ -1255,7 +1355,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 			(  	// values change...
 	 			'values' ws+ 'change' ws+ 'by' ws+ 
 	 		 	d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws*
-	 		 	'[' ws*  d_TimeSeries_Does_AccuracyMethod   ws*   ']'	ws*  
+	 		 	':[' ws*  d_TimeSeries_Does_AccuracyMethod   ws*   ']'	ws*
 	 		)  	// end values change...
 	  	)
 	)?// end of reporting whenever...
@@ -1271,11 +1371,11 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 	( 
 		'Write' ws+  'results' ws+  'to' ws+  'new' ws+  'text' ws+  'file' ws+  d_TimeSeries_Does_Results_File_Name  	ws* 
 	)? {
+        
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
-			<< "   UserName = "  << $c_TimeSeries_Statement::UserName 
-			<< "   timeseries_id = "  << $c_TimeSeries_Statement::timeseries_id  
+			<< "   UserName = "  << $c_TimeSeries_Statement::UserName
 			<< std::endl; 
 		}
 	}  
@@ -1283,16 +1383,9 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 s_TimeSeries_Is_CombinationType : IDENTIFIER
 	{    // "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)
 		$c_TimeSeries_Statement::CombinationType = $IDENTIFIER.text ;
-		interface_input.call(
-			{
-				"defineProcessType", 
-				$c_TimeSeries_Statement::CombinationType
-			}
-		);
-		
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl;
 		}
 	}
 ;
@@ -1303,28 +1396,10 @@ s_TimeSeries_Is_DerivativeOrder
 d_TimeSeries_Does_Observe_Parts_Identifier_List   			// list of parts with commas...
  	@after {     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
 		{    
-			$c_TimeSeries_Statement::Parts_Identifier_List = $text ;
-			interface_input.call(
-				{
-					$c_TimeSeries_Statement::report,
-					$c_TimeSeries_Statement::Parts_Identifier_List
-				}
-			);
-			if($c_TimeSeries_Statement::DerivativeOrder == "Flux"){
-				interface_input.call(
-					{
-						$c_TimeSeries_Statement::operation,
-						"Derive",
-						"DeriveAll",
-						"DeriveAll",
-						$c_TimeSeries_Statement::deriv_order,
-						$c_TimeSeries_Statement::queue_size
-					}
-				);
-			}
+			$c_TimeSeries_Statement::Parts_Identifier_List = $text;
 			// DEBUG: 
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_Statement::Parts_Identifier_List   << std::endl; 
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_Statement::Parts_Identifier_List   << std::endl;
 			}
 		}		
  	}  
@@ -1334,19 +1409,9 @@ d_TimeSeries_Does_Record_Time_When_Crossing_Value_List
  	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
 		{ 
 			$c_TimeSeries_Statement::Crossing_Value_List = $text ;
-			interface_input.call(
-				{	
-					$c_TimeSeries_Statement::operation,
-					"LimitValue", "Fixed", 
-					$c_TimeSeries_Statement::Crossing_Value_List, 
-					$c_TimeSeries_Statement::include_limits, 
-					$c_TimeSeries_Statement::interpolator_type
-				}
-			);
-			// DEBUG: 
-
+			// DEBUG:
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Crossing_Value_List = "  << $c_TimeSeries_Statement::Crossing_Value_List   << std::endl; 
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Crossing_Value_List = "  << $c_TimeSeries_Statement::Crossing_Value_List   << std::endl;
 			}
 		}		
  	}  
@@ -1356,19 +1421,9 @@ d_TimeSeries_Does_Record_Value_When_Crossing_Times_List
  	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
 		{    
 			$c_TimeSeries_Statement::Crossing_Times_List = $text ;
-			interface_input.call(
-				{ 	
-					$c_TimeSeries_Statement::operation,
-					"LimitTime", "Fixed", 
-					$c_TimeSeries_Statement::Crossing_Times_List, 
-					$c_TimeSeries_Statement::include_limits, 
-					$c_TimeSeries_Statement::interpolator_type
-				}
-			);
-
 			// DEBUG: 
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Crossing_Times_List = "  << $c_TimeSeries_Statement::Crossing_Times_List   << std::endl; 
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Crossing_Times_List = "  << $c_TimeSeries_Statement::Crossing_Times_List   << std::endl;
 			}
 		}		
  	}  
@@ -1377,54 +1432,27 @@ d_TimeSeries_Does_Record_Value_When_Crossing_Times_List
 d_TimeSeries_Does_Start_Time : b_Number_Unsigned 
 	{   //  Record these items for observations and store in Protobuf structures
 		$c_TimeSeries_Statement::Start_Time = $b_Number_Unsigned.text ;
-		interface_input.call(
-			{
-				$c_TimeSeries_Statement::operation,
-				"LimitTime", "Start", 
-				$c_TimeSeries_Statement::Start_Time, 
-				$c_TimeSeries_Statement::include_limits, 
-				$c_TimeSeries_Statement::interpolator_type
-			}
-		);
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl;
 		}
 	}  
 ;	
 d_TimeSeries_Does_Stop_Time : b_Number_Unsigned 
 	{
 		$c_TimeSeries_Statement::Stop_Time = $b_Number_Unsigned.text ;
-		interface_input.call(
-			{	
-				$c_TimeSeries_Statement::operation,
-				"LimitTime", "Stop", 
-				$c_TimeSeries_Statement::Stop_Time, 
-				$c_TimeSeries_Statement::include_limits, 
-				$c_TimeSeries_Statement::interpolator_type
-			}
-		);
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_Lower_Limit : b_Number_Unsigned 
 	{ 
 		$c_TimeSeries_Statement::Lower_Limit = $b_Number_Unsigned.text;
-		interface_input.call(
-			{	
-				$c_TimeSeries_Statement::operation,
-				"LimitValue", "Above", 
-				$c_TimeSeries_Statement::Lower_Limit, 
-				$c_TimeSeries_Statement::include_limits, 
-				$c_TimeSeries_Statement::interpolator_type
-			}
-		);
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id 
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName
 							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
 		}
 	}  
@@ -1432,18 +1460,9 @@ d_TimeSeries_Does_Lower_Limit : b_Number_Unsigned
 d_TimeSeries_Does_Upper_Limit : b_Number_Unsigned 
 	{ 
 		$c_TimeSeries_Statement::Upper_Limit = $b_Number_Unsigned.text ;
-		interface_input.call(
-			{	
-			
-				$c_TimeSeries_Statement::operation,
-				"LimitValue", "Below", 
-				$c_TimeSeries_Statement::Upper_Limit, 
-				$c_TimeSeries_Statement::include_limits, 
-				$c_TimeSeries_Statement::interpolator_type
-			});
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl;
 		}
 	}  
 ;
@@ -1460,20 +1479,10 @@ d_TimeSeries_Does_AccuracyMethod
 		
 	('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')? 
 	{
-
 		$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
-		interface_input.call(
-			{
-				$c_TimeSeries_Statement::operation,
-				"Exclude",
-				$c_TimeSeries_Statement::AccuracyMethod,
-				$c_TimeSeries_Statement::Accuracy
-			}
-		);
-		
 		// DEBUG: 
 	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl;
 		}
 	}  
 ;
@@ -1483,32 +1492,23 @@ d_TimeSeries_Does_Accuracy : b_Number_Unsigned
 
 		// DEBUG: 
 	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_Accuracy2 : b_Number_Unsigned 
 	{   
 	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< " TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_ReportingTime_Interval : b_Number_Unsigned 
 	{   
 		$c_TimeSeries_Statement::Accuracy   = $b_Number_Unsigned.text ;
-		$c_TimeSeries_Statement::ReportingTime_Interval  = $c_TimeSeries_Statement::Accuracy  ;						// TODO: Remove the transient need to submit through 2 chanels.
-		interface_input.call(
-			{
-				$c_TimeSeries_Statement::operation,
-				"DiscretizeTime",
-				$c_TimeSeries_Statement::ReportingTime_Interval,
-				$c_TimeSeries_Statement::interpolator_type
-			}
-		);
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl;
 		}
 	}  
 ;
@@ -1517,7 +1517,7 @@ d_TimeSeries_Does_Results_File_Name : b_String
 		$c_TimeSeries_Statement::Results_File_Name = $b_String.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::timeseries_id << " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl; 
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl;
 		}
 	}
 ;

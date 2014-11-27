@@ -56,7 +56,7 @@ add_library(Internal_Rep_Lib STATIC
     ${Internal_Rep_CPP_Files})
 
 target_link_libraries(Internal_Rep_Lib
-    Evolvix_Quest_Lib
+    			Evolvix_Quest_Lib
 )
 
 add_dependencies(Internal_Rep_Lib muparser boost)

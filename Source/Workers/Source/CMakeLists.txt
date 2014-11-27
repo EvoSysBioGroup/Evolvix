@@ -100,7 +100,7 @@ add_subdirectory(	"${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/So
 project(Worker_MultiWorker)
 
 add_subdirectory(	"${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source"              
-					"${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib"
+			"${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib"
 )
 
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source"

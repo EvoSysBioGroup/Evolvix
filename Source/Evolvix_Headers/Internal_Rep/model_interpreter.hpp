@@ -24,7 +24,13 @@ namespace Evolvix {
         
         void parse(Expression& proto_message){
             std::string main_command = proto_message.fragments(0).text();
+            try {
             main_functions[main_command](proto_message);
+                
+            } catch(std::exception& e) {
+                produceErrorMsg(proto_message);
+               // exit(1);
+            }
         }
         
         Model_ptr getModel(){ return current_model;}
@@ -77,6 +83,25 @@ namespace Evolvix {
                 current_action->reversible      = reversible;
             }
             
+            void produceErrorMsg(Expression& msg){
+                std::stringstream error;
+                error << "MODEL INTERPRETER ERROR: Invalid Call" << std::endl;
+                error << "Call : \"";
+                int i = 0;
+                for(auto& frag : msg.fragments()){
+                    error << frag.text();
+                    if(i == 0){
+                        error << "(";
+                    } else if(i != msg.fragments_size()-1){
+                        error << ",";
+                    } else {
+                        error << ")";
+                    }
+                }
+                error << "\" is invalid or it does not exist" << std::endl;
+                std::cerr << error.str() << std::endl;
+            }
+            
             void defineMainFunctions(){
                 main_functions["addPart"]   = [this](Expression& msg) { addPart(msg);};
                 main_functions["setValue"]  = [this](Expression& msg) { setValue(msg);};
@@ -92,7 +117,7 @@ namespace Evolvix {
             Action_ptr current_action;
             Model_ptr current_model;
             
-            std::map<std::string, std::function<void(Expression&)>> main_functions;
+            std::unordered_map<std::string, std::function<void(Expression&)>> main_functions;
         };
     }
 }

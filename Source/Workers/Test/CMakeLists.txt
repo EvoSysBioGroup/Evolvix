@@ -45,6 +45,7 @@ endif()
 
 Set_Up_External_Project_gmock()
 Set_Up_External_Project_boost()
+Set_Up_External_Project_muparser()
 
 set(Common_Worker_Test_Libs
     BOOST_FILESYSTEM_LIB
@@ -73,6 +74,7 @@ add_dependencies(Worker_Tests
 	gmock
 	gtest
 	boost
+        muparser
 )
 
 target_link_libraries(Worker_Tests
@@ -100,18 +102,22 @@ add_custom_command(
 ##
 #  Worker_Mock
 ##
-#add_executable(Worker_Mock
-#    "${CMAKE_CURRENT_SOURCE_DIR}/worker_mock.cpp"
-#    "${EVOLVIX_HEADER_DIR}/Workers/worker_mock.hpp"
-#)
+add_executable(Worker_Mock
+    "${CMAKE_CURRENT_SOURCE_DIR}/worker_mock.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/worker_mock.hpp"
+)
 
-#add_dependencies(Worker_Mock
-#    Worker_Lib
-#)
+add_dependencies(Worker_Mock   
+	Worker_Lib
+        muparser
+)
 
-#target_link_libraries(Worker_Mock Worker_Lib)
+target_link_libraries(Worker_Mock
+	debug       "${MUPARSER_D_LIB}"
+	optimized   "${MUPARSER_LIB}"
+        Worker_Lib)
 
-#set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
+set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
 
 
 #######################
@@ -250,6 +256,3 @@ add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
 #            "${CMAKE_CURRENT_SOURCE_DIR}/Data.txt"
 #            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Data.txt"
 #)
-
-
-

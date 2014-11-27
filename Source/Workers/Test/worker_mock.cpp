@@ -45,7 +45,8 @@ namespace E = ::Evolvix;
 
 int main(int argc, char* argv[]) {
     E::Worker_Mock myWorker;
-    return myWorker.Run(argc, argv);
+    myWorker.run();
+    return 0;
 }
 
 E::Worker_Mock::Worker_Mock() {}
@@ -57,6 +58,6 @@ void E::Worker_Mock::Define_Extra_Opts(int argc, char* argv[]) {
     ("Mock_Extra_Opt,m" , "Test option.");
 }
 
-void E::Worker_Mock::Run() {
+void E::Worker_Mock::run() {
     std::cout << "Test run." << std::endl;
 }
