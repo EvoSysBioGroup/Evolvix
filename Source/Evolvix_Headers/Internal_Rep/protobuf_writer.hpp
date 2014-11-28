@@ -21,19 +21,20 @@ namespace Evolvix {
         struct InterfaceInput {
             InterfaceInput():
             current_convention(Protobuf::EEMCC_Worker_Model),
+            fail(false),
             current_list(0),
             current_memory(0),
             expression_index(0){
-                conv_map["TimeSeries"] = Protobuf::EEMCC_Worker_Query;
-                conv_map["Model"]      = Protobuf::EEMCC_Worker_Model;
-                conv_map["Simulator"]  = Protobuf::EEMCC_Worker_Simulator;
+                convention_map["TimeSeries"] = Protobuf::EEMCC_Worker_Query;
+                convention_map["Model"]      = Protobuf::EEMCC_Worker_Model;
+                convention_map["Simulator"]  = Protobuf::EEMCC_Worker_Simulator;
                 
                 list_memory.add_expressionlist();
                 list_memory.mutable_expressionlist(0)->set_calling_convention(current_convention);
             }
             
             void setConvention(std::string convention){
-                current_convention = conv_map[convention];
+                current_convention = convention_map[convention];
 
                 if(list_memory.expressionlist(current_list).expressions_size() != 0) {
                     list_memory.add_expressionlist();
@@ -48,6 +49,8 @@ namespace Evolvix {
                 
                 int fragment_index = 0;
                 for(auto parameter : expression_call){
+                    if(parameter.empty()) printError(expression_call, fragment_index);
+                    
                     expression.add_fragments();
                     expression.mutable_fragments(fragment_index)->set_text(parameter);
                     fragment_index++;
@@ -59,6 +62,7 @@ namespace Evolvix {
             }
             
             void loadtoQuestFile(Protobuf::Quest* quest_ptr){
+               // if(fail) exit(1);
                 quest_ptr->add_expressionlistmemory();
                 quest_ptr->mutable_expressionlistmemory(current_memory)->CopyFrom(list_memory);
                 list_memory.Clear();
@@ -66,10 +70,31 @@ namespace Evolvix {
             }
         
         private:
-            std::map<std::string, Convention> conv_map;
+            
+            void printError(std::initializer_list<std::string> expression_call, int fragment_index){
+                fail = true;
+                std::stringstream error;
+                error << "PACKER ERROR: EMPTY PARAMETER IN CALL : " << std::endl;
+                error << "call( ";
+                for(auto it = expression_call.begin(); it != expression_call.end(); it++){
+                    error << *it;
+                    if(it != expression_call.end()-1) {
+                        error << ", ";
+                    }
+                }
+                
+                error << ")" << std::endl;
+                error << "Parameter " << ++fragment_index << " is missing" << std::endl;
+                error << std::endl;
+                
+                std::cerr << error.str() << std::endl;
+            }
+            
+            std::unordered_map<std::string, Convention> convention_map;
             Convention current_convention;
             ListMemory list_memory;
             
+            bool fail;
             int current_list;
             int current_memory;
             int expression_index;
