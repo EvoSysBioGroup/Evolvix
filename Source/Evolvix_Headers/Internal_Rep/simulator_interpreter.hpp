@@ -19,7 +19,11 @@ namespace Evolvix {
             
             void parse(Expression& proto_message){
                 std::string main_command = proto_message.fragments(0).text();
-                main_functions[main_command](proto_message);
+                try {
+                    main_functions[main_command](proto_message);
+                } catch(std::exception e){
+                    throw std::logic_error(produceErrorMsg(proto_message));
+                }
             }
             
             Simulator_ptr getSimulator(){ return current_simulator;}
@@ -45,6 +49,25 @@ namespace Evolvix {
                 main_functions["addSimulator"]        = [this](Expression& msg){ addSimulator(msg);};
                 main_functions["setTime"]             = [this](Expression& msg){ setTime(msg);};
                 main_functions["setSimulatorOptions"] = [this](Expression& msg){ setSimulatorOptions(msg);};
+            }
+            
+            std::string produceErrorMsg(Expression& msg){
+                std::stringstream error;
+                error << "SIMULATOR INTERPRETER ERROR:" << std::endl;
+                error << "Call : \"";
+                int i = 0;
+                for(auto& frag : msg.fragments()){
+                    error << frag.text();
+                    if(i == 0){
+                        error << "(";
+                    } else if(i != msg.fragments_size()-1){
+                        error << ",";
+                    } else {
+                        error << ")";
+                    }
+                }
+                error << "\" is invalid or it does not exist" << std::endl;
+                return error.str();
             }
             
             std::map<std::string, std::function<void(Expression&)>> main_functions;

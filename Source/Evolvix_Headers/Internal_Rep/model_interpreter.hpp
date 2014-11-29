@@ -28,8 +28,7 @@ namespace Evolvix {
             main_functions[main_command](proto_message);
                 
             } catch(std::exception& e) {
-                produceErrorMsg(proto_message);
-               // exit(1);
+                throw std::logic_error(produceErrorMsg(proto_message));
             }
         }
         
@@ -83,9 +82,9 @@ namespace Evolvix {
                 current_action->reversible      = reversible;
             }
             
-            void produceErrorMsg(Expression& msg){
+            std::string produceErrorMsg(Expression& msg){
                 std::stringstream error;
-                error << "MODEL INTERPRETER ERROR: Invalid Call" << std::endl;
+                error << "MODEL INTERPRETER ERROR:" << std::endl;
                 error << "Call : \"";
                 int i = 0;
                 for(auto& frag : msg.fragments()){
@@ -99,7 +98,7 @@ namespace Evolvix {
                     }
                 }
                 error << "\" is invalid or it does not exist" << std::endl;
-                std::cerr << error.str() << std::endl;
+                return error.str();
             }
             
             void defineMainFunctions(){

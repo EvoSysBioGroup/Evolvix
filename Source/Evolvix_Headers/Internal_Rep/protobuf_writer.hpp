@@ -62,7 +62,7 @@ namespace Evolvix {
             }
             
             void loadtoQuestFile(Protobuf::Quest* quest_ptr){
-               // if(fail) exit(1);
+                if(fail) exit(1);
                 quest_ptr->add_expressionlistmemory();
                 quest_ptr->mutable_expressionlistmemory(current_memory)->CopyFrom(list_memory);
                 list_memory.Clear();

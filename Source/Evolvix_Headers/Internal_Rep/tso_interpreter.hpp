@@ -27,15 +27,23 @@ namespace Evolvix {
             
             void parse(Expression& proto_message){
                 std::string main_command = proto_message.fragments(0).text();
-                main_functions[main_command](proto_message);
+                try {
+                    main_functions[main_command](proto_message);
+                
+                } catch(std::exception& e) {
+                    throw std::logic_error(produceErrorMsg(e.what(), proto_message));
+                }
             }
-            
+        
             std::list<TimeSeriesQuery_ptr> getQueries(){ return queries;}
         private:
             void defineTimeSeries(Expression& msg){
                 auto name = msg.fragments(1).text();
                 if(name == "unnamed") name = name + "_" + std::to_string(queries.size());
                 
+                for(auto& query : queries){
+                    if(query->ts_name == name) throw(std::logic_error("TimeSeries Query \"" + name + "\" already exists "));
+                }
                 current = std::make_shared<TimeSeriesQuery>();
                 current->ts_name = name;
                 
@@ -161,6 +169,28 @@ namespace Evolvix {
                 operations["DiscretizeValue"]   = [this](Expression& msg, Operation& operation){ Discretize(msg, operation);};
                 operations["GetTime"]           = [this](Expression& msg, Operation& operation){ Get(msg, operation);};
                 operations["GetValue"]          = [this](Expression& msg, Operation& operation){ Get(msg, operation);};
+            }
+            
+            std::string produceErrorMsg(std::string detail_error, Expression& msg){
+                std::stringstream error;
+                error << "TSO INTERPRETER ERROR:" << std::endl;
+                error << "Query : " << "\"" << current->ts_name << "\" of type \"" << current->process_type << "\": " << std::endl;
+                error << detail_error << std::endl;
+                error << "At Call : \"";
+                int i = msg.fragments_size();
+                for(auto& frag : msg.fragments()){
+                    i--;
+                    error << frag.text();
+                    if(i == msg.fragments_size()-1){
+                        error << "(";
+                    } else if(i == 0){
+                        error << ")";
+                    } else {
+                        error << ",";
+                    }
+                }
+                error << "\" is invalid" << std::endl;
+                return error.str();
             }
             
             std::map<std::string, std::function<void(Expression&, Operation&)>> operations;
