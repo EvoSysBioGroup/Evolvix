@@ -1120,8 +1120,8 @@ c_TimeSeries_Statement
 		$c_TimeSeries_Statement::Stop_Time = "";
 		$c_TimeSeries_Statement::Lower_Limit ="";
 		$c_TimeSeries_Statement::Upper_Limit ="";
-		$c_TimeSeries_Statement::AccuracyMethod ="Absolute";
-		$c_TimeSeries_Statement::Accuracy  ="10";
+		$c_TimeSeries_Statement::AccuracyMethod ="FirstOrderPredictor_Rel";
+		$c_TimeSeries_Statement::Accuracy  ="5";
 		$c_TimeSeries_Statement::ReportingTime_Interval ="";
 		$c_TimeSeries_Statement::Results_File_Name ="";
 			

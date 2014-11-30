@@ -45,8 +45,10 @@ namespace Evolvix {
     struct multiWorker : public Worker {
         
         multiWorker(){
-			analyzers["DAE_IDAS"] = [this]() -> Analyzers::ModelAnalyzer_ptr { return createAnalyzer<Analyzers::DAE_IDAS_Dense>();};
-			analyzers["SSA_SDM"]  = [this]() -> Analyzers::ModelAnalyzer_ptr { return createAnalyzer<Analyzers::SSA_SDM>();};
+			analyzers["DAE_IDAS"] = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::DAE_IDAS_Dense>();
+            };
+			analyzers["SSA_SDM"]  = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::SSA_SDM>();
+            };
         }
         
         template<typename Analyzer>
@@ -59,8 +61,8 @@ namespace Evolvix {
             
             Query::EvolvixTSO tso;
             
-            std::cout << "Initializing the Worker" << std::endl << std::endl;
-            ELOG(INFO) << "Initializing the Worker";
+            std::cout << "Initializing the Worker with Simulator " << task->simulator->name << std::endl << std::endl;
+            ELOG(INFO) << "Initializing the Worker with Simulator " << task->simulator->name;
             analyzer->initialize(task);
             tso.initialize(task);
 
