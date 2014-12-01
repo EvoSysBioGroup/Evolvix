@@ -45,10 +45,8 @@ namespace Evolvix {
     struct multiWorker : public Worker {
         
         multiWorker(){
-			analyzers["DAE_IDAS"] = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::DAE_IDAS_Dense>();
-            };
-			analyzers["SSA_SDM"]  = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::SSA_SDM>();
-            };
+			analyzers["DAE_IDAS"] = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::DAE_IDAS_Dense>();};
+			analyzers["SSA_SDM"]  = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::SSA_SDM>();};
         }
         
         template<typename Analyzer>
