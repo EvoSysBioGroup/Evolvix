@@ -1,6 +1,7 @@
-extends layout
+extends layout_new
 block title
-  title Evolvix | Quest in progress
+  title Evolvix | #{run.timestamp}
 block content
-  p Quest is still running. Please be patient.
-  script setTimeout(location.reload.bind(location), 5000)
+  script.
+    var run = !{JSON.stringify(run)};
+  script(src='/js/famous/running.js')

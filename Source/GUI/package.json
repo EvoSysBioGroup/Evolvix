@@ -6,15 +6,31 @@
     "start": "lib/evolvix.js"
   },
   "dependencies": {
+    "ajax-promise": "^0.8.1",
     "body-parser": "^1.5.2",
+    "bootstrap": "^3.2.0",
+    "brace": "^0.4.0",
+    "browserify-middleware": "^4.1.0",
+    "cssify": "^0.6.0",
+    "es6ify": "^1.5.1",
     "express": "4.4.5",
+    "famous": "^0.3.0",
+    "famous-flex": "0.0.9",
+    "famous-polyfills": "^0.3.0",
+    "famousify": "^0.1.5",
     "fs-extra": "^0.10.0",
     "jade": "*",
+    "jquery": "^2.1.1",
+    "keymaster": "^1.6.2",
+    "lodash": "^2.4.1",
     "mime": "^1.2.11",
     "morgan": "^1.2.2",
     "react": "^0.11.1",
-    "tar-fs": "^0.5.0"
+    "react-bootstrap": "^0.12.0",
+    "reactify": "^0.14.0",
+    "shortid": "^2.1.2",
+    "tar-fs": "^0.5.0",
+    "uuid": "^2.0.1"
   },
-  "devDependencies": {
-  }
+  "devDependencies": {}
 }

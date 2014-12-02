@@ -131,6 +131,20 @@ router.delete('/:questId/run', function(req, res) {
   });
 });
 
+router.get('/:questId/run/:runId', function(req, res) {
+  var questId = req.params.questId;
+  var runId = req.params.runId;
+  store.getRun(questId, runId, function(err, run) {
+    if (err) {
+      console.log(err);
+      return res.send({
+        err: err.message
+      });
+    }
+    res.send(run);
+  });
+});
+
 router.get('/:questId/run/:runId/src', function(req, res) {
   var questId = req.params.questId;
   var runId = req.params.runId;
@@ -221,9 +235,7 @@ router.get('/:questId/run/:runId/plot/:plotName', function(req, res) {
         err: err.message
       });
     }
-    res.send({
-      plot: plot
-    });
+    res.send(plot);
   });
 });
 

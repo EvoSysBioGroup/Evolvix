@@ -1,7 +1,12 @@
 var express = require('express');
 var path = require('path');
-var logger = require('morgan');
 var bodyParser = require('body-parser');
+var browserify = require('browserify-middleware');
+var logger = require('morgan');
+
+var reactify = function (file) {
+  return require('reactify')(file, {es6: true});
+};
 
 var systemIcon = require('./system-icon');
 var launchBrowser = require('./launch-browser');
@@ -21,31 +26,26 @@ app.set('view engine', 'jade');
 app.use(logger('dev'));
 
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({
-  limit: '500mb',
-  extended: true
-}));
+app.use(bodyParser.urlencoded({limit: '500mb', extended: true}));
 
+
+app.use('/js', browserify(path.join(__dirname, '..', 'public', 'js'), {
+  transform: ['cssify', 'famousify']
+}));
 
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use('/quest', api);
 
-// app.get('/start', function (req, res) {
-//   res.render('start');
-// });
-
 app.get('/', function (req, res) {
   res.render('landing');
 });
 
+
 app.get('/:questId', function (req, res) {
   store.getQuest(req.params.questId, function (err, info) {
-    if (err || !info) {
-      res.render('error');
-    } else {
-      res.render('editor', {id: info.id, name: info.name});
-    }
+    if (err || !info) res.render('error');
+    else res.render('editor', {id: info.id, name: info.name});
   });
 });
 
@@ -53,17 +53,11 @@ app.get('/:questId/:runId', function (req, res) {
   var questId = req.params.questId;
   var runId = req.params.runId;
   store.getQuest(questId, function (err, questInfo) {
-    store.getRun(questId, runId, function (err, runInfo) {
-      if (err || !runInfo) return res.render('error');
-      store.isRunComplete(questId, runId, function (err, isComplete) {
-        if (err) return res.render('error');
-        if (!isComplete) return res.render('running');
-        res.render('viewer', {
-          name: [questInfo.name, runInfo.timestamp].join(' - '),
-          questId: questId,
-          runId: runId
-        });
-      });
+    store.getRun(questId, runId, function (err, run) {
+      if (err || !run) res.render('error');
+      else if (run.status === 'complete') res.render('viewer', {run: run});
+      else if (run.status === 'running') res.render('running', {run: run});
+      else res.render('run-failed', {run: run});
     });
   });
 });
