@@ -9,7 +9,7 @@ var key  = require('keymaster');
 var ace  = require('brace');
 var _    = require('lodash');
 
-var ajax = require('./../../../lib/ajax');
+var ajax = require('./../../lib/ajax');
 var get = ajax.get;
 var put = ajax.put;
 var post = ajax.post;
@@ -28,7 +28,7 @@ var Editor = React.createClass({
     document.addEventListener('keydown', function (e) {
       var platform = navigator.platform;
       var modifier = platform.match('Mac') ? e.metaKey : e.ctrlKey;
-      if (e.keyCode === 83 && superKeyDown) { // 83 === S key
+      if (e.keyCode === 83 && modifier) { // 83 === S key
         e.preventDefault();
         this.refs.textArea.save();
       }

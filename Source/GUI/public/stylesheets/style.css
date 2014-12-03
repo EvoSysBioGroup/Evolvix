@@ -88,6 +88,7 @@ body {
 .main {
   height: calc(100% - 50px);
   position: absolute;
+  padding: 0;
 }
 
 .editor.ace_editor {
@@ -115,10 +116,13 @@ body {
   height: 100%;
 }
 
-@media (max-width: 992px) {
-  .main-content {
+@media (max-width: 768px) {
+  .main {
     width: 100%;
   }
+}
+
+@media (max-width: 992px) {
   .fill {
     display: table;
   }

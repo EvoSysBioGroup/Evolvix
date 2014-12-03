@@ -1,24 +1,23 @@
-var express = require('express');
-var path = require('path');
+var launchBrowser = require('./launch-browser');
 var bodyParser = require('body-parser');
 var browserify = require('browserify-middleware');
-var logger = require('morgan');
-
-var reactify = function (file) {
-  return require('reactify')(file, {es6: true});
-};
-
 var systemIcon = require('./system-icon');
-var launchBrowser = require('./launch-browser');
+var express = require('express');
+var logger = require('morgan');
 var store = require('./quest-store');
-
-var api = require(path.join(__dirname, '..', 'routes', 'api'));
+var path = require('path');
+var api = require('./../routes/api');
+var _ = require('lodash');
 
 var app = express();
 
 var port = process.env.PORT || 3000;
-var url = ['http://localhost:', port, '/start'].join('');
+var url = _.template('http://localhost:${port}/start', {port: port});
+var publicPath = path.join(__dirname, '..', 'public');
 
+var scripts = browserify(path.join(publicPath, 'js'), {
+  transform: ['cssify', 'famousify']
+});
 
 app.set('views', path.join(__dirname, '..', 'views'));
 app.set('view engine', 'jade');
@@ -28,14 +27,14 @@ app.use(logger('dev'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({limit: '500mb', extended: true}));
 
-
-app.use('/js', browserify(path.join(__dirname, '..', 'public', 'js'), {
-  transform: ['cssify', 'famousify']
-}));
-
-app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use('/js', scripts);
+app.use(express.static(publicPath));
 
 app.use('/quest', api);
+
+app.get('/test', function (req, res) {
+  res.render('test');
+});
 
 app.get('/', function (req, res) {
   res.render('landing');

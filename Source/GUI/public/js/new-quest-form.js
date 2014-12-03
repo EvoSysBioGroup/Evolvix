@@ -1,6 +1,6 @@
 /** @jsx React.DOM */
 var React = require('react');
-var post = require('./../../../lib/ajax').post;
+var post = require('./../../lib/ajax').post;
 
 module.exports = React.createClass({
   getInitialState: function () {
