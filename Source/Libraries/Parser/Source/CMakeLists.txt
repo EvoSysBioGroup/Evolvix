@@ -87,6 +87,7 @@ add_library(Evolvix_Parser_Lib STATIC
 
 target_link_libraries(Evolvix_Parser_Lib
     Internal_Rep_Lib
+    Logger_Lib
     BOOST_FILESYSTEM_LIB
 )
 
