@@ -1,0 +1,2 @@
+
+This is what a broken quest file might look like.

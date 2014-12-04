@@ -45,6 +45,7 @@
 #include <string>
 
 #include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix_Headers/Parser/Parser_Exception.hpp"
 
 #include "Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
 #include "Parser/Evolvix_Language_Definition_ANTLRParser.hpp"

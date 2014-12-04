@@ -115,7 +115,7 @@ EPB::Quest* E::Coordinator::Parse_Quest(BFS::path quest_file_path) {
     // Parses the actual file input
     EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(quest_file_path.string().c_str());
     
-    if (Internal_Rep_ptr == NULL){
+    if (Internal_Rep_ptr == nullptr){
         std::stringstream exception_msg;
         exception_msg << "Unhandled error in parser.  NULL was returned from processing: " << quest_file_path.string();
         ELOG(CRITICAL) << exception_msg.str();
@@ -141,7 +141,13 @@ void E::Coordinator::Write_EPB_To_File(EPB::Quest* quest_ptr, BFS::path output_f
 
 void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
     
-    EPB::Quest* Internal_Rep_ptr = Parse_Quest(quest_file_path);
+    EPB::Quest* Internal_Rep_ptr;
+    try {
+        Internal_Rep_ptr = Parse_Quest(quest_file_path);
+    } catch (::Evolvix::Parser_Exception parser_excp) {
+        ELOG(CRITICAL) << parser_excp.what();
+        exit(1);
+    }
 
     ////
     //   Dump Evolvix protobuf to disk
