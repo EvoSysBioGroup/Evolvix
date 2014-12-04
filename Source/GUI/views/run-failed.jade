@@ -1,0 +1,7 @@
+extends layout_new
+block title
+  title Evolvix | #{run.timestamp}
+block content
+  script.
+    var run = !{JSON.stringify(run)};
+  script(src='/js/build/run-failed.js')

@@ -3,6 +3,7 @@ var fs = require('fs-extra');
 var os = require('os');
 var exec = require('child_process').exec;
 var mime = require('mime');
+var uuid = require('uuid').v1;
 var tar = require('tar-fs');
 var Buffer = require('buffer').Buffer;
 var StringStream = require('./string-stream');
@@ -13,16 +14,10 @@ var tmpDir = path.join(__dirname, '..', 'tmp');
 
 var WIN_E_BIN = path.join(__dirname, '..', 'bin', 'win', 'Evolvix.exe');
 var MAC_E_BIN = path.join(__dirname, '..', 'bin', 'mac', 'Evolvix');
+var LIN_E_BIN = path.join(__dirname, '..', 'bin', 'linux', 'Evolvix');
 
 var questNamePattern = /^[a-z0-9_]{1,50}$/i;
 var isValidQuestName = questNamePattern.test.bind(questNamePattern);
-
-function generateUUID() {
-  var idBase = '00000000000000000000000';
-  return idBase.split('').map(function () {
-    return base32chars[Math.floor(Math.random() * 32)];
-  }).join('');
-}
 
 function createRatchet(clicks, callback) {
   var i = 0;
@@ -47,7 +42,7 @@ function updateInfo(filePath, data, callback) {
 }
 
 function newQuest(questName, callback) {
-  var questId = generateUUID();
+  var questId = uuid();
   var dirName = [questId, questName].join('-');
   var questPath = path.join(questsDir, dirName);
   var info = {id: questId, name: questName};
@@ -204,7 +199,7 @@ function updateQuestSrc(questId, content, callback) {
 function newRun(questId, callback) {
   getQuestDirName(questId, function (err, dirName) {
     if (err) return callback(err);
-    var runId = generateUUID();
+    var runId = uuid();
     var timestamp = new Date().toISOString();
     var info = {
       id: runId,
@@ -255,14 +250,18 @@ function getRun(questId, runId, callback) {
     if (err) return callback(err);
     var run = runs.filter(function (run) {
       return run.id === runId;
+    })[0];
+    if (!run) return callback(new Error('Run not found'));
+    getRunSrc(questId, runId, function (err, src) {
+      if (err) return callback(err);
+      getPlots(questId, runId, function (err, plots) {
+        if (err) return callback(err);
+        run.source = src;
+        run.plots = plots;
+        run.questId = questId;
+        callback(null, run);
+      });
     });
-    if (run.length < 1) {
-      callback(new Error('Run not found'));
-    } else if (run.length > 1) {
-      callback(new Error(['Duplicate runs of ID:', runId].join(' ')));
-    } else {
-      callback(null, run[0]);
-    }
   });
 }
 
@@ -294,7 +293,6 @@ function deleteRuns(questId, runIds, callback) {
 function isRunComplete(questId, runId, callback) {
   getRun(questId, runId, function (err, run) {
     if (err) return callback(err);
-    console.log(run.status);
     callback(null, run.status === 'complete');
   });
 }
@@ -333,7 +331,10 @@ function getPlots(questId, runId, callback) {
   getQuestDirName(questId, function (err, dirName) {
     if (err) return callback(err);
     var plotsPath = path.join(questsDir, dirName, 'runs', runId, 'plots');
-    fs.readdir(plotsPath, callback);
+    fs.readdir(plotsPath, function (err, plots) {
+      if (err) return callback(null, []);
+      callback(null, plots);
+    });
   });
 }
 
@@ -341,20 +342,25 @@ function getPlot(questId, runId, plotName, callback) {
   getQuestDirName(questId, function (err, dirName) {
     if (err) return callback(err);
     var plotPath = path.join(questsDir, dirName, 'runs', runId, 'plots', plotName);
-    return base64EncodeImage(plotPath, callback);
+    fs.readFile(plotPath, function (err, content) {
+      callback(null, content);
+    });
   });
 }
 
 function runQuest(runPath) {
   var platform = os.platform();
-  var bin = (platform === 'darwin') ? MAC_E_BIN : WIN_E_BIN;
-  process.chdir(runPath);
+  var bin = (platform === 'darwin') ? MAC_E_BIN
+          : (platform === 'linux')  ? LIN_E_BIN
+          : WIN_E_BIN;
+  var cwd = process.cwd(); /* pushd */
+  process.chdir(runPath);  /*       */
   exec([bin, 'src'].join(' '), function (err, stdout, stderr) {
-    if (err) return err;
-    updateInfo(runPath, {
-      status: 'complete',
-      log: stdout,
-    }, function (err) {
+    console.log(err);
+    process.chdir(cwd);    /* popd  */
+    var info = {log: stdout};
+    info.status = err ? 'error' : 'complete';
+    updateInfo(runPath, info, function (err) {
       if (err) return err;
     });
   });
