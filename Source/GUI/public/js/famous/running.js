@@ -11,6 +11,7 @@ var Engine = require('famous/core/Engine');
 
 var ajax = require('ajax-promise');
 var open = require('./util/open-link');
+var _ = require('lodash');
 
 var mainContext = Engine.createContext();
 

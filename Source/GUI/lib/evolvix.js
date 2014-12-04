@@ -15,10 +15,6 @@ var port = process.env.PORT || 3000;
 var url = _.template('http://localhost:${port}/start', {port: port});
 var publicPath = path.join(__dirname, '..', 'public');
 
-var scripts = browserify(path.join(publicPath, 'js'), {
-  transform: ['cssify', 'famousify']
-});
-
 app.set('views', path.join(__dirname, '..', 'views'));
 app.set('view engine', 'jade');
 
@@ -27,7 +23,31 @@ app.use(logger('dev'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({limit: '500mb', extended: true}));
 
-app.use('/js', scripts);
+app.get('/js/editor.js', browserify(path.join(publicPath, 'js', 'editor.js'), {
+  cache: true, precompile: true,
+//  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/landing.js', browserify(path.join(publicPath, 'js', 'landing.js'), {
+  cache: true, precompile: true,
+//  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/famous/running.js', browserify(path.join(publicPath, 'js', 'famous', 'running.js'), {
+  cache: true, precompile: true,
+  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/famous/run-failed.js', browserify(path.join(publicPath, 'js', 'famous', 'run-failed.js'), {
+  cache: true, precompile: true,
+  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/famous/viewer.js', browserify(path.join(publicPath, 'js', 'famous', 'viewer.js'), {
+  cache: true, precompile: true,
+  transform: ['cssify', 'famousify']
+}));
+
 app.use(express.static(publicPath));
 
 app.use('/quest', api);
