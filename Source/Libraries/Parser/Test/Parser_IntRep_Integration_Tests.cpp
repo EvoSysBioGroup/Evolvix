@@ -91,7 +91,7 @@ protected:
         
         E::Parser myParser;
         Internal_Rep_ptr =
-            myParser.Evolvix_File_Parsing_glob(Quest_Path_Stream.str().c_str());
+            myParser.Parse_Quest_File(Quest_Path_Stream.str().c_str());
         
 
         Interface_Out.Set_Internal_Rep(Internal_Rep_ptr);

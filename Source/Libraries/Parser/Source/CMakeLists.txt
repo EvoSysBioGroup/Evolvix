@@ -62,7 +62,7 @@ file(GLOB_RECURSE Evolvix_Language_Grammar_Files "${EVOLVIX_SOURCE_GRAMMAR_DIR}/
 
 # And any non-generated source files here
 set(Evolvix_Parser_Source_Files
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_File_Parsing.cpp"
+    "${EVOLVIX_SOURCE_PARSER_DIR}/Parser.cpp"
 )
 
 # And any generated files here
