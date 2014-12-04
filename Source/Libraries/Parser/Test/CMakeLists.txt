@@ -59,6 +59,7 @@ add_dependencies(Parser_Tests gmock boost Evolvix_Parser_Lib Internal_Rep_Lib)
 target_link_libraries(Parser_Tests
         Evolvix_Parser_Lib
         Internal_Rep_Lib
+        Logger_Lib
         "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
         gmock
         gtest
