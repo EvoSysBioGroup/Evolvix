@@ -60,7 +60,8 @@ Engine.on('keydown', function (event) {
   var inputIsFocused = document.activeElement.classList.contains('annotation');
   var code = event.keyCode;
   var character = String.fromCharCode(code);
-  if (/[a-z0-9]/i.test(character)) sidebar.emit('focus');
+  if (/[a-z0-9]/i.test(character) && !event.altKey
+    && !event.ctrlKey && !event.metaKey) sidebar.emit('focus');
   else if (code === 27) sidebar.emit('blur');
   else if (!inputIsFocused) if (code === 39 || code === 40) {
     sidebar.emit('next');
