@@ -37,6 +37,7 @@ module.exports = React.createClass({
     function valueStateSetter() {
       return function (value, validity) {
         var fields = self.state.fields;
+        console.log(this);
         fields[this.key].valid = validity;
         fields[this.key].value = value;
         self.setState({fields: fields});
@@ -44,6 +45,7 @@ module.exports = React.createClass({
     }
     var fields = this.state.fields.map(function (field, index) {
       return FormField({
+        key: index,
         className: field.className,
         value: field.value,
         ref: field.ref,
