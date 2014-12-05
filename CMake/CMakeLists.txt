@@ -40,8 +40,9 @@ endif()
 # Bring in all the global project variables
 # This needs to be set relative to the initially called listsfile since the root path isn't set yet.
 # The full project root path will be handled in the following file.
+include("${CMAKE_SOURCE_DIR}/Evolvix_Version.cmake")
 include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config.cmake")
-include(Evolvix_Utilities)
+include("${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities.cmake")
 
 include(CMakeDependentOption)
 include(CMakeParseArguments)
@@ -67,9 +68,12 @@ project(Evolvix)
 
 set(APPLICATION_NAME ${PROJECT_NAME})
 
-include(${CMAKE_MODULE_PATH}/Evolvix_Global_Config_Post_Cmake_Init.cmake)
+include("${CMAKE_MODULE_PATH}/Evolvix_Global_Config_Post_Cmake_Init.cmake")
+
+include("${EVOLVIX_CMAKE_UTILITY_PATH}/Configure_Version_Header.cmake")
 
 include(CTest)
+
 include(${CMAKE_MODULE_PATH}/Evolvix_External_Dependencies.cmake)
 
 # Set up all the external projects included in the Evolvix repository

@@ -56,7 +56,7 @@ IF EXIST "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\cl.exe" (
     )
 )
 
-cmake -P ../CMake/Update_Sundials_Runtime.cmake
+cmake -P ../CMake/Utilities/Update_Sundials_Runtime.cmake
 
 popd
 

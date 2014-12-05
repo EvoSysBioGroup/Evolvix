@@ -1,5 +1,5 @@
 #
-#  @file  SetVersionInfo.cmake
+#  @file  Configure_Version_Header.cmake
 #
 #  Licensing of this file is governed by the Evolvix Contributors License Agreement
 #  as described at http://evolvix.org/intro/legal
@@ -33,7 +33,6 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-include(${CMAKE_CURRENT_LIST_DIR}/Version.cmake)
 
 # Check for git so we can get the current branch name and hash
 find_package(Git)
@@ -98,9 +97,6 @@ else()
         set(GIT_SHA1_SHORT  "GIT_NOT_FOUND" CACHE INTERNAL "")
         set(GIT_USER_NAME   "GIT_NOT_FOUND" CACHE INTERNAL "")
 endif()
-
-message("EVOLVIX_VERSION_HEADER_TEMPLATE: ${EVOLVIX_VERSION_HEADER_TEMPLATE}")
-message("EVOLVIX_VERSION_HEADER:          ${EVOLVIX_VERSION_HEADER}")
 
 configure_file(
   ${EVOLVIX_VERSION_HEADER_TEMPLATE}
