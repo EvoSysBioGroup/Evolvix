@@ -74,7 +74,7 @@ include("${EVOLVIX_CMAKE_UTILITY_PATH}/Configure_Version_Header.cmake")
 
 include(CTest)
 
-include(${CMAKE_MODULE_PATH}/Evolvix_External_Dependencies.cmake)
+include("${CMAKE_MODULE_PATH}/Evolvix_External_Dependencies.cmake")
 
 # Set up all the external projects included in the Evolvix repository
 Build_All_Evolvix_External_Dependencies()
@@ -147,3 +147,8 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
         "${EVOLVIX_TEST_EVOLVIX_DIR}")
         
 endif()
+
+include("${CMAKE_MODULE_PATH}/Evolvix_CPack_Config.cmake")
+
+
+

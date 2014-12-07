@@ -171,6 +171,8 @@ target_link_libraries(Worker_CFD
     CFD_Lib
 )
 
-
+INSTALL(
+    TARGETS Worker_SSA_SDM Worker_DAE_IDAS_Dense
+    DESTINATION Evolvix/Workers)
 
 

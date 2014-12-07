@@ -46,13 +46,11 @@ Set_Up_External_Project_muparser()
 
 set(TCMalloc_D_lib ${CMAKE_CURRENT_SOURCE_DIR}/Packages/gperftools/2.2.1/x64/Debug/libtcmalloc_minimal-debug.lib)
 if(NOT EXISTS ${TCMalloc_D_lib})
-    message("The tcmalloc debug library was not found.  You need to build it manually to use it.")
     set(TCMalloc_D_lib)
 endif()
 
 set(TCMalloc_lib ${CMAKE_CURRENT_SOURCE_DIR}/Packages/gperftools/2.2.1/x64/Release/libtcmalloc_minimal.lib)
 if(NOT EXISTS ${TCMalloc_lib})
-    message("The tcmalloc release library was not found.  You need to build it manually to use it.")
     set(TCMalloc_lib)
 endif()
 
