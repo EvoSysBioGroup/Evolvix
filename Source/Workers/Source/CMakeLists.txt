@@ -36,7 +36,7 @@
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include("${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake")
     include(Evolvix_External_Dependencies)
-    include(Evolvix_Utilities)
+    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
     
     include_directories("${EVOLVIX_SOURCE_DIR}")
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
@@ -60,7 +60,6 @@ add_library(Worker_Lib STATIC
 add_dependencies(Worker_Lib
 	boost
 	Internal_Rep_Lib
-	EVOLVIX_VERSION_HEADER
 )
 
 target_link_libraries(Worker_Lib
@@ -172,6 +171,8 @@ target_link_libraries(Worker_CFD
     CFD_Lib
 )
 
-
+INSTALL(
+    TARGETS Worker_SSA_SDM Worker_DAE_IDAS_Dense
+    DESTINATION Evolvix/Workers)
 
 
