@@ -1,0 +1,58 @@
+
+
+
+#  If you don't have python or if for some reason you just want to call CMake from the
+#  command line, here are some examples to help you get started.
+
+
+
+
+#################
+###
+#    Build folder set up.
+#
+#    Build should either be in the top level Evolvix folder or someplace outside entirely
+#
+###
+#################
+
+mkdir -p ../Build
+cd ../Build
+
+
+#################
+###
+#    Build system specific commands based loosely on typical operating system build tools
+###
+#################
+
+# ** Examples assume the current working directory is Evolvix/Build
+
+
+# OS Agnostic (let cmake decide)
+cmake -DCMAKE_BUILD_TYPE=Debug ../CMake
+
+
+# Linux
+cmake -DCMAKE_BUILD_TYPE=Debug -G"Unix Makefiles" ../CMake
+
+
+# OS X
+cmake -GXcode ../Cmake
+
+	
+# Windows
+cmake.exe -G"Visual Studio 12 Win64" ../CMake
+cmake.exe -P ../CMake/Utilities/Update_Sundials_Runtime.cmake
+
+
+
+
+#################
+###
+#    Some optional commands are listed here as examples
+###
+#################
+
+#cmake --trace ../CMake/
+#cmake -DDocsOnly=ON ../CMake/
