@@ -155,7 +155,7 @@ def removeFSObject(fsObjectPath):
 def updateSundialsRuntime():
     print ("Updating Sundials runtime.")
     os.chdir(buildRoot)
-    sundialCmake = os.path.join(prjRoot, "CMake/Update_Sundials_Runtime.cmake")
+    sundialCmake = os.path.join(prjRoot, "CMake\\Utilities\\Update_Sundials_Runtime.cmake")
     cmakeCmd = ["cmake.exe", "-P", sundialCmake]
     retCode = subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=True)
 
@@ -242,7 +242,12 @@ def launchCMake():
     # if cmake running fails then report error.
     if (0 != subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
-    
+
+    # update sundials runtime on windows
+    if (isWindows):
+        if (False == updateSundialsRuntime()):
+            return False
+		
     return True
 
 #################################################################################
@@ -278,10 +283,6 @@ def configCmakeOnWin():
 
     # generate cmake config files.
     if (False == generateCmakeConfigOnWin()):
-        return False
-
-    # update sundials runtime.
-    if (False == updateSundialsRuntime()):
         return False
 
     return True
