@@ -98,28 +98,32 @@ def printErrorMessage(msg):
 
 # Find if MS Visual Studio compiler exists on windows setup.
 def findWinCompiler():
-    if (False == isWindows):
+    if (not isWindows):
         return
 
     global evolvixGenerator
 
     found = False
 
+    winCompilers = []
+
     print ("Checking if MS Visual Studio compiler exists")
-    winCompilers = {
-         'Visual Studio 14 Win64'      :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 14.0\\VC\\bin\\cl.exe',
-         'Visual Studio 12 2013 Win64' :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 12.0\\VC\\bin\\cl.exe'
-         }
+    try:
+        winCompilers = {
+            'Visual Studio 14 Win64'      :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 14.0\\VC\\bin\\cl.exe',
+            'Visual Studio 12 2013 Win64' :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 12.0\\VC\\bin\\cl.exe'
+        }
+    except:
+        pass
 
     # finding if MSVC compiler exists.
     for key,value in winCompilers.items():
         if (os.path.isfile(value)):
             print ("Found a matching compiler: '%s'" % (key))
             evolvixGenerator = key
-            found = True
-            break
+            return True
 
-    return found
+    return False
 
 
 #################################################################################
@@ -154,6 +158,7 @@ def updateSundialsRuntime():
     cmakeCmd = ["cmake", "-P", sundialCmake]
 
     print ("Updating Sundials runtime.")
+    print ("Command: " + ' '.join(cmakeCmd))
     if (subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=True)):
         return False
 
@@ -177,6 +182,7 @@ def testProject():
         shellParams=False
     
     print ("Calling ctest to test the project.\n")
+    print ("Command: " + testCmd)
     # if cmake running fails then report error.
     if (0 != subprocess.check_call(testCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
@@ -201,15 +207,21 @@ def buildProject():
         # Tell make to build in parallel
         buildCmd[len(buildCmd):] = ["--", "-j"]
     else:
-        # Assume we're working with a multi-cfg generator if there isn't logic above to catch other generators
-        # Tell the build system what build type to use
-        buildCmd[len(buildCmd):] = ["--config", args.build_type]
+        if (isLinux or isMac):
+            # Tell make to build in parallel
+            buildCmd[len(buildCmd):] = ["--", "-j"]
+        else:
+            # Assume we're working with a multi-cfg generator if there isn't logic above to catch other generators
+            # Tell the build system what build type to use
+            buildCmd[len(buildCmd):] = ["--config", args.build_type]
     
     if (isWindows):
         shellParams=True
     else:
         shellParams=False
 
+    print ("Calling CMake to build the project.")
+    print ("Command: " + ' '.join(buildCmd) + "\n\n")
     # if cmake running fails then report error.
     if (0 != subprocess.check_call(buildCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
@@ -245,6 +257,8 @@ def launchCMake():
     else:
         shellParams=False
 
+    print ("Calling CMake to meta-build the project.")
+    print ("Command: " + ' '.join(cmakeCmd) + "\n\n")
     # if cmake running fails then report error.
     if (0 != subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
@@ -268,16 +282,19 @@ def selectGenerator():
     # The command line take precedent over all other generator configurations
     if (args.Generator):
         evolvixGenerator = args.Generator
+        print ("Using generator: " + evolvixGenerator)
         return True
     
     # See if the generator variable has something in it
     if (os.environ.get('EVOLVIX_GENERATOR_NAME')):
         evolvixGenerator = os.environ.get('EVOLVIX_GENERATOR_NAME')
+        print ("Using generator: " + evolvixGenerator)
         return True
 
     if (isWindows):
         # Auto detect compiler on Windows only if user has not specified one.
         if (findWinCompiler()):
+            print ("Using generator: " + evolvixGenerator)
             return True
 
         # Fails on Windows if VS 12 isn't found, since it's the only supported build tool on Windows (for now)
@@ -304,7 +321,7 @@ def identifyOS():
     if (isMac): osMsg = "Found OS X operating system."
 
     if (isWindows or isLinux or isMac):
-        print ("\n\n" + osMsg + "\n\n")
+        print ("\n" + osMsg + "\n")
     else:
         printErrorMessage ("Unsupported operating system detected: " + platform.system() + ". Please contact developers.")
         return False
