@@ -52,6 +52,7 @@ def parseArgs():
     parser.add_argument('-c', '--clean', help='Clean build directory prior to CMake meta-build.', action='store_true')
     parser.add_argument('-b', '--build', help='Build the project after CMake meta-build is complete.', action='store_true')
     parser.add_argument('-t', '--test',  help='Run ctest after the build is complete.', action='store_true')
+    parser.add_argument('-G', '--Generator', type=str, help='Manually select the generator for CMake to configure.')
 
     parser.add_argument('build_type', type=str, choices=['Release', 'Debug'], nargs='?', default='Debug', help='Specifies the build type for make-like generators.')
 
@@ -62,13 +63,10 @@ def parseArgs():
 #################################################################################
 
 def printConfigurationDetails():
-    global prjRoot, buildRoot, depsDir, buildDir, saveDir, cmakeDir
+    global prjRoot, buildRoot, cmakeDir
     print ("---------------------------------------------------")
     print ("prjRoot  : %s" %prjRoot)
     print ("buildRoot: %s" %buildRoot)
-    print ("depsDir  : %s" %depsDir)
-    print ("buildDir : %s" %buildDir)
-    print ("saveDir  : %s" %saveDir)
     print ("cmakeDir : %s" %cmakeDir)
     print ("---------------------------------------------------")
 
@@ -84,14 +82,14 @@ def printErrorMessage(msg):
     if (msg == ""):
         printErrorMessage("Developer Error: The printErrorMessage function was called with an empty message string.  Some message is required.")
     
-    print("\n\n\n\n")
+    print("\n\n\n")
     print("**********************************************************")
     print("**********                                      **********")
     print("********         Error Message                    ********")
     print("**********                                      **********")
-    print("**********************************************************\n\n\n")
+    print("**********************************************************\n\n")
     print(msg)
-    print("\n\n\n")
+    print("\n\n")
     print("**********************************************************")
     print("**********************************************************")
 
@@ -103,36 +101,25 @@ def findWinCompiler():
     if (False == isWindows):
         return
 
+    global evolvixGenerator
+
     found = False
 
     print ("Checking if MS Visual Studio compiler exists")
     winCompilers = {
-         'Visual Studio 12 Win64' :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 12.0\\VC\\bin\\cl.exe',
-         'Visual Studio 12'       :os.environ['ProgramW6432']+'\\Microsoft Visual Studio 12.0\\VC\\bin\\cl.exe',
+         'Visual Studio 14 Win64'      :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 14.0\\VC\\bin\\cl.exe',
+         'Visual Studio 12 2013 Win64' :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 12.0\\VC\\bin\\cl.exe'
          }
 
     # finding if MSVC compiler exists.
     for key,value in winCompilers.items():
         if (os.path.isfile(value)):
-            print ("Found a matching compiler..%s=%s" % (key,value))
-            os.environ['EVOLVIX_COMPILER_NAME'] = key
-            os.environ['EVOLVIX_COMPILER_PATH'] = value
+            print ("Found a matching compiler: '%s'" % (key))
+            evolvixGenerator = key
             found = True
             break
 
     return found
-
-
-#################################################################################
-
-# Move files from source directory to destination directory.
-def moveDir(src, dest):
-    try:
-        shutil.move(src, dest)
-        return True
-    except getopt.GetoptError as e:
-        printErrorMessage (str(e) + "\n\nError: move directory failed")
-        return False
 
 
 #################################################################################
@@ -151,13 +138,26 @@ def removeFSObject(fsObjectPath):
 
 #################################################################################
 
-# Update Sundials runtime.
+# Update Sundials runtime when building on Windows.
 def updateSundialsRuntime():
-    print ("Updating Sundials runtime.")
+    
+    # If this isn't Windows, we don't need to be doing this
+    if (not isWindows):
+        printErrorMessage("updateSundialsRuntime called on an operating system other than Windows.")
+        return False
+    
+    global buildRoot, cmakeDir
+
     os.chdir(buildRoot)
-    sundialCmake = os.path.join(prjRoot, "CMake\\Utilities\\Update_Sundials_Runtime.cmake")
-    cmakeCmd = ["cmake.exe", "-P", sundialCmake]
-    retCode = subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=True)
+
+    sundialCmake = os.path.join(cmakeDir, "Utilities\\Update_Sundials_Runtime.cmake")
+    cmakeCmd = ["cmake", "-P", sundialCmake]
+
+    print ("Updating Sundials runtime.")
+    if (subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=True)):
+        return False
+
+    return True
 
 
 #################################################################################
@@ -165,21 +165,18 @@ def updateSundialsRuntime():
 # Launch ctest to test the project build
 def testProject():
     
-    global isWindows, isLinux, isMac
     global buildRoot
     
     os.chdir(buildRoot)
     
+    testCmd = "ctest"
+    
     if (isWindows):
         shellParams=True
-        testCmd = "ctest.exe"
-    elif (isLinux or isMac):
-        shellParams=False
-        testCmd = "ctest"
     else:
-        printErrorMessage ("Error: Unsupported OS. Please contact developers.")
-        return False
+        shellParams=False
     
+    print ("Calling ctest to test the project.\n")
     # if cmake running fails then report error.
     if (0 != subprocess.check_call(testCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
@@ -197,19 +194,22 @@ def buildProject():
     
     os.chdir(buildRoot)
     
+    buildCmd = ["cmake", "--build", "."]
+    
+    # Add any generator specific commands here
+    if (evolvixGenerator == "Unix Makefiles"):
+        # Tell make to build in parallel
+        buildCmd[len(buildCmd):] = ["--", "-j"]
+    else:
+        # Assume we're working with a multi-cfg generator if there isn't logic above to catch other generators
+        # Tell the build system what build type to use
+        buildCmd[len(buildCmd):] = ["--config", args.build_type]
+    
     if (isWindows):
         shellParams=True
-        buildCmd = ["cmake.exe", "--build", ".", "--config", args.build_type]
-    elif (isLinux):
-        shellParams=False
-        buildCmd = ["cmake", "--build", ".", "--", "-j"]
-    elif (isMac):
-        shellParams=False
-        buildCmd = ["cmake", "--build", ".", "--config", args.build_type]
     else:
-        printErrorMessage ("Error: Unsupported OS. Please contact developers.")
-        return False
-    
+        shellParams=False
+
     # if cmake running fails then report error.
     if (0 != subprocess.check_call(buildCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
@@ -221,85 +221,71 @@ def buildProject():
 
 # Launch CMake to generate cmake Evolvix project config files.
 def launchCMake():
-    cmakePath = os.path.join(prjRoot, "CMake")
+
+    global buildRoot, cmakeDir
+    
     os.chdir(buildRoot)
     
+    global evolvixGenerator
+    
+    # Put the build type for good measure. Multi-cfg generators will ignore it
+    cmakeCmd = ["cmake", "-DCMAKE_BUILD_TYPE=" + args.build_type]
+    
+    # If a generator was specified, then use it. Otherwise, let CMake decide what to use
+    if (evolvixGenerator):
+        cmakeCmd.append("-G")
+        cmakeCmd.append(evolvixGenerator)
+    
+    # Tell CMake where to find the CMakeLists.txt file
+    cmakeCmd.append(cmakeDir)
+
+    # Set shell params based on OS
     if (isWindows):
         shellParams=True
-        cmakeCmd = ["cmake.exe", "-G", os.environ.get('EVOLVIX_COMPILER_NAME'), cmakePath]
-    elif (isLinux):
-        print ("Configuring Evolvix for Linux")
-        shellParams=False
-        cmakeCmd = ["cmake", "-D", "CMAKE_BUILD_TYPE=" + args.build_type, cmakePath]
-    elif (isMac):
-        print ("Configuring Evolvix for Mac OS")
-        shellParams=False
-        cmakeCmd = ["cmake", "-GXcode", cmakePath]
     else:
-        printErrorMessage ("Error: Unsupported OS. Please contact developers.")
-        return False
-    
+        shellParams=False
+
     # if cmake running fails then report error.
     if (0 != subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
 
     # update sundials runtime on windows
     if (isWindows):
-        if (False == updateSundialsRuntime()):
+        if (not updateSundialsRuntime()):
             return False
 		
     return True
 
 #################################################################################
 
-# Generate CMake config files on Windows.
-def generateCmakeConfigOnWin():
-    print ("Generating CMake files.")
-    if ((os.environ.get('EVOLVIX_COMPILER_PATH') is None) or
-       (os.environ.get('EVOLVIX_COMPILER_NAME') is None)):
-       printErrorMessage ("Fatal Error: No compiler found. Please add environment variables: EVOLVIX_COMPILER_PATH & EVOLVIX_COMPILER_NAME")
-       return False
+# Configure the generator to use for the project
+# If Windows, try finding if VS compiler exists on the system.
+def selectGenerator():
 
+    global args
+    global evolvixGenerator
+    
+    # The command line take precedent over all other generator configurations
+    if (args.Generator):
+        evolvixGenerator = args.Generator
+        return True
+    
+    # See if the generator variable has something in it
+    if (os.environ.get('EVOLVIX_GENERATOR_NAME')):
+        evolvixGenerator = os.environ.get('EVOLVIX_GENERATOR_NAME')
+        return True
 
+    if (isWindows):
+        # Auto detect compiler on Windows only if user has not specified one.
+        if (findWinCompiler()):
+            return True
 
-#################################################################################
-
-# Generate CMake config files for Linux / Mac.
-def configCmakeOnLinMac():
-    return True
-
-
-#################################################################################
-
-# Configure Evolvix for Windows.
-# Also try finding if VS compiler exists on the system.
-def configCmakeOnWin():
-
-    # Auto detect compiler only if user has not overwritten any.
-    if (os.environ.get('EVOLVIX_COMPILER_PATH') is None):
-        if (False == findWinCompiler()):
-            printErrorMessage ("Fatal Error: No matching compiler found. Kindly set environment variables [\"EVOLVIX_COMPILER_NAME\", \"EVOLVIX_COMPILER_PATH\"] to overwrite compiler path.")
-            return False
-
-    # generate cmake config files.
-    if (False == generateCmakeConfigOnWin()):
+        # Fails on Windows if VS 12 isn't found, since it's the only supported build tool on Windows (for now)
+        printErrorMessage ("Fatal Error: No compatible compiler found. Kindly specify a generator on the commandline or set environment variable 'EVOLVIX_GENERATOR_NAME'.")
         return False
 
+    # If we've reached here, no generator has been specified, so we'll roll the dice and let CMake pick the default
     return True
-
-
-#################################################################################
-
-def configCmake():
-    
-    if (isWindows):
-        return configCmakeOnWin()
-    elif (isLinux or isMac):
-        return configCmakeOnLinMac()
-    else:
-        printErrorMessage ("Fatal Error: configCmake was called on an unknown operating system.")
-
-    return False
 
 
 #################################################################################
@@ -330,14 +316,11 @@ def identifyOS():
 
 def setGlobalPaths():
     
-    global prjRoot, buildRoot, depsDir, buildDir, saveDir, cmakeDir
+    global prjRoot, buildRoot, cmakeDir
 
     prjRoot=os.path.abspath(os.path.join(os.getcwd(), os.path.pardir))
     buildRoot = os.path.join(prjRoot, "Build")
-    depsDir=os.path.join(buildRoot, "Dependencies")
-    buildDir=os.path.join(buildRoot, "Build")
-    saveDir=os.path.join(prjRoot, "save_from_deletion")
-    cmakeDir=os.path.join(depsDir, "cmake")
+    cmakeDir=os.path.join(prjRoot, "CMake")
 
 
 #################################################################################
@@ -352,10 +335,11 @@ def processArguments():
         os.makedirs(buildRoot)
     elif (args.clean):
         try:
-            removeFSObject(buildRoot)
+            cleanDir(buildRoot)
         except:
             printErrorMessage("Fatal Error: An unhandled error was encountered while trying to clean the build directory. \n\nError: " + sys.exc_info()[0])
             return False
+
 
     return True
 
@@ -375,6 +359,10 @@ def initialize():
     global args
     args = parseArgs()
 
+    # Clear out the generator
+    global evolvixGenerator
+    evolvixGenerator = None
+
     return True
 
 
@@ -382,40 +370,47 @@ def initialize():
 
 def main(argv):
     
-    global prjRoot, buildRoot, depsDir, buildDir, saveDir, cmakeDir
+    global prjRoot, buildRoot, cmakeDir
     global isWindows, isLinux, isMac
+    global evolvixGenerator
     global args
-    returnCode = True
     
     # Initial the script environment and variables
     if (not initialize()):
         printErrorMessage ("Fatal Error: Initialization of the script failed. \n\nSkipping all subsequent steps.")
+        sys.stdout.flush()
         return False
     
     # Process any of the command line arguments that are handled before configuration or meta-build
     if (not processArguments()):
         printErrorMessage ("Fatal Error: Processing of command line arguments failed. \n\nSkipping all subsequent steps.")
+        sys.stdout.flush()
+        return False
     
     # Invoke cmake builds.
-    if (not configCmake()):
-        printErrorMessage ("Fatal Error: Initial configuration of CMake failed. \n\nSkipping all subsequent steps.")
+    if (not selectGenerator()):
+        printErrorMessage ("Fatal Error: Generator detection failed. \n\nSkipping all subsequent steps.")
+        sys.stdout.flush()
         return False
 
     # Launch CMake meta-build
     if (not launchCMake()):
         printErrorMessage ("Fatal Error: CMake meta-build step failed. \n\nSkipping all subsequent steps.")
+        sys.stdout.flush()
         return False
 
     # Launch CMake generator build
     if (args.build or args.test):
         if (not buildProject()):
             printErrorMessage ("Fatal Error: Build step failed. \n\nSkipping all subsequent steps.")
+            sys.stdout.flush()
             return False
 
     # Launch ctest
     if (args.test):
         if (not testProject()):
             printErrorMessage ("Fatal Error: Testing step failed. \n\nSkipping all subsequent steps.")
+            sys.stdout.flush()
             return False
 
 if __name__ == "__main__":

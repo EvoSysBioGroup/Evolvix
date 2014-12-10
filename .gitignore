@@ -1,5 +1,5 @@
 /Build/*
-/Build_Scripts/argparse.pyc
+*.pyc
 .DS_Store
 /DesignDocs/*
 /!DesignDocs/.git
