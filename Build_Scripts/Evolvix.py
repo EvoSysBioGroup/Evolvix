@@ -105,7 +105,7 @@ def findWinCompiler():
 
     found = False
 
-    winCompilers = []
+    winCompilers = None
 
     print ("Checking if MS Visual Studio compiler exists")
     try:
@@ -116,12 +116,13 @@ def findWinCompiler():
     except:
         pass
 
-    # finding if MSVC compiler exists.
-    for key,value in winCompilers.items():
-        if (os.path.isfile(value)):
-            print ("Found a matching compiler: '%s'" % (key))
-            evolvixGenerator = key
-            return True
+    if (winCompilers):
+        # finding if MSVC compiler exists.
+        for key,value in winCompilers.items():
+            if (os.path.isfile(value)):
+                print ("Found a matching compiler: '%s'" % (key))
+                evolvixGenerator = key
+                return True
 
     return False
 
@@ -297,9 +298,6 @@ def selectGenerator():
             print ("Using generator: " + evolvixGenerator)
             return True
 
-        # Fails on Windows if VS 12 isn't found, since it's the only supported build tool on Windows (for now)
-        printErrorMessage ("Fatal Error: No compatible compiler found. Kindly specify a generator on the commandline or set environment variable 'EVOLVIX_GENERATOR_NAME'.")
-        return False
 
     # If we've reached here, no generator has been specified, so we'll roll the dice and let CMake pick the default
     return True
