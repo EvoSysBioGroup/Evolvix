@@ -48,20 +48,23 @@ Set_Up_External_Project_muparser()
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
 set(nCr_Header "${EVOLVIX_HEADER_DIR}/Tool/nCr.hpp")
 file(GLOB DAE_IDAS_Dense_Headers "${EVOLVIX_HEADER_DIR}/Model_Analyzer/DAE_IDAS_Dense/*.hpp")
+set(transformer_Header "${EVOLVIX_HEADER_DIR}/Tool/transformer.hpp")
 file(GLOB DAE_IDAS_Dense_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
 #Construct the library
 add_library(DAE_IDAS_Dense_Lib STATIC
     ${Model_Analyzer_Header} 
 	${DAE_IDAS_Dense_Headers} 
+	${transformer_Header}
     ${nCr_Header}
 	${DAE_IDAS_Dense_CPP_FILES}
 )
 	
 add_dependencies(DAE_IDAS_Dense_Lib muparser idas)
+
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 	
 target_link_libraries(DAE_IDAS_Dense_Lib
-	TSM_Lib
     Logger_Lib
 	debug       "${SUNDIALS_IDAS_D_LIB}"
     debug       "${SUNDIALS_NVECSER_D_LIB}"

@@ -1,4 +1,4 @@
-Build/*
+/Build/*
 .DS_Store
 DesignDocs/*
 !DesignDocs/.git

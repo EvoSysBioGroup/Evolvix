@@ -1,5 +1,5 @@
 /// 
-///  @file  Part.cpp
+///  @file  Evolvix.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause 
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///  
-///  Copyright (c) 6/21/13  Authors and contributors as listed in the corresponding 
+///  Copyright (c) 6/29/13  Authors and contributors as listed in the corresponding 
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -39,43 +39,14 @@
 ///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include <Evolvix_Headers/Model_Analyzer/SSA_SDM/Part.hpp>
+#ifndef Evolvix_hpp
+#define Evolvix_hpp
 
-namespace EMA = ::Evolvix::Model_Analyzer;
-namespace E   = ::Evolvix;
 
-EMA::Part::Part() {
-    throw E::Worker_Exception("Attempted to create a Part with the default constructor.");
-}
+#include "Evolvix_Headers/types.hpp"
 
-EMA::Part::Part(const E::Part_ID ID_vpar) {
-    Amount = 0;
-    Previous_Amount = 0;
-    ID = ID_vpar;
-}
+#ifdef _MSC_VER
+#include "Evolvix_Headers\Windows_OS_Specific.hpp"
+#endif
 
-EMA::Part::~Part() {}
-
-void EMA::Part::Change_Amount(const double Difference_vpar) {
-    Amount += Difference_vpar;
-}
-
-void EMA::Part::Update_Previous_Amount() {
-    Previous_Amount = Amount;
-}
-
-double EMA::Part::Get_Amount() const {
-    return Amount;
-}
-
-double* EMA::Part::Get_Amount_ptr() {
-    return &Amount;
-}
-
-double EMA::Part::Get_Previous_Amount() const {
-    return Previous_Amount;
-}
-
-Evolvix::Part_ID EMA::Part::Get_ID() const {
-    return ID;
-}
+#endif

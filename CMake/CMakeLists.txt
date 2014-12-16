@@ -119,12 +119,7 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
 
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
     #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Test" )
-    
-    #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
-    
-    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 
-        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
-    
+        
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
 

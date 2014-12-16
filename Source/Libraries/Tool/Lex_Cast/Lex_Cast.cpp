@@ -31,35 +31,6 @@
 ///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
-////////////////////////////////////////////////////////////////////////////////
-///  @todo      none
-///  @bug       none
-////////////////////////////////////////////////////////////////////////////////
-///  @brief     none
-///  @details   none
-////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Tool/Lex_Cast.hpp"
-#include <cstdint>
-#include <string>
-
-////////////////////////////////////////////////////////////////////////////////
-///  @brief   Small utility header to perform lexical casts using boost
-///  @details 
-////////////////////////////////////////////////////////////////////////////////
-    bool            to_bool(const std::string& str){ return boost::lexical_cast<bool>(str);}
-    double          to_double(const std::string& str){ return boost::lexical_cast<double>(str);}
-    long double     to_longdouble(const std::string& str){ return boost::lexical_cast<long double>(str);}
-    float           to_float(const std::string& str){ return boost::lexical_cast<float>(str);}
-    
-    Evolvix::int32           Evolvix::Tool::to_int32(const std::string& str){ return boost::lexical_cast<Evolvix::int32>(str);}
-    Evolvix::int64           Evolvix::Tool::to_int64(const std::string& str){ return boost::lexical_cast<Evolvix::int64>(str);}
-    Evolvix::uint32          Evolvix::Tool::to_uint32(const std::string& str){ return boost::lexical_cast<Evolvix::uint32>(str);}
-    Evolvix::uint64          Evolvix::Tool::to_uint64(const std::string& str){ return boost::lexical_cast<Evolvix::uint32>(str);}
-    
-    Evolvix::Part_ID         Evolvix::Tool::to_Part_ID(const std::string& str){ return boost::lexical_cast<Evolvix::Part_ID>(str);}
-    Evolvix::TimeSeries_ID   Evolvix::Tool::to_TimeSeries_ID(const std::string& str){ return boost::lexical_cast<Evolvix::TimeSeries_ID>(str);}
-    Evolvix::Action_ID       Evolvix::Tool::to_Action_ID(const std::string& str){ return boost::lexical_cast<Evolvix::Action_ID>(str);}
-    Evolvix::Simulation_ID   Evolvix::Tool::to_Simulation_ID(const std::string& str){ return boost::lexical_cast<Evolvix::Simulation_ID>(str);}
 

@@ -42,325 +42,241 @@
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
 namespace E = ::Evolvix;
-namespace EMA = ::Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Analyzers;
 
-EMA::SSA_SDM::SSA_SDM() {}
-
-EMA::SSA_SDM::~SSA_SDM() {}
-
-void EMA::SSA_SDM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    /// \todo create the RNG from outside the SSA_SDM simulator
+void EMA::SSA_SDM::initialize(Task_ptr task) {
     
     #if defined(__linux__) || defined(__APPLE__)
-        std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
-        assert(!Dev_Random.fail());
+        std::ifstream dev_random("/dev/urandom", std::ios::in|std::ios::binary);
+        assert(!dev_random.fail());
     
         //read a 32 byte block
-        int Block;
-        Dev_Random.read((char*)&Block, sizeof(int));
-        RNG.Seed(Block);
+        int block;
+        dev_random.read((char*)&block, sizeof(int));
+        rng.Seed(block);
     #elif _WIN32
         /// \todo The simulations need to be at least 1 millisecond apart,
         /// which should be the case, but we shouldn't rely on it.
-		RNG.Seed((uint32_t)GetTickCount());
+		rng.Seed((uint32_t)GetTickCount());
     #else
-        RNG.Seed(0);
+        rng.Seed(0);
         ELOG(WARNING) << "Can't detect the OS, so the random number generator"
                          "seed is defaulting to zero.";
     #endif
     
-    Time_Offset = Interface_rpar.Get_EIR__Time__Simulation_Start();
-    Time_Epochs.push_back(0);
-    Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
-    Time_Stop += Interface_rpar.Get_EIR__Time__Simulation_Stop()*1.0e-6; //Time gets increased by a bit to include in TSM
-    Initialize_Parts(Interface_rpar);
-    Initialize_Actions(Interface_rpar);
-    Initialize_Propensity_Dependencies(Interface_rpar.Get_EIR__Part_Memo_IDs());
+    auto model = task->model;
+    auto simulator = task->simulator;
+    
+    time_offset = simulator->start_time;
+    time_stop   = simulator->stop_time;
+    
+    total_propensity = 0;
+    time_epochs.push_back(0);
+    
+    initializeModel(model);
 }
 
-void EMA::SSA_SDM::Initialize_Parts(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    for(Part_ID ID = 0; ID < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++ID) {
-        Parts.push_back(Part(ID));
+void EMA::SSA_SDM::initializeModel(Model_ptr model) {
+    auto parts = model->getParts();
+    if(parts.empty()) throw Worker_Exception("Zero parts in the Evolvix internal representation");
+    
+    auto model_actions = model->getActions();
+    if(model_actions.empty()) throw Worker_Exception("Zero actions in the Evolvix internal representation.");
+
+    for(auto& model_action : model_actions) {
+        auto current_action = std::make_shared<Action>();
+        actions.push_back(current_action);
         
-        //check that the part amount exists in the internal representation
-        Parts.back().Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(ID));
-        Parts.back().Update_Previous_Amount();
-    }
-    
-    if(Parts.size() == 0) {
-        throw Worker_Exception("Zero parts in the Evolvix internal representation");
-    }
-    //assert(Parts.size() > 0)
-}
-
-void EMA::SSA_SDM::Initialize_Actions(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    for(Action_ID ID = 0; ID < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++ID) {
-        Actions.push_back(Action(ID));
-    }
-    
-    if(Actions.size() == 0) {
-        throw Worker_Exception("Zero actions in the Evolvix internal representation.");
-    }
-    //assert(Actions.size() > 0)
-    
-    std::vector<Action>::iterator Action_it = Actions.begin();
-    for(; Action_it != Actions.end(); ++Action_it) {
-        Sorted_Actions.push_back(&(*Action_it));
-    }
-    Initialize_Affected_Parts(Interface_rpar);
-    Initialize_Propensities(Interface_rpar);
-}
-
-void EMA::SSA_SDM::Initialize_Affected_Parts(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    for(std::vector<Action>::iterator Action_it = Actions.begin(); Action_it != Actions.end(); ++Action_it) {
-        std::vector<Part_ID> Affected_Parts_Internal_Rep = Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(Action_it->Get_ID());
-        std::vector<Part_ID> Current_Parts_Added;
+        auto affected_parts = model->getPartsOfAction(model_action);
         
-        std::vector<Part_ID>::const_iterator Part_ID_it = Affected_Parts_Internal_Rep.begin();
-        for(; Part_ID_it != Affected_Parts_Internal_Rep.end(); ++Part_ID_it) {
-            //Check if the Part was already added to Affected_Parts
-            if(std::find(Current_Parts_Added.begin(), Current_Parts_Added.end(), *Part_ID_it) == Current_Parts_Added.end()) {
-                Current_Parts_Added.push_back(*Part_ID_it);
-                Part* Affected_Part_ptr = &Parts[*Part_ID_it];
-                double Net_Change = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(Action_it->Get_ID(), *Part_ID_it);
-                if(Net_Change != 0) Action_it->Add_Affected_Part(std::pair<Part*, double>(Affected_Part_ptr, Net_Change));
-            }
+        for(auto& affected_part : affected_parts) {
+            auto net_change = tool::getNetChange(affected_part, model_action);
+            if(net_change != 0) current_action->addAffectedPart(affected_part, net_change);
         }
-    }
-}
 
-void EMA::SSA_SDM::Initialize_Propensities(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    //the index of the Memo_ID strings corresponds to a Part_ID
-    const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
-    Total_Propensity = 0;
+        current_action->setPropensityFunction(tool::getPropensity(model_action), affected_parts);
+        updateTotalPropensity(current_action->getPropensity(), 0);
+    }
     
-    std::vector<Action>::iterator Action_it = Actions.begin();
-    for(; Action_it != Actions.end(); ++Action_it) {
-        //create the Propensity Function and set its expression
-        std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(Action_it->Get_ID());
-        Action_it->Set_Propensity_Function(Propensity_Expression, Parts, Memo_IDs);
-        Update_Total_Propensity(Action_it->Get_Propensity(), 0);
-    }
+    for(auto& action : actions) setDependentPropensities(action);
 }
 
-void EMA::SSA_SDM::Initialize_Propensity_Dependencies(const std::vector<std::string>& Memo_IDs_rpar) {
-    std::vector<Action>::iterator Action_it = Actions.begin();
-    for(; Action_it != Actions.end(); ++Action_it) {
-        std::vector<Action*> Dependent_Propensities = Get_Dependent_Propensities(Action_it->Get_ID(), Memo_IDs_rpar);
-        Propensity_Dependencies[Action_it->Get_ID()] = Dependent_Propensities;
-    }
-}
-
-std::vector<EMA::Action*> EMA::SSA_SDM::Get_Dependent_Propensities(const Evolvix::Action_ID ID_vpar, const std::vector<std::string>& Memo_IDs_rpar) {
-    std::vector<Action*> Dependent_Propensities;
-    const std::vector<Part_ID> Parts_Affected = Actions[ID_vpar].Get_Affected_Parts();
+void EMA::SSA_SDM::setDependentPropensities(EMA::Action_ptr dependent_action) {
+    std::vector<EMA::Action_ptr> dependent_propensities;
+	auto parts_affected = dependent_action->getAffectedParts();
     
     //for each action, look to see if its propensity function uses any of the parts affected
-    std::vector<Action>::iterator Action_it = Actions.begin();
-    for(; Action_it != Actions.end(); ++Action_it) {
-        mu::Parser Propensity_Function = Action_it->Get_Propensity_Function();
-        mu::varmap_type Variables = Propensity_Function.GetUsedVar();
-        if(Check_For_Shared_Part_ID(Parts_Affected, Variables, Memo_IDs_rpar)) {
-            Dependent_Propensities.push_back(&(*Action_it));
-        }
+    for(auto& action : actions) {
+        auto propensity_function = action->getPropensityFunction();
+        auto variables = propensity_function.GetUsedVar();
+        
+        if(checkForSharedPart(parts_affected, variables)) dependent_propensities.push_back(action);
     }
-    return Dependent_Propensities;
+    dependent_action->setPropensityDependencies(dependent_propensities);
 }
 
-bool EMA::SSA_SDM::Check_For_Shared_Part_ID(const std::vector<Evolvix::Part_ID>& Parts_rpar,
-                                            const mu::varmap_type& Variables_rpar,
-                                            const std::vector<std::string>& Memo_IDs_rpar) const {
-    mu::varmap_type::const_iterator Var_it = Variables_rpar.begin();
-    for(; Var_it != Variables_rpar.end(); ++Var_it) {
-        std::string Memo_ID = Var_it->first;
-        Part_ID ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
-        std::vector<Part_ID>::const_iterator Part_ID_it = std::find(Parts_rpar.begin(), Parts_rpar.end(), ID);
-        if(Part_ID_it != Parts_rpar.end()) {
-            return true;
+bool EMA::SSA_SDM::checkForSharedPart(const std::vector<Symbol_ptr>& parts_affected,
+                                      const mu::varmap_type& variables) const {
+    for(auto& variable : variables) {
+        auto name = variable.first;
+
+        for(auto& part : parts_affected){
+            if(name == part->name) return true;
         }
     }
     return false;
 }
 
-void EMA::SSA_SDM::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
-    TSM_rpar.Model_ref = this;
+void EMA::SSA_SDM::start(Evolvix::Query::EvolvixTSO& tso) {
+   tso.report(getTime());
     
-    if(Total_Propensity == 0) {
-        Set_Current_Time(Time_Stop);
-        TSM_rpar.Report_Requested_Amounts(Get_Current_Time());
+    if(total_propensity == 0) {
+        setCurrentTime(time_stop);
+        tso.report( getTime());
         ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;
     }
-    
     while(true) {
-        Step_Forward_In_Time();
-        if(Get_Current_Time() > Time_Stop) {
-            Set_Current_Time(Time_Stop);
-            TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
+        stepForwardInTime();
+        if(getTime() > time_stop) {
+            setCurrentTime(time_stop);
+            tso.report(getTime());
             break;
         }
         
-        Action_ID Next_Action = Get_Next_Action();
-        Actions[Next_Action].Execute();
-        Update_Propensities(Next_Action);
-        TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
-        Actions[Next_Action].Update_Previous_Time_Step_Part_Amounts();
+        auto action = getNextAction();
+        action->execute();
         
-        if(Total_Propensity == 0) {
-            Set_Current_Time(Time_Stop);
-            TSM_rpar.Report_Requested_Amounts(Get_Current_Time() );
+        updatePropensities(action);
+        tso.reportWithHint(getTime(), action->getAffectedParts());
+        
+        if(total_propensity == 0) {
+            setCurrentTime(time_stop);
+            tso.report(getTime());
             break;
         }
     }
 }
 
-void EMA::SSA_SDM::Set_Current_Time(const double Time_vpar) {
-    Time_Offset = Time_vpar;
-    Time_Epochs.clear();
-    Time_Epochs.push_back(0);
+void EMA::SSA_SDM::setCurrentTime(const double time) {
+    time_offset = time;
+    time_epochs.clear();
+    time_epochs.push_back(0);
 }
 
-double EMA::SSA_SDM::Get_Current_Time() const {
-    double Current_Time = 0;
-    std::vector<double>::const_iterator Time_it = Time_Epochs.begin();
-    for(; Time_it != Time_Epochs.end(); ++Time_it) Current_Time += *Time_it;
-    Current_Time += Time_Offset;
+double EMA::SSA_SDM::getTime() const {
+    double current_time = 0;
+
+    for(auto& time_epoch : time_epochs) current_time += time_epoch;
     
-    if(Current_Time > std::numeric_limits<double>::max()) {
+    current_time += time_offset;
+    
+    if(current_time > std::numeric_limits<double>::max()) {
         throw ::Evolvix::Worker_Exception("Simulation time larger than a double");
     }
-    return Current_Time;
+    return current_time;
 }
 
-void EMA::SSA_SDM::Step_Forward_In_Time() {
-    boost::random::exponential_distribution<> Exp_Dist;
-    Exp_Dist.param(Total_Propensity);
-    Advance_Time(Exp_Dist(RNG));
+void EMA::SSA_SDM::stepForwardInTime() {
+    boost::random::exponential_distribution<> exp_dist;
+    exp_dist.param(total_propensity);
+    advanceTime(exp_dist(rng));
 }
 
-void EMA::SSA_SDM::Advance_Time(const double Increment_vpar) {
+void EMA::SSA_SDM::advanceTime(const double increment) {
     //assumes that size of RNG's result type is 32 bits
     const double POW_2_21 = pow(2,21);
-    assert(sizeof(RNG.max() == 4));
+    assert(sizeof(rng.max() == 4));
     
     //if we need do not need to reset the offset
-    if(Time_Offset < POW_2_21 * Increment_vpar) {
-        Time_Offset += Increment_vpar;
+    if(time_offset < POW_2_21 * increment) {
+        time_offset += increment;
     } else { //need to reset the offset
-        assert(!Time_Epochs.empty());
+        assert(!time_epochs.empty());
         
         //if the last epoch is not too big
-        if(Time_Epochs.back() < POW_2_21 * Time_Offset) {
-            Time_Epochs.back() += Time_Offset;
-            Time_Offset = Increment_vpar;
+        if(time_epochs.back() < POW_2_21 * time_offset) {
+            time_epochs.back() += time_offset;
+            time_offset = increment;
         } else { //the last epoch is too big
-            Time_Epochs.push_back(Time_Offset);
-            Time_Offset = Increment_vpar;
+            time_epochs.push_back(time_offset);
+            time_offset = increment;
         }
     }
 }
 
-Evolvix::Action_ID EMA::SSA_SDM::Get_Next_Action() {
-    boost::random::uniform_real_distribution<> U01_Dist;
-    double Random_Num = Total_Propensity * U01_Dist(RNG);
-    double Partial_Sum = 0;
+EMA::Action_ptr EMA::SSA_SDM::getNextAction() {
+    boost::random::uniform_real_distribution<> U01_dist;
+    double random_num = total_propensity * U01_dist(rng);
+    double partial_sum = 0;
     
     //When we exit the loop, Action_it tells us the next Action
-    std::vector<Action*>::iterator Action_it = Sorted_Actions.begin();
-    for(; Action_it != Sorted_Actions.end(); ++Action_it) {
-        Partial_Sum += (*Action_it)->Get_Propensity();
-        if(Partial_Sum > Random_Num) break;
+    auto action_it = actions.begin();
+
+    for(; action_it != actions.end(); ++action_it) {
+        partial_sum += (*action_it)->getPropensity();
+        if(partial_sum > random_num) break;
     }
-    Action_ID Next_Action = (*Action_it)->Get_ID();
-    Move_Action_Forward(Action_it);
-    return Next_Action;
+    auto next_action = *action_it;
+    moveActionForward(action_it);
+    return next_action;
 }
 
-void EMA::SSA_SDM::Move_Action_Forward(const std::vector<Action*>::iterator Action_it_vpar) {
-    if(*Action_it_vpar != Sorted_Actions.front()) {
-        std::swap(*Action_it_vpar, *(Action_it_vpar - 1));
+void EMA::SSA_SDM::moveActionForward(const std::vector<EMA::Action_ptr>::iterator action_it) {
+    if(*action_it != actions.front()) {
+        std::swap(*action_it, *(action_it - 1));
     }
 }
 
-void EMA::SSA_SDM::Update_Propensities(const Evolvix::Action_ID ID_vpar) {
-    bool Propensity_Went_To_Zero = false;
+void EMA::SSA_SDM::updatePropensities(EMA::Action_ptr action) {
+    bool propensity_went_to_zero = false;
     
-    std::vector<Action*>::const_iterator Action_it = Propensity_Dependencies[ID_vpar].begin();
-    for(; Action_it != Propensity_Dependencies[ID_vpar].end(); ++Action_it) {
-        Action* Action_ptr = *Action_it;
-        double Old_Propensity = Action_ptr->Get_Propensity();
-        Action_ptr->Update_Propensity();
-        double New_Propensity = Action_ptr->Get_Propensity();
+    for(auto& dependent_action : action->getPropensityDependencies()) {
+        double old_propensity;
+        double new_propensity;
+        dependent_action->updatePropensity(old_propensity, new_propensity);
 
-        Update_Total_Propensity(New_Propensity, Old_Propensity);
+        updateTotalPropensity(new_propensity, old_propensity);
         
         //check if the an action's propensity dropped to zero
-        if(New_Propensity == 0 && Old_Propensity > 0) {
-            Propensity_Went_To_Zero = true;
-        }
+        propensity_went_to_zero = (new_propensity == 0 && old_propensity > 0);
     }
     
     //make sure there's at least one nonzero propensity
-    if(Propensity_Went_To_Zero) {
-        std::vector<Action>::const_iterator it =
-            std::find_if(Actions.begin(),
-                         Actions.end(),
-                         boost::bind(&Action::Get_Propensity, _1) > 0);
-        
-        if(it == Actions.end()) Total_Propensity = 0;
+    if(propensity_went_to_zero) {
+        auto it = std::find_if(actions.begin(), actions.end(), boost::bind(&Action::getPropensity, _1) > 0);
+        if(it == actions.end()) total_propensity = 0;
     }
 }
 
-void EMA::SSA_SDM::Update_Total_Propensity(const double& add_vpar, const double& sub_vpar) {
+void EMA::SSA_SDM::updateTotalPropensity(const double& add, const double& sub) {
     //this function assumes that AbsErrUpperBound is accurate, but it may not
     //matter, because it seems to drastically overestimates the actual error
     //nevertheless, it would be good to double-check that with some analysis
     static double AbsErrUpperBound = 0;
     
     //evaluates to 2^-32 for a 32 bit random number generator
-    const static double MaxRelErr = pow(2, -1 * (double)sizeof(RNG.max()) * CHAR_BIT);
+    const static double MaxRelErr = pow(2, -1 * (double)sizeof(rng.max()) * CHAR_BIT);
     
     //see "Errors in Summation" in
     //"What Every Computer Scientist Should Know About Floating-Point Arithmetic"
     //there are three terms, so the error is 3*epsilon
     //note that std lib's epsilon is twice the epsilon the article refers to
     //see "Variant definitions" in the Wikipedia page on machine epsilon
-    AbsErrUpperBound += (Total_Propensity + add_vpar - sub_vpar) * 1.5 * std::numeric_limits<double>::epsilon();
+    AbsErrUpperBound += (total_propensity + add - sub) * 1.5 * std::numeric_limits<double>::epsilon();
     
     //might have smaller floating errors if the propensities are subtracted
     //and added to the Total_Propensity instead of adding the net change
     //I don't know how to force the compiler to actually do it
-    Total_Propensity += add_vpar;
-    Total_Propensity -= sub_vpar;
+    total_propensity += add;
+    total_propensity -= sub;
     
-    if(AbsErrUpperBound > MaxRelErr * Total_Propensity) {
+    if(AbsErrUpperBound > MaxRelErr * total_propensity) {
         //recalculate total_propensity
-        Total_Propensity = 0;
-        std::vector<Action>::const_iterator Action_it = Actions.begin();
-        for(; Action_it != Actions.end(); ++Action_it) {
-            Total_Propensity += Action_it->Get_Propensity();
-        }
-        
-        AbsErrUpperBound = Actions.size() * std::numeric_limits<double>::epsilon();
+        total_propensity = 0;
+        for(auto& action : actions) total_propensity += action->getPropensity();
+        AbsErrUpperBound = actions.size() * std::numeric_limits<double>::epsilon();
     }
 }
 
-void EMA::SSA_SDM::Set_Random_Number_Generator(E::Random_Number_Generator& RNG_rpar) {
-    RNG = RNG_rpar;
-}
-
-double EMA::SSA_SDM::Get_Part_Amount(const Evolvix::Part_ID ID_vpar) const {
-    return Parts[ID_vpar].Get_Amount();
-}
-
-double EMA::SSA_SDM::Get_Part_Amount_PreviousTimeStep(const Evolvix::Part_ID ID_vpar) const {
-    return Parts[ID_vpar].Get_Previous_Amount();
-}
-
-double EMA::SSA_SDM::Get_Interpolated_Amount(const Evolvix::Part_ID ID_vpar, const double Time_vpar) const {
-    return Parts[ID_vpar].Get_Previous_Amount();
-}
-
-double EMA::SSA_SDM::Get_Interpolated_Time(const Evolvix::Part_ID ID_vpar, const double Amount_vpar) const {
-    return Get_Current_Time();
-}
+void EMA::SSA_SDM::setRandomNumberGenerator(E::Random_Number_Generator& rng){this->rng = rng;}

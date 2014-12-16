@@ -75,9 +75,6 @@
 
 namespace Evolvix
 {
-    
-    
-    
     ////////////////////////////////////////////////
     //
     // Evolvix Category Types

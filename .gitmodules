@@ -1,3 +1,6 @@
+[submodule "Packages/Timeseries_Observer/0.1.0/Source"]
+	path = Packages/Timeseries_Observer/0.1.0/Source
+	url = gitolite@esbg-git-1.discovery.wisc.edu:RMODEL_IFL_TimeSeriesObserver
 [submodule "Documentation"]
 	path = Documentation
 	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-Documentation

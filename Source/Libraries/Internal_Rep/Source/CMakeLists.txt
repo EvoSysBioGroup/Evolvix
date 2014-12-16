@@ -59,5 +59,5 @@ target_link_libraries(Internal_Rep_Lib
     Evolvix_Quest_Lib
 )
 
-add_dependencies(Internal_Rep_Lib boost)
+add_dependencies(Internal_Rep_Lib muparser boost)
 

@@ -44,10 +44,12 @@
 #ifndef WORKER_H
 #define	WORKER_H
 
-#include <Evolvix_Headers/Internal_Rep.hpp>
-#include <Evolvix_Headers/Logger.hpp>
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 #include <Evolvix_Headers/Workers/Model_Change.hpp>
+
+#include "Evolvix_Headers/Version.hpp"
+#include <Evolvix_Headers/Logger.hpp>
+#include <Evolvix_Headers/Internal_rep.hpp>
 
 #include <fstream>
 #include <sstream>
@@ -57,24 +59,21 @@
 #include <map>
 #include <boost/program_options.hpp>
 #include <boost/filesystem.hpp>
-#include <boost/lexical_cast.hpp>
 
 namespace Evolvix {
 class Worker {
 public:
     Worker();
     
-    virtual ~Worker();
-
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Initializes and runs the Worker.
     ///  @details   Loads the quest and command line options, then calls Worker::Run().
     ///
-    virtual int Initialize_And_Run(int argc, char* argv[]);
+    virtual int execute(int argc, char* argv[]);
     
 protected:
     ///  @brief     Stores the command line options with their values.
-    ::boost::program_options::variables_map Var_Map;
+    ::boost::program_options::variables_map variables_map;
     
     ///  @brief     Describes the non-positional command line options.
     ::boost::program_options::options_description Opts_Desc;
@@ -83,8 +82,7 @@ protected:
     ::boost::program_options::positional_options_description Pos_Opts_Desc;
     
     ///  @brief     Internal representation containing the Quest info.
-    ::Evolvix::Internal_Rep::Interface_Output Int_Rep;
-    
+    ::Evolvix::Internal_Rep::InternalRepresentation  internal_representation;
 private:
     typedef std::vector<Model_Change> Changes_vec_t;
     
@@ -101,12 +99,6 @@ private:
     void Define_Basic_Opts(int argc, char* argv[]);
     
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Sets the extra command line options.
-    ///  @throws    std::exception if the command line options are invalid.
-    ///
-    virtual void Define_Extra_Opts(int argc, char* argv[]);
-    
-    ////////////////////////////////////////////////////////////////////////////////
     ///  @return    True if the --help option was used. False otherwise.
     ///
     virtual bool Help_Opt_Used() const;
@@ -117,13 +109,13 @@ private:
     ///             is set to Default_Quest.Evolvix.epb.
     ///  @throws    Worker_Exception if the Quest is not successfuly loaded.
     ///
-    virtual void Load_Quest();
+    void loadQuest();
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @return    std::string containing the Quest_Path
     ///  @throws    Worker_Exception if the Quest_Path is invalid.
     ///
-    std::string Get_Quest_Path();
+    std::string getQuestPath();
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Applies changes to the model, which are specified via the
@@ -144,7 +136,17 @@ private:
     ///  @details   Implemented by subclasses of the Worker class.
     ///  @throws    Worker_Exception
     ///
-    virtual void Run();
+    virtual void run();
+    
+
+    Internal_Rep::Protobuf::Quest* parseProtoBuffFile(std::string quest_path){
+        auto internal_representation = new Internal_Rep::Protobuf::Quest;
+        std::ifstream quest_stream(quest_path.c_str(), std::ios::in | std::ios::binary);
+        if(!internal_representation->ParseFromIstream(&quest_stream)) {
+            throw Worker_Exception("Failed to parse Quest file in the Worker.");
+        }
+        return internal_representation;
+    }
 };
 }
 
@@ -154,132 +156,6 @@ private:
 ///  @return    0 if successful, 1 if not successful
 ///
 int main(int argc, char* argv[]);
-/*!!!!!!!!!!!!
- 
-Subclasses' main functions should look like
- 
-int main(int argc, char* argv[]) {
-<<<<<<< HEAD
-    namespace BFS = boost::filesystem;
-    namespace E = Evolvix;
-    namespace EIR = Evolvix::Internal_Rep;
-
-    /// @todo Provide a way for ELOG to "tee" messages to screen
-    std::cout << "Evolvix Worker Version 0.1 is starting" << std::endl <<std::endl;
-    
-    ELOG(INFO) << "Starting the Worker.";
-    
-    //should only be passed the path to the internal rep file
-    assert(argc < 3);
-    
-    std::string Quest_Path;
-    argc == 2 ? Quest_Path = argv[1] : Quest_Path = "Default_Quest.Evolvix.epb";
-    
-    if(! BFS::exists(Quest_Path)) {
-        ELOG(ERROR) << "Could not find Quest file at " << Quest_Path;
-        return 1;
-    }
-    
-    /// \todo Change this code once the Internal_Rep class exists
-    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
-    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
-    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-        ELOG(ERROR) << "Failed to parse Quest file in the Worker.";
-        return 1;
-    }
-    
-    ELOG(INFO) << "Using Quest file found at " << Quest_Path;
-    
-    
-    // Write a debug EIR to file before transforming.
-    // Give it the same name as the epb file with some addon
-    std::string Quest_Path_AsParsed = Quest_Path + ".AsParsed.txt";
-    std::ofstream Quest_Stream_AsParsed (Quest_Path_AsParsed.c_str(), std::ios::out | std::ios::trunc);
-    Quest_Stream_AsParsed << Internal_Rep_ptr->DebugString() ;
-    if(!  Quest_Stream_AsParsed  ) {
-        ELOG(ERROR) << "Failed to write Quest_Stream_AsParsed in Worker.";
-        return 1;
-    }
-    Quest_Stream_AsParsed.close();
-    
-    
-
-    EIR::Interface_Transformer Quest_Transform ( Internal_Rep_ptr ) ;
-    EIR::Interface_Output IntRep(Internal_Rep_ptr);
-    try {
-    Quest_Transform.Expand_Representation();
-        
-    } catch(const E::Worker_Exception& Ex_rpar) {
-        ELOG(ERROR) << Ex_rpar.what();
-    }
-   
-    // std::cout << Internal_Rep_ptr->DebugString() ;
-    
-    // Write a debug EIR to file after transforming.
-    // Give it the same name as the epb file with some addon
-    std::string Quest_Path_AsExpanded = Quest_Path + ".AsExpanded.txt";
-    std::ofstream Quest_Stream_AsExpanded (Quest_Path_AsExpanded.c_str(), std::ios::out | std::ios::trunc);
-    Quest_Stream_AsExpanded << Internal_Rep_ptr->DebugString() ;
-    if(!  Quest_Stream_AsExpanded ) {
-        ELOG(ERROR) << "Failed to write Quest_Stream_AsExpanded in Worker.";
-        return 1;
-    }
-    Quest_Stream_AsExpanded.close();
-    
-    // DEBUG Protofile to screen:
-    //
-    // Please do not use this any more if it can be avoided.
-    // instead: please use the equivalent output in the results/Quest folder
-    // std::cout << Internal_Rep_ptr->DebugString();
-    
-    IntRep.Set_EIR__Simulation__Simulation_ID(0);
-
-    E::Worker Worker;
-    
-    try {
-        Worker.Start(IntRep);
-    } catch(const E::Worker_Exception& Ex_rpar) {
-        ELOG(ERROR) << Ex_rpar.what();
-
-        // Write a debug EIR to file after transforming.
-        // Give it the same name as the epb file with some addon
-        std::string Quest_Path_AfterSimulation_error = Quest_Path + ".AfterSimulation_error.txt";
-        std::ofstream Quest_Stream_AfterSimulation_error (Quest_Path_AfterSimulation_error.c_str(), std::ios::out | std::ios::trunc);
-        Quest_Stream_AfterSimulation_error << Internal_Rep_ptr->DebugString() ;
-        
-        if(!  Quest_Stream_AfterSimulation_error ) {
-            ELOG(ERROR) << "Failed to write Quest_Stream_AfterSimulation_error in Worker.";
-            return 1;
-        }
-        
-        Quest_Stream_AfterSimulation_error.close();
-            return 1;
-    }
-    
-    
-    // Write a debug EIR to file after transforming.
-    // Give it the same name as the epb file with some addon
-    std::string Quest_Path_AfterSimulation = Quest_Path + ".AfterSimulation.txt";
-    std::ofstream Quest_Stream_AfterSimulation (Quest_Path_AfterSimulation.c_str(), std::ios::out | std::ios::trunc);
-    Quest_Stream_AfterSimulation << Internal_Rep_ptr->DebugString() ;
-    if(!  Quest_Stream_AfterSimulation ) {
-        ELOG(ERROR) << "Failed to write Quest_Stream_AfterSimulation in Worker.";
-        return 1;
-    }
-    
-    Quest_Stream_AfterSimulation.close();
-    
-    
-    
-
-    
-=======
-   WORKER_TYPE myWorker(argc, argv);
-   myWorker.Initialize_And_Run();
->>>>>>> ESHARED-38
-}
- 
-!!!!!!!!!!!!!!*/
 
 
 #endif	/* WORKER_H */

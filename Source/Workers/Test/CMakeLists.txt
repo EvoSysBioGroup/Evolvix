@@ -45,6 +45,7 @@ endif()
 
 Set_Up_External_Project_gmock()
 Set_Up_External_Project_boost()
+Set_Up_External_Project_muparser()
 
 set(Common_Worker_Test_Libs
     BOOST_FILESYSTEM_LIB
@@ -55,6 +56,29 @@ set(Common_Worker_Test_Libs
     gtest
     ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
+
+
+#######################
+##
+#  Worker_Mock
+##
+add_executable(Worker_Mock
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
+)
+
+add_dependencies(Worker_Mock
+    Worker_Lib
+    muparser
+)
+
+target_link_libraries(Worker_Mock
+    Worker_Lib
+    debug     "${MUPARSER_D_LIB}"
+    optimized "${MUPARSER_LIB}"
+)
+
+set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
 
 
 #######################
@@ -98,24 +122,6 @@ add_custom_command(
 
 #######################
 ##
-#  Worker_Mock
-##
-add_executable(Worker_Mock
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
-)
-
-add_dependencies(Worker_Mock
-    Worker_Lib
-)
-
-target_link_libraries(Worker_Mock Worker_Lib)
-
-set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
-
-
-#######################
-##
 #  SSA_SDM
 ##
 
@@ -134,6 +140,8 @@ add_dependencies(Worker_SSA_SDM_Tests
 	boost
 )
 
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
+
 target_link_libraries(Worker_SSA_SDM_Tests
 	${Common_Worker_Test_Libs}
 	SSA_SDM_Lib
@@ -148,30 +156,32 @@ add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
 ##
 #  SSA_NRM
 ##
+#
+#project(Worker_SSA_NRM_Tests) 
+#
+#add_executable(Worker_SSA_NRM_Tests
+#	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM_Tests.cpp"
+#)
+#
+#include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
+#
+#add_dependencies(Worker_SSA_NRM_Tests
+#	Worker_Lib
+#	Worker_Tests
+#	SSA_NRM_Lib
+#	gmock
+#	gtest
+#	boost
+#)
 
-project(Worker_SSA_NRM_Tests) 
+#target_link_libraries(Worker_SSA_NRM_Tests
+#	${Common_Worker_Test_Libs}
+#	SSA_NRM_Lib
+#)
 
-add_executable(Worker_SSA_NRM_Tests
-	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM_Tests.cpp"
-)
-
-add_dependencies(Worker_SSA_NRM_Tests
-	Worker_Lib
-	Worker_Tests
-	SSA_NRM_Lib
-	gmock
-	gtest
-	boost
-)
-
-target_link_libraries(Worker_SSA_NRM_Tests
-	${Common_Worker_Test_Libs}
-	SSA_NRM_Lib
-)
-
-add_test(Worker_SSA_SDM_Tests Worker_SSA_NRM_Tests
-    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
-)
+#add_test(Worker_SSA_SDM_Tests Worker_SSA_NRM_Tests
+#    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
+#)
 
 
 #######################
@@ -179,25 +189,27 @@ add_test(Worker_SSA_SDM_Tests Worker_SSA_NRM_Tests
 #  CFD
 ##
 
-project(Worker_CFD_Tests) 
+#project(Worker_CFD_Tests) 
 
-add_executable(Worker_CFD_Tests
-	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
-)
+#add_executable(Worker_CFD_Tests
+#	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
+#)
 
-add_dependencies(Worker_CFD_Tests
-	Worker_Lib
-	Worker_CFD
-	CFD_Lib
-	gmock
-	gtest
-	boost
-)
+#include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 
-target_link_libraries(Worker_CFD_Tests
-	${Common_Worker_Test_Libs}
-	CFD_Lib
-)
+#add_dependencies(Worker_CFD_Tests
+#	Worker_Lib
+#	Worker_CFD
+#	CFD_Lib
+#	gmock
+#	gtest
+#	boost
+#)
+
+#target_link_libraries(Worker_CFD_Tests
+#	${Common_Worker_Test_Libs}
+#	CFD_Lib
+#)
 
 ## TODO This doesn't build on windows and is terribly annoying.  If you want this test to run, make sure it builds in Windows before re-enabling.
 
@@ -247,31 +259,3 @@ target_link_libraries(Worker_CFD_Tests
 
 
 
-#######################
-##
-#  DAE_IDAS
-##
-
-project(Worker_DAE_IDAS_Tests)
-
-add_executable(Worker_DAE_IDAS_Tests
-	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense_Tests.cpp"
-)
-
-add_dependencies(Worker_DAE_IDAS_Tests
-	Worker_Lib
-	DAE_IDAS_Dense_Lib
-	Worker_Tests
-	gmock
-	gtest
-	boost
-)
-
-target_link_libraries(Worker_DAE_IDAS_Tests
-	${Common_Worker_Test_Libs}
-    DAE_IDAS_Dense_Lib
-)
-
-add_test(Worker_DAE_IDAS_Tests Worker_DAE_IDAS_Tests
-    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
-)

@@ -1,35 +1,35 @@
-/// 
+///
 ///  @file  Part.hpp
-///  
-///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
-/// 
-///  The license chosen for this file is the BSD-3-Clause 
+///
+///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
-///  
-///  Copyright (c) 6/21/13  Authors and contributors as listed in the corresponding 
+///
+///  Copyright (c) 6/21/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
-///  Redistribution and use in source and binary forms, with or without modification, 
+///  Redistribution and use in source and binary forms, with or without modification,
 ///  are permitted provided that the following conditions are met:
-///   - Redistributions of source code must retain the above copyright notice, 
+///   - Redistributions of source code must retain the above copyright notice,
 ///     this list of conditions and the following disclaimer.
-///   - Redistributions in binary form must reproduce the above copyright notice, 
-///     this list of conditions and the following disclaimer in the documentation 
+///   - Redistributions in binary form must reproduce the above copyright notice,
+///     this list of conditions and the following disclaimer in the documentation
 ///     and/or other materials provided with the distribution.
-///   - Neither the names of authors nor the names of their organizations nor 
-///     the names of other contributors to the project may be used to endorse or promote 
+///   - Neither the names of authors nor the names of their organizations nor
+///     the names of other contributors to the project may be used to endorse or promote
 ///     products derived from this software without specific prior written permission.
-///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
-///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
-///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
-///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
-///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
-///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
-///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
-///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 ///  @todo      none
@@ -46,67 +46,67 @@
 #include <Evolvix_Headers/Evolvix.hpp>
 
 namespace Evolvix {
-    namespace Model_Analyzer {
+    namespace Analyzers {
         namespace NRM {
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief   Stores information about a Part.
-    ////////////////////////////////////////////////////////////////////////////////
-    class Part {
-    public:
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Default constructor
-        ///
-        Part();
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Nondefault constructor
-        ///  @param     Part_ID parameter is used to set the Part's ID
-        ///
-        Part(const Evolvix::Part_ID);
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Destructor
-        ///
-        ~Part();
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Changes the amount of the Part.
-        ///  @param     How much to change the Part's amount by
-        ///
-        void Change_Amount(const double);
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Assigns Amount to Previous_Amount.
-        ///
-        void Update_Previous_Amount();
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @return    The amount of the Part.
-        ///
-        double Get_Amount() const;
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Used to initialize the muParser propensity functions in the actions.
-        ///  @return    double* which points to the Part's amount
-        ///
-        double* Get_Amount_ptr();
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @return    Previous_Amount
-        ///
-        double Get_Previous_Amount() const;
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @return    Part_ID of the part.
-        ///
-        Evolvix::Part_ID ID() const;
-        
-    private:
-
-        double Amount; ///< The current amount of the Part
-        double Previous_Amount; ///< Amount of the Part at the previous time step.
-        Evolvix::Part_ID id; ///< The Part's unique ID
-    };
-}}}
+            ////////////////////////////////////////////////////////////////////////////////
+            ///  @brief   Stores information about a Part.
+            ////////////////////////////////////////////////////////////////////////////////
+            class Part {
+            public:
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @brief     Default constructor
+                ///
+                Part();
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @brief     Nondefault constructor
+                ///  @param     Part_ID parameter is used to set the Part's ID
+                ///
+                Part(const Evolvix::Part_ID);
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @brief     Destructor
+                ///
+                ~Part();
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @brief     Changes the amount of the Part.
+                ///  @param     How much to change the Part's amount by
+                ///
+                void Change_Amount(const double);
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @brief     Assigns Amount to Previous_Amount.
+                ///
+                void Update_Previous_Amount();
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @return    The amount of the Part.
+                ///
+                double Get_Amount() const;
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @details   Used to initialize the muParser propensity functions in the actions.
+                ///  @return    double* which points to the Part's amount
+                ///
+                double* Get_Amount_ptr();
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @return    Previous_Amount
+                ///
+                double Get_Previous_Amount() const;
+                
+                ////////////////////////////////////////////////////////////////////////////////
+                ///  @return    Part_ID of the part.
+                ///
+                Evolvix::Part_ID ID() const;
+                
+            private:
+                
+                double Amount; ///< The current amount of the Part
+                double Previous_Amount; ///< Amount of the Part at the previous time step.
+                Evolvix::Part_ID id; ///< The Part's unique ID
+            };
+        }}}
 
 #endif

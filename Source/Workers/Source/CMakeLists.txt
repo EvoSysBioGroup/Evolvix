@@ -78,54 +78,35 @@ target_link_libraries(Worker_Lib
 if(UNIX AND NOT APPLE) #if Linux
    target_link_libraries(Worker_Lib rt) #already checked that rt exists
 endif()
-        
-#######################
-##
-#  TSM
-##
-add_subdirectory(	"${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Source"
-					"${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/lib"
-)
 
 #######################
+##    
+#  TSO 
+## 
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
+    
+#######################
 ##
-#  DAE_IDAS
+#  MultiWorker
 ##
-project(Worker_DAE_IDAS_Dense)
+project(Worker_MultiWorker)
 
 add_subdirectory(	"${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Source"              
 					"${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/lib"
 )
 
-add_executable(Worker_DAE_IDAS_Dense 
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_DAE_IDAS_Dense.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_DAE_IDAS_Dense.cpp"
-)
-
-target_link_libraries(Worker_DAE_IDAS_Dense
-	Worker_Lib
-	DAE_IDAS_Dense_Lib
-)
-
-#######################
-##
-#  SSA_SDM
-##
-
-project(Worker_SSA_SDM)
-
 add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source"
                  "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/lib"
 )
 
-add_executable(Worker_SSA_SDM
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_SSA_SDM.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM.cpp"
+add_executable(Worker_MultiWorker 
+    "${EVOLVIX_HEADER_DIR}/Workers/worker_multiworker.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/worker_multiworker.cpp"
 )
-
-target_link_libraries(Worker_SSA_SDM
-    Worker_Lib
-    SSA_SDM_Lib
+target_link_libraries(Worker_MultiWorker
+	Worker_Lib
+	SSA_SDM_Lib
+	DAE_IDAS_Dense_Lib
 )
 
 #######################
@@ -133,46 +114,46 @@ target_link_libraries(Worker_SSA_SDM
 #  SSA_NRM
 ##
 
-project(Worker_SSA_NRM)
+#project(Worker_SSA_NRM)
 
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_NRM/Source"
-                 "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM/lib"
-)
+#add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_NRM/Source"
+#                 "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM/lib"
+#)
 
-add_executable(Worker_SSA_NRM
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_SSA_NRM.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM.cpp"
-)
+#add_executable(Worker_SSA_NRM
+#    "${EVOLVIX_HEADER_DIR}/Workers/worker_ssa_nrm.hpp"
+#    "${CMAKE_CURRENT_SOURCE_DIR}/worker_ssa_nrm.cpp"
+#)
 
-target_link_libraries(Worker_SSA_NRM
-    Worker_Lib
-    SSA_NRM_Lib
-)
+#target_link_libraries(Worker_SSA_NRM
+#    Worker_Lib
+#    SSA_NRM_Lib
+#)
 
 #######################
 ##
 #  CFD
 ##
 
-project(Worker_CFD)
+#project(Worker_CFD)
 
-add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Source"
-                 "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/lib"
-)
+#add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Source"
+#                 "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/lib"
+#)
 
-add_executable(Worker_CFD
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_CFD.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD.cpp"
-)
+#add_executable(Worker_CFD
+#    "${EVOLVIX_HEADER_DIR}/Workers/worker_cfd.hpp"
+#    "${CMAKE_CURRENT_SOURCE_DIR}/worker_cfd.cpp"
+#)
 
-target_link_libraries(Worker_CFD
-    Worker_Lib
-    TSM_Lib
-    CFD_Lib
-)
+#target_link_libraries(Worker_CFD
+#    Worker_Lib
+#    TSM_Lib
+#    CFD_Lib
+#)
 
 INSTALL(
-    TARGETS Worker_SSA_SDM Worker_DAE_IDAS_Dense
+    TARGETS Worker_MultiWorker
     DESTINATION Evolvix/Workers)
 
 
