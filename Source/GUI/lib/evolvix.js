@@ -44,7 +44,7 @@ app.get('/js/famous/run-failed.js', browserify(path.join(publicPath, 'js', 'famo
 }));
 
 app.get('/js/famous/viewer.js', browserify(path.join(publicPath, 'js', 'famous', 'viewer.js'), {
-  cache: true, precompile: true,
+//  cache: true, precompile: true,
   transform: ['cssify', 'famousify']
 }));
 

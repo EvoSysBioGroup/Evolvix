@@ -10,9 +10,7 @@
     "body-parser": "^1.5.2",
     "bootstrap": "^3.2.0",
     "brace": "^0.4.0",
-    "browserify-middleware": "^4.1.0",
     "cssify": "^0.6.0",
-    "es6ify": "^1.5.1",
     "express": "4.4.5",
     "famous": "^0.3.0",
     "famous-flex": "0.0.9",
@@ -27,10 +25,24 @@
     "morgan": "^1.2.2",
     "react": "^0.11.1",
     "react-bootstrap": "^0.12.0",
-    "reactify": "^0.14.0",
     "shortid": "^2.1.2",
     "tar-fs": "^0.5.0",
     "uuid": "^2.0.1"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "browserify": "^7.0.0",
+    "chai": "^1.10.0",
+    "dev-null": "^0.1.1",
+    "glob": "^4.3.1",
+    "gulp": "^3.8.10",
+    "gulp-browserify": "^0.5.0",
+    "gulp-mocha": "^2.0.0",
+    "gulp-mocha-phantomjs": "^0.5.1",
+    "jsdom": "^1.4.1",
+    "mocha": "^2.0.1",
+    "mocha-jsdom": "^0.2.0",
+    "mochify": "^2.1.0",
+    "phantomjs": "^1.9.12",
+    "should": "^4.3.0"
+  }
 }

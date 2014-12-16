@@ -16,7 +16,7 @@ var mainContext = Engine.createContext();
 
 var navbar = new NavbarSurface({size: [undefined, 50]});
 
-var brand = new NavItemSurface({value: 'Evolvix', width: 100, isBrand: true});
+var brand = new NavItemSurface({value: 'Evolvix', width: 120, isBrand: true});
 var help = new NavItemSurface({value: 'Help'});
 var quest = new NavItemSurface({value: 'Quest', width: 70});
 var plots = new NavItemSurface({value: 'Plots', width: 70});

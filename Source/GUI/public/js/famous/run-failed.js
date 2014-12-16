@@ -14,8 +14,8 @@ var open = require('./util/open-link');
 
 var mainContext = Engine.createContext();
 
-var brand = new NavItemSurface({value: 'Evolvix', width: 100, isBrand: true});
-var help = new NavItemSurface({value: 'Help', width: 50});
+var brand = new NavItemSurface({value: 'Evolvix', width: 120, isBrand: true});
+var help = new NavItemSurface({value: 'Help'});
 
 brand.on('click', open('/'));
 help.on('click', open('/docs'));
