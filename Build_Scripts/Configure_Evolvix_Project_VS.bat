@@ -36,8 +36,24 @@ REM #///////////////////////////////////////////////////////////////////////////
 IF NOT EXIST ..\Build mkdir ..\Build
 
 pushd ..\Build
-cmake -G"Visual Studio 12 Win64" ../CMake
-cmake -P ../CMake/Update_Sundials_Runtime.cmake
+
+IF DEFINED ProgramFiles(x86) (
+    IF EXIST "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\cl.exe" (
+        set generator="Visual Studio 12 Win64") ELSE (
+    IF EXIST "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\cl.exe" (
+        set generator="Visual Studio 14 Win64"
+    ) ELSE (
+        echo No supported Visual Studio install found.
+        EXIT /B
+    ))
+) ELSE (
+    echo Evolvix is currently not supported on 32-bit systems.
+    EXIT /B
+)
+
+cmake -G%generator% ../CMake
+
+cmake -P ../CMake/Utilities/Update_Sundials_Runtime.cmake
 
 popd
 

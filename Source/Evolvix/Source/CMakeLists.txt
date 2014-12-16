@@ -36,7 +36,7 @@
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include(${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake)
     include(Evolvix_External_Dependencies)
-    include(Evolvix_Utilities)
+    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
     
     include_directories(${EVOLVIX_SOURCE_DIR})
     include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
@@ -58,10 +58,10 @@ include_directories (${EVOLVIX_BUILD_PARSER_DIR})
 # define set of sources
 file (GLOB Evolvix_Sources
     "${EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR}/*.cpp"
-    "${EVOLVIX_HEADER_DIR}/commandlineUI.hpp"
+    "${EVOLVIX_HEADER_DIR}/CommandLineUI.hpp"
     "${EVOLVIX_HEADER_DIR}/CommandLineUI/*.hpp"
-    "${EVOLVIX_HEADER_DIR}/system_initializer.hpp"
-    "${EVOLVIX_HEADER_DIR}/System_Initializer/*.hpp"
+    "${EVOLVIX_HEADER_DIR}/SystemInitializer.hpp"
+    "${EVOLVIX_HEADER_DIR}/SystemInitializer/*.hpp"
     ${EVOLVIX_VERSION_FILE}
 )
 
@@ -145,9 +145,8 @@ add_executable(Evolvix
     ${Evolvix_Coordinator_Source_Scripts}
     ${Evolvix_Evolvix_Build_Scripts}
 )
-#add_dependencies(Evolvix Coordinator boost Worker_SSA_SDM Worker_SSA_NRM Worker_MultiWorker EVOLVIX_VERSION_HEADER)
 
-add_dependencies(Evolvix Coordinator boost EVOLVIX_VERSION_HEADER)
+add_dependencies(Evolvix Coordinator boost)
 
 # Link the Evolvix binary to its various libraries (that link to other libraries...). 
 target_link_libraries (Evolvix
@@ -158,7 +157,23 @@ target_link_libraries (Evolvix
         BOOST_PROGRAM_OPTIONS_LIB
 )
 
+INSTALL(
+    TARGETS Evolvix
+    RUNTIME DESTINATION Evolvix
+)
 
+INSTALL(
+    FILES   ${Evolvix_Source_Demo_Quest}
+            ${Evolvix_Coordinator_Plotting_R_Script_Config}
+    DESTINATION Evolvix
+)
 
+INSTALL(
+    FILES   ${Evolvix_Coordinator_Run_and_Plot}.sh
+            ${Evolvix_Coordinator_Run_and_Plot}.bat
+            ${Evolvix_Coordinator_Plotting_R_Script}
+    DESTINATION
+            Evolvix/Scripts
+)
 
 

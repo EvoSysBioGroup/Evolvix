@@ -1,0 +1,4 @@
+#!/bin/sh
+DIR=$(dirname "$0")
+cd "$DIR"
+bin/mac/node/bin/node lib/evolvix.js > Evolvix_Server_Log_MostRecent.txt

@@ -36,7 +36,7 @@
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include(${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake)
     include(Evolvix_External_Dependencies)
-    include(Evolvix_Utilities)
+    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
     
     include_directories(${EVOLVIX_SOURCE_DIR})
     include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
@@ -59,7 +59,7 @@ file(GLOB Evolvix_Coordinator_Sources
     "${EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR}/*.cpp"
 )
 file(GLOB Evolvix_Coordinator_Headers
-    "${EVOLVIX_HEADER_DIR}/coordinator.hpp"
+    "${EVOLVIX_HEADER_DIR}/Coordinator.hpp"
     "${EVOLVIX_HEADER_DIR}/Coordinator/*.hpp"
 )
 

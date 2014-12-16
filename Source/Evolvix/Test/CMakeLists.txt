@@ -37,7 +37,7 @@
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include("${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake")
     include(Evolvix_External_Dependencies)
-    include(Evolvix_Utilities)
+    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
     
     include_directories("${EVOLVIX_SOURCE_DIR}")
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
@@ -65,7 +65,7 @@ set(Libs_Needed_For_Tests
 project(Evolvix_Tests)
 
 add_executable(Evolvix_Tests
-    "${CMAKE_CURRENT_SOURCE_DIR}/evolvix_tests.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Evolvix_Tests.cpp"
 )
 
 add_dependencies(Evolvix_Tests

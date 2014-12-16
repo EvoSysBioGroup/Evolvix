@@ -42,6 +42,11 @@ include(ExternalProject)
 # during build time, which can be more involved, depending on the project.  Look at the other
 # existing dependencies for reference.
 
+
+# Suppress the use location target property message for now.
+CMAKE_POLICY(SET CMP0026 OLD)
+
+
 #########
 #########
 #
@@ -57,6 +62,12 @@ set(EVOLVIX_HEADER_ANTLR_DIR            ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/ANTLR)
 set(ANTLR_JAR_FILE                      ${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar)
 set(Evolvix_Build_ANTLR_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ANTLR.cmake.in)
 set(Evolvix_Build_ANTLR_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_ANTLR.cmake)
+
+# llvm
+set(EVOLVIX_SOURCE_LLVM_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/llvm/llvm-3.4)
+set(EVOLVIX_BUILD_LLVM_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/llvm)
+set(Evolvix_Build_LLVM_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_LLVM.cmake.in)
+set(Evolvix_Build_LLVM_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_LLVM.cmake)
 
 # boost
 set(EVOLVIX_BOOST_MAJOR_VERSION "1")
@@ -78,12 +89,19 @@ set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/muparser
 set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_muParser.cmake.in)
 set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
 
+# ncurses
+set(EVOLVIX_SOURCE_NCURSES_DIR          ${EVOLVIX_SOURCE_PACKAGES_DIR}/ncurses/ncurses-5.9)
+set(EVOLVIX_BUILD_NCURSES_SCRIPT        ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
+set(EVOLVIX_BUILD_NCURSES_DIR           ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/ncurses)
+set(Evolvix_Build_ncurses_In_Script     ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ncurses.cmake.in)
+set(Evolvix_Build_ncurses_Out_Script    ${Evolvix_Build_Scripts_Path}/Build_ncurses.cmake)
+
 # ZeroMQ
-set(EVOLVIX_SOURCE_ZEROMQ_DIR         ${EVOLVIX_SOURCE_PACKAGES_DIR}/zeromq/4.0.4)
-set(EVOLVIX_SOURCE_ZEROMQ_MSVC_DIR    ${EVOLVIX_SOURCE_ZEROMQ_DIR}/builds/msvc)
-set(EVOLVIX_BUILD_ZEROMQ_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zeromq)
-set(Evolvix_Build_zeromq_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_zeromq.cmake.in)
-set(Evolvix_Build_zeromq_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_zeromq.cmake)
+set(EVOLVIX_SOURCE_ZEROMQ_DIR           ${EVOLVIX_SOURCE_PACKAGES_DIR}/zeromq/4.0.4)
+set(EVOLVIX_SOURCE_ZEROMQ_MSVC_DIR      ${EVOLVIX_SOURCE_ZEROMQ_DIR}/builds/msvc)
+set(EVOLVIX_BUILD_ZEROMQ_DIR            ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zeromq)
+set(Evolvix_Build_zeromq_In_Script      ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_zeromq.cmake.in)
+set(Evolvix_Build_zeromq_Out_Script     ${Evolvix_Build_Scripts_Path}/Build_zeromq.cmake)
 
 # Protocol Buffers
 set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
@@ -113,15 +131,35 @@ set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
 # Timeseries_Observer
 set(TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR ${EVOLVIX_SOURCE_PACKAGES_DIR}/Timeseries_Observer/0.1.0/Source/include   CACHE INTERNAL "")
 
+# HDF5
+set(EVOLVIX_SOURCE_HDF5_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/hdf5/hdf5-1.8.12)
+set(EVOLVIX_BUILD_HDF5_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/hdf5)
+set(Evolvix_Build_HDF5_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_hdf5.cmake.in)
+set(Evolvix_Build_HDF5_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_hdf5.cmake)
+
+# Szip
+set(EVOLVIX_SOURCE_SZIP_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/szip/szip_2_1)
+set(EVOLVIX_BUILD_SZIP_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/szip)
+
+# zlib
+set(EVOLVIX_SOURCE_ZLIB_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/zlib/zlib_1_2_8)
+set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
+
+
 
 function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_ANTLR()
+#    Set_Up_External_Project_LLVM()
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_zeromq()
     Set_Up_External_Project_IDAS()
+#    Set_Up_External_Project_HDF5()
+#    Set_Up_External_Project_szip()
+#    Set_Up_External_Project_zlib()
+#    Set_Up_External_Project_ncurses()
 endfunction()
 
 
@@ -141,6 +179,80 @@ function(Set_Up_External_Project_ANTLR)
     add_custom_target(ANTLR
         COMMAND ${CMAKE_COMMAND} -P "${Evolvix_Build_ANTLR_Out_Script}"
     )
+
+endfunction()
+
+
+
+# Build llvm using CMake
+function(Set_Up_External_Project_LLVM)
+
+    if(TARGET LLVM)
+ 		return()
+	endif()
+	
+    configure_file(
+        ${Evolvix_Build_LLVM_In_Script}
+        ${Evolvix_Build_LLVM_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(LLVM ALL
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR} -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}"
+    )
+    
+    # A bit of a hack, but we want LLVM to be built at cmake meta-build time
+    execute_process(
+        COMMAND ${CMAKE_COMMAND} -DLLVM_BUILD_ONLY_TARGETS:STRING=llvm-config -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}" 
+    )
+    
+	set(LLVM_CONFIG_TOOL "${EVOLVIX_BUILD_LLVM_DIR}/${CMAKE_BUILD_TYPE}/bin/llvm-config")
+	if(NOT EXISTS ${LLVM_CONFIG_TOOL})
+	    message(FATAL_ERROR "LLVM does not appear to have built correctly.  Unable to find the config tool in CMake/Evolvix_External_Dependencies.cmake. Exiting.")
+	endif()
+
+	
+    # Use the LLVM configuration binary to get lib names
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --libs
+        OUTPUT_VARIABLE configured_llvm_libs
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+    string(REGEX REPLACE "-l" "" configured_llvm_libs ${configured_llvm_libs})
+    string(REGEX REPLACE " " ";" configured_llvm_libs ${configured_llvm_libs})
+    
+    set(EVOLVIX_LLVM_D_LINK_LIBRARIES)
+    set(EVOLVIX_LLVM_LINK_LIBRARIES)
+    set(EVOLVIX_LLVM_LIBRARIES)
+    foreach(llvm_lib ${configured_llvm_libs})
+        set(llvm_lib_name ${CMAKE_STATIC_LIBRARY_PREFIX}${llvm_lib}${CMAKE_STATIC_LIBRARY_SUFFIX})
+        list(APPEND EVOLVIX_LLVM_LIBRARIES                      ${llvm_lib_name})
+        list(APPEND EVOLVIX_LLVM_D_LINK_LIBRARIES   debug       "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${llvm_lib_name}")
+        list(APPEND EVOLVIX_LLVM_LINK_LIBRARIES     optimized   "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${llvm_lib_name}")
+    endforeach()
+    
+    # Use the LLVM configuration binary to get LLVM configuration details
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --cxxflags
+        OUTPUT_VARIABLE EVOLVIX_LLVM_COMPILE_FLAGS
+    )
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --ldflags
+        OUTPUT_VARIABLE EVOLVIX_LLVM_LINKER_FLAGS
+    )
+    execute_process(
+        COMMAND "${LLVM_CONFIG_TOOL}" --cppflags
+        OUTPUT_VARIABLE EVOLVIX_LLVM_PREPROCESSOR_FLAGS
+    )
+
+    set(EVOLVIX_LLVM_COMPILE_FLAGS      "${EVOLVIX_LLVM_COMPILE_FLAGS}"         CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_LINKER_FLAGS       "${EVOLVIX_LLVM_LINKER_FLAGS}"          CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_PREPROCESSOR_FLAGS "${EVOLVIX_LLVM_PREPROCESSOR_FLAGS}"    CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_LIBRARIES          "${EVOLVIX_LLVM_LIBRARIES}"             CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_LINK_LIBRARIES     "${EVOLVIX_LLVM_LINK_LIBRARIES}"        CACHE INTERNAL "")
+    set(EVOLVIX_LLVM_D_LINK_LIBRARIES   "${EVOLVIX_LLVM_D_LINK_LIBRARIES}"      CACHE INTERNAL "")
+    
+    Set_Up_External_Project_ncurses()
 
 endfunction()
 
@@ -410,6 +522,144 @@ function(Set_Up_External_Project_IDAS)
 
 endfunction()
 
+
+
+# Build HDF5 using a script.  HDF5 has a really nice CMake setup, and it seems easier to configure it externally to Evolvix.
+# HDF5 also doesn't seem to play nice with Xcode, so building it using make seems to be more straightforward.
+function(Set_Up_External_Project_HDF5)
+    if(TARGET hdf5)
+ 		return()
+	endif()
+	
+    if(NOT TARGET szip)
+        Set_Up_External_Project_szip()
+    endif()
+
+    if(NOT TARGET zlib)
+        Set_Up_External_Project_zlib()
+    endif()
+
+    set(HDF5_Lib_Prefix ${CMAKE_STATIC_LIBRARY_PREFIX}hdf5)
+
+	set(HDF5_LIB_NAME           ${HDF5_Lib_Prefix}${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_CPP_LIB_NAME       ${HDF5_Lib_Prefix}_cpp${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_HL_LIB_NAME        ${HDF5_Lib_Prefix}_hl${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_HL_CPP_LIB_NAME    ${HDF5_Lib_Prefix}_hl_cpp${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(HDF5_TOOLS_LIB_NAME     ${HDF5_Lib_Prefix}_tools${CMAKE_STATIC_LIBRARY_SUFFIX})
+	
+	set(HDF5_LIB_NAMES ${HDF5_LIB_NAME} ${HDF5_CPP_LIB_NAME} ${HDF5_HL_LIB_NAME} ${HDF5_HL_CPP_LIB_NAME} ${HDF5_TOOLS_LIB_NAME})
+
+	set(HDF5_D_LIB              ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_LIB_NAME}            CACHE INTERNAL "")
+	set(HDF5_LIB                ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_LIB_NAME}              CACHE INTERNAL "")
+
+	set(HDF5_CPP_D_LIB          ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_CPP_LIB_NAME}        CACHE INTERNAL "")
+	set(HDF5_CPP_LIB            ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_CPP_LIB_NAME}          CACHE INTERNAL "")
+
+	set(HDF5_HL_D_LIB           ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_LIB_NAME}         CACHE INTERNAL "")
+	set(HDF5_HL_LIB             ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_LIB_NAME}           CACHE INTERNAL "")
+
+	set(HDF5_HL_CPP_D_LIB       ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_CPP_LIB_NAME}     CACHE INTERNAL "")
+	set(HDF5_HL_CPP_LIB         ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_CPP_LIB_NAME}       CACHE INTERNAL "")
+
+	set(HDF5_TOOLS_D_LIB        ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_TOOLS_LIB_NAME}      CACHE INTERNAL "")
+	set(HDF5_TOOLS_LIB          ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_TOOLS_LIB_NAME}        CACHE INTERNAL "")
+
+    get_property(SZIP_D_LIB     TARGET szip PROPERTY LOCATION_DEBUG)
+    get_property(SZIP_LIB       TARGET szip PROPERTY LOCATION_RELEASE)
+    
+    get_property(ZLIB_D_LIB     TARGET zlib PROPERTY LOCATION_DEBUG)
+    get_property(ZLIB_LIB       TARGET zlib PROPERTY LOCATION_RELEASE)
+
+    configure_file(
+        ${Evolvix_Build_HDF5_In_Script}
+        ${Evolvix_Build_HDF5_Out_Script}
+        @ONLY
+    )
+     
+    add_custom_target(hdf5
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_HDF5_Out_Script}"
+    )
+    
+    add_dependencies(hdf5 szip zlib)
+    
+endfunction()
+
+
+# Build szip using CMake
+function(Set_Up_External_Project_szip)
+    if(TARGET szip)
+ 		return()
+	endif()
+    
+    set(SZIP_EXTERNALLY_CONFIGURED 1)
+    
+    add_subdirectory("${EVOLVIX_SOURCE_SZIP_DIR}" "${EVOLVIX_BUILD_SZIP_DIR}")
+
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+        )
+    endif()
+
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip/szlib.h")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/szlib.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/szip_adpt.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/ricehdf.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/rice.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
+        )
+    endif()
+    
+endfunction()
+
+
+# Build zlib using CMake
+function(Set_Up_External_Project_zlib)
+
+    if(TARGET zlib)
+ 		return()
+	endif()
+        
+    set(ZLIB_EXTERNALLY_CONFIGURED 1)
+
+    add_subdirectory("${EVOLVIX_SOURCE_ZLIB_DIR}" "${EVOLVIX_BUILD_ZLIB_DIR}")
+
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib"
+        )
+    endif()
+    
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib/zlib.h")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_ZLIB_DIR}/zlib.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib"
+        )
+    endif()
+
+endfunction()
+
+
+# Built using a script
+function(Set_Up_External_Project_ncurses)
+    if(TARGET ncurses)
+        return()
+    endif()  
+   
+    set(NCURSES_LIB_NAME  ${CMAKE_STATIC_LIBRARY_PREFIX}ncursesw${CMAKE_STATIC_LIBRARY_SUFFIX})
+
+    set(NCURSES_D_LIB      ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${NCURSES_LIB_NAME}  CACHE INTERNAL "")
+    set(NCURSES_LIB        ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${NCURSES_LIB_NAME}    CACHE INTERNAL "")
+
+    configure_file(
+        ${Evolvix_Build_ncurses_In_Script}
+        ${Evolvix_Build_ncurses_Out_Script}
+        @ONLY
+    )
+    
+    add_custom_target(ncurses
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_ncurses_Out_Script}"
+    )
+endfunction()
 
 
 

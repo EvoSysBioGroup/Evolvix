@@ -36,7 +36,7 @@
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include("${CMAKE_SOURCE_DIR}/../../../../CMake/Evolvix_Global_Config.cmake")
     include(Evolvix_External_Dependencies)
-    include(Evolvix_Utilities)
+    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
     
     include_directories("${EVOLVIX_SOURCE_DIR}")
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
@@ -44,7 +44,6 @@ endif()
 
 Set_Up_External_Project_boost()
 Set_Up_External_Project_ANTLR()
-Set_Up_External_Project_muparser()
 
 # Set the project name
 project(Evolvix_Parser_Lib)
@@ -54,15 +53,17 @@ include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
 include_directories("${EVOLVIX_HEADER_PARSER_DIR}")
 
 # Put any headers here
-set(Evolvix_Parser_Header_Files "${EVOLVIX_HEADER_DIR}/parser.hpp")
-
-# And any non-generated source files here
-set(Evolvix_Parser_Source_Files "${EVOLVIX_SOURCE_PARSER_DIR}/parser.cpp")
+set(Evolvix_Parser_Header_Files
+    "${EVOLVIX_HEADER_DIR}/Parser.hpp"
+)
 
 # Grab all the grammar files
 file(GLOB_RECURSE Evolvix_Language_Grammar_Files "${EVOLVIX_SOURCE_GRAMMAR_DIR}/*.g")
 
-
+# And any non-generated source files here
+set(Evolvix_Parser_Source_Files
+    "${EVOLVIX_SOURCE_PARSER_DIR}/Parser.cpp"
+)
 
 # And any generated files here
 file(GLOB_RECURSE Evolvix_Generated_Parser_Headers      "${EVOLVIX_HEADER_PARSER_DIR}/*.hpp")
@@ -86,10 +87,9 @@ add_library(Evolvix_Parser_Lib STATIC
 
 target_link_libraries(Evolvix_Parser_Lib
     Internal_Rep_Lib
+    Logger_Lib
     BOOST_FILESYSTEM_LIB
-    debug   ${MUPARSER_D_LIB}
-    optimized ${MUPARSER_LIB}
 )
 
-add_dependencies(Evolvix_Parser_Lib ANTLR boost muparser)
+add_dependencies(Evolvix_Parser_Lib ANTLR boost)
 

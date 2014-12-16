@@ -65,6 +65,7 @@ set(EVOLVIX_ROOT_DIR            ${EVOLVIX_ROOT_DIR}                     CACHE IN
 
 # Tell CMake where to find the CMake files like the find modules
 set(EVOLVIX_CMAKE_MODULE_PATH   ${EVOLVIX_ROOT_DIR}/CMake               CACHE INTERNAL "")
+set(EVOLVIX_CMAKE_UTILITY_PATH  ${EVOLVIX_CMAKE_MODULE_PATH}/Utilities  CACHE INTERNAL "")
 set(CMAKE_MODULE_PATH           ${EVOLVIX_CMAKE_MODULE_PATH}            CACHE INTERNAL "")
 
 # Set project header dir paths
@@ -93,7 +94,7 @@ set(EVOLVIX_BUILD_DOCUMENTATION_DIR  ${EVOLVIX_BUILD_DIR}/Documentation         
 set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR ${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Developer   CACHE INTERNAL "")
 
 # Install details
-set(EVOLVIX_INSTALL_PREFIX      "${EVOLVIX_BUILD_DEPS_DIR}"             CACHE INTERNAL "")
+set(EVOLVIX_INSTALL_PREFIX      "${EVOLVIX_BUILD_DIR}/Install"          CACHE INTERNAL "")
 set(CMAKE_INSTALL_PREFIX        "${EVOLVIX_INSTALL_PREFIX}"             CACHE INTERNAL "")
 
 
@@ -144,8 +145,8 @@ set(EVOLVIX_BUILD_LOGGER_DIR    ${EVOLVIX_BUILD_DIR}/Logger                     
 
 #Model analyzers
 set(EVOLVIX_BUILD_SSA_SDM_DIR   ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM               CACHE INTERNAL "")
-# set(EVOLVIX_BUILD_SSA_NRM_DIR   ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM               CACHE INTERNAL "")
-# set(EVOLVIX_BUILD_CFD_DIR       ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD                   CACHE INTERNAL "")
+set(EVOLVIX_BUILD_SSA_NRM_DIR   ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_NRM               CACHE INTERNAL "")
+set(EVOLVIX_BUILD_CFD_DIR       ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD                   CACHE INTERNAL "")
 set(EVOLVIX_BUILD_DAE_IDAS_DIR  ${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense        CACHE INTERNAL "")
 set(EVOLVIX_BUILD_TSM_DIR       ${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager     CACHE INTERNAL "")
 
@@ -176,24 +177,8 @@ set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_IN  ${EVOLVIX_SOURCE_QUEST_PROTO_DIR}/doxyfil
 set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest_message_doxyfile CACHE INTERNAL "")
 
 
-set(EVOLVIX_VERSION_HEADER_TEMPLATE ${EVOLVIX_HEADER_DIR}/version.hpp.in                      CACHE INTERNAL "")
-set(EVOLVIX_VERSION_HEADER          ${EVOLVIX_HEADER_DIR}/version.hpp                         CACHE INTERNAL "")
-
-set(EVOLVIX_VERSION_CMAKE_TEMPLATE  ${CMAKE_CURRENT_LIST_DIR}/version.cmake.in                CACHE INTERNAL "")
-set(EVOLVIX_VERSION_CMAKE           ${CMAKE_CURRENT_LIST_DIR}/version.cmake                   CACHE INTERNAL "")
-
-configure_file(
-  ${EVOLVIX_VERSION_CMAKE_TEMPLATE}
-  ${EVOLVIX_VERSION_CMAKE}
-  @ONLY
-)
-
-if(NOT EVOLVIX_VERSION_HEADER_TARGET_EXISTS)
-    # Projects that want to use the version header should add this as a dependency
-    # They will always call this, but this script will only touch the file if it needs updataing, so it won't force a rebuild.
-    add_custom_target(EVOLVIX_VERSION_HEADER COMMAND ${CMAKE_COMMAND} -P "${CMAKE_MODULE_PATH}/SetVersionInfo.cmake")
-    set(EVOLVIX_VERSION_HEADER_TARGET_EXISTS TRUE CACHE INTERNAL "")
-endif()
+set(EVOLVIX_VERSION_HEADER_TEMPLATE ${EVOLVIX_HEADER_DIR}/Version.hpp.in                      CACHE INTERNAL "")
+set(EVOLVIX_VERSION_HEADER          ${EVOLVIX_HEADER_DIR}/Version.hpp                         CACHE INTERNAL "")
 
 # Example Quest files can go here
 set(EVOLVIX_EXAMPLE_QUEST_FILES

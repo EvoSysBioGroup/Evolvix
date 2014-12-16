@@ -36,7 +36,7 @@
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include("${CMAKE_SOURCE_DIR}/../../../../CMake/Evolvix_Global_Config.cmake")
     include(Evolvix_External_Dependencies)
-    include(Evolvix_Utilities)
+    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
     
     include_directories("${EVOLVIX_SOURCE_DIR}")
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
@@ -72,5 +72,5 @@ add_custom_command(
 
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-            "${EVOLVIX_BUILD_PARSER_DIR}/Debug/Quest_Files"
+            "${EVOLVIX_BUILD_PARSER_DIR}/${CMAKE_CFG_INTDIR}/Quest_Files"
 )

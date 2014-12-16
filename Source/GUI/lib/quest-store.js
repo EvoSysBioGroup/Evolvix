@@ -11,8 +11,8 @@ var base32chars = 'abcdefghijklmnopqrstuvqxyz234567';
 var questsDir = path.join(__dirname, '..', 'quests');
 var tmpDir = path.join(__dirname, '..', 'tmp');
 
-var WIN_RUN_SCRIPT = path.join(__dirname, '..', 'bin', 'win', 'run_quest.bat');
-var MAC_RUN_SCRIPT = path.join(__dirname, '..', 'bin', 'mac', 'run_quest.sh');
+var WIN_E_BIN = path.join(__dirname, '..', 'bin', 'win', 'Evolvix.exe');
+var MAC_E_BIN = path.join(__dirname, '..', 'bin', 'mac', 'Evolvix');
 
 var questNamePattern = /^[a-z0-9_]{1,50}$/i;
 var isValidQuestName = questNamePattern.test.bind(questNamePattern);
@@ -347,17 +347,14 @@ function getPlot(questId, runId, plotName, callback) {
 
 function runQuest(runPath) {
   var platform = os.platform();
-  var runScript = (platform === 'darwin') ? MAC_RUN_SCRIPT :
-                  (platform === 'win32') ?  WIN_RUN_SCRIPT :
-                  'invalid_platform';
-  var command = '"' + runScript +'" "' + runPath + '"';
-  exec(command, function (err, stdout, stderr) {
+  var bin = (platform === 'darwin') ? MAC_E_BIN : WIN_E_BIN;
+  process.chdir(runPath);
+  exec([bin, 'src'].join(' '), function (err, stdout, stderr) {
     if (err) return err;
     updateInfo(runPath, {
       status: 'complete',
       log: stdout,
     }, function (err) {
-      console.log(err);
       if (err) return err;
     });
   });
@@ -378,10 +375,12 @@ module.exports = {
   importQuest: importQuest,
   exportQuest: exportQuest,
   deleteQuests: deleteQuests,
+  getQuest: getQuest,
   hasQuest: hasQuest,
   getRuns: getRuns,
   getSrc: getQuestSrc,
   updateQuestSrc: updateQuestSrc,
+  getRun: getRun,
   hasRun: hasRun,
   deleteRuns: deleteRuns,
   newRun: newRun,

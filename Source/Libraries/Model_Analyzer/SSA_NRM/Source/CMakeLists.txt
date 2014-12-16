@@ -36,7 +36,7 @@
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include("${CMAKE_SOURCE_DIR}/../../../../../CMake/Evolvix_Global_Config.cmake")
     include(Evolvix_External_Dependencies)
-    include(Evolvix_Utilities)
+    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
     
     include_directories("${EVOLVIX_SOURCE_DIR}")
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
@@ -46,13 +46,11 @@ Set_Up_External_Project_muparser()
 
 set(TCMalloc_D_lib ${CMAKE_CURRENT_SOURCE_DIR}/Packages/gperftools/2.2.1/x64/Debug/libtcmalloc_minimal-debug.lib)
 if(NOT EXISTS ${TCMalloc_D_lib})
-    message("The tcmalloc debug library was not found.  You need to build it manually to use it.")
     set(TCMalloc_D_lib)
 endif()
 
 set(TCMalloc_lib ${CMAKE_CURRENT_SOURCE_DIR}/Packages/gperftools/2.2.1/x64/Release/libtcmalloc_minimal.lib)
 if(NOT EXISTS ${TCMalloc_lib})
-    message("The tcmalloc release library was not found.  You need to build it manually to use it.")
     set(TCMalloc_lib)
 endif()
 
