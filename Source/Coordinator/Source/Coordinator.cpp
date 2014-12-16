@@ -98,14 +98,17 @@ void Evolvix::Coordinator::RunQuest(BFS::path questFilePath) {
     BFS::path epbPath = questFilePath;
     epbPath.replace_extension(".epb");
     
-    // Parse the input quest and send it to disk
-    auto internalRepresentation = ParseQuestToDisk(questFilePath, epbPath);
+    // Parse the input quest
+    auto internalRepresentation = ParseQuest(questFilePath);
+    
+    // Write the parsed quest to disk
+    writeEPBFile(internalRepresentation, epbPath);
     
     // Write debug file
-    writeDebugFile( BFS::path(epbPath.string() + ".debug.txt"), internalRepresentation);
+    writeDebugFile(internalRepresentation, BFS::path(epbPath.string() + ".debug.txt"));
     
     //Set up run command
-    std::string runCmd = prepareFile(internalRepresentation, questFilePath);
+    std::string runCmd = getRunCmd(questFilePath);
     
     //   Execute simulator
     std::system(runCmd.c_str());
@@ -179,7 +182,7 @@ std::string Evolvix::Coordinator::getRunCmd(BFS::path epbFilePath){
     runCmd << "\"" << applicationFilePath.string() << "/Scripts/Run_and_Plot.sh\" \"";
 #endif
     
-    runCmd << epbFilePath.string() << "\" \"" << epbFilePath.filename() << "\" ";
+    runCmd << epbFilePath.string() << "\" \"" << epbFilePath.stem() << "\" ";
     
 #ifdef _WIN32
     run_cmd << "\"";

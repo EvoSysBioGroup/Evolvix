@@ -44,8 +44,8 @@ endif()
 
 Set_Up_External_Project_boost()
 
-set(Lex_Cast_Header "${EVOLVIX_SOURCE_DIR}/Evolvix_Headers/Tool/lexical_cast.hpp")
-set(Lex_Cast_CPP_File "${CMAKE_CURRENT_SOURCE_DIR}/lexical_cast.cpp")
+set(Lex_Cast_Header "${EVOLVIX_SOURCE_DIR}/Evolvix_Headers/Tool/Lex_Cast.hpp")
+set(Lex_Cast_CPP_File "${CMAKE_CURRENT_SOURCE_DIR}/Lex_Cast.cpp")
 
 add_library(Lex_Cast_Lib STATIC 
 	${Lex_Cast_Header} 

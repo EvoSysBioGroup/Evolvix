@@ -42,10 +42,10 @@
 #ifndef model_analyzer_hpp
 #define model_analyzer_hpp
 
-#include <Evolvix_Headers/internal_rep.hpp>
+#include <Evolvix_Headers/Internal_Rep.hpp>
 #include "Evolvix_Headers/Tool/transformer.hpp"
-#include "Evolvix_Headers/Tool/lexical_cast.hpp"
-#include "Evolvix_Headers/Tool/ncr.hpp"
+#include "Evolvix_Headers/Tool/Lex_Cast.hpp"
+#include "Evolvix_Headers/Tool/nCr.hpp"
 
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/timeseries_values_observer.hpp"
 

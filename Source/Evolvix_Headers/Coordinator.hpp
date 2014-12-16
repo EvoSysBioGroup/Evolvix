@@ -60,7 +60,7 @@ namespace Evolvix {
     public:
         Coordinator(BFS::path);
         
-		~Coordinator();
+        ~Coordinator(){};
         
         void RunQuest(BFS::path);
         void ParseQuestToDisk(BFS::path, BFS::path);
