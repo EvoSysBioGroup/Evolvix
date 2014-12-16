@@ -1,5 +1,22 @@
+@font-face {
+  font-family: 'Roboto-Light';
+  src: url(/fonts/Roboto-Light.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url(/fonts/Roboto-Regular.ttf) format('truetype');
+}
+
 html {
   background: #fff;
+}
+
+h1 {
+  margin: 0.4em;
+  font-weight: 100;
+  font-size: 2.5em;
+  font-family: 'Roboto-Light';
 }
 
 .hidden {
@@ -36,13 +53,16 @@ pre {
   background: none;
   border: none;
   cursor: pointer;
+  font-size: 1.4em;
+  font-family: 'Roboto';
 }
 .nav-item:focus {
   outline: none;
 }
 
 .nav-item.brand {
-  font-size: 26px;
+  font-size: 2em;
+  font-family: 'Roboto-Light';
 }
 
 .nav-item.icon {
@@ -131,10 +151,12 @@ pre {
   font-size: 36px;
 }
 
-.log {
+.log-surface {
   overflow-y: scroll;
 }
 
-.ace_editor .ace_cursor-layer,.ace_active-line,.ace_gutter-active-line {
+.ace_editor.read-only .ace_cursor-layer,
+.ace_editor.read-only .ace_active-line,
+.ace_editor.read-only .ace_gutter-active-line {
   display: none;
 }

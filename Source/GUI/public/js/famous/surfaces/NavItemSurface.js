@@ -1,18 +1,16 @@
 var InputSurface = require('famous/surfaces/InputSurface');
-var _ = require('lodash');
 
 function NavItemSurface(options) {
   options.type = 'button';
-  options.size = [(options.width) ? options.width : 50, undefined];
+  options.size = [(options.width) ? options.width : 60, undefined];
   InputSurface.apply(this, arguments);
-  if (options.isBrand) this.classList = ['brand'].concat(this.classList);
-  if (options.isIcon) this.classList = ['icon'].concat(this.classList);
-  apple = this;
+  if (options.isBrand) this.addClass('brand');
+  if (options.isIcon) this.addClass('icon');
   this.on('active', function () {
-    this._element.classList.remove('inactive');
+    this.removeClass('inactive');
   }.bind(this));
   this.on('inactive', function () {
-    this._element.classList.add('inactive');
+    this.addClass('inactive');
   }.bind(this));
 }
 

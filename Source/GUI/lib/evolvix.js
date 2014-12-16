@@ -23,6 +23,31 @@ app.use(logger('dev'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({limit: '500mb', extended: true}));
 
+app.get('/js/editor.js', browserify(path.join(publicPath, 'js', 'editor.js'), {
+  cache: true, precompile: true,
+//  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/landing.js', browserify(path.join(publicPath, 'js', 'landing.js'), {
+  cache: true, precompile: true,
+//  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/famous/running.js', browserify(path.join(publicPath, 'js', 'famous', 'running.js'), {
+  cache: true, precompile: true,
+  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/famous/run-failed.js', browserify(path.join(publicPath, 'js', 'famous', 'run-failed.js'), {
+  cache: true, precompile: true,
+  transform: ['cssify', 'famousify']
+}));
+
+app.get('/js/famous/viewer.js', browserify(path.join(publicPath, 'js', 'famous', 'viewer.js'), {
+//  cache: true, precompile: true,
+  transform: ['cssify', 'famousify']
+}));
+
 app.use(express.static(publicPath));
 
 app.use('/quest', api);

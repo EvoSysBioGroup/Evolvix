@@ -68,7 +68,14 @@ var PlotListItem = React.createClass({
     return this.props.name.replace(/_/g, ' ').replace(/.png/, '');
   },
   componentDidUpdate: function() {
-    if (this.props.isSelected) this.getDOMNode().scrollIntoViewIfNeeded();
+    if (this.props.isSelected) {
+      var el = this.getDOMNode();
+      var parent = el.parentNode.parentNode;
+      var elRect = el.getBoundingClientRect();
+      var parRect = parent.getBoundingClientRect();
+      if (elRect.top < 50) parent.scrollTop = el.offsetTop;
+      else if (elRect.bottom > parRect.height) el.scrollIntoView(false);
+    }
   },
   render: function () {
     var cx = React.addons.classSet;

@@ -4,7 +4,7 @@ var React = require('react');
 var Console = React.createClass({
   render: function () {
     return React.DOM.div(null,
-      React.DOM.p({className: 'message'}, 'Something went wrong...'),
+      React.DOM.h1(null, 'Something went wrong...'),
       React.DOM.pre(null, this.props.log)
     );
   }
@@ -17,7 +17,7 @@ function ConsoleSurface(options) {
 
 ConsoleSurface.prototype = Object.create(Surface.prototype);
 ConsoleSurface.prototype.constructor = ConsoleSurface;
-ConsoleSurface.prototype.elementClass = ['famous-surface', 'log'];
+ConsoleSurface.prototype.elementClass = ['famous-surface', 'log-surface'];
 
 ConsoleSurface.prototype.deploy = function (target) {
   var component = Console({log: this._log});
