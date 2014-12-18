@@ -1,3 +1,4 @@
+require('./../styles/ConsoleSurface.css')
 var Surface = require('famous/core/Surface');
 var React = require('react');
 
@@ -5,7 +6,7 @@ var Console = React.createClass({
   render: function () {
     return React.DOM.div(null,
       React.DOM.h1(null, 'Something went wrong...'),
-      React.DOM.pre(null, this.props.log)
+      React.DOM.p(null, this.props.log)
     );
   }
 });

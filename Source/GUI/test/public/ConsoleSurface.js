@@ -3,7 +3,7 @@ var assert = chai.assert;
 
 describe('ConsoleSurface', function () {
   require('famous-polyfills');
-  var ConsoleSurface = require('./../famous/surfaces/ConsoleSurface');
+  var ConsoleSurface = require('./../../src/public/surfaces/ConsoleSurface');
   var Engine = require('famous/core/Engine');
   var Timer = require('famous/utilities/Timer');
   var content = 'sUc1t9ovWV9aCbYgV9RW';

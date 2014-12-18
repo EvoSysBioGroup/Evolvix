@@ -1,9 +1,10 @@
 quests/**
 public/js/build/**
-bin/mac/**
-bin/win/**
+bin/darwin/**
+bin/win32/**
 bin/linux/**
 tmp/**
 build/**
+release/**
 node_modules/**
 .directory

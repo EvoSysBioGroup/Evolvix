@@ -4,7 +4,7 @@ var expect = chai.expect;
 
 describe('NavItemSurface', function () {
   require('famous-polyfills');
-  var NavItemSurface = require('./../famous/surfaces/NavItemSurface');
+  var NavItemSurface = require('./../../src/public/surfaces/NavItemSurface');
   var Engine = require('famous/core/Engine');
   var Timer = require('famous/utilities/Timer');
   var context, brand, icon, normal;

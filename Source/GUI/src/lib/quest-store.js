@@ -9,22 +9,20 @@ var Buffer = require('buffer').Buffer;
 var StringStream = require('./string-stream');
 
 var base32chars = 'abcdefghijklmnopqrstuvqxyz234567';
-var questsDir = path.join(__dirname, '..', 'quests');
-var tmpDir = path.join(__dirname, '..', 'tmp');
+var ROOT_DIR = path.join(__dirname, '..', '..');
+var WIN_E_BIN = path.join(ROOT_DIR, 'bin', 'win', 'Evolvix.exe');
+var MAC_E_BIN = path.join(ROOT_DIR, 'bin', 'mac', 'Evolvix');
+var LIN_E_BIN = path.join(ROOT_DIR, 'bin', 'linux', 'Evolvix');
 
-var WIN_E_BIN = path.join(__dirname, '..', 'bin', 'win', 'Evolvix.exe');
-var MAC_E_BIN = path.join(__dirname, '..', 'bin', 'mac', 'Evolvix');
-var LIN_E_BIN = path.join(__dirname, '..', 'bin', 'linux', 'Evolvix');
+var questsDir = path.join(ROOT_DIR, 'quests');
+var tmpDir = path.join(ROOT_DIR, 'tmp');
+
 
 var questNamePattern = /^[a-z0-9_]{1,50}$/i;
 var isValidQuestName = questNamePattern.test.bind(questNamePattern);
 
-function createRatchet(clicks, callback) {
-  var i = 0;
-  return function () {
-    ++i;
-    if (i >= clicks) callback();
-  };
+function createRatchet(clicks, callback) { var i = 0;
+  return function () { if (++i >= clicks) return callback(); };
 }
 
 function getInfo(filePath, callback) {

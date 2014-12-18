@@ -3,7 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "lib/evolvix.js"
+    "pack": "echo roo",
+    "dev-start": "node src/index.js"
   },
   "dependencies": {
     "ajax-promise": "^0.8.1",
@@ -43,6 +44,7 @@
     "mocha-jsdom": "^0.2.0",
     "mochify": "^2.1.0",
     "phantomjs": "^1.9.12",
+    "shelljs": "^0.3.0",
     "should": "^4.3.0"
   }
 }

@@ -1,7 +1,6 @@
 var express = require('express');
-var path = require('path');
 var router = express.Router();
-var store = require(path.join('..', 'lib', 'quest-store'));
+var store = require('./../lib/quest-store');
 
 router.get('/', function(req, res) {
   store.getQuests(function(err, quests) {
@@ -21,9 +20,7 @@ router.post('/', function(req, res) {
   store.newQuest(req.body.questName, function(err, quest) {
     if (err) {
       console.log(err);
-      return res.send({
-        err: err.message
-      });
+      return res.send({err: err.message});
     }
     res.send(quest);
   });

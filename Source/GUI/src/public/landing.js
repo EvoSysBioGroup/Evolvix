@@ -10,7 +10,7 @@ var Navbar = require('./navbar');
 var NewQuestForm = require('./new-quest-form');
 var _ = require('lodash');
 
-var ajax = require('./../../lib/ajax');
+var ajax = require('./util/ajax');
 var get = ajax.get;
 var put = ajax.put;
 var post = ajax.post;

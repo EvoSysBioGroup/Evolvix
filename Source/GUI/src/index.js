@@ -1,60 +1,35 @@
-var launchBrowser = require('./launch-browser');
+var launchBrowser = require('./lib/launch-browser');
 var bodyParser = require('body-parser');
-var browserify = require('browserify-middleware');
-var systemIcon = require('./system-icon');
+var systemIcon = require('./lib/system-icon');
 var express = require('express');
 var logger = require('morgan');
-var store = require('./quest-store');
+var store = require('./lib/quest-store');
 var path = require('path');
-var api = require('./../routes/api');
+var api = require('./routes/api');
 var _ = require('lodash');
 
 var app = express();
 
 var port = process.env.PORT || 3000;
 var url = _.template('http://localhost:${port}/start', {port: port});
-var publicPath = path.join(__dirname, '..', 'public');
 
-app.set('views', path.join(__dirname, '..', 'views'));
+var ROOT_PATH = path.join(__dirname, '..');
+
+var PUBLIC_PATH = path.join(ROOT_PATH, 'public');
+var SCRIPT_PATH = path.join(ROOT_PATH, 'build', 'public');
+var VIEW_PATH = path.join(ROOT_PATH, 'views')
+
+app.set('views', VIEW_PATH);
 app.set('view engine', 'jade');
 
 app.use(logger('dev'));
-
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({limit: '500mb', extended: true}));
 
-app.get('/js/editor.js', browserify(path.join(publicPath, 'js', 'editor.js'), {
-  cache: true, precompile: true,
-//  transform: ['cssify', 'famousify']
-}));
-
-app.get('/js/landing.js', browserify(path.join(publicPath, 'js', 'landing.js'), {
-  cache: true, precompile: true,
-//  transform: ['cssify', 'famousify']
-}));
-
-app.get('/js/famous/running.js', browserify(path.join(publicPath, 'js', 'famous', 'running.js'), {
-  cache: true, precompile: true,
-  transform: ['cssify', 'famousify']
-}));
-
-app.get('/js/famous/run-failed.js', browserify(path.join(publicPath, 'js', 'famous', 'run-failed.js'), {
-  cache: true, precompile: true,
-  transform: ['cssify', 'famousify']
-}));
-
-app.get('/js/famous/viewer.js', browserify(path.join(publicPath, 'js', 'famous', 'viewer.js'), {
-//  cache: true, precompile: true,
-  transform: ['cssify', 'famousify']
-}));
-
-app.use(express.static(publicPath));
+app.use('/js', express.static(SCRIPT_PATH));
+app.use(express.static(PUBLIC_PATH));
 
 app.use('/quest', api);
-
-app.get('/test', function (req, res) {
-  res.render('test');
-});
 
 app.get('/', function (req, res) {
   res.render('landing');

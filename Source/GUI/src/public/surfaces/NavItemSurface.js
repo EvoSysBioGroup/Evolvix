@@ -1,3 +1,4 @@
+require('./../styles/NavItemSurface.css');
 var InputSurface = require('famous/surfaces/InputSurface');
 
 function NavItemSurface(options) {

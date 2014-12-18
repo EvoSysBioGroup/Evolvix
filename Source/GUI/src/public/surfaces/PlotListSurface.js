@@ -1,5 +1,6 @@
-var React = require('react/addons');
+require('./../styles/PlotListSurface.css');
 var Surface = require('famous/core/Surface');
+var React = require('react/addons');
 var _ = require('lodash');
 
 var PlotList = React.createClass({

@@ -1,3 +1,4 @@
+require('./../styles/NavbarSurface.css');
 var ContainerSurface = require('famous/surfaces/ContainerSurface');
 var FlexibleLayout = require('famous/views/FlexibleLayout');
 var Surface = require('famous/core/Surface');

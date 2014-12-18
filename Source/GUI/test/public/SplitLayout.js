@@ -5,7 +5,7 @@ var expect = chai.expect;
 describe('SplitLayout', function () {
   require('famous-polyfills');
   require('famous/core/famous.css');
-  var SplitLayout = require('./../famous/surfaces/SplitLayout');
+  var SplitLayout = require('./../../src/public/surfaces/SplitLayout');
   var Engine = require('famous/core/Engine');
   var Surface = require('famous/core/Surface');
   var Timer = require('famous/utilities/Timer');
