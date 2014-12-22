@@ -1,6 +1,8 @@
 quests/**
 public/js/build/**
-bin/darwin/**
+bin/darwin/*
+!bin/darwin/Scripts
+!bin/darwin/Scripts/*
 bin/win32/**
 bin/linux/**
 tmp/**

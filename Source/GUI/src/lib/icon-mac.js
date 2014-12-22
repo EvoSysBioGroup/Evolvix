@@ -4,8 +4,7 @@ var launchBrowser = require('./launch-browser');
 
 $.framework('Cocoa');
 
-var assetPath = path.join(__dirname, '..', 'public', 'img');
-var logoPath = path.join(assetPath, 'logo-xs.tiff');
+var logoPath = path.join(__dirname, '..', '..', 'public', 'img', 'logo-xs.tiff');
 
 function loadImage(imagePath) {
   var img = $.NSImage('alloc')('initWithContentsOfFile', $(imagePath));
