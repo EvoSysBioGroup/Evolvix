@@ -10,8 +10,8 @@ var StringStream = require('./string-stream');
 
 var base32chars = 'abcdefghijklmnopqrstuvqxyz234567';
 var ROOT_DIR = path.join(__dirname, '..', '..');
-var WIN_E_BIN = path.join(ROOT_DIR, 'bin', 'win', 'Evolvix.exe');
-var MAC_E_BIN = path.join(ROOT_DIR, 'bin', 'mac', 'Evolvix');
+var WIN_E_BIN = path.join(ROOT_DIR, 'bin', 'win32', 'Evolvix.exe');
+var MAC_E_BIN = path.join(ROOT_DIR, 'bin', 'darwin', 'Evolvix');
 var LIN_E_BIN = path.join(ROOT_DIR, 'bin', 'linux', 'Evolvix');
 
 var questsDir = path.join(ROOT_DIR, 'quests');
