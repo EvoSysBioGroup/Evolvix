@@ -1,6 +1,7 @@
 var launchBrowser = require('./lib/launch-browser');
 var bodyParser = require('body-parser');
 var systemIcon = require('./lib/system-icon');
+var findPort = require('find-port');
 var express = require('express');
 var logger = require('morgan');
 var store = require('./lib/quest-store');
@@ -9,9 +10,6 @@ var api = require('./routes/api');
 var _ = require('lodash');
 
 var app = express();
-
-var port = process.env.PORT || 3000;
-var url = _.template('http://localhost:${port}/start', {port: port});
 
 var ROOT_PATH = path.join(__dirname, '..');
 
@@ -71,9 +69,15 @@ app.use(function (err, req, res, next) {
   });
 });
 
-systemIcon(url, function () {
-  process.title = 'Evolvix';
-  app.listen(port, function () {
-    launchBrowser(url);
+findPort(5000, 5100, function (ports) {
+  if (!ports[0]) throw new Error('No ports available');
+  var port = ports[0];
+  var url = _.template('http://localhost:${port}/start', {port: port});
+
+  systemIcon(url, function () {
+    process.title = 'Evolvix';
+    app.listen(port, function () {
+      launchBrowser(url);
+    });
   });
 });
