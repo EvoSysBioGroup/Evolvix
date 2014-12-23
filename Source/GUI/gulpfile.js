@@ -1,6 +1,8 @@
 var browserify = require('gulp-browserify');
 var mochify = require('mochify');
 var devnull = require('dev-null');
+var coffee = require('gulp-coffee');
+var gulpif = require('gulp-if');
 var gulp = require('gulp');
 var path = require('path');
 var sh = require('shelljs');
@@ -67,7 +69,13 @@ gulp.task('browserify', function (callback) {
     .on('end', callback);
 });
 
-gulp.task('build', ['browserify', 'build-node'], function () {
+gulp.task('build', function () {
+  gulp.src(['./src/**', '!./src/public/**'])
+    .pipe(gulpif(/[.]coffee$/, coffee()))
+    .pipe(gulp.dest('./build'));
+});
+
+gulp.task('bundle', ['build', 'browserify', 'build-node'], function () {
   sh.rm('-rf', 'release');
   if (PLATFORM === 'darwin') {
     var res_dir = path.join('release', 'Evolvix.app', 'Contents', 'Resources');

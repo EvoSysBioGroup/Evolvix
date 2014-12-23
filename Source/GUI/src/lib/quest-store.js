@@ -1,12 +1,12 @@
-var path = require('path');
-var fs = require('fs-extra');
-var os = require('os');
+var StringStream = require('./string-stream');
+var Buffer = require('buffer').Buffer;
 var exec = require('child_process').exec;
 var mime = require('mime');
 var uuid = require('uuid').v1;
+var path = require('path');
 var tar = require('tar-fs');
-var Buffer = require('buffer').Buffer;
-var StringStream = require('./string-stream');
+var fs = require('fs-extra');
+var os = require('os');
 
 var base32chars = 'abcdefghijklmnopqrstuvqxyz234567';
 var ROOT_DIR = path.join(__dirname, '..', '..');
