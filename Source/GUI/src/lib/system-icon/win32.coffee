@@ -1,4 +1,5 @@
 edge = require 'edge'
+{copy} = require 'copy-paste'
 URL = process.argv[2]
 
 edge.func(
@@ -27,19 +28,20 @@ edge.func(
     public class TrayIcon {
       public async Task<object> Create(dynamic data) {
         var url = (string)data.url;
-        makeTrayIcon(url);
-        return null;
-      }
-      public void makeTrayIcon(string url) {
+        var copy = (Func<object, Task<object>>)data.copy;
         var thread = new Thread(new ThreadStart(() => {
           var app = new System.Windows.Application();
           var trayMenu = new ContextMenu();
 
-          trayMenu.MenuItems.Add("Open in browser", (x,y) => {
+          trayMenu.MenuItems.Add("Open in browser", (x, y) => {
             Process.Start(url);
           });
 
-          trayMenu.MenuItems.Add("Quit", (x,y) => {
+          trayMenu.MenuItems.Add("Copy address", (x, y) => {
+            copy(url);
+          });
+
+          trayMenu.MenuItems.Add("Quit", (x, y) => {
             Process.GetCurrentProcess().Kill();
           });
 
@@ -54,6 +56,10 @@ edge.func(
         }));
         thread.TrySetApartmentState(ApartmentState.STA);
         thread.Start();
+        return null;
       }
     }'''
-) url: url
+)(
+  url: url
+  copy: copy
+)
