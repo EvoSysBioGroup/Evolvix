@@ -1,5 +1,6 @@
 Build/*
 .DS_Store
+*.pyc
 DesignDocs/*
 !DesignDocs/.git
 Documentation/*
