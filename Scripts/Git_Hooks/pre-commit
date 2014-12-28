@@ -35,3 +35,9 @@
 #
 
 
+# Conditions to handle
+
+# 1) Detached head in submodule
+# 2) Dirty files in submodules
+# 3) Large files
+#
