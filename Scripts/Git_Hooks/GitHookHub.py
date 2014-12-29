@@ -34,20 +34,24 @@
 #
 
 from __future__ import print_function
-import os
-import sys
+import os, sys, shutil, errno
 import argparse
+import subprocess
+import copy
 
 sys.path.append(os.path.abspath("../"))
-from Evolvix.util.switch import switch
+from Evolvix.util import switch
 
 hook_list = ["applypatch-msg", "pre-applypatch", "post-applypatch", "pre-commit", "prepare-commit-msg",
              "commit-msg", "post-commit", "pre-rebase", "post-checkout", "post-merge", "pre-push",
              "pre-receive", "update", "post-receive", "post-update", "pre-auto-gc", "post-rewrite"]
 
+# A hack to pass the remaining arguments around as we process the list across functions.
+remaining_args = sys.argv[1:]
+
 #################################################################################
 
-def main(argv):
+def main():
 
     # get enabled feature list
     # iterate through features
@@ -56,6 +60,12 @@ def main(argv):
 
     args = parse_args()
 
+    process_command_line(args)
+
+    parse_hook_args(args)
+
+    print (vars(args))
+
     return True
     
 
@@ -63,31 +73,44 @@ def main(argv):
 
 def parse_args():
 
-    # Some hackery
-    class ARGS:
-        pass
-    args_ns = ARGS()
+    global remaining_args
     
     parser = argparse.ArgumentParser(description='The Evolvix git hook hub. Where all Evolvix hooks are processed.')
     parser.add_argument('hook_name', type=str, choices=hook_list,
                         help='Hook - This is the name of the git hook that generated this call.'+
                         'Possible values are:  '+', '.join(hook_list),  metavar='')
-    hook, remaining = parser.parse_known_args(namespace=args_ns)
+    parser.add_argument('--install', action='store_true', help='Install the hook scripts to use the Evolvix git hook feature manager. ' +
+                        'The script will create the hook scripts if they do not already exist. ' +
+                        'And it will make backups and attempt to add the appropriate code to existing files if they do exists.')
+    args_ns, remaining_args = parser.parse_known_args(args=remaining_args)
     
-    parser = argparse.ArgumentParser()
-    addHookSpecificArgs(parser, hook.hook_name)
-
-    repeating_args, remaining = parser.parse_known_args(args=remaining, namespace=args_ns)
-    while remaining:
-        another_set, remaining = parser.parse_known_args(args=remaining, namespace=args_ns)
-
-    print (vars(args_ns))
     return args_ns
 
 #################################################################################
 
-def addHookSpecificArgs(parser, hook):
+def parse_hook_args(args_ns):
 
+    parser = addHookSpecificArgs(args_ns.hook_name)
+
+    repeating_args, remaining = parser.parse_known_args(args=remaining_args, namespace=args_ns)
+    while remaining:
+        another_set, remaining = parser.parse_known_args(args=remaining, namespace=args_ns)
+
+    return args_ns
+
+#################################################################################
+
+def process_command_line(args):
+    if args.install:
+        installHooks()
+        sys.exit(0)
+        
+
+#################################################################################
+
+def addHookSpecificArgs(hook):
+
+    parser = argparse.ArgumentParser('Command line parser for ' + hook + ' git hook.')
     for case in switch(hook):
 
         if case("applypatch-msg"):
@@ -133,6 +156,8 @@ def addHookSpecificArgs(parser, hook):
         elif case("pre-auto-gc"): pass
         else:
             raise Exception("Unknown hook name found in addHookSpecificArgs GitHookHub.py")
+
+        return parser
         
 
 #################################################################################
@@ -207,6 +232,42 @@ def addArgGroup_post_rewrite(parser):
 
 #################################################################################
 
+def installHooks():
+
+    git_dir = ""
+    cmd = ["git", "rev-parse", "--git-dir"]
+    try:
+        git_dir = subprocess.check_output(cmd)
+    except subprocess.CalledProcessError as err:
+        print ("Failed to execute cmd: %s" % (cmd))
+        print ("Error: %s" % (err))
+        print (cmd_output)
+        return False
+
+    git_dir = git_dir.decode().rstrip()
+    hooks_dir =  "%s/hooks" % git_dir
+    backup_dir = "%s/backup" % hooks_dir
+    
+    for script in hook_list:
+        script_path = "%s/%s" % (hooks_dir, script)
+        if os.path.exists(script_path):
+            if not os.path.exists(backup_dir):
+                os.mkdir(backup_dir)
+            backup_path = "%s/%s" % (backup_dir, script)
+            count = 1
+            while os.path.exists(backup_path):
+                count += 1
+                backup_path = "%s/%s_%s" % (backup_dir, script, count)
+            shutil.copy(script_path, backup_path)
+            # Add some code to insert the proper calling code into the existing file
+        else:
+            template_path = os.path.abspath("%s/../Scripts/Git_Hooks/evolvix.template" % git_dir)
+            shutil.copy(template_path, script_path)
+
+    return True
+
+#################################################################################
+
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main() #sys.argv[1:])
 

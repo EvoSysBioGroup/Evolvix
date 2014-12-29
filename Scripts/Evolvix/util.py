@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-#  @file  switch.py
+#  @file  util.py
 #
 #  Licensing of this file is governed by the Evolvix Contributors License Agreement
 #  as described at http://evolvix.org/intro/legal
@@ -33,6 +33,22 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #///////////////////////////////////////////////////////////////////////////////
 #
+
+import os, errno
+
+# From:
+# http://stackoverflow.com/questions/600268/mkdir-p-functionality-in-python
+
+# should just use os.makedirs(path, exist_ok=True) on python >=3.2
+# But for version compatibility reasons...
+def mkdir_p(path):
+    try:
+        os.makedirs(path)
+    except OSError as exc: # Python >2.5
+        if exc.errno == errno.EEXIST and os.path.isdir(path):
+            pass
+        else: raise
+
 
 # From:
 # http://code.activestate.com/recipes/410692/
