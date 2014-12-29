@@ -1,9 +1,11 @@
-launchBrowser = require './launch-browser'
+open = require './open'
 clipboard = require 'copy-paste'
 {join} = require 'path'
 $ = require 'NodObjC'
 
-LOGO_PATH = join __dirname, '..', 'public', 'img',  'logo-xs.tiff'
+ROOT_PATH = join __dirname, '..', '..', '..'
+QUEST_PATH = join ROOT_PATH, 'quests'
+LOGO_PATH = join ROOT_PATH, 'public', 'img',  'logo-xs.tiff'
 URL = process.argv[2]
 
 $.framework 'Cocoa'
@@ -24,7 +26,9 @@ pool = $.NSAutoreleasePool('alloc') 'init'
 app = $.NSApplication 'sharedApplication'
 AppDelegate = $.NSObject.extend 'AppDelegate'
 AppDelegate.addMethod 'openInBrowser:', 'v@:@', ->
-  launchBrowser URL
+  open URL
+AppDelegate.addMethod 'openQuestDirectory:', 'v@:@', ->
+  open QUEST_PATH
 AppDelegate.addMethod 'copyAddress:', 'v@:@', ->
   clipboard.copy URL
 AppDelegate.addMethod 'applicationDidFinishLaunching:', 'v@:@', ->
@@ -33,6 +37,7 @@ AppDelegate.addMethod 'applicationDidFinishLaunching:', 'v@:@', ->
   menu = $.NSMenu('alloc')('init') 'autorelease'
   menu 'addItem', newMenuItem('Open in browser', 'openInBrowser:')
   menu 'addItem', newMenuItem('Copy address', 'copyAddress:')
+  menu 'addItem', newMenuItem('Open quest folder', 'openQuestDirectory:')
   menu 'addItem', newMenuItem('Quit', 'terminate:')
   statusMenu 'setImage', loadImage(LOGO_PATH)
   statusMenu 'setHighlightMode', true

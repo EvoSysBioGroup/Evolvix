@@ -1,5 +1,10 @@
-edge = require 'edge'
 {copy} = require 'copy-paste'
+{join} = require 'path'
+open = require './../open'
+edge = require 'edge'
+
+ROOT_PATH = join __dirname, '..', '..', '..'
+QUEST_PATH = join ROOT_PATH, 'quests'
 URL = process.argv[2]
 
 edge.func(
@@ -27,18 +32,24 @@ edge.func(
 
     public class TrayIcon {
       public async Task<object> Create(dynamic data) {
+        var QUEST_PATH = (string)data.QUEST_PATH;
         var url = (string)data.url;
         var copy = (Func<object, Task<object>>)data.copy;
+        var open = (Func<object, Task<object>>)data.open;
         var thread = new Thread(new ThreadStart(() => {
           var app = new System.Windows.Application();
           var trayMenu = new ContextMenu();
 
           trayMenu.MenuItems.Add("Open in browser", (x, y) => {
-            Process.Start(url);
+            open(url);
           });
 
           trayMenu.MenuItems.Add("Copy address", (x, y) => {
             copy(url);
+          });
+
+          trayMenu.MenuItems.Add("Open quest directory", (x, y) => {
+            open(QUEST_PATH);
           });
 
           trayMenu.MenuItems.Add("Quit", (x, y) => {
@@ -60,6 +71,8 @@ edge.func(
       }
     }'''
 )(
-  url: url
+  QUEST_PATH: QUEST_PATH
   copy: copy
+  open: open
+  url: url
 )

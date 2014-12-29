@@ -1,4 +1,4 @@
-var launchBrowser = require('./lib/launch-browser');
+var launchBrowser = require('./lib/open');
 var bodyParser = require('body-parser');
 var systemIcon = require('./lib/system-icon');
 var findPort = require('find-port');
