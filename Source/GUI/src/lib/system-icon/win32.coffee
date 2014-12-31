@@ -5,7 +5,7 @@ edge = require 'edge'
 
 ROOT_PATH = join __dirname, '..', '..', '..'
 QUEST_PATH = join ROOT_PATH, 'quests'
-URL = process.argv[2]
+[URL, VERSION] = process.argv[2...]
 
 edge.func(
   typeName: 'TrayIcon'
@@ -33,6 +33,7 @@ edge.func(
     public class TrayIcon {
       public async Task<object> Create(dynamic data) {
         var QUEST_PATH = (string)data.QUEST_PATH;
+        var VERSION = (string)data.VERSION;
         var url = (string)data.url;
         var copy = (Func<object, Task<object>>)data.copy;
         var open = (Func<object, Task<object>>)data.open;
@@ -40,6 +41,9 @@ edge.func(
           var app = new System.Windows.Application();
           var trayMenu = new ContextMenu();
 
+          trayMenu.MenuItems.Add("Evolvix v" + VERSION);
+          trayMenu.MenuItems[0].enabled = false;
+          
           trayMenu.MenuItems.Add("Open in browser", (x, y) => {
             open(url);
           });
@@ -70,9 +74,4 @@ edge.func(
         return null;
       }
     }'''
-)(
-  QUEST_PATH: QUEST_PATH
-  copy: copy
-  open: open
-  url: url
-)
+) {QUEST_PATH, VERSION, copy, open, url}

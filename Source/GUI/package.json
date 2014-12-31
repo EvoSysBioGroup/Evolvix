@@ -1,6 +1,6 @@
 {
   "name": "Evolvix",
-  "version": "0.0.1",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev-start": "node src/index.js"

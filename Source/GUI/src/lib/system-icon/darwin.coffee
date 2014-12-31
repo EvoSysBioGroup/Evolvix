@@ -6,7 +6,7 @@ $ = require 'NodObjC'
 ROOT_PATH = join __dirname, '..', '..', '..'
 QUEST_PATH = join ROOT_PATH, 'quests'
 LOGO_PATH = join ROOT_PATH, 'public', 'img',  'logo-xs.tiff'
-URL = process.argv[2]
+[URL, VERSION] = process.argv[2...]
 
 $.framework 'Cocoa'
 
