@@ -34,17 +34,102 @@
 #///////////////////////////////////////////////////////////////////////////////
 #
 
+from __future__ import print_function
+import sys
+import os
+import subprocess
+from subprocess import Popen, PIPE
+
+if (os.path.isfile("../Evolvix/Python/Evolvix/__init__.py")):
+    sys.path.append(os.path.abspath("../Evolvix/Python"))
+elif (os.path.isfile("../Python/Evolvix/__init__.py")):
+    sys.path.append(os.path.abspath("../Python/"))
+else:
+    print ("**Error: Evolvix python scripts folder not found by git hook template file. Unable to continue.")
+    sys.exit(1)
+    
+    
 #################################################################################
 
-def main(argv):
+def callEvolvixHookHub():
 
+    if os.path.exists("../Evolvix/Python/Evolvix/git/GitHookHub.py"):
+        hookHubPath = os.path.abspath("../Evolvix/Python/Evolvix/git/GitHookHub.py")
+    elif os.path.exists("../Python/Evolvix/git/GitHookHub.py"):
+        hookHubPath = os.path.abspath("../Python/Evolvix/git/GitHookHub.py")
+    else:
+        print ("Unable to find the Evolvix git hook hub script. Expected it to be here: %s" % hookHubPath)
+        return False
+    
+    # The script seems to exist, so assemble the command to call it
+    # This is in the form of "git hook script name" "any command line args passed in here" "stdin without newlines"
+    cmd = ["python", hookHubPath, os.path.basename(sys.argv[0])]
+    cmd.extend(sys.argv[1:])
+    cmd.extend(sys.stdin.read().replace('\n',' ').split())
 
+    # Call the hook hub script that takes care of actually running the hook features
+    hookHubOutput = ""
+    try:
+        hookHubOutput = subprocess.check_output(cmd, universal_newlines=True)
+    except subprocess.CalledProcessError as err:
+        print ("Failed to execute cmd: %s" % (cmd))
+        print ("Ret Code: %s" % (err.returncode))
+        print ("Output: %s" % (err.output))
+        print ("Error: %s" % (err))
+        return False
+
+    print ("Hook hub out: %s" % hookHubOutput)
+    
+    return True
+
+#################################################################################
+
+def callUserScript():
+
+    # Determine user defined script path
+    userScript =  os.path.abspath("user_defined/%s" % os.path.basename(sys.argv[0]))
+
+    stdOut = ""
+    stdErr = ""
+    
+    if os.path.exists(userScript):
+        # Build the command to the user script
+        cmd = [userScript].extend(sys.argv[1:])
+        try:
+            # Execute the script and grab the output
+            subP = Popen(cmd, stdin=PIPE, stdout=PIPE, stderr=PIPE)
+            stdOut, stdErr = subP.communicate(sys.stdin.read())
+        except Exception as err:
+            print ("Failed to execute cmd: %s" % (cmd))
+            print ("Error: %s" % (err))
+            print ("Script output: %s" % stdOut)
+            print ("Script std err: %s" % stdErr)
+            return False
+
+    return True
+
+#################################################################################
+
+def main():
+    
+    errorReturned = False
+    
+    if not callEvolvixHookHub():
+        print ("One of the Evolvix hook options returned a non-zero return code when calling %s. See previous messages for details." % os.path.basename(sys.argv[0]))
+        errorReturned = True
+
+    if not callUserScript():
+        print ("The user defined hook script %s returned a non-zero return code. See previous messages for details." % os.path.basename(sys.argv[0]))
+        errorReturned = True
+        
+    if errorReturned:
+        sys.exit(1)
+    else:
+        sys.exit(0)
+    
 #################################################################################
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
-
-
-
+    main()
 
 

@@ -39,7 +39,18 @@ import argparse
 import subprocess
 import copy
 
-sys.path.append(os.path.abspath("../"))
+if os.path.exists("../Evolvix/Python/Evolvix/__init__.py"):
+    sys.path.append(os.path.abspath("../Evolvix/Python/"))
+elif os.path.exists("../../Python/Evolvix/__init__.py"):
+    sys.path.append(os.path.abspath("../../Python/"))
+elif os.path.exists("../Python/Evolvix/__init__.py"):
+    sys.path.append(os.path.abspath("../Python/"))
+elif os.path.exists("../../Scripts/Python/Evolvix/__init__.py"):
+    sys.path.append(os.path.abspath("../../Scripts/Python/"))
+else:
+    print ("Unable to locate supporting Evolvix scripts in GitHookHub.py. Unable to continue.")
+    sys.exit(1)
+    
 from Evolvix.util import switch
 
 hook_list = ["applypatch-msg", "pre-applypatch", "post-applypatch", "pre-commit", "prepare-commit-msg",

@@ -49,10 +49,10 @@ import argparse
 import subprocess
 import re
 
-if (os.path.isfile("../Evolvix/__init__.py")):
-    sys.path.append(os.path.abspath("../"))
-elif (os.path.isfile("../Scripts/Evolvix/__init__.py")):
-    sys.path.append(os.path.abspath("../Scripts/"))
+if (os.path.isfile("../Python/Evolvix/__init__.py")):
+    sys.path.append(os.path.abspath("../Python"))
+elif (os.path.isfile("../Scripts/Python/Evolvix/__init__.py")):
+    sys.path.append(os.path.abspath("../Scripts/Python/"))
 else:
     sys.exit(1)
 
