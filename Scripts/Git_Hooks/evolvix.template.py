@@ -63,9 +63,10 @@ def callEvolvixHookHub():
     
     # The script seems to exist, so assemble the command to call it
     # This is in the form of "git hook script name" "any command line args passed in here" "stdin without newlines"
-    cmd = ["python", hookHubPath, os.path.basename(sys.argv[0])]
+    cmd = ["python", hookHubPath, "pre-receive"] # os.path.basename(sys.argv[0])]
     cmd.extend(sys.argv[1:])
-    cmd.extend(sys.stdin.read().replace('\n',' ').split())
+    for line in sys.stdin:
+        cmd.extend(line.split())
 
     # Call the hook hub script that takes care of actually running the hook features
     hookHubOutput = ""
@@ -78,8 +79,6 @@ def callEvolvixHookHub():
         print ("Error: %s" % (err))
         return False
 
-    print ("Hook hub out: %s" % hookHubOutput)
-    
     return True
 
 #################################################################################
@@ -88,23 +87,29 @@ def callUserScript():
 
     # Determine user defined script path
     userScript =  os.path.abspath("user_defined/%s" % os.path.basename(sys.argv[0]))
-
+    print ("userScript: %s" % userScript)
+    
     stdOut = ""
     stdErr = ""
     
     if os.path.exists(userScript):
         # Build the command to the user script
-        cmd = [userScript].extend(sys.argv[1:])
+        cmd = [userScript]
+        cmd.extend(sys.argv[1:])
         try:
             # Execute the script and grab the output
+            print ("cmd: ", cmd)
             subP = Popen(cmd, stdin=PIPE, stdout=PIPE, stderr=PIPE)
             stdOut, stdErr = subP.communicate(sys.stdin.read())
+            subP.stdin.close()
         except Exception as err:
             print ("Failed to execute cmd: %s" % (cmd))
             print ("Error: %s" % (err))
             print ("Script output: %s" % stdOut)
             print ("Script std err: %s" % stdErr)
             return False
+    else:
+        print ("Couldn't find userScript: %s" % userScript)
 
     return True
 
