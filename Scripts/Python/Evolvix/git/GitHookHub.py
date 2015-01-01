@@ -1,4 +1,5 @@
-#  @file  EvolvixBuildScript.py
+#!/usr/bin/env python
+#  @file  GitHookHub.py
 #
 #  Licensing of this file is governed by the Evolvix Contributors License Agreement
 #  as described at http://evolvix.org/intro/legal
@@ -6,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 10/30/14  Authors and contributors as listed in the corresponding
+#  Copyright (c) 12/20/14  Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -38,15 +39,22 @@ import os, sys, shutil, errno
 import argparse
 import subprocess
 import copy
+import re
 
+# Look for the Evolvix python script dir.
+
+# The installed path. When it's working in the repo, this is the path it should use
 if os.path.exists("../Evolvix/Python/Evolvix/__init__.py"):
     sys.path.append(os.path.abspath("../Evolvix/Python/"))
-elif os.path.exists("../../Python/Evolvix/__init__.py"):
-    sys.path.append(os.path.abspath("../../Python/"))
-elif os.path.exists("../Python/Evolvix/__init__.py"):
-    sys.path.append(os.path.abspath("../Python/"))
+
+# Use the script inside the working dir of the repo if an installed script isn't found
 elif os.path.exists("../../Scripts/Python/Evolvix/__init__.py"):
     sys.path.append(os.path.abspath("../../Scripts/Python/"))
+    
+# For testing purposes and may be used during development.
+elif os.path.exists("../../../Python/Evolvix/__init__.py"):
+    sys.path.append(os.path.abspath("../../../Python/"))
+
 else:
     print ("Unable to locate supporting Evolvix scripts in GitHookHub.py. Unable to continue.")
     sys.exit(1)
@@ -57,9 +65,6 @@ hook_list = ["applypatch-msg", "pre-applypatch", "post-applypatch", "pre-commit"
              "commit-msg", "post-commit", "pre-rebase", "post-checkout", "post-merge", "pre-push",
              "pre-receive", "update", "post-receive", "post-update", "pre-auto-gc", "post-rewrite"]
 
-# A hack to pass the remaining arguments around as we process the list across functions.
-remaining_args = sys.argv[1:]
-
 #################################################################################
 
 def main():
@@ -69,11 +74,11 @@ def main():
     # run if appropriate for this feature
     # throw !0 return code if any features do
 
-    args = parse_args()
+    args, remaining_args = parse_args()
 
     process_command_line(args)
 
-    parse_hook_args(args)
+    parse_hook_args(args, remaining_args)
 
     print (vars(args))
 
@@ -84,8 +89,6 @@ def main():
 
 def parse_args():
 
-    global remaining_args
-    
     parser = argparse.ArgumentParser(description='The Evolvix git hook hub. Where all Evolvix hooks are processed.')
     parser.add_argument('hook_name', type=str, choices=hook_list,
                         help='Hook - This is the name of the git hook that generated this call.'+
@@ -93,13 +96,16 @@ def parse_args():
     parser.add_argument('--install', action='store_true', help='Install the hook scripts to use the Evolvix git hook feature manager. ' +
                         'The script will create the hook scripts if they do not already exist. ' +
                         'And it will make backups and attempt to add the appropriate code to existing files if they do exists.')
+    parser.add_argument('--uninstall', action='store_true', help='Uninstall the hook scripts and supporting files. ' +
+                        'And it will make backups of the current scripts, just in case.')
+    remaining_args = sys.argv[1:]
     args_ns, remaining_args = parser.parse_known_args(args=remaining_args)
     
-    return args_ns
+    return (args_ns, remaining_args)
 
 #################################################################################
 
-def parse_hook_args(args_ns):
+def parse_hook_args(args_ns, remaining_args):
 
     parser = addHookSpecificArgs(args_ns.hook_name)
 
@@ -113,7 +119,10 @@ def parse_hook_args(args_ns):
 
 def process_command_line(args):
     if args.install:
-        installHooks()
+        installHookManager()
+        sys.exit(0)
+    if args.uninstall:
+        uninstallHookManager()
         sys.exit(0)
         
 
@@ -243,7 +252,19 @@ def addArgGroup_post_rewrite(parser):
 
 #################################################################################
 
-def installHooks():
+def installHookManager():
+
+# This assumes a pretty simple existing hook presence, if any.
+# If it's more complicated than a single hook (e.g. support scripts) this
+# will fail to copy them correctly and will probably break stuff.
+#
+# If that's the case, the user probably knows what they're doing and will
+# ready this (hopefully). In which case, you should just install this
+# manually. I'll try to put together a short write up on how to do that in
+# the top level scripts dir or in the user docs at some point.
+#
+# This could be made to work with other hook managers automatically, but
+# would require some more effort to make sure everything plays nice together.
 
     git_dir = ""
     cmd = ["git", "rev-parse", "--git-dir"]
@@ -255,28 +276,99 @@ def installHooks():
         print (cmd_output)
         return False
 
+    # Set up the paths of the relevant dirs
     git_dir = git_dir.decode().rstrip()
     hooks_dir =  "%s/hooks" % git_dir
     backup_dir = "%s/backup" % hooks_dir
-    
+    user_hooks_dir = "%s/user_hooks" % hooks_dir
+
+    # Loop through all the possible git hooks
     for script in hook_list:
         script_path = "%s/%s" % (hooks_dir, script)
+        
+        # If a script exists, then we need to back it up and move a copy into the user hooks dir
+        if os.path.exists(script_path):
+        
+            script_file = open(script_path, "r")
+            script_file.readline()
+            name_line = script_file.readline()
+            if not re.search("evolvix_hook.template", name_line):
+                if not os.path.exists(backup_dir):
+                    os.mkdir(backup_dir)
+                if not os.path.exists(user_hooks_dir):
+                    os.mkdir(user_hooks_dir)
+                backup_path = "%s/%s" % (backup_dir, script)
+                user_hook_path = "%s/%s" % (user_hooks_dir, script)
+                count = 1
+                while os.path.exists(backup_path):
+                    count += 1
+                    backup_path = "%s/%s_%s" % (backup_dir, script, count)
+                    if (count > 1000):
+                        print ("You should probably consider cleaning out the git hook backup folder.\n\n" +
+                               "That folder can be found at: %s" % backup_dir)
+                        break
+                shutil.copy(script_path, backup_path)
+                shutil.copy(script_path, user_hook_path)
+
+        # Now that all the other details are taken care of, copy the template file to the hook dir
+        template_path = os.path.abspath("%s/../Scripts/Git_Hooks/evolvix_hook.template" % git_dir)
+        shutil.copy(template_path, script_path)
+
+    return True
+
+#################################################################################
+
+def uninstallHookManager():
+
+    git_dir = ""
+    cmd = ["git", "rev-parse", "--git-dir"]
+    try:
+        git_dir = subprocess.check_output(cmd)
+    except subprocess.CalledProcessError as err:
+        print ("Failed to execute cmd: %s" % (cmd))
+        print ("Error: %s" % (err))
+        print (cmd_output)
+        return False
+
+    # Set up the paths of the relevant dirs
+    git_dir = git_dir.decode().rstrip()
+    hooks_dir =  "%s/hooks" % git_dir
+    backup_dir = "%s/backup" % hooks_dir
+    user_hooks_dir = "%s/user_hooks" % hooks_dir
+
+    # Loop through all the possible git hooks
+    for script in hook_list:
+        script_path = "%s/%s" % (hooks_dir, script)
+        
+        # Back up any existing script
         if os.path.exists(script_path):
             if not os.path.exists(backup_dir):
                 os.mkdir(backup_dir)
-            backup_path = "%s/%s" % (backup_dir, script)
+            backup_path      = "%s/%s" % (backup_dir, script)
             count = 1
             while os.path.exists(backup_path):
                 count += 1
                 backup_path = "%s/%s_%s" % (backup_dir, script, count)
-            shutil.copy(script_path, backup_path)
-            # Add some code to insert the proper calling code into the existing file
-        else:
-            template_path = os.path.abspath("%s/../Scripts/Git_Hooks/evolvix.template" % git_dir)
-            shutil.copy(template_path, script_path)
+                if (count > 1000):
+                    print ("\n\nYou should probably consider cleaning out the git hook backup folder.\n" +
+                           "That folder can be found at: %s\n\n" % backup_dir)
+                    break
+            # Move the hook into the backup dir, which also removes it from the hook dir
+            shutil.move(script_path, backup_path)
+
+        # Move the user hook if one exists
+        user_hook_path = "%s/%s" % (user_hooks_dir, script)
+        if os.path.exists(user_hook_path):
+            shutil.move(user_hook_path, script_path)
+
+        # I'm disabling this for now, since we are doing a rather indelicate uninstall
+        # and would rather not delete something by accident
+        #
+        # if os.path.exists(user_hooks_dir):
+        #     shutil.rmtree(user_hooks_dir, ignore_errors=True)
 
     return True
-
+    
 #################################################################################
 
 if __name__ == "__main__":
