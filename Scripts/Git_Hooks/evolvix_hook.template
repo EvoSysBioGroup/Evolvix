@@ -38,18 +38,22 @@
 
 function main
 {
-    user_script_ret_code=0
+    # Get the name of the hook that was called. 
+    hook=$(basename "$BASH_SOURCE")   
+    stdin=
+    getStdin
+
+    ret_code=0
     call_user_script
-    user_script_ret_code=$?
+    ret_code=$?
     call_evolvix_hook_hub
     
-    exit $(expr $user_script_ret_code + $?)
+    exit $(expr $ret_code + $?)
 
 }
 
 function call_user_script
-{    
-    hook=$(basename "$BASH_SOURCE")
+{
     user_script=user_defined/$hook
     
     if ( ! [ -f "$user_script" ]); then
@@ -71,6 +75,38 @@ function call_user_script
         echo && echo && echo 
     fi
     
+    output=$(printf "$stdin" | $executable $user_script $cmd_line_args)
+    ret_code=$?
+    printf "%s\n" "$output"
+    return $ret_code
+}
+
+function call_evolvix_hook_hub
+{
+
+    # Find the script location
+    if [ -f "../Evolvix/Python/Evolvix/git/GitHookHub.py" ]; then
+        hookHubPath="../Evolvix/Python/Evolvix/git/GitHookHub.py"
+    elif [ -f "../Python/Evolvix/git/GitHookHub.py" ]; then
+        hookHubPath="../Python/Evolvix/git/GitHookHub.py"
+    else
+        echo && echo && echo 
+        echo \*\* Error \*\* Unable to find the Evolvix git hook hub script. This is a fatal error.
+        echo Either this script should be disabled \(renamed or removed\)\, or the Evolvix hook hub scripts needs to be installed.
+        echo && echo && echo
+        return 1
+    fi
+    
+    # Strip out the newlines so we can pass this to the script on the command line
+    stdin_one_line=$(printf "$stdin" | tr '\r\n' ' ')
+    output=$($executable $hookHubPath $hook $cmd_line_args $stdin_one_line)
+    ret_code=$?
+    printf "%s\n" "$output"
+    return $ret_code
+}
+
+function getStdin
+{
     stdin=
     while true; do
         read line
@@ -80,60 +116,11 @@ function call_user_script
     done
     stdin=$stdin\\n$line
     stdin=${stdin##'\n'}
-    stdin=${stdin%%'\n'}
-    
-    output=$(printf "$stdin" | $executable $user_script $cmd_line_args)
-#    output=$(printf "$stdin" | $executable $user_script $1 $2 $3)
-    ret_code=$?
-    printf "%s\n" "$output"
-    return $ret_code
+    stdin=${stdin%%'\n'}    
 }
-
-function call_evolvix_hook_hub
-{
-
-    if [ -f "../Evolvix/Python/Evolvix/git/GitHookHub.py" ]; then
-        hookHubPath="../Evolvix/Python/Evolvix/git/GitHookHub.py"
-    elif [ -f "../Python/Evolvix/git/GitHookHub.py" ]; then
-        hookHubPath="../Python/Evolvix/git/GitHookHub.py"
-    else
-        echo && echo && echo 
-        echo \*\* Error \*\* Unable to find the Evolvix git hook hub script. This is a fatal error.
-        echo Either this script should be disabled\, or the Evolvix hook hub scripts needs to be installed.
-        echo && echo && echo
-        return 1
-    fi
-    
-    echo $hookHubPath
-}
-
 
 cmd_line_args=$@
 
 main
-
-
-
-# def callEvolvixHookHub():
-
-    # # The script seems to exist, so assemble the command to call it
-    # # This is in the form of "git hook script name" "any command line args passed in here" "stdin without newlines"
-    # cmd = ["python", hookHubPath, "pre-receive"] # os.path.basename(sys.argv[0])]
-    # cmd.extend(sys.argv[1:])
-    # for line in sys.stdin:
-        # cmd.extend(line.split())
-
-    # # Call the hook hub script that takes care of actually running the hook features
-    # hookHubOutput = ""
-    # try:
-        # hookHubOutput = subprocess.check_output(cmd, universal_newlines=True)
-    # except subprocess.CalledProcessError as err:
-        # print ("Failed to execute cmd: %s" % (cmd))
-        # print ("Ret Code: %s" % (err.returncode))
-        # print ("Output: %s" % (err.output))
-        # print ("Error: %s" % (err))
-        # return False
-
-    # return True
 
 # #################################################################################
