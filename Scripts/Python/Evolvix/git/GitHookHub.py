@@ -36,10 +36,6 @@
 
 from __future__ import print_function
 import os, sys, shutil, errno
-import argparse
-import subprocess
-import copy
-import re
 
 # Look for the Evolvix python script dir.
 
@@ -60,12 +56,22 @@ else:
     sys.exit(1)
     
 from Evolvix.util import switch
+from Evolvix.git import features
+
+import argparse
+import subprocess
+import copy
+import re
+import imp
 
 hook_list = ["applypatch-msg", "pre-applypatch", "post-applypatch", "pre-commit", "prepare-commit-msg",
              "commit-msg", "post-commit", "pre-rebase", "post-checkout", "post-merge", "pre-push",
              "pre-receive", "update", "post-receive", "post-update", "pre-auto-gc", "post-rewrite"]
-
-#################################################################################
+             
+top_level = ""
+git_dir = ""
+             
+###############################################################################
 
 def main():
 
@@ -73,19 +79,45 @@ def main():
     # iterate through features
     # run if appropriate for this feature
     # throw !0 return code if any features do
+    
+    if not initialize():
+        sys.exit(1)
 
     args, remaining_args = parse_args()
-
     process_command_line(args)
-
     parse_hook_args(args, remaining_args)
-
+    
     print (vars(args))
 
-    return True
-    
+    return call_features(args)
 
-#################################################################################
+
+###############################################################################
+
+def initialize():
+
+    global top_level
+    global git_dir
+
+    top_level = ""
+    cmd = ["git", "rev-parse", "--show-toplevel"]
+    try:
+        top_level = subprocess.check_output(cmd)
+    except subprocess.CalledProcessError as err:
+        print ("Failed to execute cmd: %s" % (cmd))
+        print ("Error: %s" % (err))
+        print (top_level)
+        return False
+        
+    # Clean up the output
+    top_level = top_level.decode().rstrip()
+    
+    # Make a global for the git_dir for convenience
+    git_dir = os.path.join(top_level, '.git')
+
+    return True
+
+###############################################################################
 
 def parse_args():
 
@@ -103,7 +135,7 @@ def parse_args():
     
     return (args_ns, remaining_args)
 
-#################################################################################
+###############################################################################
 
 def parse_hook_args(args_ns, remaining_args):
 
@@ -115,7 +147,7 @@ def parse_hook_args(args_ns, remaining_args):
 
     return args_ns
 
-#################################################################################
+###############################################################################
 
 def process_command_line(args):
     if args.install:
@@ -126,7 +158,56 @@ def process_command_line(args):
         sys.exit(0)
         
 
-#################################################################################
+###############################################################################
+
+def call_features(args):
+
+    gitcfg_features = ""
+    cmd = ["git", "config", "--get-all", "Evolvix.EnabledFeatures"]
+    try:
+        gitcfg_features = subprocess.check_output(cmd)
+    except subprocess.CalledProcessError as err:
+        print ("Failed to execute cmd: %s" % (cmd))
+        print ("Error: %s" % (err))
+        print (gitcfg_features)
+        return False
+
+    # Clean up the output
+    gitcfg_features = gitcfg_features.decode().rstrip()
+    gitcfg_features = gitcfg_features.split()
+    
+    # Get the directory of the features module
+    try:
+        f, feature_dir, d = imp.find_module("features")
+    except ImportError as err:
+        print ("Unable to fine the features module. Unable to continue.")
+        return False
+        
+    # Get available features based on files in the features folder
+    available_features = [ os.path.splitext(f)[0] for f in os.listdir(feature_dir)
+                                     if (os.path.isfile(os.path.join(feature_dir,f)) and not re.search("__*", f)) ]
+    
+    enabled_features = [x for x in gitcfg_features if x in available_features]
+    unknown_features = [x for x in gitcfg_features if x not in available_features]
+    
+    if unknown_features:
+        print("Unknown Evolvix git hooks detected: %s" % unknown_features)
+        print("The Evolvix git hook manager will not be able to run those. Ignoring configuration.")
+
+    # Add the features dir directly to the path so we can access the modules dynamically
+    sys.path.append(os.path.abspath(feature_dir))
+
+    # The business part of the function.  Call all of the enabled features
+    all_features_passed = True
+    for feature in enabled_features:
+        dyn_mod = __import__ (feature)
+        if not getattr(dyn_mod, feature)(args):
+            print ("Feature %s failed" % feature)
+            all_features_passed = False
+        
+    return all_features_passed
+
+###############################################################################
 
 def addHookSpecificArgs(hook):
 
@@ -180,7 +261,7 @@ def addHookSpecificArgs(hook):
         return parser
         
 
-#################################################################################
+###############################################################################
 
 def addArgGroup_applypatch_msg(parser):
     argGroup = parser.add_argument_group('applypatch-msg', 'Hook specific arguments.')
@@ -242,7 +323,7 @@ def addArgGroup_update(parser):
 
 def addArgGroup_post_update(parser):
     argGroup = parser.add_argument_group('post-update', 'Hook specific arguments.')
-    argGroup.add_argument('ref_name', type=str, nargs='+')
+    argGroup.add_argument('updated_refs', type=str, nargs='+')
 
 def addArgGroup_post_rewrite(parser):
     argGroup = parser.add_argument_group('post-rewrite', 'Hook specific arguments.')
@@ -250,7 +331,7 @@ def addArgGroup_post_rewrite(parser):
     argGroup.add_argument('old_sha1', type=str)
     argGroup.add_argument('new_sha1', type=str)
 
-#################################################################################
+###############################################################################
 
 def installHookManager():
 
@@ -266,18 +347,7 @@ def installHookManager():
 # This could be made to work with other hook managers automatically, but
 # would require some more effort to make sure everything plays nice together.
 
-    git_dir = ""
-    cmd = ["git", "rev-parse", "--git-dir"]
-    try:
-        git_dir = subprocess.check_output(cmd)
-    except subprocess.CalledProcessError as err:
-        print ("Failed to execute cmd: %s" % (cmd))
-        print ("Error: %s" % (err))
-        print (cmd_output)
-        return False
-
     # Set up the paths of the relevant dirs
-    git_dir = git_dir.decode().rstrip()
     hooks_dir =  "%s/hooks" % git_dir
     backup_dir = "%s/backup" % hooks_dir
     user_hooks_dir = "%s/user_hooks" % hooks_dir
@@ -311,12 +381,12 @@ def installHookManager():
                 shutil.copy(script_path, user_hook_path)
 
         # Now that all the other details are taken care of, copy the template file to the hook dir
-        template_path = os.path.abspath("%s/../Scripts/Git_Hooks/evolvix_hook.template" % git_dir)
+        template_path = os.path.abspath("%s/../Scripts/Python/Evolvix/git/evolvix_hook.template" % git_dir)
         shutil.copy(template_path, script_path)
 
     return True
 
-#################################################################################
+###############################################################################
 
 def uninstallHookManager():
 
@@ -369,8 +439,8 @@ def uninstallHookManager():
 
     return True
     
-#################################################################################
+###############################################################################
 
 if __name__ == "__main__":
-    main() #sys.argv[1:])
+    main()
 
