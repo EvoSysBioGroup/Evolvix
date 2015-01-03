@@ -111,7 +111,7 @@ def findWinCompiler():
     try:
         winCompilers = {
             'Visual Studio 14 Win64'      :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 14.0\\VC\\bin\\cl.exe',
-            'Visual Studio 12 2013 Win64' :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 12.0\\VC\\bin\\cl.exe'
+            'Visual Studio 12 Win64'      :os.environ['ProgramFiles(x86)']+'\\Microsoft Visual Studio 12.0\\VC\\bin\\cl.exe'
         }
     except:
         pass
