@@ -35,55 +35,258 @@
 #///////////////////////////////////////////////////////////////////////////////
 
 from __future__ import print_function
-import os
-import sys
+import os, sys
 import argparse
 import subprocess
-import platform
 import shutil
-import distutils.dir_util
+import re
+import hashlib
+
+is_bare = False
+top_dir = ""
+git_dir = ""
+
+buildPlatforms = [
+    'x86_64_Windows8',
+    'x86_64_Ubuntu14',
+    'x86_64_RedHat7',
+    'x86_64_Fedora20'
+]
+                      
+###############################################################################
+
+def main():
+    
+    # Initial the script environment and variables
+    if (not initialize()):
+        printNotificationMessage ("Fatal Error: Initialization of the script failed. \n\n" +
+                                  "Skipping all subsequent steps.", "Error")
+        return False
+    
+    # Process any of the command line arguments that should be handled prior
+    # to getting down to business
+    if (not processArguments()):
+        printNotificationMessage ("Fatal Error: Processing of command line arguments failed.\n\n" +
+                                  "Skipping all subsequent steps.", "Error")
+        return False
+
+    # Get down to business. Prep the commit for submission in the BaTLab
+    if (not prepCommit()):
+        printNotificationMessage ("Fatal Error: Prepping of the commit failed. \n\n" + 
+                                  "Skipping all subsequent steps.", "Error")
+        return False
+
+    # Submit the BaT request
+    if (not submitBaTRequest()):
+        printNotificationMessage ("Fatal Error: Prepping of the commit failed. \n\n" +
+                                  "Skipping all subsequent steps.", "Error")
+        return False
+        
+
+###############################################################################
+
+def initialize():
+    
+    ret_val = True
+    if not setGlobalPaths(): ret_val = False
+    if not parseArgs(): ret_val = False
+
+    # Look for the Evolvix python script dir.
+
+    if os.path.exists(os.path.join(git_dir, "Evolvix", "Python", "Evolvix")):
+        sys.path.append(os.path.abspath(os.path.join(git_dir, "Evolvix", "Python")))
+    elif os.path.exists(os.path.join(git_dir, "..", "Scripts", "Python", "Evolvix")):
+        sys.path.append(os.path.abspath(os.path.join(git_dir, "..", "Scripts", "Python")))
+    else:
+        printNotificationMessage("Unable to locate supporting Evolvix scripts " +
+                                 "in GitHookHub.py. Unable to continue.", "Error")
+        ret_val = False
+    
+    # Make sure the test dir exists. If not, create it.
+    if not os.path.exists(test_dir):
+        from Evolvix.util import mkdir_p
+        mkdir_p(test_dir)
+
+    return ret_val
 
 
-#################################################################################
+###############################################################################
+
+def processArguments():
+    
+    return True
+
+
+###############################################################################
+
+def prepCommit():
+    
+    output = ""
+
+    # Pull all the refs from remote (you did make a --mirror clone, right?)
+    # TODO : Get this working with a regular repo.  I didn't have time to
+    #        get all the logic working for dealing with branching and what
+    #        have you. That would be good to have.
+    if not gitRemoteUpdate(): return False
+
+    # Try to build the full repo path
+    working_repo = getWorkingRepoDir()
+    if not bool(working_repo): return False
+
+    # Now make a copy of the repo to work in
+    if not cloneBareRepo(working_repo): return False
+    
+    # TODO : Install hooks if any
+    
+    # TODO : Configure NMI Submit doc
+    # 
+        # Name:  git show --format="%aN" COMMIT_ID
+        # Email: git show --format="%aE" COMMIT_ID
+    # 
+    
+    return True
+
+###############################################################################
+
+def gitRemoteUpdate():
+    try:
+        checkOutput(["git", "remote", "update", "--prune"])
+        checkOutput(["git", "fetch", "--quiet", "--recurse-submodules=yes"])
+    except: return False
+
+###############################################################################
+
+def gitCfgTestDir():    
+    try: 
+        output = checkOutput(["git", "config", "--get", "Evolvix.TestDir"])
+        return (output.decode().rstrip(), True)
+    except: return ("", False)
+
+###############################################################################
+
+def cloneBareRepo(working_repo):
+    try:
+        checkOutput(["git", "clone", "--quiet", "--single-branch",
+                     "--branch", args.ref, git_dir, os.path.abspath(working_repo)])
+    except:
+        return False
+    
+    return True
+
+###############################################################################
+
+def getWorkingRepoDir():
+    
+    repo_base_dir = os.path.join(test_dir, args.commit[12:])
+    working_repo = repo_base_dir
+    if os.path.exists(repo_base_dir):
+        if args.force:
+            length = 6
+            while (os.path.exists(working_repo) and length <= 40):
+                working_repo = repo_base_dir + "_" + hashlib.sha1(args.ref.encode()).hexdigest()[length:]
+                length += 1
+            if length > 40:
+                printNotificationMessage("Something is wrong with creating " +
+                                         "the working test repository folder path.",
+                                         "Error")
+                return False
+        else:
+            print ("Commit %s on ref %s is already being processed.  Probably several " +
+                   "refs were pushed on the same commit. This commit will not be tested " +
+                   "in combination with this ref. Use --force to force testing.")
+            return False
+    return working_repo
+
+###############################################################################
+
+def submitBaTRequest():
+    
+    return True
+
+
+###############################################################################
+
+def checkOutput(cmd):
+    
+    try:
+        output = subprocess.check_output(cmd)
+        return output
+    except Exception as err:
+        print ("Failed to execute cmd: %s" % (cmd))
+        print ("Error: %s" % (err))
+        print ("Output: %s" % output)
+        raise err
+
+        
+###############################################################################
+
+def setGlobalPaths():
+    
+    global top_dir
+    global git_dir
+    global test_dir
+
+    # Use git to determine if this a bare repo or to get the top level dir
+    try:
+        git_dir = checkOutput(["git", "rev-parse", "--git-dir"]).decode().rstrip()
+        if not checkOutput(["git", "rev-parse", "--is-bare-repository"]).decode().rstrip() == "true":
+            top_dir = checkOutput(["git", "rev-parse", "--show-toplevel"]).decode().rstrip()
+        else:
+            is_bare = True
+    except: return False
+    
+    # get the directory to use as the working dir
+    test_dir, foundTestDir = gitCfgTestDir()
+    if not foundTestDir:
+        printNotificationMessage("Evolvix.TestDir is likely not set.\nTry calling:\n\n" +
+                                 "'git config Evolvix.TestDir <dir>'\n\nWhere <dir> is " +
+                                 "where you want the temp test folders to go.", "Error")
+        return False
+    return True
+
+###############################################################################
 
 def parseArgs():
-    parser = argparse.ArgumentParser(description='Sets up for building and testing in the BaTLab.')
 
+    global args
+    
+    parser = argparse.ArgumentParser(description='Sets up for building and testing in the BaTLab.')
     parser.add_argument('-v', '--verbose', help='Give extra information during the script execution.', action='store_true')
     parser.add_argument('-c', '--clean', help='Clean build directory prior to CMake meta-build.', action='store_true')
+    parser.add_argument('-f', '--force', help='Force the testing of all ref/commit combinations', action='store_true')
     parser.add_argument('-p','--platform', type=str, choices=buildPlatforms.append('All'), nargs='*', default='All', help='Specify which platform to BaT on.')
-
     parser.add_argument('build', type=str, choices=['Release', 'Debug'], nargs='?', default='Release', help='Specifies the build type for make-like generators.')
-
-    parser.add_argument('commit', type=str, nargs=1, help='Specifies the build type for make-like generators.')
+    parser.add_argument('ref', type=str, help='Specifies the build type for make-like generators.')
+    parser.add_argument('commit', type=str, help='Specifies the build type for make-like generators.')
 
     args = parser.parse_args()
-    return args
+    
+    if len(args.commit) != 40:
+        printNotificationMessage ("Fatal Error: Commit sha1 appears to be invalid. \n\nReason: Incorrect length.\nSHA1: %s\nLength: %i" % (args.commit, len(args.commit)), "Error")
+        return False
+    elif not bool(re.match(r'^[A-Fa-f0-9]+$', args.commit)):
+        printNotificationMessage ("Fatal Error: Commit sha1 appears to be invalid. \n\nReason: Invalid characters detected.\nSHA1: %s" % args.commit, "Error")
+        return False
+        
+    return True
 
 
-#################################################################################
+###############################################################################
 
-def printConfigurationDetails():
-    print ("---------------------------------------------------")
-    print ("prjRoot  : %s" %prjRoot)
-    print ("---------------------------------------------------\n\n")
-
-
-
-#################################################################################
-
-def printErrorMessage(msg):
+def printNotificationMessage(msg, level):
 
     if (not isinstance(msg, str)):  # This is a bit of a hack. Will fail if UNICODE is passed.  Should actually check for basestring to be 2.x compliant
-        printErrorMessage("Developer Error: The printErrorMessage function was called with a type that is not a string.")
+        printNotificationMessage("Developer Error: The printNotificationMessage function was called with a type that is not a string.", "Warning")
+        return False
     
     if (msg == ""):
-        printErrorMessage("Developer Error: The printErrorMessage function was called with an empty message string.  Some message is required.")
+        printNotificationMessage("Developer Error: The printNotificationMessage function was called with an empty message string.  Some message is required.", "Warning")
+        return False
     
     print("\n\n\n")
     print("**********************************************************")
     print("**********                                      **********")
-    print("********         Error Message                    ********")
+    print("********              %s Message               ********" % level)
     print("**********                                      **********")
     print("**********************************************************\n\n")
     print(msg)
@@ -92,18 +295,7 @@ def printErrorMessage(msg):
     print("**********************************************************")
 
 
-#################################################################################
-
-# Get nuclear on the rep
-def cleanRepo():
-    
-    for fsObject in os.listdir(prjRoot):
-        if (not fsObjects == '.git'):
-            removeFSObject(os.path.join(prjRoot, fsObject))
-                           
-    return True
-
-#################################################################################
+###############################################################################
 
 # Remove directory forcefully.
 def cleanDir(dirPath):
@@ -111,121 +303,17 @@ def cleanDir(dirPath):
     os.mkdir(dirPath)
 
 
-#################################################################################
+###############################################################################
 def removeFSObject(fsObjectPath):
     if os.path.isfile(fsObjectPath)  : os.remove(fsObjectPath)
     elif os.path.isdir(fsObjectPath) : shutil.rmtree(fsObjectPath)
 
 
-#################################################################################
-
-def identifyOS():
-
-    global isWindows, isLinux, isMac
-
-    isWindows = (platform.system().lower().find("windows") > -1)
-    if (isWindows): osMsg = "Found Windows OS."
-
-    isLinux = (platform.system().lower().find("linux") > -1)
-    if (isLinux): osMsg = "Found linux based OS."
-
-    isMac = (platform.system().lower().find("darwin") > -1)
-    if (isMac): osMsg = "Found OS X operating system."
-
-    if (isWindows or isLinux or isMac):
-        print ("\n" + osMsg + "\n")
-    else:
-        printErrorMessage ("Unsupported operating system detected: " + platform.system() + ". Please contact developers.")
-        return False
-
-    return True
-
-
-#################################################################################
-
-def setGlobalPaths():
-    
-    global prjRoot
-
-    # Use git, since its probably the most accurate way to get the top level dir
-    prjRoot = ""
-    cmd = ["git", "rev-parse", "--show-toplevel"]
-    try:
-        prjRoot = subprocess.check_output(cmd)
-    except subprocess.CalledProcessError as err:
-        print ("Failed to execute cmd: %s" % (cmd))
-        print ("Error: %s" % (err))
-        print (prjRoot)
-        return False
-    
-    prjRoot = prjRoot.decode().rstrip()
-
-
-#################################################################################
-
-def processArguments():
-    
-    if (args.verbose):
-        printConfigurationDetails()
-
-    return True
-
-
-#################################################################################
-
-def initialize():
-    
-    # Setup global paths
-    setGlobalPaths()
-    
-    # Identify current OS.
-    if (not identifyOS()):
-        return False
-    
-    # Parse the input arguments
-    global args
-    args = parseArgs()
-
-    return True
-
-
-#################################################################################
-
-def main(argv):
-    
-    global prjRoot
-    global isWindows, isLinux, isMac
-    global args
-    global buildPlatforms
-    
-    buildPlatforms = [
-                      'x86_64_Windows8',
-                      'x86_64_Ubuntu14',
-                      'x86_64_RedHat7',
-                      'x86_64_Fedora20'
-                      ]
-    
-    # Initial the script environment and variables
-    if (not initialize()):
-        printErrorMessage ("Fatal Error: Initialization of the script failed. \n\nSkipping all subsequent steps.")
-        sys.stdout.flush()
-        return False
-    
-    # Process any of the command line arguments that are handled before configuration or meta-build
-    if (not processArguments()):
-        printErrorMessage ("Fatal Error: Processing of command line arguments failed. \n\nSkipping all subsequent steps.")
-        sys.stdout.flush()
-        return False
-
-
-# Name:  git show --format="%aN" COMMIT_ID
-# Email: git show --format="%aE" COMMIT_ID
-
+###############################################################################
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
 
-
-
-
-
+    if main():
+        sys.exit(0)
+    else:
+        sys.exit(1)
