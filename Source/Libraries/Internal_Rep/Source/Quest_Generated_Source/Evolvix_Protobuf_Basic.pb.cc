@@ -496,6 +496,7 @@ const int ParseLocation::kStartPositionFieldNumber;
 ParseLocation::ParseLocation()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.ParseLocation)
 }
 
 void ParseLocation::InitAsDefaultInstance() {
@@ -505,6 +506,7 @@ ParseLocation::ParseLocation(const ParseLocation& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.ParseLocation)
 }
 
 void ParseLocation::SharedCtor() {
@@ -516,6 +518,7 @@ void ParseLocation::SharedCtor() {
 }
 
 ParseLocation::~ParseLocation() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.ParseLocation)
   SharedDtor();
 }
 
@@ -546,31 +549,44 @@ ParseLocation* ParseLocation::New() const {
 }
 
 void ParseLocation::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    file_id_ = GOOGLE_LONGLONG(0);
-    linenumber_ = GOOGLE_LONGLONG(0);
-    startposition_ = GOOGLE_LONGLONG(0);
-  }
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<ParseLocation*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  ZR_(file_id_, startposition_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
 
 bool ParseLocation::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.ParseLocation)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional int64 File_ID = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::int64, ::google::protobuf::internal::WireFormatLite::TYPE_INT64>(
                  input, &file_id_)));
           set_has_file_id();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(16)) goto parse_LineNumber;
         break;
@@ -578,15 +594,14 @@ bool ParseLocation::MergePartialFromCodedStream(
 
       // optional int64 LineNumber = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 16) {
          parse_LineNumber:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::int64, ::google::protobuf::internal::WireFormatLite::TYPE_INT64>(
                  input, &linenumber_)));
           set_has_linenumber();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(24)) goto parse_StartPosition;
         break;
@@ -594,25 +609,25 @@ bool ParseLocation::MergePartialFromCodedStream(
 
       // optional int64 StartPosition = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 24) {
          parse_StartPosition:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::int64, ::google::protobuf::internal::WireFormatLite::TYPE_INT64>(
                  input, &startposition_)));
           set_has_startposition();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -620,12 +635,18 @@ bool ParseLocation::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.ParseLocation)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.ParseLocation)
+  return false;
 #undef DO_
 }
 
 void ParseLocation::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.ParseLocation)
   // optional int64 File_ID = 1;
   if (has_file_id()) {
     ::google::protobuf::internal::WireFormatLite::WriteInt64(1, this->file_id(), output);
@@ -645,10 +666,12 @@ void ParseLocation::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.ParseLocation)
 }
 
 ::google::protobuf::uint8* ParseLocation::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.ParseLocation)
   // optional int64 File_ID = 1;
   if (has_file_id()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(1, this->file_id(), target);
@@ -668,6 +691,7 @@ void ParseLocation::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.ParseLocation)
   return target;
 }
 
@@ -784,6 +808,7 @@ const int Item_ID_Core::kMemoIDFieldNumber;
 Item_ID_Core::Item_ID_Core()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
 }
 
 void Item_ID_Core::InitAsDefaultInstance() {
@@ -793,22 +818,25 @@ Item_ID_Core::Item_ID_Core(const Item_ID_Core& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
 }
 
 void Item_ID_Core::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
   current_id_ = GOOGLE_ULONGLONG(0);
   final_id_ = GOOGLE_ULONGLONG(0);
-  memo_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  memo_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
 Item_ID_Core::~Item_ID_Core() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
   SharedDtor();
 }
 
 void Item_ID_Core::SharedDtor() {
-  if (memo_id_ != &::google::protobuf::internal::kEmptyString) {
+  if (memo_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete memo_id_;
   }
   if (this != default_instance_) {
@@ -837,35 +865,51 @@ Item_ID_Core* Item_ID_Core::New() const {
 }
 
 void Item_ID_Core::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    current_id_ = GOOGLE_ULONGLONG(0);
-    final_id_ = GOOGLE_ULONGLONG(0);
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<Item_ID_Core*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 7) {
+    ZR_(current_id_, final_id_);
     if (has_memo_id()) {
-      if (memo_id_ != &::google::protobuf::internal::kEmptyString) {
+      if (memo_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         memo_id_->clear();
       }
     }
   }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
 
 bool Item_ID_Core::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional uint64 Current_ID = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
                  input, &current_id_)));
           set_has_current_id();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(16)) goto parse_Final_ID;
         break;
@@ -873,15 +917,14 @@ bool Item_ID_Core::MergePartialFromCodedStream(
 
       // optional uint64 Final_ID = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 16) {
          parse_Final_ID:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
                  input, &final_id_)));
           set_has_final_id();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Memo_ID;
         break;
@@ -889,26 +932,27 @@ bool Item_ID_Core::MergePartialFromCodedStream(
 
       // optional string Memo_ID = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 26) {
          parse_Memo_ID:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_memo_id()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->memo_id().data(), this->memo_id().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "memo_id");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -916,12 +960,18 @@ bool Item_ID_Core::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
+  return false;
 #undef DO_
 }
 
 void Item_ID_Core::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
   // optional uint64 Current_ID = 1;
   if (has_current_id()) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->current_id(), output);
@@ -934,10 +984,11 @@ void Item_ID_Core::SerializeWithCachedSizes(
 
   // optional string Memo_ID = 3;
   if (has_memo_id()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->memo_id().data(), this->memo_id().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memo_id");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       3, this->memo_id(), output);
   }
 
@@ -945,10 +996,12 @@ void Item_ID_Core::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
 }
 
 ::google::protobuf::uint8* Item_ID_Core::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
   // optional uint64 Current_ID = 1;
   if (has_current_id()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(1, this->current_id(), target);
@@ -961,9 +1014,10 @@ void Item_ID_Core::SerializeWithCachedSizes(
 
   // optional string Memo_ID = 3;
   if (has_memo_id()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->memo_id().data(), this->memo_id().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memo_id");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         3, this->memo_id(), target);
@@ -973,6 +1027,7 @@ void Item_ID_Core::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Item_ID_Core)
   return target;
 }
 
@@ -1090,6 +1145,7 @@ const int String_Source::kValueCurrentFieldNumber;
 String_Source::String_Source()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.String_Source)
 }
 
 void String_Source::InitAsDefaultInstance() {
@@ -1100,25 +1156,28 @@ String_Source::String_Source(const String_Source& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.String_Source)
 }
 
 void String_Source::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
   value_parsestart_ = NULL;
-  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  value_current_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  value_current_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
 String_Source::~String_Source() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.String_Source)
   SharedDtor();
 }
 
 void String_Source::SharedDtor() {
-  if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_parsed_;
   }
-  if (value_current_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_current_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_current_;
   }
   if (this != default_instance_) {
@@ -1148,17 +1207,17 @@ String_Source* String_Source::New() const {
 }
 
 void String_Source::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 11) {
     if (has_value_parsestart()) {
       if (value_parsestart_ != NULL) value_parsestart_->::Evolvix::Internal_Rep::Protobuf::ParseLocation::Clear();
     }
     if (has_value_parsed()) {
-      if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_parsed_->clear();
       }
     }
     if (has_value_current()) {
-      if (value_current_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_current_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_current_->clear();
       }
     }
@@ -1170,18 +1229,21 @@ void String_Source::Clear() {
 
 bool String_Source::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.String_Source)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_value_parsestart()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Value_Parsed;
         break;
@@ -1189,16 +1251,16 @@ bool String_Source::MergePartialFromCodedStream(
 
       // optional string Value_Parsed = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Value_Parsed:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value_parsed()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_parsed().data(), this->value_parsed().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_parsed");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Value_Transformation_Event_Info;
         break;
@@ -1206,17 +1268,17 @@ bool String_Source::MergePartialFromCodedStream(
 
       // repeated string Value_Transformation_Event_Info = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 26) {
          parse_Value_Transformation_Event_Info:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_value_transformation_event_info()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_transformation_event_info(this->value_transformation_event_info_size() - 1).data(),
             this->value_transformation_event_info(this->value_transformation_event_info_size() - 1).length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_transformation_event_info");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Value_Transformation_Event_Info;
         if (input->ExpectTag(34)) goto parse_Value_Current;
@@ -1225,26 +1287,27 @@ bool String_Source::MergePartialFromCodedStream(
 
       // optional string Value_Current = 4;
       case 4: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 34) {
          parse_Value_Current:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value_current()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_current().data(), this->value_current().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_current");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -1252,12 +1315,18 @@ bool String_Source::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.String_Source)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.String_Source)
+  return false;
 #undef DO_
 }
 
 void String_Source::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.String_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
   if (has_value_parsestart()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -1266,28 +1335,31 @@ void String_Source::SerializeWithCachedSizes(
 
   // optional string Value_Parsed = 2;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       2, this->value_parsed(), output);
   }
 
   // repeated string Value_Transformation_Event_Info = 3;
   for (int i = 0; i < this->value_transformation_event_info_size(); i++) {
-  ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
     this->value_transformation_event_info(i).data(), this->value_transformation_event_info(i).length(),
-    ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "value_transformation_event_info");
     ::google::protobuf::internal::WireFormatLite::WriteString(
       3, this->value_transformation_event_info(i), output);
   }
 
   // optional string Value_Current = 4;
   if (has_value_current()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_current().data(), this->value_current().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_current");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       4, this->value_current(), output);
   }
 
@@ -1295,10 +1367,12 @@ void String_Source::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.String_Source)
 }
 
 ::google::protobuf::uint8* String_Source::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.String_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
   if (has_value_parsestart()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -1308,9 +1382,10 @@ void String_Source::SerializeWithCachedSizes(
 
   // optional string Value_Parsed = 2;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         2, this->value_parsed(), target);
@@ -1318,18 +1393,20 @@ void String_Source::SerializeWithCachedSizes(
 
   // repeated string Value_Transformation_Event_Info = 3;
   for (int i = 0; i < this->value_transformation_event_info_size(); i++) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_transformation_event_info(i).data(), this->value_transformation_event_info(i).length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_transformation_event_info");
     target = ::google::protobuf::internal::WireFormatLite::
       WriteStringToArray(3, this->value_transformation_event_info(i), target);
   }
 
   // optional string Value_Current = 4;
   if (has_value_current()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_current().data(), this->value_current().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_current");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         4, this->value_current(), target);
@@ -1339,6 +1416,7 @@ void String_Source::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.String_Source)
   return target;
 }
 
@@ -1465,6 +1543,7 @@ const int Identifier_Source::kValueCurrentFieldNumber;
 Identifier_Source::Identifier_Source()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
 }
 
 void Identifier_Source::InitAsDefaultInstance() {
@@ -1475,25 +1554,28 @@ Identifier_Source::Identifier_Source(const Identifier_Source& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
 }
 
 void Identifier_Source::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
   value_parsestart_ = NULL;
-  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  value_current_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  value_current_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
 Identifier_Source::~Identifier_Source() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
   SharedDtor();
 }
 
 void Identifier_Source::SharedDtor() {
-  if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_parsed_;
   }
-  if (value_current_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_current_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_current_;
   }
   if (this != default_instance_) {
@@ -1523,17 +1605,17 @@ Identifier_Source* Identifier_Source::New() const {
 }
 
 void Identifier_Source::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 11) {
     if (has_value_parsestart()) {
       if (value_parsestart_ != NULL) value_parsestart_->::Evolvix::Internal_Rep::Protobuf::ParseLocation::Clear();
     }
     if (has_value_parsed()) {
-      if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_parsed_->clear();
       }
     }
     if (has_value_current()) {
-      if (value_current_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_current_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_current_->clear();
       }
     }
@@ -1545,18 +1627,21 @@ void Identifier_Source::Clear() {
 
 bool Identifier_Source::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_value_parsestart()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Value_Parsed;
         break;
@@ -1564,16 +1649,16 @@ bool Identifier_Source::MergePartialFromCodedStream(
 
       // optional string Value_Parsed = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Value_Parsed:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value_parsed()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_parsed().data(), this->value_parsed().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_parsed");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Value_Transformation_Event_Info;
         break;
@@ -1581,17 +1666,17 @@ bool Identifier_Source::MergePartialFromCodedStream(
 
       // repeated string Value_Transformation_Event_Info = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 26) {
          parse_Value_Transformation_Event_Info:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_value_transformation_event_info()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_transformation_event_info(this->value_transformation_event_info_size() - 1).data(),
             this->value_transformation_event_info(this->value_transformation_event_info_size() - 1).length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_transformation_event_info");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Value_Transformation_Event_Info;
         if (input->ExpectTag(34)) goto parse_Value_Current;
@@ -1600,26 +1685,27 @@ bool Identifier_Source::MergePartialFromCodedStream(
 
       // optional string Value_Current = 4;
       case 4: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 34) {
          parse_Value_Current:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value_current()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_current().data(), this->value_current().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_current");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -1627,12 +1713,18 @@ bool Identifier_Source::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
+  return false;
 #undef DO_
 }
 
 void Identifier_Source::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
   if (has_value_parsestart()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -1641,28 +1733,31 @@ void Identifier_Source::SerializeWithCachedSizes(
 
   // optional string Value_Parsed = 2;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       2, this->value_parsed(), output);
   }
 
   // repeated string Value_Transformation_Event_Info = 3;
   for (int i = 0; i < this->value_transformation_event_info_size(); i++) {
-  ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
     this->value_transformation_event_info(i).data(), this->value_transformation_event_info(i).length(),
-    ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "value_transformation_event_info");
     ::google::protobuf::internal::WireFormatLite::WriteString(
       3, this->value_transformation_event_info(i), output);
   }
 
   // optional string Value_Current = 4;
   if (has_value_current()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_current().data(), this->value_current().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_current");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       4, this->value_current(), output);
   }
 
@@ -1670,10 +1765,12 @@ void Identifier_Source::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
 }
 
 ::google::protobuf::uint8* Identifier_Source::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
   if (has_value_parsestart()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -1683,9 +1780,10 @@ void Identifier_Source::SerializeWithCachedSizes(
 
   // optional string Value_Parsed = 2;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         2, this->value_parsed(), target);
@@ -1693,18 +1791,20 @@ void Identifier_Source::SerializeWithCachedSizes(
 
   // repeated string Value_Transformation_Event_Info = 3;
   for (int i = 0; i < this->value_transformation_event_info_size(); i++) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_transformation_event_info(i).data(), this->value_transformation_event_info(i).length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_transformation_event_info");
     target = ::google::protobuf::internal::WireFormatLite::
       WriteStringToArray(3, this->value_transformation_event_info(i), target);
   }
 
   // optional string Value_Current = 4;
   if (has_value_current()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_current().data(), this->value_current().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_current");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         4, this->value_current(), target);
@@ -1714,6 +1814,7 @@ void Identifier_Source::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Identifier_Source)
   return target;
 }
 
@@ -1840,6 +1941,7 @@ const int Number_Source::kValueCurrentFieldNumber;
 Number_Source::Number_Source()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Number_Source)
 }
 
 void Number_Source::InitAsDefaultInstance() {
@@ -1850,25 +1952,28 @@ Number_Source::Number_Source(const Number_Source& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Number_Source)
 }
 
 void Number_Source::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
   value_parsestart_ = NULL;
-  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  value_current_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  value_current_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
 Number_Source::~Number_Source() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Number_Source)
   SharedDtor();
 }
 
 void Number_Source::SharedDtor() {
-  if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_parsed_;
   }
-  if (value_current_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_current_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_current_;
   }
   if (this != default_instance_) {
@@ -1898,17 +2003,17 @@ Number_Source* Number_Source::New() const {
 }
 
 void Number_Source::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 11) {
     if (has_value_parsestart()) {
       if (value_parsestart_ != NULL) value_parsestart_->::Evolvix::Internal_Rep::Protobuf::ParseLocation::Clear();
     }
     if (has_value_parsed()) {
-      if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_parsed_->clear();
       }
     }
     if (has_value_current()) {
-      if (value_current_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_current_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_current_->clear();
       }
     }
@@ -1920,18 +2025,21 @@ void Number_Source::Clear() {
 
 bool Number_Source::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Number_Source)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_value_parsestart()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Value_Parsed;
         break;
@@ -1939,16 +2047,16 @@ bool Number_Source::MergePartialFromCodedStream(
 
       // optional string Value_Parsed = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Value_Parsed:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value_parsed()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_parsed().data(), this->value_parsed().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_parsed");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Value_Transformation_Event_Info;
         break;
@@ -1956,17 +2064,17 @@ bool Number_Source::MergePartialFromCodedStream(
 
       // repeated string Value_Transformation_Event_Info = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 26) {
          parse_Value_Transformation_Event_Info:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_value_transformation_event_info()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_transformation_event_info(this->value_transformation_event_info_size() - 1).data(),
             this->value_transformation_event_info(this->value_transformation_event_info_size() - 1).length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_transformation_event_info");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Value_Transformation_Event_Info;
         if (input->ExpectTag(34)) goto parse_Value_Current;
@@ -1975,26 +2083,27 @@ bool Number_Source::MergePartialFromCodedStream(
 
       // optional string Value_Current = 4;
       case 4: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 34) {
          parse_Value_Current:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value_current()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_current().data(), this->value_current().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_current");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -2002,12 +2111,18 @@ bool Number_Source::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Number_Source)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Number_Source)
+  return false;
 #undef DO_
 }
 
 void Number_Source::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Number_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
   if (has_value_parsestart()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -2016,28 +2131,31 @@ void Number_Source::SerializeWithCachedSizes(
 
   // optional string Value_Parsed = 2;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       2, this->value_parsed(), output);
   }
 
   // repeated string Value_Transformation_Event_Info = 3;
   for (int i = 0; i < this->value_transformation_event_info_size(); i++) {
-  ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
     this->value_transformation_event_info(i).data(), this->value_transformation_event_info(i).length(),
-    ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "value_transformation_event_info");
     ::google::protobuf::internal::WireFormatLite::WriteString(
       3, this->value_transformation_event_info(i), output);
   }
 
   // optional string Value_Current = 4;
   if (has_value_current()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_current().data(), this->value_current().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_current");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       4, this->value_current(), output);
   }
 
@@ -2045,10 +2163,12 @@ void Number_Source::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Number_Source)
 }
 
 ::google::protobuf::uint8* Number_Source::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Number_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 1;
   if (has_value_parsestart()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -2058,9 +2178,10 @@ void Number_Source::SerializeWithCachedSizes(
 
   // optional string Value_Parsed = 2;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         2, this->value_parsed(), target);
@@ -2068,18 +2189,20 @@ void Number_Source::SerializeWithCachedSizes(
 
   // repeated string Value_Transformation_Event_Info = 3;
   for (int i = 0; i < this->value_transformation_event_info_size(); i++) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_transformation_event_info(i).data(), this->value_transformation_event_info(i).length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_transformation_event_info");
     target = ::google::protobuf::internal::WireFormatLite::
       WriteStringToArray(3, this->value_transformation_event_info(i), target);
   }
 
   // optional string Value_Current = 4;
   if (has_value_current()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_current().data(), this->value_current().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_current");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         4, this->value_current(), target);
@@ -2089,6 +2212,7 @@ void Number_Source::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Number_Source)
   return target;
 }
 
@@ -2219,6 +2343,7 @@ const int ErrorTolerance_Source::kErrorTolerance2FieldNumber;
 ErrorTolerance_Source::ErrorTolerance_Source()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
 }
 
 void ErrorTolerance_Source::InitAsDefaultInstance() {
@@ -2232,6 +2357,7 @@ ErrorTolerance_Source::ErrorTolerance_Source(const ErrorTolerance_Source& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
 }
 
 void ErrorTolerance_Source::SharedCtor() {
@@ -2248,6 +2374,7 @@ void ErrorTolerance_Source::SharedCtor() {
 }
 
 ErrorTolerance_Source::~ErrorTolerance_Source() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
   SharedDtor();
 }
 
@@ -2282,15 +2409,24 @@ ErrorTolerance_Source* ErrorTolerance_Source::New() const {
 }
 
 void ErrorTolerance_Source::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<ErrorTolerance_Source*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(copymode_, error_computationmethod_id_);
     if (has_copymode_source()) {
       if (copymode_source_ != NULL) copymode_source_->::Evolvix::Internal_Rep::Protobuf::String_Source::Clear();
     }
-    copymode_ = 0;
     if (has_error_computationmethod_source()) {
       if (error_computationmethod_source_ != NULL) error_computationmethod_source_->::Evolvix::Internal_Rep::Protobuf::String_Source::Clear();
     }
-    error_computationmethod_id_ = 0;
     if (has_error_tolerance_source()) {
       if (error_tolerance_source_ != NULL) error_tolerance_source_->::Evolvix::Internal_Rep::Protobuf::String_Source::Clear();
     }
@@ -2300,24 +2436,31 @@ void ErrorTolerance_Source::Clear() {
     }
     error_tolerance_2_ = 0;
   }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
 
 bool ErrorTolerance_Source::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.String_Source CopyMode_Source = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_copymode_source()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(16)) goto parse_CopyMode;
         break;
@@ -2325,8 +2468,7 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.CopyMode_Enum CopyMode = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 16) {
          parse_CopyMode:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
@@ -2338,7 +2480,7 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
             mutable_unknown_fields()->AddVarint(2, value);
           }
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Error_ComputationMethod_Source;
         break;
@@ -2346,13 +2488,12 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.String_Source Error_ComputationMethod_Source = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 26) {
          parse_Error_ComputationMethod_Source:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_error_computationmethod_source()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(32)) goto parse_Error_ComputationMethod_ID;
         break;
@@ -2360,8 +2501,7 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Error_ComputationMethod_Enum Error_ComputationMethod_ID = 4;
       case 4: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 32) {
          parse_Error_ComputationMethod_ID:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
@@ -2373,7 +2513,7 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
             mutable_unknown_fields()->AddVarint(4, value);
           }
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(42)) goto parse_Error_Tolerance_Source;
         break;
@@ -2381,13 +2521,12 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.String_Source Error_Tolerance_Source = 5;
       case 5: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 42) {
          parse_Error_Tolerance_Source:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_error_tolerance_source()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(49)) goto parse_Error_Tolerance;
         break;
@@ -2395,15 +2534,14 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
 
       // optional double Error_Tolerance = 6;
       case 6: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+        if (tag == 49) {
          parse_Error_Tolerance:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
                  input, &error_tolerance_)));
           set_has_error_tolerance();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(58)) goto parse_Error_Tolerance_2_Source;
         break;
@@ -2411,13 +2549,12 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.String_Source Error_Tolerance_2_Source = 7;
       case 7: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 58) {
          parse_Error_Tolerance_2_Source:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_error_tolerance_2_source()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(65)) goto parse_Error_Tolerance_2;
         break;
@@ -2425,25 +2562,25 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
 
       // optional double Error_Tolerance_2 = 8;
       case 8: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+        if (tag == 65) {
          parse_Error_Tolerance_2:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
                  input, &error_tolerance_2_)));
           set_has_error_tolerance_2();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -2451,12 +2588,18 @@ bool ErrorTolerance_Source::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
+  return false;
 #undef DO_
 }
 
 void ErrorTolerance_Source::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.String_Source CopyMode_Source = 1;
   if (has_copymode_source()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -2507,10 +2650,12 @@ void ErrorTolerance_Source::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
 }
 
 ::google::protobuf::uint8* ErrorTolerance_Source::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
   // optional .Evolvix.Internal_Rep.Protobuf.String_Source CopyMode_Source = 1;
   if (has_copymode_source()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -2565,6 +2710,7 @@ void ErrorTolerance_Source::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.ErrorTolerance_Source)
   return target;
 }
 
@@ -2731,6 +2877,7 @@ const int ErrorTolerance::kErrorTolerance2FieldNumber;
 ErrorTolerance::ErrorTolerance()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
 }
 
 void ErrorTolerance::InitAsDefaultInstance() {
@@ -2740,6 +2887,7 @@ ErrorTolerance::ErrorTolerance(const ErrorTolerance& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
 }
 
 void ErrorTolerance::SharedCtor() {
@@ -2752,6 +2900,7 @@ void ErrorTolerance::SharedCtor() {
 }
 
 ErrorTolerance::~ErrorTolerance() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
   SharedDtor();
 }
 
@@ -2782,26 +2931,38 @@ ErrorTolerance* ErrorTolerance::New() const {
 }
 
 void ErrorTolerance::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    copymode_ = 0;
-    error_computationmethod_id_ = 0;
-    error_tolerance_ = 0;
-    error_tolerance_2_ = 0;
-  }
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<ErrorTolerance*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  ZR_(copymode_, error_tolerance_2_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
 
 bool ErrorTolerance::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.CopyMode_Enum CopyMode = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 16) {
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
@@ -2812,7 +2973,7 @@ bool ErrorTolerance::MergePartialFromCodedStream(
             mutable_unknown_fields()->AddVarint(2, value);
           }
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(32)) goto parse_Error_ComputationMethod_ID;
         break;
@@ -2820,8 +2981,7 @@ bool ErrorTolerance::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Error_ComputationMethod_Enum Error_ComputationMethod_ID = 4;
       case 4: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_VARINT) {
+        if (tag == 32) {
          parse_Error_ComputationMethod_ID:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
@@ -2833,7 +2993,7 @@ bool ErrorTolerance::MergePartialFromCodedStream(
             mutable_unknown_fields()->AddVarint(4, value);
           }
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(49)) goto parse_Error_Tolerance;
         break;
@@ -2841,15 +3001,14 @@ bool ErrorTolerance::MergePartialFromCodedStream(
 
       // optional double Error_Tolerance = 6;
       case 6: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+        if (tag == 49) {
          parse_Error_Tolerance:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
                  input, &error_tolerance_)));
           set_has_error_tolerance();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(65)) goto parse_Error_Tolerance_2;
         break;
@@ -2857,25 +3016,25 @@ bool ErrorTolerance::MergePartialFromCodedStream(
 
       // optional double Error_Tolerance_2 = 8;
       case 8: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+        if (tag == 65) {
          parse_Error_Tolerance_2:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
                  input, &error_tolerance_2_)));
           set_has_error_tolerance_2();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -2883,12 +3042,18 @@ bool ErrorTolerance::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
+  return false;
 #undef DO_
 }
 
 void ErrorTolerance::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
   // optional .Evolvix.Internal_Rep.Protobuf.CopyMode_Enum CopyMode = 2;
   if (has_copymode()) {
     ::google::protobuf::internal::WireFormatLite::WriteEnum(
@@ -2915,10 +3080,12 @@ void ErrorTolerance::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
 }
 
 ::google::protobuf::uint8* ErrorTolerance::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
   // optional .Evolvix.Internal_Rep.Protobuf.CopyMode_Enum CopyMode = 2;
   if (has_copymode()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteEnumToArray(
@@ -2945,6 +3112,7 @@ void ErrorTolerance::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.ErrorTolerance)
   return target;
 }
 
@@ -3067,6 +3235,7 @@ const int Expression_Source::kValuePreviewFieldNumber;
 Expression_Source::Expression_Source()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Expression_Source)
 }
 
 void Expression_Source::InitAsDefaultInstance() {
@@ -3077,26 +3246,29 @@ Expression_Source::Expression_Source(const Expression_Source& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Expression_Source)
 }
 
 void Expression_Source::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
-  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
-  value_ = const_cast< ::std::string*>(&::google::protobuf::internal::kEmptyString);
+  value_parsed_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  value_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   value_parsestart_ = NULL;
   value_preview_ = 0;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
 Expression_Source::~Expression_Source() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Expression_Source)
   SharedDtor();
 }
 
 void Expression_Source::SharedDtor() {
-  if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_parsed_;
   }
-  if (value_ != &::google::protobuf::internal::kEmptyString) {
+  if (value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete value_;
   }
   if (this != default_instance_) {
@@ -3126,14 +3298,14 @@ Expression_Source* Expression_Source::New() const {
 }
 
 void Expression_Source::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 15) {
     if (has_value_parsed()) {
-      if (value_parsed_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_parsed_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_parsed_->clear();
       }
     }
     if (has_value()) {
-      if (value_ != &::google::protobuf::internal::kEmptyString) {
+      if (value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         value_->clear();
       }
     }
@@ -3148,21 +3320,25 @@ void Expression_Source::Clear() {
 
 bool Expression_Source::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Expression_Source)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional string Value_Parsed = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value_parsed()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value_parsed().data(), this->value_parsed().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value_parsed");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Value;
         break;
@@ -3170,16 +3346,16 @@ bool Expression_Source::MergePartialFromCodedStream(
 
       // optional string Value = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Value:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->mutable_value()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->value().data(), this->value().length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "value");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Value_ParseStart;
         break;
@@ -3187,13 +3363,12 @@ bool Expression_Source::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.ParseLocation Value_ParseStart = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 26) {
          parse_Value_ParseStart:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_value_parsestart()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(33)) goto parse_Value_Preview;
         break;
@@ -3201,25 +3376,25 @@ bool Expression_Source::MergePartialFromCodedStream(
 
       // optional double Value_Preview = 4;
       case 4: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_FIXED64) {
+        if (tag == 33) {
          parse_Value_Preview:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
                  input, &value_preview_)));
           set_has_value_preview();
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -3227,27 +3402,35 @@ bool Expression_Source::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Expression_Source)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Expression_Source)
+  return false;
 #undef DO_
 }
 
 void Expression_Source::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Expression_Source)
   // optional string Value_Parsed = 1;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       1, this->value_parsed(), output);
   }
 
   // optional string Value = 2;
   if (has_value()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value().data(), this->value().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
-    ::google::protobuf::internal::WireFormatLite::WriteString(
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
       2, this->value(), output);
   }
 
@@ -3266,15 +3449,18 @@ void Expression_Source::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Expression_Source)
 }
 
 ::google::protobuf::uint8* Expression_Source::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Expression_Source)
   // optional string Value_Parsed = 1;
   if (has_value_parsed()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value_parsed().data(), this->value_parsed().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value_parsed");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         1, this->value_parsed(), target);
@@ -3282,9 +3468,10 @@ void Expression_Source::SerializeWithCachedSizes(
 
   // optional string Value = 2;
   if (has_value()) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->value().data(), this->value().length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "value");
     target =
       ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
         2, this->value(), target);
@@ -3306,6 +3493,7 @@ void Expression_Source::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Expression_Source)
   return target;
 }
 
