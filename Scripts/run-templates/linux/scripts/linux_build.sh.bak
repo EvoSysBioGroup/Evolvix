@@ -1,0 +1,11 @@
+#!/bin/sh
+
+git config --global user.name "Evolvix"
+git config --global user.email loewe@wisc.edu
+
+cd ~/userdir/Evolvix-working/Build_Scripts/
+./BaTLab_Test_Evolvix.sh && \
+cd ~/userdir/Evolvix-working/Build && \
+cmake --build . -- -j
+exit $?
+

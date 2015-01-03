@@ -1,0 +1,12 @@
+run_type = build
+inputs = platform_files.scp, mv_evolvix.scp 
+
+remote_pre_declare = linux_build.sh
+remote_declare = linux_generate_test_list.sh
+remote_task = linux_run_tests.sh
+
+platforms = x86_64_Fedora19
+
+project = Evolvix
+
+notify = skeel@discovery.wisc.edu 

@@ -1,0 +1,3 @@
+#!/bin/bash
+/usr/bin/ssh -i /usr/local/condor/local/execute/slot3/dir_23667/.ssh/id_rsa "$@"
+

@@ -59,7 +59,7 @@ def main():
     
     # Initial the script environment and variables
     if (not initialize()):
-        printNotificationMessage ("Fatal Error: Initialization of the script failed. \n\n" +
+        printNotificationMessage ("Fatal Error: Initialization of the script failed.\n\n" +
                                   "Skipping all subsequent steps.", "Error")
         return False
     
@@ -78,7 +78,7 @@ def main():
 
     # Submit the BaT request
     if (not submitBaTRequest()):
-        printNotificationMessage ("Fatal Error: Prepping of the commit failed. \n\n" +
+        printNotificationMessage ("Fatal Error: Submitting the build and test request failed.\n\n" +
                                   "Skipping all subsequent steps.", "Error")
         return False
         
@@ -127,23 +127,49 @@ def prepCommit():
     # TODO : Get this working with a regular repo.  I didn't have time to
     #        get all the logic working for dealing with branching and what
     #        have you. That would be good to have.
-    if not gitRemoteUpdate(): return False
+    print ("gitRemoteUpdate.")
+    if not gitRemoteUpdate():
+        print ("gitRemoteUpdate failed.")
+        return False
 
     # Try to build the full repo path
-    working_repo = getWorkingRepoDir()
-    if not bool(working_repo): return False
+    print ("getWorkingRepoDir.")
+    testRepo = getWorkingRepoDir()
+    if not bool(testRepo):
+        print ("getWorkingRepoDir failed.")
+        return False
 
     # Now make a copy of the repo to work in
-    if not cloneBareRepo(working_repo): return False
+    print ("clone bare repo.")
+    if not cloneBareRepo(testRepo):
+        print ("clone bare repo failed.")
+        return False
     
     # TODO : Install hooks if any
     
-    # TODO : Configure NMI Submit doc
-    # 
-        # Name:  git show --format="%aN" COMMIT_ID
-        # Email: git show --format="%aE" COMMIT_ID
-    # 
-    
+    print ("configureTestRepo.")
+    if not configureTestRepo(testRepo):
+        print ("configureTestRepo failed.")
+        return False
+
+    return True
+
+###############################################################################
+
+def configureTestRepo(testRepo):
+    try:
+        ret_dir = os.getcwd()
+        os.chdir(testRepo)
+        checkOutput(["git", "submodule", "update", "--init"])
+        userEmail = checkOutput(["git", "show", "--no-patch", "--format=%ae"])
+        os.chdir(ret_dir)
+
+    except Exception as err:
+        print ("Unable to configure test repo: %s" % testRepo)
+        print ("Error: %s" % err)
+        return False
+
+    print ("User email: %s" % userEmail)
     return True
 
 ###############################################################################
@@ -151,16 +177,18 @@ def prepCommit():
 def gitRemoteUpdate():
     try:
         checkOutput(["git", "remote", "update", "--prune"])
-        checkOutput(["git", "fetch", "--quiet", "--recurse-submodules=yes"])
     except: return False
+
+    return True
 
 ###############################################################################
 
 def gitCfgTestDir():    
     try: 
         output = checkOutput(["git", "config", "--get", "Evolvix.TestDir"])
-        return (output.decode().rstrip(), True)
     except: return ("", False)
+
+    return (output.decode().rstrip(), True)
 
 ###############################################################################
 
@@ -177,13 +205,13 @@ def cloneBareRepo(working_repo):
 
 def getWorkingRepoDir():
     
-    repo_base_dir = os.path.join(test_dir, args.commit[12:])
+    repo_base_dir = os.path.join(test_dir, args.commit[:12])
     working_repo = repo_base_dir
     if os.path.exists(repo_base_dir):
         if args.force:
             length = 6
             while (os.path.exists(working_repo) and length <= 40):
-                working_repo = repo_base_dir + "_" + hashlib.sha1(args.ref.encode()).hexdigest()[length:]
+                working_repo = repo_base_dir + "_" + hashlib.sha1(args.ref.encode()).hexdigest()[:length]
                 length += 1
             if length > 40:
                 printNotificationMessage("Something is wrong with creating " +
@@ -210,7 +238,7 @@ def checkOutput(cmd):
     
     try:
         output = subprocess.check_output(cmd)
-        return output
+        return output.decode().rstrip()
     except Exception as err:
         print ("Failed to execute cmd: %s" % (cmd))
         print ("Error: %s" % (err))
@@ -228,9 +256,9 @@ def setGlobalPaths():
 
     # Use git to determine if this a bare repo or to get the top level dir
     try:
-        git_dir = checkOutput(["git", "rev-parse", "--git-dir"]).decode().rstrip()
-        if not checkOutput(["git", "rev-parse", "--is-bare-repository"]).decode().rstrip() == "true":
-            top_dir = checkOutput(["git", "rev-parse", "--show-toplevel"]).decode().rstrip()
+        git_dir = checkOutput(["git", "rev-parse", "--git-dir"])
+        if not checkOutput(["git", "rev-parse", "--is-bare-repository"]) == "true":
+            top_dir = checkOutput(["git", "rev-parse", "--show-toplevel"])
         else:
             is_bare = True
     except: return False

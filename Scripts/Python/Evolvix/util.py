@@ -72,3 +72,17 @@ class switch(object):
             return True
         else:
             return False
+
+
+# From:
+# http://stackoverflow.com/questions/6194499/python-os-system-pushd
+
+from contextlib import contextmanager
+import os
+
+@contextmanager
+def pushd(newDir):
+    previousDir = os.getcwd()
+    os.chdir(newDir)
+    yield
+    os.chdir(previousDir)
