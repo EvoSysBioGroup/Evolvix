@@ -105,7 +105,7 @@ set(Evolvix_Build_zeromq_In_Script      ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}
 set(Evolvix_Build_zeromq_Out_Script     ${Evolvix_Build_Scripts_Path}/Build_zeromq.cmake)
 
 # Protocol Buffers
-set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.5.0)
+set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.6.1)
 set(EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR    ${EVOLVIX_SOURCE_PROTOBUF_DIR}/vsprojects)
 set(EVOLVIX_BUILD_PROTOBUF_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/protobuf)
 set(Evolvix_Build_Protobuf_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_protobuf.cmake.in)
