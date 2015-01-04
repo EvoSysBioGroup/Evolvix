@@ -62,11 +62,11 @@ function call_user_script
     
     top_line=$(head -n 1 "$user_script")
     if [ -n  "$(echo $top_line | egrep -wi 'bin/sh|bash')" ]; then
-        is_shell=1
         executable=sh
     elif [ -n  "$(echo $top_line | egrep -wi 'python')" ]; then
-        is_python=1
         executable=python
+    elif [ -n  "$(echo $top_line | egrep -wi 'perl')" ]; then
+        executable=perl
     else
         echo && echo && echo 
         echo \*\* Evolvix hook hub Warning \*\* unknown script type.
