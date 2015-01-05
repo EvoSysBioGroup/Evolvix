@@ -220,6 +220,11 @@ def getTestRepoDir():
                    "refs were pushed on the same commit. This commit will not be tested " +
                    "in combination with this ref. Use --force to force testing.")
             return False
+
+    # A little hack to make the path generic for all the platforms
+    # When this gets copied over, the test will see ~/user_dir/repo
+    test_repo = os.path.join(test_repo, "repo")
+
     return True
 
 ###############################################################################
