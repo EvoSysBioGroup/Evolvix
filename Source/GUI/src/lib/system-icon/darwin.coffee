@@ -1,12 +1,17 @@
 open = require '../open'
 clipboard = require 'copy-paste'
 {join} = require 'path'
+fs = require 'fs'
 $ = require 'NodObjC'
 
 ROOT_PATH = join __dirname, '..', '..', '..'
 QUEST_PATH = join ROOT_PATH, 'quests'
 LOGO_PATH = join ROOT_PATH, 'public', 'img',  'logo-xs.tiff'
 [URL, VERSION] = process.argv[2...]
+
+log = fs.createReadStream '../../../log.txt'
+log.on 'data', (data) ->
+  clipboard.copy data
 
 $.framework 'Cocoa'
 

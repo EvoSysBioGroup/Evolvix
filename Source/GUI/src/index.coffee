@@ -20,7 +20,7 @@ app = express()
 app.set 'views', VIEW_PATH
 app.set 'view engine', 'jade'
 
-app.use logger 'dev'
+app.use logger 'combined'
 app.use bodyParser.json()
 app.use bodyParser.urlencoded limit: '500mb', extended: true
 
