@@ -54,16 +54,17 @@ def BaTLab(args):
             
             # If yes, ssh cmd to submit-1.batlab.org
             ssh_cmd_output = ""
-            ssh_remote_cmd = ["ssh", "submit-1.batlab.org", "~/Run_In_BaTLab.py", ref, "2>&1"]
+            ssh_remote_cmd = ["ssh", "skeel@submit-1.batlab.org", "~/Run_In_BaTLab.py", ref, "2>&1"]
             try:
-                ssh_cmd_output = subprocess.check_output(ssh_remote_cmd)
+                ssh_cmd_output = subprocess.check_output(ssh_remote_cmd).decode().rstrip()
             except subprocess.CalledProcessError as err:
                 print ("Failed to execute remote ssh call: %s" % (ssh_remote_cmd))
                 print ("Error: %s" % (err))
                 print (ssh_cmd_output)
                 return False
 
-            print ("\n\nAutomatic building and testing submitted for branch %s.\n\nDetails can be found here:\n%s" % (ref,ssh_cmd_output))
+            print ("    Automatic building and testing submitted for branch %s." % ref)
+            print ("    Details can be found here:\n\n%s\n" % ssh_cmd_output)
 
     return True
 

@@ -43,12 +43,9 @@ function main
     stdin=
     getStdin
 
-    ret_code=0
-    call_user_script
-    ret_code=$?
     call_evolvix_hook_hub
     
-    exit $(expr $ret_code + $?)
+    exit $?
 
 }
 
@@ -62,10 +59,13 @@ function call_user_script
     
     top_line=$(head -n 1 "$user_script")
     if [ -n  "$(echo $top_line | egrep -wi 'bin/sh|bash')" ]; then
+        is_shell=1
         executable=sh
     elif [ -n  "$(echo $top_line | egrep -wi 'python')" ]; then
+        is_python=1
         executable=python
     elif [ -n  "$(echo $top_line | egrep -wi 'perl')" ]; then
+        is_perl=1
         executable=perl
     else
         echo && echo && echo 
@@ -85,7 +85,9 @@ function call_evolvix_hook_hub
 {
 
     # Find the script location
-    if [ -f "../Evolvix/Python/Evolvix/git/GitHookHub.py" ]; then
+    if [ -f "$EVOLVIX_SCRIPT_DIR/Python/Evolvix/git/GitHookHub.py" ]; then
+        hookHubPath="$EVOLVIX_SCRIPT_DIR/Python/Evolvix/git/GitHookHub.py"
+    elif [ -f "../Evolvix/Python/Evolvix/git/GitHookHub.py" ]; then
         hookHubPath="../Evolvix/Python/Evolvix/git/GitHookHub.py"
     elif [ -f "./GitHookHub.py" ]; then
         hookHubPath="./GitHookHub.py"
@@ -96,12 +98,14 @@ function call_evolvix_hook_hub
         echo && echo && echo
         return 1
     fi
-    
+
     # Strip out the newlines so we can pass this to the script on the command line
     stdin_one_line=$(printf "$stdin" | tr '\r\n' ' ')
-    output=$($executable $hookHubPath $hook $cmd_line_args $stdin_one_line)
+    output="";output=$(~/bin/python3 $hookHubPath $hook $cmd_line_args $stdin_one_line)
     ret_code=$?
-    printf "%s\n" "$output"
+    if [ ! -z "$output" ]; then
+        printf "%s\n" "$output"
+    fi
     return $ret_code
 }
 

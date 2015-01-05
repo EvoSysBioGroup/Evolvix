@@ -39,22 +39,33 @@ import os, sys, shutil, errno
 
 # Look for the Evolvix python script dir.
 
-# The installed path. When it's working in the repo, this is the path it should use
-if os.path.exists("../Evolvix/Python/Evolvix/__init__.py"):
-    sys.path.append(os.path.abspath("../Evolvix/Python/"))
+# Use the environment variable.  This is the most flexible option.
+script_dir = os.path.abspath(os.path.join(os.getenv("EVOLVIX_SCRIPT_DIR",""), "Python"))
+if os.path.exists(script_dir):
+    pass
+
+# The EVOLVIX_SCRIPT_DIR environment variable is not set. Start searching...
+
+# The installed path. This is relative to .git/hooks and should be .git/Evolvix/...
+elif os.path.exists("../Evolvix/Python/Evolvix/__init__.py"):
+    script_dir = os.path.abspath("../Evolvix/Python/")
 
 # Use the script inside the working dir of the repo if an installed script isn't found
 elif os.path.exists("../../Scripts/Python/Evolvix/__init__.py"):
-    sys.path.append(os.path.abspath("../../Scripts/Python/"))
-    
+    script_dir = os.path.abspath("../../Scripts/Python/")
+
 # For testing purposes and may be used during development.
 elif os.path.exists("../../../Python/Evolvix/__init__.py"):
-    sys.path.append(os.path.abspath("../../../Python/"))
+    script_dir = os.path.abspath("../../../Python/")
 
+# Sorry, cant' find the script dir.
 else:
     print ("Unable to locate supporting Evolvix scripts in GitHookHub.py. Unable to continue.")
     sys.exit(1)
-    
+
+# We didn't exit the script above, so the script_dir should be set. Append to path.
+sys.path.append(script_dir)
+
 from Evolvix.util import switch
 from Evolvix.git import features
 
@@ -70,7 +81,8 @@ hook_list = ["applypatch-msg", "pre-applypatch", "post-applypatch", "pre-commit"
              
 top_level = ""
 git_dir = ""
-             
+feature_dir = ""
+
 ###############################################################################
 
 def main():
@@ -80,15 +92,12 @@ def main():
     # run if appropriate for this feature
     # throw !0 return code if any features do
     
-    if not initialize():
-        sys.exit(1)
+    if not initialize(): sys.exit(1)
 
     args, remaining_args = parse_args()
-    process_command_line(args)
-    parse_hook_args(args, remaining_args)
+    if not process_command_line(args): return False
+    if not parse_hook_args(args, remaining_args): return False
     
-    print (vars(args))
-
     return call_features(args)
 
 
@@ -98,22 +107,24 @@ def initialize():
 
     global top_level
     global git_dir
+    global feature_dir
 
-    top_level = ""
-    cmd = ["git", "rev-parse", "--show-toplevel"]
+    # Use git to determine if this a bare repo or to get the top level dir
     try:
-        top_level = subprocess.check_output(cmd)
-    except subprocess.CalledProcessError as err:
-        print ("Failed to execute cmd: %s" % (cmd))
-        print ("Error: %s" % (err))
-        print (top_level)
+        git_dir = checkOutput(["git", "rev-parse", "--git-dir"])
+        if not checkOutput(["git", "rev-parse", "--is-bare-repository"]) == "true":
+            top_dir = checkOutput(["git", "rev-parse", "--show-toplevel"])
+    except: return False
+
+    # Get the directory of the features module
+    try:
+        f, feature_dir, d = imp.find_module("features")
+    except ImportError as err:
+        print ("Unable to fine the features module. Unable to continue.")
         return False
         
-    # Clean up the output
-    top_level = top_level.decode().rstrip()
-    
-    # Make a global for the git_dir for convenience
-    git_dir = os.path.join(top_level, '.git')
+    # Add the features dir directly to the path so we can access the modules dynamically
+    sys.path.append(os.path.abspath(feature_dir))
 
     return True
 
@@ -132,7 +143,7 @@ def parse_args():
                         'And it will make backups of the current scripts, just in case.')
     remaining_args = sys.argv[1:]
     args_ns, remaining_args = parser.parse_known_args(args=remaining_args)
-    
+
     return (args_ns, remaining_args)
 
 ###############################################################################
@@ -141,11 +152,11 @@ def parse_hook_args(args_ns, remaining_args):
 
     parser = addHookSpecificArgs(args_ns.hook_name)
 
-    repeating_args, remaining = parser.parse_known_args(args=remaining_args, namespace=args_ns)
+    args_ns, remaining = parser.parse_known_args(args=remaining_args, namespace=args_ns)
     while remaining:
-        another_set, remaining = parser.parse_known_args(args=remaining, namespace=args_ns)
+        args_ns, remaining = parser.parse_known_args(args=remaining, namespace=args_ns)
 
-    return args_ns
+    return True
 
 ###############################################################################
 
@@ -156,33 +167,19 @@ def process_command_line(args):
     if args.uninstall:
         uninstallHookManager()
         sys.exit(0)
-        
+
+    return True
+
 
 ###############################################################################
 
 def call_features(args):
 
     gitcfg_features = ""
-    cmd = ["git", "config", "--get-all", "Evolvix.EnabledFeatures"]
     try:
-        gitcfg_features = subprocess.check_output(cmd)
-    except subprocess.CalledProcessError as err:
-        print ("Failed to execute cmd: %s" % (cmd))
-        print ("Error: %s" % (err))
-        print (gitcfg_features)
-        return False
+        gitcfg_features = checkOutput(["git", "config", "--get-all", "Evolvix.EnabledFeatures"]).split()
+    except: return False
 
-    # Clean up the output
-    gitcfg_features = gitcfg_features.decode().rstrip()
-    gitcfg_features = gitcfg_features.split()
-    
-    # Get the directory of the features module
-    try:
-        f, feature_dir, d = imp.find_module("features")
-    except ImportError as err:
-        print ("Unable to fine the features module. Unable to continue.")
-        return False
-        
     # Get available features based on files in the features folder
     available_features = [ os.path.splitext(f)[0] for f in os.listdir(feature_dir)
                                      if (os.path.isfile(os.path.join(feature_dir,f)) and not re.search("__*", f)) ]
@@ -190,21 +187,25 @@ def call_features(args):
     enabled_features = [x for x in gitcfg_features if x in available_features]
     unknown_features = [x for x in gitcfg_features if x not in available_features]
     
-    if unknown_features:
-        print("Unknown Evolvix git hooks detected: %s" % unknown_features)
-        print("The Evolvix git hook manager will not be able to run those. Ignoring configuration.")
+    print("\n\n  Enabled git features: %s\n\n" % enabled_features)
 
-    # Add the features dir directly to the path so we can access the modules dynamically
-    sys.path.append(os.path.abspath(feature_dir))
+    if unknown_features:
+        print("  Unknown Evolvix git hooks detected: %s" % unknown_features)
+        print("  The Evolvix git hook manager will not be able to run those. Ignoring these features.\n\n")
 
     # The business part of the function.  Call all of the enabled features
     all_features_passed = True
     for feature in enabled_features:
         dyn_mod = __import__ (feature)
+        print("    Running feature: '%s'\n" % feature)
         if not getattr(dyn_mod, feature)(args):
-            print ("Feature %s failed" % feature)
+            print ("    Feature %s failed\n" % feature)
             all_features_passed = False
-        
+        else:
+            print ("    Feature %s ran without error\n" % feature)
+
+    print ("  Done running all features\n\n")
+
     return all_features_passed
 
 ###############################################################################
@@ -216,7 +217,7 @@ def addHookSpecificArgs(hook):
 
         if case("applypatch-msg"):
             addArgGroup_applypatch_msg(parser)
-            
+
         elif case("prepare-commit-msg"):
             addArgGroup_prepare_commit_msg(parser)
 
@@ -333,6 +334,20 @@ def addArgGroup_post_rewrite(parser):
 
 ###############################################################################
 
+def checkOutput(cmd):
+    
+    try:
+        output = subprocess.check_output(cmd)
+        return output.decode().rstrip()
+    except Exception as err:
+        print ("Failed to execute cmd: %s" % (cmd))
+        print ("Error: %s" % (err))
+        print ("Output: %s" % output)
+        raise err
+
+
+###############################################################################
+
 def installHookManager():
 
 # This assumes a pretty simple existing hook presence, if any.
@@ -442,5 +457,9 @@ def uninstallHookManager():
 ###############################################################################
 
 if __name__ == "__main__":
-    main()
+    if main():
+        sys.exit(0)
+    else:
+        print ("A non-zero error was triggered in the git hook hub.")
+        sys.exit(1)
 
