@@ -8,7 +8,7 @@ store = require './lib/quest-store'
 open = require './lib/open'
 api = require './routes/api'
 
-{VERSION} = require './../package.json'
+{version} = require './../package.json'
 
 ROOT_PATH = join __dirname, '..'
 PUBLIC_PATH = join ROOT_PATH, 'public'
@@ -37,7 +37,7 @@ app.get '/:questId', (req, res) ->
     if err? or not info? then res.render 'error'
     else res.render 'editor', info
 
-app.get('/:questId/:runId', function (req, res) {
+app.get '/:questId/:runId', (req, res) ->
   {questId, runId} = req.params
   store.getQuest questId, (err, questInfo) ->
     store.getRun questId, runId, (err, run) ->
@@ -61,8 +61,8 @@ app.use (err, req, res, next) ->
 findPort 5000, 5100, (ports) ->
   port = ports[0]
   throw new Error 'No ports available' if not port?
-  url = 'http://localhost:#{port}/start'
-  systemIcon url, VERSION, ->
-    process.title = 'Evolvix';
+  url = "http://localhost:#{port}/start"
+  systemIcon url, version, ->
+    process.title = 'Evolvix'
     app.listen port, ->
       open url

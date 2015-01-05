@@ -1,4 +1,4 @@
-open = require './open'
+open = require '../open'
 clipboard = require 'copy-paste'
 {join} = require 'path'
 $ = require 'NodObjC'
@@ -15,7 +15,7 @@ loadImage = (path) ->
   img 'setTemplate', true
   return img
 
-newMenuItem = (name, action, shortcut = '') ->
+newMenuItem = (name, action = 'nil', shortcut = '') ->
   $.NSMenuItem('alloc')(
     'initWithTitle', $(name),
     'action', action,
@@ -35,10 +35,12 @@ AppDelegate.addMethod 'applicationDidFinishLaunching:', 'v@:@', ->
   systemStatusBar = $.NSStatusBar 'systemStatusBar'
   statusMenu = systemStatusBar 'statusItemWithLength', 22
   menu = $.NSMenu('alloc')('init') 'autorelease'
-  menu 'addItem', newMenuItem('Open in browser', 'openInBrowser:')
-  menu 'addItem', newMenuItem('Copy address', 'copyAddress:')
-  menu 'addItem', newMenuItem('Open quest folder', 'openQuestDirectory:')
-  menu 'addItem', newMenuItem('Quit', 'terminate:')
+  menu 'addItem', newMenuItem("Evolvix v#{VERSION}")
+  menu 'addItem', newMenuItem("Running at #{URL}")
+  menu 'addItem', newMenuItem('Open in Browser', 'openInBrowser:')
+  menu 'addItem', newMenuItem('Copy Address', 'copyAddress:')
+  menu 'addItem', newMenuItem('Open Quest Folder', 'openQuestDirectory:')
+  menu 'addItem', newMenuItem('Quit Evolvix', 'terminate:')
   statusMenu 'setImage', loadImage(LOGO_PATH)
   statusMenu 'setHighlightMode', true
   statusMenu 'setMenu', menu

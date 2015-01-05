@@ -7,4 +7,4 @@ module.exports = (arg) ->
     when 'win32' then 'start'
     when 'linux' then 'xdg-open'
     else throw new Error 'Unsupported Platform'
-  exec '#{command} #{arg}'
+  exec "#{command} #{arg}"
