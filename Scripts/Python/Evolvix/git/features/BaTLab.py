@@ -54,7 +54,8 @@ def BaTLab(args):
             
             # If yes, ssh cmd to submit-1.batlab.org
             ssh_cmd_output = ""
-            ssh_remote_cmd = ["ssh", "skeel@submit-1.batlab.org", "~/Run_In_BaTLab.py", ref, "2>&1"]
+            # TODO : Fix this hard coding crap.
+            ssh_remote_cmd = ["ssh", "skeel@submit-1.batlab.org", "cd ~/repos/evolvix && python ./Run_In_BaTLab.py", ref, "2>&1"]
             try:
                 ssh_cmd_output = subprocess.check_output(ssh_remote_cmd).decode().rstrip()
             except subprocess.CalledProcessError as err:

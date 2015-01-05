@@ -45,9 +45,11 @@ import hashlib
 is_bare = False
 top_dir = ""
 git_dir = ""
-test_dir = ""
 script_dir = ""
+test_root = ""
+test_dir = ""
 test_repo = ""
+batlab_dir = ""
 
 buildPlatforms = [
     'x86_64_Ubuntu14',
@@ -91,12 +93,6 @@ def initialize():
     
     ret_val = True
     if not parseArgs(): return False
-    if not setGlobalPaths(): return False
-
-    # Make sure the test dir exists. If not, create it.
-    if not os.path.exists(test_dir):
-        from Evolvix.util import mkdir_p
-        mkdir_p(test_dir)
 
     return True
 
@@ -149,13 +145,21 @@ def configureTestRepo():
             printNotificationMessage("Remember to enable submodule updating.", "Warning")
             # checkOutput(["git", "submodule", "update", "--init"])
             userEmail = checkOutput(["git", "show", "--no-patch", "--format=%ae"])
+    except: return False
 
-    except Exception as err:
-        print ("Unable to configure test repo: %s" % test_repo)
-        print ("Error: %s" % err)
-        return False
-
+    # copy the source BaTLab dir
+    try:
+        getBaTLabScriptDir()
+        shutil.copytree(batlab_dir, os.path.join(test_dir, "BaTLab"))
+    except:
+        printNotificationMessage("Unable to copy the BaTLab input template folder.", "Error")
+    
+    # configure inputs
+    # Replace contact email
     print ("User email: %s" % userEmail)
+      
+    # generate a copy_all.scp file
+    
     return True
 
 ###############################################################################
@@ -170,9 +174,9 @@ def gitRemoteUpdate():
 ###############################################################################
 
 def gitCfgTestDir():
-    global test_dir
+    global test_root
     try: 
-        test_dir = checkOutput(["git", "config", "--get", "Evolvix.TestDir"])
+        test_root = checkOutput(["git", "config", "--get", "Evolvix.TestDir"])
     except: return False
 
     return True
@@ -180,6 +184,8 @@ def gitCfgTestDir():
 ###############################################################################
 
 def cloneBareRepo():
+
+    mkdir_p(test_dir)
     try: checkOutput(["git", "clone", "--quiet", "--single-branch",
                      "--branch", args.ref, git_dir, test_repo])
     except: return False
@@ -191,10 +197,13 @@ def cloneBareRepo():
 def getTestRepoDir():
 
     global test_repo
+    global test_dir
     
     # Get the commit hash
     try: commitSHA = checkOutput(["git", "show-ref", "--hash", args.ref])
-    except: return False
+    except:
+        printNotificationMessage("Failed to get commit SHA for ref %s" % args.ref, "Error")
+        return False
     
     if bool(args.commit):
         if args.commit != commitSHA:
@@ -202,13 +211,13 @@ def getTestRepoDir():
     else:
         args.commit = commitSHA
     
-    repo_base_dir = os.path.join(test_dir, args.commit[:12])
-    test_repo = repo_base_dir
-    if os.path.exists(test_repo):
+    repo_base_dir = os.path.join(test_root, args.commit[:12])
+    test_dir = repo_base_dir
+    if os.path.exists(test_dir):
         if args.force:
             length = 6
-            while (os.path.exists(test_repo) and length <= 40):
-                test_repo = repo_base_dir + "_" + hashlib.sha1(args.ref.encode()).hexdigest()[:length]
+            while (os.path.exists(test_dir) and length <= 40):
+                test_dir = repo_base_dir + "_" + hashlib.sha1(args.ref.encode()).hexdigest()[:length]
                 length += 1
             if length > 40:
                 printNotificationMessage("Something is wrong with creating " +
@@ -223,21 +232,34 @@ def getTestRepoDir():
 
     # A little hack to make the path generic for all the platforms
     # When this gets copied over, the test will see ~/user_dir/repo
-    test_repo = os.path.join(test_repo, "repo")
+    test_dir = os.path.abspath(test_dir)
+    test_repo = os.path.join(test_dir, "repo")
 
     return True
 
 ###############################################################################
+def getBaTLabScriptDir():
+    global batlab_dir
+    batlab_dir = os.path.abspath(os.path.join(test_root, "BaTLab"))
 
+###############################################################################
+os.path.abspath(os.path.join(test_repo, "..", "BaTLab"))
 def submitBaTRequest():
-    
+
+    # Call the nmi_submit app to submit the job    
+    try:
+        with pushd(batlab_dir):
+            nmi_output = checkOutput(["nmi_submit", "submodule", "update", "--init"])
+    except: return False
+
+    print ("User email: %s" % userEmail)
     return True
-
-
+    
+    
 ###############################################################################
 
 def checkOutput(cmd):
-    
+
     try:
         output = subprocess.check_output(cmd)
         return output.decode().rstrip()
@@ -284,8 +306,7 @@ def setGlobalPaths():
         printNotificationMessage("Unable to locate supporting Evolvix scripts " +
                                  "in GitHookHub.py. Unable to continue.", "Error")
         return False
-    sys.path.append(script_dir)
-    
+
     return True
 
 ###############################################################################
@@ -357,6 +378,13 @@ def removeFSObject(fsObjectPath):
 ###############################################################################
 
 if __name__ == "__main__":
+
+    if not setGlobalPaths():
+        printNotificationMessage("Failed to initialize paths correctly.", "Error")
+        sys.exit(1)
+        
+    sys.path.append(script_dir)
+    from Evolvix.util import *
 
     if main():
         sys.exit(0)
