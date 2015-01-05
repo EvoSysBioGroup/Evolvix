@@ -78,7 +78,6 @@ class switch(object):
 # http://stackoverflow.com/questions/6194499/python-os-system-pushd
 
 from contextlib import contextmanager
-import os
 
 @contextmanager
 def pushd(newDir):

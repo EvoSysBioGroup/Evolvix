@@ -45,9 +45,11 @@ import hashlib
 is_bare = False
 top_dir = ""
 git_dir = ""
+test_dir = ""
+script_dir = ""
+test_repo = ""
 
 buildPlatforms = [
-    'x86_64_Windows8',
     'x86_64_Ubuntu14',
     'x86_64_RedHat7',
     'x86_64_Fedora20'
@@ -88,26 +90,15 @@ def main():
 def initialize():
     
     ret_val = True
-    if not setGlobalPaths(): ret_val = False
-    if not parseArgs(): ret_val = False
+    if not parseArgs(): return False
+    if not setGlobalPaths(): return False
 
-    # Look for the Evolvix python script dir.
-
-    if os.path.exists(os.path.join(git_dir, "Evolvix", "Python", "Evolvix")):
-        sys.path.append(os.path.abspath(os.path.join(git_dir, "Evolvix", "Python")))
-    elif os.path.exists(os.path.join(git_dir, "..", "Scripts", "Python", "Evolvix")):
-        sys.path.append(os.path.abspath(os.path.join(git_dir, "..", "Scripts", "Python")))
-    else:
-        printNotificationMessage("Unable to locate supporting Evolvix scripts " +
-                                 "in GitHookHub.py. Unable to continue.", "Error")
-        ret_val = False
-    
     # Make sure the test dir exists. If not, create it.
     if not os.path.exists(test_dir):
         from Evolvix.util import mkdir_p
         mkdir_p(test_dir)
 
-    return ret_val
+    return True
 
 
 ###############################################################################
@@ -127,45 +118,40 @@ def prepCommit():
     # TODO : Get this working with a regular repo.  I didn't have time to
     #        get all the logic working for dealing with branching and what
     #        have you. That would be good to have.
-    print ("gitRemoteUpdate.")
     if not gitRemoteUpdate():
-        print ("gitRemoteUpdate failed.")
+        printNotificationMessage ("gitRemoteUpdate failed.", "Error")
         return False
 
     # Try to build the full repo path
-    print ("getWorkingRepoDir.")
-    testRepo = getWorkingRepoDir()
-    if not bool(testRepo):
-        print ("getWorkingRepoDir failed.")
+    if not getTestRepoDir():
+        printNotificationMessage ("getWorkingRepoDir failed.", "Error")
         return False
 
     # Now make a copy of the repo to work in
-    print ("clone bare repo.")
-    if not cloneBareRepo(testRepo):
-        print ("clone bare repo failed.")
+    if not cloneBareRepo():
+        printNotificationMessage ("clone bare repo failed.", "Error")
         return False
     
-    # TODO : Install hooks if any
+    # TODO : Install hooks into test repo, if any
     
-    print ("configureTestRepo.")
-    if not configureTestRepo(testRepo):
-        print ("configureTestRepo failed.")
+    if not configureTestRepo():
+        printNotificationMessage ("configureTestRepo failed.", "Error")
         return False
 
     return True
 
 ###############################################################################
 
-def configureTestRepo(testRepo):
+def configureTestRepo():
+    from Evolvix.util import pushd
     try:
-        ret_dir = os.getcwd()
-        os.chdir(testRepo)
-        checkOutput(["git", "submodule", "update", "--init"])
-        userEmail = checkOutput(["git", "show", "--no-patch", "--format=%ae"])
-        os.chdir(ret_dir)
+        with pushd(test_repo):
+            printNotificationMessage("Remember to enable submodule updating.", "Warning")
+            # checkOutput(["git", "submodule", "update", "--init"])
+            userEmail = checkOutput(["git", "show", "--no-patch", "--format=%ae"])
 
     except Exception as err:
-        print ("Unable to configure test repo: %s" % testRepo)
+        print ("Unable to configure test repo: %s" % test_repo)
         print ("Error: %s" % err)
         return False
 
@@ -183,35 +169,46 @@ def gitRemoteUpdate():
 
 ###############################################################################
 
-def gitCfgTestDir():    
+def gitCfgTestDir():
+    global test_dir
     try: 
-        output = checkOutput(["git", "config", "--get", "Evolvix.TestDir"])
-    except: return ("", False)
+        test_dir = checkOutput(["git", "config", "--get", "Evolvix.TestDir"])
+    except: return False
 
-    return (output.decode().rstrip(), True)
+    return True
 
 ###############################################################################
 
-def cloneBareRepo(working_repo):
-    try:
-        checkOutput(["git", "clone", "--quiet", "--single-branch",
-                     "--branch", args.ref, git_dir, os.path.abspath(working_repo)])
-    except:
-        return False
+def cloneBareRepo():
+    try: checkOutput(["git", "clone", "--quiet", "--single-branch",
+                     "--branch", args.ref, git_dir, test_repo])
+    except: return False
     
     return True
 
 ###############################################################################
 
-def getWorkingRepoDir():
+def getTestRepoDir():
+
+    global test_repo
+    
+    # Get the commit hash
+    try: commitSHA = checkOutput(["git", "show-ref", "--hash", args.ref])
+    except: return False
+    
+    if bool(args.commit):
+        if args.commit != commitSHA:
+            printNotificationMessage ("The commit passed to the script does not match the commit of the ref.", "Error")
+    else:
+        args.commit = commitSHA
     
     repo_base_dir = os.path.join(test_dir, args.commit[:12])
-    working_repo = repo_base_dir
-    if os.path.exists(repo_base_dir):
+    test_repo = repo_base_dir
+    if os.path.exists(test_repo):
         if args.force:
             length = 6
-            while (os.path.exists(working_repo) and length <= 40):
-                working_repo = repo_base_dir + "_" + hashlib.sha1(args.ref.encode()).hexdigest()[:length]
+            while (os.path.exists(test_repo) and length <= 40):
+                test_repo = repo_base_dir + "_" + hashlib.sha1(args.ref.encode()).hexdigest()[:length]
                 length += 1
             if length > 40:
                 printNotificationMessage("Something is wrong with creating " +
@@ -219,11 +216,11 @@ def getWorkingRepoDir():
                                          "Error")
                 return False
         else:
-            print ("Commit %s on ref %s is already being processed.  Probably several " +
+            print ("Commit %s on ref %s is already being processed.  Probably several " % (args.commit, args.ref) +
                    "refs were pushed on the same commit. This commit will not be tested " +
                    "in combination with this ref. Use --force to force testing.")
             return False
-    return working_repo
+    return True
 
 ###############################################################################
 
@@ -252,7 +249,8 @@ def setGlobalPaths():
     
     global top_dir
     global git_dir
-    global test_dir
+    global script_dir
+    global is_bare
 
     # Use git to determine if this a bare repo or to get the top level dir
     try:
@@ -264,12 +262,25 @@ def setGlobalPaths():
     except: return False
     
     # get the directory to use as the working dir
-    test_dir, foundTestDir = gitCfgTestDir()
-    if not foundTestDir:
+    if not gitCfgTestDir():
         printNotificationMessage("Evolvix.TestDir is likely not set.\nTry calling:\n\n" +
                                  "'git config Evolvix.TestDir <dir>'\n\nWhere <dir> is " +
                                  "where you want the temp test folders to go.", "Error")
         return False
+        
+    # Find the script dir that contains the supporting scripts
+    if os.path.exists(os.path.join(os.getenv("EVOLVIX_SCRIPT_DIR"), "Python")):
+        script_dir = os.path.abspath(os.path.join(os.getenv("EVOLVIX_SCRIPT_DIR"), "Python"))
+    elif os.path.exists(os.path.join(git_dir, "Evolvix", "Python", "Evolvix")):
+        script_dir = os.path.abspath(os.path.join(git_dir, "Evolvix", "Python"))
+    elif os.path.exists(os.path.join(git_dir, "..", "Scripts", "Python", "Evolvix")):
+        script_dir = os.path.abspath(os.path.join(git_dir, "..", "Scripts", "Python"))
+    else:
+        printNotificationMessage("Unable to locate supporting Evolvix scripts " +
+                                 "in GitHookHub.py. Unable to continue.", "Error")
+        return False
+    sys.path.append(script_dir)
+    
     return True
 
 ###############################################################################
@@ -284,17 +295,18 @@ def parseArgs():
     parser.add_argument('-f', '--force', help='Force the testing of all ref/commit combinations', action='store_true')
     parser.add_argument('-p','--platform', type=str, choices=buildPlatforms.append('All'), nargs='*', default='All', help='Specify which platform to BaT on.')
     parser.add_argument('build', type=str, choices=['Release', 'Debug'], nargs='?', default='Release', help='Specifies the build type for make-like generators.')
-    parser.add_argument('ref', type=str, help='Specifies the build type for make-like generators.')
-    parser.add_argument('commit', type=str, help='Specifies the build type for make-like generators.')
+    parser.add_argument('--commit', type=str, help='Specifies the commit that the ref should be on.')
+    parser.add_argument('ref', type=str, help='Specifies the ref to test.')
 
     args = parser.parse_args()
     
-    if len(args.commit) != 40:
-        printNotificationMessage ("Fatal Error: Commit sha1 appears to be invalid. \n\nReason: Incorrect length.\nSHA1: %s\nLength: %i" % (args.commit, len(args.commit)), "Error")
-        return False
-    elif not bool(re.match(r'^[A-Fa-f0-9]+$', args.commit)):
-        printNotificationMessage ("Fatal Error: Commit sha1 appears to be invalid. \n\nReason: Invalid characters detected.\nSHA1: %s" % args.commit, "Error")
-        return False
+    if bool(args.commit):
+        if len(args.commit) != 40:
+            printNotificationMessage ("Fatal Error: Commit sha1 appears to be invalid. \n\nReason: Incorrect length.\nSHA1: %s\nLength: %i" % (args.commit, len(args.commit)), "Error")
+            return False
+        elif not bool(re.match(r'^[A-Fa-f0-9]+$', args.commit)):
+            printNotificationMessage ("Fatal Error: Commit sha1 appears to be invalid. \n\nReason: Invalid characters detected.\nSHA1: %s" % args.commit, "Error")
+            return False
         
     return True
 
