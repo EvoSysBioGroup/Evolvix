@@ -34,11 +34,13 @@
 #///////////////////////////////////////////////////////////////////////////////
 #
 
-import subprocess
     
 #################################################################################
 
 def BaTLab(args):
+
+    import sys
+    import subprocess
 
     if not args.hook_name == "post-update":
         return True
@@ -51,21 +53,26 @@ def BaTLab(args):
             ref[:19] == "refs/heads/Features" or
             ref[:15] == "refs/heads/dev-" or
             ref[:20] == "refs/tags/Releases/v"):
-            
+
             # If yes, ssh cmd to submit-1.batlab.org
-            ssh_cmd_output = ""
             # TODO : Fix this hard coding crap.
-            ssh_remote_cmd = ["ssh", "skeel@submit-1.batlab.org", "cd ~/repos/evolvix && python Run_In_BaTLab.py", ref]
+            #ssh_remote_cmd = ["ssh", "batlab", "cd ~/repos/evolvix && python --version"]
+            ssh_remote_cmd = ["ssh", "batlab", "cd ~/repos/evolvix && python Run_In_BaTLab.py -f %s" % ref]
+            remote_output = ""
             try:
-                ssh_cmd_output = subprocess.check_output(ssh_remote_cmd).decode().rstrip()
-            except subprocess.CalledProcessError as err:
+                ssh = subprocess.Popen(ssh_remote_cmd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)                remote_output = ssh.stdout.readlines()
+                if remote_output == []:
+                    print ("Error: %s" % ssh.stderr.readlines())
+                    return False
+            except Exception as err:
                 print ("Failed to execute remote ssh call: %s" % (ssh_remote_cmd))
                 print ("Error: %s" % (err))
-                print (ssh_cmd_output)
+                print ("Error: %s" % ssh.stderr.readlines())
                 return False
 
+            output = ' '.join([x.decode() for x in remote_output])
             print ("    Automatic building and testing submitted for branch %s." % ref)
-            print ("    Details can be found here:\n\n%s\n" % ssh_cmd_output)
+            print ("    Details can be found here:\n\n%s\n" % output)
 
     return True
 
