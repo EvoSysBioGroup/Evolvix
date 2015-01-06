@@ -142,8 +142,7 @@ def configureTestRepo():
     from Evolvix.util import pushd
     try:
         with pushd(test_repo):
-            printNotificationMessage("Remember to enable submodule updating.", "Warning")
-            # checkOutput(["git", "submodule", "update", "--init"])
+            checkOutput(["git", "submodule", "update", "--init"])
             userEmail = checkOutput(["git", "show", "--no-patch", "--format=%ae"])
     except: return False
 
@@ -156,7 +155,6 @@ def configureTestRepo():
     
     # configure inputs
     # Replace contact email
-    print ("User email: %s" % userEmail)
       
     # generate a copy_all.scp file
     
@@ -240,19 +238,17 @@ def getTestRepoDir():
 ###############################################################################
 def getBaTLabScriptDir():
     global batlab_dir
-    batlab_dir = os.path.abspath(os.path.join(test_root, "BaTLab"))
+    batlab_dir = os.path.abspath(os.path.join(script_dir, "..", "BaTLab"))
 
 ###############################################################################
-os.path.abspath(os.path.join(test_repo, "..", "BaTLab"))
 def submitBaTRequest():
 
     # Call the nmi_submit app to submit the job    
     try:
         with pushd(batlab_dir):
-            nmi_output = checkOutput(["nmi_submit", "submodule", "update", "--init"])
+            nmi_output = checkOutput(["nmi_submit", "platform.run-spec"])
     except: return False
 
-    print ("User email: %s" % userEmail)
     return True
     
     
