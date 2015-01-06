@@ -50,6 +50,7 @@ test_root = ""
 test_dir = ""
 test_repo = ""
 batlab_dir = ""
+batlab_dest = ""
 
 buildPlatforms = [
     'x86_64_Ubuntu14',
@@ -85,7 +86,7 @@ def main():
         printNotificationMessage ("Fatal Error: Submitting the build and test request failed.\n\n" +
                                   "Skipping all subsequent steps.", "Error")
         return False
-        
+
 
 ###############################################################################
 
@@ -139,6 +140,7 @@ def prepCommit():
 ###############################################################################
 
 def configureTestRepo():
+    global batlab_dest
     from Evolvix.util import pushd
     try:
         with pushd(test_repo):
@@ -149,19 +151,19 @@ def configureTestRepo():
     # copy the source BaTLab dir
     try:
         getBaTLabScriptDir()
-        dest_batlab = os.path.join(test_dir, "BaTLab")
-        shutil.copytree(batlab_dir, dest_batlab)
+        batlab_dest = os.path.join(test_dir, "BaTLab")
+        shutil.copytree(batlab_dir, batlab_dest)
     except:
         printNotificationMessage("Unable to copy the BaTLab input template folder.", "Error")
     
     # generate a copy_all.scp file
-    if not writeCopyAllScript(os.path.abspath(os.path.join(dest_batlab, "copy_all.scp"))):
+    if not writeCopyAllScript(os.path.abspath(os.path.join(batlab_dest, "copy_all.scp"))):
         printNotificationMessage("Failed to write copy_all.scp file.", "Error")
         return False
 
     # Replace contact email
     if not configureRunSpec(os.path.abspath(os.path.join(batlab_dir, "platform.run-spec")),
-                          os.path.abspath(os.path.join(dest_batlab, "platform.run-spec")), userEmail):
+                          os.path.abspath(os.path.join(batlab_dest, "platform.run-spec")), userEmail):
         printNotificationMessage("Configuring run spec file failed.", "Error")
         return False
 
@@ -299,7 +301,7 @@ def submitBaTRequest():
 
     # Call the nmi_submit app to submit the job    
     try:
-        with pushd(batlab_dir):
+        with pushd(batlab_dest):
             nmi_output = checkOutput(["nmi_submit", "platform.run-spec"])
     except: return False
 
@@ -439,6 +441,7 @@ if __name__ == "__main__":
     from Evolvix.util import *
 
     if main():
+        print("Job successfully submitted to the BaTLab.")
         sys.exit(0)
     else:
         sys.exit(1)
