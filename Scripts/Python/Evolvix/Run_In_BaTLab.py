@@ -149,15 +149,69 @@ def configureTestRepo():
     # copy the source BaTLab dir
     try:
         getBaTLabScriptDir()
-        shutil.copytree(batlab_dir, os.path.join(test_dir, "BaTLab"))
+        dest_batlab = os.path.join(test_dir, "BaTLab")
+        shutil.copytree(batlab_dir, dest_batlab)
     except:
         printNotificationMessage("Unable to copy the BaTLab input template folder.", "Error")
     
-    # configure inputs
-    # Replace contact email
-      
     # generate a copy_all.scp file
+    if not writeCopyAllScript(os.path.abspath(os.path.join(dest_batlab, "copy_all.scp"))):
+        printNotificationMessage("Failed to write copy_all.scp file.", "Error")
+        return False
+
+    # Replace contact email
+    if not configureRunSpec(os.path.abspath(os.path.join(batlab_dir, "platform.run-spec")),
+                          os.path.abspath(os.path.join(dest_batlab, "platform.run-spec")), userEmail):
+        printNotificationMessage("Configuring run spec file failed.", "Error")
+        return False
+
+    return True
+
+###############################################################################
+
+def configureRunSpec(src, dst, email):
+
+    if not os.path.exists(src):
+        printNotificationMessage("platform.run-spec file not found at %s" % src, "Error")
+        return False
     
+    try:
+        input = open(src, 'r')
+        output = open(dst, 'w')
+        output.truncate()
+    
+        for line in input:
+            if bool(re.match(r'^input = *$', line)):
+                print("input = %s" % email, output)
+            elif bool(re.match(r'^platforms = *$', line)):
+                if args.platform == "All":
+                    output.write("platforms = %s\n" % ', '.join(buildPlatforms))
+                else:
+                    ouptut.write("platforms = %s\n" % ', '.join(args.platform))
+            else:
+                output.write(line)
+                
+        input.close()
+        output.close()
+        
+    except Exception as err:
+        printNotificationMessage("IO Error with platform.run-spec. Error: %s", "Error")
+        return False
+    
+    return True
+
+
+###############################################################################
+
+def writeCopyAllScript(file_path):
+
+    copyAll = open(file_path, 'w')
+    copyAll.truncate()
+    copyAll.write("method = scp\n")
+    copyAll.write("scp_file = %s\n" % os.path.join(test_dir, "*"))
+    copyAll.write("recursive = true\n")
+    copyAll.close()
+
     return True
 
 ###############################################################################
