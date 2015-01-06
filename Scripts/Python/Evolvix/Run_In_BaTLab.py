@@ -376,6 +376,8 @@ def parseArgs():
 
     args = parser.parse_args()
     
+    args.ref = args.ref.replace("refs/heads/", "")
+    
     if bool(args.commit):
         if len(args.commit) != 40:
             printNotificationMessage ("Fatal Error: Commit sha1 appears to be invalid. \n\nReason: Incorrect length.\nSHA1: %s\nLength: %i" % (args.commit, len(args.commit)), "Error")
