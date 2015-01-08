@@ -1,6 +1,7 @@
 var browserify = require('gulp-browserify');
 var mochify = require('mochify');
 var devnull = require('dev-null');
+var traceur = require('gulp-traceur');
 var coffee = require('gulp-coffee');
 var gulpif = require('gulp-if');
 var gulp = require('gulp');
@@ -72,6 +73,7 @@ gulp.task('browserify', function (callback) {
 gulp.task('build', function () {
   gulp.src(['./src/**', '!./src/public/**'])
     .pipe(gulpif(/[.]coffee$/, coffee()))
+    .pipe(traceur())
     .pipe(gulp.dest('./build'));
 });
 
