@@ -33,10 +33,10 @@ h1 {
   background-repeat: no-repeat;
   background-position: center;
 }
-.vert {
+.nav-item.rotate.vert {
   background-image: url('/img/vert-panels.svg');
 }
-.horiz {
+.nav-item.rotate.horiz {
   background-image: url('/img/horiz-panels.svg');
 }
 

@@ -88,7 +88,6 @@ findPort(5000, 5100, (ports) => {
   if (!port) throw new Error('No ports available');
   let url = `http://localhost:${port}/start`;
   process.emit('icon', {url, version});
-  process.emit('console');
   process.title = 'Evolvix'
   app.listen(port, () => {
     open(url);

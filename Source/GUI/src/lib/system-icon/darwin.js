@@ -34,6 +34,9 @@ AppDelegate.addMethod('openInBrowser:', 'v@:@', () => {
 AppDelegate.addMethod('openQuestDirectory:', 'v@:@', () => {
   open(QUEST_PATH);
 });
+AppDelegate.addMethod('openConsole:', 'v@:@', () => {
+  process.send({type: 'console'});
+});
 AppDelegate.addMethod('copyAddress:', 'v@:@', () => {
   clipboard.copy(URL);
 });
@@ -45,6 +48,7 @@ AppDelegate.addMethod('applicationDidFinishLaunching:', 'v@:@', () => {
   menu('addItem', newMenuItem(`Running at ${URL}`));
   menu('addItem', newMenuItem('Open in Browser', 'openInBrowser:'));
   menu('addItem', newMenuItem('Copy Address', 'copyAddress:'));
+  menu('addItem', newMenuItem('Open Console', 'openConsole:'));
   menu('addItem', newMenuItem('Open Quest Folder', 'openQuestDirectory:'));
   menu('addItem', newMenuItem('Quit Evolvix', 'terminate:'));
   statusMenu('setImage', loadImage(LOGO_PATH));
