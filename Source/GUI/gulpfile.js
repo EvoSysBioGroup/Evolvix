@@ -73,7 +73,7 @@ gulp.task('browserify', function (callback) {
 gulp.task('build', function () {
   gulp.src(['./src/**', '!./src/public/**'])
     .pipe(gulpif(/[.]coffee$/, coffee()))
-    .pipe(traceur())
+    .pipe(gulpif(/[.]js$/, traceur()))
     .pipe(gulp.dest('./build'));
 });
 

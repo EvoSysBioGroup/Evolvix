@@ -8,9 +8,12 @@ module.exports = (url, version) => {
   const CHILD_PATH = path.join(__dirname, platform);
 
   if (platform === 'darwin' || platform === 'win32' || platform === 'linux') {
-    const child = fork(CHILD_PATH, [url, version]);
+    const child = fork(CHILD_PATH, [url, version], {silent: true});
     child.on('message', (message) => {
       if (message.type === 'console') process.emit('console');
+    });
+    child.stdout.on('data', (data) => {
+      if (data.toString().match(/console/i)) process.emit('console');;
     });
     child.on('exit', process.exit);
   }
