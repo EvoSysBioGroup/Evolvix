@@ -1,3 +1,0 @@
-method = git
-git_repo = -b ESHARED-11 gitolite@144.92.142.11:Evolvix-working
-git_path = Evolvix-working

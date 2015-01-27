@@ -1,4 +1,0 @@
-method = scp
-scp_file = ~/run-templates/linux/scripts/*
-recursive = true
-

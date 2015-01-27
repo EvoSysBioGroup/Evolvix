@@ -1,3 +1,0 @@
-method = scp
-scp_file = ~/run-templates/common/Evolvix-working/*
-recursive = true
