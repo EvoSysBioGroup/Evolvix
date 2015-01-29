@@ -53,6 +53,7 @@ def parseArgs():
     parser.add_argument('-b', '--build', help='Build the project after CMake meta-build is complete.', action='store_true')
     parser.add_argument('-t', '--test',  help='Run ctest after the build is complete.', action='store_true')
     parser.add_argument('-G', '--Generator', type=str, help='Manually select the generator for CMake to configure.')
+    parser.add_argument('-d', '--doc', help='Generate the HTML and PDF documentation.', action='store_true')
 
     parser.add_argument('build_type', type=str, choices=['Release', 'Debug'], nargs='?', default='Debug', help='Specifies the build type for make-like generators.')
 
@@ -395,7 +396,18 @@ def main(argv):
         printErrorMessage ("Fatal Error: Initialization of the script failed. \n\nSkipping all subsequent steps.")
         sys.stdout.flush()
         return False
-    
+               
+    # Launch build documentation
+    if (args.doc):
+        print('BUILDING DOCS')
+        print(prjRoot)
+        try:
+            os.chdir(prjRoot + '/DesignDocs')
+            if os.system('make html latexpdf'): return False
+            os.chdir(prjRoot)
+        except os.error:
+            return False
+
     # Process any of the command line arguments that are handled before configuration or meta-build
     if (not processArguments()):
         printErrorMessage ("Fatal Error: Processing of command line arguments failed. \n\nSkipping all subsequent steps.")
@@ -427,6 +439,7 @@ def main(argv):
             printErrorMessage ("Fatal Error: Testing step failed. \n\nSkipping all subsequent steps.")
             sys.stdout.flush()
             return False
+
 
 if __name__ == "__main__":
     main(sys.argv[1:])
