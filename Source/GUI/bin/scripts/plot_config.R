@@ -20,7 +20,7 @@
         Evolvix_TimeSeries_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main = 2
         Evolvix_TimeSeries_Overview_Plot_Title_Axis_x = "Time"
         Evolvix_TimeSeries_Overview_Plot_Title_Axis_y = "Parts"
-        Evolvix_TimeSeries_Overview_Plot_Type = "b"
+        Evolvix_TimeSeries_Overview_Plot_Type = "l"
         
         # Careful with Logs: If you observe Fluxes that generate negative numbers,
         # then R will for now produce an error and just not plot your graph...
