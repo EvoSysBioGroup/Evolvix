@@ -48,21 +48,8 @@
 #include "Internal_Rep/Interface_Output.hpp"
 #include "Internal_Rep/Interface_Transformer.hpp"
 
-
-
-
-////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////
-// the following code starts a test nucleous for the new Interface... 
-// should eventually move to a new file...
-
-namespace EIR_2013_Proto		= Evolvix::Internal_Rep::Protobuf ;
-namespace EIR_2013				= Evolvix::Internal_Rep ;
-
-// namespace EIR_2014	= Evolvix::Evolvix_Internal_Representation  ;  // Eventually replace with EIR!
-
-
+namespace EIR_Proto = Evolvix::Internal_Rep::Protobuf;
+namespace EIR = Evolvix::Internal_Rep;
 
 #include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
@@ -72,13 +59,10 @@ namespace EIR_2013				= Evolvix::Internal_Rep ;
 #include <algorithm>
 #include <string>
 
-
 namespace Evolvix {
-
 namespace Evolvix_Internal_Representation {
 
-typedef   int64 Symbol_ID; 
-
+typedef int64 Symbol_ID;
 
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   Interface for a Simulation Task
@@ -86,163 +70,112 @@ typedef   int64 Symbol_ID;
 ///           it to add, query, modify etc anything around a Simulation. 
 ////////////////////////////////////////////////////////////////////////////////
 class SimulationTask {
+private:
+    EIR_Proto::Quest*  QuestRun_ptr;
+    std::string Computing_Time_Maxmum_Expression_in_Sec;
+    double Computing_Time_Maxmum_in_Sec;
+    double Simulation_Time_Duration_Maxmum;
+    double Simulation_Time_Start;
+    double Simulation_Time_Stop;
+    int64 Number_Of_Single_Run_Repeats_Planned;
+    int64 Number_Of_Single_Run_Repeats_Scheduled;
+    int64 Number_Of_Single_Run_Repeats_Results_Received;
+    std::string Method_of_Simulation;
+    std::string	Simulation_Type_Stochastic_Deterministic;
+    std::string Simulation_Type_Precise_Approximation;
+    Symbol_ID Simulation_ID;
 
-    private:
-			EIR_2013_Proto::Quest*  QuestRun_ptr;  // not const to allow setting this later, as e.g. needed for testing...
-         
-			std::string			    Computing_Time_Maxmum_Expression_in_Sec          ;    //  
-			double					Computing_Time_Maxmum_in_Sec					 ;    //  
-			double					Simulation_Time_Duration_Maxmum          ;    //  
-		
-			double					Simulation_Time_Start                    ;    //
-		
-			double					Simulation_Time_Stop                     ;    //  
-		
-			int64					Number_Of_Single_Run_Repeats_Planned     ;
-			int64					Number_Of_Single_Run_Repeats_Scheduled     ;
-			int64					Number_Of_Single_Run_Repeats_Results_Received    ;
-			
-			std::string				Method_of_Simulation                           ;    // 2014 addition
-			std::string				Simulation_Type_Stochastic_Deterministic       ;    // 2014 addition
-			std::string				Simulation_Type_Precise_Approximation          ;    // 2014 addition
-			
-			Symbol_ID				Simulation_ID	; 
+public:
+    SimulationTask(EIR_Proto::Quest* const QuestRun_ptr_vpar) {
+        EIR_Proto::Item_ID_Core *Item_ProtoBuf = new EIR_Proto::Item_ID_Core;
+        QuestRun_ptr_vpar->add_simulation();
+        
+        Simulation_ID  = QuestRun_ptr_vpar->simulation_size()-1;
+        
+        std::string MemoID = "Simulation_" + boost::lexical_cast<std::string>(Simulation_ID) ;
 
+        Item_ProtoBuf->set_current_id(Simulation_ID);
+        Item_ProtoBuf->set_memo_id(MemoID);
+        
+        QuestRun_ptr_vpar->
+            mutable_simulation((int)Simulation_ID)->
+            mutable_general()->
+            mutable_is()->
+            mutable_identity()->
+            set_allocated_item_id(Item_ProtoBuf);
+        
+        QuestRun_ptr = QuestRun_ptr_vpar;
+        Simulation_Time_Duration_Maxmum = 0;
+        Simulation_Time_Start = 0;
+        Simulation_Time_Stop = 0;
+        Number_Of_Single_Run_Repeats_Planned  = 0;
+        Number_Of_Single_Run_Repeats_Scheduled  = 0;
+        Number_Of_Single_Run_Repeats_Results_Received  = 0;
+        Method_of_Simulation = "";
+        Simulation_Type_Stochastic_Deterministic = "";
+        Simulation_Type_Precise_Approximation = "";
+        Computing_Time_Maxmum_Expression_in_Sec = "";
+        Computing_Time_Maxmum_in_Sec = 0;
+    }
 
-public: 
+    virtual ~SimulationTask () {};
 
- 			
-			SimulationTask	( EIR_2013_Proto::Quest* const QuestRun_ptr_vpar)  
-		    {	
-				// The following code is from:        Simulation_ID Add_Simulation();
+    Symbol_ID Get_Simulation_ID () {
+        return this->Simulation_ID; 
+    } 
 
-				
-				EIR_2013_Proto::Item_ID_Core *Item_ProtoBuf = new EIR_2013_Proto::Item_ID_Core;
-				QuestRun_ptr_vpar->add_simulation();
-				
-				Simulation_ID  = QuestRun_ptr_vpar->simulation_size()-1;
-				
-				std::string MemoID = "Simulation_" + boost::lexical_cast<std::string>(Simulation_ID) ;
-				
-				Item_ProtoBuf->set_current_id(Simulation_ID);
-				Item_ProtoBuf->set_memo_id(MemoID);
-				
-				QuestRun_ptr_vpar->
-					mutable_simulation((int)Simulation_ID)->
-					mutable_general()->
-					mutable_is()->
-					mutable_identity()->
-					set_allocated_item_id( Item_ProtoBuf ) ;
-				
-				QuestRun_ptr = QuestRun_ptr_vpar ;
-				Simulation_Time_Duration_Maxmum    = 0      ;    //  
-				Simulation_Time_Start              = 0      ;    //
-				Simulation_Time_Stop               = 0      ;    //  
-				Number_Of_Single_Run_Repeats_Planned  = 0   ;
-				Number_Of_Single_Run_Repeats_Scheduled  = 0   ;  //TODO: Should be called "Stochastic single run repeats..."
-				Number_Of_Single_Run_Repeats_Results_Received  = 0  ;
-				Method_of_Simulation                       =""    ;    // 2014 addition
-				Simulation_Type_Stochastic_Deterministic   =""    ;    // 2014 addition
-				Simulation_Type_Precise_Approximation      =""    ;    // 2014 addition
-				Computing_Time_Maxmum_Expression_in_Sec		= "" ;
-				Computing_Time_Maxmum_in_Sec		= 0 ;
-				
-				// cannot return Simulation_ID;   Constructor MUST return pointer to new....
+    void Put_Link_to_QuestRun(EIR_Proto::Quest* const QuestRun_ptr_vpar) {
+        QuestRun_ptr = QuestRun_ptr_vpar;
+    } 
 
-			}
-			
-            virtual ~SimulationTask () {};
+    void Put_Simulation_Type_Stochastic_Deterministic (std::string Simulation_Type_Stochastic_Deterministic_vpar) {
+        Simulation_Type_Stochastic_Deterministic = Simulation_Type_Stochastic_Deterministic_vpar;
+        QuestRun_ptr->
+            mutable_simulation((int)Simulation_ID)->
+            mutable_specific()->
+            mutable_does()->
+            set_simulation_type_stochastic_deterministic(Simulation_Type_Stochastic_Deterministic_vpar);
+    }
 
-			Symbol_ID Get_Simulation_ID  (	  ) {
-				return this->Simulation_ID; 
-			} 
+    void Put_Method_of_Simulation(std::string Method_of_Simulation_vpar) {
+        Method_of_Simulation = Method_of_Simulation_vpar;
 
-			void Put_Link_to_QuestRun (	EIR_2013_Proto::Quest*  const QuestRun_ptr_vpar  ) {
-				QuestRun_ptr  = QuestRun_ptr_vpar;
-			} 
+        QuestRun_ptr->
+            mutable_simulation((int)Simulation_ID)->
+            mutable_specific()->
+            mutable_does()->
+            set_method_of_simulation(Method_of_Simulation_vpar);
+    }
 
-			void Put_Simulation_Type_Stochastic_Deterministic	( 
-					// int Sim_ID_vpar , 
-					std::string Simulation_Type_Stochastic_Deterministic_vpar 
-			) {
-				Simulation_Type_Stochastic_Deterministic = Simulation_Type_Stochastic_Deterministic_vpar;
-			
-				QuestRun_ptr->
-					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->
-					mutable_specific()->
-					mutable_does()->
-					set_simulation_type_stochastic_deterministic (  Simulation_Type_Stochastic_Deterministic_vpar );
-			}
+    void Put_Simulation_Single_Run_Repeats_Planned(std::string Number_Of_Single_Run_Repeats_Planned_vpar) {
+        Number_Of_Single_Run_Repeats_Planned = 
+            boost::lexical_cast<int64>(Number_Of_Single_Run_Repeats_Planned_vpar);
 
-			void Put_Method_of_Simulation	( 
-				//	int Sim_ID_vpar , 
-					std::string Method_of_Simulation_vpar 
-			) {
-				Method_of_Simulation = Method_of_Simulation_vpar;
-			
-				QuestRun_ptr->
-					mutable_simulation( Simulation_ID )->  // (int) Sim_ID_vpar)->
-					mutable_specific()->
-					mutable_does()->
-					set_method_of_simulation(  Method_of_Simulation_vpar );
-			}
+        QuestRun_ptr->
+            mutable_simulation((int)Simulation_ID)->
+            mutable_specific()->
+            mutable_does()->
+            set_number_of_runs(Number_Of_Single_Run_Repeats_Planned);
+    }
 
+    void Put_Simulation_Single_Run_Repeat_CPU_Time_Limit(std::string Computing_Time_Maxmum_Expression_in_Sec_vpar) {
+        Computing_Time_Maxmum_in_Sec = 
+            boost::lexical_cast<double>(Computing_Time_Maxmum_Expression_in_Sec_vpar);
 
-			void Put_Simulation_Single_Run_Repeats_Planned	( 
-					// int Sim_ID_vpar , 
-					std::string Number_Of_Single_Run_Repeats_Planned_vpar 
-			) {
-			
-				Number_Of_Single_Run_Repeats_Planned = 
-					boost::lexical_cast<int64>(	Number_Of_Single_Run_Repeats_Planned_vpar	);
-
-			
-				QuestRun_ptr->
-					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->
-					mutable_specific()->
-					mutable_does()->
-					set_number_of_runs(  Number_Of_Single_Run_Repeats_Planned );
-			
-			}
-    
-			void Put_Simulation_Single_Run_Repeat_CPU_Time_Limit	( 
-				// 	int Sim_ID_vpar , 
-					std::string Computing_Time_Maxmum_Expression_in_Sec_vpar 
-			) {
-			
-				Computing_Time_Maxmum_in_Sec = 
-					boost::lexical_cast<double>(	Computing_Time_Maxmum_Expression_in_Sec_vpar	);
-			
-				QuestRun_ptr->
-					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
-					mutable_specific()->
-					mutable_does()->
-					set_computing_time_maxmum_expression_in_sec(  Computing_Time_Maxmum_Expression_in_Sec_vpar );
-				QuestRun_ptr->
-					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
-					mutable_specific()->
-					mutable_does()->
-					set_computing_time_maxmum_in_sec(  Computing_Time_Maxmum_in_Sec );
- 
-			}
-    
-
-
-
-};  // end def class Simulation  
-
-
-
-
-
-
-
-
-
-
-
-}; // close namespace Evolvix  
-}; // close namespace Evolvix_Internal_Representation  
+        QuestRun_ptr->
+            mutable_simulation((int)Simulation_ID)->
+            mutable_specific()->
+            mutable_does()->
+            set_computing_time_maxmum_expression_in_sec(Computing_Time_Maxmum_Expression_in_Sec_vpar);
+        QuestRun_ptr->
+            mutable_simulation((int)Simulation_ID)->
+            mutable_specific()->
+            mutable_does()->
+            set_computing_time_maxmum_in_sec(Computing_Time_Maxmum_in_Sec);
+    }
+};
+};
+};
 
 
 

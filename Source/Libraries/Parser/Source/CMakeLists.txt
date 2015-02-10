@@ -70,6 +70,10 @@ file(GLOB_RECURSE Evolvix_Generated_Parser_Headers      "${EVOLVIX_HEADER_PARSER
 file(GLOB_RECURSE Evolvix_Generated_Parser_Sources      "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.cpp")
 file(GLOB_RECURSE Evolvix_Generated_Grammar_Token_Files "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.tokens")
 
+foreach(file ${Evolvix_Generated_Parser_Sources})
+    set_source_files_properties(${file} PROPERTIES COMPILE_FLAGS "-w")
+endforeach()
+
 source_group(Grammar_Files           FILES ${Evolvix_Language_Grammar_Files})
 source_group(Generated_Parser_Files  FILES ${Evolvix_Generated_Parser_Sources} ${Evolvix_Generated_Parser_Headers} ${Evolvix_Generated_Grammar_Token_Files} )
 

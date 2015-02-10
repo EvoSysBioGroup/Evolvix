@@ -408,7 +408,7 @@ double EQ::TimeSeries_PartLimits_Reporter::EstimateFlux(double PartAmount_vpar, 
     double TSum = TimeSum;
     double STSum = SquaredTimeSum;
     double PSum = ProductSum;
-    int CStackSize = Stack.size()+1;
+    int CStackSize = (int)Stack.size()+1;
 
     ASum += PartAmount_vpar;
     TSum += Time_vpar;

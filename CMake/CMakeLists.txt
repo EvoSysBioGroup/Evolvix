@@ -89,7 +89,6 @@ add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_INTR
 add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}"            "${EVOLVIX_BUILD_PARSER_DIR}/lib")
 add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGGER_DIR}/lib")
 
-
 #######################
 ##
 #  Add executables of the Evolvix project to the build system
@@ -141,11 +140,7 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
         "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
         
     add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_TEST_DIR}"
-        "${EVOLVIX_TEST_COORDINATOR_DIR}")
-        
-    add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_TEST_DIR}"
-        "${EVOLVIX_TEST_EVOLVIX_DIR}")
-        
+        "${EVOLVIX_TEST_COORDINATOR_DIR}")   
 endif()
 
 include("${CMAKE_MODULE_PATH}/Evolvix_CPack_Config.cmake")

@@ -91,6 +91,4 @@ target_link_libraries(Evolvix_Quest_Lib
 
 add_dependencies(Evolvix_Quest_Lib protobuf)
 
-
-
-    
+set_target_properties(Evolvix_Quest_Lib PROPERTIES COMPILE_FLAGS "-Wno-shorten-64-to-32")

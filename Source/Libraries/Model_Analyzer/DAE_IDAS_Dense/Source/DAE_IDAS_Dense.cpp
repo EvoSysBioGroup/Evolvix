@@ -112,7 +112,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Outp
             }
         
             if(!IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries).empty()){
-                int presize = muRootValues.size();
+                int presize = (int)muRootValues.size();
                 std::vector<double> Record_Times_When_Crossing_Amounts = IDAS_rpar.Get_EIR__TimeSeriesAmountsManager__Record_Times_When_Crossing_Amounts(Current_TimeSeries);
 
                 muRootValues.insert(muRootValues.end(), Record_Times_When_Crossing_Amounts.begin(), Record_Times_When_Crossing_Amounts.end());
@@ -151,7 +151,7 @@ void EMA::DAE_IDAS_Dense::Initialize(const Evolvix::Internal_Rep::Interface_Outp
     
     /* Call IDARootInit to initialize the roots*/
     if(!muRoots.empty()){
-        ida_status= IDARootInit(ida_mem, muRoots.size(), Root_Equations);
+        ida_status= IDARootInit(ida_mem, (int)muRoots.size(), Root_Equations);
     }
     
     /* Call IDADense to specify the CVDENSE dense linear solver */
@@ -175,7 +175,7 @@ void EMA::DAE_IDAS_Dense::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_
     Time_Start += Step_Size;
     Time_Global_Current = Time_Start;
     
-    int* rootsfound = new int(muRoots.size());
+    int* rootsfound = new int((int)muRoots.size());
     
     int c = 0;
     
