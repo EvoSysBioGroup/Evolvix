@@ -100,7 +100,7 @@ for (i in 1:NumFile) {
         Evolvix_TimeSeries_Overview_Plot_Title_Sub_as_Size_Fraction_of_Main = 2
         Evolvix_TimeSeries_Overview_Plot_Title_Axis_x = "Time"
         Evolvix_TimeSeries_Overview_Plot_Title_Axis_y = "Parts"
-        Evolvix_TimeSeries_Overview_Plot_Type = "b"
+        Evolvix_TimeSeries_Overview_Plot_Type = "l"
         Evolvix_TimeSeries_Overview_Plot_Log = ""
 
         Evolvix_PhaseDiagram_Overview_Plot_Title_Main = "PhaseDiagram Overview"
@@ -144,7 +144,7 @@ for (i in 1:NumFile) {
                          line=1.4, side=1, cex= LabelSize)
                 
                 # plot first dataset
-                lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, col=i)
+                lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, col=i, pch=Symbol)
             }
             else
             {lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, col=i, lwd=0.02)
