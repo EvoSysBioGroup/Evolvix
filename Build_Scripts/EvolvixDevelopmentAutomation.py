@@ -207,14 +207,16 @@ def buildProject():
     if (evolvixGenerator == "Unix Makefiles"):
         # Tell make to build in parallel
         buildCmd[len(buildCmd):] = ["--", "-j"]
+    elif (evolvixGenerator == "Xcode"):
+        # Xcode builds faster without the -j flag
+        buildCmd[len(buildCmd):] = ["--config", args.build_type]
+    elif ((isLinux or isMac) and not evolvixGenerator):
+        # Tell make to build in parallel
+        buildCmd[len(buildCmd):] = ["--", "-j"]
     else:
-        if (isLinux or isMac):
-            # Tell make to build in parallel
-            buildCmd[len(buildCmd):] = ["--", "-j"]
-        else:
-            # Assume we're working with a multi-cfg generator if there isn't logic above to catch other generators
-            # Tell the build system what build type to use
-            buildCmd[len(buildCmd):] = ["--config", args.build_type]
+        # Assume we're working with a multi-cfg generator if there isn't logic above to catch other generators
+        # Tell the build system what build type to use
+        buildCmd[len(buildCmd):] = ["--config", args.build_type]
     
     if (isWindows):
         shellParams=True
