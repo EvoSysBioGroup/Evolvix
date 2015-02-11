@@ -1,0 +1,4 @@
+method = scp
+scp_file = ~/run-templates/windows/7za.exe
+recursive = false
+

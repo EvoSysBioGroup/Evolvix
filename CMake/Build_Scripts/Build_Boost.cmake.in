@@ -107,26 +107,40 @@ else()
 endif()
 
 if(NOT EXISTS ${Boost_Binary})
+    message("Bootstrapping boost: ${boost_Bootstrap_Cmd}")
+    message("Working Dir: @EVOLVIX_SOURCE_BOOST_DIR@")
     execute_process(
         WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
         COMMAND ${boost_Bootstrap_Cmd}
+        RESULT_VARIABLE bootstrap_result
+        OUTPUT_VARIABLE bootstrap_output
+        ERROR_VARIABLE  bootstrap_error
     )
+    message("Bootstrap result: ${bootstrap_result}")
+    message("Bootstrap output: ${bootstrap_output}")
+    message("Bootstrap error:  ${bootstrap_error}")
 endif()
+
+message("Running boost build and install: ${boost_b2_Cmd} install")
 
 execute_process(
     WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
     COMMAND ${boost_b2_Cmd} install
 )
+
 execute_process(
     COMMAND ${CMAKE_COMMAND} -E make_directory "${Boost_Lib_Path}"
 )
 	
 if(NOT EXISTS "${Boost_Successful_Install_Flag}")
+    message("Copying boost headers")
     execute_process(
 	    COMMAND ${CMAKE_COMMAND} -E copy_directory "@EVOLVIX_BUILD_DEPS_DIR@/include/boost-@boost_Version@/boost" "@EVOLVIX_BUILD_DEPS_DIR@/include/boost"
         COMMAND ${CMAKE_COMMAND} -E touch "${Boost_Successful_Install_Flag}"
     )
 endif()
+
+message("Copying boost libs")
 
 foreach(output_lib ${Boost_Lib_Names})
     execute_process(
