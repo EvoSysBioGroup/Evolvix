@@ -1,0 +1,4 @@
+method = scp
+scp_file = ~/run-templates/windows/scripts/*
+recursive = true
+

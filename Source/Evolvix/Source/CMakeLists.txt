@@ -146,7 +146,7 @@ add_executable(Evolvix
     ${Evolvix_Evolvix_Build_Scripts}
 )
 
-add_dependencies(Evolvix Coordinator boost Worker_SSA_SDM Worker_SSA_NRM Worker_DAE_IDAS_Dense)
+add_dependencies(Evolvix Coordinator boost)
 
 # Link the Evolvix binary to its various libraries (that link to other libraries...). 
 target_link_libraries (Evolvix

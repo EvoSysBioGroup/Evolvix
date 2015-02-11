@@ -1,0 +1,15 @@
+run_type = build
+
+platforms = x86_64_Fedora20, x86_64_RedHat7, x86_64_Ubuntu14
+
+inputs = copy_all.scp
+
+remote_pre_declare = BaTLab/build.sh
+remote_declare = BaTLab/test_list.sh
+remote_task = BaTLab/run_tests.sh
+
+project = Evolvix
+
+notify = skeel@discovery.wisc.edu
+
+
