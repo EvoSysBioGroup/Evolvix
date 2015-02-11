@@ -658,6 +658,24 @@ function(Set_Up_External_Project_ncurses)
     )
 endfunction()
 
+function(Set_Up_External_Project_redis)
+    if(TARGET redis)
+        return()
+    endif()
+    
+    # Redis
+    set(EVOLVIX_SOURCE_REDIS_DIR           ${EVOLVIX_SOURCE_PACKAGES_DIR}/redis/redis-2.8.19)
+    set(EVOLVIX_SOURCE_REDIS_MSVC_DIR      ${EVOLVIX_SOURCE_REDIS_DIR}/builds/msvc)
+    set(EVOLVIX_BUILD_REDIS_DIR            ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/redis)
+    set(redisOutScript ${Evolvix_Build_Scripts_Path}/Build_redis.cmake)  
+    set(build_include_dir "${EVOLVIX_BUILD_DEPS_DIR}/include/redis")
 
-
-
+    configure_file(
+        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_redis.cmake.in
+        ${redisOutScript}
+        @ONLY
+    )
+    add_custom_target(redis
+        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${redisOutScript}"
+    )
+endfunction()
