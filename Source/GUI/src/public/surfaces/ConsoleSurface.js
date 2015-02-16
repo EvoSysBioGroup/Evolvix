@@ -1,5 +1,5 @@
 require('./../styles/ConsoleSurface.css')
-var Surface = require('famous/core/Surface');
+var Surface = require('famous/src/core/Surface');
 var React = require('react');
 
 var Console = React.createClass({

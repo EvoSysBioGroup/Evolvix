@@ -1,5 +1,5 @@
-var ContainerSurface = require('famous/surfaces/ContainerSurface');
-var FlexibleLayout = require('famous/views/FlexibleLayout');
+var ContainerSurface = require('famous/src/surfaces/ContainerSurface');
+var FlexibleLayout = require('famous/src/views/FlexibleLayout');
 
 function SplitLayout(options) {
   options = options || {};

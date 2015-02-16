@@ -1,0 +1,72 @@
+/*.run-list > div {
+  height: 100%;
+  width: 100%;
+}
+
+.run-list-action-bar {
+  height: 1.5em;
+  line-height: 1.5em;
+  padding-left: 0.5em;
+  background-color: #03A9F4;
+  color: white;
+  font-family: Roboto-Light;
+  font-size: 2em;
+}
+.run-list-action-bar > .action-buttons {
+  float: right;
+  padding-right: 0.5em;
+}
+.run-list-action-bar > .action-buttons > span {
+  cursor: pointer;
+}
+
+.run-list-items {
+  height: calc(100% - 3em);
+  overflow-y: auto;
+}
+
+.run-list-item {
+  -webkit-user-select: none;
+  height: 4em;
+  display: flex;
+}
+
+.run-list-item > div {
+  cursor: pointer;
+}
+
+.run-list-item ~ .run-list-item {
+  border-top: solid 1px #CCCCCC;
+}
+
+.run-list-item > .select-run-button {
+  width: calc(100% - 4em);
+  max-height: 4em;
+  padding: 0.2em;
+}
+
+.run-list-item > .select-run-button.selected {
+  background-color: #E2E2E2;
+}
+
+.run-list-item > .select-run-button > .annotation-fragment {
+  height: 3em;
+  line-height: 1em;
+  margin-left: 1em;
+  overflow: hidden;
+  white-space: pre;
+  font-size: 0.7em;
+}
+
+.run-list-item > .select-run-button > .date-time {
+  white-space: nowrap;
+}
+
+.run-list-item > .open-run-button {
+  background-color: #8BC34A;
+  color: white;
+  font-size: 1.2em;
+  width: 3.3333em;
+  text-align: center;
+  line-height: 3.3333em;
+}*/

@@ -4,11 +4,11 @@ var RunViewerSidebarSurface = require('./surfaces/RunViewerSidebarSurface');
 var NavItemSurface = require('./surfaces/NavItemSurface');
 var NavbarSurface = require('./surfaces/NavbarSurface');
 var SidebarLayout = require('./surfaces/SidebarLayout');
-var HeaderFooter = require('famous/views/HeaderFooterLayout');
-var ImageSurface = require('famous/surfaces/ImageSurface');
+var HeaderFooter = require('famous/src/views/HeaderFooterLayout');
+var ImageSurface = require('famous/src/surfaces/ImageSurface');
 var SplitLayout = require('./surfaces/SplitLayout');
 var AceSurface = require('./surfaces/AceSurface');
-var Engine = require('famous/core/Engine');
+var Engine = require('famous/src/core/Engine');
 var open = require('./util/open-link');
 
 

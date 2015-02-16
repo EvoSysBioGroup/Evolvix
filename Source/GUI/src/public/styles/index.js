@@ -1,3 +1,4 @@
 // load css
-require('famous/core/famous.css');
+require('./../../../node_modules/famous/src/core/famous.css');
+require('./font-awesome.css');
 require('./app.css');

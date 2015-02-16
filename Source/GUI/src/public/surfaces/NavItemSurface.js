@@ -1,5 +1,5 @@
 require('./../styles/NavItemSurface.css');
-var InputSurface = require('famous/surfaces/InputSurface');
+var InputSurface = require('famous/src/surfaces/InputSurface');
 
 function NavItemSurface(options) {
   options.type = 'button';

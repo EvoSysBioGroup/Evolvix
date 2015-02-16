@@ -4,8 +4,8 @@ var assert = chai.assert;
 describe('AceSurface', function () {
   require('famous-polyfills');
   var AceSurface = require('./../../src/public/surfaces/AceSurface');
-  var Engine = require('famous/core/Engine');
-  var Timer = require('famous/utilities/Timer');
+  var Engine = require('famous/src/core/Engine');
+  var Timer = require('famous/src/utilities/Timer');
   var content = 'sUc1t9ovWV9aCbYgV9RW';
   var context, ace;
 

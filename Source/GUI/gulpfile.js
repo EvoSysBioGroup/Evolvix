@@ -1,9 +1,15 @@
-var browserify = require('gulp-browserify');
+var browserify = require('browserify');
+var streamify = require('gulp-streamify');
+var six2five = require('6to5ify');
 var mochify = require('mochify');
 var devnull = require('dev-null');
 var traceur = require('gulp-traceur');
+var source = require('vinyl-source-stream');
 var coffee = require('gulp-coffee');
 var gulpif = require('gulp-if');
+var uglify = require('gulp-uglify');
+var async = require('async');
+var glob = require('glob');
 var gulp = require('gulp');
 var path = require('path');
 var sh = require('shelljs');
@@ -14,36 +20,25 @@ var PLATFORM = require('os').platform();
 var ROOT_DIR = path.join(__dirname);
 var PACKAGE_DIR = path.join(ROOT_DIR, '..', '..', 'Packages');
 
-function testEach(/* ...paths, callback */) {
-  var paths = _.initial(arguments);
-  var callback = _.last(arguments);
-  var len = paths.length;
-  var i = 0;
-  var cumulative = '';
-  paths.forEach(function (path) {
-    mochify(path, {
-      transform: ['famousify', 'cssify'],
-      output: devnull(), reporter: 'spec',
-      phantomjs: './node_modules/.bin/phantomjs'
-    }).bundle(function (err, output) {
-      cumulative += output.toString();
-      if (++i >= len) {
-        console.log(cumulative);
-        return callback();
-      }
-    });
-  });
+function reactify(file) {
+  return require('reactify')(file, {es6: true});
 }
 
-
 gulp.task('test', function (callback) {
-  testEach(
-    './test/public/ConsoleSurface.js',
-    './test/public/NavItemSurface.js',
-    './test/public/SplitLayout.js',
-    './test/public/AceSurface.js',
-    callback
-  );
+  glob('./test/public/*.js', function (err, tests) {
+    async.each(tests, function (test, callback) {
+      // this needs to suppress the streaming output since it can interleave
+      // with other parallel running tests. It collects the output at the end
+      // and prints it out all together
+      mochify(test, {
+        transform: ['cssify'], output: devnull(), reporter: 'spec',
+        phantomjs: './node_modules/.bin/phantomjs'
+      }).bundle(function (err, output) {
+        console.log(output.toString());
+        return callback();
+      });
+    }, callback);
+  });
 });
 
 gulp.task('build-node', function (callback) {
@@ -64,10 +59,20 @@ gulp.task('build-node', function (callback) {
 });
 
 gulp.task('browserify', function (callback) {
-  gulp.src('./src/public/*.js')
-    .pipe(browserify({transform: ['famousify', 'cssify']}))
-    .pipe(gulp.dest('./build/public/'))
-    .on('end', callback);
+  glob('./src/public/*.js', function (err, files) {
+    if (err) throw err;
+    async.each(files, function (file, callback) {
+      var base_name = path.basename(file);
+      browserify({debug: true})
+        .transform(six2five)
+        .require(file, {entry: true})
+        .bundle()
+        .pipe(source(base_name))
+        // .pipe(streamify(uglify()))
+        .pipe(gulp.dest('./build/public'))
+        .on('end', callback);
+    }, callback);
+  });
 });
 
 gulp.task('build', function () {

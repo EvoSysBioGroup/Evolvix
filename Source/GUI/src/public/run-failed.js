@@ -1,8 +1,8 @@
 require('./styles');
 require('famous-polyfills');
-var Engine = require('famous/core/Engine');
-var Surface = require('famous/core/Surface');
-var HeaderFooterLayout = require('famous/views/HeaderFooterLayout');
+var Engine = require('famous/src/core/Engine');
+var Surface = require('famous/src/core/Surface');
+var HeaderFooterLayout = require('famous/src/views/HeaderFooterLayout');
 
 var SplitLayout = require('./surfaces/SplitLayout');
 var NavbarSurface = require('./surfaces/NavbarSurface');

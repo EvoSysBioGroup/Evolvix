@@ -7,7 +7,7 @@ module.exports = (url, version) => {
   const platform = os.platform();
   const CHILD_PATH = path.join(__dirname, platform);
 
-  if (platform === 'darwin' || platform === 'win32' || platform === 'linux') {
+  if (platform === 'darwin' || platform === 'win32') {
     const child = fork(CHILD_PATH, [url, version], {silent: true});
     child.on('message', (message) => {
       if (message.type === 'console') process.emit('console');

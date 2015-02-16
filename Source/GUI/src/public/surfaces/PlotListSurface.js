@@ -1,5 +1,5 @@
 require('./../styles/PlotListSurface.css');
-var Surface = require('famous/core/Surface');
+var Surface = require('famous/src/core/Surface');
 var React = require('react/addons');
 var _ = require('lodash');
 

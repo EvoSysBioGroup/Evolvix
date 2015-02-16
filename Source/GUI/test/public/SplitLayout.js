@@ -4,11 +4,11 @@ var expect = chai.expect;
 
 describe('SplitLayout', function () {
   require('famous-polyfills');
-  require('famous/core/famous.css');
+  require('famous/src/core/famous.css');
   var SplitLayout = require('./../../src/public/surfaces/SplitLayout');
-  var Engine = require('famous/core/Engine');
-  var Surface = require('famous/core/Surface');
-  var Timer = require('famous/utilities/Timer');
+  var Engine = require('famous/src/core/Engine');
+  var Surface = require('famous/src/core/Surface');
+  var Timer = require('famous/src/utilities/Timer');
   var a, b, context, layout;
 
   before(function (done) {

@@ -41,6 +41,10 @@ app.get('/', (req, res) => {
   res.render('landing');
 });
 
+app.get('/test', (req, res) => {
+  res.render('test');
+});
+
 app.get('/:questId', (req, res) => {
   let {questId} = req.params;
   store.getQuest(questId, (err, info) => {

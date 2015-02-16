@@ -1,5 +1,5 @@
 require('./../styles/AceSurface.css');
-var Surface = require('famous/core/Surface');
+var Surface = require('famous/src/core/Surface');
 var ace = require('brace');
 var _ = require('lodash');
 

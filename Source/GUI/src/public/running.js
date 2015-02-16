@@ -2,12 +2,12 @@ require('./styles');
 require('famous-polyfills');
 var NavItemSurface = require('./surfaces/NavItemSurface');
 var NavbarSurface = require('./surfaces/NavbarSurface');
-var HeaderFooter = require('famous/views/HeaderFooterLayout');
-var ImageSurface = require('famous/surfaces/ImageSurface');
-var Transform = require('famous/core/Transform');
-var Modifier = require('famous/core/Modifier');
-var Surface = require('famous/core/Surface');
-var Engine = require('famous/core/Engine');
+var HeaderFooter = require('famous/src/views/HeaderFooterLayout');
+var ImageSurface = require('famous/src/surfaces/ImageSurface');
+var Transform = require('famous/src/core/Transform');
+var Modifier = require('famous/src/core/Modifier');
+var Surface = require('famous/src/core/Surface');
+var Engine = require('famous/src/core/Engine');
 
 var ajax = require('ajax-promise');
 var open = require('./util/open-link');
