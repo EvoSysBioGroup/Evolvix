@@ -120,7 +120,7 @@ def initialize():
     try:
         f, feature_dir, d = imp.find_module("features")
     except ImportError as err:
-        print ("Unable to fine the features module. Unable to continue.")
+        print ("Unable to find the features module. Unable to continue.")
         return False
         
     # Add the features dir directly to the path so we can access the modules dynamically
