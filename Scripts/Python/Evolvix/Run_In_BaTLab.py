@@ -303,7 +303,10 @@ def submitBaTRequest():
     try:
         with pushd(batlab_dest):
             nmi_output = checkOutput(["nmi_submit", "platform.run-spec"])
-    except: return False
+    except:
+        return False
+
+    print("%s" % nmi_output)
 
     return True
     

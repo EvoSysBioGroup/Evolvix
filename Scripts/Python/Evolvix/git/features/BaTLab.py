@@ -41,6 +41,7 @@ def BaTLab(args):
 
     import sys
     import subprocess
+    import re
 
     if not args.hook_name == "post-update":
         return True
@@ -60,7 +61,8 @@ def BaTLab(args):
             ssh_remote_cmd = ["ssh", "batlab", "cd ~/repos/evolvix && python Run_In_BaTLab.py -f %s" % ref]
             remote_output = ""
             try:
-                ssh = subprocess.Popen(ssh_remote_cmd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)                remote_output = ssh.stdout.readlines()
+                ssh = subprocess.Popen(ssh_remote_cmd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                remote_output = ssh.stdout.readlines()
                 if remote_output == []:
                     print ("Error: %s" % ssh.stderr.readlines())
                     return False
@@ -71,9 +73,13 @@ def BaTLab(args):
                 return False
 
             output = ' '.join([x.decode() for x in remote_output])
-            print ("    Automatic building and testing submitted for branch %s." % ref)
-            print ("    Details can be found here:\n\n%s\n" % output)
+            print ("    Automatic building and testing submitted for branch:\n      %s\n" % ref)
+            print ("    Details can be found here:")
+            for line in output.splitlines():
+                if re.search('http:', line):
+                    print("     %s\n" % line)
 
+    print("")
     return True
 
 #################################################################################
