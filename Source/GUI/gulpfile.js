@@ -99,7 +99,8 @@ gulp.task('bundle', ['build', 'browserify', 'build-node'], function () {
     sh.exec([
       path.join('bin', PLATFORM, 'node', 'bin', 'node'),
       path.join('bin', PLATFORM, 'node', 'lib', 'node_modules', 'npm', 'cli.js'),
-      'install'
+      'install',
+      '--production'
     ].join(' '));
     sh.exec([
       path.join('bin', PLATFORM, 'node', 'bin', 'node'),

@@ -22,7 +22,7 @@ var questNamePattern = /^[a-z0-9_]{1,50}$/i;
 var isValidQuestName = questNamePattern.test.bind(questNamePattern);
 
 function createRatchet(clicks, callback) { var i = 0;
-  return function () { if (++i >= clicks) return callback(); };
+  return () => (++i >= clicks) && callback();
 }
 
 function getInfo(filePath, callback) {
@@ -156,7 +156,7 @@ function deleteQuest(questId, callback) {
 
 function deleteQuests(questIds, callback) {
   var errs = [];
-  ratchet = createRatchet(questIds.length, callback.bind(null, errs));
+  var ratchet = createRatchet(questIds.length, callback.bind(null, errs));
   questIds.map(function (questId) {
     deleteQuest(questId, function (err) {
       if (err) errs.push(questId);
@@ -279,7 +279,7 @@ function deleteRun(questId, runId, callback) {
 
 function deleteRuns(questId, runIds, callback) {
   var errs = [];
-  ratchet = createRatchet(runIds.length, callback.bind(null, errs));
+  var ratchet = createRatchet(runIds.length, () => callback(errs));
   runIds.map(function (runId) {
     deleteRun(questId, runId, function (err) {
       if (err) errs.push(runId);
