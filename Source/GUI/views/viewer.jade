@@ -1,9 +1,7 @@
-extends layout
+extends layout_new
 block title
-  title Evolvix | #{name}
+  title Evolvix | #{run.timestamp}
 block content
   script.
-    var questId = '#{questId}';
-    var runId   = '#{runId}';
-  script(src='/js/ace.js')
-  script(src='/js/build/viewer.js')
+    var run = !{JSON.stringify(run)};
+  script(src='/js/viewer.js')

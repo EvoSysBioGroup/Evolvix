@@ -86,12 +86,9 @@ body {
  */
 
 .main {
-  position: fixed;
-  padding: 0;
   height: calc(100% - 50px);
   position: absolute;
-  left: 0;
-  right: 0;
+  padding: 0;
 }
 
 .editor.ace_editor {
@@ -119,10 +116,13 @@ body {
   height: 100%;
 }
 
-@media (max-width: 992px) {
-  .main-content {
+@media (max-width: 768px) {
+  .main {
     width: 100%;
   }
+}
+
+@media (max-width: 992px) {
   .fill {
     display: table;
   }
@@ -174,9 +174,8 @@ body {
 }
 
 .annotation-bar {
-  max-width: 340px;
-  white-space: nowrap;
-  overflow: hidden;
+  text-decoration-style: dotted;
+  text-decoration-line: underline;
 }
 
 .navbar-form.navbar-right.annotate-form {
@@ -188,8 +187,4 @@ body {
   height:auto;
   width:100%;
   max-width:675px;
-}
-
-.row {
-  margin: 0;
 }
