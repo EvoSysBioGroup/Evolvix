@@ -1,0 +1,115 @@
+#
+#  @file  Build_ncurses.cmake.in
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 3/21/14  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#/////////////////////////////////////////////////////////////////////////////
+
+include("@EVOLVIX_CMAKE_UTILITY_PATH@/Evolvix_Utilities.cmake")
+
+set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/ncursesw/ncurses.h")
+set(My_Build_Path "@EVOLVIX_BUILD_NCURSES_DIR@")
+
+set(My_Lib_Names  @NCURSES_LIB_NAME@)
+
+if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
+    set(BUILD_TYPE "${CFG_INTDIR}")
+endif()
+
+if("${BUILD_TYPE}" STREQUAL Debug)
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
+    set(Debug_Flag)
+elseif("${BUILD_TYPE}" STREQUAL Release)
+    set(My_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
+    set(Debug_Flag --without-debug)
+else()
+    message(FATAL_ERROR "Build type: ${BUILD_TYPE} and Config Intdir: ${CFG_INTDIR} are not recognized in script Cmake/Build_Scripts/Build_ncurses.cmake.in")
+endif()
+
+Find_Files(My_Lib_Names ${My_Lib_Path}  My_Libs_Found)
+
+if(${My_Libs_Found} STREQUAL "TRUE" AND EXISTS "${Successful_Install_Flag}")
+    return()
+endif()
+
+# Make sure necessary directories exist
+execute_process(
+	COMMAND ${CMAKE_COMMAND} -E make_directory ${My_Build_Path}
+)
+
+set(My_Configure_Cmd_String ${My_CMake_Cmd_String}
+    "--prefix=@EVOLVIX_BUILD_DEPS_DIR@"
+    "--libdir=${My_Lib_Path}"
+    --without-cxx
+    --without-cxx-binding
+    --without-ada
+    --without-progs
+    --without-curses-h
+    --without-shared
+    ${Debug_Flag}
+    --enable-widec
+    --enable-const
+    --enable-ext-colors
+    --enable-sigwinch
+    --enable-wgetch-events
+)
+
+
+if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
+    return()
+else()
+
+    if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
+        set(CMAKE_CXX_FLAGS -std=c++11)
+
+    elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+        set(CMAKE_CXX_FLAGS -std=c++11\ -stdlib=libc++)
+
+	else()
+        message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Build_Scripts/Build_ncurses.cmake.in script so that ncurses builds correctly using your build tool of choice.")
+	endif()
+
+endif()
+
+# Perform configuration
+execute_process(
+    WORKING_DIRECTORY "${My_Build_Path}"
+    COMMAND "@EVOLVIX_SOURCE_NCURSES_DIR@/configure" ${My_Configure_Cmd_String}
+    ERROR_FILE "${My_Build_Path}/meta_build_err.log"
+)
+
+# Now build and install
+execute_process(
+    WORKING_DIRECTORY "${My_Build_Path}"
+    COMMAND make -j32 install
+    ERROR_FILE "${My_Build_Path}/build_and_install_err.log"
+)
+

@@ -33,7 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+include("@EVOLVIX_CMAKE_UTILITY_PATH@/Evolvix_Utilities.cmake")
 
 set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/idas/idas.h")
 
