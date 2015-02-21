@@ -34,7 +34,7 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 
-include("@EVOLVIX_CMAKE_MODULE_PATH@/Evolvix_Utilities.cmake")
+include("@EVOLVIX_CMAKE_UTILITY_PATH@/Evolvix_Utilities.cmake")
 
 set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/google/protobuf/install_successful.flag")
 
@@ -85,11 +85,7 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
 
     execute_process(
         WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
-        COMMAND msbuild protobuf.sln /p:Configuration=${BUILD_TYPE} /m /p:Platform=${Protobuf_Platform} /target:libprotobuf /target:libprotobuf-lite /target:libprotoc
-    )
-    execute_process(
-        WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
-	    COMMAND ${CMAKE_COMMAND} -E copy protoc.exe "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
+        COMMAND msbuild protobuf.sln /p:Configuration=${BUILD_TYPE} /m /p:Platform=${Protobuf_Platform} /target:libprotobuf /target:libprotobuf-lite /target:libprotoc /target:protoc
     )
     execute_process(
         WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
@@ -102,6 +98,9 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
 
     set(Protobuf_Build_Path @EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@/${Protobuf_Platform}/${BUILD_TYPE})
 
+    execute_process(
+	    COMMAND ${CMAKE_COMMAND} -E copy "${Protobuf_Build_Path}/protoc.exe" "@EVOLVIX_BUILD_DEPS_DIR@/bin/"
+    )
     foreach(output_lib ${Protobuf_Lib_Names})
         execute_process(
 	        COMMAND ${CMAKE_COMMAND} -E copy "${Protobuf_Build_Path}/${output_lib}" "${Protobuf_Lib_Path}/"

@@ -65,6 +65,7 @@ set(EVOLVIX_ROOT_DIR            ${EVOLVIX_ROOT_DIR}                     CACHE IN
 
 # Tell CMake where to find the CMake files like the find modules
 set(EVOLVIX_CMAKE_MODULE_PATH   ${EVOLVIX_ROOT_DIR}/CMake               CACHE INTERNAL "")
+set(EVOLVIX_CMAKE_UTILITY_PATH  ${EVOLVIX_CMAKE_MODULE_PATH}/Utilities  CACHE INTERNAL "")
 set(CMAKE_MODULE_PATH           ${EVOLVIX_CMAKE_MODULE_PATH}            CACHE INTERNAL "")
 
 # Set project header dir paths
@@ -93,7 +94,7 @@ set(EVOLVIX_BUILD_DOCUMENTATION_DIR  ${EVOLVIX_BUILD_DIR}/Documentation         
 set(EVOLVIX_BUILD_DEVELOPER_DOCS_DIR ${EVOLVIX_BUILD_DOCUMENTATION_DIR}/Developer   CACHE INTERNAL "")
 
 # Install details
-set(EVOLVIX_INSTALL_PREFIX      "${EVOLVIX_BUILD_DEPS_DIR}"             CACHE INTERNAL "")
+set(EVOLVIX_INSTALL_PREFIX      "${EVOLVIX_BUILD_DIR}/Install"          CACHE INTERNAL "")
 set(CMAKE_INSTALL_PREFIX        "${EVOLVIX_INSTALL_PREFIX}"             CACHE INTERNAL "")
 
 
@@ -178,22 +179,6 @@ set(EVOLVIX_DOXYFILE_QUEST_MESSAGE_OUT ${EVOLVIX_BUILD_DEVELOPER_DOCS_DIR}/quest
 
 set(EVOLVIX_VERSION_HEADER_TEMPLATE ${EVOLVIX_HEADER_DIR}/Version.hpp.in                      CACHE INTERNAL "")
 set(EVOLVIX_VERSION_HEADER          ${EVOLVIX_HEADER_DIR}/Version.hpp                         CACHE INTERNAL "")
-
-set(EVOLVIX_VERSION_CMAKE_TEMPLATE  ${CMAKE_CURRENT_LIST_DIR}/Version.cmake.in                CACHE INTERNAL "")
-set(EVOLVIX_VERSION_CMAKE           ${CMAKE_CURRENT_LIST_DIR}/Version.cmake                   CACHE INTERNAL "")
-
-configure_file(
-  ${EVOLVIX_VERSION_CMAKE_TEMPLATE}
-  ${EVOLVIX_VERSION_CMAKE}
-  @ONLY
-)
-
-if(NOT EVOLVIX_VERSION_HEADER_TARGET_EXISTS)
-    # Projects that want to use the version header should add this as a dependency
-    # They will always call this, but this script will only touch the file if it needs updataing, so it won't force a rebuild.
-    add_custom_target(EVOLVIX_VERSION_HEADER COMMAND ${CMAKE_COMMAND} -P "${CMAKE_MODULE_PATH}/SetVersionInfo.cmake")
-    set(EVOLVIX_VERSION_HEADER_TARGET_EXISTS TRUE CACHE INTERNAL "")
-endif()
 
 # Example Quest files can go here
 set(EVOLVIX_EXAMPLE_QUEST_FILES

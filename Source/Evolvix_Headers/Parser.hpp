@@ -44,11 +44,8 @@
 
 #include <string>
 
-#include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Internal_Rep.hpp"
 #include "Evolvix_Headers/Parser/Parser_Exception.hpp"
-
-#include "Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
-#include "Parser/Evolvix_Language_Definition_ANTLRParser.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EIR = Evolvix::Internal_Rep;
@@ -59,6 +56,7 @@ namespace EIR = Evolvix::Internal_Rep;
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 namespace Evolvix {
 
+    
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   ￼
     ///  @details ￼
@@ -117,7 +115,7 @@ namespace Evolvix {
 			///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
 			///  @sa        <#ToDo_see_also_name#>
 			///
-            EPB::Quest* Evolvix_File_Parsing_glob(const std::string);
+            EPB::Quest* Parse_Quest_File(const std::string);
 
             ////////////////////////////////////////////////////////////////////////////////
             ///  @brief     Initalize the Quest file to Parse
@@ -137,35 +135,6 @@ namespace Evolvix {
             ///
             const std::string Quest_File_Path();
         
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Initalize the Quest file to Parse
-            ///  @details   ￼
-            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            // quest_pb_message_or_interface_object Parse()
-
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Initalize the Quest file to Parse
-            ///  @details   ￼
-            ///  @param     Input_File_Name     A char string with the path and file name of the Quest file to process
-            ///  @exception ￼ ￼
-            ///  @sa        ￼
-            ///
-            // quest_pb_message_or_interface_object Parse(Input_File_Name)
-        
-            ////////////////////////////////////////////////////////////////////////////////
-            ///  @brief     Populates a protobuf message with a mock model for testing
-            ///  @details   <#ToDo_detailed_description#>
-            ///  @param     <#ToDo_input_parameter#> <#ToDo_comments#>
-            ///  @return    <#ToDo_return_parameter#> <#ToDo_comments#>
-            ///  @exception <#ToDo_exception_name#> <#ToDo_comments#>
-            ///  @sa        <#ToDo_see_also_name#>
-            ///
-            EPB::Quest* Create_Predator_Prey_Internal_Rep();
-
-            
         private:
             EIR::Interface_Input Interface_In;
 

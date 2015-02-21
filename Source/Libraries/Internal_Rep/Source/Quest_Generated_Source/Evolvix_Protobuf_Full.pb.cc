@@ -373,6 +373,7 @@ const int Quest::kSimulationFieldNumber;
 Quest::Quest()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Quest)
 }
 
 void Quest::InitAsDefaultInstance() {
@@ -383,15 +384,18 @@ Quest::Quest(const Quest& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Quest)
 }
 
 void Quest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
   info_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
 Quest::~Quest() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Quest)
   SharedDtor();
 }
 
@@ -423,10 +427,8 @@ Quest* Quest::New() const {
 }
 
 void Quest::Clear() {
-  if (_has_bits_[1 / 32] & (0xffu << (1 % 32))) {
-    if (has_info()) {
-      if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
-    }
+  if (has_info()) {
+    if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
   }
   sourcefile_.Clear();
   model_.Clear();
@@ -443,23 +445,27 @@ void Quest::Clear() {
 
 bool Quest::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Quest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // repeated string SourceFile = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
          parse_SourceFile:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
                 input, this->add_sourcefile()));
-          ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
             this->sourcefile(this->sourcefile_size() - 1).data(),
             this->sourcefile(this->sourcefile_size() - 1).length(),
-            ::google::protobuf::internal::WireFormat::PARSE);
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "sourcefile");
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(10)) goto parse_SourceFile;
         if (input->ExpectTag(18)) goto parse_Info;
@@ -468,13 +474,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Info:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_info()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Model;
         break;
@@ -482,13 +487,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.Model_Category Model = 3;
       case 3: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 26) {
          parse_Model:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_model()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(26)) goto parse_Model;
         if (input->ExpectTag(34)) goto parse_Query;
@@ -497,13 +501,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.Query_Category Query = 4;
       case 4: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 34) {
          parse_Query:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_query()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(34)) goto parse_Query;
         if (input->ExpectTag(42)) goto parse_Task;
@@ -512,13 +515,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.Task_Category Task = 5;
       case 5: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 42) {
          parse_Task:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_task()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(42)) goto parse_Task;
         if (input->ExpectTag(50)) goto parse_Part;
@@ -527,13 +529,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.Part_Category Part = 6;
       case 6: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 50) {
          parse_Part:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_part()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(50)) goto parse_Part;
         if (input->ExpectTag(58)) goto parse_Action;
@@ -542,13 +543,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.Action_Category Action = 7;
       case 7: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 58) {
          parse_Action:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_action()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(58)) goto parse_Action;
         if (input->ExpectTag(66)) goto parse_Rate;
@@ -557,13 +557,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.Rate_Category Rate = 8;
       case 8: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 66) {
          parse_Rate:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_rate()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(66)) goto parse_Rate;
         if (input->ExpectTag(74)) goto parse_TimeSeries;
@@ -572,13 +571,12 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.TimeSeries_Category TimeSeries = 9;
       case 9: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 74) {
          parse_TimeSeries:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_timeseries()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(74)) goto parse_TimeSeries;
         if (input->ExpectTag(82)) goto parse_Simulation;
@@ -587,24 +585,24 @@ bool Quest::MergePartialFromCodedStream(
 
       // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 10;
       case 10: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 82) {
          parse_Simulation:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_simulation()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(82)) goto parse_Simulation;
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -612,17 +610,24 @@ bool Quest::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Quest)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Quest)
+  return false;
 #undef DO_
 }
 
 void Quest::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Quest)
   // repeated string SourceFile = 1;
   for (int i = 0; i < this->sourcefile_size(); i++) {
-  ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
     this->sourcefile(i).data(), this->sourcefile(i).length(),
-    ::google::protobuf::internal::WireFormat::SERIALIZE);
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "sourcefile");
     ::google::protobuf::internal::WireFormatLite::WriteString(
       1, this->sourcefile(i), output);
   }
@@ -685,15 +690,18 @@ void Quest::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Quest)
 }
 
 ::google::protobuf::uint8* Quest::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Quest)
   // repeated string SourceFile = 1;
   for (int i = 0; i < this->sourcefile_size(); i++) {
-    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
       this->sourcefile(i).data(), this->sourcefile(i).length(),
-      ::google::protobuf::internal::WireFormat::SERIALIZE);
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "sourcefile");
     target = ::google::protobuf::internal::WireFormatLite::
       WriteStringToArray(1, this->sourcefile(i), target);
   }
@@ -765,6 +773,7 @@ void Quest::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Quest)
   return target;
 }
 
@@ -947,6 +956,7 @@ const int Model_Category::kSpecificFieldNumber;
 Model_Category::Model_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Model_Category)
 }
 
 void Model_Category::InitAsDefaultInstance() {
@@ -958,6 +968,7 @@ Model_Category::Model_Category(const Model_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Model_Category)
 }
 
 void Model_Category::SharedCtor() {
@@ -968,6 +979,7 @@ void Model_Category::SharedCtor() {
 }
 
 Model_Category::~Model_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Model_Category)
   SharedDtor();
 }
 
@@ -1000,7 +1012,7 @@ Model_Category* Model_Category::New() const {
 }
 
 void Model_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1014,18 +1026,21 @@ void Model_Category::Clear() {
 
 bool Model_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Model_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -1033,23 +1048,23 @@ bool Model_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Model_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -1057,12 +1072,18 @@ bool Model_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Model_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Model_Category)
+  return false;
 #undef DO_
 }
 
 void Model_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Model_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -1079,10 +1100,12 @@ void Model_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Model_Category)
 }
 
 ::google::protobuf::uint8* Model_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Model_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -1101,6 +1124,7 @@ void Model_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Model_Category)
   return target;
 }
 
@@ -1205,6 +1229,7 @@ const int Query_Category::kSpecificFieldNumber;
 Query_Category::Query_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Query_Category)
 }
 
 void Query_Category::InitAsDefaultInstance() {
@@ -1216,6 +1241,7 @@ Query_Category::Query_Category(const Query_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Query_Category)
 }
 
 void Query_Category::SharedCtor() {
@@ -1226,6 +1252,7 @@ void Query_Category::SharedCtor() {
 }
 
 Query_Category::~Query_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Query_Category)
   SharedDtor();
 }
 
@@ -1258,7 +1285,7 @@ Query_Category* Query_Category::New() const {
 }
 
 void Query_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1272,18 +1299,21 @@ void Query_Category::Clear() {
 
 bool Query_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Query_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -1291,23 +1321,23 @@ bool Query_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Query_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -1315,12 +1345,18 @@ bool Query_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Query_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Query_Category)
+  return false;
 #undef DO_
 }
 
 void Query_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Query_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -1337,10 +1373,12 @@ void Query_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Query_Category)
 }
 
 ::google::protobuf::uint8* Query_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Query_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -1359,6 +1397,7 @@ void Query_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Query_Category)
   return target;
 }
 
@@ -1463,6 +1502,7 @@ const int Task_Category::kSpecificFieldNumber;
 Task_Category::Task_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Task_Category)
 }
 
 void Task_Category::InitAsDefaultInstance() {
@@ -1474,6 +1514,7 @@ Task_Category::Task_Category(const Task_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Task_Category)
 }
 
 void Task_Category::SharedCtor() {
@@ -1484,6 +1525,7 @@ void Task_Category::SharedCtor() {
 }
 
 Task_Category::~Task_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Task_Category)
   SharedDtor();
 }
 
@@ -1516,7 +1558,7 @@ Task_Category* Task_Category::New() const {
 }
 
 void Task_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1530,18 +1572,21 @@ void Task_Category::Clear() {
 
 bool Task_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Task_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -1549,23 +1594,23 @@ bool Task_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Task_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -1573,12 +1618,18 @@ bool Task_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Task_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Task_Category)
+  return false;
 #undef DO_
 }
 
 void Task_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Task_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -1595,10 +1646,12 @@ void Task_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Task_Category)
 }
 
 ::google::protobuf::uint8* Task_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Task_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -1617,6 +1670,7 @@ void Task_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Task_Category)
   return target;
 }
 
@@ -1721,6 +1775,7 @@ const int Part_Category::kSpecificFieldNumber;
 Part_Category::Part_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Part_Category)
 }
 
 void Part_Category::InitAsDefaultInstance() {
@@ -1732,6 +1787,7 @@ Part_Category::Part_Category(const Part_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Part_Category)
 }
 
 void Part_Category::SharedCtor() {
@@ -1742,6 +1798,7 @@ void Part_Category::SharedCtor() {
 }
 
 Part_Category::~Part_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Part_Category)
   SharedDtor();
 }
 
@@ -1774,7 +1831,7 @@ Part_Category* Part_Category::New() const {
 }
 
 void Part_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1788,18 +1845,21 @@ void Part_Category::Clear() {
 
 bool Part_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Part_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -1807,23 +1867,23 @@ bool Part_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Part_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -1831,12 +1891,18 @@ bool Part_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Part_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Part_Category)
+  return false;
 #undef DO_
 }
 
 void Part_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Part_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -1853,10 +1919,12 @@ void Part_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Part_Category)
 }
 
 ::google::protobuf::uint8* Part_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Part_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -1875,6 +1943,7 @@ void Part_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Part_Category)
   return target;
 }
 
@@ -1979,6 +2048,7 @@ const int Action_Category::kSpecificFieldNumber;
 Action_Category::Action_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Action_Category)
 }
 
 void Action_Category::InitAsDefaultInstance() {
@@ -1990,6 +2060,7 @@ Action_Category::Action_Category(const Action_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Action_Category)
 }
 
 void Action_Category::SharedCtor() {
@@ -2000,6 +2071,7 @@ void Action_Category::SharedCtor() {
 }
 
 Action_Category::~Action_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Action_Category)
   SharedDtor();
 }
 
@@ -2032,7 +2104,7 @@ Action_Category* Action_Category::New() const {
 }
 
 void Action_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2046,18 +2118,21 @@ void Action_Category::Clear() {
 
 bool Action_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Action_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -2065,23 +2140,23 @@ bool Action_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Action_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -2089,12 +2164,18 @@ bool Action_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Action_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Action_Category)
+  return false;
 #undef DO_
 }
 
 void Action_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Action_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -2111,10 +2192,12 @@ void Action_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Action_Category)
 }
 
 ::google::protobuf::uint8* Action_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Action_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -2133,6 +2216,7 @@ void Action_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Action_Category)
   return target;
 }
 
@@ -2237,6 +2321,7 @@ const int Rate_Category::kSpecificFieldNumber;
 Rate_Category::Rate_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Rate_Category)
 }
 
 void Rate_Category::InitAsDefaultInstance() {
@@ -2248,6 +2333,7 @@ Rate_Category::Rate_Category(const Rate_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Rate_Category)
 }
 
 void Rate_Category::SharedCtor() {
@@ -2258,6 +2344,7 @@ void Rate_Category::SharedCtor() {
 }
 
 Rate_Category::~Rate_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Rate_Category)
   SharedDtor();
 }
 
@@ -2290,7 +2377,7 @@ Rate_Category* Rate_Category::New() const {
 }
 
 void Rate_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2304,18 +2391,21 @@ void Rate_Category::Clear() {
 
 bool Rate_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Rate_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -2323,23 +2413,23 @@ bool Rate_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Rate_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -2347,12 +2437,18 @@ bool Rate_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Rate_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Rate_Category)
+  return false;
 #undef DO_
 }
 
 void Rate_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Rate_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -2369,10 +2465,12 @@ void Rate_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Rate_Category)
 }
 
 ::google::protobuf::uint8* Rate_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Rate_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -2391,6 +2489,7 @@ void Rate_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Rate_Category)
   return target;
 }
 
@@ -2495,6 +2594,7 @@ const int TimeSeries_Category::kSpecificFieldNumber;
 TimeSeries_Category::TimeSeries_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
 }
 
 void TimeSeries_Category::InitAsDefaultInstance() {
@@ -2506,6 +2606,7 @@ TimeSeries_Category::TimeSeries_Category(const TimeSeries_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
 }
 
 void TimeSeries_Category::SharedCtor() {
@@ -2516,6 +2617,7 @@ void TimeSeries_Category::SharedCtor() {
 }
 
 TimeSeries_Category::~TimeSeries_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
   SharedDtor();
 }
 
@@ -2548,7 +2650,7 @@ TimeSeries_Category* TimeSeries_Category::New() const {
 }
 
 void TimeSeries_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2562,18 +2664,21 @@ void TimeSeries_Category::Clear() {
 
 bool TimeSeries_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -2581,23 +2686,23 @@ bool TimeSeries_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.TimeSeries_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -2605,12 +2710,18 @@ bool TimeSeries_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
+  return false;
 #undef DO_
 }
 
 void TimeSeries_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -2627,10 +2738,12 @@ void TimeSeries_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
 }
 
 ::google::protobuf::uint8* TimeSeries_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -2649,6 +2762,7 @@ void TimeSeries_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
   return target;
 }
 
@@ -2753,6 +2867,7 @@ const int Simulation_Category::kSpecificFieldNumber;
 Simulation_Category::Simulation_Category()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
 }
 
 void Simulation_Category::InitAsDefaultInstance() {
@@ -2764,6 +2879,7 @@ Simulation_Category::Simulation_Category(const Simulation_Category& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
 }
 
 void Simulation_Category::SharedCtor() {
@@ -2774,6 +2890,7 @@ void Simulation_Category::SharedCtor() {
 }
 
 Simulation_Category::~Simulation_Category() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
   SharedDtor();
 }
 
@@ -2806,7 +2923,7 @@ Simulation_Category* Simulation_Category::New() const {
 }
 
 void Simulation_Category::Clear() {
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+  if (_has_bits_[0 / 32] & 3) {
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2820,18 +2937,21 @@ void Simulation_Category::Clear() {
 
 bool Simulation_Category::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
       case 1: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_general()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(18)) goto parse_Specific;
         break;
@@ -2839,23 +2959,23 @@ bool Simulation_Category::MergePartialFromCodedStream(
 
       // optional .Evolvix.Internal_Rep.Protobuf.Simulation_Sections Specific = 2;
       case 2: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 18) {
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -2863,12 +2983,18 @@ bool Simulation_Category::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
+  return false;
 #undef DO_
 }
 
 void Simulation_Category::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -2885,10 +3011,12 @@ void Simulation_Category::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
 }
 
 ::google::protobuf::uint8* Simulation_Category::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   if (has_general()) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -2907,6 +3035,7 @@ void Simulation_Category::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
   return target;
 }
 

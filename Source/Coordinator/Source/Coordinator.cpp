@@ -113,7 +113,7 @@ EPB::Quest* E::Coordinator::Parse_Quest(BFS::path quest_file_path) {
     Evolvix::Parser myParser;
     
     // Parses the actual file input
-    EPB::Quest* Internal_Rep_ptr = myParser.Evolvix_File_Parsing_glob(quest_file_path.string().c_str());
+    EPB::Quest* Internal_Rep_ptr = myParser.Parse_Quest_File(quest_file_path.string().c_str());
     
     if (Internal_Rep_ptr == nullptr){
         std::stringstream exception_msg;
