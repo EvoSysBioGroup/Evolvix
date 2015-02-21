@@ -55,7 +55,8 @@ batlab_dest = ""
 buildPlatforms = [
     'x86_64_Ubuntu14',
     'x86_64_RedHat7',
-    'x86_64_Fedora20'
+    'x86_64_Fedora20',
+    'x86_64_Windows7'
 ]
                       
 ###############################################################################
@@ -160,8 +161,8 @@ def configureTestRepo():
     if not writeCopyAllScript(os.path.abspath(os.path.join(batlab_dest, "copy_all.scp"))):
         printNotificationMessage("Failed to write copy_all.scp file.", "Error")
         return False
-
-    # Replace contact email
+    
+    # Replace contact email and populate platform info
     if not configureRunSpec(os.path.abspath(os.path.join(batlab_dir, "platform.run-spec")),
                           os.path.abspath(os.path.join(batlab_dest, "platform.run-spec")), userEmail):
         printNotificationMessage("Configuring run spec file failed.", "Error")

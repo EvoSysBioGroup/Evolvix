@@ -1,4 +1,0 @@
-method = scp
-scp_file = ~/run-templates/windows/cmake-3.1.0-rc3-win32-x86.zip
-recursive = false
-

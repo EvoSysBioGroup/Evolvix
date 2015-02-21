@@ -1,3 +1,0 @@
-method = scp
-scp_file = /home/skeel/repos/test_submit/*
-recursive = true
