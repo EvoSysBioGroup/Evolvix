@@ -184,9 +184,9 @@ def configureRunSpec(src, dst, email):
         output.truncate()
     
         for line in input:
-            if bool(re.match(r'^input = *$', line)):
-                print("input = %s" % email, output)
-            elif bool(re.match(r'^platforms = *$', line)):
+            if bool(re.search(r'notify =', line)):
+                output.write("notify = %s\n" % email)
+            elif bool(re.search(r'platforms =', line)):
                 if args.platform == "All":
                     output.write("platforms = %s\n" % ', '.join(buildPlatforms))
                 else:
@@ -370,12 +370,14 @@ def setGlobalPaths():
 def parseArgs():
 
     global args
+    buildPlatformsAndAll = buildPlatforms
+    buildPlatformsAndAll.append('All')
     
     parser = argparse.ArgumentParser(description='Sets up for building and testing in the BaTLab.')
     parser.add_argument('-v', '--verbose', help='Give extra information during the script execution.', action='store_true')
     parser.add_argument('-c', '--clean', help='Clean build directory prior to CMake meta-build.', action='store_true')
     parser.add_argument('-f', '--force', help='Force the testing of all ref/commit combinations', action='store_true')
-    parser.add_argument('-p','--platform', type=str, choices=buildPlatforms.append('All'), nargs='*', default='All', help='Specify which platform to BaT on.')
+    parser.add_argument('-p','--platform', type=str, choices=buildPlatformsAndAll, nargs='*', default='All', help='Specify which platform to BaT on.')
     parser.add_argument('build', type=str, choices=['Release', 'Debug'], nargs='?', default='Release', help='Specifies the build type for make-like generators.')
     parser.add_argument('--commit', type=str, help='Specifies the commit that the ref should be on.')
     parser.add_argument('ref', type=str, help='Specifies the ref to test.')

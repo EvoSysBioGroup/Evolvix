@@ -1,7 +1,7 @@
 
 run_type = build
 
-platforms = x86_64_Fedora20, x86_64_RedHat7, x86_64_Ubuntu14, x86_64_Windows7
+platforms = 
 
 inputs = copy_all.scp
 
@@ -15,4 +15,4 @@ x86_64_Windows7_remote_task = BaTLab/test.bat
 
 project = Evolvix
 
-notify = skeel@discovery.wisc.edu
+notify = 
