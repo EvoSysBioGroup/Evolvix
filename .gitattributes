@@ -4,5 +4,3 @@
 *.pdf binary 
 
 *.g   text eol=lf 
-
-* filter=trimWhitespace

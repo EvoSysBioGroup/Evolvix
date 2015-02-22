@@ -5,9 +5,9 @@ REM python Evolvix.py -c -b -G "Visual Studio 11 Win64" Release
 REM python Evolvix.py -b -G "Visual Studio 11 Win64" Release
 REM if errorlevel 1 goto scriptfailed
 
-cd Evolvix-working\Build
+cd repo\Build
 
-..\..\cmake\bin\cmake -G"Visual Studio 11 Win64" ..\CMake\
+..\..\cmake\bin\cmake -G"Visual Studio 12 Win64" ..\CMake\
 
 ..\..\cmake\bin\cmake -P ..\CMake\Utilities\Update_Sundials_Runtime.cmake
 
@@ -17,9 +17,6 @@ cd Evolvix-working\Build
 if errorlevel 1 goto scriptfailed
 
 exit /b 0
-
-:gitfailed
-exit /b 1
 
 :scriptfailed
 exit /b 1
