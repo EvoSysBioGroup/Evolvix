@@ -44,8 +44,9 @@ include(ExternalProject)
 
 
 # Suppress the use location target property message for now.
-CMAKE_POLICY(SET CMP0026 OLD)
-
+if(${CMAKE_MAJOR_VERSION} GREATER 2)
+  CMAKE_POLICY(SET CMP0026 OLD)
+endif()
 
 #########
 #########

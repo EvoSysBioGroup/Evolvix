@@ -1,0 +1,18 @@
+
+run_type = build
+
+platforms = 
+
+inputs = copy_all.scp
+
+remote_pre_declare = BaTLab/build.sh
+remote_declare = BaTLab/test_list.sh
+remote_task = BaTLab/test.sh
+
+x86_64_Windows7_remote_pre_declare = BaTLab/prep.bat
+x86_64_Windows7_remote_pre = BaTLab/build.bat
+x86_64_Windows7_remote_task = BaTLab/test.bat
+
+project = Evolvix
+
+notify = 

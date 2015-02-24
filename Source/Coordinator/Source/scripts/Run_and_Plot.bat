@@ -1,9 +1,40 @@
 
 @ECHO OFF
 
+REM *******************************************************************************************************
+REM *******************************************************************************************************
+REM ***                             User Defined Variables Area                                         ***
+REM *******************************************************************************************************
+REM *******************************************************************************************************
+
+REM *******************************************************************************************************
+REM *** This is where user defined variables go. They can override the defaults below.                  ***
+REM *******************************************************************************************************
+
+
 REM Set the R application dir path here, *excluding* the .../Rscript.exe filename and without quotes.
-REM For example: UDRP=C:\Program Files\R\R-3.0.1\bin\x64
+REM For example: USER_DEFINED_RSCRIPT_PATH=C:\Program Files\R\R-3.0.1\bin\x64
 SET USER_DEFINED_RSCRIPT_PATH=
+
+
+
+
+
+
+
+REM *******************************************************************************************************
+REM *******************************************************************************************************
+REM ***                             END User Defined Variables Area                                     ***
+REM *******************************************************************************************************
+REM *******************************************************************************************************
+
+
+REM *******************************************************************************************************
+REM ***                                                                                                 ***
+REM ***  Don't change anything below here unless you know what you're doing.                            ***
+REM ***                                                                                                 ***
+REM *******************************************************************************************************
+
 
 REM Check for an input text Quest filename
 IF [%1%]==[] ECHO No parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
@@ -54,9 +85,11 @@ REM HKEY_LOCAL_MACHINE\SOFTWARE\R-core\R64\{version}\InstallPath
 IF NOT DEFINED RSCRIPT_PATH FOR /F "delims=" %%d IN ('DIR /B ^"C:\Program Files\R\R*^"') DO SET RSCRIPT_PATH=C:\Program Files\R\%%d
 IF NOT DEFINED RSCRIPT_PATH FOR /F "delims=" %%d IN ('DIR /B ^"C:\Program Files ^(x86^)\R\R*^"') DO SET RSCRIPT_PATH=C:\Program Files (x86)\R\%%d
 IF NOT DEFINED RSCRIPT_PATH FOR /F "delims=" %%d IN ('DIR /B ^"C:\R\R*^"') DO SET RSCRIPT_PATH=C:\R\%%d
+IF NOT DEFINED RSCRIPT_PATH FOR /F "delims=" %%d IN ('DIR /B ^"%COORD_ROOT_PATH%\..\..\..\..\..\..\R\b*^"') DO SET RSCRIPT_PATH=%COORD_ROOT_PATH%\..\..\..\..\..\..\R
 IF NOT DEFINED RSCRIPT_PATH (
 	ECHO. && ECHO. && ECHO.
 	ECHO *** Unable to find the R directory. *** Exiting.
+    ECHO Current path -> %CD%
 	ECHO. && ECHO. && ECHO.
 	EXIT /b
 )
