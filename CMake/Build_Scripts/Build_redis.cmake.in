@@ -33,67 +33,31 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-set(build_include_dir "@EVOLVIX_BUILD_DEPS_DIR@/include/redis")
-
-include("@EVOLVIX_CMAKE_UTILITY_PATH@/Evolvix_Utilities.cmake")
+set(build_include_dir "@EVOLVIX_BUILD_DEPS_DIR@/include")
 
 if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
     set(BUILD_TYPE "${CFG_INTDIR}")
 endif()
 
-if("${BUILD_TYPE}" STREQUAL Debug)
-    set(REDIS_LIB_NAME   @REDIS_D_LIB_NAME@)
-    set(redis_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_D_DIR@)
-    set(Enable_Debug yes)
-elseif("${BUILD_TYPE}" STREQUAL Release)
-    set(REDIS_LIB_NAME   @REDIS_LIB_NAME@)
-    set(redis_Lib_Path   @EVOLVIX_BUILD_DEPS_LIB_DIR@)
-    set(Enable_Debug no)
+if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
+    message(STATUS "msvc is not supported")	
 else()
-    message(FATAL_ERROR "Build type: ${BUILD_TYPE} is not recognized in script Cmake/Build_Scripts/Build_redis.cmake.in")
+    execute_process(
+        COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_REDIS_DIR@"
+    )
+    execute_process(
+        WORKING_DIRECTORY  "@EVOLVIX_SOURCE_REDIS_DIR@"
+        COMMAND make PREFIX="@EVOLVIX_BUILD_REDIS_DIR@" install -j6
+    )	
 endif()
 
-if(NOT ${redis_Libs_Found} STREQUAL "TRUE")
-    # Make the destination directories
-    execute_process(
-	    COMMAND ${CMAKE_COMMAND} -E make_directory @EVOLVIX_BUILD_DEPS_DIR@/include
-	    COMMAND ${CMAKE_COMMAND} -E make_directory ${redis_Lib_Path}
-    )	
-
-    if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
-        execute_process(
-            WORKING_DIRECTORY "@EVOLVIX_SOURCE_REDIS_MSVC_DIR@"
-            COMMAND msbuild redis.sln /p:Configuration=${CFG_INTDIR}\ Static /m /p:Platform=x64 /target:redis
-        )
-
-	    # Copy the libs into the dependencies lib dir
-	    execute_process(
-	        COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_REDIS_DIR@/lib/${REDIS_LIB_NAME}" "${redis_Lib_Path}"
-	    )	
-    else()
-	    execute_process(
-		    COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_REDIS_DIR@"
-	    )
-	    execute_process(
-		    WORKING_DIRECTORY  "@EVOLVIX_BUILD_REDIS_DIR@"
-            COMMAND make -j32 install
-	    )	
-    endif()
-endif()
-
-#if(NOT EXISTS "${redis_Successful_Install_Flag}")
-#   Make the include directory
-    execute_process(
-        COMMAND ${CMAKE_COMMAND} -E make_directory "${build_include_dir}"
-    )	
-
-    file(GLOB redis_Header_Files "@EVOLVIX_SOURCE_REDIS_DIR@/src/*.h")
-    message(STATUS "asd: ${redis_Header_Files}")
-    foreach(header_file ${redis_Header_Files})
-        get_filename_component(temp_file_name "${header_file}" NAME)
-        
-        execute_process(
-            COMMAND ${CMAKE_COMMAND} -E copy "${header_file}" "${build_include_dir}/${temp_file_name}"
-        )
-    endforeach()
-#endif()
+execute_process(
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${build_include_dir}"
+)	
+    
+execute_process(
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "@EVOLVIX_SOURCE_REDIS_DIR@/deps/hiredis" "${build_include_dir}/hiredis"
+)
+execute_process(
+    COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_REDIS_DIR@/deps/hiredis/libhiredis.a" "@EVOLVIX_BUILD_REDIS_DIR@/bin"
+)

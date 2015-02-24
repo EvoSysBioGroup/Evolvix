@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <mlmc/mock_data_proxy.hpp>
+#include <time_series_storage/mock_data_proxy.hpp>
 
 using namespace evolvix;
 using ::testing::Return;

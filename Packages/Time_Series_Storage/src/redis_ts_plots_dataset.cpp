@@ -1,4 +1,4 @@
-#include <ts_storage/redis_ts_plots_dataset.hpp>
+#include <time_series_storage/redis_ts_plots_dataset.hpp>
 
 typedef evolvix::Redis_TS_Plots_Dataset Redis_Plots;
 

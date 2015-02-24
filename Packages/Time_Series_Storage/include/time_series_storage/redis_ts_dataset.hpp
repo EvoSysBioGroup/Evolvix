@@ -15,8 +15,8 @@
 
 #include <hiredis/hiredis.h>
 
-#include <mlmc/ts_dataset.hpp>
-#include <mlmc/redis_data_proxy.hpp>
+#include <time_series_storage/ts_dataset.hpp>
+#include <time_series_storage/redis_data_proxy.hpp>
 
 #define MAX_CMD_SIZE 200
 

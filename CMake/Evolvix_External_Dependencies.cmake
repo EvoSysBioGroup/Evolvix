@@ -344,7 +344,6 @@ function(Set_Up_External_Project_boost)
         ${Evolvix_Build_boost_Out_Script}
         @ONLY
     )
-    
 endfunction()
 
 
@@ -678,5 +677,11 @@ function(Set_Up_External_Project_redis)
     )
     add_custom_target(redis
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${redisOutScript}"
+    )
+    
+    add_library(HIREDIS_LIB STATIC IMPORTED GLOBAL)
+    add_dependencies(HIREDIS_LIB redis)
+    set_target_properties(HIREDIS_LIB
+        PROPERTIES IMPORTED_LOCATION ${EVOLVIX_BUILD_DEPS_DIR}/Build/redis/bin/libhiredis.a
     )
 endfunction()

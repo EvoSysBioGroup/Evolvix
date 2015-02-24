@@ -35,6 +35,10 @@
 
 cmake_minimum_required(VERSION 3.1)
 
+file(GLOB header_files "${CMAKE_CURRENT_SOURCE_DIR}/include/time_series_storage/*.hpp")
+file(GLOB source_files "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+file(GLOB test_files "${CMAKE_CURRENT_SOURCE_DIR}/src/tests/*.cpp")
+
 if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include("${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake")
     include(Evolvix_External_Dependencies)
@@ -46,6 +50,20 @@ endif()
 
 Set_Up_External_Project_gmock()
 Set_Up_External_Project_redis()
+Set_Up_External_Project_boost()
 
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}/Include")
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/Source)
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
+add_library(time_series_storage_lib ${header_files} ${source_files})
+target_link_libraries(time_series_storage_lib
+    HIREDIS_LIB
+    BOOST_SYSTEM_LIB
+    BOOST_LOG_LIB
+    BOOST_FILESYSTEM_LIB #need to go after BOOST_LOG_LIB
+    BOOST_THREAD_LIB #need to go after BOOST_LOG_LIB
+    BOOST_DATE_TIME_LIB
+    BOOST_LOG_SETUP_LIB)   
+add_dependencies(time_series_storage_lib boost redis)
+    
+add_executable(time_series_storage_tests ${test_files})
+add_test(time_series_storage_tests time_series_storage_tests)
+target_link_libraries(time_series_storage_tests time_series_storage_lib gmock gmock_main gtest)

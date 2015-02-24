@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
-#include <mlmc/redis_ts_plots_dataset.hpp>
+#include <time_series_storage/redis_ts_plots_dataset.hpp>
 
 using namespace evolvix;
 

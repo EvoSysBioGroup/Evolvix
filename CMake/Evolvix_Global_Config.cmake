@@ -52,7 +52,6 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
 # Make sure static libs are the default
 SET(BUILD_SHARED_LIBS OFF)
 
-
 ######################################
 ##
 #  Set Evolvix specific global variables
@@ -152,8 +151,8 @@ set(EVOLVIX_BUILD_TSM_DIR       ${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amount
 
 #Packages
 set(EVOLVIX_HEADER_TS_STORAGE_DIR ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/Time_Series_Storage CACHE INTERNAL "")
-set(EVOLVIX_BUILD_TS_STORAGE_DIR ${EVOLVIX_BUILD_LIB_DIR}/Time_Series_Storage CACHE INTERNAL "")
-set(EVOLVIX_TS_STORAGE_DIR ${EVOLVIX_SOURCE_PACKAGES_DIR}/Time_Series_Storage/Time_Series_Storage_0.1 CACHE INTERNAL "")
+set(EVOLVIX_BUILD_TS_STORAGE_DIR ${EVOLVIX_BUILD_LIB_DIR}/time_series_storage CACHE INTERNAL "")
+set(EVOLVIX_TS_STORAGE_DIR ${EVOLVIX_SOURCE_PACKAGES_DIR}/time_series_storage CACHE INTERNAL "")
 
 #Tools
 set(EVOLVIX_BUILD_TOOL_DIR ${EVOLVIX_BUILD_LIB_DIR}/Tool                                      CACHE INTERNAL "")

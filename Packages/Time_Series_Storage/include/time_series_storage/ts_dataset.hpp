@@ -1,9 +1,9 @@
 #ifndef TS_DATASET_H
 #define TS_DATASET_H
 
-#include <mlmc/mlmc_except.hpp>
-#include <mlmc/evolvix_logger.hpp>
-#include <mlmc/redis_data_proxy.hpp>
+#include <time_series_storage/mlmc_except.hpp>
+#include <time_series_storage/evolvix_logger.hpp>
+#include <time_series_storage/redis_data_proxy.hpp>
 
 #define STR_VALUE(arg) #arg
 #define FUNCTION_NAME(name) STR_VALUE(name)

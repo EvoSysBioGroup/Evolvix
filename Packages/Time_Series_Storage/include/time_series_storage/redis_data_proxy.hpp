@@ -1,7 +1,7 @@
 #ifndef REDIS_DATA_PROXY_H
 #define REDIS_DATA_PROXY_H
 
-#include <mlmc/data_proxy.hpp>
+#include <time_series_storage/data_proxy.hpp>
 #include <hiredis/hiredis.h>
 
 namespace evolvix {
