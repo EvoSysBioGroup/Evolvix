@@ -36,7 +36,7 @@
 set(ANTLR_Cpp_Destination_Dir @EVOLVIX_SOURCE_PARSER_DIR@/Evolvix_Parser_Generated)
 set(Generate_Files_Dir ${ANTLR_Cpp_Destination_Dir}/Generate)
 
-find_package(Java)
+find_package(Java COMPONENTS Runtime)
 set(ANTLR_OPTIONS -report -verbose)
 set(ANTLR_COMMAND "${Java_JAVA_EXECUTABLE}" -jar "@ANTLR_JAR_FILE@" -o "${Generate_Files_Dir}" ${ANTLR_OPTIONS})
 
@@ -65,7 +65,7 @@ foreach(Grammar_File ${Evolvix_Language_Grammar_Files})
     set(temp_token_file_src         ${Generate_Files_Dir}/${temp_base_name}.tokens)
     set(temp_token_file_dest        ${ANTLR_Cpp_Destination_Dir}/${temp_base_name}.tokens)
     
-    if(Java_JAVA_EXECUTABLE)
+    if(Java_Runtime_FOUND)
         if(${Grammar_File} IS_NEWER_THAN ${temp_Parser_cpp_dest} OR ${Grammar_File} IS_NEWER_THAN ${temp_Parser_header_dest} OR ${Grammar_File} IS_NEWER_THAN ${temp_Lexer_cpp_dest} OR ${Grammar_File} IS_NEWER_THAN ${temp_Lexer_header_dest})
 
             # Generate the files based on this grammar file
