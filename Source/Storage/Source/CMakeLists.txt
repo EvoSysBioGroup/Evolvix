@@ -67,7 +67,7 @@ add_executable(Storage
     ${Evolvix_Evolvix_Build_Scripts}
 )
 
-add_dependencies(Evolvix Coordinator boost Worker_SSA_SDM Worker_SSA_NRM Worker_DAE_IDAS_Dense EVOLVIX_VERSION_HEADER)
+add_dependencies(Evolvix Coordinator Worker_SSA_SDM Worker_SSA_NRM Worker_DAE_IDAS_Dense EVOLVIX_VERSION_HEADER)
 
 # Link the Evolvix binary to its various libraries (that link to other libraries...). 
 target_link_libraries (Storage

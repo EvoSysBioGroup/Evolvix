@@ -67,14 +67,11 @@ add_library(SSA_SDM_Lib STATIC
     ${SSA_SDM_CPP_Files}
 )
 
-add_dependencies(SSA_SDM_Lib muparser Internal_Rep_Lib TSM_Lib)
-
 target_link_libraries(SSA_SDM_Lib
     Internal_Rep_Lib
     TSM_Lib
     Logger_Lib
-    debug     "${MUPARSER_D_LIB}"
-    optimized "${MUPARSER_LIB}"
+    MUPARSER_LIB
 )
 
 

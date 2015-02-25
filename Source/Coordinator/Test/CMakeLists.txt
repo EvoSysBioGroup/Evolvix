@@ -71,7 +71,6 @@ add_executable(Coordinator_Tests
 add_dependencies(Coordinator_Tests
 	gmock
 	gtest
-	boost
 )
 
 target_link_libraries(Coordinator_Tests
