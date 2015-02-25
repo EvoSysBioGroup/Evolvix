@@ -56,6 +56,8 @@ buildPlatforms = [
     'x86_64_Ubuntu14',
     'x86_64_RedHat7',
     'x86_64_Fedora20',
+    'x86_64_Fedora21',
+    'x86_64_MacOSX10',
     'x86_64_Windows7'
 ]
                       
@@ -190,7 +192,7 @@ def configureRunSpec(src, dst, email):
                 if args.platform == "All":
                     output.write("platforms = %s\n" % ', '.join(buildPlatforms))
                 else:
-                    ouptut.write("platforms = %s\n" % ', '.join(args.platform))
+                    output.write("platforms = %s\n" % ', '.join(args.platform))
             else:
                 output.write(line)
                 
@@ -198,7 +200,7 @@ def configureRunSpec(src, dst, email):
         output.close()
         
     except Exception as err:
-        printNotificationMessage("IO Error with platform.run-spec. Error: %s", "Error")
+        printNotificationMessage("IO Error with platform.run-spec. Error: %s" % err, "Error")
         return False
     
     return True

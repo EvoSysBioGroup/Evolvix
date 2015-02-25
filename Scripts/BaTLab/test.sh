@@ -1,14 +1,10 @@
 #!/bin/sh
 
-echo WTF
-echo `pwd` 1>&2
-echo `pwd`
-echo `ls`
+[ ! -d repo/Build/ ] && echo No build dir found. && exit 1
 
-[ -d ~/userdir/repo/Build/ ] && cd ~/userdir/repo/Build && wtf...
-[ -d repo/Build/ ] && cd repo/Build && fu...
+cd repo/Build
 
-echo Task: ${_NMI_TASKNAME}
-
-ctest --version
-ctest -R ${_NMI_TASKNAME}
+if [ "${_NMI_TASKNAME}" != "Evolvix_Tests" ]; then
+  echo Task: ${_NMI_TASKNAME}
+  ctest -VV -R ${_NMI_TASKNAME}
+fi
