@@ -63,11 +63,8 @@ add_dependencies(DAE_IDAS_Dense_Lib muparser idas)
 target_link_libraries(DAE_IDAS_Dense_Lib
 	TSM_Lib
     Logger_Lib
-	debug       "${SUNDIALS_IDAS_D_LIB}"
-    debug       "${SUNDIALS_NVECSER_D_LIB}"
-	debug       "${MUPARSER_D_LIB}"
-	optimized   "${MUPARSER_LIB}"
-	optimized   "${SUNDIALS_IDAS_LIB}"
-    optimized   "${SUNDIALS_NVECSER_LIB}"
+    MUPARSER_LIB
+    SUNDIALS_IDAS_LIB
+    SUNDIALS_NVECSER_LIB
 )
 

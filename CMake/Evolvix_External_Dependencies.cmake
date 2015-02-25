@@ -189,57 +189,65 @@ function(Set_Up_External_Project_LLVM)
  		return()
 	endif()
 	
+    Set_Up_External_Project_ncurses()
+    
     configure_file(
         ${Evolvix_Build_LLVM_In_Script}
         ${Evolvix_Build_LLVM_Out_Script}
         @ONLY
     )
     
-    add_custom_target(LLVM ALL
+    add_custom_target(llvm ALL
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR} -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}"
     )
+    
+    add_dependencies(llvm ncurses)
     
     # A bit of a hack, but we want LLVM to be built at cmake meta-build time
     execute_process(
         COMMAND ${CMAKE_COMMAND} -DLLVM_BUILD_ONLY_TARGETS:STRING=llvm-config -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}" 
     )
     
-	set(LLVM_CONFIG_TOOL "${EVOLVIX_BUILD_LLVM_DIR}/${CMAKE_BUILD_TYPE}/bin/llvm-config")
-	if(NOT EXISTS ${LLVM_CONFIG_TOOL})
+	set(llvm_config_tool "${EVOLVIX_BUILD_LLVM_DIR}/${CMAKE_BUILD_TYPE}/bin/llvm-config")
+	if(NOT EXISTS ${llvm_config_tool})
 	    message(FATAL_ERROR "LLVM does not appear to have built correctly.  Unable to find the config tool in CMake/Evolvix_External_Dependencies.cmake. Exiting.")
 	endif()
 
-	
     # Use the LLVM configuration binary to get lib names
     execute_process(
-        COMMAND "${LLVM_CONFIG_TOOL}" --libs
+        COMMAND "${llvm_config_tool}" --libs
         OUTPUT_VARIABLE configured_llvm_libs
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
     string(REGEX REPLACE "-l" "" configured_llvm_libs ${configured_llvm_libs})
     string(REGEX REPLACE " " ";" configured_llvm_libs ${configured_llvm_libs})
     
-    set(EVOLVIX_LLVM_D_LINK_LIBRARIES)
-    set(EVOLVIX_LLVM_LINK_LIBRARIES)
-    set(EVOLVIX_LLVM_LIBRARIES)
     foreach(llvm_lib ${configured_llvm_libs})
+    
+        set(llvm_var LLVM_${llvm_lib}_LIB)
+        string(TOUPPER ${llvm_var} llvm_var)
         set(llvm_lib_name ${CMAKE_STATIC_LIBRARY_PREFIX}${llvm_lib}${CMAKE_STATIC_LIBRARY_SUFFIX})
-        list(APPEND EVOLVIX_LLVM_LIBRARIES                      ${llvm_lib_name})
-        list(APPEND EVOLVIX_LLVM_D_LINK_LIBRARIES   debug       "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${llvm_lib_name}")
-        list(APPEND EVOLVIX_LLVM_LINK_LIBRARIES     optimized   "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${llvm_lib_name}")
+
+        add_library( ${llvm_var} STATIC IMPORTED GLOBAL )
+        add_dependencies(${llvm_var} llvm)
+
+        set_target_properties( ${llvm_var} PROPERTIES
+            IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${llvm_lib_name}"
+            IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${llvm_lib_name}"
+        )
     endforeach()
     
     # Use the LLVM configuration binary to get LLVM configuration details
     execute_process(
-        COMMAND "${LLVM_CONFIG_TOOL}" --cxxflags
+        COMMAND "${llvm_config_tool}" --cxxflags
         OUTPUT_VARIABLE EVOLVIX_LLVM_COMPILE_FLAGS
     )
     execute_process(
-        COMMAND "${LLVM_CONFIG_TOOL}" --ldflags
+        COMMAND "${llvm_config_tool}" --ldflags
         OUTPUT_VARIABLE EVOLVIX_LLVM_LINKER_FLAGS
     )
     execute_process(
-        COMMAND "${LLVM_CONFIG_TOOL}" --cppflags
+        COMMAND "${llvm_config_tool}" --cppflags
         OUTPUT_VARIABLE EVOLVIX_LLVM_PREPROCESSOR_FLAGS
     )
 
@@ -250,8 +258,6 @@ function(Set_Up_External_Project_LLVM)
     set(EVOLVIX_LLVM_LINK_LIBRARIES     "${EVOLVIX_LLVM_LINK_LIBRARIES}"        CACHE INTERNAL "")
     set(EVOLVIX_LLVM_D_LINK_LIBRARIES   "${EVOLVIX_LLVM_D_LINK_LIBRARIES}"      CACHE INTERNAL "")
     
-    Set_Up_External_Project_ncurses()
-
 endfunction()
 
 
@@ -330,13 +336,12 @@ function(Set_Up_External_Project_boost)
         string(TOUPPER ${BOOST_VAR} BOOST_VAR)
 
         add_library( ${BOOST_VAR} STATIC IMPORTED GLOBAL )
-        set_target_properties( ${BOOST_VAR}
-            PROPERTIES IMPORTED_LOCATION_DEBUG   ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Boost_D_Lib_Name}
-        )
-        set_target_properties( ${BOOST_VAR}
-            PROPERTIES IMPORTED_LOCATION_RELEASE ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Boost_Lib_Name}
-        )
+        add_dependencies(${BOOST_VAR} boost)
         
+        set_target_properties( ${BOOST_VAR} PROPERTIES
+            IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Boost_D_Lib_Name}"
+            IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Boost_Lib_Name}"
+        )
     endforeach()
 
     configure_file(
@@ -379,21 +384,13 @@ function(Set_Up_External_Project_protocol_buffers)
         set(Protobuf_protoc_Binary_Extension)
     endif()
 
-	set(PROTOBUF_LITE_LIB_NAME  ${Protobuf_Lib_Prefix}protobuf-lite${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(PROTOBUF_LIB_NAME       ${Protobuf_Lib_Prefix}protobuf${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(PROTOC_LIB_NAME         ${Protobuf_Lib_Prefix}protoc${CMAKE_STATIC_LIBRARY_SUFFIX})        
-
-	set(PROTOBUF_LITE_D_LIB     ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LITE_LIB_NAME}      CACHE INTERNAL "")
-	set(PROTOBUF_LITE_LIB       ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LITE_LIB_NAME}        CACHE INTERNAL "")
-
-	set(PROTOBUF_D_LIB          ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LIB_NAME}           CACHE INTERNAL "")
-	set(PROTOBUF_LIB            ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LIB_NAME}             CACHE INTERNAL "")
-
-	set(PROTOC_D_LIB            ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOC_LIB_NAME}             CACHE INTERNAL "")        
-	set(PROTOC_LIB              ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOC_LIB_NAME}               CACHE INTERNAL "")        
 
 	set(PROTOC_BIN   ${EVOLVIX_BUILD_DEPS_DIR}/bin/protoc${Protobuf_protoc_Binary_Extension}   CACHE INTERNAL "")        
 
+	set(PROTOBUF_LITE_LIB_NAME  ${Protobuf_Lib_Prefix}protobuf-lite${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(PROTOBUF_LIB_NAME       ${Protobuf_Lib_Prefix}protobuf${CMAKE_STATIC_LIBRARY_SUFFIX})
+	set(PROTOC_LIB_NAME         ${Protobuf_Lib_Prefix}protoc${CMAKE_STATIC_LIBRARY_SUFFIX})        
+	
     configure_file(
         ${Evolvix_Build_Protobuf_In_Script}
         ${Evolvix_Build_Protobuf_Out_Script}
@@ -402,6 +399,30 @@ function(Set_Up_External_Project_protocol_buffers)
     
     add_custom_target(protobuf
         COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -DCFG_INTDIR:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_Protobuf_Out_Script}"
+    )
+    
+    add_library( PROTOBUF_LITE_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( PROTOBUF_LITE_LIB protobuf )
+    
+    set_target_properties( PROTOBUF_LITE_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LITE_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LITE_LIB_NAME}"
+    )
+
+    add_library( PROTOBUF_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( PROTOBUF_LIB protobuf )
+    
+    set_target_properties( PROTOBUF_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LIB_NAME}"
+    )
+
+    add_library( PROTOC_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( PROTOC_LIB protobuf )
+    
+    set_target_properties( PROTOC_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOC_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOC_LIB_NAME}"
     )
 endfunction()
 
@@ -417,9 +438,6 @@ function(Set_Up_External_Project_muparser)
     set(MUPARSER_D_LIB_NAME ${CMAKE_STATIC_LIBRARY_PREFIX}muparserd${CMAKE_STATIC_LIBRARY_SUFFIX})
     set(MUPARSER_LIB_NAME   ${CMAKE_STATIC_LIBRARY_PREFIX}muparser${CMAKE_STATIC_LIBRARY_SUFFIX})
 
-    set(MUPARSER_D_LIB      ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${MUPARSER_D_LIB_NAME}  CACHE INTERNAL "")
-    set(MUPARSER_LIB        ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${MUPARSER_LIB_NAME}      CACHE INTERNAL "")
-
     configure_file(
         ${Evolvix_Build_muParser_In_Script}
         ${Evolvix_Build_muParser_Out_Script}
@@ -428,6 +446,14 @@ function(Set_Up_External_Project_muparser)
     
     add_custom_target(muparser
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_muParser_Out_Script}"
+    )
+
+    add_library( MUPARSER_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( MUPARSER_LIB muparser )
+    
+    set_target_properties( MUPARSER_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${MUPARSER_D_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${MUPARSER_LIB_NAME}"
     )
 endfunction()
 
@@ -471,13 +497,6 @@ function(Set_Up_External_Project_IDAS)
 
 	set(SUNDIALS_IDAS_LIB_NAME      ${CMAKE_STATIC_LIBRARY_PREFIX}sundials_idas${CMAKE_STATIC_LIBRARY_SUFFIX})
 	set(SUNDIALS_NVECSER_LIB_NAME   ${CMAKE_STATIC_LIBRARY_PREFIX}sundials_nvecserial${CMAKE_STATIC_LIBRARY_SUFFIX})
-
-	set(SUNDIALS_IDAS_D_LIB         ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${SUNDIALS_IDAS_LIB_NAME}      CACHE INTERNAL "")
-	set(SUNDIALS_IDAS_LIB           ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${SUNDIALS_IDAS_LIB_NAME}        CACHE INTERNAL "")
-
-	set(SUNDIALS_NVECSER_D_LIB      ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${SUNDIALS_NVECSER_LIB_NAME}   CACHE INTERNAL "")
-	set(SUNDIALS_NVECSER_LIB        ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${SUNDIALS_NVECSER_LIB_NAME}     CACHE INTERNAL "")
-
     set(IDAS_LIB_NAMES ${SUNDIALS_IDAS_LIB_NAME} ${SUNDIALS_NVECSER_LIB_NAME})
 
     # The following if statement is a hack to get this to build on Windows until I can get the building in the script sorted.
@@ -517,7 +536,22 @@ function(Set_Up_External_Project_IDAS)
         )
 
     endif()
+    
+    add_library( SUNDIALS_IDAS_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( SUNDIALS_IDAS_LIB idas )
+    
+    set_target_properties( SUNDIALS_IDAS_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${SUNDIALS_IDAS_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${SUNDIALS_IDAS_LIB_NAME}"
+    )
 
+    add_library( SUNDIALS_NVECSER_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( SUNDIALS_NVECSER_LIB idas )
+    
+    set_target_properties( SUNDIALS_NVECSER_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${SUNDIALS_NVECSER_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${SUNDIALS_NVECSER_LIB_NAME}"
+    )
 endfunction()
 
 
@@ -529,13 +563,8 @@ function(Set_Up_External_Project_HDF5)
  		return()
 	endif()
 	
-    if(NOT TARGET szip)
-        Set_Up_External_Project_szip()
-    endif()
-
-    if(NOT TARGET zlib)
-        Set_Up_External_Project_zlib()
-    endif()
+    Set_Up_External_Project_szip()
+    Set_Up_External_Project_zlib()
 
     set(HDF5_Lib_Prefix ${CMAKE_STATIC_LIBRARY_PREFIX}hdf5)
 
@@ -546,21 +575,6 @@ function(Set_Up_External_Project_HDF5)
 	set(HDF5_TOOLS_LIB_NAME     ${HDF5_Lib_Prefix}_tools${CMAKE_STATIC_LIBRARY_SUFFIX})
 	
 	set(HDF5_LIB_NAMES ${HDF5_LIB_NAME} ${HDF5_CPP_LIB_NAME} ${HDF5_HL_LIB_NAME} ${HDF5_HL_CPP_LIB_NAME} ${HDF5_TOOLS_LIB_NAME})
-
-	set(HDF5_D_LIB              ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_LIB_NAME}            CACHE INTERNAL "")
-	set(HDF5_LIB                ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_LIB_NAME}              CACHE INTERNAL "")
-
-	set(HDF5_CPP_D_LIB          ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_CPP_LIB_NAME}        CACHE INTERNAL "")
-	set(HDF5_CPP_LIB            ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_CPP_LIB_NAME}          CACHE INTERNAL "")
-
-	set(HDF5_HL_D_LIB           ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_LIB_NAME}         CACHE INTERNAL "")
-	set(HDF5_HL_LIB             ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_LIB_NAME}           CACHE INTERNAL "")
-
-	set(HDF5_HL_CPP_D_LIB       ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_CPP_LIB_NAME}     CACHE INTERNAL "")
-	set(HDF5_HL_CPP_LIB         ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_CPP_LIB_NAME}       CACHE INTERNAL "")
-
-	set(HDF5_TOOLS_D_LIB        ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_TOOLS_LIB_NAME}      CACHE INTERNAL "")
-	set(HDF5_TOOLS_LIB          ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_TOOLS_LIB_NAME}        CACHE INTERNAL "")
 
     get_property(SZIP_D_LIB     TARGET szip PROPERTY LOCATION_DEBUG)
     get_property(SZIP_LIB       TARGET szip PROPERTY LOCATION_RELEASE)
@@ -580,6 +594,45 @@ function(Set_Up_External_Project_HDF5)
     
     add_dependencies(hdf5 szip zlib)
     
+    add_library( HDF5_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( HDF5_LIB hdf5 )
+    
+    set_target_properties( HDF5_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_LIB_NAME}"
+    )
+
+    add_library( HDF5_CPP_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( HDF5_CPP_LIB hdf5 )
+    
+    set_target_properties( HDF5_CPP_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_CPP_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_CPP_LIB_NAME}"
+    )
+
+    add_library( HDF5_HL_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( HDF5_HL_LIB hdf5 )
+    
+    set_target_properties( HDF5_HL_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_LIB_NAME}"
+    )
+
+    add_library( HDF5_HL_CPP_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( HDF5_HL_CPP_LIB hdf5 )
+    
+    set_target_properties( HDF5_HL_CPP_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_HL_CPP_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_HL_CPP_LIB_NAME}"
+    )
+
+    add_library( HDF5_TOOLS_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( HDF5_TOOLS_LIB hdf5 )
+    
+    set_target_properties( HDF5_TOOLS_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_TOOLS_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_TOOLS_LIB_NAME}"
+    )
 endfunction()
 
 
@@ -645,9 +698,6 @@ function(Set_Up_External_Project_ncurses)
    
     set(NCURSES_LIB_NAME  ${CMAKE_STATIC_LIBRARY_PREFIX}ncursesw${CMAKE_STATIC_LIBRARY_SUFFIX})
 
-    set(NCURSES_D_LIB      ${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${NCURSES_LIB_NAME}  CACHE INTERNAL "")
-    set(NCURSES_LIB        ${EVOLVIX_BUILD_DEPS_LIB_DIR}/${NCURSES_LIB_NAME}    CACHE INTERNAL "")
-
     configure_file(
         ${Evolvix_Build_ncurses_In_Script}
         ${Evolvix_Build_ncurses_Out_Script}
@@ -656,6 +706,14 @@ function(Set_Up_External_Project_ncurses)
     
     add_custom_target(ncurses
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_ncurses_Out_Script}"
+    )
+    
+    add_library( NCURSES_LIB STATIC IMPORTED GLOBAL )
+    add_dependencies( NCURSES_LIB ncurses )
+    
+    set_target_properties( NCURSES_LIB PROPERTIES
+        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${NCURSES_LIB_NAME}"
+        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${NCURSES_LIB_NAME}"
     )
 endfunction()
 

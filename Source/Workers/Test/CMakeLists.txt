@@ -72,7 +72,6 @@ add_dependencies(Worker_Tests
 	Worker_Mock
 	gmock
 	gtest
-	boost
 )
 
 target_link_libraries(Worker_Tests
@@ -105,10 +104,6 @@ add_executable(Worker_Mock
     "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
 )
 
-add_dependencies(Worker_Mock
-    Worker_Lib
-)
-
 target_link_libraries(Worker_Mock Worker_Lib)
 
 set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
@@ -131,7 +126,6 @@ add_dependencies(Worker_SSA_SDM_Tests
 	SSA_SDM_Lib
 	gmock
 	gtest
-	boost
 )
 
 target_link_libraries(Worker_SSA_SDM_Tests
@@ -161,7 +155,6 @@ add_dependencies(Worker_SSA_NRM_Tests
 	SSA_NRM_Lib
 	gmock
 	gtest
-	boost
 )
 
 target_link_libraries(Worker_SSA_NRM_Tests
@@ -188,10 +181,8 @@ add_executable(Worker_CFD_Tests
 add_dependencies(Worker_CFD_Tests
 	Worker_Lib
 	Worker_CFD
-	CFD_Lib
 	gmock
 	gtest
-	boost
 )
 
 target_link_libraries(Worker_CFD_Tests
@@ -260,11 +251,9 @@ add_executable(Worker_DAE_IDAS_Tests
 
 add_dependencies(Worker_DAE_IDAS_Tests
 	Worker_Lib
-	DAE_IDAS_Dense_Lib
 	Worker_Tests
 	gmock
 	gtest
-	boost
 )
 
 target_link_libraries(Worker_DAE_IDAS_Tests

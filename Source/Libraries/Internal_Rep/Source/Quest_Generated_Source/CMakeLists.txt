@@ -83,14 +83,7 @@ add_library(Evolvix_Quest_Lib STATIC
 include_directories("${EVOLVIX_HEADER_QUEST_LIB_DIR}")
 
 target_link_libraries(Evolvix_Quest_Lib
-    debug "${PROTOBUF_D_LIB}"
-    debug "${PROTOC_D_LIB}"
-    optimized "${PROTOBUF_LIB}"
-    optimized "${PROTOC_LIB}"
+    PROTOBUF_LIB
+    PROTOC_LIB
 )
 
-add_dependencies(Evolvix_Quest_Lib protobuf)
-
-
-
-    

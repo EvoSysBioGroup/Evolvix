@@ -57,5 +57,5 @@ add_library(TSM_Lib STATIC
 )
 	
 	
-add_dependencies(TSM_Lib boost Internal_Rep_Lib)
+add_dependencies(TSM_Lib Internal_Rep_Lib)
 	

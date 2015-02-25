@@ -44,16 +44,6 @@ endif()
 
 Set_Up_External_Project_muparser()
 
-set(TCMalloc_D_lib ${CMAKE_CURRENT_SOURCE_DIR}/Packages/gperftools/2.2.1/x64/Debug/libtcmalloc_minimal-debug.lib)
-if(NOT EXISTS ${TCMalloc_D_lib})
-    set(TCMalloc_D_lib)
-endif()
-
-set(TCMalloc_lib ${CMAKE_CURRENT_SOURCE_DIR}/Packages/gperftools/2.2.1/x64/Release/libtcmalloc_minimal.lib)
-if(NOT EXISTS ${TCMalloc_lib})
-    set(TCMalloc_lib)
-endif()
-
 set(Model_Analyzer_Header "${EVOLVIX_HEADER_DIR}/Model_Analyzer/Model_Analyzer.hpp")
 set(Types_Header "${EVOLVIX_HEADER_DIR}/Types.hpp")
 set(nCr_Header "${EVOLVIX_HEADER_DIR}/Tool/nCr.hpp")
@@ -77,16 +67,11 @@ add_library(SSA_NRM_Lib STATIC
     ${SSA_NRM_CPP_Files}
 )
 
-add_dependencies(SSA_NRM_Lib muparser Internal_Rep_Lib TSM_Lib)
-
 target_link_libraries(SSA_NRM_Lib
     Internal_Rep_Lib
     TSM_Lib
     Logger_Lib
-    debug     "${MUPARSER_D_LIB}"
-    optimized "${MUPARSER_LIB}"
-    debug     "${TCMalloc_D_lib}"
-    optimized "${TCMalloc_lib}"
+    MUPARSER_LIB
 )
 
 
