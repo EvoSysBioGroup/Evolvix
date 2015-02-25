@@ -36,7 +36,7 @@
 set(ANTLR_Cpp_Destination_Dir @EVOLVIX_SOURCE_PARSER_DIR@/Evolvix_Parser_Generated)
 set(Generate_Files_Dir ${ANTLR_Cpp_Destination_Dir}/Generate)
 
-find_package(Java COMPONENTS Runtime)
+find_package(Java)
 set(ANTLR_OPTIONS -report -verbose)
 set(ANTLR_COMMAND "${Java_JAVA_EXECUTABLE}" -jar "@ANTLR_JAR_FILE@" -o "${Generate_Files_Dir}" ${ANTLR_OPTIONS})
 
@@ -64,9 +64,29 @@ foreach(Grammar_File ${Evolvix_Language_Grammar_Files})
     # Set the token file name
     set(temp_token_file_src         ${Generate_Files_Dir}/${temp_base_name}.tokens)
     set(temp_token_file_dest        ${ANTLR_Cpp_Destination_Dir}/${temp_base_name}.tokens)
+        
+    if( NOT (${temp_Parser_cpp_dest} IS_NEWER_THAN ${Grammar_File} AND
+             ${temp_Parser_header_dest} IS_NEWER_THAN ${Grammar_File} AND
+             ${temp_Lexer_cpp_dest} IS_NEWER_THAN ${Grammar_File} AND
+             ${temp_Lexer_header_dest} IS_NEWER_THAN ${Grammar_File}))
+             
+        set(oracle_java_return 1)
+        set(apple_java_return 1)
     
-    if(Java_Runtime_FOUND)
-        if(${Grammar_File} IS_NEWER_THAN ${temp_Parser_cpp_dest} OR ${Grammar_File} IS_NEWER_THAN ${temp_Parser_header_dest} OR ${Grammar_File} IS_NEWER_THAN ${temp_Lexer_cpp_dest} OR ${Grammar_File} IS_NEWER_THAN ${temp_Lexer_header_dest})
+        if(Java_JAVA_EXECUTABLE)
+            execute_process(
+                COMMAND ${Java_JAVA_EXECUTABLE} --version
+                RESULT_VARIABLE oracle_java_return
+            )
+            execute_process(
+                COMMAND ${Java_JAVA_EXECUTABLE} -version
+                RESULT_VARIABLE apple_java_return
+            )
+        else()
+            message(FATAL_ERROR "Java not found. Unable to process grammar file. Exiting.")
+        endif()
+        
+        if( NOT (${oracle_java_return} AND ${apple_java_return}))
 
             # Generate the files based on this grammar file
             execute_process(
@@ -86,6 +106,8 @@ foreach(Grammar_File ${Evolvix_Language_Grammar_Files})
                 COMMAND ${CMAKE_COMMAND} -E rename   ${temp_token_file_src}  ${temp_token_file_dest}
                 COMMAND ${CMAKE_COMMAND} -E remove_directory ${Generate_Files_Dir}
             )
+        else()
+            message(FATAL_ERROR "Java failed to execute. Unable to process grammar file. Exiting.")
         endif()
     endif()
 
