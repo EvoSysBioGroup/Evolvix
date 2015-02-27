@@ -112,7 +112,7 @@ else()
 
     if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
 		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11 ${Debug_Flag} -O3")
-    elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+    elseif(@EVOLVIX_COMPILER@ STREQUAL "AppleClang")
         set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++ ${Debug_Flag} -O4")
 	else()
         message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that protocol buffers builds correctly using your build tool of choice.")

@@ -1,5 +1,5 @@
 #
-#  @file  Build_redis.cmake.in
+#  @file  CMakeLists.txt
 #
 #  Licensing of this file is governed by the Evolvix Contributors License Agreement
 #  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 2/18/14  Authors and contributors as listed in the corresponding
+#  Copyright (c) 7/22/13  Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -33,31 +33,18 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-set(build_include_dir "@EVOLVIX_BUILD_DEPS_DIR@/include")
+set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-2.8.19)
 
-if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
-    set(BUILD_TYPE "${CFG_INTDIR}")
-endif()
-
-if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
-    message(STATUS "msvc is not supported")	
-else()
-    execute_process(
-        COMMAND ${CMAKE_COMMAND} -E make_directory "@EVOLVIX_BUILD_REDIS_DIR@"
-    )
-    execute_process(
-        WORKING_DIRECTORY  "@EVOLVIX_SOURCE_REDIS_DIR@"
-        COMMAND make PREFIX="@EVOLVIX_BUILD_REDIS_DIR@" install -j6
-    )	
-endif()
-
-execute_process(
-    COMMAND ${CMAKE_COMMAND} -E make_directory "${build_include_dir}"
-)	
-    
-execute_process(
-    COMMAND ${CMAKE_COMMAND} -E copy_directory "@EVOLVIX_SOURCE_REDIS_DIR@/deps/hiredis" "${build_include_dir}/hiredis"
+add_custom_target(build_redis
+    WORKING_DIRECTORY "${REDIS_DIR}"
+    COMMAND make
 )
-execute_process(
-    COMMAND ${CMAKE_COMMAND} -E copy "@EVOLVIX_SOURCE_REDIS_DIR@/deps/hiredis/libhiredis.a" "@EVOLVIX_BUILD_REDIS_DIR@/bin"
+
+add_library(redis_lib STATIC IMPORTED GLOBAL)
+add_dependencies(redis_lib build_redis)
+set_target_properties(redis_lib
+    PROPERTIES IMPORTED_LOCATION "${REDIS_DIR}/deps/hiredis/libhiredis.a"
+)
+set_property(TARGET redis_lib APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES
+    "${REDIS_DIR}/deps"
 )

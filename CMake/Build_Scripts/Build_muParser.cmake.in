@@ -84,7 +84,7 @@ if(NOT ${muParser_Libs_Found} STREQUAL "TRUE")
 
         if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
     	    set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=g++ "CXXFLAGS=-std=c++11")
-        elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
+        elseif(@EVOLVIX_COMPILER@ STREQUAL "AppleClang")
             set(muParser_Config_Cmd ${muParser_Config_Cmd} CXX=clang++ "CXXFLAGS=-std=c++11 -stdlib=libc++")
         else()
             message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Build_Scripts/Build_muParser.cmake.in script so that muparser builds correctly using your build tool of choice.")

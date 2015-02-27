@@ -46,10 +46,10 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
 	configure_msvc_runtime_static()
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     set(EVOLVIX_COMPILER "gcc"                                            CACHE INTERNAL "")
-elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
-    set(EVOLVIX_COMPILER "clang"                                          CACHE INTERNAL "")
+elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "AppleClang")
+    set(EVOLVIX_COMPILER "AppleClang"                                          CACHE INTERNAL "")
 else()
-    message(FATAL_ERROR "Unsupported compiler: \"${CMAKE_CXX_COMPILER_ID}\". Supported compilers: msvc, gcc, clang.")
+    message(FATAL_ERROR "Unsupported compiler: \"${CMAKE_CXX_COMPILER_ID}\". Supported compilers: msvc, gcc, AppleClang.")
 endif()
 
 if(${EVOLVIX_COMPILER} STREQUAL msvc)
@@ -57,7 +57,6 @@ if(${EVOLVIX_COMPILER} STREQUAL msvc)
 	# /MP makes Visual Studio process files in parallel
     set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} /Wall /Wp64 /MP" CACHE INTERNAL "")
     set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS "${CMAKE_CXX_FLAGS} /Wp64"           CACHE INTERNAL "")
-
 else()
     # Set warnings high so we tend towards better coding practices
     set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -O0 -Wall -pedantic" CACHE INTERNAL "")
@@ -70,13 +69,13 @@ if(${EVOLVIX_COMPILER} STREQUAL msvc)
 	# Workaround for gtest and gmock with C++11 on Windows
 	add_definitions(-D_VARIADIC_MAX=10)
 
-elseif(CMAKE_GENERATOR STREQUAL Xcode AND ${EVOLVIX_COMPILER} STREQUAL clang)
+elseif(CMAKE_GENERATOR STREQUAL Xcode AND ${EVOLVIX_COMPILER} STREQUAL AppleClang)
 	# Hack to get Xcode to recognize this is a C++11 project.
-	set(CMAKE_XCODE_ATTRIBUTE_GCC_VERSION "com.apple.compilers.llvm.clang.1_0")
+	set(CMAKE_XCODE_ATTRIBUTE_GCC_VERSION "com.apple.compilers.llvm.AppleClang.1_0")
 	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LANGUAGE_STANDARD "c++11")
 	set(CMAKE_XCODE_ATTRIBUTE_CLANG_CXX_LIBRARY "libc++")
 	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility=hidden -fvisibility-inlines-hidden")
-elseif(${EVOLVIX_COMPILER} STREQUAL clang)
+elseif(${EVOLVIX_COMPILER} STREQUAL AppleClang)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -stdlib=libc++ -fvisibility=hidden -fvisibility-inlines-hidden")
 elseif(${EVOLVIX_COMPILER} STREQUAL gcc)
     set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -std=c++11)
