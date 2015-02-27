@@ -1,5 +1,6 @@
 /Build/*
 *.pyc
+*.swp
 .DS_Store
 /DesignDocs/*
 !/DesignDocs/.git
