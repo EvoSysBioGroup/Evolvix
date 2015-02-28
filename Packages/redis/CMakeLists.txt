@@ -33,6 +33,10 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+if(WIN32)
+    return()
+endif()
+
 set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-2.8.19)
 
 add_custom_target(redis

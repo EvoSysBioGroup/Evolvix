@@ -45,8 +45,10 @@
 #include <memory>
 #include <fstream>
 
+#ifndef _WIN32
 #pragma GCC diagnostic ignored "-Wshorten-64-to-32"
 #pragma GCC diagnostic push
+#endif
 
 #include "boost/log/core.hpp"
 #include "boost/log/expressions.hpp"
@@ -63,7 +65,9 @@
 #include "Evolvix_Headers/Types.hpp"
 #include "Evolvix_Headers/Record.hpp"
 
+#ifndef _WIN32
 #pragma GCC diagnostic pop
+#endif
 
 ///  @brief     Use this macro for logging.
 ///  @details   Use it like this: ELOG(Severity) << "My message"

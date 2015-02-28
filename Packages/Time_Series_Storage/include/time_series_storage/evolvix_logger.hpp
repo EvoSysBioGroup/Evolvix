@@ -4,8 +4,10 @@
 #include <memory>
 #include <fstream>
 
+#ifndef _WIN32
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-register"
+#endif
 
 #include <boost/log/core.hpp>
 #include <boost/log/expressions.hpp>
@@ -19,9 +21,11 @@
 #include <boost/log/attributes.hpp>
 #include <boost/log/expressions/formatters.hpp>
 #include <boost/date_time/posix_time/posix_time.hpp>
-#include <boost/utility/empty_deleter.hpp>
+#include <boost/core/null_deleter.hpp>
 
+#ifndef _WIN32
 #pragma clang diagnostic pop
+#endif
 
 namespace Logging = boost::log;
 namespace Sinks = boost::log::sinks;
