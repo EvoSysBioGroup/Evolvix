@@ -33,18 +33,10 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-2.8.19)
-
-add_custom_target(redis
-    WORKING_DIRECTORY "${REDIS_DIR}"
-    COMMAND make
-)
-
-add_library(redis_lib STATIC IMPORTED GLOBAL)
-add_dependencies(redis_lib redis)
-set_target_properties(redis_lib
-    PROPERTIES IMPORTED_LOCATION "${REDIS_DIR}/deps/hiredis/libhiredis.a"
-)
-set_property(TARGET redis_lib APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES
-    "${REDIS_DIR}/deps"
-)
+if(WIN32)
+    add_subdirectory("redis_win")
+elseif(UNIX)
+	add_subdirectory("redis_unix")
+else()
+	message(FATAL_ERROR "Do not know how to build Redis for this OS.")
+endif()

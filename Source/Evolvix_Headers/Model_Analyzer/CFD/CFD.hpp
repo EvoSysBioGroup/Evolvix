@@ -62,8 +62,7 @@
 #include <limits>
 
 #ifdef _WIN32
-#define NOMINMAX
-#include <windows.h>
+	#include <windows.h>
 #endif
 
 namespace Evolvix {

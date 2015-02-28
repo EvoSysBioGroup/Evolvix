@@ -31,7 +31,11 @@ void evolvix::Redis_TS_Dataset::Connect_To_DB(time_t Timeout_msec) {
     while(system_clock::now() < Stop) {
         LOG(INFO) << "Attempting connection to the database server...";
         
-        Context_ptr = redisConnectUnix(Unix_Sock);
+		#ifdef __unix__
+			Context_ptr = redisConnectUnix(Unix_Sock);
+		#else
+			Context_ptr = redisConnect(Host_IP, Port);
+		#endif
 
         if(Context_ptr != nullptr) {
             if(! Context_ptr->err) {

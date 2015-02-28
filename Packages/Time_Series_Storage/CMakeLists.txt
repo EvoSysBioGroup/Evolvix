@@ -53,5 +53,6 @@ target_link_libraries(time_series_storage_lib
 add_dependencies(time_series_storage_lib boost)
     
 add_executable(time_series_storage_tests ${test_files})
-add_test(time_series_storage_tests time_series_storage_tests)
+#get_property(REDIS_SERVER_PATH TARGET redis_server PROPERTY LOCATION)
+add_test(NAME time_series_storage_tests COMMAND time_series_storage_tests $<TARGET_FILE:redis_server>)
 target_link_libraries(time_series_storage_tests time_series_storage_lib gmock gmock_main gtest)

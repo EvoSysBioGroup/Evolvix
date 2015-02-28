@@ -1,7 +1,8 @@
-#include <gtest/gtest.h>
-#include <time_series_storage/evolvix_logger.hpp>
 #include <sstream>
 #include <regex>
+#include <gtest/gtest.h>
+#include <time_series_storage/evolvix_logger.hpp>
+
 
 using namespace evolvix;
 

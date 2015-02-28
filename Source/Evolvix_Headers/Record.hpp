@@ -45,8 +45,10 @@
 #include <iostream>
 #include <sstream>
 
+#ifndef _WIN32
 #pragma GCC diagnostic ignored "-Wshorten-64-to-32"
 #pragma GCC diagnostic push
+#endif
 
 #include <boost/log/core.hpp>
 #include <boost/log/expressions.hpp>
@@ -60,7 +62,9 @@
 #include <boost/log/attributes.hpp>
 #include <boost/date_time/posix_time/posix_time.hpp>
 
+#ifndef _WIN32
 #pragma GCC diagnostic pop
+#endif
 
 namespace Evolvix {
     enum Severity {

@@ -2626,7 +2626,13 @@ void ColoredPrintf(GTestColor color, const char* fmt, ...) {
   const bool use_color = false;
 #else
   static const bool in_color_mode =
-      ShouldUseColor(posix::IsATTY(posix::FileNo(stdout)) != 0);
+#ifdef _WIN32
+  //can't check if stdout goes to a file or terminal, because it requires isAtty in io.h
+  //io.h is not included, because it fails to work with the Redis windows port
+  ShouldUseColor(false);
+#else
+  ShouldUseColor(posix::IsATTY(posix::FileNo(stdout)) != 0);
+#endif
   const bool use_color = in_color_mode && (color != COLOR_DEFAULT);
 #endif  // GTEST_OS_WINDOWS_MOBILE || GTEST_OS_SYMBIAN || GTEST_OS_ZOS
   // The '!= 0' comparison is necessary to satisfy MSVC 7.1.

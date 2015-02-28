@@ -36,6 +36,7 @@
 cmake_minimum_required(VERSION 3.1)
 
 if(WIN32)
+	add_definitions(-DNOMINMAX)
     set(CMAKE_CONFIGURATION_TYPES "Release;Debug" CACHE STRING "Get rid of the other build types so we don't need to deal with them." FORCE)
 endif()
 

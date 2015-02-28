@@ -5,6 +5,10 @@
 #include <time_series_storage/evolvix_logger.hpp>
 #include <time_series_storage/redis_data_proxy.hpp>
 
+#ifdef _WIN32
+	#define snprintf(buf, count, format, ...) _snprintf_s(buf, count, count, format, __VA_ARGS__)
+#endif
+
 #define STR_VALUE(arg) #arg
 #define FUNCTION_NAME(name) STR_VALUE(name)
 #define FLT_SIZE 6
@@ -46,10 +50,10 @@ public:
         char Amount_Buf[n_bytes];
         
         bytes = snprintf(Time_Buf, n_bytes, FLT_STR, Time);
-        assert(bytes <= n_bytes);
+        assert(bytes <= n_bytes || bytes < 0);
         
         bytes = snprintf(Amount_Buf, n_bytes, FLT_STR, Amount);
-        assert(bytes <= n_bytes);
+        assert(bytes <= n_bytes || bytes < 0);
         
         if(! Validate_Time(Part_Name, Time_Buf)) {
             std::stringstream Stream;
@@ -82,7 +86,7 @@ public:
     virtual const evolvix::Data_Proxy<double>*
     Get_Amounts_For_TS(const std::string& Quest_ID,
 					   const std::string& Part_Name,
-					   size_t TS_ID) = 0;
+					   const size_t TS_ID) = 0;
     
     virtual const evolvix::Data_Proxy<std::string>*
     Get_Part_Names(const std::string& Quest_ID) = 0;

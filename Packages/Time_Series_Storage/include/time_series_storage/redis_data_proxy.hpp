@@ -1,8 +1,8 @@
 #ifndef REDIS_DATA_PROXY_H
 #define REDIS_DATA_PROXY_H
 
-#include <time_series_storage/data_proxy.hpp>
 #include <hiredis/hiredis.h>
+#include <time_series_storage/data_proxy.hpp>
 
 namespace evolvix {
 template <typename Val_t>
