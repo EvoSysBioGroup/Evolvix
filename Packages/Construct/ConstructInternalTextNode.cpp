@@ -11,8 +11,8 @@ void ConstructInternalTextNode::AddTextNode(uint8_t key[], int32_t size) {
 		memcpy(PartialText, key, size);
 		// set the partial len 
 		PartialLength = size;
-		// set the link to NULL
-		NextTextNode_ptr = NULL;
+		// set the link to nullptr
+		NextTextNode_ptr = nullptr;
 	}
 	else // size is greater than one node size 
 	{
@@ -34,8 +34,8 @@ void ConstructInternalTextNode::AddTextNode(uint8_t key[], int32_t size) {
 		memcpy(currentNode->PartialText, key+depth, size);
 		// set the partial len 
 		currentNode->PartialLength = size;
-		// set the link to NULL
-		currentNode->NextTextNode_ptr = NULL;
+		// set the link to nullptr
+		currentNode->NextTextNode_ptr = nullptr;
 	}
 	return;
 }
@@ -45,14 +45,14 @@ uint32_t ConstructInternalTextNode::CountMismatch(uint8_t key[], uint32_t keyLen
     int max_cmp;
     uint32_t globalIdx = 0;
     bool flag = false;
-    ConstructInternalTextNode* currentNode = NULL;
+    ConstructInternalTextNode* currentNode = nullptr;
 
     currentNode = this;
     ELOG(DEBUG) << "Finding the mismatch in TextNode \n";
 
-    while (currentNode != NULL)
+    while (currentNode != nullptr)
     {
-        if (currentNode->NextTextNode_ptr == NULL)
+        if (currentNode->NextTextNode_ptr == nullptr)
             max_cmp = std::min( currentNode->PartialLength, keyLen - depth);
         else
             max_cmp = std::min(PartialTextLen, keyLen - depth);
@@ -89,11 +89,11 @@ uint8_t ConstructInternalTextNode::GetKey(int prefixMismatch){
     else
     {
         ConstructInternalTextNode *currentNode = this;
-        while (currentNode != NULL && prefixMismatch < PartialTextLen ){
+        while (currentNode != nullptr && prefixMismatch < PartialTextLen ){
             prefixMismatch -= PartialTextLen;
             currentNode = currentNode->NextTextNode_ptr;
         }
-        if (currentNode != NULL)
+        if (currentNode != nullptr)
         {
             if (prefixMismatch < currentNode->PartialLength)
             {
@@ -101,12 +101,12 @@ uint8_t ConstructInternalTextNode::GetKey(int prefixMismatch){
             }
         }   
     }
-    return NULL;
+    return 0;
 }
 
 void ConstructInternalTextNode::DeleteNode(){
 	ConstructInternalTextNode* node = this;
-    if (node != NULL)
+    if (node != nullptr)
     {
         ConstructInternalTextNode *next = this->NextTextNode_ptr;
         // clear the current node 
@@ -132,7 +132,7 @@ void ConstructInternalTextNode::UpdateKey(int updateLocation){
         }
 		ConstructInternalTextNode* node = this;
         if (depth != 0){
-            while (node->NextTextNode_ptr != NULL){
+            while (node->NextTextNode_ptr != nullptr){
                 memmove(node->PartialText, node->PartialText+depth, ( PartialTextLen - depth));
                 memmove(node->PartialText+(PartialTextLen - depth),
                             node->NextTextNode_ptr->PartialText, depth);
@@ -147,6 +147,6 @@ void ConstructInternalTextNode::UpdateKey(int updateLocation){
 
 ConstructInternalTextNode::ConstructInternalTextNode() {
 	memset(PartialText, 0, sizeof(PartialText));
-	NextTextNode_ptr = NULL;
+	NextTextNode_ptr = nullptr;
 	PartialLength = 0;
 }

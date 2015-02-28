@@ -12,21 +12,23 @@ TEST(ConstructInsert, String) {
 	Construct testConstruct;
 
 	int len;
-	ifstream file;
-	file.open("words.txt");
-	EXPECT_TRUE(file.is_open());
+	ifstream file("words.txt", std::ifstream::in);
+	ASSERT_TRUE(file.is_open());
+
 	// now read the file to insert into Construct
 	uintptr_t line = 1;
 	string inLine;
 	uintptr_t result;
 	uint8_t* key_ptr;
-	while ( getline(file, inLine) ) {
+
+	while(getline(file, inLine)) {
 		key_ptr = (uint8_t*)inLine.c_str();
 		// length + 1 is to include the NULL added at the end of the string.
 		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
-		ASSERT_TRUE(result == NULL);
+		ASSERT_EQ(nullptr, (void*)result);
 		line++;
 	}
+
 	file.clear();
 	// Seek to begining the file
 	file.seekg(0, file.beg);
@@ -37,16 +39,7 @@ TEST(ConstructInsert, String) {
 		//std::cout << "read from file " << key_ptr << "\n" ;
 		result = testConstruct.Search(key_ptr, inLine.length()+1);
 		//std::cout << "result: " << result << std::endl;
-		ASSERT_TRUE(result == line);
+		ASSERT_EQ(line, result);
 		line++;
 	}
-	// close the file.
-	file.close();
-}
-
-
-int main(int argc, char* argv[])
-{
-	::testing::InitGoogleTest(&argc, argv);
-	return RUN_ALL_TESTS();
 }

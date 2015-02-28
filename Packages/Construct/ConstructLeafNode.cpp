@@ -26,7 +26,6 @@ bool ConstructLeafNode::_leafMatches(uint8_t key[], uint32_t keyLen, uint32_t de
 	bool matches = true;
 	ELOG(DEBUG) << "KeyLength: " << KeyLength << " keyLen: " << keyLen <<
 			" depth: " << depth <<  "\n";
-	// TODO: Can add the keylen check, if that member is added in the structure
 	if (KeyLength != keyLen)
 		matches = false;
 	ELOG(DEBUG) << "Key: " << ConstructKey << " current: " << key+depth << " \n";

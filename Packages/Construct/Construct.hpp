@@ -3,27 +3,34 @@
  */
 #ifndef CONSTRUCT_HPP
 #define CONSTRUCT_HPP
-#include<iostream>
-#include<stdlib.h>
-#include<string.h>
-#include<stdint.h>
-#include<algorithm>
-#include<emmintrin.h>
-
+#include <iostream>
+#include <memory>
+#include <stdlib.h>
+#include <string.h>
+#include <cstdint>
+#include <algorithm>
+#include <emmintrin.h>
+#include <vector>
 
 #include "ConstructInternalNode.hpp"
 #include "ConstructLeafNode.hpp"
 #include "ConstructInternalTextNode.hpp"
 
-
 // enumerated adaptive ConstructInternalNodes used in the Adaptive Radix Tree
 // in the implementation of Constructs.
-const uint8_t NodeType4   = 0;
-const uint8_t NodeType16  = 1;
-const uint8_t NodeType48  = 2;
-const uint8_t NodeType256 = 3;
+const uint8_t NodeType4     = 0;
+const uint8_t NodeType16    = 1;
+const uint8_t NodeType48    = 2;
+const uint8_t NodeType256   = 3;
+const uint8_t NodeTypeError = 255;
 
+const uint8_t NodeSize4   = 4;
+const uint8_t NodeSize16  = 16;
+const uint8_t NodeSize48  = 48;
+const uint8_t NodeSize256 = 256;
+const uint8_t NodeSizeError = 0;
 
+enum void {INCREMENT_NODE, DECREMENT_NODE, SAME_NODE};
 
 class Construct{
 public:
@@ -42,7 +49,10 @@ public:
 	// bit 2 - Permissions:
 	// 0 = Default permission
 	// 1 = Need to check (i.e. require key for every access)
-	uint8_t BitMap;  
+
+	//TODO: expand the bitmap into bools or some other data type
+	uint8_t BitMap;
+
 	// Number of keys
 	uint64_t NumberOfKeys;
 	// Number of Values
@@ -68,14 +78,17 @@ public:
 	// Number of ConstructLeafNode8
 	uint64_t NumberOfConstructLeafNode8;
     // Root of the Construct
+	//TODO: use a smart pointer instead, such as std::unique_ptr
     ConstructInternalNode* RootNode;
     
     Construct();
 
     uint8_t FlipSign(uint8_t KeyByte);
-	inline unsigned ctz(uint16_t bitField);
-	uintptr_t Insert(uint8_t key[], uint32_t keyLength,uintptr_t value);
+	unsigned countZeros(uint16_t bitField);
+	uintptr_t Insert(uint8_t key[], uint32_t keyLength, uintptr_t value);
 	uintptr_t Search(uint8_t key[], uint32_t keyLen);
+	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
+	void PrintStatistics();
 };
 enum PRINT_LEVELS {FATAL, WARN, INFO, DEBUG};
 
