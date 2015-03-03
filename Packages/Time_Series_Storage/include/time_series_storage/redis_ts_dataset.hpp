@@ -2,12 +2,10 @@
 #define REDIS_TS_DATASET_H
 
 #include <iostream>
-//#include <unistd.h>
 #include <sstream>
 #include <fstream>
 #include <chrono>
 #include <thread>
-//#include <sys/wait.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unordered_set>

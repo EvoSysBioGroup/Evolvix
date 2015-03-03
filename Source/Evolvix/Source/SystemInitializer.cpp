@@ -39,11 +39,11 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #ifndef _WIN32
-#include <unistd.h>
+	#include <unistd.h>
 #else
-#include <stdio.h>
-#include <direct.h>
-#include <Windows.h>
+	#include <stdio.h>
+	#include <direct.h>
+	#include <windows.h>
 #endif
 
 #include "Evolvix_Headers/Evolvix.hpp"

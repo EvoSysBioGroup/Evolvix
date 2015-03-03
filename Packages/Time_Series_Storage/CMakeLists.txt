@@ -44,6 +44,7 @@ include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
 add_library(time_series_storage_lib ${header_files} ${source_files})
 target_link_libraries(time_series_storage_lib
     redis_lib
+	Win32_Interop
     BOOST_SYSTEM_LIB
     BOOST_LOG_LIB
     BOOST_FILESYSTEM_LIB #need to go after BOOST_LOG_LIB

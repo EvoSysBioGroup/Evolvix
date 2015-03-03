@@ -293,7 +293,6 @@
 # include <strings.h>
 #elif !GTEST_OS_WINDOWS_MOBILE
 # include <direct.h>
-# include <io.h>
 #endif
 
 #if GTEST_OS_LINUX_ANDROID
@@ -1710,11 +1709,6 @@ inline int StrCaseCmp(const char* s1, const char* s2) {
 }
 inline char* StrDup(const char* src) { return strdup(src); }
 # else  // !__BORLANDC__
-#  if GTEST_OS_WINDOWS_MOBILE
-inline int IsATTY(int /* fd */) { return 0; }
-#  else
-inline int IsATTY(int fd) { return _isatty(fd); }
-#  endif  // GTEST_OS_WINDOWS_MOBILE
 inline int StrCaseCmp(const char* s1, const char* s2) {
   return _stricmp(s1, s2);
 }
@@ -1778,15 +1772,20 @@ inline FILE *FReopen(const char* path, const char* mode, FILE* stream) {
 }
 inline FILE* FDOpen(int fd, const char* mode) { return fdopen(fd, mode); }
 #endif
-inline int FClose(FILE* fp) { return fclose(fp); }
+inline int FClose(FILE* fp) {return fclose(fp); }
 #if !GTEST_OS_WINDOWS_MOBILE
 inline int Read(int fd, void* buf, unsigned int count) {
-  return static_cast<int>(read(fd, buf, count));
+  FILE *file = FDOpen(fd, "r");
+  return static_cast<int>(fread(buf, sizeof(void*), count, file));
 }
 inline int Write(int fd, const void* buf, unsigned int count) {
-  return static_cast<int>(write(fd, buf, count));
+  FILE *file = FDOpen(fd, "w");
+  return static_cast<int>(fwrite(buf, sizeof(void*), count, file));
 }
-inline int Close(int fd) { return close(fd); }
+inline int Close(int fd) {
+	FILE *file = FDOpen(fd, "r");
+	return fclose(file);
+}
 inline const char* StrError(int errnum) { return strerror(errnum); }
 #endif
 inline const char* GetEnv(const char* name) {

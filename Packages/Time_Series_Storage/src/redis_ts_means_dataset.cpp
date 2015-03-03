@@ -97,7 +97,7 @@ const evolvix::Data_Proxy<double>*
 Redis_Means::Get_Amounts_For_TS(const std::string& Quest_ID,
 								const std::string& Part_Name,
                                 const size_t TS_ID) {
-   //no-op for now 
+	return new Redis_Data_Proxy<double>(nullptr);
 }
 
 void Redis_Means::Validate_Data_Before_New_TS() {
