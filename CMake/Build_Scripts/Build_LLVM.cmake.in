@@ -35,7 +35,7 @@
 
 include("@EVOLVIX_CMAKE_UTILITY_PATH@/Evolvix_Utilities.cmake")
 
-set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/llvm/linker.h")
+set(Successful_Install_Flag "@EVOLVIX_BUILD_DEPS_DIR@/include/llvm/Linker/linker.h")
 
 if("${CFG_INTDIR}" STREQUAL Debug OR "${CFG_INTDIR}" STREQUAL Release)
     set(BUILD_TYPE "${CFG_INTDIR}")
@@ -80,7 +80,7 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
     set(llvm_make_cmd /m)    
 
 else()
-    set(llvm_make_cmd -j32)    
+    set(llvm_make_cmd -j @EVOLVIX_PARALLEL_JOBS@)    
 endif()
 
 # Make sure necessary directories exist
