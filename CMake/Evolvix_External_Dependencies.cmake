@@ -154,10 +154,10 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_zeromq()
     Set_Up_External_Project_IDAS()
-#    Set_Up_External_Project_HDF5()
-#    Set_Up_External_Project_szip()
-#    Set_Up_External_Project_zlib()
-#    Set_Up_External_Project_ncurses()
+    Set_Up_External_Project_HDF5()
+    Set_Up_External_Project_szip()
+    Set_Up_External_Project_zlib()
+    Set_Up_External_Project_ncurses()
 endfunction()
 
 
@@ -230,6 +230,10 @@ function(Set_Up_External_Project_LLVM)
 
         add_library( ${llvm_var} STATIC IMPORTED GLOBAL )
         add_dependencies(${llvm_var} llvm)
+
+        set_property(TARGET ${llvm_var}
+            APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+        )
 
         set_target_properties( ${llvm_var} PROPERTIES
             IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${llvm_lib_name}"
@@ -342,6 +346,9 @@ function(Set_Up_External_Project_boost)
             IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Boost_D_Lib_Name}"
             IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Boost_Lib_Name}"
         )
+        set_property(TARGET ${BOOST_VAR}
+            APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+        )
     endforeach()
 
     configure_file(
@@ -424,6 +431,10 @@ function(Set_Up_External_Project_protocol_buffers)
         IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOC_LIB_NAME}"
         IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOC_LIB_NAME}"
     )
+    set_property(TARGET PROTOC_LIB PROTOBUF_LIB PROTOBUF_LITE_LIB
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    )
+
 endfunction()
 
 
@@ -455,6 +466,10 @@ function(Set_Up_External_Project_muparser)
         IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${MUPARSER_D_LIB_NAME}"
         IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${MUPARSER_LIB_NAME}"
     )
+    set_property(TARGET MUPARSER_LIB
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    )
+
 endfunction()
 
 
@@ -482,6 +497,10 @@ function(Set_Up_External_Project_zeromq)
     add_custom_target(zeromq
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_zeromq_Out_Script}"
     )
+    set_property(TARGET zeromq
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    )
+
 endfunction()
 
 
@@ -552,6 +571,10 @@ function(Set_Up_External_Project_IDAS)
         IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${SUNDIALS_NVECSER_LIB_NAME}"
         IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${SUNDIALS_NVECSER_LIB_NAME}"
     )
+    set_property(TARGET SUNDIALS_IDAS_LIB SUNDIALS_NVECSER_LIB
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    )
+
 endfunction()
 
 
@@ -633,6 +656,18 @@ function(Set_Up_External_Project_HDF5)
         IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${HDF5_TOOLS_LIB_NAME}"
         IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${HDF5_TOOLS_LIB_NAME}"
     )
+    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/hdf5")
+        execute_process(
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/hdf5"
+        )
+    endif()
+
+    set_property(TARGET HDF5_LIB HDF5_CPP_LIB HDF5_HL_LIB HDF5_HL_CPP_LIB HDF5_TOOLS_LIB
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES
+        "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+        "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/hdf5"
+    )
+
 endfunction()
 
 
@@ -661,6 +696,10 @@ function(Set_Up_External_Project_szip)
         )
     endif()
     
+    set_property(TARGET szip
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    )
+
 endfunction()
 
 
@@ -686,6 +725,10 @@ function(Set_Up_External_Project_zlib)
             COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_ZLIB_DIR}/zlib.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib"
         )
     endif()
+
+    set_property(TARGET zlib
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    )
 
 endfunction()
 
@@ -715,6 +758,10 @@ function(Set_Up_External_Project_ncurses)
         IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${NCURSES_LIB_NAME}"
         IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${NCURSES_LIB_NAME}"
     )
+    set_property(TARGET ncurses
+        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    )
+
 endfunction()
 
 

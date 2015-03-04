@@ -60,6 +60,10 @@ target_link_libraries(Logger_Lib
     BOOST_LOG_SETUP_LIB
 )
 
+set_property(TARGET Logger_Lib
+    APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_SOURCE_DIR}"
+)
+
 if(UNIX AND NOT APPLE) #if Linux
     target_link_libraries(Logger_Lib ${CMAKE_THREAD_LIBS_INIT} rt)
 endif()
