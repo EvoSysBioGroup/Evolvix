@@ -37,19 +37,14 @@ set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-2.8.19)
 
 add_custom_target(redis
     WORKING_DIRECTORY "${REDIS_DIR}/msvs"
-    COMMAND msbuild RedisServer.sln /p:Configuration=Release
+    COMMAND msbuild RedisServer.sln /p:Configuration=$<CONFIG>\;Platform=x64
 )
 
 add_library(redis_lib STATIC IMPORTED GLOBAL)
 add_dependencies(redis_lib redis)
-set_target_properties(redis_lib
-    PROPERTIES IMPORTED_LOCATION "${REDIS_DIR}/msvs/x64/Release/hiredis.lib"
-)
-set_property(TARGET redis_lib APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES
-    "${REDIS_DIR}/deps"
-)
-
-add_library(Win32_Interop STATIC IMPORTED GLOBAL)
-set_target_properties(Win32_Interop
-    PROPERTIES IMPORTED_LOCATION "${REDIS_DIR}/msvs/x64/Release/Win32_Interop.lib"
+set_target_properties(redis_lib PROPERTIES
+	IMPORTED_LOCATION_DEBUG "${REDIS_DIR}/msvs/x64/Debug/hiredis.lib"
+	IMPORTED_LOCATION_RELEASE "${REDIS_DIR}/msvs/x64/Release/hiredis.lib"
+	INTERFACE_LINK_LIBRARIES "${REDIS_DIR}/msvs/x64/$<CONFIG>/Win32_Interop.lib"
+	INTERFACE_INCLUDE_DIRECTORIES "${REDIS_DIR}/deps"
 )

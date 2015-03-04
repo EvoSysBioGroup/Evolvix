@@ -3,3 +3,6 @@
 *.gcov
 redis.info
 lcov-html
+/Win32_Interop/Release
+/Win32_Interop/Debug
+/Win32_Interop/x64
