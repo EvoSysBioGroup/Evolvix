@@ -9,8 +9,9 @@ cd repo\Build
 
 ..\..\cmake\bin\cmake -G"Visual Studio 12 Win64" ..\CMake\
 
-..\..\cmake\bin\cmake -P ..\CMake\Utilities\Update_Sundials_Runtime.cmake
+..\..\cmake\bin\cmake -P ..\CMake\Utilities\Update_Runtime.cmake
 
+..\..\cmake\bin\cmake --build . --config Release
 ..\..\cmake\bin\cmake --build . --config Release
 
 if errorlevel 1 goto scriptfailed

@@ -58,7 +58,7 @@ def BaTLab(args):
             # If yes, ssh cmd to submit-1.batlab.org
             # TODO : Fix this hard coding crap.
             #ssh_remote_cmd = ["ssh", "batlab", "cd ~/repos/evolvix && python --version"]
-            ssh_remote_cmd = ["ssh", "batlab", "cd ~/repos/evolvix && python Run_In_BaTLab.py -f %s" % ref]
+            ssh_remote_cmd = ["ssh", "batlab", "cd ~/repos/evolvix && python Run_In_BaTLab.py %s" % ref]
             remote_output = ""
             try:
                 ssh = subprocess.Popen(ssh_remote_cmd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
