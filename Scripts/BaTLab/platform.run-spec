@@ -8,8 +8,8 @@ platforms =
 notify = 
 
 # Just copy everything. This isn't the most efficient, but it's not too bad either
-inputs = copy_all.scp
-
+inputs  = copy_all.scp
+#outputs = outputs.scp
 ########################
 # The linux/OS X tasks
 ########################
@@ -22,6 +22,9 @@ remote_declare = BaTLab/test_list.sh
 
 # Run the tests
 remote_task = BaTLab/test.sh
+
+# Package it all up
+remote_post = BaTLab/package.sh
 
 ########################
 # Windows specific tasks
@@ -39,4 +42,8 @@ x86_64_Windows7_remote_pre = BaTLab/test_list.bat
 # Run the tests
 x86_64_Windows7_remote_task = BaTLab/test.bat
 
+# Package it all up
+x86_64_Windows7_remote_post = BaTLab/package.bat
+
+#post_all = BaTLab/postall.sh
 

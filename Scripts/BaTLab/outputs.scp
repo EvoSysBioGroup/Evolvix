@@ -1,0 +1,5 @@
+platform = common
+method = scp
+source = Packages.tar.gz
+dest = ~/
+
