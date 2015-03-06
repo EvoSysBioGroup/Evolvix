@@ -42,9 +42,12 @@ add_custom_target(redis
 
 add_library(redis_lib STATIC IMPORTED GLOBAL)
 add_dependencies(redis_lib redis)
-set_target_properties(redis_lib
-    PROPERTIES IMPORTED_LOCATION "${REDIS_DIR}/deps/hiredis/libhiredis.a"
+set_target_properties(redis_lib PROPERTIES
+	IMPORTED_LOCATION "${REDIS_DIR}/deps/hiredis/libhiredis.a"
+	INTERFACE_INCLUDE_DIRECTORIES "${REDIS_DIR}/deps"
 )
-set_property(TARGET redis_lib APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES
-    "${REDIS_DIR}/deps"
+
+add_executable(redis_server IMPORTED GLOBAL)
+set_target_properties(redis_server PROPERTIES
+	IMPORTED_LOCATION "${REDIS_DIR}/src/redis-server"
 )

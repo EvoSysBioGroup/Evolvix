@@ -2,6 +2,9 @@
 
 #ifdef _WIN32
 	#include <Windows.h>
+#else
+    #include <signal.h>
+    #include <fcntl.h>
 #endif
 
 class TestEnvironment : public ::testing::Environment {
@@ -13,15 +16,29 @@ public:
 
 	virtual void SetUp() {
 		std::stringstream cmd;
-		cmd << "cmd.exe /c " << redisServerPath << " --port 6379 > redis_server.log";
 		#ifdef _WIN32
+            cmd << "cmd.exe /c " << redisServerPath << " --port 6379 > redis_server.log";
 			STARTUPINFO startupInfo = {sizeof(startupInfo)};
 			if (!CreateProcess(NULL, const_cast<char *>(cmd.str().c_str()), NULL,
 				NULL, false, 0, NULL, NULL, &startupInfo, &redisServerInfo))
 			{
 				FAIL() << "Could not spawn the redis-server process.";
 			};
-		#endif
+		#else
+            pid = vfork();
+            if(pid == 0) {
+                //redirect stdout and stderr to the log file
+                int fd = open("redis_server.log", O_WRONLY | O_CREAT, S_IRUSR);
+                dup2(fd, 1);
+                dup2(fd, 2);
+                close(fd);
+                if(execl(redisServerPath.c_str(), "redis-server", "--port 6379") == -1) {
+                    FAIL() << "Could not exec the redis-server.";
+                }
+            } else if(pid < 0) {
+              FAIL() << "Could not spawn the redis-server process.";
+            }
+        #endif
 	}
 
 	virtual void TearDown() {
@@ -31,7 +48,9 @@ public:
 			if (system(cmd.str().c_str())) {
 				FAIL() << "Could not kill the redis-server process.";
 			}
-		#endif
+		#else
+            kill(pid, SIGTERM);
+        #endif
 	}
 
 private:
@@ -40,10 +59,13 @@ private:
 	#ifdef _WIN32
 		PROCESS_INFORMATION redisServerInfo;
 	#endif
+    
+    pid_t pid;
 };
 
 int main(int argc, char** argv) {
 	::testing::InitGoogleTest(&argc, argv);
+    assert(argc == 2);
 	TestEnvironment* env = new TestEnvironment(argv[1]);
 	::testing::AddGlobalTestEnvironment(env);
 	return RUN_ALL_TESTS();
