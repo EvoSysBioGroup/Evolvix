@@ -1,0 +1,7 @@
+file(GLOB items "*")
+#foreach(item ${items})
+#if(IS_DIRECTORY "${item}")
+#endif()
+foreach(item "time_series_storage" "redis")
+        add_subdirectory("${item}")
+endforeach()

@@ -13,13 +13,10 @@ source tests/support/util.tcl
 
 set ::all_tests {
     unit/printver
-    unit/dump
     unit/auth
     unit/protocol
-    unit/keyspace
+    unit/basic
     unit/scan
-    unit/type/string
-    unit/type/incr
     unit/type/list
     unit/type/list-2
     unit/type/list-3
@@ -40,7 +37,6 @@ set ::all_tests {
     integration/aof
     integration/rdb
     integration/convert-zipmap-hash-on-load
-    integration/logging
     unit/pubsub
     unit/slowlog
     unit/scripting
@@ -48,6 +44,7 @@ set ::all_tests {
     unit/introspection
     unit/limits
     unit/obuf-limits
+    unit/dump
     unit/bitops
     unit/memefficiency
     unit/hyperloglog

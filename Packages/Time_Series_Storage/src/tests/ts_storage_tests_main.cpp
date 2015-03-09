@@ -15,8 +15,8 @@ public:
 	virtual ~TestEnvironment() {};
 
 	virtual void SetUp() {
-		std::stringstream cmd;
 		#ifdef _WIN32
+            std::stringstream cmd;
             cmd << "cmd.exe /c " << redisServerPath << " --port 6379 > redis_server.log";
 			STARTUPINFO startupInfo = {sizeof(startupInfo)};
 			if (!CreateProcess(NULL, const_cast<char *>(cmd.str().c_str()), NULL,
@@ -28,11 +28,15 @@ public:
             pid = vfork();
             if(pid == 0) {
                 //redirect stdout and stderr to the log file
-                int fd = open("redis_server.log", O_WRONLY | O_CREAT, S_IRUSR);
+                int fd = open("redis_server.log", O_RDWR | O_CREAT, 666);
                 dup2(fd, 1);
                 dup2(fd, 2);
                 close(fd);
-                if(execl(redisServerPath.c_str(), "redis-server", "--port 6379") == -1) {
+                int err = execl(redisServerPath.c_str(),
+                                "redis-server",
+                                "--unixsocket /tmp/redis.sock",
+                                nullptr);
+                if(err) {
                     FAIL() << "Could not exec the redis-server.";
                 }
             } else if(pid < 0) {
@@ -64,7 +68,7 @@ private:
 };
 
 int main(int argc, char** argv) {
-	::testing::InitGoogleTest(&argc, argv);
+    ::testing::InitGoogleTest(&argc, argv);
     assert(argc == 2);
 	TestEnvironment* env = new TestEnvironment(argv[1]);
 	::testing::AddGlobalTestEnvironment(env);
