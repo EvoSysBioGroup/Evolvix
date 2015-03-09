@@ -1,0 +1,160 @@
+/*
+ * NodeState.cpp
+ *
+ *  Created on: Mar 3, 2015
+ *      Author: dinesh
+ */
+
+#include "NodeState.hpp"
+
+NodeState::NodeState(std::uint8_t state, std::uint8_t newSize) :
+		currentState(state), size(newSize) {
+}
+
+NodeState::NodeState() :
+		currentState(state4), size(0) {
+}
+
+NodeState::~NodeState() {}
+
+std::uint8_t NodeState::GetNodeSize() const {
+	return size;
+}
+void NodeState::IncrementSize() {
+	size++;
+}
+void NodeState::DecrementSize() {
+	size--;
+}
+
+/* This Constructor is called when the ConstructInternalNode is
+ *  first initialized.
+ */
+NodeState4::NodeState4() :
+		NodeState(state4, 0), Key(NodeSize4, 0), Child(NodeSize4, nullptr){
+}
+
+/* This Constructor is called when Node4 is constructed by
+ * decrementing from Node16.
+ */
+NodeState4::NodeState4(const NodeState* oldState) :
+		NodeState(NodeSize4, oldState->GetNodeSize()), Key(
+				oldState->getKeys().begin(), oldState->getKeys().end()), Child(
+				oldState->getChild().begin(),
+				oldState->getChild().end()) {
+}
+
+const KeyArrayType& NodeState4::getKeys() const {
+	return Key;
+}
+
+const ChildArrayType& NodeState4::getChild() const {
+	return Child;
+}
+
+NodeState* NodeState4::getNextState(std::uint8_t nextSize) {
+	if (nextSize >= NodeSize4)
+			return new NodeState16(this);
+}
+
+NodeState16::NodeState16(const NodeState* oldState) :
+		NodeState(state16, oldState->GetNodeSize()), Key(NodeSize16, 0), Child(
+				NodeSize16, nullptr) {
+	KeyIterator keyIt = Key.begin();
+	ChildIterator childIt = Child.begin();
+	if (oldState->currentState == state4) {
+		Key = oldState->getKeys();
+		Child = oldState->getChild();
+	} else if (oldState->currentState == state48) {
+		// decrementing to NodeType16 from NodeType48
+		// Now copy from the NodeType48 Key Array here
+		ChildArrayType oldChild = oldState->getChild();
+		for (uint8_t key : oldState->getKeys()) {
+			if (key) {
+				Key.insert(keyIt++, key);
+				Child.insert(childIt++, oldChild[key - 1]);
+			}
+		}
+	}
+
+	for(auto keyChildpair : oldState) {
+		Key.push_back(keyChildpair.getKey());
+	}
+}
+
+const KeyArrayType& NodeState16::getKeys() const{
+	return Key;
+}
+
+const ChildArrayType& NodeState16::getChild() const {
+	return Child;
+}
+
+
+NodeState* NodeState16::getNextState(std::uint8_t nextSize) {
+	if (nextSize >= NodeSize16)
+			return new NodeState48(this);
+	else if (nextSize <= NodeSize4)
+		return new NodeState4(this);
+}
+
+NodeState48::NodeState48(const NodeState* oldState) :
+		NodeState(state48, oldState->GetNodeSize()), Key(NodeType48KeySize, 0), Child(
+				NodeSize48, nullptr) {
+	KeyIterator keyIt = Key.begin();
+	ChildIterator childIt = Child.begin();
+	int pos = 0;
+	// incrementing from NodeType 16 to NodeType48
+	if (oldState->currentState == state16) {
+		for (uint8_t key : oldState->getKeys()) {
+			Key[key] = pos++;
+		}
+		Child.insert(childIt++, oldState->getChild().begin(),
+				oldState->getChild().end());
+	} else if (oldState->currentState == state256) { // decrementing from NodeType256 to NodeType48
+		for (ConstructNode_ptr child : oldState->getChild()) {
+			if (child) {
+				Child[pos] = child;
+				Key[pos] = pos;
+				pos++;
+			}
+		}
+	}
+}
+
+const KeyArrayType& NodeState48::getKeys() const {
+	return Key;
+}
+
+const ChildArrayType& NodeState48::getChild() const {
+	return Child;
+}
+
+NodeState* NodeState48::getNextState(std::uint8_t nextSize) {
+	if (nextSize > NodeSize48)
+		return new NodeState256(this);
+	else if (nextSize <= NodeSize16)
+		return new NodeState16(this);
+}
+
+NodeState256::NodeState256(const NodeState* oldState) :
+		NodeState(state256, oldState->GetNodeSize()), key(0), Child(NodeSize256, nullptr) {
+	// incrementing from NodeType48 to NodeType256
+	ChildArrayType oldChild = oldState->getChild();
+	for (uint8_t key : oldState->getKeys())
+		if (key)
+			Child[key] = oldChild[key - 1];
+}
+
+const KeyArrayType& NodeState256::getKeys() const {
+	return key;
+}
+
+const ChildArrayType& NodeState256::getChild() const {
+	return Child;
+}
+
+NodeState* NodeState256::getNextState(std::uint8_t nextSize) {
+	if (nextSize <= NodeSize48)
+		return new NodeState48(this);
+}

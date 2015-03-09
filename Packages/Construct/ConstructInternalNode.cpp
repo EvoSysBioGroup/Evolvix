@@ -7,13 +7,7 @@
 
 #include "ConstructInternalNode.hpp"
 
-ConstructInternalNode::ConstructInternalNode() {
-	// TODO Auto-generated constructor stub
-	state = new NodeState();
+ConstructInternalNode::ConstructInternalNode() {}
 
-}
-
-ConstructInternalNode::~ConstructInternalNode() {
-	// TODO Auto-generated destructor stub
-}
+ConstructInternalNode::~ConstructInternalNode() {}
 

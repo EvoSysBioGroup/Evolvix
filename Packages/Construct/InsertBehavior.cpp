@@ -99,7 +99,7 @@ void InsertNode4::insert(ConstructNode_dptr nodeRef_ptr, uint8_t key,
 	return node_status;
 }
 
-void InsertNode16::insert(ConstructNode_dptr nodeRef_ptr, uint8_t key,
+void InsertNode16::insert(ConstructNode_dptr nodeRef_ptr, std::uint8_t key,
 		ConstructNode_ptr child) {
 
 }
