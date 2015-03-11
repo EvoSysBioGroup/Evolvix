@@ -104,13 +104,6 @@ set(EVOLVIX_BUILD_ZEROMQ_DIR            ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zeromq)
 set(Evolvix_Build_zeromq_In_Script      ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_zeromq.cmake.in)
 set(Evolvix_Build_zeromq_Out_Script     ${Evolvix_Build_Scripts_Path}/Build_zeromq.cmake)
 
-# Protocol Buffers
-set(EVOLVIX_SOURCE_PROTOBUF_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/protobuf-2.6.1)
-set(EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR    ${EVOLVIX_SOURCE_PROTOBUF_DIR}/vsprojects)
-set(EVOLVIX_BUILD_PROTOBUF_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/protobuf)
-set(Evolvix_Build_Protobuf_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_protobuf.cmake.in)
-set(Evolvix_Build_Protobuf_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_Protobuf.cmake)
-
 # sundials
 set(EVOLVIX_SOURCE_SUNDIALS_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/sundials)
 set(EVOLVIX_BUILD_SUNDIALS_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/sundials)
@@ -150,7 +143,6 @@ function(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_LLVM()
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
-    Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_zeromq()
     Set_Up_External_Project_IDAS()
@@ -366,67 +358,6 @@ function(Set_Up_External_Project_gmock)
 		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/gtest"
 	)
 endfunction()
-
-
-
-# Built using a script
-function(Set_Up_External_Project_protocol_buffers)
-    if(TARGET protobuf)
-        return()
-    endif()
-
-    if(${EVOLVIX_COMPILER} STREQUAL     "msvc")
-        set(Protobuf_Lib_Prefix         lib)
-        set(Protobuf_protoc_Binary_Extension ".exe")
-    else()
-        set(Protobuf_Lib_Prefix         ${CMAKE_STATIC_LIBRARY_PREFIX})
-        set(Protobuf_protoc_Binary_Extension)
-    endif()
-
-
-	set(PROTOC_BIN   ${EVOLVIX_BUILD_DEPS_DIR}/bin/protoc${Protobuf_protoc_Binary_Extension}   CACHE INTERNAL "")        
-
-	set(PROTOBUF_LITE_LIB_NAME  ${Protobuf_Lib_Prefix}protobuf-lite${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(PROTOBUF_LIB_NAME       ${Protobuf_Lib_Prefix}protobuf${CMAKE_STATIC_LIBRARY_SUFFIX})
-	set(PROTOC_LIB_NAME         ${Protobuf_Lib_Prefix}protoc${CMAKE_STATIC_LIBRARY_SUFFIX})        
-	
-    configure_file(
-        ${Evolvix_Build_Protobuf_In_Script}
-        ${Evolvix_Build_Protobuf_Out_Script}
-        @ONLY
-    )
-    
-    add_custom_target(protobuf
-        COMMAND ${CMAKE_COMMAND} -DBUILD_TYPE:STRING=${CMAKE_CFG_INTDIR} -DCFG_INTDIR:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_Protobuf_Out_Script}"
-    )
-    
-    add_library( PROTOBUF_LITE_LIB STATIC IMPORTED GLOBAL )
-    add_dependencies( PROTOBUF_LITE_LIB protobuf )
-    
-    set_target_properties( PROTOBUF_LITE_LIB PROPERTIES
-        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LITE_LIB_NAME}"
-        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LITE_LIB_NAME}"
-    )
-
-    add_library( PROTOBUF_LIB STATIC IMPORTED GLOBAL )
-    add_dependencies( PROTOBUF_LIB protobuf )
-    
-    set_target_properties( PROTOBUF_LIB PROPERTIES
-        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOBUF_LIB_NAME}"
-        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOBUF_LIB_NAME}"
-    )
-
-    add_library( PROTOC_LIB STATIC IMPORTED GLOBAL )
-    add_dependencies( PROTOC_LIB protobuf )
-    
-    set_target_properties( PROTOC_LIB PROPERTIES
-        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${PROTOC_LIB_NAME}"
-        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${PROTOC_LIB_NAME}"
-    )
-endfunction()
-
-
-
 
 # Built using a script
 function(Set_Up_External_Project_muparser)

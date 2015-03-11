@@ -64,7 +64,7 @@ private:
 		PROCESS_INFORMATION redisServerInfo;
 	#endif
     
-    pid_t pid;
+    int pid;
 };
 
 int main(int argc, char** argv) {

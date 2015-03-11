@@ -33,31 +33,16 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
-    include("${CMAKE_SOURCE_DIR}/../../../../CMake/Evolvix_Global_Config.cmake")
-    include(Evolvix_External_Dependencies)
-    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
-    
-    include_directories("${EVOLVIX_SOURCE_DIR}")
-    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-endif()
-
-# Set the project name
-PROJECT(Internal_Rep)
-
-add_subdirectory("${EVOLVIX_SOURCE_QUEST_LIB_DIR}" "${EVOLVIX_BUILD_QUEST_DIR}")
-
-file(GLOB Internal_Rep_CPP_Files            "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
-file(GLOB_RECURSE Internal_Rep_Header_Files "${EVOLVIX_HEADER_DIR}/Internal_Rep/*.hpp")
-list(APPEND Internal_Rep_Header_Files       "${EVOLVIX_HEADER_DIR}/Internal_Rep.hpp")
+file(GLOB internal_rep_cpp             "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Messages")
+file(GLOB_RECURSE internal_rep_headers "${EVOLVIX_HEADER_DIR}/Internal_Rep/*.hpp")
+list(APPEND internal_rep_headers       "${EVOLVIX_HEADER_DIR}/Internal_Rep.hpp")
 
 add_library(Internal_Rep_Lib STATIC 
-    ${Internal_Rep_Header_Files}
-    ${Internal_Rep_CPP_Files})
+    ${internal_rep_headers}
+    ${internal_rep_cpp}
+)
 
 add_dependencies(Internal_Rep_Lib boost)
 
-target_link_libraries(Internal_Rep_Lib
-    Evolvix_Quest_Lib
-)
-
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/Quest_Generated_Source")
+target_link_libraries(Internal_Rep_Lib Evolvix_Quest_Lib)
