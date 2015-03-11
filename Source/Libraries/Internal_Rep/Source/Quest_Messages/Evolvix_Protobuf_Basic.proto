@@ -1,0 +1,252 @@
+
+// TODO add proper file header for E files...
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//
+//  This file defines Protocol Buffer File Messages for the Evolvix Internal Representation
+//  
+//  Protobuf documentation has many details and an excellent intro with many relavent examples: 
+//  General Docs                :   https://developers.google.com/protocol-buffers/docs/proto
+//  Elementary types in Protobuf:   https://developers.google.com/protocol-buffers/docs/proto#scalar
+//  Short Protobuf style guide  :   https://developers.google.com/protocol-buffers/docs/style
+//  
+
+
+
+
+//////////////////////////  Namespaces and import of other Protobuf defs  //////////////// 
+
+//  The following line determines the namespace.  
+package Evolvix.Internal_Rep.Protobuf;
+
+//  No imports needed for the Basics file, which will be imported by all other files.
+
+
+
+//////////////////////////  Most elementary types that are not enumerations  ///////////// 
+
+
+message ParseLocation {  
+    optional int64      File_ID             = 1;    //  
+    optional int64      LineNumber          = 2;    //   
+    optional int64      StartPosition       = 3;    //   
+}
+ 
+ 
+// Item_ID is renamed to Item_ID_Core
+message Item_ID_Core {
+
+    optional uint64         Current_ID          = 1;    //  Always valid current ID in *this* file
+    optional uint64         Final_ID            = 2;    //  Valid in Quest_Full file, else 0.
+    optional string         Memo_ID             = 3;    //  Default "" if not yet known.  
+
+
+    // Current_ID use philosophy:
+    //
+    // This ID is always valid for access in the current protobuf file ("this file"). 
+    // Old-new transitions can occur as follows
+    //  -- Old ID is in Current_ID of OLD file. New ID is in Current_ID of NEW file.
+    //  -- Old ID is in Current_ID (valid), New ID is constructed into Final_ID; 
+    //     once complete Copy Final_ID to Current_ID and set Final_ID = 0;
+    //     delete all unnecessary Items. (All this is easier to do while constructing new File...)
+    
+    // Final_ID use philosophy:
+    //
+    // Set to zero if not yet known or to something closer to Final if that helps. 
+    // The ID is needed to access this (or the related ancestral) item in the Quest_Full protobuf file.
+    // It may not be valid in current file. 
+
+
+    // Memo_ID use philosophy:
+    //
+    // Set to "" if not yet known. The globally unique memorable ID string in the Quest_Full protobuf file 
+    // The Memo_ID is an internal Item name as derived from UserNameShort or similar, the Item's Namespace and automated modifications thereof. 
+    // This is preserved throughout Quest processing and ends up in the HDF5 results files for uniquely identifying reported data. 
+    // Each Memo_ID is unique within a Quest. To facilitate this, the Item category, namespace, auto-expansions etc 
+    // all modify the shortest available Item name according to preset rules.
+    // This facilitates one global namespace for input and output parameters of
+    // a single run result as reported in the SRR_Table in HDF5 files. The uniqueness of Memo_ID in a Quest allows 
+    // construction of such a table for easy access of results in the end (plot any vs any parameter). 
+    // It also makes it easy to report meaningful Item IDs at runtime if errors occur. 
+    // Linking Memo_ID back to where it comes from can be done by using the details stored in Quest_Full. 
+    // If requested such relevant info could be send along with a Workunit. 
+    // 
+    // Keep the Memo_ID as short as possible, but still use as much memorable symbols as possible, as these names will be
+    // everywhere but may also be read by humans. Use external info for explaining more. 
+    // Maintain a Quest wide index on Memo_IDs to find
+    // related info quickly.
+    
+}
+
+
+//////////////////////////  Enumerations of basic quantities  ////////////////////////////
+
+    enum ItemCategory_Enum {             // Hardcoded complete list of all built-in Categories
+            Category_DNE     =  0 ;       // This is the default condition
+            Category_Invalid =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Category_Unknown =  2 ;       // Some ambiguity is present about the type
+		    Model            =  3 ;
+    		Query            =  4 ;
+    		Task             =  5 ;
+    		Action           =  6 ;
+    		Part             =  7 ;
+    		Rate             =  8 ;
+    		TimeSeries       =  9 ;
+    		Simulation       = 10 ;
+            Variable         = 11 ;
+    }
+
+
+    enum SectionType_Enum {              // Hardcoded complete list of all built-in Categories
+            Section_DNE      =  0 ;       // This is the default condition
+            Section_Invalid  =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Section_Unknown  =  2 ;       // Some ambiguity is present about the type
+		    Is               =  3 ;
+    		Has              =  4 ;
+    		Does             =  5 ;
+    		Initialization   =  6 ;
+    		Time             =  7 ;
+    		Termination      =  8 ;
+    		Data             =  9 ;
+    		Knows            = 10 ;
+    		Hides            = 11 ;
+    		Space            = 12 ;
+    		Simplified       = 13 ;
+    		Tests            = 14 ;
+    }
+    
+    enum FieldCategory_Enum {            // Hardcoded complete list of all built-in Categories
+            Field_DNE        =  0 ;       // This is the default condition
+            Invalid          =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Unknown          =  2 ;       // Some ambiguity is present about the type
+            Identity         =  3 ;
+            Info             =  4 ;
+    
+            Bool             =  5 ;
+            Enum             =  6 ;
+            Int32            =  7 ;
+            Int64            =  8 ;
+            Float64          =  9 ;
+            String           = 10 ;
+            Identifier       = 11 ;
+    
+            Algorithm        = 12  ;
+            Function         = 13  ;
+            Expression       = 14  ;
+            Equation         = 15  ;
+            Connector        = 16  ;
+        
+            FileReference               = 17  ;
+            ItemCopyDefinedHere         = 18  ;
+            ItemCopyDefinedElsewhere    = 19  ;
+            ItemReference               = 20  ;
+    
+            PartTransformation          = 21  ;		// Basic building block of Actions…
+            Population                  = 22  ;		// Only in Part_Is_…
+    }
+
+
+    enum Error_ComputationMethod_Enum {
+        // These are all methods for computing error tolerances that are offered in Evolvix
+        // 
+        // Possible Values: Do not overwrite old values! Only assign new ones!
+        // The first and last entry enable automated loops to easily find
+        // various types of e.g. missing etc values.
+
+            Error_Method_DNE            =  0 ;      // This is the default condition
+            Error_Invalid               =  1 ;      // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Error_Unknown               =  2 ;      // Some ambiguity is present about the type
+		    ErrorRelative               =  3 ;
+    		ErrorAbsolute               =  4 ;
+    		ErrorOfMagnitude            =  5 ;
+    		ErrorMixedRelativeAbsolute  =  6 ;      // see methods in Sundials library
+
+    } // end Error_ComputationMethod_Enum
+
+
+    // TODO need to clean up the following (see design posters...)
+    enum CopyMode_Enum {                        // Hardcoded complete list of all built-in types of Object-oriented inheritance
+    	CopyModeUnknown       = 0  ;     // Loop start + invalid selection  (usually default)
+		    Default           = 1	;	
+		        
+		    // TODO add other modes....
+    }
+    
+ 
+
+
+
+//////////////////////////  Basic data types that hold Parse Results  ////////////////////////////
+
+
+message String_Source {
+
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+    
+    // optional double         Value_Preview       = 4; //  No preview needed; Current is preview; convert as needed.
+}
+
+message Identifier_Source {
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+    
+    // optional double         Value_Preview       = 4; //  No preview needed; Current is preview; convert as needed.
+}
+
+ 
+message Number_Source {
+    optional ParseLocation  Value_ParseStart                    = 1 ;    //   
+    optional string         Value_Parsed                        = 2 ;    //  
+    repeated string         Value_Transformation_Event_Info     = 3 ;    //  
+    optional string         Value_Current                       = 4 ;    //  
+    
+    // optional double         Value_Preview       = 4; //  No preview needed; Current is preview; convert as needed.
+}
+
+
+
+message ErrorTolerance_Source {
+
+    optional String_Source                      CopyMode_Source                 = 1 ; 
+    optional CopyMode_Enum                      CopyMode                        = 2 ; 
+    
+    optional String_Source                      Error_ComputationMethod_Source  = 3 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ; 
+    
+    optional String_Source                      Error_Tolerance_Source          = 5 ; 
+    optional double                             Error_Tolerance                 = 6 ; 
+    optional String_Source                      Error_Tolerance_2_Source        = 7 ; 
+    optional double                             Error_Tolerance_2               = 8 ; 
+
+}
+
+message ErrorTolerance {
+    optional CopyMode_Enum                      CopyMode                        = 2 ; 
+    optional Error_ComputationMethod_Enum       Error_ComputationMethod_ID      = 4 ;
+    optional double                             Error_Tolerance                 = 6 ;
+    optional double                             Error_Tolerance_2               = 8 ; 
+
+}
+
+
+////////////////////////////////////////////////////////////////////////
+// Future TODO:
+
+ 
+message Expression_Source {
+    optional string         Value_Parsed        = 1;    //  
+    optional string         Value               = 2;    //   
+    optional ParseLocation  Value_ParseStart    = 3;    //   
+    optional double         Value_Preview       = 4;    //   
+}
+
+
+
+

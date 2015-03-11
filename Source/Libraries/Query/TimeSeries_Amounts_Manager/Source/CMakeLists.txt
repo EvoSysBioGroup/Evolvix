@@ -55,7 +55,8 @@ add_library(TSM_Lib STATIC
     ${TSM_Headers} 
 	${TSM_CPP_FIles}
 )
-	
+
+target_link_libraries(TSM_Lib protobuf_lib)
 	
 add_dependencies(TSM_Lib Internal_Rep_Lib)
 	
