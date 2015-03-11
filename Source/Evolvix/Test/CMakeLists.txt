@@ -71,7 +71,6 @@ add_executable(Evolvix_Tests
 add_dependencies(Evolvix_Tests
 	gmock
 	gtest
-	boost
 	Evolvix
 )
 

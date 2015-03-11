@@ -1,0 +1,130 @@
+#!/bin/sh
+#  @file  evolvix_hook.template
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 12/23/14  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#///////////////////////////////////////////////////////////////////////////////
+#
+    
+#################################################################################
+
+function main
+{
+    # Get the name of the hook that was called. 
+    hook=$(basename "$BASH_SOURCE")   
+    stdin=
+    getStdin
+
+    call_evolvix_hook_hub
+    
+    exit $?
+
+}
+
+function call_user_script
+{
+    user_script=user_defined/$hook
+    
+    if ( ! [ -f "$user_script" ]); then
+        return 0
+    fi
+    
+    top_line=$(head -n 1 "$user_script")
+    if [ -n  "$(echo $top_line | egrep -wi 'bin/sh|bash')" ]; then
+        is_shell=1
+        executable=sh
+    elif [ -n  "$(echo $top_line | egrep -wi 'python')" ]; then
+        is_python=1
+        executable=python
+    elif [ -n  "$(echo $top_line | egrep -wi 'perl')" ]; then
+        is_perl=1
+        executable=perl
+    else
+        echo && echo && echo 
+        echo \*\* Evolvix hook hub Warning \*\* unknown script type.
+        echo The script at $user_script is not a know script type. It may or may not work.
+        echo Try using a shebang \(\#\!\/\)\, or adding a new elif statement in the Evolvix hook template \(and send us a patch\!\) to correctly detect the script type
+        echo && echo && echo 
+    fi
+    
+    output=$(printf "$stdin" | $executable $user_script $cmd_line_args)
+    ret_code=$?
+    printf "%s\n" "$output"
+    return $ret_code
+}
+
+function call_evolvix_hook_hub
+{
+
+    # Find the script location
+    if [ -f "$EVOLVIX_SCRIPT_DIR/Python/Evolvix/git/GitHookHub.py" ]; then
+        hookHubPath="$EVOLVIX_SCRIPT_DIR/Python/Evolvix/git/GitHookHub.py"
+    elif [ -f "../Evolvix/Python/Evolvix/git/GitHookHub.py" ]; then
+        hookHubPath="../Evolvix/Python/Evolvix/git/GitHookHub.py"
+    elif [ -f "./GitHookHub.py" ]; then
+        hookHubPath="./GitHookHub.py"
+    else
+        echo && echo && echo 
+        echo \*\* Error \*\* Unable to find the Evolvix git hook hub script. This is a fatal error.
+        echo Either this script should be disabled \(renamed or removed\)\, or the Evolvix hook hub scripts needs to be installed.
+        echo && echo && echo
+        return 1
+    fi
+
+    # Strip out the newlines so we can pass this to the script on the command line
+    stdin_one_line=$(printf "$stdin" | tr '\r\n' ' ')
+    output="";output=$(~/bin/python3 $hookHubPath $hook $cmd_line_args $stdin_one_line)
+    ret_code=$?
+    if [ ! -z "$output" ]; then
+        printf "%s\n" "$output"
+    fi
+    return $ret_code
+}
+
+function getStdin
+{
+    stdin=
+    while true; do
+        read line
+        done_reading=$?
+        stdin=$stdin\\n$line
+        [ "$done_reading" != "0" ] && break
+    done
+    stdin=$stdin\\n$line
+    stdin=${stdin##'\n'}
+    stdin=${stdin%%'\n'}    
+}
+
+cmd_line_args=$@
+
+main
+
+# #################################################################################

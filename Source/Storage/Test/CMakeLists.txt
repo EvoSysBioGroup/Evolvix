@@ -71,7 +71,6 @@ add_library(Storage_Tests
 add_dependencies(Evolvix_Tests
 	gmock
 	gtest
-	boost
 	Storage_Lib
 )
 

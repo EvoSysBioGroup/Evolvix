@@ -51,8 +51,6 @@ add_library(Logger_Lib
                 "${EVOLVIX_HEADER_DIR}/Record.hpp"
 )
 
-add_dependencies(Logger_Lib boost)
-
 target_link_libraries(Logger_Lib
     BOOST_SYSTEM_LIB
     BOOST_LOG_LIB

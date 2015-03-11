@@ -1,0 +1,42 @@
+
+project = Evolvix
+
+run_type = build
+
+# Following two fields are populated by the Run in batlab script, don't remove them
+platforms =
+notify = 
+
+# Just copy everything. This isn't the most efficient, but it's not too bad either
+inputs = copy_all.scp
+
+########################
+# The linux/OS X tasks
+########################
+
+# There is no prep to do, just build straight-away
+remote_pre_declare = BaTLab/build.sh
+
+# Generate the test list so we can run them seperately
+remote_declare = BaTLab/test_list.sh
+
+# Run the tests
+remote_task = BaTLab/test.sh
+
+########################
+# Windows specific tasks
+########################
+
+# Set git config, unzip cmake, and bootstrap boost, since it will fail otherwise
+x86_64_Windows7_remote_pre_declare = BaTLab/prep.bat
+
+# Build the project
+x86_64_Windows7_remote_declare = BaTLab/build.bat
+
+# Generte the test list
+x86_64_Windows7_remote_pre = BaTLab/test_list.bat
+
+# Run the tests
+x86_64_Windows7_remote_task = BaTLab/test.bat
+
+

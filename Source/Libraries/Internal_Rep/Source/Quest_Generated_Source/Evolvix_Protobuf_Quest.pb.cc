@@ -109,6 +109,7 @@ const int Quest::kExpressionListMemoryFieldNumber;
 Quest::Quest()
   : ::google::protobuf::Message() {
   SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Quest)
 }
 
 void Quest::InitAsDefaultInstance() {
@@ -118,6 +119,7 @@ Quest::Quest(const Quest& from)
   : ::google::protobuf::Message() {
   SharedCtor();
   MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Quest)
 }
 
 void Quest::SharedCtor() {
@@ -126,6 +128,7 @@ void Quest::SharedCtor() {
 }
 
 Quest::~Quest() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Quest)
   SharedDtor();
 }
 
@@ -163,30 +166,34 @@ void Quest::Clear() {
 
 bool Quest::MergePartialFromCodedStream(
     ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) return false
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
-  while ((tag = input->ReadTag()) != 0) {
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Quest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // repeated .Evolvix.Internal_Rep.Protobuf.ExpressionListMemory_Message ExpressionListMemory = 100;
       case 100: {
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED) {
+        if (tag == 802) {
          parse_ExpressionListMemory:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_expressionlistmemory()));
         } else {
-          goto handle_uninterpreted;
+          goto handle_unusual;
         }
         if (input->ExpectTag(802)) goto parse_ExpressionListMemory;
-        if (input->ExpectAtEnd()) return true;
+        if (input->ExpectAtEnd()) goto success;
         break;
       }
 
       default: {
-      handle_uninterpreted:
-        if (::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          return true;
+          goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
               input, tag, mutable_unknown_fields()));
@@ -194,12 +201,18 @@ bool Quest::MergePartialFromCodedStream(
       }
     }
   }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Quest)
   return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Quest)
+  return false;
 #undef DO_
 }
 
 void Quest::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Quest)
   // repeated .Evolvix.Internal_Rep.Protobuf.ExpressionListMemory_Message ExpressionListMemory = 100;
   for (int i = 0; i < this->expressionlistmemory_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
@@ -210,10 +223,12 @@ void Quest::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Quest)
 }
 
 ::google::protobuf::uint8* Quest::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Quest)
   // repeated .Evolvix.Internal_Rep.Protobuf.ExpressionListMemory_Message ExpressionListMemory = 100;
   for (int i = 0; i < this->expressionlistmemory_size(); i++) {
     target = ::google::protobuf::internal::WireFormatLite::
@@ -225,6 +240,7 @@ void Quest::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Quest)
   return target;
 }
 

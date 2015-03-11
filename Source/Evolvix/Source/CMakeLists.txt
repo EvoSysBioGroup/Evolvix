@@ -146,7 +146,7 @@ add_executable(Evolvix
     ${Evolvix_Evolvix_Build_Scripts}
 )
 
-add_dependencies(Evolvix Coordinator boost)
+add_dependencies(Evolvix Coordinator)
 
 # Link the Evolvix binary to its various libraries (that link to other libraries...). 
 target_link_libraries (Evolvix

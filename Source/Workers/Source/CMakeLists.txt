@@ -57,11 +57,6 @@ add_library(Worker_Lib STATIC
 	"${CMAKE_CURRENT_SOURCE_DIR}/Model_Change.cpp"
 )
 	
-add_dependencies(Worker_Lib
-	boost
-	Internal_Rep_Lib
-)
-
 target_link_libraries(Worker_Lib
     Internal_Rep_Lib
     Logger_Lib

@@ -57,30 +57,6 @@ set(Common_Worker_Test_Libs
     ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
-
-#######################
-##
-#  Worker_Mock
-##
-add_executable(Worker_Mock
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
-)
-
-add_dependencies(Worker_Mock
-    Worker_Lib
-    muparser
-)
-
-target_link_libraries(Worker_Mock
-    Worker_Lib
-    debug     "${MUPARSER_D_LIB}"
-    optimized "${MUPARSER_LIB}"
-)
-
-set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
-
-
 #######################
 ##
 #  Worker
@@ -96,7 +72,6 @@ add_dependencies(Worker_Tests
 	Worker_Mock
 	gmock
 	gtest
-	boost
 )
 
 target_link_libraries(Worker_Tests
@@ -122,6 +97,23 @@ add_custom_command(
 
 #######################
 ##
+#  Worker_Mock
+##
+add_executable(Worker_Mock
+    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
+    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
+)
+
+target_link_libraries(Worker_Mock
+    Worker_Lib
+    MUPARSER_LIB
+)
+
+set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
+
+
+#######################
+##
 #  SSA_SDM
 ##
 
@@ -137,7 +129,6 @@ add_dependencies(Worker_SSA_SDM_Tests
 	SSA_SDM_Lib
 	gmock
 	gtest
-	boost
 )
 
 include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
@@ -200,10 +191,8 @@ add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
 #add_dependencies(Worker_CFD_Tests
 #	Worker_Lib
 #	Worker_CFD
-#	CFD_Lib
 #	gmock
 #	gtest
-#	boost
 #)
 
 #target_link_libraries(Worker_CFD_Tests
@@ -256,6 +245,4 @@ add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
 #            "${CMAKE_CURRENT_SOURCE_DIR}/Data.txt"
 #            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Data.txt"
 #)
-
-
 

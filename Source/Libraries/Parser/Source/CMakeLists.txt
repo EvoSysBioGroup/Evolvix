@@ -91,5 +91,5 @@ target_link_libraries(Evolvix_Parser_Lib
     BOOST_FILESYSTEM_LIB
 )
 
-add_dependencies(Evolvix_Parser_Lib ANTLR boost)
+add_dependencies(Evolvix_Parser_Lib ANTLR)
 

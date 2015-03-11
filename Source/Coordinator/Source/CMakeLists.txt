@@ -69,7 +69,7 @@ add_library(Coordinator STATIC
     ${Evolvix_Coordinator_Headers}
 )
 
-add_dependencies(Coordinator boost Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib)
+add_dependencies(Coordinator Evolvix_Parser_Lib Internal_Rep_Lib Lex_Cast_Lib)
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (Coordinator

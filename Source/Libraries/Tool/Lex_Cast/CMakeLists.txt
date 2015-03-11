@@ -52,5 +52,3 @@ add_library(Lex_Cast_Lib STATIC
 	${Lex_Cast_CPP_File})
 
 add_dependencies(Lex_Cast_Lib boost)
-
-
