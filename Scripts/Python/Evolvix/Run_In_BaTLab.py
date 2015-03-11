@@ -372,8 +372,7 @@ def setGlobalPaths():
 def parseArgs():
 
     global args
-    buildPlatformsAndAll = buildPlatforms
-    buildPlatformsAndAll.append('All')
+    buildPlatformsAndAll = buildPlatforms[:].append('All')
     
     parser = argparse.ArgumentParser(description='Sets up for building and testing in the BaTLab.')
     parser.add_argument('-v', '--verbose', help='Give extra information during the script execution.', action='store_true')

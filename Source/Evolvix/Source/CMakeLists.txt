@@ -159,21 +159,24 @@ target_link_libraries (Evolvix
 
 INSTALL(
     TARGETS Evolvix
-    RUNTIME DESTINATION Evolvix
+    RUNTIME DESTINATION .
+    COMPONENT Evolvix
 )
 
 INSTALL(
     FILES   ${Evolvix_Source_Demo_Quest}
             ${Evolvix_Coordinator_Plotting_R_Script_Config}
-    DESTINATION Evolvix
+    DESTINATION .
+    COMPONENT Evolvix
 )
 
 INSTALL(
-    FILES   ${Evolvix_Coordinator_Run_and_Plot}.sh
-            ${Evolvix_Coordinator_Run_and_Plot}.bat
-            ${Evolvix_Coordinator_Plotting_R_Script}
+    PROGRAMS ${Evolvix_Coordinator_Run_and_Plot}.sh
+             ${Evolvix_Coordinator_Run_and_Plot}.bat
+             ${Evolvix_Coordinator_Plotting_R_Script}
     DESTINATION
-            Evolvix/Scripts
+            Scripts
+    COMPONENT Evolvix
 )
 
 

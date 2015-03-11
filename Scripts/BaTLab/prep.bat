@@ -4,8 +4,8 @@
 if errorlevel 1 goto gitfailed
 
 pushd BaTLab
-7za.exe x cmake-3.1.3-win32-x86.zip
-move cmake-3.1.3-win32-x86 ..\cmake
+7za.exe x cmake-*.zip
+move cmake-*-x86 ..\cmake
 
 popd
 
