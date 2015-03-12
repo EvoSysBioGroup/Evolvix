@@ -104,7 +104,7 @@ add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR}"   	"${EVOLVIX_BUILD_EVOL
 #  Add additional targets
 ##
 
-# Add top level custom targets here
+add_subdirectory("${DOCUMENTATION_SOURCE_DIR}" "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
 
 
 #######################

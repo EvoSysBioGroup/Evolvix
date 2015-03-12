@@ -144,6 +144,11 @@ set(EVOLVIX_SOURCE_ZLIB_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/zlib/zlib
 set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
+# virtualenv
+set(EVOLVIX_SOURCE_VIRTUALENV_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/virtualenv)
+set(EVOLVIX_BUILD_VIRTUALENV_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/virtualenv)
+
+
 
 function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_ANTLR()
@@ -158,6 +163,7 @@ function(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_szip()
 #    Set_Up_External_Project_zlib()
 #    Set_Up_External_Project_ncurses()
+    Set_Up_External_Project_virtualenv()
 endfunction()
 
 
@@ -179,6 +185,18 @@ function(Set_Up_External_Project_ANTLR)
     )
 
 endfunction()
+
+
+# gives us a virtual environment for installing and using python dependencies
+function(Set_Up_External_Project_virtualenv)
+
+    if(TARGET virtualenv)    
+		return()	
+    endif()
+    add_subdirectory("${EVOLVIX_SOURCE_VIRTUALENV_DIR}" "${EVOLVIX_BUILD_VIRTUALENV_DIR}")
+
+endfunction()
+
 
 
 
