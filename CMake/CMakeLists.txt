@@ -109,7 +109,7 @@ add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR}"   	"${EVOLVIX_BUILD_EVOL
 #  Add additional targets
 ##
 
-# Add top level custom targets here
+add_subdirectory("${DOCUMENTATION_SOURCE_DIR}" "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
 
 
 #######################
@@ -124,18 +124,18 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
 
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test"       "${EVOLVIX_BUILD_LIB_DIR}/Parser" )
     #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep/Test" "${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep/Test" )
-    
+
     #add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test" "${EVOLVIX_BUILD_LIB_DIR}/Query/TimeSeries_Amounts_Manager/Test")
-    
-    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test" 
+
+    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/DAE_IDAS_Dense/Test")
-    
+
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
 
 #    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
 #        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
-        
+
     add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Test"
         "${EVOLVIX_BUILD_LIB_DIR}/Tool/Test")
 
@@ -144,9 +144,9 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
 
     add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
         "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
-        
+
     add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_TEST_DIR}"
-        "${EVOLVIX_TEST_COORDINATOR_DIR}")   
+        "${EVOLVIX_TEST_COORDINATOR_DIR}")
 endif()
 
 include("${CMAKE_MODULE_PATH}/Evolvix_CPack_Config.cmake")
