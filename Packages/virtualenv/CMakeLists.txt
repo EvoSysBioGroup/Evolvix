@@ -18,17 +18,22 @@ set_target_properties(pip PROPERTIES
   IMPORTED_LOCATION "${VIRTUALENV_BIN_DIR}/pip"
 )
 
-function(pip_install MODULE_NAME MODULE_BIN)
-  set(MODULE_PATH "${VIRTUALENV_BIN_DIR}/${MODULE_BIN}")
-  add_executable(${MODULE_BIN} IMPORTED GLOBAL)
-  set_target_properties(${MODULE_BIN} PROPERTIES
-    IMPORTED_LOCATION "${MODULE_PATH}"
-  )
-  add_custom_target(${MODULE_NAME}
+function(pip_install TARGET_NAME MODULE_NAME)
+  foreach(BIN ${ARGN})
+    if(TARGET ${BIN})
+      return()
+    endif()
+    add_executable(${BIN} IMPORTED GLOBAL)
+    set_target_properties(${BIN} PROPERTIES
+      IMPORTED_LOCATION "${VIRTUALENV_BIN_DIR}/${BIN}"
+    )
+  endforeach()
+  if(TARGET ${TARGET_NAME})
+    return()
+  endif()
+  add_custom_target(${TARGET_NAME}
     DEPENDS virtualenv
     COMMAND pip install -q ${MODULE_NAME}
   )
 endfunction()
-
-
 
