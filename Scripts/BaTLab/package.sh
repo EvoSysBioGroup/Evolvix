@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 [ ! -d repo/Build/ ] && echo No build dir found. && exit 1
 
