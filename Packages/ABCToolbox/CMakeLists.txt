@@ -58,6 +58,13 @@ endif()
 
 if(EXISTS "${ABCT_2_0_0_Source_Path}/CMakeLists.txt")
     message(STATUS "ABCToolbox version 2.0.0 source already detected.")
+    message(STATUS "Attempting to update the ABCToolbox version 2.0.0 source")
+    execute_process(
+        COMMAND "${GIT_EXECUTABLE}" fetch
+        COMMAND "${GIT_EXECUTABLE}" pull
+        WORKING_DIRECTORY "${ABCT_2_0_0_Source_Path}"
+        RESULT_VARIABLE ABCT_git_result
+    )
 else()
     message(STATUS "Attempting to clone ABCToolbox version 2.0.0.")
     set(ABCToolbox_git_clone_cmd clone ${ABCToolbox_git_repo} --branch master --single-branch "${ABCT_2_0_0_Source_Path}")

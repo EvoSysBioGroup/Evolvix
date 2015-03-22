@@ -39,21 +39,29 @@ cmake_minimum_required(VERSION 3.0)
 find_package(Git REQUIRED)
 # END TEMP
 
-set(E_ABCT_Wrapper_git_repo gitolite@144.92.142.11:RMODEL_KESK_ParamEstim_ABC)
+set(E_ABCT_Wrapper_git_repo https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git)
 set(E_ABCT_Wrpper_EXCLUDE_FROM_ALL EXCLUDE_FROM_ALL)
 
 # Add version 0.1.0
-set(E_ABCT_Wrapper_0_1_0_Source_Path  ${CMAKE_CURRENT_LIST_DIR}/0.1.0)
+set(E_ABCT_Wrapper_0_1_0_Source_Path ${CMAKE_CURRENT_LIST_DIR}/0.1.0)
+set(E_ABCT_Wrapper_0_1_0_Build_Path  ${CMAKE_CURRENT_BINARY_DIR}/0.1.0)
 
 # Get the repo source
 # This should be turned into a general function
 message(STATUS "Attempting to provide the Evolvix wrapper for ABCToolbox version 0.1.0.")
 
-if(IS_DIRECTORY "${E_ABCT_Wrapper_0_1_0_Source_Path}/abc")
+if(EXISTS "${E_ABCT_Wrapper_0_1_0_Source_Path}/run.py")
     message(STATUS "Evolvix wrapper for ABCToolbox version 0.1.0 already detected.")
+    message(STATUS "Attempting to update the Evolvix wrapper for ABCToolbox version 0.1.0")
+    execute_process(
+        COMMAND "${GIT_EXECUTABLE}" fetch
+        COMMAND "${GIT_EXECUTABLE}" pull
+        WORKING_DIRECTORY "${E_ABCT_Wrapper_0_1_0_Source_Path}"
+        RESULT_VARIABLE ABCT_git_result
+    )
 else()
     message(STATUS "Attempting to clone Evolvix wrapper for ABCToolbox version 0.1.0.")
-    set(E_ABCT_Wrapper_git_clone_cmd clone ${E_ABCT_Wrapper_git_repo} --branch master --single-branch "${E_ABCT_Wrapper_0_1_0_Source_Path}")
+    set(E_ABCT_Wrapper_git_clone_cmd clone ${E_ABCT_Wrapper_git_repo} --branch 0.1.0 --single-branch "${E_ABCT_Wrapper_0_1_0_Source_Path}")
     execute_process(
         COMMAND "${GIT_EXECUTABLE}" ${E_ABCT_Wrapper_git_clone_cmd}
         WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}"
@@ -66,16 +74,25 @@ endif()
 #add_subdirectory("${E_ABCT_Wrapper_0_1_0_Source_Path}")
 
 # Here is where we're going to hack something together
-if(IS_DIRECTORY "${E_ABCT_Wrapper_0_1_0_Source_Path}/abc")
+if(IS_DIRECTORY "${E_ABCT_Wrapper_0_1_0_Source_Path}")
     add_custom_target(Evolvix_ABCToolbox_Wrapper
-        COMMAND "${CMAKE_COMMAND}" -E remove_directory "${E_ABCT_Wrapper_0_1_0_Source_Path}/PDFs"
-        COMMAND "${CMAKE_COMMAND}" -E copy_directory "${E_ABCT_Wrapper_0_1_0_Source_Path}/abc" "${CMAKE_CURRENT_BINARY_DIR}/abc"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:ABCestimator> "${CMAKE_CURRENT_BINARY_DIR}/abc/run_abc/ABCestimator"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:ABCsampler> "${CMAKE_CURRENT_BINARY_DIR}/abc/run_abc/ABCsampler"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:Evolvix> "${CMAKE_CURRENT_BINARY_DIR}/abc/run_abc/Evolvix"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:Worker_SSA_SDM> "${CMAKE_CURRENT_BINARY_DIR}/abc/run_abc/Worker_SSA_SDM"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_FILE:Worker_DAE_IDAS_Dense> "${CMAKE_CURRENT_BINARY_DIR}/abc/run_abc/Worker_DAE_IDAS_Dense"
+    
+        # Make sure the dependencies build first
         DEPENDS ABCestimator ABCsampler Evolvix Worker_SSA_SDM Worker_DAE_IDAS_Dense
+
+        # Copy the main dir with the scripts and move the demo quests file up a level
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${E_ABCT_Wrapper_0_1_0_Source_Path}" "${E_ABCT_Wrapper_0_1_0_Build_Path}"
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${E_ABCT_Wrapper_0_1_0_Build_Path}/demo_quests" "${E_ABCT_Wrapper_0_1_0_Build_Path}/../quests"
+
+        # Copy the ABCToolbox binaries and plotting script over
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCestimator>" "${E_ABCT_Wrapper_0_1_0_Build_Path}/ABCestimator"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE_DIR:ABCestimator>/plotPosteriorsGLM.r" "${E_ABCT_Wrapper_0_1_0_Build_Path}/plotPosteriorsGLM.r"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCsampler>" "${E_ABCT_Wrapper_0_1_0_Build_Path}/ABCsampler"
+
+        # Lastly, copy over the Evolvix main and worker binaries
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Evolvix>" "${E_ABCT_Wrapper_0_1_0_Build_Path}/Evolvix"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_SSA_SDM>" "${E_ABCT_Wrapper_0_1_0_Build_Path}/Worker_SSA_SDM"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_DAE_IDAS_Dense>" "${E_ABCT_Wrapper_0_1_0_Build_Path}/Worker_DAE_IDAS_Dense"
     )
 else()
     message(WARNING "The Evolvix ABCToolbox wrapper repo does not appear to have been downloaded correctly.")
