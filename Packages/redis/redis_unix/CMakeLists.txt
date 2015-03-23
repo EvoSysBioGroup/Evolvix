@@ -38,7 +38,7 @@ set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-2.8.19)
 add_custom_target(redis
     WORKING_DIRECTORY "${REDIS_DIR}"
     #make distclean fixes a bug: https://groups.google.com/forum/#!topic/redis-db/-guYpX2OCSk
-    COMMAND make distclean && make
+    COMMAND make distclean && cd deps && make distclean && cd .. && make
 )
 
 add_library(redis_lib STATIC IMPORTED GLOBAL)
