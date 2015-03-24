@@ -105,7 +105,7 @@ add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR}"   	"${EVOLVIX_BUILD_EVOL
 ##
 
 add_subdirectory("${DOCUMENTATION_SOURCE_DIR}" "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
-
+add_subdirectory("${DESIGN_DOCS_SOURCE_DIR}" "${EVOLVIX_BUILD_DESIGN_DOCS_DIR}")
 
 #######################
 ##

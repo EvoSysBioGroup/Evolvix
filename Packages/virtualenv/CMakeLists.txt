@@ -20,6 +20,9 @@ set_target_properties(pip PROPERTIES
 
 function(pip_install TARGET_NAME MODULE_NAME)
   foreach(BIN ${ARGN})
+    if(TARGET ${BIN})
+      return()
+    endif()
     add_executable(${BIN} IMPORTED GLOBAL)
     set_target_properties(${BIN} PROPERTIES
       IMPORTED_LOCATION "${VIRTUALENV_BIN_DIR}/${BIN}"
