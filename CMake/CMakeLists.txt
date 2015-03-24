@@ -91,7 +91,6 @@ add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_INTR
 add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}"            "${EVOLVIX_BUILD_PARSER_DIR}/lib")
 add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGGER_DIR}/lib")
 
-
 #######################
 ##
 #  Add executables of the Evolvix project to the build system

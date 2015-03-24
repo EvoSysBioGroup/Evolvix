@@ -35,6 +35,11 @@
 
 cmake_minimum_required(VERSION 3.0)
 
+if(WIN32)
+    message(STATUS "The Evolvix ABCToolbox wrapper is not supported on Windows.")
+	return()
+endif()
+
 set(package_name Evolvix_ABCToolbox_Wrapper)
 set(${package_name}_git_repo https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git)
 

@@ -35,6 +35,11 @@
 
 cmake_minimum_required(VERSION 3.0)
 
+if(WIN32)
+    message(STATUS "ABCToolbox is not supported on Windows.")
+	return()
+endif()
+
 set(package_name ABCToolbox)
 set(${package_name}_git_repo https://github.com/sakeel/ABCtoolbox.git)
 
