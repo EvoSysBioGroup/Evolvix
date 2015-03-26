@@ -14,6 +14,8 @@
 /doc/jemalloc.html
 /doc/jemalloc.3
 
+/Makefile
+
 /lib/
 
 /include/jemalloc/internal/jemalloc_internal.h
