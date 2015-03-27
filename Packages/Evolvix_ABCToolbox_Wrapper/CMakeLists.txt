@@ -58,7 +58,7 @@ set(package_build_path  ${CMAKE_CURRENT_BINARY_DIR}/${package_version})
 # Here is where we're going to hack something together for now.
 # This should eventually be part of the cmake lists file in the repo itself
 if(IS_DIRECTORY "${package_source_path}")
-    add_custom_target(${package_name}
+    add_custom_target(${package_name} ALL
     
         # Make sure the dependencies build first
         DEPENDS ABCestimator ABCsampler Evolvix Worker_SSA_SDM Worker_DAE_IDAS_Dense
