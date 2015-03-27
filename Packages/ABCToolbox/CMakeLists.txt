@@ -7,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 7/22/13  Authors and contributors as listed in the corresponding
+#  Copyright (c) 3/26/15  Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -35,49 +35,36 @@
 
 cmake_minimum_required(VERSION 3.0)
 
-# TEMP
-find_package(Git REQUIRED)
-# END TEMP
+set(package_name ABCToolbox)
+set(${package_name}_git_repo https://github.com/sakeel/ABCtoolbox.git)
 
-set(ABCToolbox_git_repo https://github.com/sakeel/ABCtoolbox.git)
-set(ABCToolbox_Append_Version TRUE)
-set(ABCT_EXCLUDE_FROM_ALL EXCLUDE_FROM_ALL)
+# Tell the package targets to append the version to the target name to avoid target name collisions between different versions
+set(${package_name}_Append_Version TRUE)
 
-# Turn on the flag to let the next version know it's current
-set(ABCToolbox_Current TRUE)
+# Tell the targets to not build by default. They will only build if they are dependencies for other targets
+set(${package_name}_EXCLUDE_FROM_ALL EXCLUDE_FROM_ALL)
 
-# Add version 2.0.0
-set(ABCT_2_0_0_Source_Path  ${CMAKE_CURRENT_LIST_DIR}/2.0.0)
 
-# Get the repo source
-# This should be turned into a general function
-message(STATUS "Attempting to provide ABCToolbox version 2.0.0 source.")
-if(ABCToolbox_Current)
-    message(STATUS "ABCToolbox version 2.0.0 is the current version.")
-endif()
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   Add Version 2.0.0
+##
+#/////////////////////////////////////////////////////////////////////////////
 
-if(EXISTS "${ABCT_2_0_0_Source_Path}/CMakeLists.txt")
-    message(STATUS "ABCToolbox version 2.0.0 source already detected.")
-    message(STATUS "Attempting to update the ABCToolbox version 2.0.0 source")
-    execute_process(
-        COMMAND "${GIT_EXECUTABLE}" fetch
-        COMMAND "${GIT_EXECUTABLE}" pull
-        WORKING_DIRECTORY "${ABCT_2_0_0_Source_Path}"
-        RESULT_VARIABLE ABCT_git_result
-    )
-else()
-    message(STATUS "Attempting to clone ABCToolbox version 2.0.0.")
-    set(ABCToolbox_git_clone_cmd clone ${ABCToolbox_git_repo} --branch master --single-branch "${ABCT_2_0_0_Source_Path}")
-    execute_process(
-        COMMAND "${GIT_EXECUTABLE}" ${ABCToolbox_git_clone_cmd}
-        WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}"
-        RESULT_VARIABLE ABCT_git_result
-    )
-endif()
+set(package_version 2.0.0)
+set(package_branch dev-2.0.0)
 
-# The repo should have been pulled down, so add it to the project
-add_subdirectory("${ABCT_2_0_0_Source_Path}")
+# Let this version know it's current (i.e. make aliases)
+set(${package_name}_Current TRUE)
+
+Populate_Evolvix_Package_Source(${package_name} ${package_version} ${package_name}_Current GIT ${${package_name}_git_repo} ${package_branch})
+
+add_subdirectory("${${package_name}_Package_Path}")
 
 # Turn off the current version flag so any following version don't overwrite the targets
-set(ABCToolbox_Current)
+set(${package_name}_Current)
+
+#################################################################################
+
+
 
