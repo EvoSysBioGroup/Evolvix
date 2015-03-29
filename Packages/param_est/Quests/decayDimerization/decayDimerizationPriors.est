@@ -1,5 +1,0 @@
-[PARAMETERS]
-//#isInt? #name	#dist.#min	#max	
-0	decayRate	unif	0	0.5
-0	dimerizationForRate	unif	0	0.1
-0	dimerizationRevRate	unif	0	1
