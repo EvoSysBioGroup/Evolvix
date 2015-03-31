@@ -70,23 +70,20 @@ foreach(Grammar_File ${Evolvix_Language_Grammar_Files})
              ${temp_Lexer_cpp_dest} IS_NEWER_THAN ${Grammar_File} AND
              ${temp_Lexer_header_dest} IS_NEWER_THAN ${Grammar_File}))
              
-        set(oracle_java_return 1)
-        set(apple_java_return 1)
+        set(java_check_successful False)
     
         if(Java_JAVA_EXECUTABLE)
             execute_process(
-                COMMAND ${Java_JAVA_EXECUTABLE} --version
-                RESULT_VARIABLE oracle_java_return
-            )
-            execute_process(
                 COMMAND ${Java_JAVA_EXECUTABLE} -version
-                RESULT_VARIABLE apple_java_return
+                RESULT_VARIABLE java_result
+                ERROR_QUIET
             )
-        else()
-            message(FATAL_ERROR "Java not found. Unable to process grammar file. Exiting.")
+            if(NOT java_result)
+                set(java_check_successful True)
+            endif()
         endif()
         
-        if( NOT (${oracle_java_return} AND ${apple_java_return}))
+        if(java_check_successful)
 
             # Generate the files based on this grammar file
             execute_process(
@@ -107,7 +104,14 @@ foreach(Grammar_File ${Evolvix_Language_Grammar_Files})
                 COMMAND ${CMAKE_COMMAND} -E remove_directory ${Generate_Files_Dir}
             )
         else()
-            message(FATAL_ERROR "Java failed to execute. Unable to process grammar file. Exiting.")
+            message(WARNING "Java failed to execute. Unable to process grammar file.")
+            message(WARNING "The time stamps on the grammar related files indicate the parser should be regenerated.")
+            message(WARNING "This can sometimes be caused by git cloning the files at different times, in which case you can ignore this.")
+            message(WARNING "If you changed the grammar intentionally, then you will need to install java runtime environment to use those changes.")
+            message(WARNING "Try installing java from one of these sources. Either should work:")
+            message(WARNING "http://www.oracle.com/technetwork/java/javase/downloads/index.html")            
+            message(WARNING "http://openjdk.java.net/")
+            message(WARNING "Using the unmodified parser sources from the repository to build the project in the meantime.")            
         endif()
     endif()
 

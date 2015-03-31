@@ -8,17 +8,20 @@ platforms =
 notify = 
 
 # Just copy everything. This isn't the most efficient, but it's not too bad either
-inputs  = copy_all.scp
-#outputs = outputs.scp
+inputs = copy_all.scp
+
 ########################
 # The linux/OS X tasks
 ########################
 
-# There is no prep to do, just build straight-away
-remote_pre_declare = BaTLab/build.sh
+# Expand support packages and prep before build
+remote_pre_declare = BaTLab/prep.sh
 
-# Generate the test list so we can run them seperately
+# Generate the test list so we can run them separately
 remote_declare = BaTLab/test_list.sh
+
+# Now build the project
+remote_pre = BaTLab/build.sh
 
 # Run the tests
 remote_task = BaTLab/test.sh

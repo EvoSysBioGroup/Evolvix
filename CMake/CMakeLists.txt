@@ -33,6 +33,8 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+cmake_minimum_required(VERSION 3.0)
+
 if(WIN32)
     set(CMAKE_CONFIGURATION_TYPES "Release;Debug" CACHE STRING "Get rid of the other build types so we don't need to deal with them." FORCE)
 endif()
@@ -98,6 +100,16 @@ add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGG
 add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	    "${EVOLVIX_BUILD_WORKERS_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR}"   	"${EVOLVIX_BUILD_EVOLVIX_DIR}")
+
+
+#######################
+##
+#  Add Packages of the Evolvix project to the build system
+##
+
+add_subdirectory("${EVOLVIX_SOURCE_PACKAGES_DIR}" "${EVOLVIX_BUILD_PACKAGES_DIR}")
+
+
 
 #######################
 ##
