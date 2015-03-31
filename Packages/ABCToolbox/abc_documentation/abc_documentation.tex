@@ -1,0 +1,45 @@
+\documentclass[a4paper,twoside,12pt]{article}
+
+\usepackage{csquotes}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+
+\author{Kurt Ehlert}
+\title{ABC Documentation}
+\date{\today}
+
+\begin{document}
+\maketitle
+\section{Setup}
+Go into the Evolvix repository and build \textit{Evolvix\_ABCToolbox\_Wrapper}. Next, go to \textit{.../Evolvix/Packages/Evolvix\_ABCToolbox\_Wrapper/0.1.0/abc}.
+
+Make sure \textit{R} is installed. And finally, install the required \textit{rpy2} python module by running:
+\begin{displayquote}
+\texttt{curl -O https://bootstrap.pypa.io/get-pip.py \&\&\textbackslash\\
+sudo python get-pip.py \&\& sudo pip install rpy2}
+\end{displayquote}
+
+Now you are all set to run ABC. Try running the birth model to test your installation:
+
+\begin{displayquote}
+\texttt{./run.py birth -n 200 -c 2}
+\end{displayquote}
+
+The PDFs with the posterior should appear in \textit{.../abc/quests/birth/Working/estimate}.
+
+
+\section{Adding a new quest}
+The models (i.e. quests) are in the \textit{quests} directory. Whenever you add a new quest, make a new directory in there with the \textit{same name as the quest}. Every new quest directory requires the ``experimental'' data, a .est file with priors, and an Evolvix quest file. Documentation on the .est priors file is in the ABCToolbox documentation.
+
+\section{Getting parameter estimates}
+To get parameter estimates, first go to the \textit{run\_abc} directory. Make sure there is an Evolvix binary in that directory. \textit{run.py} is the entry point to parameter estimation. \textit{sim.py} is just used to run a single simulation. Many of the ABC settings are changed by editing either \textit{estimatorTemplate.input} or \textit{samplerTemplate.input}. For more information on the .input files, see the ABCToolbox documentation.\par
+
+Settings such as the number of jobs/cores, number of simulations, and which quest to use, are set via the command-line options of \textit{run.py}. To get help with the options, run \texttt{./run.py -{}-help}. Typically, the only options you need to set are \texttt{-n}, \texttt{-c}, and the quest. The quest argument is just a position argument. Here is an example command:
+\begin{center}
+\texttt{./run.py birth -n 10000 -c 10}
+\end{center}
+
+That command runs ABC on the birth model with 10 cores and 10,000 simulations. to use Condor, just add \texttt{--htcondor}.
+
+
+\end{document}
