@@ -48,7 +48,9 @@ public:
 				State_ptr(NodeState_ptr_par), Index(Index_par) {
 			if (State_ptr && Index > State_ptr->Size()) {
 				std::cout << "Invalid NodeIterator access: KeyIndex: "
-						<< Index.first << " ChildIndex: " << Index.second
+						<< Index.first << " ChildIndex: " << Index.second <<
+						"  keyLength: " << State_ptr->Size().first <<
+						"  childLength:  " << State_ptr->Size().second
 						<< std::endl;
 			}
 		}
@@ -91,12 +93,16 @@ public:
 			return true;
 		}
 		virtual NodeIterator& operator ++() {
-			std::cout << "keypos: " << Index.first << " childpos: " << Index.second << std::endl;
-			if (Index > State_ptr->Size()) {
-				std::cout << "Out of bounds iterator in ++ keyLength: " << State_ptr->Size().first
-						<< " childLength: " << State_ptr->Size().second << std::endl;
-			}
 			Index = State_ptr->IncrementIndex(Index);
+			if (Index > State_ptr->Size()) {
+				std::cout << "Out of bounds iterator in ++ keyLength: "
+						<< State_ptr->Size().first << " childLength: "
+						<< State_ptr->Size().second
+						<< " KeyIndex: " << Index.first
+						<< " ChildIndex: " << Index.second
+						<< std::endl;
+				return *this;
+			}
 			return *this;
 		}
 
@@ -106,7 +112,7 @@ public:
 			return Copy;
 		}
 		virtual NodeIterator& operator --() {
-			if (Index == std::make_pair((size_t) 0, (size_t) 0))
+			if (Index == State_ptr->Size(0))
 				std::cout << "Out of bounds iterator" << std::endl;
 			Index = State_ptr->DecrementIndex(Index);
 			return *this;
@@ -134,10 +140,10 @@ public:
 	};
 
 	virtual NodeIterator begin() const {
-		return NodeIterator((NodeState*)this, Size(0));
+		return NodeIterator((NodeState*) this, Size(0));
 	}
 	virtual NodeIterator end() const {
-		return NodeIterator((NodeState*)this, Size());
+		return NodeIterator((NodeState*) this, Size());
 	}
 protected:
 	virtual KeyArrayType& GetKeys() = 0;
@@ -190,16 +196,6 @@ public:
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, KeyLenType keyLen, ChildType child);
 	virtual void IncrementSize();
-
-	virtual NodeIterator begin() const {
-		std::cout << "In node48 begin \n";
-		return NodeIterator((NodeState*)this, Size(0));
-	}
-	virtual NodeIterator end() const {
-		std::cout << "end, keyLength: " << Size().first << " childLength: " << Size().second << std::endl;
-		return NodeIterator((NodeState*)this, Size());
-	}
-
 private:
 	KeyArrayType Keys;
 	ChildArrayType Children;
@@ -215,4 +211,25 @@ protected:
 	virtual KeyValueSize DecrementIndex(KeyValueSize oldIndex);
 };
 
+class NodeState256: public NodeState {
+public:
+	NodeState256(NodeState& oldState);
+	virtual ~NodeState256();
+	virtual KeyValueSize Size(std::uint8_t startPos) const;
+	virtual KeyValueSize Size() const;
+	virtual NodeState* Insert(KeyType key, KeyLenType keyLen, ChildType child);
+	virtual void IncrementSize();
+private:
+	KeyArrayType Keys;
+	ChildArrayType Children;
+	size_t length;
+	size_t MaxIndexSeen;
+	static const size_t Max_Size = 256;
+protected:
+	virtual KeyArrayType& GetKeys();
+	virtual ChildArrayType& GetChild();
+	virtual KeyValuePair GetValue(KeyValueSize Index);
+	virtual KeyValueSize IncrementIndex(KeyValueSize oldIndex);
+	virtual KeyValueSize DecrementIndex(KeyValueSize oldIndex);
+};
 #endif /* NODESTATE_HPP_ */
