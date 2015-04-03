@@ -148,6 +148,9 @@ set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 set(EVOLVIX_SOURCE_VIRTUALENV_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/virtualenv)
 set(EVOLVIX_BUILD_VIRTUALENV_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/virtualenv)
 
+# node 
+set(EVOLVIX_SOURCE_NODE_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/node)
+set(EVOLVIX_BUILD_NODE_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/node)
 
 
 function(Build_All_Evolvix_External_Dependencies)
@@ -164,6 +167,7 @@ function(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_zlib()
 #    Set_Up_External_Project_ncurses()
     Set_Up_External_Project_virtualenv()
+    Set_Up_External_Project_node()
 endfunction()
 
 
@@ -197,8 +201,14 @@ function(Set_Up_External_Project_virtualenv)
 
 endfunction()
 
+# sets up node as an executable for our project
 
-
+function(Set_Up_External_Project_node)
+  if(TARGET node)
+  return()
+  endif()
+  add_subdirectory("${EVOLVIX_SOURCE_NODE_DIR}" "${EVOLVIX_BUILD_NODE_DIR}")
+endfunction()
 
 # Build llvm using CMake
 function(Set_Up_External_Project_LLVM)
