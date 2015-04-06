@@ -1,0 +1,38 @@
+/** 
+ * CnostructLeafNode encapsulates the data members and member functions 
+ * used to perform operations on the leaf nodes of the Constructs implemented 
+ * using the Adaptive Radix Trees. 
+ */
+#ifndef CONSTRUCTLEAFNODE_HPP
+#define CONSTRUCTLEAFNODE_HPP
+
+#include "Node.hpp"
+#include "ConstructInternalNode.hpp"
+// include Construct Internal Node 
+class ConstructInternalTextNode;
+
+#include "Construct.hpp"
+
+class ConstructLeafNode : public Node {
+public:
+	uintptr_t ConstructValue;
+	uint32_t KeyLength;
+	uint8_t* ConstructKey;
+    // Previous ConstructInternalNode pointer
+    Node* PrevNode_ptr;
+    ConstructLeafNode();
+	ConstructLeafNode(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr);
+    /**
+     * Checks if a leaf matches
+     * @return true on success.
+     */
+    virtual Node* Matches(KeyType key[], KeyLenType keyLen, size_t depth, int &prefix_mismatch);
+	/**
+     * Checks for the longest common prefix bytes between
+     * two ConstructKeys
+     * @ returns the number of common prefix bytes
+     */
+    size_t _longestCommonPrefix(ConstructLeafNode* newLeaf, size_t depth);
+    void Update(size_t prefix_mismatch);
+};
+#endif //CONSTRUCTLEAFNODE_HPP

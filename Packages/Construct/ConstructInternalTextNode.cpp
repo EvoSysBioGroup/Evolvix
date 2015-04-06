@@ -5,14 +5,19 @@
  */ 
 #include "ConstructInternalTextNode.hpp"
 
-void ConstructInternalTextNode::AddTextNode(uint8_t key[], int32_t size) {
+ConstructInternalTextNode::ConstructInternalTextNode() :NextTextNode_ptr(nullptr), PartialLength(0) {
+	memset(PartialText, 0, sizeof(PartialText));
+}
+
+
+void ConstructInternalTextNode::AddTextNode(KeyType* key, size_t size) {
 	if (size <= PartialTextLen) {
 		// copy the key to the allocated node and set the partial length
 		memcpy(PartialText, key, size);
 		// set the partial len 
 		PartialLength = size;
 		// set the link to nullptr
-		NextTextNode_ptr = nullptr;
+		NextTextNode_ptr = std::move(nullptr);
 	}
 	else // size is greater than one node size 
 	{
@@ -26,10 +31,10 @@ void ConstructInternalTextNode::AddTextNode(uint8_t key[], int32_t size) {
 			size = size-PartialTextLen;
 			depth = depth+PartialTextLen;
 			// allocate for the next node 
-			currentNode->NextTextNode_ptr = new ConstructInternalTextNode() ;
+			currentNode->NextTextNode_ptr = std::move(std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode()));
 			currentNode->PartialLength = PartialTextLen;
 			// change the current node to next node 
-			currentNode = NextTextNode_ptr;
+			currentNode = NextTextNode_ptr.get();
 		}
 		memcpy(currentNode->PartialText, key+depth, size);
 		// set the partial len 
@@ -41,21 +46,22 @@ void ConstructInternalTextNode::AddTextNode(uint8_t key[], int32_t size) {
 }
 
 // returns the index of the first mismatch index in the text node
-uint32_t ConstructInternalTextNode::CountMismatch(uint8_t key[], uint32_t keyLen, uint32_t depth) {
+uint32_t ConstructInternalTextNode::CountMismatch(uint8_t* key, uint32_t currentKeylen) {
     int max_cmp;
-    uint32_t globalIdx = 0;
+    std::uint32_t globalIdx = 0;
     bool flag = false;
     ConstructInternalTextNode* currentNode = nullptr;
+    std::uint32_t depth = 0;
 
     currentNode = this;
     ELOG(DEBUG) << "Finding the mismatch in TextNode \n";
 
     while (currentNode != nullptr)
     {
-        if (currentNode->NextTextNode_ptr == nullptr)
-            max_cmp = std::min( currentNode->PartialLength, keyLen - depth);
+        if (currentNode->NextTextNode_ptr.get() == nullptr)
+            max_cmp = std::min( currentNode->PartialLength, currentKeylen - depth);
         else
-            max_cmp = std::min(PartialTextLen, keyLen - depth);
+            max_cmp = std::min(PartialTextLen, currentKeylen - depth);
 
         for (int idx = 0 ; idx < max_cmp; idx++)
         {
@@ -71,7 +77,7 @@ uint32_t ConstructInternalTextNode::CountMismatch(uint8_t key[], uint32_t keyLen
         if (flag == true)
             break;
         depth += PartialTextLen;
-        currentNode = currentNode->NextTextNode_ptr;
+        currentNode = currentNode->NextTextNode_ptr.get();
     }
     return globalIdx;
 
@@ -88,10 +94,10 @@ uint8_t ConstructInternalTextNode::GetKey(int prefixMismatch){
     }
     else
     {
-        ConstructInternalTextNode *currentNode = this;
+        ConstructInternalTextNode* currentNode = this;
         while (currentNode != nullptr && prefixMismatch < PartialTextLen ){
             prefixMismatch -= PartialTextLen;
-            currentNode = currentNode->NextTextNode_ptr;
+            currentNode = currentNode->NextTextNode_ptr.get();
         }
         if (currentNode != nullptr)
         {
@@ -108,9 +114,7 @@ void ConstructInternalTextNode::DeleteNode(){
 	ConstructInternalTextNode* node = this;
     if (node != nullptr)
     {
-        ConstructInternalTextNode *next = this->NextTextNode_ptr;
-        // clear the current node 
-        delete node;
+        ConstructInternalTextNode* next = this->NextTextNode_ptr.get();
         // assign the next node to the node;
         node = next;
     }
@@ -136,7 +140,7 @@ void ConstructInternalTextNode::UpdateKey(int updateLocation){
                 memmove(node->PartialText, node->PartialText+depth, ( PartialTextLen - depth));
                 memmove(node->PartialText+(PartialTextLen - depth),
                             node->NextTextNode_ptr->PartialText, depth);
-                node = node->NextTextNode_ptr;
+                node = node->NextTextNode_ptr.get();
             }
             // it is the last node 
             node->PartialLength -= (depth + 1);
@@ -145,8 +149,3 @@ void ConstructInternalTextNode::UpdateKey(int updateLocation){
     }
 }
 
-ConstructInternalTextNode::ConstructInternalTextNode() {
-	memset(PartialText, 0, sizeof(PartialText));
-	NextTextNode_ptr = nullptr;
-	PartialLength = 0;
-}

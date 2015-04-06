@@ -7,7 +7,84 @@
 
 #include "ConstructInternalNode.hpp"
 
-ConstructInternalNode::ConstructInternalNode() {}
+ConstructInternalNode::ConstructInternalNode(
+		Node* prevConstructNode_ptr) :
+	Node(InternalNode),
+	State_ptr(new NodeState4()),
+	PrevNode_ptr (prevConstructNode_ptr)
+   {}
 
-ConstructInternalNode::~ConstructInternalNode() {}
+ConstructInternalNode::ConstructInternalNode(ConstructLeafNode* currentleaf_ptr,
+						ConstructLeafNode* newLeaf_ptr,
+						KeyLenType commonPrefix)
+					: Node(InternalNode),
+					  State_ptr(new NodeState4()),
+					  PrevNode_ptr(currentleaf_ptr->PrevNode_ptr){
+	if(commonPrefix) {
+		// create a new Text Node
+		this->Prefix_ptr = std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode());
+		// Add the text node to the node header
+		this->Prefix_ptr->AddTextNode(newLeaf_ptr->ConstructKey.get(), commonPrefix);
+	}
+	this->Insert(currentleaf_ptr->ConstructKey.get()[commonPrefix], (Node*)currentleaf_ptr);
+	this->Insert(newLeaf_ptr->ConstructKey.get()[commonPrefix], (Node*)newLeaf_ptr);
+}
+
+
+ConstructInternalNode::~ConstructInternalNode() {
+}
+
+void ConstructInternalNode::Insert(KeyType key, Node* child) {
+
+	NodeState* newStatePtr = State_ptr->Insert(key, child);
+	if (State_ptr.get() != newStatePtr) {
+		std::cout <<  "changing the node state \n";
+		State_ptr = std::move(std::unique_ptr<NodeState>(newStatePtr));
+	}
+}
+
+Node* ConstructInternalNode::GetChild(KeyType key) {
+	return State_ptr->Search(key);
+}
+
+void ConstructInternalNode::Remove(KeyType key) {}
+
+Node* ConstructInternalNode::GetPreviousInternalNode() {
+	return PrevNode_ptr;
+}
+
+PrefixLenType ConstructInternalNode::GetPrefixLength() {
+	return PrefixLength;
+}
+
+size_t ConstructInternalNode::FindCommonPrefix(KeyType* key, KeyLenType currentKeylen) {
+	// Compare the Current key, which is at a depth d, with the prefix of the current node
+	return this->Prefix_ptr->CountMismatch(key, currentKeylen);
+}
+
+Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix) {
+	Node* newNode = new ConstructInternalNode(this->PrevNode_ptr);
+	ConstructInternalNode* newIntNode_ptr = (ConstructInternalNode*)newNode;
+	newIntNode_ptr->PrefixLength = commonPrefix;
+	if (commonPrefix) {
+		// create a text node for the newly created node
+		newIntNode_ptr->Prefix_ptr = std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode());
+		newIntNode_ptr->Prefix_ptr->AddTextNode(key, commonPrefix);
+	}
+	// Adjust the Prefix of the old node
+	KeyType mismatchKey = this->Prefix_ptr->GetKey(commonPrefix);
+	// add the key to new node created and add the old node as its child
+	newIntNode_ptr->Insert(mismatchKey, this);
+	this->PrefixLength -= (commonPrefix + 1);
+	// add the text node for the changed prefix
+	this->Prefix_ptr->UpdateKey(commonPrefix);
+	return newNode;
+}
+
+size_t ConstructInternalNode::GetChildrenCount() {
+	std::cout << "In children count \n";
+	KeyValueSize size =  State_ptr->Size();
+	return size.first;
+}
+
 

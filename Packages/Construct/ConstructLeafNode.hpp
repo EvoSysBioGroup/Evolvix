@@ -1,45 +1,69 @@
-/** 
- * CnostructLeafNode encapsulates the data members and member functions 
- * used to perform operations on the leaf nodes of the Constructs implemented 
- * using the Adaptive Radix Trees. 
+/*
+ * ConstructLeafNode.hpp
+ *
+ *  Created on: Apr 15, 2015
+ *      Author: dinesh
  */
+
 #ifndef CONSTRUCTLEAFNODE_HPP
 #define CONSTRUCTLEAFNODE_HPP
-// include Construct Internal Node 
+
+#include "Node.hpp"
+#include "ConstructInternalNode.hpp"
+#include <string.h>
+
 class ConstructInternalNode;
-class ConstructInternalTextNode;
 
-#include "Construct.hpp"
+typedef std::uint8_t KeyType;
+typedef std::uint32_t KeyLenType;
+typedef std::unique_ptr<KeyType> KeyType_ptr;
+typedef std::shared_ptr<Node> Node_ptr;
 
-class ConstructLeafNode {
+class ConstructLeafNode: public Node {
 public:
-	uintptr_t ConstructValue;
-	uint32_t KeyLength;
-	ConstructInternalNode* PrevConstructNode_ptr;
-	uint8_t* ConstructKey;
-
-	ConstructLeafNode(uintptr_t value, ConstructInternalNode* prev_ptr,
-					  uint8_t key[], uint32_t keylen);
-
-    inline ConstructInternalNode* SetLeaf(ConstructLeafNode* node_ptr);
-    
-
-    inline ConstructLeafNode* GetLeafValue(ConstructInternalNode* node_ptr);
-    inline bool IsLeaf(ConstructInternalNode* node_ptr);
-
-    inline ConstructLeafNode* MakeLeaf(uint8_t key[], uint32_t keylen, ConstructInternalNode* prev_ptr,
-                                       uintptr_t value);  
-    /**
-     * Checks if a leaf matches
-     * @return true on success.
-     */
-    bool _leafMatches(uint8_t key[], uint32_t keyLen, uint32_t depth);
+	ConstructLeafNode();
+	ConstructLeafNode(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr);
+	virtual ~ConstructLeafNode();
 	/**
-     * Checks for the longest common prefix bytes between
-     * two ConstructKeys
-     * @ returns the number of common prefix bytes
-     */
-    uint32_t _longestCommonPrefix(ConstructLeafNode* newLeaf, int depth);
-    void Update(int prefix_mismatch);
+	 * This API updates the leaf by stripping out the common
+	 * characters in the leaf.
+	 */
+	virtual void UpdateLeaf(size_t CommonPrefix);
+	/**
+	 * This API updates the leaf previous pointer
+	 */
+	virtual void UpdateLeaf(Node* prev_ptr);
+	/**
+	 * This function upgrades the LeafNode to InternalNode.
+	 *
+	 */
+	virtual Node* UpgradeToNode(Node* node);
+	/** THis function updates the value in the leaf node
+	 *
+	 */
+	virtual uintptr_t UpdateValue(uintptr_t newValue);
+
+	/**
+	 * Checks if a leaf matches
+	 * @return true on success.
+	 */
+	virtual bool Matches(KeyType* key, KeyLenType currentKeyLen);
+	/**
+	 * Checks for the longest common prefix bytes between
+	 * two ConstructKeys
+	 * @ returns the number of common prefix bytes
+	 */
+	virtual size_t FindCommonPrefix(KeyType* key, KeyLenType currentKeylen);
+	virtual Node* GetPreviousInternalNode();
+	// The remaining part of the key stored in the leaf
+	KeyType_ptr ConstructKey;
+	// Length of the key
+	KeyLenType KeyLength;
+	// value stored in the Leaf
+	uintptr_t ConstructValue;
+	// Previous ConstructInternalNode pointer
+	Node* PrevNode_ptr;
+
 };
-#endif //CONSTRUCTLEAFNODE_HPP
+
+#endif /* CONSTRUCTLEAFNODE_HPP */

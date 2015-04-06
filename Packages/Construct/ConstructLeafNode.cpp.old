@@ -1,0 +1,122 @@
+/** 
+ * CnostructLeafNode encapsulates the data members and member functions 
+ * used to perform operations on the leaf nodes of the Constructs implemented 
+ * using the Adaptive Radix Trees. 
+ */
+
+// include Construct Internal Node
+#include "ConstructLeafNode.hpp"
+ConstructLeafNode::ConstructLeafNode() : ConstructKey(nullptr), KeyLength(0), ConstructValue(nullptr), PrevNode_ptr(nullptr) {}
+
+ConstructLeafNode::ConstructLeafNode(KeyType key[], KeyLenType keylen, uintptr_t value, ConstructInternalNode* prev_ptr)
+{
+	ConstructValue = value;
+	PrevNode_ptr = prev_ptr;
+	KeyLength = keylen;
+	ConstructKey = new uint8_t[keylen];
+	memcpy(ConstructKey, key, keylen * sizeof(uint8_t));
+}
+
+/**
+ * Checks if a leaf matches
+ * @return true on success.
+ */
+Node* ConstructLeafNode::Matches(KeyType key[], KeyLenType keyLen, size_t depth, int &prefix_mismatch) {
+	static ConstructLeafNode dummy();
+	ELOG(DEBUG) << "KeyLength: " << KeyLength << " keyLen: " << keyLen <<
+			" depth: " << depth <<  "\n";
+	/*
+	if (KeyLength != keyLen) {
+		prefix_mismatch =
+	}
+	*/
+	ELOG(DEBUG) << "Key: " << ConstructKey << " current: " << key+depth << " \n";
+	// Compare the keys starting at the depth
+	/*
+	 if ( memcmp(ConstructKey, key+depth, keyLen-depth) != 0 )
+		return &dummy;
+	*/
+	int maxCmp = std::min(this->KeyLength-depth,
+						 KeyLen);
+	int idx = 0;
+	bool flag = false;
+	for (idx=0; idx < maxCmp; idx++) {
+		ELOG(DEBUG) << "idx : " << idx << " depth: "
+				<< depth << " current->key: " << this->ConstructKey[idx] << " new->key: "
+				<< key[depth+idx] << "\n";
+		if (this->ConstructKey[idx] != key[depth+idx]) {
+			ELOG(DEBUG) << "mismatch idx: " << idx << "\n";
+			prefix_mismatch = idx;
+			flag = true;
+		}
+	}
+
+	if (!flag) {
+		prefix_mismatch = (maxCmp < (keyLen - depth) ) ? depth + idx: keyLen ;
+	}
+
+	return nullptr;
+}
+
+/**
+ * Checks for the longest common prefix bytes between
+ * two ConstructKeys
+ * @ returns the number of common prefix bytes
+ */
+uint32_t ConstructLeafNode::_longestCommonPrefix(ConstructLeafNode* newLeaf, int depth) {
+	// since the leaves contains only the "shortened" Constructkeys
+	// minimum of the key lengths constitutes the bytes to compare
+	int maxCmp = std::min(this->KeyLength-depth,
+					 newLeaf->KeyLength);
+	uint32_t idx = 0;
+	for (idx=0; idx < maxCmp; idx++) {
+		ELOG(DEBUG) << "idx : " << idx << " depth: "
+				<< depth << " current->key: " << this->ConstructKey[idx] << " new->key: "
+				<< newLeaf->ConstructKey[depth+idx] << "\n";
+		if (this->ConstructKey[idx] != newLeaf->ConstructKey[depth+idx]) {
+			ELOG(DEBUG) << "mismatch idx: " << idx << "\n";
+			return idx;
+		}
+	}
+	return idx;
+}
+
+/**
+ * This method updates the leaf by stripping the common prefix 
+ * from the ConstructKey stored in the leaf
+ */ 
+void ConstructLeafNode::Update(int prefix_mismatch){
+    uint8_t* newConstructKey =  new uint8_t[this->KeyLength-prefix_mismatch];
+	memcpy(newConstructKey, this->ConstructKey + prefix_mismatch+1,
+		  this->KeyLength-prefix_mismatch);
+	delete ConstructKey;
+	ConstructKey = newConstructKey;
+    return;
+}
+
+Node_ptr ConstructLeafNode::UpgradeLeafToInternalNode(KeyType key[], KeyLenType keyLength, uintptr_t value, Node* PrevNode_ptr, int commonPrefix, size_t depth) {
+	Node_ptr newNode = std::make_shared<ConstructInternalNode>(PrevNode_ptr);
+	// Create a new leaf
+	Node_ptr newLeaf = std::make_shared<ConstructLeafNode>(key, keyLength, value, PrevNode_ptr);
+	newNode->NeedsPrefix(key, commonPrefix, depth);
+	/*
+	// Determine longest prefix
+	newNode->PrefixLength = commonPrefix;
+	if (longestPrefix){
+		// create a new text node
+		newNode->Prefix_ptr = std::make_shared<ConstructInternalTextNode>();
+		// add the text node to the node header
+		newNode->Prefix_ptr->AddTextNode(key+depth, longestPrefix );
+	}
+	*/
+	// Add the leaves to the new NodeType4
+	ELOG(DEBUG) << "Trying to addChild in the new Node, longestPrefix: " << longestPrefix  << "\n";
+	newNode->Insert(node_ptr->ConstructKey[longestPrefix], node_ptr);
+	newNode->Insert(newLeaf->ConstructKey[depth+longestPrefix], newLeaf);
+	// remove the common prefix from the leaves
+	node_ptr->Update(longestPrefix);
+	newLeaf->Update(depth+longestPrefix);
+	return newNode;
+}
+
+

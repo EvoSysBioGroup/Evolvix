@@ -11,26 +11,21 @@
 #include <algorithm>
 #include <emmintrin.h>
 #include <vector>
-
+//#include "Node.hpp"
 #include "ConstructInternalNode.hpp"
 #include "ConstructLeafNode.hpp"
 #include "ConstructInternalTextNode.hpp"
 
-// enumerated adaptive ConstructInternalNodes used in the Adaptive Radix Tree
-// in the implementation of Constructs.
-const uint8_t NodeType4     = 0;
-const uint8_t NodeType16    = 1;
-const uint8_t NodeType48    = 2;
-const uint8_t NodeType256   = 3;
-const uint8_t NodeTypeError = 255;
+class Node;
+class ConstructInternalNode;
+class ConstructLeafNode;
 
-const uint8_t NodeSize4   = 4;
-const uint8_t NodeSize16  = 16;
-const uint8_t NodeSize48  = 48;
-const uint8_t NodeSize256 = 256;
-const uint8_t NodeSizeError = 0;
+typedef std::shared_ptr<Node> Node_ptr;
 
-enum void {INCREMENT_NODE, DECREMENT_NODE, SAME_NODE};
+typedef std::uint8_t KeyType;
+typedef std::uint32_t KeyLenType;
+
+enum TYPES { String, Int, Float };
 
 class Construct{
 public:
@@ -50,7 +45,7 @@ public:
 	// 0 = Default permission
 	// 1 = Need to check (i.e. require key for every access)
 
-	//TODO: expand the bitmap into bools or some other data type
+	//TODO: expand the bitmap into bool or some other data type
 	uint8_t BitMap;
 
 	// Number of keys
@@ -59,14 +54,8 @@ public:
 	uint64_t NumberOfValues;
 	// Construct Truth Function ID
 	int64_t ConstructTruthFunction;
-	// Number of ConstructInternalNode4
-	uint64_t NumberOfConstructInternalNode4;
-	// Number of ConstructInternalNode16
-	uint64_t NumberOfConstructInternalNode16;
-	// Number of ConstructInternalNode48
-	uint64_t NumberOfConstructInternalNode48;
-	// Number of ConstructInternalNode256
-	uint64_t NumberOfConstructInternalNode256;
+	// Number of ConstructInternalNodes
+	uint64_t NumberOfConstructInternalNode;
 	// Number of ConstructInternalTextNode
 	uint64_t NumberOfConstructInternalTextNode;
 	// Number of ConstructLeafNode1
@@ -78,23 +67,28 @@ public:
 	// Number of ConstructLeafNode8
 	uint64_t NumberOfConstructLeafNode8;
     // Root of the Construct
-	//TODO: use a smart pointer instead, such as std::unique_ptr
-    ConstructInternalNode* RootNode;
+    Node_ptr RootNode;
+    // Type of the Construct
+    TYPES Type;
     
-    Construct();
+    Construct(TYPES Type);
+    ~Construct();
 
     uint8_t FlipSign(uint8_t KeyByte);
 	unsigned countZeros(uint16_t bitField);
-	uintptr_t Insert(uint8_t key[], uint32_t keyLength, uintptr_t value);
-	uintptr_t Search(uint8_t key[], uint32_t keyLen);
+	uintptr_t Insert(KeyType key[], KeyLenType keyLength, uintptr_t value);
+	//uintptr_t Search(KeyType key[], KeyLenType keyLen);
 	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
-	void PrintStatistics();
+	//void PrintStatistics();
+protected:
+	Node_ptr temp;
+	uintptr_t _insert(Node_ptr& node_ptr, KeyType key[], KeyLenType keyLength, size_t depth, uintptr_t value, bool &isPresent_ptr);
 };
 enum PRINT_LEVELS {FATAL, WARN, INFO, DEBUG};
 
 struct ELOG
 {
-	bool print = false;
+	bool print = true;
 	ELOG(PRINT_LEVELS level)
 	{
 		switch(level){
