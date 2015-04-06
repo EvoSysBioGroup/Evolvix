@@ -91,7 +91,6 @@ add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Lex_Cast" "${EVOLVIX_BUILD_TOOL
 add_subdirectory("${EVOLVIX_SOURCE_INTREP_DIR}/Source"     "${EVOLVIX_BUILD_INTREP_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_PARSER_DIR}"            "${EVOLVIX_BUILD_PARSER_DIR}/lib")
 add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGGER_DIR}/lib")
-add_subdirectory("${EVOLVIX_SOURCE_PACKAGES_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/Packages")
 
 #######################
 ##

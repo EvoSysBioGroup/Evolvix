@@ -33,6 +33,10 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+if(NOT UNIX)
+    return()
+endif()
+
 set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-3.0.0-rc6)
 
 add_custom_target(redis ALL

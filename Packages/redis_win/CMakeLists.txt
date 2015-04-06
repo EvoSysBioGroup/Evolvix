@@ -33,6 +33,10 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+if(NOT WIN32)
+    return()
+endif()
+
 set(REDIS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/redis-2.8.19")
 set(REDIS_BUILD_DIR "${REDIS_DIR}/msvs/x64")
 
