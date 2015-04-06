@@ -12,22 +12,31 @@
 #include <cstdint>
 #include <memory>
 #include "NodeState.hpp"
+#include "ConstructInternalTextNode.hpp"
+
 class NodeState;
 
 typedef std::uint8_t KeyType;
-typedef std::uint32_t KeyLenType;
-//typedef std::shared_ptr<ConstructInternalNode> ChildType;
 typedef std::shared_ptr<NodeState> NodeState_ptr;
+typedef std::shared_ptr<ConstructInternalTextNode> TextNode_ptr;
 
 class ConstructInternalNode {
 public:
-	ConstructInternalNode();
+	ConstructInternalNode(ConstructInternalNode* prevConstructNode_ptr);
 	virtual ~ConstructInternalNode();
-	void Insert(KeyType key, KeyLenType KeyLen,
-			ConstructInternalNode* child);
+	void Insert(KeyType key, ConstructInternalNode* child);
+	size_t GetNumberofChildren();
+	// length of the compressed path (ConstructInternalTextNode)
+    uint32_t PrefixLength;
+	// compressed path (ContructInternalTextNode)
+    TextNode_ptr Prefix_ptr;
+    // Back pointer to trace back
+    ConstructInternalNode* PrevConstructNode_ptr;
+
 
 private:
 	NodeState_ptr State_ptr;
+
 };
 
 #endif /* CONSTRUCTINTERNALNODE_HPP_ */

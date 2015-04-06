@@ -10,20 +10,14 @@
 //TODO get rid of redundant comments and try to write self-documenting code
 
 //TODO use member initialization syntax
-Construct::Construct() {
+Construct::Construct(TYPE Type) {
 	BitMap = 0;
 	NumberOfKeys = 0;
 	NumberOfValues = 0;
 	// Construct Truth Function ID
 	ConstructTruthFunction = 0;
-	// Number of ConstructInternalNode4
-	NumberOfConstructInternalNode4 = 0;
-	// Number of ConstructInternalNode16
-	NumberOfConstructInternalNode16 = 0;
-	// Number of ConstructInternalNode48
-	NumberOfConstructInternalNode48 = 0;
-	// Number of ConstructInternalNode256
-	NumberOfConstructInternalNode256 = 0;
+	// Number of ConstructInternalNodes
+	NumberOfConstructInternalNode = 0;
 	// Number of ConstructInternalTextNode
 	NumberOfConstructInternalTextNode = 0;
 	// Number of ConstructLeafNode1
@@ -34,8 +28,8 @@ Construct::Construct() {
 	NumberOfConstructLeafNode4 = 0;
 	// Number of ConstructLeafNode8
 	NumberOfConstructLeafNode8 = 0;
-	// Root of the Construct
-	RootNode = nullptr;
+	// set the type to Type of the Construct
+	this->Type = Type;
 }
 
 uint8_t FlipSign(uint8_t KeyByte) {
@@ -70,88 +64,35 @@ inline bool IsLeaf(ConstructInternalNode* node_ptr) {
     return ((uintptr_t)node_ptr&1);
 } 
 
-inline ConstructLeafNode* MakeLeaf(uint8_t key[], uint32_t keylen, ConstructInternalNode* prev_ptr,
+inline ConstructLeafNode* MakeLeaf(KeyType key[], KeyLenType keylen, ConstructInternalNode* prev_ptr,
                                    uintptr_t value) {
+
     return new ConstructLeafNode(value, prev_ptr, key, keylen);
 }
 
 
-uintptr_t _insert(ConstructInternalNode* node_ptr, ConstructInternalNode** nodeRef_ptr,
-			 uint8_t key[], uint32_t depth, uintptr_t value, uint32_t keyLength, 
+uintptr_t _insert(ConstructInternalNode_ptr node_ptr,
+			 KeyType key[], uint32_t depth, uintptr_t value, KeyLenType keyLength,
 			 bool* isPresent_ptr) {
-	//start in state of 4
-	//in the state object, check if we need to change state
-	//if we do, then create new state object (e.g. state16)
-	//pass in the data to the state16 constructor
-
-	/*
-	state {
-		virtual getKeys() const = 0;
-		virtual getStart() const = 0;
-	}
-
-	state4 {
-		void insert() {
-			//change to state16
-			newState = new state16(*this);
-			newState.insert();
-			return newState;
-		}
-
-		std::vector<...> getKeys() const {
-			//grab all the keys, put them in a vector
-			return vectorOfKeys;
-		}
-
-		strat getStrat() const {
-			return node4Strat;
-		}
-
-	private:
-		static node4Strat;
-	}
-
-	state16(const state& oldState) {
-		//for now, oldstate.getKeys() returns an std::vector
-		for(key : oldState.getKeys()) {
-			//insert each key into state16 data structure
-		}
-	}
-	state48(data)
-
-
-	//in this insert function
-	myState = myState.insert();
-
-
-	if(currentSize < 4 && newSize >= 4) {
-		myStrat = new InsertBehavior16;
-	} elseif(currentSize >=4 && currentSize < 16 && newSize < 4) {
-		myStrat = new InsertBehavior4;
-	}
-
-	myStrat.insert();
-	*/
 	ELOG(INFO) << "Inserting key: " << key << " to tree depth: " << depth << " \n";
 
 	// Empty Construct
-	if (node_ptr == nullptr) {
+	if (node_ptr) {
 		ELOG(DEBUG) << "If the node_ptr is nullptr \n";
-		*nodeRef_ptr = (ConstructInternalNode*)SetLeaf(MakeLeaf(key, keyLength, node_ptr, value));
+		node_ptr = std::make_shared<ConstructInternalNode>(*(SetLeaf(MakeLeaf(key, keyLength, node_ptr.get(), value))));
 		return (uintptr_t)nullptr;
 	}
 
 	// A construct branch with just a leaf node 
-	if (IsLeaf(node_ptr)) {
+	if (IsLeaf(node_ptr.get())) {
 		ELOG(DEBUG) << "in leaf node \n";
 
 		// Replace the lead with NodeType4 and store both leaves in it. 
-		ConstructLeafNode* currentLeaf = GetLeafValue(node_ptr);
+		ConstructLeafNode* currentLeaf = (ConstructLeafNode*)GetLeafValue(node_ptr.get());
 		ELOG(DEBUG) << "currentLeaf key: " << currentLeaf->ConstructKey << "\n";
 
 		// Check if we are updating an existing value in the leafNode
 		if (currentLeaf->_leafMatches(key, keyLength, depth)) {
-
 			*isPresent_ptr = true;
 			uintptr_t oldVal = currentLeaf->ConstructValue;
 			currentLeaf->ConstructValue = value;
@@ -159,23 +100,23 @@ uintptr_t _insert(ConstructInternalNode* node_ptr, ConstructInternalNode** nodeR
 		}
 		// New Value, we must split the leaf into a NodeType4
 		// TODO: add the PrevPtr in the constructor (Think its done, need to check)
-		ConstructInternalNode4* newNode4 = (ConstructInternalNode4*) new ConstructInternalNode4(node_ptr);
+		ConstructInternalNode_ptr newNode = std::make_shared<ConstructInternalNode>(node_ptr.get());
 		// Create a new leaf
-		ConstructLeafNode* newLeaf = MakeLeaf(key, keyLength, node_ptr, value);
+		ConstructLeafNode* newLeaf = MakeLeaf(key, keyLength, node_ptr.get(), value);
 		// Determine longest prefix
 		int longestPrefix = currentLeaf->_longestCommonPrefix(newLeaf, depth);
-		newNode4->PrefixLength = longestPrefix;
+		newNode->PrefixLength = longestPrefix;
 		if (longestPrefix){
 			// create a new text node
-			newNode4->Prefix_ptr = new ConstructInternalTextNode();
+			newNode->Prefix_ptr = std::make_shared<ConstructInternalTextNode>();
 			// add the text node to the node header
-			newNode4->Prefix_ptr->AddTextNode(key+depth, longestPrefix );
+			newNode->Prefix_ptr->AddTextNode(key+depth, longestPrefix );
 		}
 		// Add the leaves to the new NodeType4
-		*nodeRef_ptr = (ConstructInternalNode*)newNode4;
+		node_ptr = newNode;
 		ELOG(DEBUG) << "Trying to addChild in the new Node, longestPrefix: " << longestPrefix  << "\n";
-		newNode4->AddChild(nodeRef_ptr, currentLeaf->ConstructKey[longestPrefix], SetLeaf(currentLeaf));
-		newNode4->AddChild(nodeRef_ptr, newLeaf->ConstructKey[depth+longestPrefix], SetLeaf(newLeaf));
+		newNode->Insert(node_ptr.get(), currentLeaf->ConstructKey[longestPrefix], SetLeaf(currentLeaf));
+		newNode->Insert(nodeRef_ptr.get(), newLeaf->ConstructKey[depth+longestPrefix], SetLeaf(newLeaf));
 		// remove the common prefix from the leaves 
 		currentLeaf->Update(longestPrefix);
 		newLeaf->Update(depth+longestPrefix);	
@@ -194,15 +135,15 @@ uintptr_t _insert(ConstructInternalNode* node_ptr, ConstructInternalNode** nodeR
 		}
 
 		// Create a new node
-		ConstructInternalNode4 *newNode4 = new ConstructInternalNode4(node_ptr);
-		*nodeRef_ptr = (ConstructInternalNode*)newNode4;
-		newNode4->PrefixLength = prefixDiff;
+		ConstructInternalNode_ptr newNode = std::make_shared<ConstructInternalNode>(node_ptr.get());
+		nodeRef_ptr = newNode;
+		newNode->PrefixLength = prefixDiff;
 		if (prefixDiff > 0 )
 		{
 			// create a text node for the newly created node 
-			newNode4->Prefix_ptr = new ConstructInternalTextNode();
+			newNode->Prefix_ptr = std::make_shared<ConstructInternalTextNode>();
 			// add the prefix diff in that
-			newNode4->Prefix_ptr->AddTextNode(key+depth, prefixDiff);
+			newNode->Prefix_ptr->AddTextNode(key+depth, prefixDiff);
 			//printPartialNode(new->n.partial);
 
 		}
@@ -212,24 +153,24 @@ uintptr_t _insert(ConstructInternalNode* node_ptr, ConstructInternalNode** nodeR
 			uint8_t mismatchKey = node_ptr->Prefix_ptr->GetKey(prefixDiff);
 			// add that key to new node created and add the old node 
 			// as its child     
-			newNode4->AddChild(nodeRef_ptr, mismatchKey, node_ptr);
+			newNode->Insert(node_ptr.get(), mismatchKey, node_ptr);
 			node_ptr->PrefixLength -= (prefixDiff + 1);
 			// add to the text node for the changed prefix 
 			node_ptr->Prefix_ptr->UpdateKey(prefixDiff);
 		}
 
 		// Insert the new leaf
-		ConstructLeafNode* newLeaf = MakeLeaf(key, keyLength, node_ptr, value);
+		ConstructLeafNode* newLeaf = MakeLeaf(key, keyLength, node_ptr.get(), value);
 		newLeaf->Update (depth+prefixDiff);
-		newNode4->AddChild(nodeRef_ptr, key[depth+prefixDiff], SetLeaf(newLeaf));
+		newNode->Insert(node_ptr.get(), key[depth+prefixDiff], SetLeaf(newLeaf));
 		return (uintptr_t)nullptr;
 	}
 RECURSE_SEARCH:;
 
     // Find a child to recurse to
-	ELOG(DEBUG) << "Tring to find a child in the node in a Construct \n";
-    ConstructInternalNode** child = node_ptr->FindChild(key[depth]);
-    ELOG(DEBUG) << "retuned after FindChild Child: " << child << "\n";
+	ELOG(DEBUG) << "Trying to find a child in the node in a Construct \n";
+    ConstructInternalNode_ptr child(node_ptr->Search(key[depth]));
+    ELOG(DEBUG) << "returned after FindChild Child: " << child << "\n";
     if (child) {
     	//ELOG_Debug() << " findChild with Count: " << (*child)->Count << " depth: " << depth << "\n" ;
         return _insert(*child, child, key, depth+1, value, keyLength, isPresent_ptr);
@@ -238,14 +179,14 @@ RECURSE_SEARCH:;
     	ELOG(DEBUG) << "Find child returned nullptr \n";
 
     // No child, node goes within us
-    ConstructLeafNode *leaf = MakeLeaf(key, keyLength, node_ptr, value);
+    ConstructLeafNode *leaf = MakeLeaf(key, keyLength, node_ptr.get(), value);
     node_ptr->AddChild(nodeRef_ptr, key[depth], SetLeaf(leaf));
     leaf->Update(depth);
     return (uintptr_t)nullptr;
 }
 
 
-uintptr_t Construct::Insert(uint8_t key[], uint32_t keyLength,uintptr_t value) {
+uintptr_t Construct::Insert(KeyType key[], KeyLenType keyLength,uintptr_t value) {
 	bool isPresent = false;
 	ELOG(INFO) << "--------------------------------------------------------------\n";
 	uintptr_t oldValue = _insert(RootNode, &RootNode, key, 0, value, keyLength, &isPresent);

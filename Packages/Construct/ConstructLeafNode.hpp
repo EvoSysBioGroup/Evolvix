@@ -11,6 +11,7 @@ class ConstructInternalTextNode;
 
 #include "Construct.hpp"
 
+
 class ConstructLeafNode {
 public:
 	uintptr_t ConstructValue;

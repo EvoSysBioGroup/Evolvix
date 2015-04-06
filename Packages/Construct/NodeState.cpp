@@ -17,7 +17,7 @@ KeyValueSize NodeState::Size(uint8_t startPos) const {
 	return std::make_pair(startPos, startPos);
 }
 
-NodeState* NodeState::Insert(KeyType key, KeyLenType keyLen, ChildType child) {
+NodeState* NodeState::Insert(KeyType key, ChildType child) {
 	int pos = 0;
 	KeyValuePair pair;
 	auto it = this->begin();
@@ -81,13 +81,13 @@ void NodeState4::IncrementSize() {
 	length++;
 }
 
-NodeState* NodeState4::Insert(KeyType key, KeyLenType keyLen, ChildType child) {
+NodeState* NodeState4::Insert(KeyType key, ChildType child) {
 	if (length < Max_Size) {
-		NodeState::Insert(key, keyLen, child);
+		NodeState::Insert(key, child);
 		return this;
 	} else {
 		auto newState = new NodeState16(*this);
-		newState->Insert(key, keyLen, child);
+		newState->Insert(key, child);
 		return newState;
 	}
 }
@@ -122,14 +122,14 @@ void NodeState16::IncrementSize() {
 	length++;
 }
 
-NodeState* NodeState16::Insert(KeyType key, KeyLenType keyLen, ChildType child) {
+NodeState* NodeState16::Insert(KeyType key, ChildType child) {
 	if (length < Max_Size) {
-		NodeState::Insert(key, keyLen, child);
+		NodeState::Insert(key, child);
 		return this;
 	} else {
 		std::cout << "Incrementing to NodeState48\n";
 		auto newState = new NodeState48(*this);
-		newState->Insert(key, keyLen, child);
+		newState->Insert(key, child);
 		return newState;
 	}
 }
@@ -139,7 +139,7 @@ NodeState48::NodeState48(NodeState& oldState) :
 	auto it = oldState.begin();
 	for (; it != oldState.end(); it++) {
 		KeyValuePair pair = *it;
-		this->Insert(pair.first, 0, pair.second);
+		this->Insert(pair.first, pair.second);
 	}
 }
 
@@ -179,7 +179,7 @@ void NodeState48::IncrementSize() {
 	++childLength;
 }
 
-NodeState* NodeState48::Insert(KeyType key, KeyLenType keyLen, ChildType child) {
+NodeState* NodeState48::Insert(KeyType key, ChildType child) {
 	if (childLength < Child_Size) {
 		int pos;
 		if ((pos = this->GetKeys()[key]) == 48) {
@@ -200,7 +200,7 @@ NodeState* NodeState48::Insert(KeyType key, KeyLenType keyLen, ChildType child) 
 	} else {
 		std::cout << "Incrementing to NodeState256\n";
 		auto newState = new NodeState256(*this);
-		newState->Insert(key, keyLen, child);
+		newState->Insert(key, child);
 		return newState;
 	}
 }
@@ -234,7 +234,7 @@ NodeState256::NodeState256(NodeState& oldState) :
 	auto it = oldState.begin();
 	for (; it != oldState.end(); it++) {
 		KeyValuePair pair = *it;
-		this->Insert(pair.first, 0, pair.second);
+		this->Insert(pair.first, pair.second);
 	}
 }
 
@@ -271,7 +271,7 @@ void NodeState256::IncrementSize() {
 }
 
 
-NodeState* NodeState256::Insert(KeyType key, KeyLenType keyLen, ChildType child) {
+NodeState* NodeState256::Insert(KeyType key, ChildType child) {
 		std::shared_ptr<ConstructInternalNode> child_ptr(child);
 		if (this->GetChild()[key]) {
 			this->IncrementSize();

@@ -15,13 +15,13 @@ TEST(NodeState, InitializationAndNodeState4) {
 	NodeState* state = new NodeState4();
 	ChildType child1 = new ConstructInternalNode;
 	std::cout << "Inserting key: b with value: " << child1 << std::endl;
-	state = state->Insert('b', 1, child1);
+	state = state->Insert('b', child1);
 	ChildType child2 = new ConstructInternalNode;
-	state = state->Insert('a', 1, child2);
+	state = state->Insert('a', child2);
 	ChildType child3 = new ConstructInternalNode;
-	state = state->Insert('d', 1, child3);
+	state = state->Insert('d', child3);
 	ChildType child4 = new ConstructInternalNode;
-	state = state->Insert('c', 1, child4);
+	state = state->Insert('c', child4);
 
 	std::cout << "Now iterating through the vector:\n";
 	for (auto it = state->begin(); it != state->end(); it++) {
@@ -33,13 +33,13 @@ TEST(NodeState, InitializationAndNodeState4) {
 TEST(NodeState, IncrementtoNodeState16) {
 	NodeState* state = new NodeState4();
 	ChildType child1 = new ConstructInternalNode;
-	state = state->Insert('b', 1, child1);
+	state = state->Insert('b', child1);
 	ChildType child2 = new ConstructInternalNode;
-	state = state->Insert('a', 1, child2);
+	state = state->Insert('a', child2);
 	ChildType child3 = new ConstructInternalNode;
-	state = state->Insert('d', 1, child3);
+	state = state->Insert('d', child3);
 	ChildType child4 = new ConstructInternalNode;
-	state = state->Insert('c', 1, child4);
+	state = state->Insert('c', child4);
 
 	std::cout << "Now iterating through the vector:\n";
 	for (auto it = state->begin(); it != state->end(); it++) {
@@ -49,7 +49,7 @@ TEST(NodeState, IncrementtoNodeState16) {
 
 	std::cout << "Inserting a new element to increment the node to NodeState16\n";
 	ChildType child5 = new ConstructInternalNode;
-	state = state->Insert('A', 1, child5);
+	state = state->Insert('A', child5);
 
 	std::cout << "Now iterating through the vector:\n";
 		for (auto it = state->begin(); it != state->end(); it++) {
@@ -69,7 +69,7 @@ TEST(NodeState, IncrementtoNodeState48) {
 		child1 = new ConstructInternalNode;
 		key = 'a' + i;
 		std::cout << "Inserting key: " << key << " with value: " << child1 << std::endl;
-		state = state->Insert(key, 1, child1);
+		state = state->Insert(key, child1);
 	}
 	std::cout << "Now iterating through the vector\n";
 	auto it = state->begin();
@@ -98,7 +98,7 @@ TEST(NodeState, IncrementtoNodeState256) {
 		child1 = new ConstructInternalNode;
 		key = i;
 		std::cout << "Inserting key: " << (int)key << " with value: " << child1 << std::endl;
-		state = state->Insert(key, 1, child1);
+		state = state->Insert(key, child1);
 	}
 	std::cout << "Now iterating through the vector\n";
 	auto it = state->begin();

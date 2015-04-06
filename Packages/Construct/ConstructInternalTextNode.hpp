@@ -6,7 +6,6 @@
 #ifndef CONSTRUCTINTERNALTEXTNODE_HPP
 #define CONSTRUCTINTERNALTEXTNODE_HPP
 
-#include "Construct.hpp"
 // This is the tunable partial length of the ConstructInternalTextNode
 // used in the chain of text nodes.
 const uint32_t PartialTextLen = 128;
