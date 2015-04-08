@@ -52,6 +52,8 @@ set(Detected_Packages)
 # Manually add packages here using list append
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/ABCToolbox)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/Evolvix_ABCToolbox_Wrapper)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_unix)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_win)
 
 foreach(package ${Detected_Packages})
         add_subdirectory("${package}")
