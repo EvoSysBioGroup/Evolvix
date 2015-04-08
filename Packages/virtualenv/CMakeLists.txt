@@ -34,7 +34,11 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 set(VIRTUALENV_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/virtualenv-12.0.7)
-set(VIRTUALENV_BIN_DIR "${CMAKE_CURRENT_BINARY_DIR}/bin" CACHE INTERNAL "")
+if(WIN32)
+  set(VIRTUALENV_BIN_DIR "${CMAKE_CURRENT_BINARY_DIR}/Scripts" CACHE INTERNAL "")
+else()
+  set(VIRTUALENV_BIN_DIR "${CMAKE_CURRENT_BINARY_DIR}/bin" CACHE INTERNAL "")
+endif()
 
 find_package(PythonInterp)
 
