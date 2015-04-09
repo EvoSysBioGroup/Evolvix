@@ -25,6 +25,7 @@ public:
 	ConstructInternalNode(ConstructInternalNode* prevConstructNode_ptr);
 	virtual ~ConstructInternalNode();
 	void Insert(KeyType key, ConstructInternalNode* child);
+	std::shared_ptr<ConstructInternalNode> Search(KeyType key);
 	size_t GetNumberofChildren();
 	// length of the compressed path (ConstructInternalTextNode)
     uint32_t PrefixLength;

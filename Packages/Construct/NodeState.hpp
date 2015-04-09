@@ -39,6 +39,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const = 0;
 	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ConstructInternalNode_ptr Search(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
 
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
@@ -160,6 +161,7 @@ public:
 	virtual ~NodeState4();
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ConstructInternalNode_ptr Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -177,6 +179,7 @@ public:
 	virtual ~NodeState16();
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ConstructInternalNode_ptr Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -195,6 +198,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ConstructInternalNode_ptr Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -218,6 +222,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ConstructInternalNode_ptr Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;

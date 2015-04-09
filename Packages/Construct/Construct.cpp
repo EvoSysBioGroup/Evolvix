@@ -169,11 +169,11 @@ RECURSE_SEARCH:;
 
     // Find a child to recurse to
 	ELOG(DEBUG) << "Trying to find a child in the node in a Construct \n";
-    ConstructInternalNode_ptr child(node_ptr->Search(key[depth]));
+    ConstructInternalNode_ptr child = node_ptr->Search(key[depth]);
     ELOG(DEBUG) << "returned after FindChild Child: " << child << "\n";
     if (child) {
     	//ELOG_Debug() << " findChild with Count: " << (*child)->Count << " depth: " << depth << "\n" ;
-        return _insert(*child, child, key, depth+1, value, keyLength, isPresent_ptr);
+        return _insert(child, key, depth+1, value, keyLength, isPresent_ptr);
     }
     else
     	ELOG(DEBUG) << "Find child returned nullptr \n";
@@ -197,6 +197,7 @@ uintptr_t Construct::Insert(KeyType key[], KeyLenType keyLength,uintptr_t value)
 	return oldValue;
 }
 
+
 /**
  * Searches for a value in the ART tree
  * @arg t The tree
@@ -205,6 +206,8 @@ uintptr_t Construct::Insert(KeyType key[], KeyLenType keyLength,uintptr_t value)
  * @return nullptr if the item was not found, otherwise
  * the value pointer is returned.
  */
+
+/*
 uintptr_t Construct::Search(uint8_t key[], uint32_t keyLen) {
     ConstructInternalNode** child;
     ConstructInternalNode* node = this->RootNode;
@@ -240,9 +243,13 @@ uintptr_t Construct::Search(uint8_t key[], uint32_t keyLen) {
     }
     return (uintptr_t)nullptr;
 }
+
+*/
 /**
  * Prints the statistics of the Construct
  */
+
+/*
 void Construct::PrintStatistics() {
 	ELOG(INFO) << "-------------------------------------------------------------------\n";
 	ELOG(INFO) << "Printing the statistics of the Construct:\n";
@@ -254,7 +261,7 @@ void Construct::PrintStatistics() {
 	ELOG(INFO) << "Number of ConstructInternalTextNode: " << this->NumberOfConstructInternalTextNode << "\n";
 	ELOG(INFO) << "-------------------------------------------------------------------\n";
 }
-
+*/
 /*
 static ConstructLeafNode* _delete(ConstructInternalNode* node_ptr, ConstructInternalNode** nodeRef_ptr,
 								  uint8_t key[], uint32_t keyLen, uint32_t depth) {

@@ -92,6 +92,16 @@ NodeState* NodeState4::Insert(KeyType key, ChildType child) {
 	}
 }
 
+ConstructInternalNode_ptr NodeState4::Search(KeyType key) {
+	auto it = this->begin();
+	for ( ; it!=this->end(); it++) {
+		KeyValuePair pair = *it;
+		if (pair.first == key)
+			return pair.second;
+	}
+	return new std::make_shared<ConstructInternalNode>();
+}
+
 NodeState16::NodeState16(NodeState& oldState) :
 	Keys(Max_Size), Children(Max_Size), length(0) {
 	auto it = oldState.begin();
@@ -132,6 +142,16 @@ NodeState* NodeState16::Insert(KeyType key, ChildType child) {
 		newState->Insert(key, child);
 		return newState;
 	}
+}
+
+ConstructInternalNode_ptr NodeState16::Search(KeyType key) {
+	auto it = this->begin();
+	for ( ; it!=this->end(); it++) {
+		KeyValuePair pair = *it;
+		if (pair.first == key)
+			return pair.second;
+	}
+	return new std::make_shared<ConstructInternalNode>();
 }
 
 NodeState48::NodeState48(NodeState& oldState) :
@@ -204,6 +224,15 @@ NodeState* NodeState48::Insert(KeyType key, ChildType child) {
 		return newState;
 	}
 }
+
+ConstructInternalNode_ptr NodeState48::Search(KeyType key) {
+	int pos = GetKeys()[key];
+	if (pos != 48) {
+		return GetChild()[pos];
+	}
+	return new std::make_shared<ConstructInternalNode>();
+}
+
 
 KeyValuePair NodeState48::GetValue(KeyValueSize Index) {
 	auto pair = std::make_pair(Index.first,
@@ -279,6 +308,14 @@ NodeState* NodeState256::Insert(KeyType key, ChildType child) {
 		this->GetChild()[key] = child_ptr;
 		MaxIndexSeen = (key > MaxIndexSeen) ? key:MaxIndexSeen;
 		return this;
+}
+
+ConstructInternalNode_ptr NodeState256::Search(KeyType key) {
+	ConstructInternalNode_ptr child = GetChild()[key];
+	if (child) {
+		return child;
+	}
+	return new std::make_shared<ConstructInternalNode>();
 }
 
 KeyValuePair NodeState256::GetValue(KeyValueSize Index) {

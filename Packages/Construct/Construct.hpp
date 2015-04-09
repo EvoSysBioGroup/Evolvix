@@ -71,9 +71,9 @@ public:
     uint8_t FlipSign(uint8_t KeyByte);
 	unsigned countZeros(uint16_t bitField);
 	uintptr_t Insert(KeyType key[], KeyLenType keyLength, uintptr_t value);
-	uintptr_t Search(KeyType key[], KeyLenType keyLen);
+	//uintptr_t Search(KeyType key[], KeyLenType keyLen);
 	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
-	void PrintStatistics();
+	//void PrintStatistics();
 };
 enum PRINT_LEVELS {FATAL, WARN, INFO, DEBUG};
 

@@ -22,3 +22,7 @@ void ConstructInternalNode::Insert(KeyType key, ConstructInternalNode* child) {
 	std::shared_ptr<NodeState> newState_ptr(newStatePtr);
 	State_ptr = newState_ptr;
 }
+
+std::shared_ptr<ConstructInternalNode> ConstructInternalNode::Search(KeyType key) {
+	return State_ptr->Search(key);
+}
