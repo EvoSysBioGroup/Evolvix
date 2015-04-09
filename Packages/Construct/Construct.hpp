@@ -16,9 +16,13 @@
 #include "ConstructLeafNode.hpp"
 #include "ConstructInternalTextNode.hpp"
 
+class ConstructLeafNode;
+
 typedef std::shared_ptr<ConstructInternalNode> ConstructInternalNode_ptr;
 typedef std::shared_ptr<ConstructLeafNode> ConstructLeafNode_ptr;
 
+typedef std::uint8_t KeyType;
+typedef std::uint32_t KeyLenType;
 
 enum TYPES { String, Int, Float };
 

@@ -7,9 +7,7 @@
 
 #ifndef NODESTATE_HPP_
 #define NODESTATE_HPP_
-
 #include "ConstructInternalNode.hpp"
-
 #include <vector>
 #include <cstdint>
 #include <memory>
@@ -27,7 +25,7 @@ typedef std::uint32_t KeyLenType;
 typedef ConstructInternalNode* ChildType;
 typedef std::pair<KeyType, ChildType> KeyValuePair;
 typedef std::pair<size_t, size_t> KeyValueSize;
-
+typedef std::shared_ptr<ConstructInternalNode> ConstructInternalNode_ptr;
 typedef KeyArrayType::iterator KeyIterator;
 typedef ChildArrayType::iterator ChildIterator;
 
@@ -39,7 +37,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const = 0;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ConstructInternalNode_ptr Search(KeyType key) = 0;
+	virtual ChildType Search(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
 
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
@@ -161,7 +159,7 @@ public:
 	virtual ~NodeState4();
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ConstructInternalNode_ptr Search(KeyType key);
+	virtual ChildType Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -179,7 +177,7 @@ public:
 	virtual ~NodeState16();
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ConstructInternalNode_ptr Search(KeyType key);
+	virtual ChildType Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -198,7 +196,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ConstructInternalNode_ptr Search(KeyType key);
+	virtual ChildType Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -222,7 +220,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ConstructInternalNode_ptr Search(KeyType key);
+	virtual ChildType Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;

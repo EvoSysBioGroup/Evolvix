@@ -5,6 +5,10 @@
  */ 
 #ifndef CONSTRUCTINTERNALTEXTNODE_HPP
 #define CONSTRUCTINTERNALTEXTNODE_HPP
+#include "Construct.hpp"
+#include "ConstructInternalNode.hpp"
+
+class ConstructInternalNode;
 
 // This is the tunable partial length of the ConstructInternalTextNode
 // used in the chain of text nodes.

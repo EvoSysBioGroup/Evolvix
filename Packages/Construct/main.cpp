@@ -9,7 +9,7 @@ using namespace std;
 // Test Construct Insert
 TEST(ConstructInsert, String) {
 	// To test the string insert in Construct
-	Construct testConstruct;
+	Construct testConstruct(String);
 
 	int len;
 	ifstream file("words.txt", std::ifstream::in);
@@ -24,6 +24,7 @@ TEST(ConstructInsert, String) {
 	while(getline(file, inLine)) {
 		key_ptr = (uint8_t*)inLine.c_str();
 		// length + 1 is to include the NULL added at the end of the string.
+		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
 		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
 		ASSERT_EQ(nullptr, (void*)result);
 		line++;
