@@ -39,54 +39,11 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-
-//////////////////////////////////////////////////////////////////////////////////////////
-//
-// Prototype Workflow steps:
-
-// Coordinator
-//
-//  +   Executable initialization
-//  +   Determine which file to parse from command line or default, and verify it's existence.
-//  +   Create an protobuf message instance object and pass that to the parser with the file name
-
-// Parser
-//
-//  +   Test file existence/access
-//  +   Create quest message object
-//  /   Determine if the file is a pb message stored to disk or ascii text Quest file
-//  +   Parse the file by calling the Evolvix_Parser library
-//  +   After parsing everything should be stored in the internal representation.
-
-// Coordinator
-//
-//  +   Tell interface to convert to full (either in one func or in several steps)
-
-// Interface
-//
-//  +   Perform Transformations
-
-// Coordinator
-//
-//  +   Tell interface to dump to disk
-//
-//  +   Tell interface to print debug_string
-//  -   Get summaries from Interface (Item counts, etc.)
-//  +   exec() to the worker script or dump in condor
-//  +   Celebrate with some wine!
-//
-
 #include <string>
 
 #include "Evolvix_Headers/SystemInitializer.hpp"
-#include "Evolvix_Headers/Version.hpp"
-#include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Parser.hpp"
-#include "boost/filesystem.hpp"
 
 namespace E   = Evolvix;
-namespace BFS = boost::filesystem;
-namespace EPB = Evolvix::Internal_Rep::Protobuf;
 
 int main(int argc, char* argv[]) {
 
