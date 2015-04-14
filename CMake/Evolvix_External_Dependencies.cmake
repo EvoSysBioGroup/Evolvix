@@ -144,15 +144,6 @@ set(EVOLVIX_SOURCE_ZLIB_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/zlib/zlib
 set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
-# virtualenv
-set(EVOLVIX_SOURCE_VIRTUALENV_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/virtualenv)
-set(EVOLVIX_BUILD_VIRTUALENV_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/virtualenv)
-
-# node 
-set(EVOLVIX_SOURCE_NODE_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/node)
-set(EVOLVIX_BUILD_NODE_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/node)
-
-
 function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_ANTLR()
 #    Set_Up_External_Project_LLVM()
@@ -166,8 +157,6 @@ function(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_szip()
 #    Set_Up_External_Project_zlib()
 #    Set_Up_External_Project_ncurses()
-    Set_Up_External_Project_virtualenv()
-    Set_Up_External_Project_node()
 endfunction()
 
 
@@ -190,25 +179,6 @@ function(Set_Up_External_Project_ANTLR)
 
 endfunction()
 
-
-# gives us a virtual environment for installing and using python dependencies
-function(Set_Up_External_Project_virtualenv)
-
-    if(TARGET virtualenv)    
-		return()	
-    endif()
-    add_subdirectory("${EVOLVIX_SOURCE_VIRTUALENV_DIR}" "${EVOLVIX_BUILD_VIRTUALENV_DIR}")
-
-endfunction()
-
-# sets up node as an executable for our project
-
-function(Set_Up_External_Project_node)
-  if(TARGET node)
-  return()
-  endif()
-  add_subdirectory("${EVOLVIX_SOURCE_NODE_DIR}" "${EVOLVIX_BUILD_NODE_DIR}")
-endfunction()
 
 # Build llvm using CMake
 function(Set_Up_External_Project_LLVM)
