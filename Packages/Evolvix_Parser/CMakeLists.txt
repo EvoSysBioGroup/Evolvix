@@ -7,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 7/22/13  Authors and contributors as listed in the corresponding
+#  Copyright (c) 4/14/15  Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -33,44 +33,4 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
-    include("${CMAKE_SOURCE_DIR}/../../../../CMake/Evolvix_Global_Config.cmake")
-    include(Evolvix_External_Dependencies)
-    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
-    
-    include_directories("${EVOLVIX_SOURCE_DIR}")
-    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-endif()
-
-Set_Up_External_Project_gmock()
-Set_Up_External_Project_boost()
-
-# Set the project name.
-project(Parser_Tests)
-
-include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
-
-file(GLOB Parser_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
-add_executable(Parser_Tests ${Parser_Test_CPP_Files})
-add_test(Parser_Tests Parser_Tests WORKING_DIRECTORY "${EVOLVIX_TEST_PARSER_DIR}/Test")
-
-add_dependencies(Parser_Tests gmock Evolvix_Parser_Lib Internal_Rep_Lib)
-
-target_link_libraries(Parser_Tests
-        Evolvix_Parser_Lib
-        Internal_Rep_Lib
-        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
-        gmock
-        gtest
-        BOOST_FILESYSTEM_LIB
-        BOOST_SYSTEM_LIB
-)
-
-add_custom_command(
-        TARGET Parser_Tests
-        POST_BUILD
-
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-            "${EVOLVIX_BUILD_PARSER_DIR}/${CMAKE_CFG_INTDIR}/Quest_Files"
-)
+add_subdirectory("0.1.0")

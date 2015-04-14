@@ -58,9 +58,6 @@ endif()
 set(Evolvix_Build_Scripts_Path      ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_Scripts)
 
 #ANTLR
-set(EVOLVIX_SOURCE_ANTLR_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/ANTLR)
-set(EVOLVIX_HEADER_ANTLR_DIR            ${EVOLVIX_BUILD_DEPS_HEADER_DIR}/ANTLR)
-set(ANTLR_JAR_FILE                      ${EVOLVIX_SOURCE_ANTLR_DIR}/antlr3-latest-version.jar)
 set(Evolvix_Build_ANTLR_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ANTLR.cmake.in)
 set(Evolvix_Build_ANTLR_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_ANTLR.cmake)
 
@@ -145,7 +142,6 @@ set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
 function(Build_All_Evolvix_External_Dependencies)
-    Set_Up_External_Project_ANTLR()
 #    Set_Up_External_Project_LLVM()
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
@@ -157,26 +153,6 @@ function(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_szip()
 #    Set_Up_External_Project_zlib()
 #    Set_Up_External_Project_ncurses()
-endfunction()
-
-
-# Generates the parser code based on the grammar files.  Calls a cmake script during build time that takes care of the details
-function(Set_Up_External_Project_ANTLR)
-
-    if(TARGET ANTLR)    
-		return()	
-    endif()
-
-    configure_file(
-        ${Evolvix_Build_ANTLR_In_Script}
-        ${Evolvix_Build_ANTLR_Out_Script}
-        @ONLY
-    )
-
-    add_custom_target(ANTLR
-        COMMAND ${CMAKE_COMMAND} -P "${Evolvix_Build_ANTLR_Out_Script}"
-    )
-
 endfunction()
 
 

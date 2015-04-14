@@ -33,63 +33,80 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
-    include("${CMAKE_SOURCE_DIR}/../../../../CMake/Evolvix_Global_Config.cmake")
-    include(Evolvix_External_Dependencies)
-    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
-    
-    include_directories("${EVOLVIX_SOURCE_DIR}")
-    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-endif()
-
-Set_Up_External_Project_boost()
-Set_Up_External_Project_ANTLR()
-
 # Set the project name
-project(Evolvix_Parser_Lib)
-
-# ANTLR assumes the cpp and hpp files are in the same directory, so we need to include the header dir explicitly
-include_directories("${EVOLVIX_HEADER_ANTLR_DIR}")
-include_directories("${EVOLVIX_HEADER_PARSER_DIR}")
-
-# Put any headers here
-set(Evolvix_Parser_Header_Files
-    "${EVOLVIX_HEADER_DIR}/Parser.hpp"
-)
+project(Evolvix_Parser)
 
 # Grab all the grammar files
-file(GLOB_RECURSE Evolvix_Language_Grammar_Files "${EVOLVIX_SOURCE_GRAMMAR_DIR}/*.g")
+file(GLOB parser_grammar_files "${CMAKE_CURRENT_SOURCE_DIR}/Grammar_Files/*.g")
 
-# And any non-generated source files here
-set(Evolvix_Parser_Source_Files
-    "${EVOLVIX_SOURCE_PARSER_DIR}/Parser.cpp"
+set(Generated_Files_Dir ${CMAKE_CURRENT_SOURCE_DIR}/Generated/Evolvix/Parser)
+
+set(generated_parser_headers)
+set(generated_parser_sources)
+set(generated_token_files)
+
+## Set up the commands for the generated language files
+foreach(grammar_file ${parser_grammar_files})
+
+    # Calculate the names of the generated files
+    get_filename_component(temp_base_name ${grammar_file} NAME_WE)
+    set(lexer_basename      ${temp_base_name}Lexer)
+    set(parser_basename     ${temp_base_name}Parser)
+
+    set(lexer_cpp           ${Generated_Files_Dir}/${lexer_basename}.cpp)
+    set(lexer_hpp           ${Generated_Files_Dir}/${lexer_basename}.hpp)
+    set(parser_cpp          ${Generated_Files_Dir}/${parser_basename}.cpp)
+    set(parser_hpp          ${Generated_Files_Dir}/${parser_basename}.hpp)
+    set(token_file          ${Generated_Files_Dir}/${temp_base_name}.tokens)
+
+    add_custom_command(
+        OUTPUT "${lexer_cpp}" "${lexer_hpp}" "${parser_cpp}" "${parser_hpp}" "${token_file}"
+        MAIN_DEPENDENCY "${grammar_file}"
+        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${Generated_Files_Dir} -P ${ANTLR_3_4_GRAMMAR_PROCESSOR_TEMPLATE}
+        VERBATIM
+    )
+
+    list(APPEND generated_parser_headers "${lexer_hpp}" "${parser_hpp}")
+    list(APPEND generated_parser_sources "${lexer_cpp}" "${parser_cpp}")
+    list(APPEND generated_token_files    "${token_file}")
+
+endforeach()
+
+## Now build the actual library
+
+file(GLOB_RECURSE Parser_Source_Files "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
 )
 
-# And any generated files here
-file(GLOB_RECURSE Evolvix_Generated_Parser_Headers      "${EVOLVIX_HEADER_PARSER_DIR}/*.hpp")
-file(GLOB_RECURSE Evolvix_Generated_Parser_Sources      "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.cpp")
-file(GLOB_RECURSE Evolvix_Generated_Grammar_Token_Files "${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Parser_Generated/*.tokens")
-
-source_group(Grammar_Files           FILES ${Evolvix_Language_Grammar_Files})
-source_group(Generated_Parser_Files  FILES ${Evolvix_Generated_Parser_Sources} ${Evolvix_Generated_Parser_Headers} ${Evolvix_Generated_Grammar_Token_Files} )
+source_group(Grammar_Files           FILES
+    ${parser_grammar_files}
+)
+source_group(Generated_Parser_Files  FILES
+    ${generated_parser_sources}
+    ${generated_parser_headers}
+    ${generated_token_files}
+)
 
 #Construct the library
-add_library(Evolvix_Parser_Lib STATIC 
-    ${Evolvix_Parser_Header_Files}
-    ${Evolvix_Parser_Source_Files}
-    
-    ${Evolvix_Generated_Parser_Sources}
-    ${Evolvix_Generated_Parser_Headers}
-    ${Evolvix_Generated_Grammar_Token_Files}
-    
-    ${Evolvix_Language_Grammar_Files}
+add_library(Evolvix_Parser STATIC
+    ${Parser_Source_Files}
+    ${generated_parser_sources}
 )
 
-target_link_libraries(Evolvix_Parser_Lib
+include_directories(
+    "${CMAKE_CURRENT_SOURCE_DIR}/Include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Generated"
+    "${EVOLVIX_SOURCE_DIR}"
+)
+
+target_link_libraries(Evolvix_Parser
     Internal_Rep_Lib
     Logger_Lib
     BOOST_FILESYSTEM_LIB
+    ANTLR_CPP_3_4
 )
 
-add_dependencies(Evolvix_Parser_Lib ANTLR)
+set_target_properties(Evolvix_Parser PROPERTIES
+	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/Include"
+)
 
+add_subdirectory(Test)

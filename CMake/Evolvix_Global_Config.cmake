@@ -121,13 +121,6 @@ set(EVOLVIX_HEADER_INTREP_DIR   ${EVOLVIX_HEADER_DIR}/Internal_Rep              
 set(EVOLVIX_SOURCE_INTREP_DIR   ${EVOLVIX_SOURCE_LIB_DIR}/Internal_Rep                        CACHE INTERNAL "")
 set(EVOLVIX_BUILD_INTREP_DIR    ${EVOLVIX_BUILD_LIB_DIR}/Internal_Rep                         CACHE INTERNAL "")
 
-# Parser Library
-set(EVOLVIX_HEADER_PARSER_DIR   ${EVOLVIX_HEADER_DIR}/Parser                                  CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_PARSER_DIR   ${EVOLVIX_SOURCE_LIB_DIR}/Parser/Source                       CACHE INTERNAL "")
-set(EVOLVIX_TEST_PARSER_DIR     ${EVOLVIX_SOURCE_LIB_DIR}/Parser/Test                         CACHE INTERNAL "")
-set(EVOLVIX_SOURCE_GRAMMAR_DIR  ${EVOLVIX_SOURCE_PARSER_DIR}/Evolvix_Grammar_Files            CACHE INTERNAL "")
-set(EVOLVIX_BUILD_PARSER_DIR    ${EVOLVIX_BUILD_LIB_DIR}/Parser                               CACHE INTERNAL "")
-
 # Worker
 set(EVOLVIX_SOURCE_WORKERS_DIR  ${EVOLVIX_SOURCE_DIR}/Workers                                 CACHE INTERNAL "")
 set(EVOLVIX_BUILD_WORKERS_DIR   ${EVOLVIX_BUILD_DIR}/Workers                                  CACHE INTERNAL "")
