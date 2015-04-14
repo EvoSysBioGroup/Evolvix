@@ -1030,17 +1030,14 @@ write('config.mk',
 
 gyp_args = [sys.executable, 'tools/gyp_node.py', '--no-parallel']
 
-gyp_args += ['-f', 'cmake']
-
-
-# if options.use_ninja:
-#   gyp_args += ['-f', 'ninja-' + flavor]
-# elif options.use_xcode:
-#   gyp_args += ['-f', 'xcode']
-# elif flavor == 'win':
-#   gyp_args += ['-f', 'msvs', '-G', 'msvs_version=auto']
-# else:
-#   gyp_args += ['-f', 'make-' + flavor]
+if options.use_ninja:
+  gyp_args += ['-f', 'ninja-' + flavor]
+elif options.use_xcode:
+  gyp_args += ['-f', 'xcode']
+elif flavor == 'win':
+  gyp_args += ['-f', 'msvs', '-G', 'msvs_version=auto']
+else:
+  gyp_args += ['-f', 'make-' + flavor]
 
 gyp_args += args
 
