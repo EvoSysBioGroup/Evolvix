@@ -44,8 +44,8 @@
 
 #include <string>
 
-#include "Internal_Rep.hpp"
-#include "Evolvix_Headers/Parser/Parser_Exception.hpp"
+#include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix/Parser_Exception.hpp"
 
 namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace EIR = Evolvix::Internal_Rep;
