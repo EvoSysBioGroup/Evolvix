@@ -147,7 +147,6 @@ set(EVOLVIX_SOURCE_ZLIB_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/zlib/zlib
 set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
-
 function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_ANTLR()
 #    Set_Up_External_Project_LLVM()
@@ -182,7 +181,6 @@ function(Set_Up_External_Project_ANTLR)
     )
 
 endfunction()
-
 
 
 # Build llvm using CMake

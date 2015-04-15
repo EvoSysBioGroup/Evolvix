@@ -1,3 +1,4 @@
+#!/usr/bin/env python
 #  @file  EvolvixBuildScript.py
 #
 #  Licensing of this file is governed by the Evolvix Contributors License Agreement

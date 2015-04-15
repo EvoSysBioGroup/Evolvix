@@ -14,14 +14,20 @@ inputs = copy_all.scp
 # The linux/OS X tasks
 ########################
 
-# There is no prep to do, just build straight-away
-remote_pre_declare = BaTLab/build.sh
+# Expand support packages and prep before build
+remote_pre_declare = BaTLab/prep.sh
 
-# Generate the test list so we can run them seperately
+# Generate the test list so we can run them separately
 remote_declare = BaTLab/test_list.sh
+
+# Now build the project
+remote_pre = BaTLab/build.sh
 
 # Run the tests
 remote_task = BaTLab/test.sh
+
+# Package it all up
+remote_post = BaTLab/package.sh
 
 ########################
 # Windows specific tasks
@@ -39,4 +45,8 @@ x86_64_Windows7_remote_pre = BaTLab/test_list.bat
 # Run the tests
 x86_64_Windows7_remote_task = BaTLab/test.bat
 
+# Package it all up
+x86_64_Windows7_remote_post = BaTLab/package.bat
+
+#post_all = BaTLab/postall.sh
 

@@ -149,6 +149,8 @@ target_link_libraries(Worker_MultiWorker
 
 INSTALL(
     TARGETS Worker_MultiWorker
-    DESTINATION Evolvix/Workers)
+    DESTINATION Evolvix/Workers
+    COMPONENT Evolvix
+)
 
 

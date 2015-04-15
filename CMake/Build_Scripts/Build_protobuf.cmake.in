@@ -107,8 +107,8 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
         )
     endforeach()
 else()
-
-    set(protobuf_CONFIGURE_COMMAND "@EVOLVIX_SOURCE_PROTOBUF_DIR@/configure" --prefix=@EVOLVIX_BUILD_DEPS_DIR@ --libdir=${Protobuf_Lib_Path} --disable-shared)
+    #See issue ESHARED-81 for --disable-maintainer-mode flag explanation
+    set(protobuf_CONFIGURE_COMMAND "@EVOLVIX_SOURCE_PROTOBUF_DIR@/configure" --prefix=@EVOLVIX_BUILD_DEPS_DIR@ --libdir=${Protobuf_Lib_Path} --disable-shared --disable-maintainer-mode)
 
     if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
 		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11 ${Debug_Flag} -O3")
