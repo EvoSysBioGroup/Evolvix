@@ -50,9 +50,11 @@ set(Detected_Packages)
 #endforeach()
 
 # Manually add packages here using list append
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/ANTLR)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/ABCToolbox)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/Evolvix_ABCToolbox_Wrapper)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/node)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/Evolvix_Parser)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_unix)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_win)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/virtualenv)
