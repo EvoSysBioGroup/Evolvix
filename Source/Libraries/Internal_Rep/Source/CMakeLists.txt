@@ -51,6 +51,8 @@ file(GLOB Internal_Rep_CPP_Files            "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 file(GLOB_RECURSE Internal_Rep_Header_Files "${EVOLVIX_HEADER_DIR}/Internal_Rep/*.hpp")
 list(APPEND Internal_Rep_Header_Files       "${EVOLVIX_HEADER_DIR}/Internal_Rep.hpp")
 
+include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include/muParser")
+    
 add_library(Internal_Rep_Lib STATIC 
     ${Internal_Rep_Header_Files}
     ${Internal_Rep_CPP_Files})

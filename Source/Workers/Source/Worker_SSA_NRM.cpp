@@ -41,18 +41,12 @@
 
 #include "Evolvix_Headers/Workers/Worker_SSA_NRM.hpp"
 
-namespace E = ::Evolvix;
-namespace EIR = ::Evolvix::Internal_Rep;
-namespace EMA = ::Evolvix::Model_Analyzer;
-
 int main(int argc, char* argv[]) {
-    E::Worker_SSA_NRM myWorker;
+    Evolvix::Worker_SSA_NRM myWorker;
     return myWorker.Initialize_And_Run(argc, argv);
 }
-
-E::Worker_SSA_NRM::Worker_SSA_NRM() {}
-
-E::Worker_SSA_NRM::~Worker_SSA_NRM() {}
+ 
+/*
 
 void E::Worker_SSA_NRM::Run() {
     E::Model_Analyzer::SSA_NRM NRM_Simulator;
@@ -69,3 +63,4 @@ void E::Worker_SSA_NRM::Run() {
     NRM_Simulator.Start(TSM);
     ELOG(INFO) << "SSA_NRM_Worker finished.";
 }
+ */

@@ -60,16 +60,17 @@ namespace Evolvix {
     public:
         Coordinator(BFS::path);
         
-		~Coordinator();
+        ~Coordinator(){};
         
-        void Run_Quest(BFS::path);
-        void Run_Quest(EPB::Quest*);
-        void Parse_Quest(BFS::path, BFS::path);
-        EPB::Quest* Parse_Quest(BFS::path);
+        void RunQuest(BFS::path);
+        void ParseQuestToDisk(BFS::path, BFS::path);
+        EPB::Quest* ParseQuest(BFS::path);
         
     private:
-        void Write_EPB_To_File(EPB::Quest*, BFS::path);
-        BFS::path Application_File_Path;
+        void writeEPBFile(EPB::Quest*, BFS::path);
+        void writeDebugFile(EPB::Quest*, BFS::path);
+        std::string getRunCmd(BFS::path);
+        BFS::path applicationFilePath;
     };
 }
 #endif	/* COORDINATOR_H */

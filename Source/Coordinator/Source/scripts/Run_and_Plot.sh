@@ -68,10 +68,6 @@ mkdir -p "Results/Most_Recent/Quest" | tee -a "${FIXED_LOG_PATH}"
 [ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." | tee -a "${FIXED_LOG_PATH}" && exit -1
 [[ ! (-a $1) ]] && echo -e "Text based Quest file parameter ${1} is not a valid file.  Exiting Run and Plot script." | tee -a "${FIXED_LOG_PATH}" && exit -1
 [[ ! (-a ${2}.epb ) ]] && echo -e "Processed Quest file parameter ${2} is not a valid file.  Exiting Run and Plot script." | tee -a "${FIXED_LOG_PATH}" && exit -1
-if [[ ! (($3 == "stochastic") || ($3 == "deterministic"))]]; then
-echo -e "Simulation type: $3 is not valid.  Exiting Run and Plot script." | tee -a "${FIXED_LOG_PATH}"
-exit -1
-fi
 
 QUEST_TXT_FILE_NAME=${1}
 QUEST_EPB_FILE_NAME=${2}.epb
@@ -90,11 +86,7 @@ cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
 pushd Results/Most_Recent/Raw_Time_Series >> "${FIXED_LOG_PATH}"
 
 # Set the appropriate worker binary to use
-if [ ${SIMULATION_TYPE} == "stochastic" ]; then
-  WORKER_BIN=Worker_SSA_SDM
-elif [ ${SIMULATION_TYPE} == "deterministic" ]; then
-  WORKER_BIN=Worker_DAE_IDAS_Dense
-fi
+WORKER_BIN=Worker_MultiWorker
 
 Build_IntDir=""
 if [[ "$( basename "${APPLICATION_DIR}")" == "Debug" ]] ; then

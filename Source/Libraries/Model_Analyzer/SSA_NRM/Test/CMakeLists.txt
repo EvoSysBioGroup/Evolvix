@@ -48,6 +48,8 @@ file(GLOB SSA_NRM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
 add_executable(SSA_NRM_Tests ${SSA_NRM_Test_CPP_Files} ${SSA_NRM_Test_Headers})
 
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
+
 add_dependencies(SSA_NRM_Tests gmock gtest)
 
 target_link_libraries(SSA_NRM_Tests

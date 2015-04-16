@@ -1,4 +1,7 @@
-muparser_v*/build/*
+muparser_v*/build/*/*.sdf
+muparser_v*/build/*/*.suo
+muparser_v*/build/*/*.user
+muparser_v*/build/*/obj/*
 muparser_v*/lib/*
 muparser_v*/example1_example1.o.d
 muparser_v*/Makefile

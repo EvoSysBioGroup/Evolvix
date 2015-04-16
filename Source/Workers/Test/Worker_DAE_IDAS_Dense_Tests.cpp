@@ -42,8 +42,8 @@
 #include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
 #include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/timeseries_values_observer.hpp"
 
 
 TEST(myCase, myTest) {

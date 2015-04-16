@@ -41,24 +41,3 @@
 
 #include "Evolvix_Headers/Tool/Random_Number_Generator.hpp"
 
-namespace E = ::Evolvix;
-
-E::Random_Number_Generator::Random_Number_Generator() {}
-
-E::Random_Number_Generator::~Random_Number_Generator() {}
-
-E::Random_Number_Generator::result_type E::Random_Number_Generator::operator()() {
-    return MT_Gen();
-}
-
-void E::Random_Number_Generator::Seed(uint32_t Seed_vpar) {
-    MT_Gen.seed(Seed_vpar);
-}
-
-E::Random_Number_Generator::result_type E::Random_Number_Generator::min() BOOST_PREVENT_MACRO_SUBSTITUTION {
-    return MT_Gen.min();
-}
-
-E::Random_Number_Generator::result_type E::Random_Number_Generator::max() BOOST_PREVENT_MACRO_SUBSTITUTION {
-    return MT_Gen.max();
-}

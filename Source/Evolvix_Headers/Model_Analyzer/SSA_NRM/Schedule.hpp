@@ -60,7 +60,7 @@
 
 
 namespace Evolvix {
-    namespace Model_Analyzer {
+    namespace Analyzers {
         namespace NRM {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Stores information about a Part.
@@ -71,24 +71,6 @@ namespace Evolvix {
         ///  @brief     Default constructor
         ///
         Schedule();
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Nondefault constructor
-        ///  @param     event_id parameter is used to set the first Events ID
-        ///  @param     time parameter is used to set the first events time in the schedule
-        ///
-        Schedule(const Evolvix::Event_ID, const double);
-
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Nondefault constructor
-        ///  @param     number_of_events sets the initial number of events in the schedule
-        ///
-        Schedule(const std::size_t);
-
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Destructor
-        ///
-        ~Schedule();
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Adds a new event to the schedule
@@ -150,13 +132,11 @@ namespace Evolvix {
         const std::size_t NULL_EVENT;
 
 
-        
     private:
 
         // This could be bad if events have either sparse or very high ID's. A map would be better
         // in those cases.  However, currently they do not and performance is better by accessing an index.
         std::vector<double> events; ///< The list of events and their times, indexed by event id
-
         std::multimap<double, Evolvix::Event_ID> schedule;
 
         ////////////////////////////////////////////////////////////////////////////////

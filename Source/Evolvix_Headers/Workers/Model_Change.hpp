@@ -45,7 +45,6 @@
 #include <istream>
 #include <sstream>
 #include <iostream>
-#include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 
 namespace Evolvix {
 class Model_Change {

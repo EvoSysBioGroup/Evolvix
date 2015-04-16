@@ -44,7 +44,7 @@
 
 #include "Evolvix_Headers/Workers/Worker.hpp"
 #include "Evolvix_Headers/Model_Analyzer/CFD/CFD.hpp"
-#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/TimeSeries_Amounts_Manager.hpp"
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/timeseries_values_observer.hpp"
 
 #include <boost/numeric/ublas/matrix.hpp>
 #include <boost/numeric/ublas/io.hpp>
