@@ -44,138 +44,104 @@
 #include <set>
 
 namespace E = ::Evolvix;
-namespace EMA = ::Evolvix::Model_Analyzer;
+namespace EMA = ::Evolvix::Analyzers;
 
 EMA::SSA_NRM::SSA_NRM()
 : POW_2_21(pow(2, 21))
 {}
 
-EMA::SSA_NRM::~SSA_NRM() {}
-
-void EMA::SSA_NRM::Initialize(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    /// \todo create the RNG from outside the SSA_NRM simulator
+void EMA::SSA_NRM::initialize(Task_ptr task) {
     
-    #if defined(__linux__) || defined(__APPLE__)
-        std::ifstream Dev_Random("/dev/urandom", std::ios::in|std::ios::binary);
-        assert(!Dev_Random.fail());
+#if defined(__linux__) || defined(__APPLE__)
+    std::ifstream dev_random("/dev/urandom", std::ios::in|std::ios::binary);
+    assert(!dev_random.fail());
     
-        //read a 32 byte block
-        int Block;
-        Dev_Random.read((char*)&Block, sizeof(int));
-        RNG.Seed(Block);
-    #elif _WIN32
-        /// \todo The simulations need to be at least 1 millisecond apart,
-        /// which should be the case, but we shouldn't rely on it.
-		RNG.Seed((uint32_t)GetTickCount());
-    #else
-        RNG.Seed(0);
-        ELOG(WARNING) << "Can't detect the OS, so the random number generator"
-                         "seed is defaulting to zero.";
-    #endif
-
-    Time_Offset = 0;
-    Set_Time(Interface_rpar.Get_EIR__Time__Simulation_Start());
-    Time_Stop = Interface_rpar.Get_EIR__Time__Simulation_Stop();
-    Time_Stop += Interface_rpar.Get_EIR__Time__Simulation_Stop()*1.0e-9; //Time gets increased by a bit to include in TSM
-    Initialize_Parts(Interface_rpar);
-    Initialize_Actions(Interface_rpar);
-    Initialize_Affected_Actions(Interface_rpar);
-    Initialize_Calendar(Interface_rpar);
+    //read a 32 byte block
+    int block;
+    dev_random.read((char*)&block, sizeof(int));
+    rng.Seed(block);
+#elif _WIN32
+    /// \todo The simulations need to be at least 1 millisecond apart,
+    /// which should be the case, but we shouldn't rely on it.
+    rng.Seed((uint32_t)GetTickCount());
+#else
+    rng.Seed(0);
+    ELOG(WARNING) << "Can't detect the OS, so the random number generator"
+    "seed is defaulting to zero.";
+#endif
+    
+    auto model = task->model;
+    auto simulator = task->simulator;
+    
+    time_offset = 0;
+    setTime(simulator->start_time);
+    
+    time_stop = simulator->stop_time;
+    initializeModel(model);
+    initializeCalendar();
 }
 
-void EMA::SSA_NRM::Initialize_Parts(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
+void EMA::SSA_NRM::initializeModel(Model_ptr model) {
+    auto parts = model->getParts();
+    if(parts.empty()) throw Worker_Exception("Zero parts in the Evolvix internal representation");
     
-    resize_Parts_List(Interface_rpar.Get_EIR__Part__ID_Maximal());
+    auto model_actions = model->getActions();
+    if(model_actions.empty()) throw Worker_Exception("Zero actions in the Evolvix internal representation.");
+    
+    Action_ID id = 0;
+    for(auto& model_action : model_actions) {
+        auto current_action = std::make_shared<NRM::Action>(id);
+        actions[id] = current_action;
+        
+        auto affected_parts = model->getPartsOfAction(model_action);
+        
+        for(auto& affected_part : affected_parts) {
+            auto net_change = tool::getNetChange(affected_part, model_action);
+            if(net_change != 0) current_action->addAffectedPart(affected_part, net_change);
+        }
+        
+        current_action->setPropensityFunction(tool::getPropensity(model_action), affected_parts);
+        id++;
+    }
+    
+    for(auto& action : actions) setDependentPropensities(action.second);
+}
 
-    for (Part_ID part_id = 0; part_id < Interface_rpar.Get_EIR__Part__ID_Maximal(); ++part_id) {
-        if (Interface_rpar.Get_EIR__Part__Exists(part_id)) {
-            active_parts.insert(part_id);
-            parts[part_id].Change_Amount(Interface_rpar.Get_EIR__Part__Amount_Initial(part_id));
-            parts[part_id].Update_Previous_Amount();
+void EMA::SSA_NRM::setDependentPropensities(NRM::Action_ptr dependent_action) {
+    std::vector<NRM::Action_ptr> dependent_propensities;
+    auto parts_affected = action->getAffectedParts();
+    
+    //for each action, look to see if its propensity function uses any of the parts affected
+    for(auto& action : actions) {
+        auto propensity_function = action.second->getPropensityFunction();
+        auto variables = propensity_function.GetUsedVar();
+        
+        if(checkForSharedPart(parts_affected, variables)) dependent_propensities.push_back(action.second);
+    }
+    dependent_action->setPropensityDependencies(dependent_propensities);
+}
+
+bool EMA::SSA_NRM::checkForSharedPart(const std::vector<Symbol_ptr>& parts_affected,
+                                      const mu::varmap_type& variables) const {
+    for(auto& variable : variables) {
+        auto name = variable.first;
+        
+        for(auto& part : parts_affected){
+            if(name == part->name) return true;
         }
     }
-
-    if(parts.size() < 1) {
-        throw Worker_Exception("Zero parts in the Evolvix internal representation during NRM initialization.");
-    }
+    return false;
 }
 
-void EMA::SSA_NRM::Initialize_Actions(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    
-    resize_Actions_List(Interface_rpar.Get_EIR__Action__ID_Maximal());
+void EMA::SSA_NRM::initializeCalendar() {
 
-    for (Action_ID action_id = 0; action_id < Interface_rpar.Get_EIR__Action__ID_Maximal(); ++action_id) {
-        if (Interface_rpar.Get_EIR__Action__Exists(action_id)) {
-            active_actions.insert(action_id);
-        }
-    }
-    
-    if(active_actions.size() < 1) {
-        throw Worker_Exception("Zero actions in the Evolvix internal representation during NRM initialization.");
-    }
-    
-    Initialize_Affected_Parts(Interface_rpar);
-    Initialize_Propensities(Interface_rpar);
-}
-
-void EMA::SSA_NRM::Initialize_Affected_Parts(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    
-    affected_parts.resize(actions.size());
-
-    for (const auto action : active_actions) {
-        for (const auto affected_part_id : Interface_rpar.Get_EIR__Action__AffectedBy_Part__ID(action)) {
-            double Net_Change = Interface_rpar.Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction(action, affected_part_id);
-            if (Net_Change != 0.0){
-                NRM::Part* Affected_Part_ptr = &parts[affected_part_id];
-                affected_parts[action].insert(std::pair<std::size_t, double>(affected_part_id, Net_Change));
-                actions[action].Add_Affected_Part(&parts[affected_part_id], Net_Change);
-            }
-        }
-    }
-}
-
-void EMA::SSA_NRM::Initialize_Affected_Actions(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-
-    affected_actions.resize(actions.size());
-    
-    // This is confusing... It finds all the actions that are affected by every other action by comparing affected_parts from the first action with parts_consumed of the second action
-
-    for (const auto action_1st : active_actions) {
-        for (const auto& affected_part : affected_parts[action_1st]) {
-            for (const auto action_2nd : active_actions) {
-
-                std::vector<Evolvix::Part_ID> parts_consumed = Interface_rpar.Get_EIR__Action__Parts_Consumed(action_2nd);
-                
-                for (const auto part_consumed_id : parts_consumed) {
-                    if (part_consumed_id == parts[affected_part.first].ID()) {
-                        affected_actions[action_1st].insert(action_2nd);
-                    }
-                }
-            }
-        }
-    }
-}
-
-void EMA::SSA_NRM::Initialize_Propensities(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-    //the index of the Memo_ID strings corresponds to a Part_ID
-    const std::vector<std::string> Memo_IDs = Interface_rpar.Get_EIR__Part_Memo_IDs();
-    
-    for (const auto action : active_actions) {
-        //create the Propensity Function and set its expression
-        std::string Propensity_Expression = Interface_rpar.Get_EIR__Action__PropensityFunction_MuParserString(action);
-        actions[action].Set_Propensity_Function(Propensity_Expression, parts, Memo_IDs);
-    }
-}
-
-void EMA::SSA_NRM::Initialize_Calendar(const Evolvix::Internal_Rep::Interface_Output& Interface_rpar) {
-
-    for (const auto active_action : active_actions) {
-        if (actions[active_action].Propensity() > 0.0)
+    for (const auto action : actions) {
+        if (action.second->getPropensity() > 0.0)
         {
-            double action_time = Draw_Exp_Dist_Event_Time(actions[active_action].Propensity());
+            double action_time = Draw_Exp_Dist_Event_Time(action.second->getPropensity());
             if (!std::isinf(action_time)) {
                 if (!(action_time < 0.0)) {
-                    event_calendar.Add_Event(active_action, action_time);
+                    event_calendar.Add_Event(action.first, action_time);
                 }
                 else {
                     throw ::Evolvix::Worker_Exception("Negative event time in NRM calendar initialization.");
@@ -185,20 +151,17 @@ void EMA::SSA_NRM::Initialize_Calendar(const Evolvix::Internal_Rep::Interface_Ou
     }
 }
 
-void EMA::SSA_NRM::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
-
-    TSM_rpar.Model_ref = this;
-
+void EMA::SSA_NRM::start(Evolvix::Query::EvolvixTSO& tso) {
     if (event_calendar.Next_Event() == event_calendar.NULL_EVENT) {
-        Set_Time(Time_Stop);
-        TSM_rpar.Report_Requested_Amounts(Current_Time());
+        setTime(time_stop);
+        tso.report(getTime());
         ELOG(WARNING) << "No Actions occured. All initial propensities were zero.";
         return;
     }
 
-    if (Current_Time() > Time_Stop) {
-        Set_Time(Time_Stop);
-        TSM_rpar.Report_Requested_Amounts(Current_Time());
+    if (getTime() > time_stop) {
+        setTime(time_stop);
+        tso.report(getTime());
         ELOG(WARNING) << "No Actions occured. Start time was after stop time.";
         return;
     }
@@ -207,35 +170,34 @@ void EMA::SSA_NRM::Start(Evolvix::Query::TimeSeries_Amounts_Manager& TSM_rpar) {
 
         Step_Forward();
 
-        if (Current_Time() > Time_Stop) {
-            Set_Time(Time_Stop);
-            TSM_rpar.Report_Requested_Amounts(Current_Time());
+        if (getTime() > time_stop) {
+            setTime(time_stop);
+            tso.report(getTime());
             break;
         }
-
-        TSM_rpar.Report_Requested_Amounts(Current_Time());
+        tso.report(getTime());
     }
 }
 
-void EMA::SSA_NRM::Set_Time(const double new_time){
+void EMA::SSA_NRM::setTime(const double new_time){
 
-    Time_Epochs.clear();
-    Time_Epochs.push_back(new_time);
-    Time_Offset = 0.0;
+    time_epochs.clear();
+    time_epochs.push_back(new_time);
+    time_offset = 0.0;
 }
 
 
 void EMA::SSA_NRM::Begin_New_Epoch() {
 
-    Time_Epochs.push_back(Time_Offset);
-    event_calendar.Adjust_All_Events(-1 * Time_Offset);
-    Time_Offset = 0.0;
+    time_epochs.push_back(time_offset);
+    event_calendar.Adjust_All_Events(-1 * time_offset);
+    time_offset = 0.0;
 }
 
-double EMA::SSA_NRM::Current_Time() const {
+double EMA::SSA_NRM::getTime() const {
     double current_time = 0.0;
-    for (const auto epoch_time : Time_Epochs) current_time += epoch_time;
-    current_time += Time_Offset;
+    for (const auto epoch_time : time_epochs) current_time += epoch_time;
+    current_time += time_offset;
     
     if (current_time > std::numeric_limits<double>::max()) {
         throw ::Evolvix::Worker_Exception("Simulation time has grown larger than a double");
@@ -247,7 +209,7 @@ double EMA::SSA_NRM::Current_Time() const {
 double EMA::SSA_NRM::Draw_Exp_Dist_Event_Time(double event_propensity) {
     boost::random::exponential_distribution<> Exp_Dist;
     Exp_Dist.param(event_propensity);
-    return Exp_Dist(RNG);
+    return Exp_Dist(rng);
 }
 
 void EMA::SSA_NRM::Step_Forward() {
@@ -256,32 +218,27 @@ void EMA::SSA_NRM::Step_Forward() {
     E::Event_ID next_event = event_calendar.Next_Event();
 
     // Move time forward to next event
-    Advance_Offset_Time_To(event_calendar.Next_Event_Time());
-
-    // fire next event and update parts
-    for (const auto& affected_part : affected_parts[next_event]) {
-        parts[affected_part.first].Change_Amount(affected_part.second);
-    }
+    Advance_OffsetTime_To(event_calendar.Next_Event_Time());
 
     // Update affected actions' propensities and firing times, then update the schedule
-    double adjusted_magnitude = Time_Offset / POW_2_21;  // Save some calculations below
-    for (const auto affected_action : affected_actions[next_event]) {
+    double adjusted_magnitude = time_offset / POW_2_21;  // Save some calculations below
+    for (const auto affected_action : actions[next_event]) {
         actions[affected_action].Update_Propensity();
         if (actions[affected_action].Propensity() > 0.0)
         {
             double updated_firing_time = Draw_Exp_Dist_Event_Time(actions[affected_action].Propensity());
             
             if (!std::isinf(updated_firing_time)) {
-                // Determine if the Time_Offset has grown too large in relation to the individual event times
+                // Determine if the time_offset has grown too large in relation to the individual event times
                 if (adjusted_magnitude > updated_firing_time) {
                     Begin_New_Epoch();
                     adjusted_magnitude = 0.0;
                 }
                 if (event_calendar.Scheduled_Event(affected_action)) {
-                    event_calendar.Update_Event(affected_action, Time_Offset + updated_firing_time);
+                    event_calendar.Update_Event(affected_action, time_offset + updated_firing_time);
                 }
                 else {
-                    event_calendar.Add_Event(affected_action, Time_Offset + updated_firing_time);
+                    event_calendar.Add_Event(affected_action, time_offset + updated_firing_time);
                 }
             }
             else if (event_calendar.Scheduled_Event(affected_action)) {
@@ -294,56 +251,12 @@ void EMA::SSA_NRM::Step_Forward() {
     }
 }
 
-void EMA::SSA_NRM::resize_Actions_List(std::size_t new_size){
-    if (new_size > actions.size()) {
-        for (std::size_t new_action_id = actions.size(); new_action_id < new_size; new_action_id++) {
-            actions.push_back(Action(new_action_id));
-        }
+void EMA::SSA_NRM::Advance_OffsetTime_To(const double new_offset) {
+    if (new_offset < time_offset) {
+        throw ::Evolvix::Worker_Exception("Simulation time was being set backwards in SSA_NRM::Advance_OffsetTime_To.");
     }
-    else if (new_size < actions.size()) {
-        actions.resize(new_size);
-    }
+    time_offset = new_offset;
 }
 
-void EMA::SSA_NRM::resize_Parts_List(std::size_t new_size){
-    if (new_size > parts.size()) {
-        for (std::size_t new_part_id = parts.size(); new_part_id < new_size; new_part_id++) {
-            parts.push_back(NRM::Part(new_part_id));
-        }
-    }
-    else if (new_size < parts.size()) {
-        parts.resize(new_size);
-    }
-}
-
-void EMA::SSA_NRM::Advance_Offset_Time_To(const double new_offset) {
-
-    if (new_offset < Time_Offset) {
-        throw ::Evolvix::Worker_Exception("Simulation time was being set backwards in SSA_NRM::Advance_Offset_Time_To.");
-    }
-    Time_Offset = new_offset;
-}
-
-Evolvix::Action_ID EMA::SSA_NRM::Next_Event() {
-    return event_calendar.Next_Event();
-}
-
-void EMA::SSA_NRM::Set_Random_Number_Generator(E::Random_Number_Generator& RNG_rpar) {
-    RNG = RNG_rpar;
-}
-
-double EMA::SSA_NRM::Get_Part_Amount(const Evolvix::Part_ID ID_vpar) const {
-    return parts[ID_vpar].Get_Amount();
-}
-
-double EMA::SSA_NRM::Get_Part_Amount_PreviousTimeStep(const Evolvix::Part_ID ID_vpar) const {
-    return parts[ID_vpar].Get_Previous_Amount();
-}
-
-double EMA::SSA_NRM::Get_Interpolated_Amount(const Evolvix::Part_ID ID_vpar, const double Time_vpar) const {
-    return parts[ID_vpar].Get_Previous_Amount();
-}
-
-double EMA::SSA_NRM::Get_Interpolated_Time(const Evolvix::Part_ID ID_vpar, const double Amount_vpar) const {
-    return Current_Time();
-}
+Evolvix::Action_ID EMA::SSA_NRM::Next_Event() { return event_calendar.Next_Event();}
+void EMA::SSA_NRM::Set_Random_Number_Generator(E::Random_Number_Generator& rng_vpar) { rng = rng_vpar;}

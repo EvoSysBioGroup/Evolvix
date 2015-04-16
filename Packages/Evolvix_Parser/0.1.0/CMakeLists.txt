@@ -103,6 +103,7 @@ target_link_libraries(Evolvix_Parser
     Logger_Lib
     BOOST_FILESYSTEM_LIB
     ANTLR_CPP_3_4
+    MUPARSER_LIB
 )
 
 set_target_properties(Evolvix_Parser PROPERTIES

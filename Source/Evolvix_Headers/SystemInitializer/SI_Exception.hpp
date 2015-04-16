@@ -1,5 +1,5 @@
 /// 
-///  @file  CLUI_Exception.hpp
+///  @file  SI_Exception.hpp
 ///  
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
 ///  as described at http://evolvix.org/intro/legal
@@ -39,8 +39,8 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Evolvix_CLUI_Exception_hpp
-#define Evolvix_CLUI_Exception_hpp
+#ifndef Evolvix_SI_Exception_hpp
+#define Evolvix_SI_Exception_hpp
 
 #include <stdexcept>
 

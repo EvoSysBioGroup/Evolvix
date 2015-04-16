@@ -52,6 +52,8 @@ add_executable(CFD_Tests
 
 add_dependencies(CFD_Tests gmock gtest)
 
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
+
 target_link_libraries(CFD_Tests
                       CFD_Lib
                       gmock

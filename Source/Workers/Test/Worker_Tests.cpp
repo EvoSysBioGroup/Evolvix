@@ -76,7 +76,8 @@ int main(int argc, char **argv) {
 class Prog_Opts_Tests : public ::testing::Test {
 protected:
     virtual void SetUp() {
-        Run_Regex = boost::regex("Test run.");
+        Run_Regex = boost::regex("Writing Output Files");
+        Help_Regex = boost::regex("Usage:");
 
         BFS::current_path(Build_Dir);
     }
@@ -118,38 +119,57 @@ protected:
         if(boost::regex_search(Output_rpar, Regex_rpar)) return true;
         return false;
     }
+    
+
+    void remove_ts_output(const std::string& output_path) {
+        
+        const boost::regex ts_file_filter("TS_.*");
+        
+        BFS::directory_iterator dir_end;
+        for(BFS::directory_iterator current_file(output_path);
+            current_file != dir_end; ++current_file)
+        {
+            // Ignore anything that is not a regular file
+            if(!BFS::is_regular_file(current_file->status())) continue;
+
+            boost::smatch matches;
+            if(boost::regex_match( current_file->path().filename().string(), matches, ts_file_filter)){
+                BFS::remove(current_file->path().filename().string());
+            }
+        }
+    }
 
     boost::regex Run_Regex;
+    boost::regex Help_Regex;
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
-    auto Info_Long_Opt  = Get_Ret_Code_And_Output("Worker_Mock --Help");
-    auto Info_Short_Opt = Get_Ret_Code_And_Output("Worker_Mock -h");
+    auto Info_Long_Opt  = Get_Ret_Code_And_Output("Worker_MultiWorker --Help");
+    auto Info_Short_Opt = Get_Ret_Code_And_Output("Worker_MultiWorker -h");
 
     EXPECT_EQ(0, Info_Long_Opt.first);
     EXPECT_EQ(0, Info_Short_Opt.first);
 
     //checks that the help menu displays and that Worker_Mock's
     //Define_Extra_Opts function is called.
-    std::string Regex_str("Mock_Extra_Opt");
-    boost::regex Regex(Regex_str);
-    EXPECT_TRUE(Regex_Found(Info_Long_Opt.second, Regex));
-    EXPECT_TRUE(Regex_Found(Info_Short_Opt.second, Regex));
+    EXPECT_TRUE(Regex_Found(Info_Long_Opt.second, Help_Regex));
+    EXPECT_TRUE(Regex_Found(Info_Short_Opt.second, Help_Regex));
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
-    auto Info = Get_Ret_Code_And_Output("Worker_Mock 2>&1");
+    auto Info = Get_Ret_Code_And_Output("Worker_MultiWorker 2>&1");
     EXPECT_EQ(1, Info.first); //ret code is 1 because default quest not found
-	std::string Regex_str("Could not find Quest file at *");
+	std::string Regex_str("Could not find Quest file at");
 	boost::regex Regex(Regex_str);
 	EXPECT_TRUE(Regex_Found(Info.second, Regex));
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
     BFS::copy("Quest_Files/Default_Quest.Evolvix.epb",
-              "Default_Quest.Evolvix.epb");
-    auto Info = Get_Ret_Code_And_Output("Worker_Mock");
+              "./Default_Quest.Evolvix.epb");
+    auto Info = Get_Ret_Code_And_Output("Worker_MultiWorker");
     BFS::remove("./Default_Quest.Evolvix.epb");
+    remove_ts_output(BFS::current_path().string());
 
     //check that the worker ran successfully
     EXPECT_EQ(0, Info.first); //ret code should be 0
@@ -157,18 +177,20 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
 }
 
 TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
-    auto Info = Get_Ret_Code_And_Output("Worker_Mock Bad_Path.epb");
+    auto Info = Get_Ret_Code_And_Output("Worker_MultiWorker Bad_Path.epb");
     EXPECT_EQ(1, Info.first);
 }
 
 TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
-    std::string Cmd1 = "Worker_Mock Quest_Files/Transcription_Translation.epb";
+    std::string Cmd1 = "Worker_MultiWorker Quest_Files/Transcription_Translation.epb";
     auto Info_Positional
         = Get_Ret_Code_And_Output(Cmd1.c_str());
 
-    std::string Cmd2 = "Worker_Mock -qQuest_Files/Transcription_Translation.epb";
+    std::string Cmd2 = "Worker_MultiWorker -qQuest_Files/Transcription_Translation.epb";
     auto Info_Explicit
         = Get_Ret_Code_And_Output(Cmd2.c_str());
+    
+    remove_ts_output(BFS::current_path().string());
 
     //check that the worker ran
     EXPECT_EQ(0, Info_Positional.first);
@@ -179,12 +201,12 @@ TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
 
 TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
     auto Info
-        = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb -h");
+        = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb -h");
     EXPECT_EQ(0, Info.first);
 
     //checks that the help menu displays and that Worker_Mock's
     //Define_Extra_Opts function is called.
-    EXPECT_TRUE(Regex_Found(Info.second, boost::regex("Mock_Extra_Opt*")));
+    EXPECT_TRUE(Regex_Found(Info.second, Help_Regex));
 
     //check that the worker did not run
     EXPECT_FALSE(Regex_Found(Info.second, Run_Regex));
@@ -194,68 +216,77 @@ TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
 //in the future, check warning for "overriding initial amount of mRNA"
 TEST_F(Prog_Opts_Tests, Change_Model_Single_Token) {
     auto Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5");
-    EXPECT_EQ(0, Info.first);
+    EXPECT_EQ(1, Info.first);
+// Until this option is reimplmented using the new internal rep, this should fail
+//    EXPECT_EQ(0, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5=");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model \"mRNA 5\"");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA-");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5=10");
+    EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=ABC");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA= 1");
     EXPECT_EQ(1, Info.first);
+    
+    remove_ts_output(BFS::current_path().string());
 }
 
 TEST_F(Prog_Opts_Tests, Change_Model_Multi_Token) {
     auto Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5 Protein=2 Gene=6");
-    EXPECT_EQ(0, Info.first);
+    EXPECT_EQ(1, Info.first);
+// Until this option is reimplmented using the new internal rep, this should fail
+//    EXPECT_EQ(0, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5TF=2");
     EXPECT_EQ(1, Info.first);
 
     Info
-    = Get_Ret_Code_And_Output("Worker_Mock Quest_Files/Transcription_Translation.epb "
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5,TF=2");
     EXPECT_EQ(1, Info.first);
+
+    remove_ts_output(BFS::current_path().string());
 }

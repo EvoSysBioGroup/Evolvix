@@ -36,8 +36,14 @@
 cmake_minimum_required(VERSION 3.0)
 
 if(WIN32)
-    message(STATUS "The Evolvix ABCToolbox wrapper is not supported on Windows.")
+    message(WARNING "The Evolvix ABCToolbox wrapper is not supported on Windows.")
 	return()
+endif()
+
+# A temporary guard to force Iratxo's code to work
+if (NOT (TARGET Worker_SSA_SDM AND TARGET Worker_DAE_IDAS_Dense))
+    message(WARNING "Iratxo tried to break the worker.")
+    return()
 endif()
 
 set(package_name Evolvix_ABCToolbox_Wrapper)

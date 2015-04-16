@@ -44,7 +44,6 @@
 
 #include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_NRM/Action.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_NRM/Part.hpp"
 #include "Evolvix_Headers/Model_Analyzer/SSA_NRM/Schedule.hpp"
 #include "Evolvix_Headers/Tool/Random_Number_Generator.hpp"
 #include "Evolvix_Headers/Workers/Worker_Exception.hpp"
@@ -68,14 +67,13 @@
 #endif
 
 namespace Evolvix {
-namespace Model_Analyzer {
-    
+namespace Analyzers {
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief   Produces a stochastic time series of a system of Parts and Actions.
     ///  @details Implements the Sorting Direct Method (J. M. McCollum, et. al.,
     ///           Comput Biol Chem, vol. 30, no. 1, pp. 39–49, Feb. 2006)
     ////////////////////////////////////////////////////////////////////////////////
-    class SSA_NRM : public Model_Analyzer {
+    class SSA_NRM : public ModelAnalyzer {
     public:
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Default constructor.
@@ -84,22 +82,17 @@ namespace Model_Analyzer {
         SSA_NRM();
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Destructor.
-        ///
-        virtual ~SSA_NRM();
-        
-        ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the simulator, and afterwards it is ready to start.
         ///  @details   Uses the interface to get information about the Evolvix model, and uses that information to initialize the simulator.
         ///  @param     Interface to the Evolvix internal representation.
         ///
-        virtual void Initialize(const Internal_Rep::Interface_Output&);
+        virtual void initialize(Task_ptr);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Starts the simulation.
         ///  @details   Can be called after Initialize() completes.  Returns when the simulation time exceeds the stop time.
         ///
-        virtual void Start(Query::TimeSeries_Amounts_Manager&);
+        virtual void start(Evolvix::Query::EvolvixTSO&);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Sets the pseudorandom number generator.
@@ -108,50 +101,16 @@ namespace Model_Analyzer {
         ///
         void Set_Random_Number_Generator(::Evolvix::Random_Number_Generator&);
         
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's Amount will be returned.
-        ///  @return    The Part's current Amount.
-        ///
-        virtual double Get_Part_Amount(const Evolvix::Part_ID) const;
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's previous Amount will be returned.
-        ///  @return    The Part Amount at the previous time step.
-        ///
-        virtual double Get_Part_Amount_PreviousTimeStep(const Part_ID) const;
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @param     Part_ID that determines which Part's previous Amount will be returned.
-        ///  @param     double that is not used
-        ///  @return    The Part Amount at the previous time step.
-        ///
-        virtual double Get_Interpolated_Amount(const Part_ID, const double) const;
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Returns the previous time before the most recent time step.
-        ///  @param     Part_ID of the Part whose Amount we are interested in
-        ///  @param     double which is the Amount of the Part
-        ///  @return    double which is the time before the most recent time step.
-        ///
-        virtual double Get_Interpolated_Time(const Part_ID, const double) const;
-        
     private:
-        ::Evolvix::Random_Number_Generator RNG; ///< Generates the random variables that are used to produce the stochastic time course.
+        ::Evolvix::Random_Number_Generator rng; ///< Generates the random variables that are used to produce the stochastic time course.
         
-        double Time_Offset; ///< Sum of the Time_Epochs and Time_Offset is the current simulation time.
+        double time_offset; ///< Sum of the Time_Epochs and Time_Offset is the current simulation time.
         
-        std::vector<double> Time_Epochs; ///< Sum of the Time_Epochs and Time_Offset is the current simulation time.
+        std::vector<double> time_epochs; ///< Sum of the Time_Epochs and Time_Offset is the current simulation time.
         
-        double Time_Stop; ///< Time to end the simulation.  Not wall clock time.
-
-        std::vector<Action> actions; ///< Stores all of the Actions in the model.
-        std::set<Evolvix::Action_ID> active_actions; ///< Used to track which actions are active in this simulation
+        double time_stop; ///< Time to end the simulation.  Not wall clock time.
         
-        std::vector<NRM::Part> parts; ///< Stores all of the Parts in the model.
-        std::set<Evolvix::Part_ID> active_parts; ///< Used to track which parts are active in this simulation
-        
-        std::vector<std::set<std::size_t>> affected_actions; ///< Associates an action (primary index same as the actions vector) with other actions that require a propensity update when the primary action is fired
-        std::vector<std::set<std::pair<std::size_t, double>>> affected_parts; ///< Associates an action (primary index same as the actions vector) with parts that are changed when the action fires
+        std::unordered_map<Action_ID, NRM::Action_ptr> actions; ///< The Actions are loosely sorted by how often they occur.
         
         NRM::Schedule event_calendar;
 
@@ -161,7 +120,7 @@ namespace Model_Analyzer {
         ///  @brief    Sets the current simulation time. Should only be used to initialize the simulation.
         ///  @param    double that the current time will be set to.
         ///
-        void Set_Time(const double);
+        void setTime(const double);
 
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief    Starts a new epoch and resets time_offset to 0.
@@ -171,7 +130,7 @@ namespace Model_Analyzer {
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Current time in the simulation.
         ///
-        double Current_Time() const;
+        double getTime() const;
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief    Draws a number from an exponential distribution based on an events propensity
@@ -189,7 +148,7 @@ namespace Model_Analyzer {
         ///  @brief    Advances the current simulation time by setting the offset into the future
         ///  @param    double that the offset will be set to
         ///
-        void Advance_Offset_Time_To(const double);
+        void Advance_OffsetTime_To(const double);
 
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     The next event is chosen based on the first item in the event calendar (shortest time to fire).
@@ -198,56 +157,33 @@ namespace Model_Analyzer {
         Evolvix::Action_ID Next_Event();
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Initializes the Parts.
-        ///  @details   Sets Parts' Amount and ID member variables.
-        ///  @param     Interface which provides access to the Internal_Rep.
+        ///  @param     Action_ID of the Action whose dependent propensities will be returned.
+        ///  @return    std::vector<Action*> whose elements point to the Actions with dependent propensities.
         ///
-        void Initialize_Parts(const Internal_Rep::Interface_Output&);
+        void setDependentPropensities(NRM::Action_ptr);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the Actions.
         ///  @details   Sets the actions' ID, Propensity_Function, and Affected_Parts member variables.
-        ///  @param     Interface which provides access to the Internal_Rep.
+        ///  @param      Interface which provides access to the Internal_Rep.
         ///
-        void Initialize_Actions(const Internal_Rep::Interface_Output&);
+        void initializeModel(Model_ptr);
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Initializes the event calendar.
         ///  @details   Populates the calendar with all the currently known events
         ///  @param     Interface which provides access to the Internal_Rep.
         ///
-        void Initialize_Calendar(const Internal_Rep::Interface_Output&);
+        void initializeCalendar();
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Initializes all of the actions' Affected_Parts member variable.
-        ///  @param     Interface which provides access to the Internal_Rep.
-        ///
-        void Initialize_Affected_Parts(const Internal_Rep::Interface_Output&);
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Initializes all of the parts' Affected_Actions list.
-        ///  @param     Interface which provides access to the Internal_Rep.
-        ///
-        void Initialize_Affected_Actions(const Internal_Rep::Interface_Output&);
-
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Initializes the propensities and the propensity functions.
-        ///  @param     Interface which provides access to the Internal_Rep.
-        ///
-        void Initialize_Propensities(const Internal_Rep::Interface_Output&);
-
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Changes the size of the action list
-        ///  @param     The new size of the list as std::size_t
-        ///
-        void resize_Actions_List(std::size_t);
-
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Changes the size of the part list
-        ///  @param     The new size of the list as std::size_t
-        ///
-        void resize_Parts_List(std::size_t);
-
+        ///  @brief     Checks to see if there is a Part within both of the parameters.
+        ///  @param     std::vector<Part_ID>
+        ///  @param     mu::varmap_type which contains Memo_IDs of Parts
+        ///  @param     std::vector<std::string> contains all of the Memo_IDs sorted by their corresponding Part_IDs.
+        ///  @return    bool that returns true if the two parameters share a Part
+        bool checkForSharedPart(const std::vector<Symbol_ptr>&,
+                                const mu::varmap_type&) const;
     };
 }}
 
