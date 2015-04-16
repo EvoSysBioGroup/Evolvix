@@ -43,7 +43,7 @@
 #include "Evolvix_Headers/Tool/nCr.hpp"
 #include "Evolvix_Headers/Types.hpp"
 
-namespace EMA = Evolvix::Model_Analyzer;
+namespace EMA = Evolvix::Analyzers;
 
 TEST(nCr, NZeroChoose1) {
     EXPECT_EQ(EMA::nCr(0,1),0);

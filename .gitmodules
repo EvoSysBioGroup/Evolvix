@@ -4,3 +4,6 @@
 [submodule "DesignDocs"]
 	path = DesignDocs
 	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-DesignDocs
+[submodule "Packages/Timeseries_Observer/0.1.0/Source"]
+	path = Packages/Timeseries_Observer/0.1.0/Source
+	url = gitolite@esbg-git-1.discovery.wisc.edu:RMODEL_IFL_TimeSeriesObserver

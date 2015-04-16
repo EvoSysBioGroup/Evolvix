@@ -170,9 +170,9 @@ void E::CommandLineUI::Run() {
     Evolvix::Coordinator local_coord(Application_File_Path);
 
     if (Var_Map.count("parse_only")){
-        local_coord.Parse_Quest(quest_file_path, BFS::path(Var_Map["parse_only"].as<std::string>()));
+        local_coord.ParseQuestToDisk(quest_file_path, BFS::path(Var_Map["parse_only"].as<std::string>()));
     } else {
-        local_coord.Run_Quest(quest_file_path);
+        local_coord.RunQuest(quest_file_path);
     }
 
 }

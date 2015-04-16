@@ -44,33 +44,39 @@
 
 #include "Evolvix_Headers/Evolvix.hpp"
 #include "boost/lexical_cast.hpp"
+#include <vector>
+#include <string>
+#include <sstream>
+#include <algorithm>
 
 namespace Evolvix {
 
-namespace Tool {
-
-    ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief   Small utility header to perform lexical casts using boost
-    ///  @details 
-    ////////////////////////////////////////////////////////////////////////////////
-        bool                     to_bool(const std::string& str);
-        double                   to_double(const std::string& str);
-        long double              to_longdouble(const std::string& str);
-        float                    to_float(const std::string& str);
+    namespace Tool {
+        ////////////////////////////////////////////////////////////////////////////////
+        ///  @brief   Small utility header to perform lexical casts using boost
+        ////////////////////////////////////////////////////////////////////////////////
         
-        Evolvix::int32           to_int32(const std::string& str);
-        Evolvix::int64           to_int64(const std::string& str);
-        Evolvix::uint32          to_uint32(const std::string& str);
-        Evolvix::uint64          to_uint64(const std::string& str);
+        template<typename Type>
+        inline std::vector<Type> castToVector(const std::string& str){
+            std::vector<Type> vector;
+            
+            std::istringstream streamer(str);
+            std::string token;
+            
+            while(std::getline(streamer, token, ',')){
+                size_t index = token.find_first_of(" \n\r\t");
+                
+                while (index != std::string::npos){
+                    token.erase(index, index+1);
+                    index = token.find_first_of(" \n\r\t");
+                }
+                if(!token.empty()) vector.push_back(boost::lexical_cast<Type>(token));
+            }
+            return vector;
+        }
         
-        Evolvix::Part_ID         to_Part_ID(const std::string& str);
-        Evolvix::TimeSeries_ID   to_TimeSeries_ID(const std::string& str);
-        Evolvix::Action_ID       to_Action_ID(const std::string& str);
-        Evolvix::Simulation_ID   to_Simulation_ID(const std::string& str);
-        
-}}
-
-
-
-
+        template<typename Type>
+        inline Type cast(const std::string& str){ return boost::lexical_cast<Type>(str);}
+    }
+}
 #endif

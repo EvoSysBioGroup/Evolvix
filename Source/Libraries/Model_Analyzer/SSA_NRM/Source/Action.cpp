@@ -1,35 +1,35 @@
-/// 
+///
 ///  @file  Action.cpp
-///  
-///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
-/// 
-///  The license chosen for this file is the BSD-3-Clause 
+///
+///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
-///  
-///  Copyright (c) 6/21/13  Authors and contributors as listed in the corresponding 
+///
+///  Copyright (c) 6/21/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
-///  Redistribution and use in source and binary forms, with or without modification, 
+///  Redistribution and use in source and binary forms, with or without modification,
 ///  are permitted provided that the following conditions are met:
-///   - Redistributions of source code must retain the above copyright notice, 
+///   - Redistributions of source code must retain the above copyright notice,
 ///     this list of conditions and the following disclaimer.
-///   - Redistributions in binary form must reproduce the above copyright notice, 
-///     this list of conditions and the following disclaimer in the documentation 
+///   - Redistributions in binary form must reproduce the above copyright notice,
+///     this list of conditions and the following disclaimer in the documentation
 ///     and/or other materials provided with the distribution.
-///   - Neither the names of authors nor the names of their organizations nor 
-///     the names of other contributors to the project may be used to endorse or promote 
+///   - Neither the names of authors nor the names of their organizations nor
+///     the names of other contributors to the project may be used to endorse or promote
 ///     products derived from this software without specific prior written permission.
-///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
-///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
-///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
-///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
-///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
-///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
-///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
-///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 ///  @todo      none
@@ -41,121 +41,75 @@
 
 #include <Evolvix_Headers/Model_Analyzer/SSA_NRM/Action.hpp>
 
-namespace EMA = ::Evolvix::Model_Analyzer;
+namespace ERM = ::Evolvix::Analyzers::NRM;
 namespace E   = ::Evolvix;
 
-EMA::Action::Action() {
-    throw E::Worker_Exception("Attempted to create an Action with the default constructor.");
-}
-
-EMA::Action::Action(const Evolvix::Action_ID ID_vpar) {
-    id = ID_vpar;
-    Propensity_Function.DefineFun("nCr", nCr, false);
-    Propensity_Function.SetExpr("");
-    propensity = NAN;
-}
-
-EMA::Action::~Action() {}
-
-double EMA::Action::Propensity() const {
-    return propensity;
-}
-
-Evolvix::Action_ID EMA::Action::ID() const {
-    return id;
-}
-
-void EMA::Action::Add_Affected_Part(NRM::Part* affected_part_ptr, double net_change) {
-    //push_back copies Affected_Part_Info_rpar into the vector, so passing by reference is ok
-    Affected_Parts.push_back(std::pair<NRM::Part*, double>(affected_part_ptr, net_change));
-
-    IDs_Of_Affected_Parts.insert(affected_part_ptr->ID());
-}
-
-std::vector<Evolvix::Part_ID> EMA::Action::Get_Affected_Parts() const {
-    std::vector<Evolvix::Part_ID> IDs_Of_Affected_Parts;
-    return IDs_Of_Affected_Parts;
-}
-
-
-void EMA::Action::Update_Propensity() {
-    try {
-        propensity = Propensity_Function.Eval();
-    } catch(mu::Parser::exception_type &Exception) {
-        std::stringstream Msg;
-        Msg
-        << "Could not evaluate the propensity function." << std::endl
-        << Exception.GetMsg() << std::endl
-        << "Action: " << ID() << std::endl
-        << "Function: " << Propensity_Function.GetExpr();
-        
-        throw E::Worker_Exception(Msg.str());
+void ERM::Action::execute() {
+    int i = 0;
+    for(auto& affected_part : affected_parts){
+        affected_part->value += net_changes[i];
+        i++;
     }
+}
 
-    if (propensity < 0 || std::isinf(propensity)) {
-        std::stringstream Msg;
-        Msg
+void ERM::Action::updatePropensity(double& old_propensity, double& new_propensity) {
+    
+    try {
+        old_propensity = propensity;
+        propensity = propensity_function.Eval();
+        new_propensity = propensity;
+    } catch(mu::Parser::exception_type &exception) {
+        std::stringstream msg;
+        msg
+        << "Could not evaluate the propensity function." << std::endl
+        << exception.GetMsg() << std::endl
+        << "Function: " << propensity_function.GetExpr();
+        
+        throw E::Worker_Exception(msg.str());
+    }
+    
+    if(propensity < 0 || !boost::math::isfinite(propensity)) {
+        std::stringstream msg;
+        msg
         << "The Propensity function returned an invalid value." << std::endl
-        << "Function: " << Propensity_Function.GetExpr() << std::endl
+        << "Function: " << propensity_function.GetExpr() << std::endl
         << "Returned: " << propensity;
         
-        throw E::Worker_Exception(Msg.str());
+        throw E::Worker_Exception(msg.str());
     }
 }
 
-void EMA::Action::Set_Propensity_Function(const std::string& Expression_rpar,
-                                          std::vector<NRM::Part>& Parts_rpar,
-                                          const std::vector<std::string>& Memo_IDs_rpar) {
-    Propensity_Function.SetExpr(Expression_rpar);
-    Link_Variables_To_Amounts(Parts_rpar,
-                              Memo_IDs_rpar);
-    Update_Propensity();
+const std::vector<Symbol_ptr>& ERM::Action::getAffectedParts() const {
+    return affected_parts;
 }
 
-void EMA::Action::Link_Variables_To_Amounts(std::vector<NRM::Part>& Parts_rpar,
-                                            const std::vector<
-                                                std::string
-                                            >& Memo_IDs_rpar) {
-    ::mu::varmap_type Variables;
+void ERM::Action::setPropensityFunction(const std::string expression,
+                                        SymbolContainer& parts) {
     
+    propensity_function.SetExpr(expression);
+    linkVariablesToAmounts(parts);
+    propensity = propensity_function.Eval();
+}
+
+void ERM::Action::linkVariablesToAmounts(SymbolContainer& parts) {
     try {
-        Variables = Propensity_Function.GetUsedVar();
+        auto variables = propensity_function.GetUsedVar();
+        
+        for(auto& variable : variables){
+            auto name = variable.first;
+            propensity_function.DefineVar(name, &parts[name]->value);
+        }
+        
     } catch(const mu::Parser::exception_type& Ex_rpar) {
-        std::stringstream Msg;
-        Msg
+        std::stringstream msg;
+        msg
         << "Could not parse the variables." << std::endl
         << Ex_rpar.GetMsg() << std::endl
-        << "Function: " << Propensity_Function.GetExpr();
+        << "Function: " << propensity_function.GetExpr();
         
-        throw Worker_Exception(Msg.str());
-    }
-    
-    for (const auto Var_it : Variables ) {
-        std::string Memo_ID = Var_it.first;
-        
-        //needs to be defined outside of the try-catch block
-        //otherwise ID goes out out scope, and Parts_rpar[ID] doesn't work
-        Part_ID ID;
-        try {
-            ID = EMA::Translate_Memo_ID(Memo_ID, Memo_IDs_rpar);
-        } catch(const Worker_Exception& Ex_rpar) {
-            std::stringstream Msg;
-            Msg
-            << Ex_rpar.what() << std::endl
-            << "Function: " << Propensity_Function.GetExpr() << std::endl;
-            
-            throw Worker_Exception(Msg.str());
-        }
-        
-        for (const auto part : Parts_rpar) {
-            if (part.ID() == ID) {
-                double* Part_Amount_ptr = Parts_rpar[part.ID()].Get_Amount_ptr();
-                Propensity_Function.DefineVar(Memo_ID, Part_Amount_ptr);
-            }
-        }
+        throw Worker_Exception(msg.str());
     }
 }
 
-mu::Parser EMA::Action::Get_Propensity_Function() {
-    return Propensity_Function;
-}
+
+

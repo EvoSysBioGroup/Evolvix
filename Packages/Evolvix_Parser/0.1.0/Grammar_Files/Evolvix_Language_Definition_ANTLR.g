@@ -1,32 +1,5 @@
 grammar Evolvix_Language_Definition_ANTLR ;
 
-// TODO:
-	
-	// 1. Get Line positions etc out of ANTLR; It already works for Lexer Tokens; but we need this for (i) key words, and (ii) parser rules...
-	  	// http://stackoverflow.com/questions/8344264/how-to-get-line-number-in-antlr3-tree-parser-init-action		
-  		// CommonTree ahead = (CommonTree)input.LT(1);   int line = ahead.getToken().getLine();
-  		// int line  = getTreeNodeStream().getTreeAdaptor().getToken( $b_UserName_UIUN.start ).getLine() ;
-				
-				//		std::cout  << "    UserName LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
-				//   	Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
-
-// How to get the full content of a parsing rule: works using the @after clause... (but theire can be weird interactions: crashs if this is called by a rule and the rule containing the rule...
-// b_ReplaceStatement 	
- 	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @after $text...
- 	 //	    @after{  	std::string a = $text   ; }  // same as the cout statement above...
-//  	:	( K_REPLACE ws* K_BY ws* 
-
-
-// TODO: 2013-07-16 I deactivated all "Replace by ..." statements. ; There are some unclear issues with parsing these. 
-//       Back to the drawing board as to whether "Replace by ..." really is the right way of implementing it, before fighting the battle to do it.... 
-//       That will be a separate Jira ticket...
-
-// TODO: 2013-07-17 : Replace the UserName_UIUN and _UNUI etc by using labels as explained in
-		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
-		 					// works without problem, see http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
-
-
-// TODO: Produce an error message whenever users choose an identifier that is actually a keyword.... (else the parser will complain and it looks like as if out of nowhere...)
 
 options
 {
@@ -151,7 +124,6 @@ tokens
 //////
 //////
 
-
 #include "Evolvix/Parser.hpp"
 #include "Evolvix/Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
 
@@ -163,39 +135,19 @@ tokens
 namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = EIR::Protobuf;
 
-
-
-namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
-// namespace EIR_2014	= Evolvix::Evolvix_Internal_Representation  ;  // Eventually replace with EIR!
-
-
 #include <cstdlib>  // atol for debug verbosity
-
 }
-
-// Using the following for defining some variables did not seem to work... the generated code looked strange...
-// @lexer::namespace{ User }
-// @parser::namespace{ User }
-
-
 
 @lexer::header {
 // Evolvix-lexer file automatically produced by ANTLRv3
 // Copyright Laurence Loewe 2011,2012,2013,2014
-
 #include <iostream>
-
-
 }
 
 @parser::header {
 // Evolvix-parser file automatically produced by ANTLRv3
 // Copyright Laurence Loewe 2011,2012,2013,2014
-
 #include <iostream>
-
-// Do not put any variable declarations here; that leads to compiler/linker errors!
-
 }
 
 @lexer::traits 
@@ -226,12 +178,11 @@ namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
 
 @context {
     private:
-        EPB::Quest* myQuest;
-        EIR::Interface_Input*  Quest_Input;
-        EIR::Interface_Output* Quest_Output;
+        EIR::InterfaceInput interface_input;
+                
     public:
-        int Set_Quest(EPB::Quest* quest);
-        
+    	void loadtoQuest(EPB::Quest* quest);
+		void setDefaultVerbosity();                
         // The following debug verbosities are above individual files
         long	Debug_Verbosity_Max; 				// max for all executables like parser, transformers, analyzers.
         
@@ -273,37 +224,25 @@ namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
         	DebugParser__Highes_enum  = 1000000   			// end
 
         } ;
-        
 }
 
 @members {
+	void Evolvix_Language_Definition_ANTLRParser::setDefaultVerbosity(){
+		Debug_Parser_Verbosity              = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+        Debug_Verbosity_Max 				= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
 
-    int Evolvix_Language_Definition_ANTLRParser::Set_Quest(EPB::Quest* quest){
-        if ( quest == NULL ){
-            return -1;
-        }else{
-            this->myQuest = quest;
-            Quest_Input  = new EIR::Interface_Input (myQuest);
-            Quest_Output = new EIR::Interface_Output(myQuest);
-            
-
-            
-            Debug_Parser_Verbosity = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
-        	Debug_Verbosity_Max 				= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-
-        	Debug_Parser_Verbosity_Max 			= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Parser_Verbosity_Max 			= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
         	
         	// TODO adjust the following as needed.
-        	Debug_Transformer_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        	Debug_Analyzer_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        	Debug_Transformer_X_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        	Debug_Analyzer_X_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        
-        	
-        	
-            return 0;
-        }
+        Debug_Transformer_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Analyzer_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Transformer_X_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Analyzer_X_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
     }
+    void Evolvix_Language_Definition_ANTLRParser::loadtoQuest(EPB::Quest* quest){
+		if(quest == NULL ) return;
+		interface_input.loadtoQuestFile(quest);
+	}  
 }
 
 
@@ -357,8 +296,7 @@ c_QuestFile   // returns []
       	long 		Current_Query_ID		; 
       	long 		Current_Task_ID		; 
       	long 		Current_Item_ID		; 
-      	
-      	
+      		
     	}
 	@init
 	{		
@@ -371,32 +309,18 @@ c_QuestFile   // returns []
 		$c_QuestFile::Current_Task_ID = 0;
 		$c_QuestFile::Current_Item_ID = 0;
 		
-		
-		
-		
+
 		// DEBUG: 
 		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_enum ) ) {
 			std::cout << "\n--- Found beginning of:    Category   QuestFile \n";
 		}
-		// TODO get namespace ID... etc whenever context is changed...
 	}
 	: 
 		ws* 
-		// b_ReplaceStatement ws* b_Identifier_or_String_or_ReplaceStatement ws*	
-		//  {  std::cout  << "   c_QuestFile b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier_or_String_or_ReplaceStatement.text << std::endl   ;  }  //  this print... leads to CRASH with ugly seg fault in low level fragment.. 
-
-		// Leftfactor out all whitespace: meaning no rule has to parse whitespace at the begining AND
-		//                                each rule at the lowest level consumes all remaining whitespace at the end
 		( 	  	c_Quest_Statement  		// ws*  
 				|    	c_Statement_Explicit  	// ws*  
 				|  		c_Statement_Implicit  	// ws* 		
 				|		c_DebugStatement
-				
-				//  How to print completely parsed statements
-				// 	{  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  
-				//  this print... leads to CRASH with ugly seg fault in low level fragment.. 
-				//  The same result can be achived without a crash by an @after clause in c_Statement_Implicit accessing $text
-
 				)*
 		EOF 
 	;
@@ -408,9 +332,6 @@ c_Statement_Implicit
 		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
 			std::cout  << "    Complete   Statement_Implicit   after parsing =    " << $text<<  std::endl ; 
 		}
-
-
-
 }
 	:		i_Part_Initialize_Amount 
 		| 	i_Simulate_Easy_Start
@@ -420,19 +341,9 @@ c_Statement_Explicit
 @after{  	
 
 		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
-		//   std::cout  << "    Complete   Statement_Explicit   after parsing =    " << $  text   <<  std::endl ;    // If this is called, it leads to crashes... for  Debug Parser Verbosity =  2000
 		     std::cout  << "    Completed the parsing of an explicit statement  " <<    std::endl ; 
 		}
-
-
-
 }
-				// LESSON LEARNED:
-				//  How to print completely parsed statements
-				// 	{  std::cout  << "   c_QuestFile c_Statement_Implicit = "   << $c_Statement_Implicit.text << std::endl   ;  }  
-				//  this print... leads to CRASH with ugly seg fault in low level fragment.. 
-				//  The same result can be achived without a crash by an @after clause in c_Statement_Implicit accessing $text
-
 	:	
 			c_Action_Statement
 	|		c_Rate_Statement
@@ -441,7 +352,6 @@ c_Statement_Explicit
 
 
 ///////////////////////////////// Quest Statement Begin //////////////////////////////////////////
-
 
 c_Quest_Statement
 	scope {
@@ -474,16 +384,11 @@ c_Quest_Statement
 		}
 	}
 	:
-	
 		'Evolvix' ws*   // TODO: add minimal requested Evolvix version info here??
 		KC_Quest ws* 
 	
-		// LL: There are difficulties with separating UserIndex from numbers... so I will not do UserIndices right now. 
-		// (   b_UserIndex ws+  )   	{  std::cout << "    UserIndex = "  <<$b_UserIndex.text  << std::endl; }
-	
-		//(   b_UserName ws+  )  	// the following works: DEBUG   {  std::cout << "    UserName = "  <<$b_UserName.text  << std::endl; }
-		
-		
+
+			
 		
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
@@ -514,15 +419,10 @@ c_Quest_Statement
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		
-		
 		 S_Bracket_Round_Open   ws*
 		
 		
- 			{     
-			// 	$c_Quest_Statement::UserIndex = $b_UserIndex.text; 
-			//	$c_Quest_Statement::UserName = $b_UserName.text; 
-				
+ 			{     				
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 							std::cout << "    Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
@@ -537,8 +437,6 @@ c_Quest_Statement
 		ws*
 	
 	;	
-	
-	
 ///////////////////////////////// Quest Statement End //////////////////////////////////////////
 
 ///////////////////////////////// Action Statement Start //////////////////////////////////////////
@@ -551,7 +449,7 @@ c_Action_Statement
     	}
 	@init
 	{		
-		$c_Action_Statement::UserName = ""; 
+		$c_Action_Statement::UserName = "unnamed"; 
 		$c_Action_Statement::UserIndex = "";
 		$c_Action_Statement::Currently_Parsed_Action_ID = 0;
 		
@@ -594,30 +492,19 @@ c_Action_Statement
 
 			// Initialize new Action item 
  			{  	
-			// TODO: Return the right type...
-			// TODO: SubCategories cannot yet be provided at this point...
+ 				if($c_Action_Statement::UserIndex != ""){
+					$c_Action_Statement::UserName = $c_Action_Statement::UserName + "_" + $c_Action_Statement::UserIndex;
+				}
+				interface_input.call({"addAction", $c_Action_Statement::UserName});
 			
-			// Get a new action from the Interface or an already existing action if it can be found
-        	$c_Action_Statement::Currently_Parsed_Action_ID = static_cast <Evolvix::Action_ID> (
-        		Quest_Input->Get_Action_ID(	static_cast <Evolvix::Item_ID> ( 	
-        						$c_QuestFile::Current_Namespace_ID	),  // const Evolvix::Item_ID,
-                                $c_Action_Statement::UserName , 		// const std::string&,
-                                $c_Action_Statement::UserIndex , 		// const std::string&,
-                                "" , 									// const std::string&,    TODO: What is this? Subcategory?
-                                0 ) 									// const Evolvix::Item_ID)  
-                ) ;
-					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-						std::cout << "    Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
-					}
-				// DEBUG:
-
+			// DEBUG: 
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					std::cout << "    Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
+				}
 			} 
 		
 		(
 		
-		//////////////////////////////
-		//
 		// decide if dot notation OR curly bracket notation OR implicit notation
 		(  	// Dot notation
 			// TODO: The following code will need a lot of left-factoring....
@@ -630,39 +517,23 @@ c_Action_Statement
 			 S_Bracket_Round_Open   ws*
 			 
 			 (
-				 
 				// Option 1: A keyword follows (and no implicit notation)
 				// Branch to the various sections in order for now:
 				( // start of sections
-					
 					( KS_Is ws* '(' ws* s_Action_Is_Section ws* ')' ws*)?
 					|	( KS_Has ws* '(' ws* s_Action_Has_Section ws* ')' ws*)?
 					|	( KS_Does ws* '(' ws* s_Action_Does_Section ws* ')' ws*)?
-					
-			
 				) // end of sections
 				 
-				 |  // OR
+				|  // OR
 	
 			 	// Option 2: implicit notation, and not a key word...
-				 (
-							  // Implicit notation
-							//   'asdf' ws*
-							 
-							i_Action_Does_Transform_Parts  ws*
-							
-							// | 	 // TODO: DEBUG: This code does not currently work!
-							// simplifying shortcut alternative: simple list of parts that are transformed by this action
-							// ( i_Action_Does_Transform_Parts  ws*)  
-										
-				 )
-		
-				
+				(							 
+					i_Action_Does_Transform_Parts  ws*										
+				)
 			) 
-	 
 	    	S_Bracket_Round_Close		ws*
 	    ) 
-		
 		)
 	;	
 	
@@ -691,7 +562,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 	scope {       	 
       	std::string RateEquationIdentifier_Forward; 
       	std::string RateEquationIdentifier_Reverse; 
-      	bool 		ActionIsReversible; 
+      	std::string ActionIsReversible; 
       	std::string Action_SubCategory ;
       	
       	// added from previously lower level parses.
@@ -705,18 +576,8 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 	{		
 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = "MassAction"; 
 		$i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = "";
-		$i_Action_Does_Transform_Parts::ActionIsReversible = false ;  // until shown to be reversible
+		$i_Action_Does_Transform_Parts::ActionIsReversible = "0" ;  // until shown to be reversible
 		$i_Action_Does_Transform_Parts::Action_SubCategory = "CTMC-ExponentialWaitingTime";
-
-
-
-		// added from previously lower level parses: was:
-
-				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
-				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
-				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
-	 			// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
-				// $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 
 		// not all of these are currently needed....
 		$i_Action_Does_Transform_Parts::ParameterRoleType_demanded_by_Rate = "";     	// Not needed
@@ -724,67 +585,33 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		$i_Action_Does_Transform_Parts::Rate_Equation_Name_Forward = "MassAction";   	// Not needed
 		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = "1";   // NEEDED!
 
-
 		// DEBUG:   
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
-							std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts \n";
-					}
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
+			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts \n";
+		}
 	}
 	:	
-
 		(     i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )? 
 		( '+'  ws* i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )*
-		
-		// Activate later: ( '<' { $ i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
 		(( '-' '-' ) ('-')+)  // min 3 dashes: ------------------------------------------------------ 
 		 	('['  ws* 
 		 	(
 				( 
 				    KC_Rate  ws* 
-											//						( ':'  ws* 	i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
-											//								( ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter ws*    )*
-											//						)?
 					  ( '='  ws* 	i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
 					  ) 
 				)?
-				
 		 		( ('+'  ws* )
 					(    i_Action_Does_Transform_Parts_x_Modifying_Interaction  ws*   )? 
 					( '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
-								//					(          i_Action_Does_Transform_Parts_x_Modifying_Interaction   )? 
-								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
 					    ws*  // ------------------------------------------    
 				)?
-			
-			
-				
-				 
-				
-				
-//				( 	'-'+  // ------------------------------------------ /// TODO fully activate reversible needs more work. Question: Do Fw & Rev Actions have the same parameter namespace??
-//					'Reverse' ws*  KC_RATE 
-//					( ':' 	i_Action_Does_Transform_Parts_Rate_Equation_Name_Reverse   // cover arbitrary kinetics
-//							( i_Action_Does_Transform_Parts_Rate_Equation_Input  )?
-//							(ws* ',' ws* i_Action_Does_Transform_Parts_Rate_Equation_Input )*
-//					)?
-//					( '=' 	i_Action_Does_Transform_Parts_Rate_MassAction_Constant_Forward   // cover implicit MassAction, has only 1 rate parameter
-//					)?
-//				)?
 			)
 			']' (( '-' '-' ) ('-')+)
 			)? '>' ws* // ------------------------------------------------------ 
-//		(     i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
-//		( '+' i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
 		(   i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
 		(   '+'  ws*  i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
-		
-
-
-	 		{   //  No more RateEquation Identifiers..... Later: We can have "RateFunction = or  LifeTimeFunction = or DoublingTimeFunction = ...."
-	 			// 	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = $i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward.text; 
-				//	$ i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = $ i_Action_Does_Transform_Parts.text; 
-				//	$ i_Action_Does_Transform_Parts::ActionIsReversible = 			 $ i_Action_Does_Transform_Parts.ActionIsReversible; 
-				
+	 		{
 				// DEBUG:
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
 							std::cout << "    Action Rate Summary"  
@@ -793,34 +620,13 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 								<< "   IsReversible = "  			<< $i_Action_Does_Transform_Parts::ActionIsReversible 
 								<< std::endl; 
 					}
-				
-				// Call Interface function:  Action_Does_Transform_Add_Rate_Reference (  Namespace_ID  Action_ID  RateEquationIdentifier  );
-				
-				
-				
-				// TODO The following function should be called 
-				// 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
-        		Quest_Input->	Add_Rate(	
-        				$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate   /// Gets through to mu parser without creating a new variable....
-        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
-        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential context
-        				$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set MassAction      TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
-                        $c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
-                        "" , 		// SubCategory_Name   
-                        0 ) ;		// SubCategory_ID
-				
-				
-				
-				
-
+								
+				interface_input.call({"setRate", 
+									$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward, 
+									$i_Action_Does_Transform_Parts::ActionIsReversible});
 			} 
 	;
 
-// The next three rules are very similar and might maybe be combined...
-// i_Action_Does_Transform_Parts_x_Event_Consuming_Part
-// i_Action_Does_Transform_Parts_x_Event_Producing_Part
-// i_Action_Does_Transform_Parts_x_Modifying_Interaction
- 	
 i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	scope {       	 
       	Evolvix::Part_ID Current_Part_ID; 
@@ -830,12 +636,6 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
       	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
       	std::string Part_Role; 
       	std::string Part_Interaction_Type; 
-
-        // TODO Future expansions for dealing with delay:
-            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
-            // Event probability               // can be computed at time of action
-            // Event pseudo_observations       // can be computed at time of action
-            // Event pseudo_nononservations    // can be computed at time of action
     }
 	@init
 	{		
@@ -853,62 +653,12 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')// ?
-	 		
-	 		
 	 		{   $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
-		 		 	
-		 		 	
-		 		 	
-		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
  	 			}
-//	 		 	$ i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role = $  b_String.text; 
-
-
-					
-					
-					
-					
-				// Transfer Rate information to Protobuf overview:
-				//	1. Get the Part_ID for the part in this event
-				//  2. Add all info to Protobuf, quoting all IDs. 
-					
-				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
-	        	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Current_Part_ID 
-	        		= static_cast <Evolvix::Part_ID> (
-		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
-		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
-		                    $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name , 	// currently used name of the Part
-		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
-	                        "" , 		// SubCategory_Name   
-	                        0 )  		// SubCategory_ID
-	                ) ;
-					
-				//  2. Add all info to Protobuf, quoting all IDs. 
-				// TODO The following function should be called something like
-				// 				Action_Does_Transform___Add_Part_Transforming_Event
-				// and it should take all the other info that describes an event.
-        		Quest_Input->	Add_Part_Transformation (	
-        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
-        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
-        				$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name ,							//  we could also give the Part_ID since we have it here...
-						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Change_Sign  ,					//     "0.0"  ,    // TODO string				//  increase or decrease in amount by this action?
-						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size  ,			//  	"0.0" , 	  // TODO string				change of Amount; TODO: resolve if this includes the sign or not?
-						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity  	,		//  	"1.0" , 		  // TODO string		For catalysts the Amount does not change, but they contribute to propensity calculations.
-						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
- 						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
-				) ;	
-				
-				
-	 		
-
-
-
-
 				// DEBUG:
 				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 					std::cout << "    Event: Part"
@@ -934,12 +684,6 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
       	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
       	std::string Part_Role; 
       	std::string Part_Interaction_Type; 
-
-        // TODO Future expansions for dealing with delay:
-            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
-            // Event probability               // can be computed at time of action
-            // Event pseudo_observations       // can be computed at time of action
-            // Event pseudo_nononservations    // can be computed at time of action
     }
 	@init
 	{		
@@ -952,14 +696,11 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type = "Produced";
 		// DEBUG:   
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_Part \n";
+			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_Part \n";
 		}
 	}
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')') // ?
-	 		
-	 		
 	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
@@ -967,52 +708,13 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 	 			}
-//	 		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role = $ b_String.text; 
 
-
-					
-					
-					
-					
-				// Transfer Rate information to Protobuf overview:
-				//	1. Get the Part_ID for the part in this event
-				//  2. Add all info to Protobuf, quoting all IDs. 
-					
-				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
-	        	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Current_Part_ID 
-	        		= static_cast <Evolvix::Part_ID> (
-		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
-		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
-		                    $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name , 	// currently used name of the Part
-		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
-	                        "" , 		// SubCategory_Name   
-	                        0 )  		// SubCategory_ID
-	                ) ;
-					
-				//  2. Add all info to Protobuf, quoting all IDs. 
-				// TODO The following function should be called something like
-				// 				Action_Does_Transform___Add_Part_Transforming_Event
-				// and it should take all the other info that describes an event.
-        		Quest_Input->	Add_Part_Transformation (	
-        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
-        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
-        				$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
-  						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Change_Sign  ,	// "1.0", 	  // TODO string								//  increase or decrease in amount by this action?
-						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size  ,	// 	"1.0", 	  // TODO string					//  change of Amount; TODO: resolve if this includes the sign or not?
-						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
-						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
-						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
-				) ;	
-				
-				
-	 		
-
-
-
-
+				interface_input.call({"addToRHS", 
+									$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name, 
+									$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size});
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Event: Part"
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name  
 						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Current_Part_ID 
 						  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Change_Sign  
@@ -1021,12 +723,10 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role  
 						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type  
 						  << std::endl; 
-		}
+				}
 			} 
 	;
 
-
- 	
 i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 	scope {       	 
       	Evolvix::Part_ID Current_Part_ID; 
@@ -1036,19 +736,13 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
       	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
       	std::string Part_Role; 
       	std::string Part_Interaction_Type; 
-
-        // TODO Future expansions for dealing with delay:
-            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
-            // Event probability               // can be computed at time of action
-            // Event pseudo_observations       // can be computed at time of action
-            // Event pseudo_nononservations    // can be computed at time of action
     }
 	@init
 	{		
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = "";
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign = "-1";
-		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = "1.0";
+		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = "1";
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type = "Consumed";
@@ -1058,63 +752,19 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')  ?
-	 		
-	 		
+		( b_Number_Unsigned   ws* )? IDENTIFIER ws*	 		
 	 		{   $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
-		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
-		 		 			 		 	
-		 		 	//TODO separate out if statement into independent check for whether propensity was set....
-
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text;  		 
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
-	 			}
-//	 		 	$ i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role = $ b_String.text; 
-
-
-					
-					
-					
-					
-				// Transfer Rate information to Protobuf overview:
-				//	1. Get the Part_ID for the part in this event
-				//  2. Add all info to Protobuf, quoting all IDs. 
-					
-				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
-	        	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID 
-	        		= static_cast <Evolvix::Part_ID> (
-		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
-		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
-		                    $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name , 	// currently used name of the Part
-		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
-	                        "" , 		// SubCategory_Name   
-	                        0 )  		// SubCategory_ID
-	                ) ;
-					
-				//  2. Add all info to Protobuf, quoting all IDs. 
-				// TODO The following function should be called something like
-				// 				Action_Does_Transform___Add_Part_Transforming_Event
-				// and it should take all the other info that describes an event.
-        		Quest_Input->	Add_Part_Transformation (	
-        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
-        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
-        				$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name ,							//  we could also give the Part_ID since we have it here...
- 						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign  ,					//     "-1.0",    // TODO string				// increase or decrease in amount by this action?
-						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size  ,			//  	"-1.0", 	  // TODO string			change of Amount; TODO: resolve if this includes the sign or not?
-						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity  	,		// 	"1.0", 		  // TODO string	 For catalysts the Amount does not change, but they contribute to propensity calculations.
-						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
-						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
-				) ;	
-				
-	 		
-
-
-
+	 			}	 					
+	 			interface_input.call({"addToLHS", 
+									$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name, 
+									$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size});
 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Event: Part"
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name  
 						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID 
 						  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign  
@@ -1123,14 +773,10 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role  
 						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type  
 						  << std::endl; 
-		}
+				}
 			} 
 	;
-
-
-
-
- 	
+	
 i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 	scope {       	 
       	std::string ParameterRoleType_demanded_by_Rate; 
@@ -1146,7 +792,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 		}
 	}
 	:	d_ParameterRoleType_demanded_by_Rate ws* '=' ws* d_ParameterValue_given_by_Action  (ws* b_Units )? 
-	 		{   // Do we need this C++ block??
+	 		{ 
 	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
 	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
 				// DEBUG:
@@ -1162,7 +808,6 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 d_ParameterRoleType_demanded_by_Rate :	IDENTIFIER ;
 d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // b_String ;  /// b_Number_Unsigned
 
- 	
 i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 	scope {       	 
       	std::string Rate_Equation_Name_Forward; 
@@ -1184,11 +829,9 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 		}
 			} 
 	;
-	
- 	
-i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Reverse :	b_String   ;
 
- 	
+i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Reverse :	b_String   ;
+	
 i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward
 	scope {       	 
       	std::string Rate_MassAction_Constant_Forward; 
@@ -1196,7 +839,6 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward
 	@init
 	{		 
 		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = "1";  //  this should have already been initialized
-		// was $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 		// DEBUG:   
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward \n";
@@ -1205,42 +847,16 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward
 	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // b_String
 	 		{  // was  $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $ b_Number_Unsigned.text; 
 	 		   
-	 		   
 	 		   //now: store in action
 	 		   $i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = $b_Number_Unsigned.text; 
-	 		
-	 		
-				
-				////// below was transfer to protobuff. NOW: do that in action to allow default rate of Zero.
-				
-								// // Transfer Rate information to Protobuf
-								// // TODO : Add Subcategory Info here?
-				
-								// // TODO The following function should be called 
-								// // 				Action_Does_Transform___Add_Mass_Action_Rate_Forward
-        						// Quest_Input->	Add_Rate(	
-        						// // newish		$ i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward   ,    			//  payload rate
-        						// // old		$ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward   ,    			//  payload rate
-        						// 		static_cast <Evolvix::Action_ID> ( 	$ c_Action_Statement::Currently_Parsed_Action_ID	),    	//	essential ID	 
-        						// 		static_cast <Evolvix::Item_ID>   ( 	$ c_QuestFile::Current_Namespace_ID	),    				//  essential context
-        						// 		$ i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward  ,    			//	Pre-set Mass action TODO: leave the presetting here or where... ? TODO: Check if this goes to UserName
-                				//         $ c_Action_Statement::UserIndex , // TODO: This shouldn't be here.. 
-                				//         "" , 		// SubCategory_Name   
-                				//         0 ) ;		// SubCategory_ID
-				
-				
-	 		
-	 		
-	 		
-	 		
-	 		
-	 		
+	 						 		
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward  << std::endl; 
-		}
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << "    Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward  << std::endl; 
+				}
 			} 
 	;
+	
 i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse
 	scope {       	 
       	std::string Rate_MassAction_Constant_Reverse; 
@@ -1261,8 +877,6 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse
 		}
 			} 
 	;
-
-
 	
 ///////////////////////////////// Action Statement End //////////////////////////////////////////
 
@@ -1286,7 +900,6 @@ c_Rate_Statement
 		}
  	}
 	:
-	
 		KC_Rate ws* 
 	
 		/// TODO: debug the following....
@@ -1334,13 +947,10 @@ c_Rate_Statement
 		|	( KS_Has ws* '(' ws* s_Rate_Has_Section ws* ')' ws*)?
 		|	( KS_Does ws* '(' ws* s_Rate_Does_Section ws* ')' ws*)?
 		
-		
 		) // end of sections
 		
- 
     	S_Bracket_Round_Close
 		ws*
-	
 	;	
 	
 s_Rate_Is_Section  		:	's_Rate_Is_Section' ;	
@@ -1366,12 +976,11 @@ i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 		
     	S_Bracket_Round_Close
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
-		}
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+				}
 			}  
 ;	
-	
 	
 d_Rate_Does_Compute_Exponential_Parameter_Input
 	scope {       	 
@@ -1394,13 +1003,13 @@ d_Rate_Does_Compute_Exponential_Parameter_Input
 					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
 					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Input Parameter"  
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << "    Input Parameter"  
 					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type 
 					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short 
 					<< "   Name_Speaking = "  		<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking 
 					<< std::endl; 
-		}
+				}
 			} 
 	;
 	
@@ -1462,642 +1071,485 @@ b_Parameter_Name_Short  	:	IDENTIFIER		;
 b_Parameter_Name_Speaking  	:	IDENTIFIER		;
 b_Equation  				:	b_String		;
 	
-
-
-	
-
 ///////////////////////////////// Rate Statement End //////////////////////////////////////////
 
 ///////////////////////////////// TimeSeries Statement Start //////////////////////////////////////////
 	
-	c_TimeSeries_Statement
+c_TimeSeries_Statement
 	scope {       	 
+		std::string interpolator_type;
+		std::string include_limits;
+		std::string operation;
+		std::string report;
+		std::string queue_size;
+		std::string deriv_order;
+
       	std::string UserName; 
       	std::string UserIndex; 
       	std::string Currently_Parsed_Observed_Item_Category_Source; 
       	std::string Currently_Parsed_Observed_Item_Name_Source; 
-	    Evolvix::TimeSeries_ID  	Currently_Parsed_TimeSeries_ID ;
-      	Evolvix::Part_ID  			Last_Parsed_Part_ID ;
+	    std::string timeseries_id;
+	    
+      	std::string Parts_Identifier_List ;
+      	std::string DerivativeOrder ; 			/// more than bool  					RecordFlux   +  Amount + FluxChange + higher derivatives?;
+      	std::string CombinationType; 			/// more than bool  					PhaseDiagram + Separately + Adding up;
+      	std::string Crossing_Times_List ;
+      	std::string Crossing_Value_List ;
       	
-      	std::string  			Parts_Identifier_List ;
-      	std::string  			DerivativeOrder ; 			/// more than bool  					RecordFlux   +  Amount + FluxChange + higher derivatives?;
-      	std::string  			CombinationType; 			/// more than bool  					PhaseDiagram + Separately + Adding up;
-      	std::string  			Crossing_Times_List ;
-      	std::string  			Crossing_Value_List ;
-      	
-      	std::string  		Start_Time ;
-      	std::string  		Stop_Time ;
-      	std::string  		Lower_Limit ;
-      	std::string  		Upper_Limit ;
-      	std::string  		AccuracyMethod ;
-      	std::string  		Accuracy  ;
-      	std::string  		Accuracy2  ;
-      	std::string  		ReportingTime_Interval ;
-      	std::string  		Results_File_Name ;
-    	}
-	@init
-	{		
+      	std::string Start_Time ;
+      	std::string Stop_Time ;
+      	std::string Lower_Limit ;
+      	std::string Upper_Limit ;
+      	std::string AccuracyMethod ;
+      	std::string Accuracy  ;
+      	std::string ReportingTime_Interval ;
+      	std::string Results_File_Name ;
+    }
+	@init {	
+		$c_TimeSeries_Statement::interpolator_type = "Continuous";
+		$c_TimeSeries_Statement::include_limits = "1";
+		$c_TimeSeries_Statement::operation = "addToOperation";
+		$c_TimeSeries_Statement::queue_size = "10";
+		$c_TimeSeries_Statement::deriv_order = "1";
+
 		$c_TimeSeries_Statement::UserName = ""; 
 		$c_TimeSeries_Statement::UserIndex = "";
 		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
 		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = "";
-		$c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID = 0;
-		$c_TimeSeries_Statement::Last_Parsed_Part_ID = 0;
 		
 		$c_TimeSeries_Statement::Start_Time = "";
 		$c_TimeSeries_Statement::Stop_Time = "";
 		$c_TimeSeries_Statement::Lower_Limit ="";
 		$c_TimeSeries_Statement::Upper_Limit ="";
-		$c_TimeSeries_Statement::AccuracyMethod ="";
-		$c_TimeSeries_Statement::Accuracy  ="";
-		$c_TimeSeries_Statement::Accuracy2  ="";
+		$c_TimeSeries_Statement::AccuracyMethod ="FirstOrderPredictor_Rel";
+		$c_TimeSeries_Statement::Accuracy  ="5";
 		$c_TimeSeries_Statement::ReportingTime_Interval ="";
 		$c_TimeSeries_Statement::Results_File_Name ="";
-			
 			
 		$c_TimeSeries_Statement::Parts_Identifier_List = "";
 		$c_TimeSeries_Statement::Crossing_Times_List = "";
 		$c_TimeSeries_Statement::Crossing_Value_List = "";
 		$c_TimeSeries_Statement::DerivativeOrder = "Amount" ;  	// = false ;  // record amounts, not "Flux"
 		$c_TimeSeries_Statement::CombinationType = "Separately" ; 	// = false;	 // = not a PhaseDiagram = not "Simultaneously" and not "Adding"
-			
-			
-		
+
 		// DEBUG:
 		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 				std::cout << "\n--- Found beginning of:    Category   TimeSeries_Statement \n";
 		}
 	}
-	:	
-		KC_TimeSeries ws+ 
-		///////////////////////////////////////////////////////////////////////////////////////////////////
-		(	// This block of code reads in UserName and UserIndex in any sequence, where both are optional. 
-			// The UIUN and UNUI forms are necessary to be able to extract the strings out of both.
-			// TODO: In the Code below: Adjust the base class (here      c_TimeSeries_Statement    ) to its rightful identity...
-			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
-				{
-					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UIUN.text; 
-					$c_TimeSeries_Statement::UserName = $b_UserName_UIUN.text; 
-					// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-								std::cout  << "    UserIndex = "  << $c_TimeSeries_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl   ;
-					}
- 				}
-			 )
-			 |
-			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
-				{
-					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UNUI.text; 
-					$c_TimeSeries_Statement::UserName = $b_UserName_UNUI.text; 
-					// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-							std::cout  << "    UserName = "  << $c_TimeSeries_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << std::endl   ;
-					}
-				}
-			 )   |   ( )       // Nothing is a valid option too.
-		)  	 // End of reading in UserIndex and UserName 
-		///////////////////////////////////////////////////////////////////////////////////////////////////
-		
-		S_Bracket_Round_Open   ws*
- 			{   // 	$ c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
-				//	$ c_TimeSeries_Statement::UserName = $b_UserName.text; 
-					
-					
- 			// Get a new timeseries from the Interface ... TODO redesign so we can access existing time series...
-        	$c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID = static_cast <Evolvix::TimeSeries_ID> (  
-        		 Quest_Input->Add_TimeSeries() 
-        		) ; 
-					// TODO: Timeseries should get all the same info as other Categories...
-        			//(	static_cast <Evolvix::Item_ID> ( 	$ c_QuestFile::Current_Namespace_ID	),    //		const Evolvix::Item_ID,
-                    //            									$ c_Action_Statement::UserName , 	// const std::string&,
-                    //            									$  c_Action_Statement::UserIndex , // const std::string&,
-                    //            "" , 		// const std::string&,    
-                    //            0 ) 		// const Evolvix::Item_ID)  
-                	//  ) ;
-					
-					
+:	
+	KC_TimeSeries ws+ 
+	(
+		( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
+			{
+				$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UIUN.text; 
+				$c_TimeSeries_Statement::UserName = $b_UserName_UIUN.text; 
+				interface_input.setConvention("TimeSeries");
+
 				// DEBUG:
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName 
-									<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+							std::cout  << "    UserIndex = "  << $c_TimeSeries_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl   ;
 				}
-			} 
-		// Branch to the various sections in order for now:
-		( // start of sections
+			}
+		)
+		|
+		(  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
+			{
+				$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UNUI.text; 
+				$c_TimeSeries_Statement::UserName = $b_UserName_UNUI.text;
+				interface_input.setConvention("TimeSeries");
+
+				// DEBUG:
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+						std::cout  << "    UserName = "  << $c_TimeSeries_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << std::endl   ;
+				}
+			}
+		)   
+		|   
+		( 
+		 	{// Nothing is a valid option too.
+		 		$c_TimeSeries_Statement::UserName = "unnamed";
+				interface_input.setConvention("TimeSeries");
+			}
+		)	  
+	)
+	S_Bracket_Round_Open ws* { 	
+		// DEBUG:
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl;
+		}
+	} 
+	// Branch to the various sections in order for now:
+	( // start of sections
 		(
 				( KS_Is ws* '(' ws* s_TimeSeries_Is_Section ws* ')' ws*)?
 			|	( KS_Has ws* '(' ws* s_TimeSeries_Has_Section ws* ')' ws*)?
 			|	( KS_Does ws* '(' ws* s_TimeSeries_Does_Section ws* ')' ws*)?
 			|	( i_TimeSeries_Does_Field_TimeSeries_Amount_Details ws* )?     // direct option for 
 		)
-		// | 	 // TODO: DEBUG: This code does not currently work!
-		// |   ( i_TimeSeries_Does_Field_TimeSeries_Amount_Details ws*)?  
-		
-		
- 
-		
-		
-		) // end of sections
-		
- 
-    	S_Bracket_Round_Close
-		ws*
-	
-	;
+	) // end of sections
+	S_Bracket_Round_Close ws* {
+        interface_input.call({"defineTimeSeries",  $c_TimeSeries_Statement::UserName});
+        interface_input.call({"defineProcessType", $c_TimeSeries_Statement::CombinationType});
+        interface_input.call({"addToReports",      $c_TimeSeries_Statement::Parts_Identifier_List});
+        
+        if($c_TimeSeries_Statement::AccuracyMethod == "Time"){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "DiscretizeTime",
+                $c_TimeSeries_Statement::Accuracy,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        } else {
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "Exclude",
+                $c_TimeSeries_Statement::AccuracyMethod,
+                $c_TimeSeries_Statement::Accuracy
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Start_Time != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitTime", "Start",
+                $c_TimeSeries_Statement::Start_Time,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Stop_Time != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitTime", "Stop",
+                $c_TimeSeries_Statement::Stop_Time,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        if($c_TimeSeries_Statement::DerivativeOrder == "Flux"){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "Derive",
+                "DeriveAll",
+                "DeriveAll",
+                $c_TimeSeries_Statement::deriv_order,
+                $c_TimeSeries_Statement::queue_size
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Upper_Limit != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitValue", "Below",
+                $c_TimeSeries_Statement::Upper_Limit,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Lower_Limit != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitValue", "Above",
+                $c_TimeSeries_Statement::Lower_Limit,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_Statement::Crossing_Value_List != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitValue", "Fixed",
+                $c_TimeSeries_Statement::Crossing_Value_List,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+        if($c_TimeSeries_Statement::Crossing_Times_List != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_Statement::operation,
+                "LimitTime", "Fixed",
+                $c_TimeSeries_Statement::Crossing_Times_List,
+                $c_TimeSeries_Statement::include_limits,
+                $c_TimeSeries_Statement::interpolator_type
+            }
+            );
+        }
+	 	interface_input.setConvention("Model");
+	}
+;
 	
 s_TimeSeries_Is_Section  			:	's_TimeSeries_Is_Section' ;	
 s_TimeSeries_Has_Section  			:	's_TimeSeries_Has_Section' ;	
 s_TimeSeries_Does_Section   		:	i_TimeSeries_Does_Field_TimeSeries_Amount_Details  ; //  | f_Fields_General ;
 
-
 i_TimeSeries_Does_Field_TimeSeries_Amount_Details
-	:	
-	
-		'Report' ws+  								//('the' ws+ )?
-		
-		 // Default = "Separately"
-		( s_TimeSeries_Is_CombinationType    ws+)?   	// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding" (for sums)   /// rejected ("Summing"/" the Sum of ")
-													// 'Separately' ws+  
-
-													// TODO read in:  d_TimeSeries_Does_SumCategory
-													// TODO later: Insert additional options: "the? Phase Diagram of the " or "the? Sum of the"; 
-													// Default if missing:  "Separately the" i.e. using only essential data, if multiple Parts/Actions etc are listed...
-		
-		// Default = "Amount"
-		( 
-			'the' ws+  ('values' ws+ 'of' ws+ 'the' ws+ )? 
-			 // TODO
-			s_TimeSeries_Is_DerivativeOrder   ws+       // "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, ....
-			( b_Units ws*)? 							// Timeseries demand that all reported values are in the SAME UNITS, which are specified HERE ONLY. DRY: Do not repeat yourself.
-			'of' ws+   
-			{    
-					$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text ;
-					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-										<< " ) Does     DerivativeOrder = "  << $c_TimeSeries_Statement::DerivativeOrder  
-										 << std::endl; 
-					}
+:	
+	'Report' ws+
+	 // Default = "Separately"
+	(s_TimeSeries_Is_CombinationType ws+)?   	// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding" (for sums)   /// rejected ("Summing"/" the Sum of ")
+	( 
+		'the' ws+  ('values' ws+ 'of' ws+ 'the' ws+ )? 
+		 // TODO
+		s_TimeSeries_Is_DerivativeOrder   ws+       // "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, ....
+		( b_Units ws*)? 							// Timeseries demand that all reported values are in the SAME UNITS, which are specified HERE ONLY. DRY: Do not repeat yourself.
+		'of' ws+   
+		{    
+			$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text;
+			// DEBUG: 
+	        if ( Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << " TimeSeries (ID = "<< $c_TimeSeries_Statement::UserName << " ) Does DerivativeOrder = " << $c_TimeSeries_Statement::DerivativeOrder << std::endl;
 			}
-		
-		)?
-		 
-		(
-		 	  							// TODO later:  Could be Amount / Flux / etc
-													// TODO later: replace these specific choices by the SubCategory_Source... of Timeseries...
-													
-													
-			(		( 'Part' ws+ {  $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;    // later : Action or Group too...
-							 }  
-					   
-					    // TODO 					   d_TimeSeries_Does_Observe_Parts_Identifier_List ws*  // was d_TimeSeries_Does_Observe_Part
+		}
+	)?
+	(								
+		(	
+			( 
+				'Part' ws+ {  
+					$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;    // later : Action or Group too...
+				}  
+				( d_TimeSeries_Does_Observe_Parts_Identifier_List)?	   
+			) 
+		)+ 
+	)?
+	
+	( 'From'   ws+ d_TimeSeries_Does_Start_Time ws* (b_Units ws*)?)?
+	( 'Until'  ws+ d_TimeSeries_Does_Stop_Time  ws* (b_Units ws*)?)?
+	( 'Ignore' ws+ 'values' ws+ 'below' ws+ d_TimeSeries_Does_Lower_Limit ws* (b_Units ws*)?)? 
+	( 'Ignore' ws+ 'values' ws+ 'above' ws+ d_TimeSeries_Does_Upper_Limit ws* (b_Units ws*)?)?
 
-						( d_TimeSeries_Does_Observe_Parts_Identifier_List    // comma separated value list
-									 	// ws* and assignment of string is in lower list...
-										
-						)?
-					   
-					) 
-					   
-					   // New : pass list of parts, separated by comma and whitespace, but not by comments on to the interface as 1 string. The string is parsed there.
-					   // Old:  TODO later, once the Interface can handle it( (',' ws*)? d_TimeSeries_Does_Observe_Part ws*)* )  // a list of parts, possibly separated by a comma 
-					   
-					   
-					   
-			// 	|	( 'Action' d_TimeSeries_Does_Observe_Action+ ws*)
-			// 	|	( 'Group' d_TimeSeries_Does_Observe_Group+ ws*)
-			// 	|	( d_TimeSeries_Does_Observe_Unknown+ ws*)
-			// 	|	( 'all Parts' ws*)
-			)+    // If none are given here, the default is to record all Parts, using the parameters set below
-		)?
-		
-		
-		( 'From'  	ws+   d_TimeSeries_Does_Start_Time    			ws*	  (b_Units ws*)?    )?
-		( 'Until' 	ws+   d_TimeSeries_Does_Stop_Time  				ws*	  (b_Units ws*)?    )?
-// 			( 'From'  	ws+   d_TimeSeries_Does_Start_Condition    			ws*		  (b_Units ws*)?     )?
-// 			( 'Until' 	ws+   d_TimeSeries_Does_Stop_Condition  			ws*		  (b_Units ws*)?     )?
-		( 'Ignore' 	ws+  'values' ws+  'below' ws+      d_TimeSeries_Does_Lower_Limit		ws*		  (b_Units ws*)?      )?    // TODO expand to : some mParser computable expression exclusion criterion 
-		( 'Ignore' ws+  'values' ws+  'above' ws+      	d_TimeSeries_Does_Upper_Limit		ws* 	  (b_Units ws*)?     )?     // TODO expand to : some mParser computable expression exclusion criterion 
-//		( 'Ignore' ws+  'values' ws+  'if' ws+      	d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion		ws*	  )?
+	( 'Report' ws+ 'whenever' ws+
+	 	(
+	 		(	// times change
 
-
-			
-		/// Final sentences           
-		/// (see Confluence https://evosysbio.atlassian.net/wiki/display/ELANG/TimeSeries    for design decision): 
-			
-		/// Report whenever (Condition)   // this is the real structure: Condition can be "values change by..." or "time changes by..."
-		/// Report  whenever values change by  5 [ % Relative Difference   ]  // extend later: default: "to linearly interpolated values using the last x observations"(or similar) | "to the last value"
-		/// Report  whenever times change by 5 [min  ]   // no need to have Intervall there ==> no need to say "changes by *a* 5 min Intervall"... 
-
-
-		( 'Report' ws+  'whenever' ws+ 
-		
-		  (
-		 	(	// times change
-		 		//
-				// Scheme for all options:
-				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
-				//  																Report whenever times change by ...  
-				// (option  = 4)       |  Time                                 |   1      [   "anytimeunit" ]
-				
-				 'times'  ws+  'change' ws+  'by' ws+ 
-		 		 d_TimeSeries_Does_ReportingTime_Interval 				// TODO: merge this with "Accuracy"?
-		 		 ws*	  (b_Units ws*)?     							//== the same as: '[' ws*  string   ws*   ']'	ws*  
-		 		 
-		 		 {  // must set d_TimeSeries_Does_AccuracyMethod   to "Time"  
-		 		 	// and set both Accuracy and ReportingTime_Interval.
-		 		 	$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
-		 		 	// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-										<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
+			 	'times'  ws+  'change' ws+  'by' ws+ 
+	 		 	d_TimeSeries_Does_ReportingTime_Interval ws* (b_Units ws*)? {  // must set d_TimeSeries_Does_AccuracyMethod   to "Time"  
+	 		 		// and set both Accuracy and ReportingTime_Interval.
+	 		 		$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
+	 		 		// DEBUG: 
+		        	if ( Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+						std::cout 	<< " TimeSeries (ID = "<< $c_TimeSeries_Statement::UserName << " ) Does AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod << std::endl;
 					}
-		 		 }
-		 	
-		 	)  	// end times change...
-		 	|
+	 			}
+	 		)  	// end times change...
+	 		|
 			(  	// values change...
-		 		'values' ws+ 'change' ws+ 'by' ws+ 
-		 		 d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws*
-		 		 '[' ws*  d_TimeSeries_Does_AccuracyMethod   ws*   ']'	ws*  
-		 		 
-		 		// parsing details and printing is done in the more specific rules...
-		 		//
-				// Scheme for all options:
-				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
-				//                                                                 Report whenever values change by ...
-				// (option  = 0):       |  Relative                             |   1      [ % Relative Difference ]
-				// (option  = 1):       |  Absolute                             |   1      [   Absolute Difference ]
-				// (option  = 2):       |  Magnitudinal                         |   1      [   Magnitudinal Difference ]
-				// (option  = 3):       |  RelAbsMix                            |   1 0.5  [   RelAbsMix WRMS Difference ]   /// TODO: Is the relative part here in % or not? Which comes first?
-				//  																Report whenever times change by ...      /// see below
-				// (option  = 4):       |  Time                                 |   1      [   "anytimeunit" ]
-				
-
-		 	)  	// end values change...
-	
-		  )
-		  
-		)?   // end of reporting whenever...
-		
-				
-						// OLD LEGACY CODE:
-						// ( 'Report' ws+  'changes' ws+ ('over' ws+ 'time'  ws+)? 'exceeding' ws+  d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	
-						//				ws* '[' ws*  d_TimeSeries_Does_AccuracyMethod ws*  	  (b_Units ws*)?    ']'	ws*   )?   // Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
-						// ( 'Report' ws+  'one' ws+  'value' ws+ 'every' ws+  d_TimeSeries_Does_ReportingTime_Interval 	ws*  (b_Units ws*)?  )?
-							
-		
-		
-		
-		// TODO
-		( 'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
-						d_TimeSeries_Does_Record_Time_When_Crossing_Value_List    // comma separated value list
-						 // only define units for values above... (b_Units ws*)?  
-															// Old --- d_TimeSeries_Does_Record_Time_When_Crossing_Amounts ( (',' ws*)? d_TimeSeries_Does_Record_Time_When_Crossing_Amounts )*  	ws+ b_Units?  	ws* )?
-		)?
-		
-						
-		( 'Report' ws+  'values' ws+  'when' ws+  'crossing' ws+  'times' ws+  
-						d_TimeSeries_Does_Record_Value_When_Crossing_Times_List   // comma separated value list
-						 (b_Units ws*)?  
-															// Old --- d_TimeSeries_Does_Record_Value_When_Crossing_Times ( (',' ws*)? d_TimeSeries_Does_Record_Value_When_Crossing_Times )*  	ws+ b_Units?  	ws* )?
-		)?
-		
-
-
-		// not  yet used by TimeSeriesManager
-		( 'Write' ws+  'results' ws+  'to' ws+  'new' ws+  'text' ws+  'file' ws+  d_TimeSeries_Does_Results_File_Name  	ws* )?
-		
-		
-		
-			{   //  
-			
-			
-			
-			
-			
-			
-
-				Quest_Input->Set_EIR__TimeSeries_Details(
-                            $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID,   // TS_ID,
-                            
-                            $c_TimeSeries_Statement::Parts_Identifier_List,   // Iratxo wants comma separated list that is further parsed in c++. 
-                            
-                            $c_TimeSeries_Statement::DerivativeOrder,  //       	std::string  			DerivativeOrder ; 			/// more than bool  	Amount + Flux   ( +  FluxChange + derivative3 + higher derivatives?) ;
-                            $c_TimeSeries_Statement::CombinationType,  // 			std::string  			CombinationType; 			/// more than bool  	"Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding" 
-                            
-      						
-                            
-                            $c_TimeSeries_Statement::Start_Time ,        // Time_Start
-                            $c_TimeSeries_Statement::Stop_Time ,       // EndTime
-                            $c_TimeSeries_Statement::Lower_Limit ,         // LowerLimit_Value
-                            $c_TimeSeries_Statement::Upper_Limit ,         // UpperLimit_Value
-                            $c_TimeSeries_Statement::AccuracyMethod,         // Error_ComputationMethod_Name
-                            $c_TimeSeries_Statement::Accuracy,         // AcurracyTolerance
-                            $c_TimeSeries_Statement::Accuracy2 ,         // AcurracyTolerance_2
-                            $c_TimeSeries_Statement::ReportingTime_Interval ,         // ReportingTime_Interval   // TODO : clean up : no longer used.
-                            
-                            $c_TimeSeries_Statement::Crossing_Times_List,         // Crossing_Times
-                            $c_TimeSeries_Statement::Crossing_Value_List,         // Crossing_values
-                            
-                            $c_TimeSeries_Statement::Results_File_Name );        // File_Name
-                            
-                            
-				
-
-								
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
-						<< "   UserName = "  << $c_TimeSeries_Statement::UserName 
-						<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  
-				//		<< "   Last_Parsed_Part_ID = "  << $ c_TimeSeries_Statement::Last_Parsed_Part_ID  
-						<< std::endl; 
-				}
-			}  
+	 			'values' ws+ 'change' ws+ 'by' ws+ 
+	 		 	d_TimeSeries_Does_Accuracy ( 	ws+ d_TimeSeries_Does_Accuracy2 )? 	ws*
+	 		 	':[' ws*  d_TimeSeries_Does_AccuracyMethod   ws*   ']'	ws*
+	 		)  	// end values change...
+	  	)
+	)?// end of reporting whenever...
+	( 
+		'Report' ws+  'times' ws+  'when' ws+  'crossing' ws+  'values' ws+  
+		d_TimeSeries_Does_Record_Time_When_Crossing_Value_List    // comma separated value list
+	)?		
+	(
+		'Report' ws+  'values' ws+  'when' ws+  'crossing' ws+  'times' ws+  
+		d_TimeSeries_Does_Record_Value_When_Crossing_Times_List   // comma separated value list
+		(b_Units ws*)?  
+	)?
+	( 
+		'Write' ws+  'results' ws+  'to' ws+  'new' ws+  'text' ws+  'file' ws+  d_TimeSeries_Does_Results_File_Name  	ws* 
+	)? {
+        
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
+			<< "   UserName = "  << $c_TimeSeries_Statement::UserName
+			<< std::endl; 
+		}
+	}  
 ;	
-
-///// TODO: Timeseries --- implement parsing etc for the following constructs...
-///d_TimeSeries_Does_SumCategory // string "Flux, Amount, Separately, PhaseDiagram, Sum"
-///d_TimeSeries_Does_Start_Condition 
-///d_TimeSeries_Does_Stop_Condition 
-///d_TimeSeries_Does_ContinuouslyMonitored_ExclusionCriterion
-
-// Iratxo Sept 2013 done:
-// Flux + Phase diagram  (but not sum)
-///d_TimeSeries_Does_Record_Value_When_Crossing_Times
-///d_TimeSeries_Does_Record_Time_When_Crossing_Amounts
-
- // DONE
-//  d_TimeSeries_Does_Start_Time  
-// d_TimeSeries_Does_Stop_Time
-// d_TimeSeries_Does_Lower_Limit
-// d_TimeSeries_Does_Upper_Limit
-// d_TimeSeries_Does_AccuracyMethod 
-// d_TimeSeries_Does_Accuracy 
-// d_TimeSeries_Does_Accuracy2 
-// d_TimeSeries_Does_ReportingTime_Interval
-// d_TimeSeries_Does_Results_File_Name
-	
- 
- 
- 
- 
- // todo define the following rules: 
- 
-s_TimeSeries_Is_CombinationType   
-		// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding "    (= much better than "Summing" or " the Sum of ")
-	:	   IDENTIFIER  
-			{    
-				$c_TimeSeries_Statement::CombinationType = $IDENTIFIER.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl; 
-				}
-			}
-	;
-
-  	
+s_TimeSeries_Is_CombinationType : IDENTIFIER
+	{    // "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)
+		$c_TimeSeries_Statement::CombinationType = $IDENTIFIER.text ;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl;
+		}
+	}
+;
 s_TimeSeries_Is_DerivativeOrder     		
 		// "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, .....
-	:	   (Keyword_Amount) | (Keyword_Flux) // IDENTIFIER  
-		
- 		;
-
- 
- 
+: (Keyword_Amount) | (Keyword_Flux) // IDENTIFIER  	
+;
 d_TimeSeries_Does_Observe_Parts_Identifier_List   			// list of parts with commas...
- 	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
-				{    
-					$c_TimeSeries_Statement::Parts_Identifier_List = $text ;
-					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-										<< " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_Statement::Parts_Identifier_List   << std::endl; 
-					}
-				}		
+ 	@after {     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
+		{    
+			$c_TimeSeries_Statement::Parts_Identifier_List = $text;
+			// DEBUG: 
+	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_Statement::Parts_Identifier_List   << std::endl;
+			}
+		}		
  	}  
- 	:
-			b_UserName ws*  (   ','		  ws*	b_UserName 	 ws* 		 )*
-	;
-
-
- 
-d_TimeSeries_Does_Record_Time_When_Crossing_Value_List   			// comma separated value list
+: b_UserName ws* (',' ws*	b_UserName ws* )*
+;
+d_TimeSeries_Does_Record_Time_When_Crossing_Value_List
  	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
-				{    
-					$c_TimeSeries_Statement::Crossing_Value_List = $text ;
-					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-										<< " ) Does     Crossing_Value_List = "  << $c_TimeSeries_Statement::Crossing_Value_List   << std::endl; 
-					}
-				}		
+		{ 
+			$c_TimeSeries_Statement::Crossing_Value_List = $text ;
+			// DEBUG:
+	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Crossing_Value_List = "  << $c_TimeSeries_Statement::Crossing_Value_List   << std::endl;
+			}
+		}		
  	}  
- 	:
-			b_Number_Unsigned ws*  (   ','		  ws*	b_Number_Unsigned 	 ws* 		 )*
-	;
-
-
-
- 
-d_TimeSeries_Does_Record_Value_When_Crossing_Times_List   			// comma separated times list
+: b_Number_Unsigned ws* (',' ws* b_Number_Unsigned ws* )*
+;
+d_TimeSeries_Does_Record_Value_When_Crossing_Times_List
  	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
-				{    
-					$c_TimeSeries_Statement::Crossing_Times_List = $text ;
-					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-										<< " ) Does     Crossing_Times_List = "  << $c_TimeSeries_Statement::Crossing_Times_List   << std::endl; 
-					}
-				}		
+		{    
+			$c_TimeSeries_Statement::Crossing_Times_List = $text ;
+			// DEBUG: 
+	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Crossing_Times_List = "  << $c_TimeSeries_Statement::Crossing_Times_List   << std::endl;
+			}
+		}		
  	}  
- 	:
-			b_Number_Unsigned ws*  (   ','		  ws*	b_Number_Unsigned 	 ws* 		 )*
-	;
-
-
-
-
-
-	 
-
-
-
-
-
-
-
-
-
-
-
-					   	
+: b_Number_Unsigned ws* (',' ws* b_Number_Unsigned ws* )*
+;
+d_TimeSeries_Does_Start_Time : b_Number_Unsigned 
+	{   //  Record these items for observations and store in Protobuf structures
+		$c_TimeSeries_Statement::Start_Time = $b_Number_Unsigned.text ;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl;
+		}
+	}  
+;	
+d_TimeSeries_Does_Stop_Time : b_Number_Unsigned 
+	{
+		$c_TimeSeries_Statement::Stop_Time = $b_Number_Unsigned.text ;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl;
+		}
+	}  
+;
+d_TimeSeries_Does_Lower_Limit : b_Number_Unsigned 
+	{ 
+		$c_TimeSeries_Statement::Lower_Limit = $b_Number_Unsigned.text;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName
+							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
+		}
+	}  
+;
+d_TimeSeries_Does_Upper_Limit : b_Number_Unsigned 
+	{ 
+		$c_TimeSeries_Statement::Upper_Limit = $b_Number_Unsigned.text ;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl;
+		}
+	}  
+;
+d_TimeSeries_Does_AccuracyMethod 
+	: 
+		// Scheme for all options:
+		// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
+		//  All here:                                                      Report whenever values change by ...
+		// (option  = 0):       |  Relative                             |   1      [ % Relative Difference ]
+		// (option  = 1):       |  Absolute                             |   1      [   Absolute Difference ]
+		// (option  = 2):       |  Magnitudinal                         |   1      [   Magnitudinal Difference ]
+		// Not here: 													   Report whenever times change by ...      /// see below
+		// (option  = 3):       |  Time                                 |   1      [   "anytimeunit" ]
 		
-d_TimeSeries_Does_Start_Time
-	:	 b_Number_Unsigned 
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Start_Time = $b_Number_Unsigned.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl; 
-				}
-			}  
-	;	
-d_TimeSeries_Does_Stop_Time
-	:	 b_Number_Unsigned 
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Stop_Time = $b_Number_Unsigned.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl; 
-				}
-			}  
-	;
-d_TimeSeries_Does_Lower_Limit
-	:	 b_Number_Unsigned 
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Lower_Limit = $b_Number_Unsigned.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
-				}
-			}  
-	;
-d_TimeSeries_Does_Upper_Limit
-	:	 b_Number_Unsigned 
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Upper_Limit = $b_Number_Unsigned.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl; 
-				}
-			}  
-	;
-	
-	
-// TODO  adjust here and in iratxo's code   to 	     Options: are: "% Relative" "Absolute" "Magnitudinal" "RelAbsMix WRMS" "Difference"
-d_TimeSeries_Does_AccuracyMethod
-	:	
-		 		//
-				// Scheme for all options:
-				// Option-code in EPB   |  Option-string submitted to interface |  Syntax in Evolvix
-				//  All here:                                                      Report whenever values change by ...
-				// (option  = 0):       |  Relative                             |   1      [ % Relative Difference ]
-				// (option  = 1):       |  Absolute                             |   1      [   Absolute Difference ]
-				// (option  = 2):       |  Magnitudinal                         |   1      [   Magnitudinal Difference ]
-				// (option  = 3):       |  RelAbsMix                            |   1 0.5  [   RelAbsMix WRMS Difference ]   /// TODO: Is the relative part here in % or not? Which comes first?
-				// Not here: 													   Report whenever times change by ...      /// see below
-				// (option  = 4):       |  Time                                 |   1      [   "anytimeunit" ]
-					
-	
-	
-		('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')?  
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
-				}
-			}  
-	;
-d_TimeSeries_Does_Accuracy 
-	:	 b_Number_Unsigned 
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy  = $b_Number_Unsigned.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl; 
-				}
-			}  
-	;
-d_TimeSeries_Does_Accuracy2 
-	:	 b_Number_Unsigned 
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy2  = $b_Number_Unsigned.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy2    << std::endl; 
-				}
-			}  
-	;
-d_TimeSeries_Does_ReportingTime_Interval
-	:	 b_Number_Unsigned 
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Accuracy   = $b_Number_Unsigned.text ;
-				$c_TimeSeries_Statement::ReportingTime_Interval  = $c_TimeSeries_Statement::Accuracy  ;						// TODO: Remove the transient need to submit through 2 chanels.
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl; 
-				}
-			}  
-	;
-d_TimeSeries_Does_Results_File_Name
-	:	    b_String
-			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::Results_File_Name = $b_String.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
-									<< " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl; 
-				}
-			}  
-	;
+	('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')? 
+	{
+		$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
+		// DEBUG: 
+	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl;
+		}
+	}  
+;
+d_TimeSeries_Does_Accuracy : b_Number_Unsigned 
+	{ 
+		$c_TimeSeries_Statement::Accuracy  = $b_Number_Unsigned.text ;
 
+		// DEBUG: 
+	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl;
+		}
+	}  
+;
+d_TimeSeries_Does_Accuracy2 : b_Number_Unsigned 
+	{   
+	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy << std::endl;
+		}
+	}  
+;
+d_TimeSeries_Does_ReportingTime_Interval : b_Number_Unsigned 
+	{   
+		$c_TimeSeries_Statement::Accuracy   = $b_Number_Unsigned.text ;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl;
+		}
+	}  
+;
+d_TimeSeries_Does_Results_File_Name : b_String
+	{   //  Record these items for observations and store in Protobuf structures
+		$c_TimeSeries_Statement::Results_File_Name = $b_String.text ;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl;
+		}
+	}
+;
+b_Units : ':[' ws* b_String ws* ']';
 
-
-b_Units  	:	':['   ws*  b_String ws*  ']' ;
-
-
-
-	
-d_TimeSeries_Does_Observe_Part
-	:	 IDENTIFIER 
-	
-			{   //  Record these items for observations and store in Protobuf structures: 	Item_Name_Source  Item_Category_Source
-				// $ c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source  was already set in the calling rule
-				$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $IDENTIFIER.text ;
-				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
-						<< "   Observed_Item_Name = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source << "   Currently_Parsed_TimeSeries_ID = " 
-						 << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
-				}
-			}  
-	
-	;
+d_TimeSeries_Does_Observe_Part : IDENTIFIER 
+	{
+		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $IDENTIFIER.text ;
+		// DEBUG: 
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
+			<< "   Observed_Item_Name = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source << "   timeseries_id = " 
+			<< $c_TimeSeries_Statement::timeseries_id  << std::endl; 
+		}
+	}  
+;
 
 ///////////////////////////////// TimeSeries Statement End //////////////////////////////////////////
-
-
-
-
-
-
-
-
 
 ///////////////////////////////// *** implicit *** Part_Initialize_Amount Statement Start //////////////////////////////////////////
 	
 i_Part_Initialize_Amount
 	scope {
-      	std::string 		Part_Initialize_Amount_Part_IdentifierName ; 
-      	std::string 		Part_Initialize_Amount_Amount ; 
+      	std::string 		UserName ; 
+      	std::string 		Value ; 
       	Evolvix::Part_ID 	Part_Initialize_Amount_Part_ID; 
     	}
 	@init
 	{		
-		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName = ""; 
-		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "";
+		$i_Part_Initialize_Amount::UserName = ""; 
+		$i_Part_Initialize_Amount::Value = "";
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = -1;  // -1 indicates a deliberately invalid value
 		
 		// DEBUG:  
@@ -2106,52 +1558,22 @@ i_Part_Initialize_Amount
 		}
  	}
 	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
-			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
-			 '=' ws* b_Part_Initialize_Amount_Amount  (ws* b_Units )? 		{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
+			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::UserName = $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
+			 '=' ws* b_Part_Initialize_Amount_Amount  (ws* b_Units )? 		{   $i_Part_Initialize_Amount::Value 	= $b_Part_Initialize_Amount_Amount.text;   }
 			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
- 			
- 			
-
-	
-				//	1. Get the Part_ID for the part in this timeseries  from the Interface      or create a new one if none already exists  (
-				//     TODO: Check if creating a new part should happen here?? It probably should not matter if parts are created here...
-	        	$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = static_cast <Evolvix::Part_ID> 
-	        	(
-		        		Quest_Input->Get_Part_ID(	
-		        			
-		        			static_cast <long> ( $c_QuestFile::Current_Namespace_ID	),    				// provide namespace context
-		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName ,  	// currently used name of the Part
-		                    "" , 		// UserIndex (of the Part)	; should remain empty, as this information is not available here.
-	                        "" , 		// SubCategory_Name   		; should remain empty, as this information is not available here.
-	                        0 )  		// SubCategory_ID			; should remain empty, as this information is not available here.
-	                        
-	            ) ; 	// end cast Part_ID of Part to be initialized.
-			
-						 			
- 				// 2. Set the initial Amount for this Part
- 			
-		        Quest_Input->Set_EIR__Part__Amount_Initial (	
-		        			
-		        			$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID ,  	// currently used name of the Part
-		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount   		// Inititial Amount for simulation
-	                        
-	            ) ; 	 
- 			
- 			
- 			
+				interface_input.call({"addPart", $i_Part_Initialize_Amount::UserName});
+				interface_input.call({"setValue", $i_Part_Initialize_Amount::UserName, $i_Part_Initialize_Amount::Value});
+				
  			// DEBUG:
-	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout 	<< "    Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
-								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  << std::endl; 
-			}
+	        	if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout 	<< "    Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::UserName 
+								<< "   Amount = "  << $i_Part_Initialize_Amount::Value  << std::endl; 
+				}
 			} 
 		)
-		
 	;
-		
-	 
-	 
+ 
  b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
  b_Part_Initialize_Amount_Amount  				:	b_Number_Unsigned ;
 		
@@ -2165,29 +1587,22 @@ i_Simulate_Easy_Start
       	Evolvix::Simulation_ID 	Current_Simulation_ID; 
       	std::string Simulation_Time_Start ; 
       	std::string Simulation_Time_Stop; 
-//      	std::string Simulator_Name;
       	std::string Simulation_SubCagetory;
       	std::string Simulation_Repeats;
        	std::string Relative_Tolerance;		// Default tolerance for the solver 
       	std::string Initial_Stepsize;		 // Initial stepsize for the solver 	
-      	
-             EIR_2014::SimulationTask* CurrentSimulationTask  ;  // 2014 addition
+		std::string simulator_type       ;    // 2014 addition      	
      	
 			std::string			    Computing_Time_Maxmum_Expression_in_Sec        ;    // 2014 addition
 			std::string 			Number_Of_Single_Run_Repeats_Planned     	   ;	// 2014 addition		
 			std::string				Method_of_Simulation                           ;    // 2014 addition
-			std::string				Simulation_Type_Stochastic_Deterministic       ;    // 2014 addition
+
 			std::string				Simulation_Type_Precise_Approximation          ;    // 2014 addition
-      	
-      	
-      	
     	}
 	@init
 	{		
-        $i_Simulate_Easy_Start::CurrentSimulationTask  = new   EIR_2014::SimulationTask (myQuest);  
-        
-        
-		$i_Simulate_Easy_Start::Current_Simulation_ID = $i_Simulate_Easy_Start::CurrentSimulationTask -> Get_Simulation_ID () ; // 2014: Auto Initialize... => allow multiple simulations in one quest.... // 2013: -1 ;  // not yet initialized
+
+   
 		$i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
 		$i_Simulate_Easy_Start::Simulation_Time_Stop = "1000";
 		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";  			// 2013 code: this will disappear 2014: Wrong use of "Category"...
@@ -2199,19 +1614,14 @@ i_Simulate_Easy_Start
 		$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec  	= "240"       		;    // 2014 addition
 		$i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned     	= "3" 	   			;	// 2014 addition		
 		$i_Simulate_Easy_Start::Method_of_Simulation                  		= "SSA_SDM" 	    ;    // 2014 addition
-		$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Stochastic"      ;    // 2014 addition
+		$i_Simulate_Easy_Start::simulator_type    = "DAE_IDAS"      ;    // 2014 addition
 		$i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = ""      	;    // 2014 addition
-		
-		
 		
 		// DEBUG:  
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "\n--- Found beginning of:   i_Simulate_Easy_Start \n";
 		}
 	}
-		/// C++ left over 	//	$ i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
-		/// WARNING: If comments like these are left in the init c++ code above or elsewhere, they will mess up things: ANTLR will replace the $i variables and c++ will not be happy....
-		 
 
 	:	KI_Simulate ws+ 
 		(
@@ -2223,21 +1633,21 @@ i_Simulate_Easy_Start
 			} )
 		)?
 		(
-			( 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS_Dense"; 
-										$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Deterministic" 	;
-									    $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = "Approximate"      	;    
-
-			} )
+			( 'deterministically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "DAE_IDAS"; 
+										$i_Simulate_Easy_Start::simulator_type    = "DAE_IDAS" 	;
+									    $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = "Approximate"      	;
+			   }
+			)
 			|
 			( 'stochastically' ws* { $i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";  
-								     $i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Stochastic" 		;
+								     $i_Simulate_Easy_Start::simulator_type    = "SSA_SDM" 		;
 									    $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = ""      	;    
 
 			} )
 			|
 			( 'stochastically' ws* ('and' | ',') ws* 'deterministically' ws* { 
-					$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM, DAE_IDAS_Dense"; 
-					$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Stochastic, Deterministic" 	;
+					$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM, DAE_IDAS"; 
+					$i_Simulate_Easy_Start::simulator_type    = "SSA_SDM, DAE_IDAS" 	;
 			
 			} )
 		)?
@@ -2246,17 +1656,12 @@ i_Simulate_Easy_Start
 		)?
 		(	( 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units? ws* )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
-	 			{    // DEBUG: std::cout << "Simulation_Time_Start = "  << $ i_Simulate_Easy_Start::Simulation_Time_Start << "   Stop = "  << $ i_Simulate_Easy_Start::Simulation_Time_Stop  << std::endl; 
-				} 
 		)?
 		
 		(	( 'using' ws* 'method')  ws* b_Simulator_Name ws*  
 					{    	$i_Simulate_Easy_Start::Simulation_SubCagetory = $b_Simulator_Name.text;   
 						   	$i_Simulate_Easy_Start::Method_of_Simulation = $b_Simulator_Name.text;   
 					
-					} 
-		 			{   // This is a hack to get SSA_NRM to work without having more EPB work to do... 
-		 				// DEBUG: std::cout << "Simulator_Name = "  << $ i_Simulate_Easy_Start::Simulator_Name  << std::endl; 
 					} 
 		)?
 		
@@ -2273,85 +1678,25 @@ i_Simulate_Easy_Start
  					} 
 		)?
 
-	 	{   //Export parsing results here  
-	 	
-	 		//	$ i_Simulate_Easy_Start::Simulation_Time_Start = $ b_Simulation_Time_Start.text;   
-	 		//	$ i_Simulate_Easy_Start::Simulation_Time_Stop = $ b_Simulation_Time_Stop.text; 
+	 	{   
+				interface_input.setConvention("Simulator");
+	 			interface_input.call({"addSimulator", $i_Simulate_Easy_Start::simulator_type});					 
+	 			interface_input.call({"setTime", $i_Simulate_Easy_Start::Simulation_Time_Start, $i_Simulate_Easy_Start::Simulation_Time_Stop});	
 	 			
-	 			
-	 			
-	 			
-	 			// 1. Get the ID for the current simulation (and generate the Simulation Item if necessary)
-	 			//    no longer needed to:   $i_Simulate_Easy_Start::Current_Simulation_ID	= Quest_Input->Add_Simulation();
-	 			//    This is now done at Simulation statement init time above : Current_Simulation_ID = CurrentSimulationTask -> Get_Simulation_ID ()
-				//    Current_Simulation_ID   is set in the process, so the old interface can still be used..... 
-				//    The new one is available at :   CurrentSimulationTask -> method...
-				
-				
-				// 2. Add simulation time.
-        		Quest_Input->Set_EIR__Simulation__Time (	
-        			
-        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
-                    $i_Simulate_Easy_Start::Simulation_Time_Start ,  	 // Default = 0
-                    $i_Simulate_Easy_Start::Simulation_Time_Stop    	 // Forced global end of simulation (even if TimeSeries would record longer). 
-                ) ; 
-                
-                
-				// 3. Add Stochastic repeats if necessary
-				if ( $i_Simulate_Easy_Start::Simulation_SubCagetory == "SSA_SDM") {
-	        		Quest_Input->Set_EIR__Simulation__SSA_SDM_Details  (	
-	        			$i_Simulate_Easy_Start::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
-	                  1 // TODO later, once interface is changed to string... $ i_Simulate_Easy_Start::Simulation_Repeats    	 	 // how many stochastic repeats are scheduled
-	                ) ; 
+	 			if ( $i_Simulate_Easy_Start::simulator_type == "SSA_SDM"){
+	 				interface_input.call({"setSimulatorOptions",$i_Simulate_Easy_Start::Simulation_Repeats});
+	 			};
 
-				 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Type_Stochastic_Deterministic	( 
-						$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic 			// std::string Simulation_Type_Stochastic_Deterministic_vpar 
-					) ;
-			
-				
-				}
-				
-			 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Method_of_Simulation	( 
-						$i_Simulate_Easy_Start::Method_of_Simulation  // std::string Method_of_Simulation_vpar 
-				) ;
-
-				
-			 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Single_Run_Repeats_Planned	( 
-						$i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned   
-				) ;
-
-				
-			 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit	( 
-						$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec   
-				) ;
-
-				
-
-				
-				
-				
-				// 4. Add DAE Details if necessary				
-				if ( $i_Simulate_Easy_Start::Simulation_SubCagetory == "DAE_IDAS_Dense") {
-	        		 Quest_Input->Set_EIR__Simulation__DAE_IDAS_Details  (	// TODO rename to DAE_IDAS_dense
-	        			
-	        			 $i_Simulate_Easy_Start::Current_Simulation_ID  ,     // Provide context by pointing to Simulation Item
-	                     $i_Simulate_Easy_Start::Relative_Tolerance    ,	 	 // Default tolerance for the solver
-	                     $i_Simulate_Easy_Start::Initial_Stepsize     	 	 // Initial stepsize for the solver
-	                  ) ; 
-					$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Type_Stochastic_Deterministic	( 
-						$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic 			// std::string Simulation_Type_Stochastic_Deterministic_vpar 
-					) ;
-				}
-				
-				
-	 			
-	 			
-	 			
+	 			if ( $i_Simulate_Easy_Start::simulator_type == "DAE_IDAS"){
+	 				interface_input.call({"setSimulatorOptions",$i_Simulate_Easy_Start::Relative_Tolerance, $i_Simulate_Easy_Start::Initial_Stepsize});
+	 			};
+	 			interface_input.setConvention("Model");
+	 							 				 				 				
 	 		 // DEBUG:
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "   Simulation Simple:"
 									<< "   Simulation_Type_Precise_Approximation 	= "  	<< $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation  
-									<< "   Simulation_Type_Stochastic_Deterministic	= "  	<< $i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic  
+									<< "   simulator_type	= "  	<< $i_Simulate_Easy_Start::simulator_type  
 									<< "   Method_of_Simulation 					= "  	<< $i_Simulate_Easy_Start::Method_of_Simulation  
 							
 									<< "   Time Start = "  	<< $i_Simulate_Easy_Start::Simulation_Time_Start 
@@ -2369,12 +1714,6 @@ i_Simulate_Easy_Start
 									<< std::endl; 
 			}
 		} 
-		///          C++ code   	//	<< "   Simulator_Name = "  	<< $i_Simulate_Easy_Start::Simulator_Name 
-		/// C++ left over 	         //	$i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
-		/// WARNING: If comments like these are left in the init c++ code above or elsewhere, they will mess up things: ANTLR will replace the $i variables and c++ will not be happy....
-		
-		
-
 	;
 		
 

@@ -45,6 +45,8 @@
 #include <memory>
 #include <fstream>
 
+#include "boost/core/null_deleter.hpp"
+
 #include "boost/log/core.hpp"
 #include "boost/log/expressions.hpp"
 #include "boost/log/sinks/text_file_backend.hpp"
@@ -53,12 +55,12 @@
 #include "boost/log/utility/setup/common_attributes.hpp"
 #include "boost/log/sources/severity_logger.hpp"
 #include "boost/log/sources/record_ostream.hpp"
-#include "boost/log/utility/empty_deleter.hpp"
+
 #include "boost/log/attributes.hpp"
 #include "boost/date_time/posix_time/posix_time.hpp"
 
-#include "Evolvix_Headers/Types.hpp"
-#include "Evolvix_Headers/Record.hpp"
+#include "Evolvix_Headers/types.hpp"
+#include "Evolvix_Headers/record.hpp"
 
 ///  @brief     Use this macro for logging.
 ///  @details   Use it like this: ELOG(Severity) << "My message"
