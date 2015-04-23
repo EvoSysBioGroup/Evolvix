@@ -19,13 +19,14 @@
 #include <utility>
 
 typedef std::vector<std::uint8_t> KeyArrayType;
-typedef std::vector<std::shared_ptr<Node>> ChildArrayType;
+//typedef std::vector<std::unique_ptr<Node>> ChildArrayType;
+typedef std::vector<Node*> ChildArrayType;
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 typedef Node* ChildType;
-typedef std::pair<KeyType, ChildType> KeyValuePair;
+typedef std::pair<KeyType, ChildType*> KeyValuePair;
 typedef std::pair<size_t, size_t> KeyValueSize;
-typedef std::shared_ptr<Node> ConstructInternalNode_ptr;
+typedef std::unique_ptr<Node> ConstructInternalNode_ptr;
 typedef KeyArrayType::iterator KeyIterator;
 typedef ChildArrayType::iterator ChildIterator;
 
@@ -37,7 +38,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const = 0;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ChildType Search(KeyType key) = 0;
+	virtual ChildType* Search(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
 
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
@@ -159,7 +160,7 @@ public:
 	virtual ~NodeState4();
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ChildType Search(KeyType key);
+	virtual ChildType* Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -177,7 +178,7 @@ public:
 	virtual ~NodeState16();
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ChildType Search(KeyType key);
+	virtual ChildType* Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -196,7 +197,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ChildType Search(KeyType key);
+	virtual ChildType* Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -220,7 +221,7 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ChildType Search(KeyType key);
+	virtual ChildType* Search(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;

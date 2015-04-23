@@ -32,20 +32,19 @@ public:
 	virtual ~ConstructInternalNode();
 	virtual void Insert(KeyType key, Node* child);
 	virtual void Remove(KeyType key);
-	virtual Node* GetChild(KeyType key);
+	virtual Node** GetChild(KeyType key);
 	virtual Node* GetPreviousInternalNode();
 	virtual PrefixLenType GetPrefixLength();
 	virtual size_t FindCommonPrefix(KeyType* key, KeyLenType currentKeylen);
 	virtual Node* SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix);
 	virtual size_t GetChildrenCount();
-	virtual bool Matches(KeyType* key, KeyLenType currentkeyLen) {}
 protected:
 	PrefixLenType PrefixLength;
 	TextNode_ptr Prefix_ptr;
 	Node* PrevNode_ptr;
 
 private:
-	NodeState_ptr State_ptr;
+	NodeState* State_ptr;
 
 };
 

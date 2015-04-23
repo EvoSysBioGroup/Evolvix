@@ -7,11 +7,10 @@
 
 #include "ConstructLeafNode.hpp"
 
-ConstructLeafNode::ConstructLeafNode() : Node(LeafNode){}
+ConstructLeafNode::ConstructLeafNode() {}
 
 ConstructLeafNode::ConstructLeafNode(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr)
-    : Node(LeafNode),
-	  ConstructValue (value),
+    : ConstructValue (value),
 	  PrevNode_ptr (prev_ptr),
 	  KeyLength (keyLen),
 	  ConstructKey(new KeyType[keyLen]) {
@@ -25,9 +24,7 @@ ConstructLeafNode::~ConstructLeafNode() {}
  * characters in the leaf.
  */
 void ConstructLeafNode::UpdateLeaf(size_t CommonPrefixLength) {
-	if (!CommonPrefixLength)
-		return;
-	this->KeyLength -= CommonPrefixLength;
+	this->KeyLength -= CommonPrefixLength + 1;
 	KeyType_ptr newConstructKey(new KeyType[this->KeyLength]);
 	memcpy(newConstructKey.get(), this->ConstructKey.get() + CommonPrefixLength+1,
 		  this->KeyLength);
@@ -38,12 +35,13 @@ void ConstructLeafNode::UpdateLeaf(size_t CommonPrefixLength) {
  * This function upgrades the LeafNode to InternalNode.
  *
  */
-Node* ConstructLeafNode::UpgradeToNode(Node* node) {
+Node* ConstructLeafNode::UpgradeToNode(Node* node, int depth) {
 	ConstructLeafNode* newLeaf = (ConstructLeafNode*) node;
 	KeyLenType commonPrefix = this->FindCommonPrefix(newLeaf->ConstructKey.get(), newLeaf->KeyLength);
 	// Create a new Internal Node from LeafNode
 	ELOG(INFO) << "Common Prefix Length: " << commonPrefix << "\n";
 	auto newNode = new ConstructInternalNode(this, newLeaf, commonPrefix);
+	ELOG(DEBUG) << "after new node creation\n";
 	// update the leaves based on common prefix
 	this->UpdateLeaf(commonPrefix);
 	newLeaf->UpdateLeaf(commonPrefix);
@@ -67,8 +65,8 @@ uintptr_t ConstructLeafNode::UpdateValue(uintptr_t newValue) {
  */
 bool ConstructLeafNode::Matches(KeyType* key, KeyLenType currentKeylen) {
 	ELOG(DEBUG) << "in matches \n";
-	//ELOG(DEBUG) << "key: " << ConstructKey.get() << " KeyLength: " << KeyLength <<
-	//			" keyLen: " << currentKeylen << "\n";
+	ELOG(DEBUG) << "key: " << ConstructKey.get() << " KeyLength: " << KeyLength <<
+				" keyLen: " << currentKeylen << "\n";
 	if (KeyLength != currentKeylen)
 		return false;
 	if ( memcmp(ConstructKey.get(), key, currentKeylen) != 0 )
@@ -83,8 +81,9 @@ bool ConstructLeafNode::Matches(KeyType* key, KeyLenType currentKeylen) {
  */
 size_t ConstructLeafNode::FindCommonPrefix(KeyType* key, KeyLenType currentKeylen) {
 	bool match = true;
-	ELOG(DEBUG) << "key: " << ConstructKey.get() << " KeyLength: " << KeyLength <<
-			" keyLen: " << currentKeylen << "\n";
+	ELOG(DEBUG) << "SearchedKey: " << key << " Leafkey: " << ConstructKey.get()
+			<< " KeyLength: " << KeyLength <<
+			" keyLen: " << currentKeylen <<  "\n";
 	int maxCmp = std::min(this->KeyLength,
 						  currentKeylen);
 	int idx = 0;
@@ -108,4 +107,15 @@ Node* ConstructLeafNode::GetPreviousInternalNode() {
 
 void ConstructLeafNode::UpdateLeaf(Node* Prev_ptr) {
 	this->PrevNode_ptr = Prev_ptr;
+}
+bool ConstructLeafNode::IsLeaf() {
+	return true;
+}
+
+uintptr_t ConstructLeafNode::GetValue() {
+	return this->ConstructValue;
+}
+
+void ConstructLeafNode::Print() {
+	std::cout << "key: " << this->ConstructKey.get() << "\n" ;
 }

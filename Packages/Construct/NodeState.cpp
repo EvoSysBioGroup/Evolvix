@@ -26,14 +26,16 @@ NodeState* NodeState::Insert(KeyType key, ChildType child) {
 		if (key < pair.first)
 			break;
 	}
-	auto inPair = std::make_pair(key, child);
+	auto inPair = std::make_pair(key, &child);
 	it.Insert(inPair);
 	return this;
 }
 
 KeyValuePair NodeState::GetValue(KeyValueSize Index) {
+	//return std::make_pair(this->GetKeys()[Index.first],
+	//		this->GetChild()[Index.second].get());
 	return std::make_pair(this->GetKeys()[Index.first],
-			this->GetChild()[Index.second].get());
+				&this->GetChild()[Index.second]);
 }
 
 KeyValueSize NodeState::IncrementIndex(KeyValueSize oldIndex) {
@@ -52,7 +54,7 @@ void NodeState::InsertElements(KeyValuePair& inPair, KeyValueSize& Index) {
 	auto keyIt = this->GetKeys().begin() + Index.first;
 	auto childIt = this->GetChild().begin() + Index.second;
 	auto resultKeyIt = this->GetKeys().emplace(keyIt, inPair.first);
-	auto resultChildIt = this->GetChild().emplace(childIt, inPair.second);
+	auto resultChildIt = this->GetChild().emplace(childIt, *inPair.second);
 }
 
 /* This Constructor is called when the ConstructInternalNode is
@@ -86,20 +88,22 @@ NodeState* NodeState4::Insert(KeyType key, ChildType child) {
 		NodeState::Insert(key, child);
 		return this;
 	} else {
+		std::cout << "Incrementing to NodeState16\n";
+		//auto newState = std::move(std::unique_ptr<NodeState16>(new NodeState16(*this)));
 		auto newState = new NodeState16(*this);
 		newState->Insert(key, child);
 		return newState;
 	}
 }
 
-ChildType NodeState4::Search(KeyType key) {
+ChildType* NodeState4::Search(KeyType key) {
 	auto it = this->begin();
 	for ( ; it!=this->end(); it++) {
 		KeyValuePair pair = *it;
 		if (pair.first == key)
 			return pair.second;
 	}
-	return nullptr;
+//	return nullptr;
 }
 
 NodeState16::NodeState16(NodeState& oldState) :
@@ -138,28 +142,30 @@ NodeState* NodeState16::Insert(KeyType key, ChildType child) {
 		return this;
 	} else {
 		std::cout << "Incrementing to NodeState48\n";
+		//auto newState = std::unique_ptr<NodeState48>(new NodeState48(*this));
 		auto newState = new NodeState48(*this);
 		newState->Insert(key, child);
 		return newState;
 	}
 }
 
-ChildType NodeState16::Search(KeyType key) {
+ChildType* NodeState16::Search(KeyType key) {
 	auto it = this->begin();
 	for ( ; it!=this->end(); it++) {
 		KeyValuePair pair = *it;
-		if (pair.first == key)
+		std::cout << "key: " << pair.first << "\n";
+ 		if (pair.first == key)
 			return pair.second;
 	}
-	return nullptr;
+//	return nullptr;
 }
 
 NodeState48::NodeState48(NodeState& oldState) :
-	Keys(Key_Size, 48), Children(Child_Size, nullptr), childLength(0), keyLength(0) {
+	Keys(Key_Size, 48), Children(Child_Size), childLength(0), keyLength(0) {
 	auto it = oldState.begin();
 	for (; it != oldState.end(); it++) {
 		KeyValuePair pair = *it;
-		this->Insert(pair.first, pair.second);
+		this->Insert(pair.first, *pair.second);
 	}
 }
 
@@ -212,31 +218,43 @@ NodeState* NodeState48::Insert(KeyType key, ChildType child) {
 			}
 			this->GetKeys()[key] = (pos-1);
 		}
-		ConstructInternalNode_ptr child_ptr(child);
-		this->GetChild()[pos-1] = child_ptr;
+		//ConstructInternalNode_ptr child_ptr(child);
+		//this->GetChild()[pos-1] = std::move(child_ptr);
+		this->GetChild()[pos-1] = (child);
 		this->IncrementSize();
 		keyLength = (key > keyLength) ? key:keyLength;
 		return this;
 	} else {
 		std::cout << "Incrementing to NodeState256\n";
+		//auto newState = std::unique_ptr<NodeState256>(new NodeState256(*this));
 		auto newState = new NodeState256(*this);
 		newState->Insert(key, child);
 		return newState;
 	}
 }
 
-ChildType NodeState48::Search(KeyType key) {
+ChildType* NodeState48::Search(KeyType key) {
 	int pos = GetKeys()[key];
 	if (pos != 48) {
-		return GetChild()[pos].get();
+		return &GetChild()[pos];
 	}
 	return nullptr;
+	//return &GetChild()[GetKeys()[key]];
+	/*int pos = GetKeys()[key];
+	if (pos != 48) {
+		//return GetChild()[pos].get();
+		return GetChild()[pos];
+	}
+	*/
+//	return nullptr;
 }
 
 
 KeyValuePair NodeState48::GetValue(KeyValueSize Index) {
+	//auto pair = std::make_pair(Index.first,
+	//		this->GetChild()[Index.second].get());
 	auto pair = std::make_pair(Index.first,
-			this->GetChild()[Index.second].get());
+			&this->GetChild()[Index.second]);
 	return pair;
 }
 
@@ -263,7 +281,8 @@ NodeState256::NodeState256(NodeState& oldState) :
 	auto it = oldState.begin();
 	for (; it != oldState.end(); it++) {
 		KeyValuePair pair = *it;
-		this->Insert(pair.first, pair.second);
+		std::cout << "adding key: " <<  pair.first << " to Node256\n";
+		this->Insert(pair.first, *pair.second);
 	}
 }
 
@@ -301,26 +320,36 @@ void NodeState256::IncrementSize() {
 
 
 NodeState* NodeState256::Insert(KeyType key, ChildType child) {
-		ConstructInternalNode_ptr child_ptr(child);
+		//ChildType child_ptr(child);
 		if (this->GetChild()[key]) {
 			this->IncrementSize();
 		}
-		this->GetChild()[key] = child_ptr;
+		//this->GetChild()[key] = std::move(child_ptr);
+		this->GetChild()[key] = (child);
 		MaxIndexSeen = (key > MaxIndexSeen) ? key:MaxIndexSeen;
 		return this;
 }
 
-ChildType NodeState256::Search(KeyType key) {
-	ConstructInternalNode_ptr child = GetChild()[key];
+ChildType* NodeState256::Search(KeyType key) {
+	if (key == 'y')
+		std::cout << "child: " << GetChild()[key] << "\n";
+	if (!GetChild()[key])
+		return nullptr;
+	return &GetChild()[key];
+	/*Node* child = GetChild()[key].get();
+	Node* child = GetChild()[key];
 	if (child) {
-		return child.get();
+		return child;
 	}
-	return nullptr;
+	//return nullptr;
+	 * */
 }
 
 KeyValuePair NodeState256::GetValue(KeyValueSize Index) {
+	//auto pair = std::make_pair(Index.first,
+	//		this->GetChild()[Index.first].get());
 	auto pair = std::make_pair(Index.first,
-			this->GetChild()[Index.first].get());
+			&this->GetChild()[Index.first]);
 	return pair;
 }
 

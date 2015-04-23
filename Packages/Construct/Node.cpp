@@ -7,7 +7,7 @@
 
 #include "Node.hpp"
 
-Node::Node(NodeType type) : Type(type) {}
+Node::Node() {}
 Node::~Node() {}
 // Operations in InternalNode
 void Node::Insert(KeyType key, Node* child) {
@@ -16,7 +16,7 @@ void Node::Insert(KeyType key, Node* child) {
 void Node::Remove(KeyType key) {
 	throw "Unsupported Operation for this node";
 }
-Node* Node::GetChild(KeyType key) {
+Node** Node::GetChild(KeyType key) {
 	throw "Unsupported Operation for this node";
 }
 PrefixLenType Node::GetPrefixLength() {
@@ -36,16 +36,23 @@ void Node::UpdateLeaf(size_t CommonPrefix) {
 void Node::UpdateLeaf(Node* prev_ptr) {
 	throw "Unsupported Operation for this node";
 }
-Node* Node::UpgradeToNode(Node* newLeaf_ptr) {
+Node* Node::UpgradeToNode(Node* newLeaf_ptr, int depth) {
 	throw "Unsupported Operation for this node";
 }
 uintptr_t Node::UpdateValue(uintptr_t newValue) {
 	throw "Unsupported Operation for this node";
 }
-//bool Node::Matches(KeyType* key, KeyLenType currentkeyLen) {
-//	std::cout << "invalid operation on node \n";
-//	throw "Unsupported Operation for this node";
-//}
+bool Node::Matches(KeyType* key, KeyLenType currentkeyLen) {
+	std::cout << "invalid operation on node \n";
+	throw "Unsupported Operation for this node";
+}
+
+void Node::Print() {
+	throw " Unsupported operation for this node";
+}
+uintptr_t Node::GetValue() {
+	throw "Unsupported Operation for this node";
+}
 // Common APIs for both InternalNode and LeafNode
 Node* Node::GetPreviousInternalNode() {
 	throw "Unsupported Operation for this node";
@@ -55,5 +62,5 @@ size_t Node::FindCommonPrefix(KeyType* key, KeyLenType currentKeylen) {
 }
 
 bool Node::IsLeaf() {
-	return (this->Type == LeafNode) ? true : false ;
+	return false;
 }

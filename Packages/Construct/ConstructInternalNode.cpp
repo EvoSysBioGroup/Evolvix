@@ -9,7 +9,6 @@
 
 ConstructInternalNode::ConstructInternalNode(
 		Node* prevConstructNode_ptr) :
-	Node(InternalNode),
 	State_ptr(new NodeState4()),
 	PrevNode_ptr (prevConstructNode_ptr)
    {}
@@ -17,9 +16,9 @@ ConstructInternalNode::ConstructInternalNode(
 ConstructInternalNode::ConstructInternalNode(ConstructLeafNode* currentleaf_ptr,
 						ConstructLeafNode* newLeaf_ptr,
 						KeyLenType commonPrefix)
-					: Node(InternalNode),
-					  State_ptr(new NodeState4()),
-					  PrevNode_ptr(currentleaf_ptr->PrevNode_ptr){
+					: State_ptr(new NodeState4()),
+					  PrevNode_ptr(currentleaf_ptr->PrevNode_ptr),
+					  PrefixLength(commonPrefix){
 	if(commonPrefix) {
 		// create a new Text Node
 		this->Prefix_ptr = std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode());
@@ -36,14 +35,15 @@ ConstructInternalNode::~ConstructInternalNode() {
 
 void ConstructInternalNode::Insert(KeyType key, Node* child) {
 
-	NodeState* newStatePtr = State_ptr->Insert(key, child);
-	if (State_ptr.get() != newStatePtr) {
+	State_ptr = State_ptr->Insert(key, child);
+	/*if (State_ptr.get() != newStatePtr) {
 		std::cout <<  "changing the node state \n";
-		State_ptr = std::move(std::unique_ptr<NodeState>(newStatePtr));
+		State_ptr = newStatePtr;
 	}
+	*/
 }
 
-Node* ConstructInternalNode::GetChild(KeyType key) {
+Node** ConstructInternalNode::GetChild(KeyType key) {
 	return State_ptr->Search(key);
 }
 
@@ -82,7 +82,6 @@ Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen,
 }
 
 size_t ConstructInternalNode::GetChildrenCount() {
-	std::cout << "In children count \n";
 	KeyValueSize size =  State_ptr->Size();
 	return size.first;
 }

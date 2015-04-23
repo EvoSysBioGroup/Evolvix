@@ -37,7 +37,7 @@ public:
 	 * This function upgrades the LeafNode to InternalNode.
 	 *
 	 */
-	virtual Node* UpgradeToNode(Node* node);
+	virtual Node* UpgradeToNode(Node* node, int depth);
 	/** THis function updates the value in the leaf node
 	 *
 	 */
@@ -55,6 +55,9 @@ public:
 	 */
 	virtual size_t FindCommonPrefix(KeyType* key, KeyLenType currentKeylen);
 	virtual Node* GetPreviousInternalNode();
+	virtual bool IsLeaf();
+	virtual uintptr_t GetValue();
+	virtual void Print();
 	// The remaining part of the key stored in the leaf
 	KeyType_ptr ConstructKey;
 	// Length of the key
