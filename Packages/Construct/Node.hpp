@@ -29,6 +29,8 @@ public:
 	virtual PrefixLenType GetPrefixLength();
 	virtual Node* SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix);
 	virtual size_t GetChildrenCount();
+	virtual Node* GetFirstElement();
+	virtual Node* GetLastElement();
 	// Operations in LeafNode
 	virtual void UpdateLeaf(size_t CommonPrefix);
 	virtual void UpdateLeaf(Node* prev_ptr);

@@ -57,6 +57,19 @@ void NodeState::InsertElements(KeyValuePair& inPair, KeyValueSize& Index) {
 	auto resultChildIt = this->GetChild().emplace(childIt, *inPair.second);
 }
 
+ChildType NodeState::GetFirstChild() {
+	KeyValuePair pair = *(this->begin());
+	std::cout << "firstchild: " << *pair.second << "\n";
+	return *(pair.second);
+}
+
+ChildType NodeState::GetLastChild() {
+	NodeIterator it = this->end();
+	--it;
+	KeyValuePair pair = *(it);
+	return *(pair.second);
+
+}
 /* This Constructor is called when the ConstructInternalNode is
  *  first initialized.
  */
@@ -153,7 +166,6 @@ ChildType* NodeState16::Search(KeyType key) {
 	auto it = this->begin();
 	for ( ; it!=this->end(); it++) {
 		KeyValuePair pair = *it;
-		std::cout << "key: " << pair.first << "\n";
  		if (pair.first == key)
 			return pair.second;
 	}
@@ -281,7 +293,6 @@ NodeState256::NodeState256(NodeState& oldState) :
 	auto it = oldState.begin();
 	for (; it != oldState.end(); it++) {
 		KeyValuePair pair = *it;
-		std::cout << "adding key: " <<  pair.first << " to Node256\n";
 		this->Insert(pair.first, *pair.second);
 	}
 }

@@ -86,4 +86,24 @@ size_t ConstructInternalNode::GetChildrenCount() {
 	return size.first;
 }
 
+Node* ConstructInternalNode::GetFirstElement() {
+	if (!this)
+		return nullptr;
+	Node* child = State_ptr->GetFirstChild();
+	if (child->IsLeaf()) {
+		return child;
+	}
+	return child->GetFirstElement();
+
+}
+Node* ConstructInternalNode::GetLastElement() {
+	if (!this)
+		return nullptr;
+	Node* child = State_ptr->GetLastChild();
+	if (child->IsLeaf()) {
+		return child;
+	}
+	return child->GetLastElement();
+}
+
 

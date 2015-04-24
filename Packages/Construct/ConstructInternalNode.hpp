@@ -38,6 +38,8 @@ public:
 	virtual size_t FindCommonPrefix(KeyType* key, KeyLenType currentKeylen);
 	virtual Node* SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix);
 	virtual size_t GetChildrenCount();
+	virtual Node* GetFirstElement();
+	virtual Node* GetLastElement();
 protected:
 	PrefixLenType PrefixLength;
 	TextNode_ptr Prefix_ptr;

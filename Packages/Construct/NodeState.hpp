@@ -40,6 +40,8 @@ public:
 	virtual NodeState* Insert(KeyType key, ChildType child);
 	virtual ChildType* Search(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
+	ChildType GetFirstChild();
+	ChildType GetLastChild();
 
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
 			KeyValuePair> {

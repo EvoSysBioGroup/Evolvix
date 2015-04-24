@@ -29,6 +29,13 @@ size_t Node::GetChildrenCount() {
 	throw "Unsupported Operation for this node";
 }
 
+Node* Node::GetFirstElement() {
+	throw "Unsupported Operation for this node";
+}
+Node* Node::GetLastElement() {
+	throw "Unsupported Operation for this node";
+}
+
 // Operations in LeafNode
 void Node::UpdateLeaf(size_t CommonPrefix) {
 	throw "Unsupported Operation for this node";
