@@ -44,7 +44,7 @@
 
 using namespace Evolvix;
 
-TEST(parser_tests, does_test_compile) {
+TEST(parser_tests, parse_two_assignments) {
     Parser parser("tanner is 'hungry'\nkurt is 26");
     AST* ast = parser.getAST();
     QuestNode* questNode = (QuestNode*)ast->getHead();
