@@ -48,3 +48,7 @@ IdentifierNode::IdentifierNode(const std::string& token) : token(token) {}
 std::string IdentifierNode::toString() const {
     return token;
 }
+
+void IdentifierNode::visit(const ASTVisitor* visitor) {
+    visitor->accept(this);
+}

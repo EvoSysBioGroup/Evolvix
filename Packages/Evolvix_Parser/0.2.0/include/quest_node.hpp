@@ -51,6 +51,8 @@ class QuestNode : public ASTNode {
         virtual std::string toString() const;
 
         virtual void addChild(AssignmentNode* child);
+
+        virtual void visit(const ASTVisitor* visitor);
 };
 }
 

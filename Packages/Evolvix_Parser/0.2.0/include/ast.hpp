@@ -59,5 +59,4 @@ class AST {
     ASTNode* head;
 };
 }
-
 #endif

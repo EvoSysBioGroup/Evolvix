@@ -47,20 +47,22 @@
 #include "expression_node.hpp"
 
 namespace Evolvix {
-    class AssignmentNode : public ASTNode {
-      public:
-        AssignmentNode(IdentifierNode* id, ExpressionNode* expr);
+class AssignmentNode : public ASTNode {
+  public:
+    AssignmentNode(IdentifierNode* id, ExpressionNode* expr);
 
-        virtual std::string toString() const;
+    virtual std::string toString() const;
 
-        const IdentifierNode* getID() const;
+    const IdentifierNode* getID() const;
 
-        const ExpressionNode* getExpr() const;
+    const ExpressionNode* getExpr() const;
 
-      private:
-        const IdentifierNode* const id;
-        const ExpressionNode* const expr;
-    };
+    virtual void visit(const ASTVisitor* visitor);
+
+  private:
+    const IdentifierNode* const id;
+    const ExpressionNode* const expr;
+};
 }
 
 #endif

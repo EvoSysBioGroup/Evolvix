@@ -46,14 +46,21 @@
 #include <string>
 #include <vector>
 
+#include "ast_visitor.hpp"
+
 namespace Evolvix {
+
+class ASTVisitor;
+
 class ASTNode {
     public:
         typedef std::vector<ASTNode*>::const_iterator Iterator;
 
-        Iterator begin() const {return children.cbegin();}
+        Iterator begin() const;
 
-        Iterator end() const {return children.cend();}
+        Iterator end() const;
+
+        virtual void visit(const ASTVisitor* visitor) = 0;
 
         virtual std::string toString() const = 0;
 

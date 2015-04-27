@@ -58,3 +58,7 @@ const IdentifierNode* AssignmentNode::getID() const {
 const ExpressionNode* AssignmentNode::getExpr() const {
     return expr;
 }
+
+void AssignmentNode::visit(const ASTVisitor* visitor) {
+    visitor->accept(this);
+}

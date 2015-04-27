@@ -48,3 +48,7 @@ LiteralNode::LiteralNode(const std::string& token) : token(token) {}
 std::string LiteralNode::toString() const {
     return token;
 }
+
+void LiteralNode::visit(const ASTVisitor* visitor) {
+    visitor->accept(this);
+}

@@ -61,7 +61,7 @@ foreach(grammar_file ${parser_grammar_files})
     add_custom_command(
         OUTPUT "${lexer_cpp}" "${lexer_hpp}" "${parser_cpp}" "${parser_hpp}" "${token_file}"
         MAIN_DEPENDENCY "${grammar_file}"
-        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${Generated_Files_Dir} -P ${ANTLR_3_4_GRAMMAR_PROCESSOR_TEMPLATE}
+        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${Generated_Files_Dir} -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
         VERBATIM
     )
 
@@ -115,4 +115,3 @@ add_test(parser_tests parser_tests)
 target_link_libraries(parser_tests
     evolvix_parser_2 gmock gmock_main gtest "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
-
