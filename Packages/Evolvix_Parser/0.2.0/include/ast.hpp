@@ -1,5 +1,5 @@
 ///
-///  @file  AST.hpp
+///  @file ast.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -60,3 +60,4 @@ class AST {
 };
 }
 #endif
+

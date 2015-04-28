@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file assignment_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -48,24 +48,25 @@
 
 namespace Evolvix {
 class AssignmentNode : public ASTNode {
-  public:
-    AssignmentNode(IdentifierNode* id, ExpressionNode* expr);
+    public:
+        AssignmentNode(IdentifierNode* id, ExpressionNode* expr);
 
-    virtual ~AssignmentNode();
+        virtual ~AssignmentNode();
 
-    virtual std::string toString() const;
+        virtual std::string toString() const;
 
-    std::shared_ptr<const IdentifierNode> getID() const;
+        std::shared_ptr<const IdentifierNode> getID() const;
 
-    std::shared_ptr<const ExpressionNode> getExpr() const;
+        std::shared_ptr<const ExpressionNode> getExpr() const;
 
-    virtual void visit(const ASTVisitor* visitor);
+        virtual void visit(const ASTVisitor* visitor);
 
-  private:
-    const std::shared_ptr<const IdentifierNode> id;
+    private:
+        const std::shared_ptr<const IdentifierNode> id;
 
-    const std::shared_ptr<const ExpressionNode> expr;
+        const std::shared_ptr<const ExpressionNode> expr;
 };
 }
 
 #endif
+
