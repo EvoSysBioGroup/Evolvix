@@ -90,10 +90,12 @@ Node* ConstructInternalNode::GetFirstElement() {
 	if (!this)
 		return nullptr;
 	Node* child = State_ptr->GetFirstChild();
-	if (child->IsLeaf()) {
+	std::cout << "checking for leaf node "  << (child)->IsLeaf() << " \n";
+ 	if ((child)->IsLeaf() == true) {
+ 		std::cout << "returning\n";
 		return child;
 	}
-	return child->GetFirstElement();
+	return ((child)->GetFirstElement());
 
 }
 Node* ConstructInternalNode::GetLastElement() {

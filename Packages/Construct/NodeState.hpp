@@ -74,8 +74,11 @@ public:
 			}
 			if (Index > State_ptr->Size()) {
 				std::cout << "Dereferenced an out of bounds iterator"
-						<< std::endl;
+						<< State_ptr->Size().first << " "
+						<< State_ptr->Size().second
+						<<  std::endl;
 			}
+			//std::cout << "Getvalue query\n";
 			auto pair = State_ptr->GetValue(Index);
 			return pair;
 		}

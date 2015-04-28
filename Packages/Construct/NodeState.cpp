@@ -34,6 +34,7 @@ NodeState* NodeState::Insert(KeyType key, ChildType child) {
 KeyValuePair NodeState::GetValue(KeyValueSize Index) {
 	//return std::make_pair(this->GetKeys()[Index.first],
 	//		this->GetChild()[Index.second].get());
+	//std::cout << "In Node state get Value\n";
 	return std::make_pair(this->GetKeys()[Index.first],
 				&this->GetChild()[Index.second]);
 }
@@ -45,8 +46,8 @@ KeyValueSize NodeState::IncrementIndex(KeyValueSize oldIndex) {
 }
 
 KeyValueSize NodeState::DecrementIndex(KeyValueSize oldIndex) {
-	++oldIndex.first;
-	++oldIndex.second;
+	--oldIndex.first;
+	--oldIndex.second;
 	return oldIndex;
 }
 
@@ -59,7 +60,6 @@ void NodeState::InsertElements(KeyValuePair& inPair, KeyValueSize& Index) {
 
 ChildType NodeState::GetFirstChild() {
 	KeyValuePair pair = *(this->begin());
-	std::cout << "firstchild: " << *pair.second << "\n";
 	return *(pair.second);
 }
 
@@ -265,6 +265,7 @@ ChildType* NodeState48::Search(KeyType key) {
 KeyValuePair NodeState48::GetValue(KeyValueSize Index) {
 	//auto pair = std::make_pair(Index.first,
 	//		this->GetChild()[Index.second].get());
+	std::cout << "In Node 48 get Value\n";
 	auto pair = std::make_pair(Index.first,
 			&this->GetChild()[Index.second]);
 	return pair;
@@ -322,7 +323,7 @@ KeyValueSize NodeState256::Size(std::uint8_t startPos) const {
 }
 
 KeyValueSize NodeState256::Size() const {
-	return std::make_pair((size_t) MaxIndexSeen, (size_t) MaxIndexSeen);
+	return std::make_pair((size_t) MaxIndexSeen + 1, (size_t) MaxIndexSeen + 1);
 }
 
 void NodeState256::IncrementSize() {
@@ -337,7 +338,7 @@ NodeState* NodeState256::Insert(KeyType key, ChildType child) {
 		}
 		//this->GetChild()[key] = std::move(child_ptr);
 		this->GetChild()[key] = (child);
-		MaxIndexSeen = (key > MaxIndexSeen) ? key:MaxIndexSeen;
+		MaxIndexSeen = (key > MaxIndexSeen) ? key :MaxIndexSeen;
 		return this;
 }
 
@@ -359,6 +360,7 @@ ChildType* NodeState256::Search(KeyType key) {
 KeyValuePair NodeState256::GetValue(KeyValueSize Index) {
 	//auto pair = std::make_pair(Index.first,
 	//		this->GetChild()[Index.first].get());
+	std::cout << "In Node 256 get Value\n";
 	auto pair = std::make_pair(Index.first,
 			&this->GetChild()[Index.first]);
 	return pair;
@@ -377,8 +379,10 @@ KeyValueSize NodeState256::IncrementIndex(KeyValueSize oldIndex) {
 }
 
 KeyValueSize NodeState256::DecrementIndex(KeyValueSize oldIndex) {
+	std::cout << "first: " << oldIndex.first << " second: " << oldIndex.second << "\n";
 	while (!GetChild()[--oldIndex.first]);
 	oldIndex.second = oldIndex.first;
+	std::cout << "first: " << oldIndex.first << " second: " << oldIndex.second << "\n";
 	return oldIndex;
 }
 

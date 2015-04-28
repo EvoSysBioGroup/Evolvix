@@ -71,6 +71,7 @@ TEST(ConstructInsert, GetFirstElementAndLastElement) {
 		}
 
 		uintptr_t first_element = testConstruct.GetFirstElement();
+		std::cout << "first element value: " << first_element << "\n";
 		ASSERT_EQ(1, first_element);
 		uintptr_t last_element = testConstruct.GetLastElement();
 		ASSERT_EQ(line-1, last_element);

@@ -201,6 +201,19 @@ uintptr_t Construct::GetLastElement() {
 	return lastLeafNode->GetValue();
 }
 
+uintptr_t Construct::GetNextElement() {
+	Node* firstElement = this->GetFirstElement();
+	Node* nextElement = firstElement->GetPreviousInternalNode();
+	while (!nextElement->IsLeaf()) {
+		nextElement = nextElement->GetChildOfNextElement();
+	}
+	currentElement = nextElement;
+	return nextElement->GetValue();
+}
+uintptr_t Construct::GetPrevElement() {
+
+}
+
 /**
  * Prints the statistics of the Construct
  */

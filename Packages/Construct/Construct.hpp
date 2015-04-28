@@ -80,6 +80,9 @@ public:
 	uintptr_t Search(KeyType key[], KeyLenType keyLen);
 	uintptr_t GetFirstElement();
 	uintptr_t GetLastElement();
+	uintptr_t GetNextElement();
+	uintptr_t GetPrevElement();
+
 	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
 	//void PrintStatistics();
 protected:
