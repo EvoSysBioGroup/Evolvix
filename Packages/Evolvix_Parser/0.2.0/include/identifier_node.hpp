@@ -49,6 +49,8 @@ class IdentifierNode : public ASTNode {
     public:
         IdentifierNode(const std::string& token);
 
+        virtual ~IdentifierNode();
+
         virtual std::string toString() const;
 
         virtual void visit(const ASTVisitor* visitor);

@@ -52,8 +52,6 @@ class LiteralNode;
 
 class ASTVisitor {
     public:
-        ASTVisitor() {};
-
         virtual void accept(ASTNode* node) const;
 
         virtual void accept(IdentifierNode* node) const;

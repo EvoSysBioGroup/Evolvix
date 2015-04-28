@@ -49,6 +49,8 @@ class LiteralNode : public ExpressionNode {
     public:
         LiteralNode(const std::string& token);
 
+        virtual ~LiteralNode();
+
         virtual std::string toString() const;
 
         virtual void visit(const ASTVisitor* visitor);

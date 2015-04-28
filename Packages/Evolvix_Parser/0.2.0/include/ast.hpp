@@ -53,10 +53,10 @@ class AST {
   public:
     AST(ASTNode* head);
 
-    ASTNode* getHead() const;
+    std::shared_ptr<ASTNode> getHead() const;
 
   private:
-    ASTNode* head;
+    std::shared_ptr<ASTNode> head;
 };
 }
 #endif

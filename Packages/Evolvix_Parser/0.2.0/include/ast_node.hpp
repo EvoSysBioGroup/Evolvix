@@ -43,6 +43,7 @@
 #define AST_NODE_HPP
 
 #include <iterator>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -54,7 +55,9 @@ class ASTVisitor;
 
 class ASTNode {
     public:
-        typedef std::vector<ASTNode*>::const_iterator Iterator;
+        typedef std::vector<std::shared_ptr<ASTNode>>::const_iterator Iterator;
+
+        virtual ~ASTNode();
 
         Iterator begin() const;
 
@@ -65,7 +68,7 @@ class ASTNode {
         virtual std::string toString() const = 0;
 
     protected:
-        std::vector<ASTNode*> children;
+        std::vector<std::shared_ptr<ASTNode>> children;
 };
 }
 #endif

@@ -47,10 +47,10 @@ using namespace Evolvix;
 TEST(parser_tests, parse_two_assignments) {
     Parser parser("tanner is 'hungry'\nkurt is 26");
     AST* ast = parser.getAST();
-    QuestNode* questNode = (QuestNode*)ast->getHead();
+    auto questNode = ast->getHead();
     ASTNode::Iterator it = questNode->begin();
-    auto firstAssign = (AssignmentNode*)it[0];
-    auto secondAssign = (AssignmentNode*)it[1];
+    auto firstAssign = dynamic_cast<AssignmentNode*>(it[0].get());
+    auto secondAssign = dynamic_cast<AssignmentNode*>(it[1].get());
 
     EXPECT_EQ("tanner", firstAssign->getID()->toString());
     EXPECT_EQ("'hungry'", firstAssign->getExpr()->toString());

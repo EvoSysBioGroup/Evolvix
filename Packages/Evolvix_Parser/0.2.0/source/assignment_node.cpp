@@ -44,18 +44,21 @@
 using namespace Evolvix;
 
 AssignmentNode::AssignmentNode(IdentifierNode* id, ExpressionNode* expr)
-: id(id), expr(expr) {}
+: id(std::shared_ptr<const IdentifierNode>(id)),
+  expr(std::shared_ptr<const ExpressionNode>(expr)) {}
+
+AssignmentNode::~AssignmentNode() {}
 
 std::string AssignmentNode::toString() const {
   return id->toString() + " will be assigned the value "
             + expr->toString() + "\n";
 }
 
-const IdentifierNode* AssignmentNode::getID() const {
+std::shared_ptr<const IdentifierNode> AssignmentNode::getID() const {
     return id;
 }
 
-const ExpressionNode* AssignmentNode::getExpr() const {
+std::shared_ptr<const ExpressionNode> AssignmentNode::getExpr() const {
     return expr;
 }
 

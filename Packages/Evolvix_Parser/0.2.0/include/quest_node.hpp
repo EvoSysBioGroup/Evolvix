@@ -48,11 +48,13 @@
 namespace Evolvix {
 class QuestNode : public ASTNode {
     public:
-        virtual std::string toString() const;
+        virtual ~QuestNode();
 
         virtual void addChild(AssignmentNode* child);
 
         virtual void visit(const ASTVisitor* visitor);
+
+        virtual std::string toString() const;
 };
 }
 

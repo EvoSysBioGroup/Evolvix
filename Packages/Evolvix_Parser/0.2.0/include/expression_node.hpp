@@ -45,7 +45,10 @@
 #include "ast_node.hpp"
 
 namespace Evolvix {
-    class ExpressionNode : public ASTNode {};
+class ExpressionNode : public ASTNode {
+    public:
+        virtual ~ExpressionNode() {}
+};
 }
 
 #endif

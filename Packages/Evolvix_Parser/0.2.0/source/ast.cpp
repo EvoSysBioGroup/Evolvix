@@ -1,4 +1,4 @@
-/// 
+///
 ///  @file    ast.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
@@ -41,9 +41,11 @@
 
 #include "ast.hpp"
 
-Evolvix::AST::AST(ASTNode* head) : head(head) {}
+using namespace Evolvix;
 
-Evolvix::ASTNode* Evolvix::AST::getHead() const {
-    return head; 
+AST::AST(ASTNode* head)
+: head(std::shared_ptr<ASTNode>(head)) {}
+
+std::shared_ptr<ASTNode> AST::getHead() const {
+    return head;
 }
-

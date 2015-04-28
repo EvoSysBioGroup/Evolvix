@@ -45,6 +45,8 @@ using namespace Evolvix;
 
 IdentifierNode::IdentifierNode(const std::string& token) : token(token) {}
 
+IdentifierNode::~IdentifierNode() {}
+
 std::string IdentifierNode::toString() const {
     return token;
 }

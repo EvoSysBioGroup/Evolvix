@@ -45,6 +45,8 @@ using namespace Evolvix;
 
 LiteralNode::LiteralNode(const std::string& token) : token(token) {}
 
+LiteralNode::~LiteralNode() {}
+
 std::string LiteralNode::toString() const {
     return token;
 }

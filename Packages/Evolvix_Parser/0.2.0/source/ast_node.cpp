@@ -43,6 +43,8 @@
 
 using namespace Evolvix;
 
+ASTNode::~ASTNode() {}
+
 ASTNode::Iterator ASTNode::begin() const {
     return children.cbegin();
 }

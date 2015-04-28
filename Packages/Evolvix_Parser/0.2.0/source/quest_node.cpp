@@ -43,18 +43,21 @@
 
 using namespace Evolvix;
 
-std::string QuestNode::toString() const {
-    std::string str = "";
-    for (const auto child : children) {
-        str += child->toString();
-    }
-    return str;
-}
+QuestNode::~QuestNode () {}
 
+//should pass a shared_ptr
 void QuestNode::addChild(AssignmentNode* child) {
-    children.push_back(child);
+    children.push_back(std::shared_ptr<AssignmentNode>(child));
 }
 
 void QuestNode::visit(const ASTVisitor* visitor) {
     visitor->accept(this);
+}
+
+std::string QuestNode::toString() const {
+    std::string str = "";
+    for (const auto& child : children) {
+        str += child->toString();
+    }
+    return str;
 }
