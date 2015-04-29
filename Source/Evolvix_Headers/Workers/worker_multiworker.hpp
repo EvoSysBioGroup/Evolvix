@@ -36,9 +36,9 @@
 #ifndef WORKER_MULTIWORKER_H
 #define	WORKER_MULTIWORKER_H
 
-#include "Evolvix_Headers/Workers/worker.hpp"
-#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/dae_idas_dense.hpp"
-#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/ssa_sdm.hpp"
+#include "Evolvix_Headers/Workers/Worker.hpp"
+#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
+#include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
 
 namespace Evolvix {
     

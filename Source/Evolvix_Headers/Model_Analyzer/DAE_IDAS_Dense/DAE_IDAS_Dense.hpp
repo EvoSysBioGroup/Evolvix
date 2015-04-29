@@ -51,7 +51,7 @@
 
 #define Data_container(v,i)    NV_Ith_S(v,i)
 
-#include "Evolvix_Headers/Model_Analyzer/model_analyzer.hpp"
+#include "Evolvix_Headers/Model_Analyzer/Model_Analyzer.hpp"
 
 #include <idas/idas.h>             /* prototypes for IDASfcts. and consts. */
 #include <idas/idas_dense.h>       /* prototype for IDADense */

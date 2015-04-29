@@ -46,7 +46,7 @@
 #include <algorithm>
 #include <string>
 
-#include "Evolvix_Headers/evolvix.hpp"
+#include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Tool/Lex_Cast.hpp"
 
 #include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Quest.pb.h"

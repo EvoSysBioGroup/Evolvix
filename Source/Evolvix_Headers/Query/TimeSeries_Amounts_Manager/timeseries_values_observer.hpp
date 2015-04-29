@@ -42,7 +42,7 @@
 #ifndef TimeSeries_Amounts_MANAGER_H
 #define	TimeSeries_Amounts_MANAGER_H
 
-#include <Evolvix_Headers/internal_rep.hpp>
+#include <Evolvix_Headers/Internal_Rep.hpp>
 #include "TimeSeries_Observer/TSVM.hpp"
 
 #include <fstream>

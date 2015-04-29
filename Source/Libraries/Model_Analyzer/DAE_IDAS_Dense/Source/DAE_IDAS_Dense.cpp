@@ -33,7 +33,7 @@
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/dae_idas_dense.hpp"
+#include "Evolvix_Headers/Model_Analyzer/DAE_IDAS_Dense/DAE_IDAS_Dense.hpp"
 
 namespace EA   = Evolvix::Analyzers;
 namespace tool = Evolvix::Tool;

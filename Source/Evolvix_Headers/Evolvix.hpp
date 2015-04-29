@@ -43,7 +43,7 @@
 #define Evolvix_hpp
 
 
-#include "Evolvix_Headers/types.hpp"
+#include "Evolvix_Headers/Types.hpp"
 
 #ifdef _MSC_VER
 #include "Evolvix_Headers\Windows_OS_Specific.hpp"

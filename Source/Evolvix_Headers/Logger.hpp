@@ -59,8 +59,8 @@
 #include "boost/log/attributes.hpp"
 #include "boost/date_time/posix_time/posix_time.hpp"
 
-#include "Evolvix_Headers/types.hpp"
-#include "Evolvix_Headers/record.hpp"
+#include "Evolvix_Headers/Types.hpp"
+#include "Evolvix_Headers/Record.hpp"
 
 ///  @brief     Use this macro for logging.
 ///  @details   Use it like this: ELOG(Severity) << "My message"

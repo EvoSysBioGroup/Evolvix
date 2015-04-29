@@ -49,7 +49,7 @@
 
 #include "Evolvix_Headers/Version.hpp"
 #include <Evolvix_Headers/Logger.hpp>
-#include <Evolvix_Headers/Internal_rep.hpp>
+#include <Evolvix_Headers/Internal_Rep.hpp>
 
 #include <fstream>
 #include <sstream>
