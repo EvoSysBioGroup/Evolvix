@@ -72,15 +72,19 @@ bool Node::IsLeaf() {
 	return false;
 }
 
-PosType Node::GetParentIndex() const {
+KeyValueSize Node::GetParentIndex() const {
 	throw "Unsupported operation for this node";
 }
 
-void Node::SetParentIndex(PosType index) {
+void Node::SetParentIndex(KeyValueSize index) {
 	throw "Unsupported operation for this node";
 }
 
 Node* Node::GetNextElement() {
 	Node* prevNode = this->GetPreviousInternalNode();
 	return prevNode->GetNextLeafNode(this->GetParentIndex());
+}
+
+Node* GetNextLeafNode(KeyValueSize index) {
+	throw "Unsupported operation on this node";
 }
