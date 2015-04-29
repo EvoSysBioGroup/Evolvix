@@ -49,11 +49,7 @@ public:
 		NodeIterator(NodeState* NodeState_ptr_par, KeyValueSize Index_par) :
 				State_ptr(NodeState_ptr_par), Index(Index_par) {
 			if (State_ptr && Index > State_ptr->Size()) {
-				std::cout << "Invalid NodeIterator access: KeyIndex: "
-						<< Index.first << " ChildIndex: " << Index.second <<
-						"  keyLength: " << State_ptr->Size().first <<
-						"  childLength:  " << State_ptr->Size().second
-						<< std::endl;
+				throw std::runtime_error("Invalid iterator access");
 			}
 		}
 
@@ -69,18 +65,12 @@ public:
 
 		virtual KeyValuePair operator *() const {
 			if (!State_ptr) {
-				std::cout << "Dereferenced a null pointer for Keys"
-						<< std::endl;
+				throw std::runtime_error("Dereferenced a null pointer for Keys");
 			}
 			if (Index > State_ptr->Size()) {
-				std::cout << "Dereferenced an out of bounds iterator"
-						<< State_ptr->Size().first << " "
-						<< State_ptr->Size().second
-						<<  std::endl;
+				throw std::runtime_error("Dereferenced an out of bounds iterator");
 			}
-			//std::cout << "Getvalue query\n";
-			auto pair = State_ptr->GetValue(Index);
-			return pair;
+			return State_ptr->GetValue(Index);
 		}
 		virtual operator bool() const {
 			if (!State_ptr)
@@ -100,13 +90,7 @@ public:
 		virtual NodeIterator& operator ++() {
 			Index = State_ptr->IncrementIndex(Index);
 			if (Index > State_ptr->Size()) {
-				std::cout << "Out of bounds iterator in ++ keyLength: "
-						<< State_ptr->Size().first << " childLength: "
-						<< State_ptr->Size().second
-						<< " KeyIndex: " << Index.first
-						<< " ChildIndex: " << Index.second
-						<< std::endl;
-				return *this;
+				throw std::runtime_error("Out of bounds iterator");
 			}
 			return *this;
 		}
@@ -118,7 +102,7 @@ public:
 		}
 		virtual NodeIterator& operator --() {
 			if (Index == State_ptr->Size(0))
-				std::cout << "Out of bounds iterator" << std::endl;
+				throw std::runtime_error("Out of bounds iterator");
 			Index = State_ptr->DecrementIndex(Index);
 			return *this;
 		}
@@ -130,13 +114,30 @@ public:
 		}
 		virtual NodeIterator& Insert(KeyValuePair pair) {
 			if (!State_ptr)
-				std::cout << "Dereferencing a null pointer" << std::endl;
+				throw std::runtime_error("Dereferencing a null pointer");
 			if (this->Index < std::make_pair((size_t) 0, (size_t) 0)
 					&& this->Index > State_ptr->Size())
-				std::cout << "Out of bounds Iterator" << std::endl;
+				throw std::runtime_error("Out of bounds Iterator");
 			State_ptr->InsertElements(pair, Index);
 			State_ptr->IncrementSize();
 			return *this;
+		}
+		virtual KeyValuePair operator [](KeyValueSize offset) const {
+			if (!State_ptr)
+				throw std::runtime_error("Tried to dereference a null pointer");
+			if (offset < 0 ) {
+				// check if Index + offset >= 0
+				if ((-1 * offset) > Index ) {
+					throw std::runtime_error("Out of bounds iterator");
+				}
+				// convert offset to positive before we convert it to size_t
+				return (State_ptr->GetValue(Index - (-1*offset)));
+			}
+			size_t index = Index + offset;
+			if (index >= State_ptr->Size()) {
+				throw std::runtime_error("Out of bounds iterator");
+			}
+			return State_ptr->GetValue(index);
 		}
 	protected:
 		NodeState* State_ptr;

@@ -25,8 +25,6 @@ typedef std::shared_ptr<Node> Node_ptr;
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 
-enum TYPES { String, UInt32, Int32, UInt64, Int64, Float, Double };
-
 class Construct{
 public:
     // Construct header packs all the information about it. 
@@ -71,7 +69,7 @@ public:
     // Type of the Construct
     TYPES Type;
     
-    Construct(TYPES Type);
+    Construct();
     ~Construct();
 
     uint8_t FlipSign(uint8_t KeyByte);

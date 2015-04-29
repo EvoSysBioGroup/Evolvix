@@ -10,7 +10,7 @@
 //TODO get rid of redundant comments and try to write self-documenting code
 
 //TODO use member initialization syntax
-Construct::Construct(TYPES Type) {
+Construct::Construct() {
 	BitMap = 0;
 	NumberOfKeys = 0;
 	NumberOfValues = 0;
@@ -28,8 +28,6 @@ Construct::Construct(TYPES Type) {
 	NumberOfConstructLeafNode4 = 0;
 	// Number of ConstructLeafNode8
 	NumberOfConstructLeafNode8 = 0;
-	// set the type to Type of the Construct
-	this->Type = Type;
 	//Initializing RootNode with nullptr
 	RootNode = nullptr;
 	firstElement = nullptr;
