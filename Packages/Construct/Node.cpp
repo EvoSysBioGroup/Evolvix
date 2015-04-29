@@ -71,3 +71,16 @@ size_t Node::FindCommonPrefix(KeyType* key, KeyLenType currentKeylen) {
 bool Node::IsLeaf() {
 	return false;
 }
+
+PosType Node::GetParentIndex() const {
+	throw "Unsupported operation for this node";
+}
+
+void Node::SetParentIndex(PosType index) {
+	throw "Unsupported operation for this node";
+}
+
+Node* Node::GetNextElement() {
+	Node* prevNode = this->GetPreviousInternalNode();
+	return prevNode->GetNextLeafNode(this->GetParentIndex());
+}

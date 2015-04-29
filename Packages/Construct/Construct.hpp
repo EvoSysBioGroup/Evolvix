@@ -67,8 +67,6 @@ public:
     // Root of the Construct
     Node* RootNode;
     // Type of the Construct
-    TYPES Type;
-    
     Construct();
     ~Construct();
 
@@ -76,10 +74,8 @@ public:
 	unsigned countZeros(uint16_t bitField);
 	uintptr_t Insert(KeyType key[], KeyLenType keyLength, uintptr_t value);
 	uintptr_t Search(KeyType key[], KeyLenType keyLen);
-	uintptr_t GetFirstElement();
-	uintptr_t GetLastElement();
-	uintptr_t GetNextElement();
-	uintptr_t GetPrevElement();
+	Node* GetFirstElement();
+	Node* GetLastElement();
 
 	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
 	//void PrintStatistics();

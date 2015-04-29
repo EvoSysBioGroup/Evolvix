@@ -10,7 +10,7 @@ using namespace std;
 #ifdef ALLTESTS
 TEST(ConstructInsert, String) {
 	// To test the string insert in Construct
-	Construct testConstruct();
+	Construct testConstruct;
 
 	int len;
 	ifstream file("words.txt", std::ifstream::in);
@@ -49,7 +49,7 @@ TEST(ConstructInsert, String) {
 #endif
 
 TEST(ConstructInsert, GetFirstElementAndLastElement) {
-	Construct testConstruct();
+	Construct testConstruct;
 
 		int len;
 		ifstream file("words.txt", std::ifstream::in);

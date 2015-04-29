@@ -119,3 +119,15 @@ uintptr_t ConstructLeafNode::GetValue() {
 void ConstructLeafNode::Print() {
 	std::cout << "key: " << this->ConstructKey.get() << "\n" ;
 }
+
+KeyType* ConstructLeafNode::GetElementKey() const {
+	return ConstructKey.get();
+}
+
+PosType ConstructLeafNode::GetParentIndex() const {
+	return ParentIndex;
+}
+
+void ConstructLeafNode::SetParentIndex(PosType index) {
+	ParentIndex = index;
+}

@@ -40,14 +40,16 @@ public:
 	virtual size_t GetChildrenCount();
 	virtual Node* GetFirstElement();
 	virtual Node* GetLastElement();
-protected:
-	PrefixLenType PrefixLength;
-	TextNode_ptr Prefix_ptr;
-	Node* PrevNode_ptr;
+	virtual PosType GetParentIndex() const;
+	virtual void SetParentIndex(PosType index);
+	Node* GetNextLeafNode(PosType parentIndex);
 
 private:
 	NodeState* State_ptr;
-
+	PrefixLenType PrefixLength;
+	TextNode_ptr Prefix_ptr;
+	Node* PrevNode_ptr;
+	PosType ParentIndex;
 };
 
 #endif /* CONSTRUCTINTERNALNODE_HPP*/

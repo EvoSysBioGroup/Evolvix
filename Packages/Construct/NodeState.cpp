@@ -68,6 +68,9 @@ ChildType NodeState::GetLastChild() {
 	--it;
 	KeyValuePair pair = *(it);
 	return *(pair.second);
+}
+
+PosType NodeState::GetNextIndex(PosType index) {
 
 }
 /* This Constructor is called when the ConstructInternalNode is
@@ -234,6 +237,8 @@ NodeState* NodeState48::Insert(KeyType key, ChildType child) {
 		//this->GetChild()[pos-1] = std::move(child_ptr);
 		this->GetChild()[pos-1] = (child);
 		this->IncrementSize();
+		// set parent index in child
+		(child)->SetParentIndex(pos-1);
 		keyLength = (key > keyLength) ? key:keyLength;
 		return this;
 	} else {
@@ -338,6 +343,8 @@ NodeState* NodeState256::Insert(KeyType key, ChildType child) {
 		}
 		//this->GetChild()[key] = std::move(child_ptr);
 		this->GetChild()[key] = (child);
+		// set parent Index
+		(child)->SetParentIndex(key);
 		MaxIndexSeen = (key > MaxIndexSeen) ? key :MaxIndexSeen;
 		return this;
 }

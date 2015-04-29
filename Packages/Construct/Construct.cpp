@@ -189,27 +189,16 @@ uintptr_t Construct::Search(KeyType key[], KeyLenType keyLen) {
  * This API gets the first element in the Construct.
  */
 
-uintptr_t Construct::GetFirstElement(){
-	Node* firstLeafNode = RootNode->GetFirstElement();
-	return firstLeafNode->GetValue();
+Node* Construct::GetFirstElement(){
+	if (firstElement == nullptr)
+		firstElement = RootNode->GetFirstElement();
+	return firstElement;
 }
 
-uintptr_t Construct::GetLastElement() {
-	Node* lastLeafNode = RootNode->GetLastElement();
-	return lastLeafNode->GetValue();
-}
-
-uintptr_t Construct::GetNextElement() {
-	Node* firstElement = this->GetFirstElement();
-	Node* nextElement = firstElement->GetPreviousInternalNode();
-	while (!nextElement->IsLeaf()) {
-		nextElement = nextElement->GetChildOfNextElement();
-	}
-	currentElement = nextElement;
-	return nextElement->GetValue();
-}
-uintptr_t Construct::GetPrevElement() {
-
+Node* Construct::GetLastElement() {
+	if (lastElement == nullptr)
+		lastElement = RootNode->GetLastElement();
+	return lastElement;
 }
 
 /**

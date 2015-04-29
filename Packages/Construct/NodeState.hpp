@@ -42,6 +42,7 @@ public:
 	virtual void IncrementSize() = 0;
 	ChildType GetFirstChild();
 	ChildType GetLastChild();
+	PosType GetNextIndex(PosType index);
 
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
 			KeyValuePair> {
@@ -115,25 +116,31 @@ public:
 		virtual NodeIterator& Insert(KeyValuePair pair) {
 			if (!State_ptr)
 				throw std::runtime_error("Dereferencing a null pointer");
-			if (this->Index < std::make_pair((size_t) 0, (size_t) 0)
+			if (this->Index < std::make_pair<size_t,size_t>(0,0)
 					&& this->Index > State_ptr->Size())
 				throw std::runtime_error("Out of bounds Iterator");
 			State_ptr->InsertElements(pair, Index);
 			State_ptr->IncrementSize();
+			// set the parent Index in the NodeState
+			(*pair.second)->SetParentIndex(Index.second);
 			return *this;
 		}
 		virtual KeyValuePair operator [](KeyValueSize offset) const {
 			if (!State_ptr)
 				throw std::runtime_error("Tried to dereference a null pointer");
-			if (offset < 0 ) {
+			KeyValueSize index;
+			if (offset < std::make_pair<size_t ,size_t>(0,0) ) {
 				// check if Index + offset >= 0
-				if ((-1 * offset) > Index ) {
+				if (std::make_pair<size_t,size_t>(-1*offset.first, -1*offset.second) > Index ) {
 					throw std::runtime_error("Out of bounds iterator");
 				}
 				// convert offset to positive before we convert it to size_t
-				return (State_ptr->GetValue(Index - (-1*offset)));
+				index.first = Index.first - (-1 * offset.first);
+				index.second = Index.second - (-1 * offset.second);
+				return (State_ptr->GetValue(index));
 			}
-			size_t index = Index + offset;
+			index.first = Index.first + offset.first;
+			index.second = Index.second + offset.second;
 			if (index >= State_ptr->Size()) {
 				throw std::runtime_error("Out of bounds iterator");
 			}

@@ -17,6 +17,7 @@
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 typedef std::uint32_t PrefixLenType;
+typedef std::uint8_t PosType;
 
 class Node {
 public:
@@ -43,6 +44,10 @@ public:
 	virtual Node* GetPreviousInternalNode();
 	virtual size_t FindCommonPrefix(KeyType* key, KeyLenType currentKeylen);
 	virtual bool IsLeaf();
+	virtual PosType GetParentIndex() const;
+	virtual void SetParentIndex(PosType index);
+
+	Node* GetNextElement();
 };
 
 
