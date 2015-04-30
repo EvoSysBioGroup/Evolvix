@@ -1,5 +1,5 @@
 ///
-///  @file asdast.cpp
+///  @file ast.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -43,10 +43,10 @@
 
 using namespace Evolvix;
 
-AST::AST(ASTNode* head)
-: head(std::shared_ptr<ASTNode>(head)) {}
+AST::AST(QuestNode* head)
+: head(std::unique_ptr<QuestNode>(head)) {}
 
-std::shared_ptr<ASTNode> AST::getHead() const {
-    return head;
+const QuestNode& AST::getHead() const {
+    return *head;
 }
 

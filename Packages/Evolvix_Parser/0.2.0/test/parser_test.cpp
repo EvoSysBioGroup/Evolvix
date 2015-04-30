@@ -1,5 +1,5 @@
 ///
-///  @file  Parser_IntRep_Integration_Tests.cpp
+///  @file parser_test.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -45,18 +45,20 @@
 using namespace Evolvix;
 
 TEST(parser_tests, parse_two_assignments) {
-    Parser parser("tanner is 'hungry'\nkurt is 26");
-    AST* ast = parser.getAST();
-    auto questNode = ast->getHead();
-    ASTNode::Iterator it = questNode->begin();
-    auto firstAssign = dynamic_cast<AssignmentNode*>(it[0].get());
-    auto secondAssign = dynamic_cast<AssignmentNode*>(it[1].get());
+    Parser parser;
 
-    EXPECT_EQ("tanner", firstAssign->getID()->toString());
-    EXPECT_EQ("'hungry'", firstAssign->getExpr()->toString());
+    std::string source("tanner is 'hungry'\nkurt is 26");
+    std::unique_ptr<AST> ast = std::move(parser.parse(source));
 
-    EXPECT_EQ("kurt", secondAssign->getID()->toString());
-    EXPECT_EQ("26", secondAssign->getExpr()->toString());
+    const auto& questNode = ast->getHead();
+    ASTNode::Iterator it = questNode.cbegin();
+    const auto firstAssign = dynamic_cast<AssignmentNode*>(it[0].get());
+    const auto secondAssign = dynamic_cast<AssignmentNode*>(it[1].get());
 
-    delete ast;
+    EXPECT_EQ("tanner", firstAssign->getID().toString());
+    EXPECT_EQ("'hungry'", firstAssign->getExpr().toString());
+
+    EXPECT_EQ("kurt", secondAssign->id->toString());
+    EXPECT_EQ("26", secondAssign->expr->toString());
 }
+

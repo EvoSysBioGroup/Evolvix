@@ -55,20 +55,20 @@ class ASTVisitor;
 
 class ASTNode {
     public:
-        typedef std::vector<std::shared_ptr<ASTNode>>::const_iterator Iterator;
+        typedef std::vector<std::unique_ptr<ASTNode>>::const_iterator Iterator;
 
         virtual ~ASTNode();
 
-        Iterator begin() const;
+        Iterator cbegin() const;
 
-        Iterator end() const;
+        Iterator cend() const;
 
         virtual void visit(const ASTVisitor* visitor) = 0;
 
         virtual std::string toString() const = 0;
 
     protected:
-        std::vector<std::shared_ptr<ASTNode>> children;
+        std::vector<std::unique_ptr<ASTNode>> children;
 };
 }
 #endif

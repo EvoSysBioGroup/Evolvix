@@ -1,5 +1,5 @@
 ///
-///  @file  Parser.hpp
+///  @file parser.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -53,14 +53,10 @@ class Parser {
     public:
         Parser();
 
-        Parser(const std::string& source);
-
         ~Parser();
 
-        AST* getAST() const;
-
-    private:
-        AST* ast;
+        std::unique_ptr<AST> parse(const std::string& source);
 };
 }
 #endif
+

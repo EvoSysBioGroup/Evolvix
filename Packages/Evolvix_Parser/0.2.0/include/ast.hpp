@@ -50,13 +50,13 @@
 
 namespace Evolvix {
 class AST {
-  public:
-    AST(ASTNode* head);
+    public:
+        AST(QuestNode* head);
 
-    std::shared_ptr<ASTNode> getHead() const;
+        const QuestNode& getHead() const;
 
-  private:
-    std::shared_ptr<ASTNode> head;
+    private:
+        const std::unique_ptr<const QuestNode> head;
 };
 }
 #endif

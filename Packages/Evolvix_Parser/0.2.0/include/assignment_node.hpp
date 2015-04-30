@@ -53,18 +53,17 @@ class AssignmentNode : public ASTNode {
 
         virtual ~AssignmentNode();
 
-        virtual std::string toString() const;
+        const IdentifierNode& getID() const;
 
-        std::shared_ptr<const IdentifierNode> getID() const;
+        const ExpressionNode& getExpr() const;
 
-        std::shared_ptr<const ExpressionNode> getExpr() const;
+        virtual std::string toString() const override;
 
-        virtual void visit(const ASTVisitor* visitor);
+        virtual void visit(const ASTVisitor* visitor) override;
 
-    private:
-        const std::shared_ptr<const IdentifierNode> id;
+        const std::unique_ptr<const IdentifierNode> id;
 
-        const std::shared_ptr<const ExpressionNode> expr;
+        const std::unique_ptr<const ExpressionNode> expr;
 };
 }
 

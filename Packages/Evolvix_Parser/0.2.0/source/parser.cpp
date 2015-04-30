@@ -1,5 +1,5 @@
-/// 
-///  @file    parser.cpp
+///
+///  @file parser.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -45,19 +45,17 @@ using namespace EvolvixANTLR;
 
 Evolvix::Parser::Parser() {}
 
-Evolvix::Parser::Parser(const std::string& source) {
-    EvolvixLexer::InputStreamType input((ANTLR_UINT8*)source.c_str(), ANTLR_ENC_8BIT,
-                                        source.size(), nullptr);
+Evolvix::Parser::~Parser() {}
+
+std::unique_ptr<AST> Evolvix::Parser::parse(const std::string& source) {
+    EvolvixLexer::InputStreamType input((ANTLR_UINT8*)source.c_str(),
+                                        ANTLR_ENC_8BIT,
+                                        source.size(),
+                                        nullptr);
     EvolvixLexer lexer(&input);
     EvolvixParser::TokenStreamType token_stream(ANTLR_SIZE_HINT,
                                                 lexer.get_tokSource());
     EvolvixParser parser(&token_stream);
-    ast = parser.quest();
-}
-
-Evolvix::Parser::~Parser() {}
-
-AST* Evolvix::Parser::getAST() const {
-    return ast; 
+    return  std::unique_ptr<AST>(parser.quest());
 }
 

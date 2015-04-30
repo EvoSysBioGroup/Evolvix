@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file identifier_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -51,9 +51,9 @@ class IdentifierNode : public ASTNode {
 
         virtual ~IdentifierNode();
 
-        virtual std::string toString() const;
+        virtual std::string toString() const override;
 
-        virtual void visit(const ASTVisitor* visitor);
+        virtual void visit(const ASTVisitor* visitor) override;
 
     private:
         const std::string token;
@@ -61,3 +61,4 @@ class IdentifierNode : public ASTNode {
 }
 
 #endif
+

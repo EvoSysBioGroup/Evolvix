@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file ast_node.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -45,10 +45,11 @@ using namespace Evolvix;
 
 ASTNode::~ASTNode() {}
 
-ASTNode::Iterator ASTNode::begin() const {
+ASTNode::Iterator ASTNode::cbegin() const {
     return children.cbegin();
 }
 
-ASTNode::Iterator ASTNode::end() const {
+ASTNode::Iterator ASTNode::cend() const {
     return children.cend();
 }
+

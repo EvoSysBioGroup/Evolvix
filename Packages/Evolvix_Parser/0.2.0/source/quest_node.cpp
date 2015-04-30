@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file quest_node.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -47,7 +47,7 @@ QuestNode::~QuestNode () {}
 
 //should pass a shared_ptr
 void QuestNode::addChild(AssignmentNode* child) {
-    children.push_back(std::shared_ptr<AssignmentNode>(child));
+    children.push_back(std::unique_ptr<AssignmentNode>(child));
 }
 
 void QuestNode::visit(const ASTVisitor* visitor) {
@@ -61,3 +61,4 @@ std::string QuestNode::toString() const {
     }
     return str;
 }
+

@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file quest_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -52,10 +52,11 @@ class QuestNode : public ASTNode {
 
         virtual void addChild(AssignmentNode* child);
 
-        virtual void visit(const ASTVisitor* visitor);
+        virtual void visit(const ASTVisitor* visitor) override;
 
-        virtual std::string toString() const;
+        virtual std::string toString() const override;
 };
 }
 
 #endif
+

@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file assignment_node.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -44,24 +44,25 @@
 using namespace Evolvix;
 
 AssignmentNode::AssignmentNode(IdentifierNode* id, ExpressionNode* expr)
-: id(std::shared_ptr<const IdentifierNode>(id)),
-  expr(std::shared_ptr<const ExpressionNode>(expr)) {}
+: id(std::unique_ptr<const IdentifierNode>(id)),
+  expr(std::unique_ptr<const ExpressionNode>(expr)) {}
 
 AssignmentNode::~AssignmentNode() {}
+
+const IdentifierNode& AssignmentNode::getID() const {
+    return *id;
+}
+
+const ExpressionNode& AssignmentNode::getExpr() const {
+    return *expr;
+}
 
 std::string AssignmentNode::toString() const {
   return id->toString() + " will be assigned the value "
             + expr->toString() + "\n";
 }
 
-std::shared_ptr<const IdentifierNode> AssignmentNode::getID() const {
-    return id;
-}
-
-std::shared_ptr<const ExpressionNode> AssignmentNode::getExpr() const {
-    return expr;
-}
-
 void AssignmentNode::visit(const ASTVisitor* visitor) {
     visitor->accept(this);
 }
+
