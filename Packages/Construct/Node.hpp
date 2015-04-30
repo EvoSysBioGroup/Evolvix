@@ -17,6 +17,7 @@
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 typedef std::uint32_t PrefixLenType;
+typedef std::pair<size_t, size_t> KeyValueSize;
 
 class Node {
 public:
@@ -32,6 +33,7 @@ public:
 	virtual Node* GetFirstElement();
 	virtual Node* GetLastElement();
 	virtual Node* GetNextLeafNode(KeyValueSize index);
+	virtual Node* getFirstChild();
 	// Operations in LeafNode
 	virtual void UpdateLeaf(size_t CommonPrefix);
 	virtual void UpdateLeaf(Node* prev_ptr);
@@ -46,8 +48,7 @@ public:
 	virtual bool IsLeaf();
 	virtual KeyValueSize GetParentIndex() const;
 	virtual void SetParentIndex(KeyValueSize index);
-
-	Node* GetNextElement();
+	virtual Node* GetNextElement();
 };
 
 

@@ -58,8 +58,8 @@ public:
 	virtual bool IsLeaf();
 	virtual uintptr_t GetValue();
 	virtual void Print();
-	virtual PosType GetParentIndex() const;
-	virtual void SetParentIndex(PosType index);
+	virtual KeyValueSize GetParentIndex() const;
+	virtual void SetParentIndex(KeyValueSize index);
 	virtual KeyType* GetElementKey() const;
 private:
 	// The remaining part of the key stored in the leaf
@@ -71,7 +71,7 @@ private:
 	// Previous ConstructInternalNode pointer
 	Node* PrevNode_ptr;
 	// Parent Index
-	PosType ParentIndex;
+	KeyValueSize ParentIndex;
 };
 
 #endif /* CONSTRUCTLEAFNODE_HPP */

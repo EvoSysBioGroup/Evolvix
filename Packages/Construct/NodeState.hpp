@@ -42,8 +42,8 @@ public:
 	virtual void IncrementSize() = 0;
 	ChildType GetFirstChild();
 	ChildType GetLastChild();
-	PosType GetNextIndex(PosType index);
-
+	ChildType GetNextChild(KeyValueSize index);
+	void UpdateParentIndex();
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
 			KeyValuePair> {
 	public:
@@ -121,8 +121,8 @@ public:
 				throw std::runtime_error("Out of bounds Iterator");
 			State_ptr->InsertElements(pair, Index);
 			State_ptr->IncrementSize();
-			// set the parent Index in the NodeState
-			(*pair.second)->SetParentIndex(Index.second);
+			std::cout << "setting parent index: ( " << Index.first << " , " << Index.second << " ) \n";
+			(*pair.second)->SetParentIndex(Index);
 			return *this;
 		}
 		virtual KeyValuePair operator [](KeyValueSize offset) const {
@@ -145,6 +145,9 @@ public:
 				throw std::runtime_error("Out of bounds iterator");
 			}
 			return State_ptr->GetValue(index);
+		}
+		virtual KeyValueSize getIndex() const{
+			return Index;
 		}
 	protected:
 		NodeState* State_ptr;

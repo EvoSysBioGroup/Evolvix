@@ -46,7 +46,6 @@ TEST(ConstructInsert, String) {
 	}
 
 }
-#endif
 
 TEST(ConstructInsert, GetFirstElementAndLastElement) {
 	Construct testConstruct;
@@ -70,10 +69,47 @@ TEST(ConstructInsert, GetFirstElementAndLastElement) {
 			line++;
 		}
 
-		uintptr_t first_element = testConstruct.GetFirstElement();
-		std::cout << "first element value: " << first_element << "\n";
-		ASSERT_EQ(1, first_element);
-		uintptr_t last_element = testConstruct.GetLastElement();
-		ASSERT_EQ(line-1, last_element);
+		Node* first_element = testConstruct.GetFirstElement();
+		std::cout << "first element value: " << first_element->GetValue() << "\n";
+		ASSERT_EQ(1, first_element->GetValue());
+		Node* last_element = testConstruct.GetLastElement();
+		ASSERT_EQ(line-1, last_element->GetValue());
 
+}
+
+#endif
+
+TEST(ConstructInsert, GetNextElement) {
+	Construct testConstruct;
+
+	std::string first ("first");
+	uintptr_t firstValue = 1;
+	std::cout << "trying to insert " << first << " and value: " << firstValue << std::endl;
+	testConstruct.Insert((uint8_t*)first.c_str(), first.length() + 1, firstValue);
+	std:string second ("second");
+	uintptr_t secondValue = 2;
+	std::cout << "trying to insert " << second << " and value: " << secondValue << std::endl;
+	testConstruct.Insert((uint8_t*)second.c_str(), second.length() + 1, secondValue);
+	std::string third ("lost");
+	uintptr_t thirdValue = 3;
+	std::cout << "trying to insert " << third << " and value: " << thirdValue << std::endl;
+	testConstruct.Insert((uint8_t*)third.c_str(), third.length() + 1, thirdValue);
+	std::string last ("last");
+	uintptr_t lastValue = 3;
+	std::cout << "trying to insert " << last << " and value: " << lastValue << std::endl;
+	testConstruct.Insert((uint8_t*)last.c_str(), last.length() + 1, lastValue);
+
+	Node* firstElement = testConstruct.GetFirstElement();
+	std::cout << "firstElement Value: " << firstElement->GetValue() << std::endl;
+	ASSERT_EQ(firstValue, firstElement->GetValue());
+	std::cout << "-------------------------------------\n";
+	Node* nextElt = firstElement->GetNextElement();
+	ASSERT_EQ(lastValue, nextElt->GetValue());
+	std::cout << "-------------------------------------\n";
+	nextElt = nextElt->GetNextElement();
+	ASSERT_EQ(thirdValue, nextElt->GetValue());
+	std::cout << "-------------------------------------\n";
+	nextElt = nextElt->GetNextElement();
+	ASSERT_EQ(secondValue, nextElt->GetValue());
+	std::cout << "-------------------------------------\n";
 }

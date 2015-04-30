@@ -190,13 +190,13 @@ uintptr_t Construct::Search(KeyType key[], KeyLenType keyLen) {
  */
 
 Node* Construct::GetFirstElement(){
-	if (firstElement == nullptr)
+	if (!firstElement)
 		firstElement = RootNode->GetFirstElement();
 	return firstElement;
 }
 
 Node* Construct::GetLastElement() {
-	if (lastElement == nullptr)
+	if (!lastElement)
 		lastElement = RootNode->GetLastElement();
 	return lastElement;
 }

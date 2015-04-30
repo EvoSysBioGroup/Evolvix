@@ -25,8 +25,12 @@ ConstructInternalNode::ConstructInternalNode(ConstructLeafNode* currentleaf_ptr,
 		// Add the text node to the node header
 		this->Prefix_ptr->AddTextNode(newLeaf_ptr->GetElementKey(), commonPrefix);
 	}
+	std::cout << "Adding leaves to node \n";
 	this->Insert(currentleaf_ptr->GetElementKey()[commonPrefix], (Node*)currentleaf_ptr);
 	this->Insert(newLeaf_ptr->GetElementKey()[commonPrefix], (Node*)newLeaf_ptr);
+	// also update the State ptr parent index
+	ConstructInternalNode* prevNode = (ConstructInternalNode*)this->PrevNode_ptr;
+	prevNode->State_ptr->UpdateParentIndex();
 }
 
 
@@ -108,17 +112,34 @@ Node* ConstructInternalNode::GetLastElement() {
 	return child->GetLastElement();
 }
 
-PosType ConstructInternalNode::GetParentIndex() const{
+KeyValueSize ConstructInternalNode::GetParentIndex() const{
 	return ParentIndex;
 }
 
-void ConstructInternalNode::SetParentIndex(PosType index) {
+void ConstructInternalNode::SetParentIndex(KeyValueSize index) {
 	ParentIndex = index;
 }
 
-Node* ConstructInternalNode::GetNextLeafNode(PosType parentIndex) {
+
+Node* ConstructInternalNode::getFirstChild() {
+	ChildType child = this->State_ptr->GetFirstChild();
+	if (child->IsLeaf())
+		return child;
+	return child->getFirstChild();
+}
+
+Node* ConstructInternalNode::GetNextLeafNode(KeyValueSize parentIndex) {
 	// Get Next position in the node
-	PosType nextIndex = State_ptr->GetNextIndex(index);
+	std::cout << " get next leaf node with index: ( " << parentIndex.first << " , " << parentIndex.second << " ) \n";
+	Node* nextLowerNode = State_ptr->GetNextChild(parentIndex);
+	std::cout << nextLowerNode << std::endl;
+	if (!nextLowerNode) {
+		return this->GetPreviousInternalNode()->GetNextLeafNode(this->GetParentIndex());
+	}
+	if (nextLowerNode->IsLeaf()) {
+		return nextLowerNode;
+	}
+	return nextLowerNode->getFirstChild();
 }
 
 

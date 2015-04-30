@@ -124,10 +124,10 @@ KeyType* ConstructLeafNode::GetElementKey() const {
 	return ConstructKey.get();
 }
 
-PosType ConstructLeafNode::GetParentIndex() const {
+KeyValueSize ConstructLeafNode::GetParentIndex() const {
 	return ParentIndex;
 }
 
-void ConstructLeafNode::SetParentIndex(PosType index) {
+void ConstructLeafNode::SetParentIndex(KeyValueSize index) {
 	ParentIndex = index;
 }

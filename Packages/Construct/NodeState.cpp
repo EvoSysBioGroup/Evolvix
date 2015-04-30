@@ -28,6 +28,7 @@ NodeState* NodeState::Insert(KeyType key, ChildType child) {
 	}
 	auto inPair = std::make_pair(key, &child);
 	it.Insert(inPair);
+	this->UpdateParentIndex();
 	return this;
 }
 
@@ -42,6 +43,7 @@ KeyValuePair NodeState::GetValue(KeyValueSize Index) {
 KeyValueSize NodeState::IncrementIndex(KeyValueSize oldIndex) {
 	++oldIndex.first;
 	++oldIndex.second;
+	std::cout << "++: (" << oldIndex.first << " , " << oldIndex.second << " ) \n";
 	return oldIndex;
 }
 
@@ -70,8 +72,26 @@ ChildType NodeState::GetLastChild() {
 	return *(pair.second);
 }
 
-PosType NodeState::GetNextIndex(PosType index) {
+ChildType NodeState::GetNextChild(KeyValueSize index) {
+	NodeIterator it(this, index);
+	std::cout << " (" << index.first << " , " << index.second << " ) \n";
+	++it;
+	if (it != this->end()) {
+		KeyValuePair elt = *it;
+		return *(elt.second);
+	}
+	std::cout << "reached the End of iterator \n";
+	return nullptr;
+}
 
+// updates the parent indexes of the child
+void NodeState::UpdateParentIndex() {
+	auto it = this->begin();
+	for ( ; it != this->end(); ++it ) {
+		KeyValuePair pair = *it;
+		Node* child = *(pair.second);
+		child->SetParentIndex(it.getIndex());
+	}
 }
 /* This Constructor is called when the ConstructInternalNode is
  *  first initialized.
@@ -238,7 +258,7 @@ NodeState* NodeState48::Insert(KeyType key, ChildType child) {
 		this->GetChild()[pos-1] = (child);
 		this->IncrementSize();
 		// set parent index in child
-		(child)->SetParentIndex(pos-1);
+		(child)->SetParentIndex(std::make_pair<size_t,size_t>(key,pos-1));
 		keyLength = (key > keyLength) ? key:keyLength;
 		return this;
 	} else {
@@ -344,7 +364,7 @@ NodeState* NodeState256::Insert(KeyType key, ChildType child) {
 		//this->GetChild()[key] = std::move(child_ptr);
 		this->GetChild()[key] = (child);
 		// set parent Index
-		(child)->SetParentIndex(key);
+		(child)->SetParentIndex(std::make_pair<size_t,size_t>(key,key));
 		MaxIndexSeen = (key > MaxIndexSeen) ? key :MaxIndexSeen;
 		return this;
 }

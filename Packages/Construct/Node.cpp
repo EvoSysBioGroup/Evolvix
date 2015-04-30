@@ -80,11 +80,20 @@ void Node::SetParentIndex(KeyValueSize index) {
 	throw "Unsupported operation for this node";
 }
 
-Node* Node::GetNextElement() {
-	Node* prevNode = this->GetPreviousInternalNode();
-	return prevNode->GetNextLeafNode(this->GetParentIndex());
-}
-
-Node* GetNextLeafNode(KeyValueSize index) {
+Node* Node::GetNextLeafNode(KeyValueSize index) {
 	throw "Unsupported operation on this node";
 }
+
+Node* Node::GetNextElement() {
+	std::cout << " get next element " << this << "\n";
+	Node* prevNode = this->GetPreviousInternalNode();
+	Node* nextNode =  prevNode->GetNextLeafNode(this->GetParentIndex());
+	return nextNode;
+}
+
+Node* Node::getFirstChild() {
+	throw "Unsupported operation on this node";
+}
+
+
+
