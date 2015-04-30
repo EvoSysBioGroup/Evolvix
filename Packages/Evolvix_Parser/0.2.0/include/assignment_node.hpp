@@ -61,9 +61,9 @@ class AssignmentNode : public ASTNode {
 
         virtual void visit(const ASTVisitor* visitor) override;
 
-        const std::unique_ptr<const IdentifierNode> id;
+        const IdentifierNode* id;
 
-        const std::unique_ptr<const ExpressionNode> expr;
+        const ExpressionNode* expr;
 };
 }
 

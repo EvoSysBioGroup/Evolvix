@@ -51,7 +51,7 @@ void QuestNode::addChild(AssignmentNode* child) {
 }
 
 void QuestNode::visit(const ASTVisitor* visitor) {
-    visitor->accept(this);
+    visitor->accept(*this);
 }
 
 std::string QuestNode::toString() const {

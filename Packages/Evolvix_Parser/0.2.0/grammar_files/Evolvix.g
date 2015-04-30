@@ -41,13 +41,10 @@ assignment returns [AssignmentNode* node]: identifier 'is' expression {
     $node = new AssignmentNode($identifier.node, $expression.node);
 };
 
-expression returns [ExpressionNode* node]: literal {
-    $node = $literal.node;
-};
-
-literal returns [LiteralNode* node]: (STRING_LIT | INT_LIT) {
-    $node = new LiteralNode($text);
-};
+expression returns [ExpressionNode* node]: (
+    STRING_LIT {$node = new StringLiteralNode($text);} |
+    INT_LIT {$node = new IntegerLiteralNode($text);}
+);
 
 identifier returns [IdentifierNode* node]: ID {
     $node = new IdentifierNode($text);
@@ -64,3 +61,4 @@ WS: (' ' | '\t' | '\r' | '\n') {$channel=HIDDEN;};
 COMMENT:
     '!'('L'|'l') ~('\n'|'\r')* '\r'? '\n' {$channel=HIDDEN;} |
     '!--' ( options {greedy=false;} : . )* '--!' {$channel=HIDDEN;};
+

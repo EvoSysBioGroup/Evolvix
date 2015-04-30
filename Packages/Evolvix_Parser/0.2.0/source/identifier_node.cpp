@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file identifier_node.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -52,5 +52,6 @@ std::string IdentifierNode::toString() const {
 }
 
 void IdentifierNode::visit(const ASTVisitor* visitor) {
-    visitor->accept(this);
+    visitor->accept(*this);
 }
+

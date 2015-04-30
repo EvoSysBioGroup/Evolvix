@@ -1,5 +1,5 @@
 ///
-///  @file  ast_visitor_tests.cpp
+///  @file string_literal_node.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,16 +39,20 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "parser.hpp"
-#include "gtest/gtest.h"
+#include "string_literal_node.hpp"
 
 using namespace Evolvix;
 
-TEST(ast_visitor_tests, does_test_compile) {
-    const ASTVisitor visitor;
-    IdentifierNode ident("x");
-    LiteralNode literal("my string");
+StringLiteralNode::StringLiteralNode(const std::string& token) :
+    token(token) {}
 
-    ident.visit(&visitor);
-    literal.visit(&visitor);
+StringLiteralNode::~StringLiteralNode() {}
+
+std::string StringLiteralNode::toString() const {
+    return token;
 }
+
+void StringLiteralNode::visit(const ASTVisitor* visitor) {
+    visitor->accept(*this);
+}
+

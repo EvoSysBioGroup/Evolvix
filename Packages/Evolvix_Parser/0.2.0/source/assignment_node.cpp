@@ -43,9 +43,11 @@
 
 using namespace Evolvix;
 
-AssignmentNode::AssignmentNode(IdentifierNode* id, ExpressionNode* expr)
-: id(std::unique_ptr<const IdentifierNode>(id)),
-  expr(std::unique_ptr<const ExpressionNode>(expr)) {}
+AssignmentNode::AssignmentNode(IdentifierNode* id, ExpressionNode* expr) :
+    id(id), expr(expr) {
+    children.push_back(std::unique_ptr<IdentifierNode>(id));
+    children.push_back(std::unique_ptr<ExpressionNode>(expr));
+}
 
 AssignmentNode::~AssignmentNode() {}
 
@@ -63,6 +65,6 @@ std::string AssignmentNode::toString() const {
 }
 
 void AssignmentNode::visit(const ASTVisitor* visitor) {
-    visitor->accept(this);
+    visitor->accept(*this);
 }
 

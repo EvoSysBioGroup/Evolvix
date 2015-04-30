@@ -45,11 +45,15 @@ using namespace Evolvix;
 
 ASTNode::~ASTNode() {}
 
-ASTNode::Iterator ASTNode::cbegin() const {
+ASTNode::Iterator ASTNode::begin() const {
     return children.cbegin();
 }
 
-ASTNode::Iterator ASTNode::cend() const {
+ASTNode::Iterator ASTNode::end() const {
     return children.cend();
+}
+
+void ASTNode::visit(const ASTVisitor* visitor) {
+    visitor->accept(*this);
 }
 

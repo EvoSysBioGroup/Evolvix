@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file string_literal_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,18 +39,25 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "literal_node.hpp"
+#ifndef STRING_LITERAL_NODE_HPP
+#define STRING_LITERAL_NODE_HPP
 
-using namespace Evolvix;
+#include "expression_node.hpp"
 
-LiteralNode::LiteralNode(const std::string& token) : token(token) {}
+namespace Evolvix {
+class StringLiteralNode : public ExpressionNode {
+    public:
+        StringLiteralNode(const std::string& token);
 
-LiteralNode::~LiteralNode() {}
+        virtual ~StringLiteralNode();
 
-std::string LiteralNode::toString() const {
-    return token;
+        virtual std::string toString() const;
+
+        virtual void visit(const ASTVisitor* visitor);
+
+    private:
+        const std::string token;
+};
 }
+#endif
 
-void LiteralNode::visit(const ASTVisitor* visitor) {
-    visitor->accept(this);
-}

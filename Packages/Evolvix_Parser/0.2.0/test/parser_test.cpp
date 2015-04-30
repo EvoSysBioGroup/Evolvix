@@ -51,7 +51,7 @@ TEST(parser_tests, parse_two_assignments) {
     std::unique_ptr<AST> ast = std::move(parser.parse(source));
 
     const auto& questNode = ast->getHead();
-    ASTNode::Iterator it = questNode.cbegin();
+    ASTNode::Iterator it = questNode.begin();
     const auto firstAssign = dynamic_cast<AssignmentNode*>(it[0].get());
     const auto secondAssign = dynamic_cast<AssignmentNode*>(it[1].get());
 

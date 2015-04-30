@@ -39,17 +39,17 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef LITERAL_NODE_HPP
-#define LITERAL_NODE_HPP
+#ifndef INTEGER_LITERAL_NODE_HPP
+#define INTEGER_LITERAL_NODE_HPP
 
 #include "expression_node.hpp"
 
 namespace Evolvix {
-class LiteralNode : public ExpressionNode {
+class IntegerLiteralNode : public ExpressionNode {
     public:
-        LiteralNode(const std::string& token);
+        IntegerLiteralNode(const std::string& token);
 
-        virtual ~LiteralNode();
+        virtual ~IntegerLiteralNode();
 
         virtual std::string toString() const override;
 
@@ -59,6 +59,5 @@ class LiteralNode : public ExpressionNode {
         const std::string token;
 };
 }
-
 #endif
 

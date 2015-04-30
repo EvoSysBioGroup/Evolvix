@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file type_resolver_test.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,18 +39,17 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "ast_visitor.hpp"
+#include "parser.hpp"
+#include "type_resolver.hpp"
+#include "gtest/gtest.h"
 
 using namespace Evolvix;
 
-void ASTVisitor::accept(ASTNode* node) const {
-    std::cout << "accepted an ast node" << std::endl;
+TEST(type_resolver_tests, resolve_literal_types) {
+    Parser parser;
+    const auto& ast = parser.parse("tanner is 'hungry'\nkurt is 26");
+    auto questNode = ast->getHead();
+    TypeResolver typeResolver;
+    typeResolver.accept(questNode);
 }
 
-void ASTVisitor::accept(IdentifierNode* node) const {
-    std::cout << "accepted an identifier node" << std::endl;
-}
-
-void ASTVisitor::accept(LiteralNode* node) const {
-    std::cout << "accepted a literal node" << std::endl;
-}

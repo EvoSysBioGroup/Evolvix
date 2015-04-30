@@ -59,11 +59,11 @@ class ASTNode {
 
         virtual ~ASTNode();
 
-        Iterator cbegin() const;
+        Iterator begin() const;
 
-        Iterator cend() const;
+        Iterator end() const;
 
-        virtual void visit(const ASTVisitor* visitor) = 0;
+        virtual void visit(const ASTVisitor* visitor);
 
         virtual std::string toString() const = 0;
 

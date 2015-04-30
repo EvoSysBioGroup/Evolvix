@@ -1,5 +1,5 @@
 ///
-///  @file  AST.hpp
+///  @file ast_visitor.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -52,11 +52,9 @@ class LiteralNode;
 
 class ASTVisitor {
     public:
-        virtual void accept(ASTNode* node) const;
-
-        virtual void accept(IdentifierNode* node) const;
-
-        virtual void accept(LiteralNode* node) const;
+        virtual void accept(const ASTNode&) const = 0;
+        virtual void accept(const IdentifierNode&) const = 0;
 };
 }
 #endif
+
