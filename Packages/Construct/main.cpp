@@ -90,20 +90,28 @@ TEST(ConstructInsert, GetNextElement) {
 	uintptr_t secondValue = 2;
 	std::cout << "trying to insert " << second << " and value: " << secondValue << std::endl;
 	testConstruct.Insert((uint8_t*)second.c_str(), second.length() + 1, secondValue);
+	std::string last ("last");
+	uintptr_t lastValue = 5;
+	std::cout << "trying to insert " << last << " and value: " << lastValue << std::endl;
+	testConstruct.Insert((uint8_t*)last.c_str(), last.length() + 1, lastValue);
+	std::string fourth ("lad");
+	uintptr_t fourthValue = 4;
+	std::cout << "trying to insert " << fourth << " and value: " << fourthValue << std::endl;
+	testConstruct.Insert((uint8_t*)fourth.c_str(), fourth.length() + 1, fourthValue);
 	std::string third ("lost");
 	uintptr_t thirdValue = 3;
 	std::cout << "trying to insert " << third << " and value: " << thirdValue << std::endl;
 	testConstruct.Insert((uint8_t*)third.c_str(), third.length() + 1, thirdValue);
-	std::string last ("last");
-	uintptr_t lastValue = 3;
-	std::cout << "trying to insert " << last << " and value: " << lastValue << std::endl;
-	testConstruct.Insert((uint8_t*)last.c_str(), last.length() + 1, lastValue);
+
 
 	Node* firstElement = testConstruct.GetFirstElement();
 	std::cout << "firstElement Value: " << firstElement->GetValue() << std::endl;
 	ASSERT_EQ(firstValue, firstElement->GetValue());
 	std::cout << "-------------------------------------\n";
 	Node* nextElt = firstElement->GetNextElement();
+	ASSERT_EQ(fourthValue, nextElt->GetValue());
+	std::cout << "-------------------------------------\n";
+	nextElt = nextElt->GetNextElement();
 	ASSERT_EQ(lastValue, nextElt->GetValue());
 	std::cout << "-------------------------------------\n";
 	nextElt = nextElt->GetNextElement();

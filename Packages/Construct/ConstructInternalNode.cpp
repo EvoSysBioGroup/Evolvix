@@ -25,12 +25,10 @@ ConstructInternalNode::ConstructInternalNode(ConstructLeafNode* currentleaf_ptr,
 		// Add the text node to the node header
 		this->Prefix_ptr->AddTextNode(newLeaf_ptr->GetElementKey(), commonPrefix);
 	}
+	this->SetParentIndex(currentleaf_ptr->GetParentIndex());
 	std::cout << "Adding leaves to node \n";
 	this->Insert(currentleaf_ptr->GetElementKey()[commonPrefix], (Node*)currentleaf_ptr);
 	this->Insert(newLeaf_ptr->GetElementKey()[commonPrefix], (Node*)newLeaf_ptr);
-	// also update the State ptr parent index
-	ConstructInternalNode* prevNode = (ConstructInternalNode*)this->PrevNode_ptr;
-	prevNode->State_ptr->UpdateParentIndex();
 }
 
 
@@ -67,8 +65,10 @@ size_t ConstructInternalNode::FindCommonPrefix(KeyType* key, KeyLenType currentK
 }
 
 Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix) {
-	Node* newNode = new ConstructInternalNode(this->PrevNode_ptr);
-	ConstructInternalNode* newIntNode_ptr = (ConstructInternalNode*)newNode;
+	auto newIntNode_ptr = new ConstructInternalNode(this->PrevNode_ptr);
+	//ConstructInternalNode* newIntNode_ptr = (ConstructInternalNode*)newNode;
+	// setting the parent Index of the child node to this node.
+	newIntNode_ptr->SetParentIndex(this->GetParentIndex());
 	newIntNode_ptr->PrefixLength = commonPrefix;
 	if (commonPrefix) {
 		// create a text node for the newly created node
@@ -82,7 +82,9 @@ Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen,
 	this->PrefixLength -= (commonPrefix + 1);
 	// add the text node for the changed prefix
 	this->Prefix_ptr->UpdateKey(commonPrefix);
-	return newNode;
+	this->PrevNode_ptr = newIntNode_ptr;
+	newIntNode_ptr->State_ptr->UpdateParentIndex();
+	return newIntNode_ptr;
 }
 
 size_t ConstructInternalNode::GetChildrenCount() {

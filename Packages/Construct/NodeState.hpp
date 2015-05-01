@@ -43,7 +43,7 @@ public:
 	ChildType GetFirstChild();
 	ChildType GetLastChild();
 	ChildType GetNextChild(KeyValueSize index);
-	void UpdateParentIndex();
+	virtual void UpdateParentIndex();
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
 			KeyValuePair> {
 	public:
