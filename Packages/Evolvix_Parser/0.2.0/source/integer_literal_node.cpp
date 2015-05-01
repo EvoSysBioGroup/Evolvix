@@ -44,7 +44,11 @@
 using namespace Evolvix;
 
 IntegerLiteralNode::IntegerLiteralNode(const std::string& token) :
-    token(token) {}
+    token(token) {
+    if (token == "") {
+        throw std::runtime_error("Integer node cannot have an empty token.");
+    }
+}
 
 IntegerLiteralNode::~IntegerLiteralNode() {}
 

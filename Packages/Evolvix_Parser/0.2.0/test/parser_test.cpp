@@ -58,7 +58,13 @@ TEST(parser_tests, parse_two_assignments) {
     EXPECT_EQ("tanner", firstAssign->getID().toString());
     EXPECT_EQ("'hungry'", firstAssign->getExpr().toString());
 
-    EXPECT_EQ("kurt", secondAssign->id->toString());
-    EXPECT_EQ("26", secondAssign->expr->toString());
+    EXPECT_EQ("kurt", secondAssign->getID().toString());
+    EXPECT_EQ("26", secondAssign->getExpr().toString());
+}
+
+TEST(parser_tests, parse_fails) {
+    Parser parser;
+    std::string source("bad source");
+    EXPECT_THROW(parser.parse(source), std::runtime_error);
 }
 

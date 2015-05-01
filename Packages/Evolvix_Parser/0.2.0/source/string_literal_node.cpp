@@ -44,7 +44,11 @@
 using namespace Evolvix;
 
 StringLiteralNode::StringLiteralNode(const std::string& token) :
-    token(token) {}
+    token(token) {
+    if (token == "") {
+        throw std::runtime_error("Cannot create a string with an empty token.");
+    }
+}
 
 StringLiteralNode::~StringLiteralNode() {}
 

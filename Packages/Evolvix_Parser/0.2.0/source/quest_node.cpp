@@ -47,6 +47,9 @@ QuestNode::~QuestNode () {}
 
 //should pass a shared_ptr
 void QuestNode::addChild(AssignmentNode* child) {
+    if (child == nullptr) {
+        throw std::runtime_error("Cannot add a null child to a quest node.");
+    }
     children.push_back(std::unique_ptr<AssignmentNode>(child));
 }
 

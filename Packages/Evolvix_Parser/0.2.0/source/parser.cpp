@@ -53,9 +53,18 @@ std::unique_ptr<AST> Evolvix::Parser::parse(const std::string& source) {
                                         source.size(),
                                         nullptr);
     EvolvixLexer lexer(&input);
+    if (lexer.getNumberOfSyntaxErrors() > 0) {
+        throw std::runtime_error("Parsing failed.");
+    }
+
     EvolvixParser::TokenStreamType token_stream(ANTLR_SIZE_HINT,
                                                 lexer.get_tokSource());
     EvolvixParser parser(&token_stream);
-    return  std::unique_ptr<AST>(parser.quest());
+    AST* ast = parser.quest();
+    if (parser.getNumberOfSyntaxErrors() > 0 || ast == nullptr) {
+        throw std::runtime_error("Parsing failed.");
+    }
+
+    return std::unique_ptr<AST>(ast);
 }
 

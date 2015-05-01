@@ -43,7 +43,14 @@
 
 using namespace Evolvix;
 
-IdentifierNode::IdentifierNode(const std::string& token) : token(token) {}
+IdentifierNode::IdentifierNode() {}
+
+IdentifierNode::IdentifierNode(const std::string& token)
+: token(token) {
+    if (token == "") {
+        throw std::runtime_error("Identifier constructed with an empty token.");
+    }
+}
 
 IdentifierNode::~IdentifierNode() {}
 

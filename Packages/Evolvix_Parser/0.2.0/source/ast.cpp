@@ -44,9 +44,15 @@
 using namespace Evolvix;
 
 AST::AST(QuestNode* head)
-: head(std::unique_ptr<QuestNode>(head)) {}
+: head(std::unique_ptr<QuestNode>(head)) {
+    if (head == nullptr) {
+        throw std::runtime_error("Cannot create an empty AST.");
+    }
+}
 
 const QuestNode& AST::getHead() const {
     return *head;
 }
+
+AST::AST() {}
 

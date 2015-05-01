@@ -43,10 +43,15 @@
 
 using namespace Evolvix;
 
-AssignmentNode::AssignmentNode(IdentifierNode* id, ExpressionNode* expr) :
-    id(id), expr(expr) {
+AssignmentNode::AssignmentNode(IdentifierNode* id, ExpressionNode* expr)
+: id(id), expr(expr) {
     children.push_back(std::unique_ptr<IdentifierNode>(id));
     children.push_back(std::unique_ptr<ExpressionNode>(expr));
+
+    if (id == nullptr || expr == nullptr) {
+        throw std::runtime_error("Cannot initialize an assignment node with"
+                                 "null children");
+    }
 }
 
 AssignmentNode::~AssignmentNode() {}

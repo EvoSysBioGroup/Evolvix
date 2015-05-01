@@ -61,9 +61,10 @@ class AssignmentNode : public ASTNode {
 
         virtual void visit(const ASTVisitor* visitor) override;
 
-        const IdentifierNode* id;
+    private:
+        const IdentifierNode* const id;
 
-        const ExpressionNode* expr;
+        const ExpressionNode* const expr;
 };
 }
 

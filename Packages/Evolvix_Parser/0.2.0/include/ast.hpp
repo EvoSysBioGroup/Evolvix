@@ -57,6 +57,8 @@ class AST {
         const QuestNode& getHead() const;
 
     private:
+        AST();
+
         const std::unique_ptr<const QuestNode> head;
 };
 }

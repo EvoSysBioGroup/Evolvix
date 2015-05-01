@@ -56,6 +56,8 @@ class IdentifierNode : public ASTNode {
         virtual void visit(const ASTVisitor* visitor) override;
 
     private:
+        IdentifierNode();
+
         const std::string token;
 };
 }

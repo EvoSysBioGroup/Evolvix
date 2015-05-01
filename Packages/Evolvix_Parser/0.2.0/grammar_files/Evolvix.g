@@ -1,8 +1,9 @@
 grammar Evolvix;
 
 options {
-  language = Cpp;
+    language = Cpp;
 }
+
 
 @parser::includes {
     #include <iostream>
@@ -37,16 +38,19 @@ quest returns [AST* ast]
     $ast = new AST(node);
 };
 
-assignment returns [AssignmentNode* node]: identifier 'is' expression {
+assignment returns [AssignmentNode* node]
+@init {$node = nullptr;}:
+    identifier 'is' expression {
     $node = new AssignmentNode($identifier.node, $expression.node);
 };
 
-expression returns [ExpressionNode* node]: (
+expression returns [ExpressionNode* node]
+@init {$node = nullptr;}:
     STRING_LIT {$node = new StringLiteralNode($text);} |
-    INT_LIT {$node = new IntegerLiteralNode($text);}
-);
+    INT_LIT {$node = new IntegerLiteralNode($text);};
 
-identifier returns [IdentifierNode* node]: ID {
+identifier returns [IdentifierNode* node]
+@init {$node = nullptr;}: ID {
     $node = new IdentifierNode($text);
 };
 
