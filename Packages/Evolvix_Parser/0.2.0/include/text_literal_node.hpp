@@ -1,5 +1,5 @@
 ///
-///  @file string_literal_node.cpp
+///  @file string_literal_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,24 +39,27 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "string_literal_node.hpp"
+#ifndef TEXT_LITERAL_NODE_HPP
+#define TEXT_LITERAL_NODE_HPP
 
-using namespace Evolvix;
+#include "expression_node.hpp"
 
-StringLiteralNode::StringLiteralNode(const std::string& token) :
-    token(token) {
-    if (token == "") {
-        throw std::runtime_error("Cannot create a string with an empty token.");
-    }
+namespace Evolvix {
+class TextLiteralNode : public ExpressionNode {
+    public:
+        TextLiteralNode(const std::string& token);
+
+        virtual ~TextLiteralNode();
+
+        virtual void visit(const ASTVisitor* visitor) override;
+
+        virtual const Type getType() const override;
+
+        virtual std::string toString() const override;
+
+    private:
+        const std::string token;
+};
 }
-
-StringLiteralNode::~StringLiteralNode() {}
-
-std::string StringLiteralNode::toString() const {
-    return token;
-}
-
-void StringLiteralNode::visit(const ASTVisitor* visitor) {
-    visitor->accept(*this);
-}
+#endif
 

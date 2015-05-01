@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file symbol_table.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -43,6 +43,7 @@
 
 using namespace Evolvix;
 
-SymbolTableValue* SymbolTable::operator[](const std::string& key) {
-    return &table[key];
+SymbolTableValue& SymbolTable::operator[](const std::string& key) {
+    return table[key];
 }
+

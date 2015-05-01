@@ -1,5 +1,5 @@
 ///
-///  @file type_resolver.hpp
+///  @file mock_expression_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,21 +39,21 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef TYPE_RESOLVER_HPP
-#define TYPE_RESOLVER_HPP
+#ifndef MOCK_EXPRESSION_NODE_HPP
+#define MOCK_EXPRESSION_NODE_HPP
 
-#include "ast.hpp"
+#include "gmock/gmock.h"
+
+#include "expression_node.hpp"
 
 namespace Evolvix {
-class TypeResolver : ASTVisitor {
+class MockExpressionNode : public ExpressionNode {
     public:
-        TypeResolver();
+        MOCK_CONST_METHOD0(getType, const Type());
 
-        virtual void accept(const ASTNode& node) const override;
-
-        virtual void accept(const IdentifierNode& node) const override;
-
-    private:
+        virtual std::string toString() const override {
+            return "mock expression";
+        }
 };
 }
 #endif

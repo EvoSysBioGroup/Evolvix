@@ -1,5 +1,5 @@
 ///
-///  @file  SymbolTable.hpp
+///  @file symbol_table.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -49,7 +49,7 @@
 namespace Evolvix {
 class SymbolTable {
     public:
-        SymbolTableValue* operator[](const std::string& key);
+        virtual SymbolTableValue& operator[](const std::string& key);
 
     private:
         std::map<std::string, SymbolTableValue> table;
@@ -57,3 +57,4 @@ class SymbolTable {
 }
 
 #endif
+

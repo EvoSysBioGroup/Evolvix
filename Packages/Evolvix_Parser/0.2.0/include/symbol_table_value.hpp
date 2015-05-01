@@ -1,5 +1,5 @@
 ///
-///  @file  SymbolTable.hpp
+///  @file symbol_table_value.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -43,6 +43,7 @@
 #define SYMBOL_TABLE_VALUE_HPP
 
 #include <cstddef>
+#include "type.hpp"
 
 namespace Evolvix {
 class SymbolTableValue {
@@ -51,9 +52,15 @@ class SymbolTableValue {
 
         size_t getAddr() const;
 
+        void setType(const Type);
+
+        const Type& getType() const;
+
     private:
         size_t addr;
+        Type type;
 };
 }
 
 #endif
+

@@ -53,15 +53,15 @@ class AssignmentNode : public ASTNode {
 
         virtual ~AssignmentNode();
 
-        const IdentifierNode& getID() const;
+        virtual const IdentifierNode& getID() const;
 
-        const ExpressionNode& getExpr() const;
+        virtual const ExpressionNode& getExpr() const;
 
         virtual std::string toString() const override;
 
         virtual void visit(const ASTVisitor* visitor) override;
 
-    private:
+    protected:
         const IdentifierNode* const id;
 
         const ExpressionNode* const expr;

@@ -1,5 +1,5 @@
 ///
-///  @file type_resolver_test.cpp
+///  @file type.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,17 +39,13 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "parser.hpp"
-#include "type_resolver.hpp"
-#include "gtest/gtest.h"
+#ifndef TYPE_HPP
+#define TYPE_HPP
 
-using namespace Evolvix;
+#include <string>
 
-TEST(type_resolver_tests, resolve_literal_types) {
-    Parser parser;
-    const auto& ast = parser.parse("tanner is 'hungry'\nkurt is 26");
-    const auto& questNode = ast->getHead();
-    TypeResolver typeResolver;
-    typeResolver.accept(questNode);
+namespace Evolvix {
+    typedef std::string Type;
 }
+#endif
 

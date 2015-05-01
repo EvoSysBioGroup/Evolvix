@@ -47,13 +47,13 @@
 namespace Evolvix {
 
 class ASTNode;
-class IdentifierNode;
+class AssignmentNode;
 class LiteralNode;
 
 class ASTVisitor {
     public:
         virtual void accept(const ASTNode&) const = 0;
-        virtual void accept(const IdentifierNode&) const = 0;
+        virtual void accept(const AssignmentNode&) const = 0;
 };
 }
 #endif

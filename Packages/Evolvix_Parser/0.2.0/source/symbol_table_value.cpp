@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file symbol_table_value.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -46,3 +46,8 @@ using namespace Evolvix;
 void SymbolTableValue::setAddr(const size_t addr) {this->addr = addr;}
 
 size_t SymbolTableValue::getAddr() const {return addr;}
+
+void SymbolTableValue::setType(Type t) {type = t;}
+
+const Type& SymbolTableValue::getType() const {return type;}
+

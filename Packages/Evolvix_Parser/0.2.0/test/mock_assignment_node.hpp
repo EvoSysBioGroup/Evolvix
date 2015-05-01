@@ -1,5 +1,5 @@
 ///
-///  @file string_literal_node.hpp
+///  @file mock_assignment_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,24 +39,23 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef STRING_LITERAL_NODE_HPP
-#define STRING_LITERAL_NODE_HPP
+#ifndef MOCK_ASSIGNMENT_NODE_HPP
+#define MOCK_ASSIGNMENT_NODE_HPP
 
-#include "expression_node.hpp"
+#include "gmock/gmock.h"
+
+#include "assignment_node.hpp"
+#include "mock_expression_node.hpp"
 
 namespace Evolvix {
-class StringLiteralNode : public ExpressionNode {
+class MockAssignmentNode : public AssignmentNode {
     public:
-        StringLiteralNode(const std::string& token);
+        MockAssignmentNode(IdentifierNode* id, MockExpressionNode* expr) :
+            AssignmentNode(id, expr) { }
 
-        virtual ~StringLiteralNode();
+        virtual ~MockAssignmentNode() {}
 
-        virtual std::string toString() const;
-
-        virtual void visit(const ASTVisitor* visitor);
-
-    private:
-        const std::string token;
+        MOCK_CONST_METHOD0(getExpr, const ExpressionNode&());
 };
 }
 #endif

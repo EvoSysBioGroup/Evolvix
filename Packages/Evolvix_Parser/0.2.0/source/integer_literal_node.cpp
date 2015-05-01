@@ -52,6 +52,10 @@ IntegerLiteralNode::IntegerLiteralNode(const std::string& token) :
 
 IntegerLiteralNode::~IntegerLiteralNode() {}
 
+const Type IntegerLiteralNode::getType() const {
+    return Type("integer");
+}
+
 std::string IntegerLiteralNode::toString() const {
     return token;
 }

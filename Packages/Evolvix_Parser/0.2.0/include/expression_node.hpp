@@ -1,5 +1,5 @@
 ///
-///  @file  expression_node.hpp
+///  @file expression_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -43,12 +43,16 @@
 #define EXPRESSION_NODE_HPP
 
 #include "ast_node.hpp"
+#include "type.hpp"
 
 namespace Evolvix {
 class ExpressionNode : public ASTNode {
     public:
         virtual ~ExpressionNode() {}
+
+        virtual const Type getType() const = 0;
 };
 }
 
 #endif
+

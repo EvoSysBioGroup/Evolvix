@@ -74,6 +74,11 @@ TEST(IdentifierNodeTest, empty_token) {
     EXPECT_THROW(IdentifierNode node(""), std::runtime_error);
 }
 
+TEST(IntegerLiteralNodeTest, getType) {
+    IntegerLiteralNode node("1");
+    EXPECT_EQ("integer", node.getType());
+}
+
 TEST(IntegerLiteralNodeTest, toString) {
     IntegerLiteralNode node("1");
     EXPECT_EQ("1", node.toString());
@@ -83,13 +88,18 @@ TEST(IntegerLiteralNodeTest, empty_token) {
     EXPECT_THROW(IntegerLiteralNode node(""), std::runtime_error);
 }
 
-TEST(StringLiteralNodeTest, toString) {
-    StringLiteralNode node("asd");
+TEST(TextLiteralNodeTest, toString) {
+    TextLiteralNode node("asd");
     EXPECT_EQ("asd", node.toString());
 }
 
-TEST(StringLiteralNodeTest, empty_token) {
-    EXPECT_THROW(StringLiteralNode node(""), std::runtime_error);
+TEST(TextLiteralNodeTest, getType) {
+    TextLiteralNode node("asd");
+    EXPECT_EQ("text", node.getType());
+}
+
+TEST(TextLiteralNodeTest, empty_token) {
+    EXPECT_THROW(TextLiteralNode node(""), std::runtime_error);
 }
 
 TEST_F(AssignmentNodeTest, toString) {

@@ -1,5 +1,5 @@
 ///
-///  @file literal_node.hpp
+///  @file integer_literal_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -52,6 +52,8 @@ class IntegerLiteralNode : public ExpressionNode {
         virtual ~IntegerLiteralNode();
 
         virtual std::string toString() const override;
+
+        virtual const Type getType() const override;
 
         virtual void visit(const ASTVisitor* visitor) override;
 

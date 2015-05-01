@@ -1,5 +1,5 @@
 ///
-///  @file type_resolver.cpp
+///  @file type_checker_test.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///
-///  Copyright (c) 6/26/13  Authors and contributors as listed in the corresponding
+///  Copyright (c) 6/27/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -39,25 +39,34 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "type_resolver.hpp"
+#include "parser.hpp"
+#include "type_checker.hpp"
+#include "mock_assignment_node.hpp"
+#include "mock_expression_node.hpp"
+#include "mock_symbol_table.hpp"
+#include "gtest/gtest.h"
 
 using namespace Evolvix;
 
-TypeResolver::TypeResolver() {
+using ::testing::Return;
+using ::testing::Invoke;
 
-}
+TEST(type_checker_tests, resolve_expression_type) {
+    MockSymbolTable symbolTable;
+    TypeChecker checker(symbolTable);
 
-void TypeResolver::accept(const ASTNode& node) const {
-    std::cout << "ASTNode" << std::endl;
-    for (const auto& child : node) {
-        child->visit(this);
-    }
-}
+    IdentifierNode* id = new IdentifierNode("myID");
+    MockExpressionNode* expr = new MockExpressionNode();
+    AssignmentNode assignNode(id, expr);
 
-void TypeResolver::accept(const IdentifierNode& node) const {
-    std::cout << "IdentifierNode" << std::endl;
-    for (const auto& child : node) {
-        child->visit(this);
-    }
+    EXPECT_CALL(*expr, getType())
+        .WillOnce(Return("garbage"));
+    EXPECT_CALL(symbolTable, bracketOperator("myID"))
+        .Times(2)
+        .WillRepeatedly(Invoke(&symbolTable, &MockSymbolTable::symbolTableOperator));
+
+    checker.accept(assignNode);
+
+    EXPECT_EQ("garbage", symbolTable["myID"].getType());
 }
 

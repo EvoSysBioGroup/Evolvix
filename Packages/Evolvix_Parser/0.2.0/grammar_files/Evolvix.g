@@ -45,9 +45,10 @@ assignment returns [AssignmentNode* node]
 };
 
 expression returns [ExpressionNode* node]
-@init {$node = nullptr;}:
-    STRING_LIT {$node = new StringLiteralNode($text);} |
-    INT_LIT {$node = new IntegerLiteralNode($text);};
+@init {$node = nullptr;}: (
+    TEXT_LIT {$node = new TextLiteralNode($text);} |
+    INT_LIT {$node = new IntegerLiteralNode($text);}
+);
 
 identifier returns [IdentifierNode* node]
 @init {$node = nullptr;}: ID {
@@ -58,7 +59,7 @@ ID: ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*;
 
 INT_LIT: ('+'|'-')? ('0'..'9')+;
 
-STRING_LIT: '\'' (~('\\'|'\''))* '\'';
+TEXT_LIT: '\'' (~('\\'|'\''))* '\'';
 
 WS: (' ' | '\t' | '\r' | '\n') {$channel=HIDDEN;};
 

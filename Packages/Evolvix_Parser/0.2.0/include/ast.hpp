@@ -45,7 +45,7 @@
 #include "ast_node.hpp"
 #include "assignment_node.hpp"
 #include "identifier_node.hpp"
-#include "string_literal_node.hpp"
+#include "text_literal_node.hpp"
 #include "integer_literal_node.hpp"
 #include "quest_node.hpp"
 

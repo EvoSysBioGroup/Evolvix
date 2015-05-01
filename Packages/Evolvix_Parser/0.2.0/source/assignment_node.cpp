@@ -49,7 +49,7 @@ AssignmentNode::AssignmentNode(IdentifierNode* id, ExpressionNode* expr)
     children.push_back(std::unique_ptr<ExpressionNode>(expr));
 
     if (id == nullptr || expr == nullptr) {
-        throw std::runtime_error("Cannot initialize an assignment node with"
+        throw std::runtime_error("Cannot initialize an assignment node with "
                                  "null children");
     }
 }

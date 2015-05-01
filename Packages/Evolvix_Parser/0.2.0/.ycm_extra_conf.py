@@ -84,7 +84,7 @@ flags = [
 '-isystem',
 '/usr/include/clang/3.4/include',
 '-isystem',
-'dependencies/gmock-1.7.0/include',
+gmock + '/include',
 '-isystem',
 gmock + '/gtest/include',
 ]
@@ -188,3 +188,4 @@ def FlagsForFile( filename, **kwargs ):
     'flags': final_flags,
     'do_cache': True
   }
+

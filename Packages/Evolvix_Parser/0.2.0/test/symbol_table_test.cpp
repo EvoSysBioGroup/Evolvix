@@ -1,5 +1,5 @@
 ///
-///  @file  Parser_IntRep_Integration_Tests.cpp
+///  @file symbol_table_test.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -44,9 +44,21 @@
 
 using namespace Evolvix;
 
-TEST(symbol_table_tests, does_test_compile) {
+TEST(symbol_table_tests, set_and_get_type) {
     SymbolTable table;
-    SymbolTableValue* val = table["x"];
-    val->setAddr(1);
-    EXPECT_EQ(1, val->getAddr());
+    table["myID"].setType(Type("myType"));
+    EXPECT_EQ("myType", table["myID"].getType());
 }
+
+TEST(symbol_table_value_tests, set_address) {
+    SymbolTableValue val;
+    val.setAddr(1);
+    EXPECT_EQ(1, val.getAddr());
+}
+
+TEST(symbol_table_value_tests, set_type) {
+    SymbolTableValue val;
+    val.setType(Type("test_type"));
+    EXPECT_EQ("test_type", val.getType());
+}
+
