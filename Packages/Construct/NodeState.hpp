@@ -43,6 +43,7 @@ public:
 	ChildType GetFirstChild();
 	ChildType GetLastChild();
 	ChildType GetNextChild(KeyValueSize index);
+	ChildType GetPrevChild(KeyValueSize index);
 	virtual void UpdateParentIndex();
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
 			KeyValuePair> {
@@ -91,7 +92,10 @@ public:
 		virtual NodeIterator& operator ++() {
 			Index = State_ptr->IncrementIndex(Index);
 			if (Index > State_ptr->Size()) {
-				throw std::runtime_error("Out of bounds iterator");
+				std::cout << "Index: (" << Index.first << " , " << Index.second <<
+						  " ) Size: (" << State_ptr->Size().first << " , " <<
+						  State_ptr->Size().second << " ) \n";
+				throw std::runtime_error("Out of bounds iterator in ++");
 			}
 			return *this;
 		}
@@ -103,7 +107,7 @@ public:
 		}
 		virtual NodeIterator& operator --() {
 			if (Index == State_ptr->Size(0))
-				throw std::runtime_error("Out of bounds iterator");
+				throw std::runtime_error("Out of bounds iterator in --");
 			Index = State_ptr->DecrementIndex(Index);
 			return *this;
 		}

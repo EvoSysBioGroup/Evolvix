@@ -84,6 +84,18 @@ ChildType NodeState::GetNextChild(KeyValueSize index) {
 	return nullptr;
 }
 
+ChildType NodeState::GetPrevChild(KeyValueSize index) {
+	NodeIterator it(this, index);
+	std::cout << " (" << index.first << " , " << index.second << " ) \n";
+	if (it == this->begin() ) {
+		std::cout << "reached the first element of the iteerator \n";
+		return nullptr;
+	}
+	--it;
+	KeyValuePair elt = *it;
+	return *(elt.second);
+}
+
 // updates the parent indexes of the child
 void NodeState::UpdateParentIndex() {
 	auto it = this->begin();
@@ -396,7 +408,8 @@ KeyValuePair NodeState256::GetValue(KeyValueSize Index) {
 KeyValueSize NodeState256::IncrementIndex(KeyValueSize oldIndex) {
 	KeyValueSize temp = oldIndex;
  	while (!GetChild()[++oldIndex.first]);
-	if (oldIndex.first == Max_Size) {
+	if (oldIndex.first == Max_Size + 1) {
+			std::cout << "in max size \n";
 			temp.first++;
 			temp.second++;
 			return temp;

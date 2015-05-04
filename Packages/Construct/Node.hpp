@@ -33,6 +33,7 @@ public:
 	virtual Node* GetFirstElement();
 	virtual Node* GetLastElement();
 	virtual Node* GetNextLeafNode(KeyValueSize index);
+	virtual Node* GetPrevLeafNode(KeyValueSize index);
 	virtual Node* getFirstChild();
 	// Operations in LeafNode
 	virtual void UpdateLeaf(size_t CommonPrefix);
@@ -49,6 +50,7 @@ public:
 	virtual KeyValueSize GetParentIndex() const;
 	virtual void SetParentIndex(KeyValueSize index);
 	virtual Node* GetNextElement();
+	virtual Node* GetPreviousElement();
 };
 
 

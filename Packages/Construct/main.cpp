@@ -3,6 +3,7 @@
 #include <fstream>
 #include "gtest/gtest.h"
 #include <string>
+#include <map>
 
 using namespace std;
 
@@ -77,8 +78,6 @@ TEST(ConstructInsert, GetFirstElementAndLastElement) {
 
 }
 
-#endif
-
 TEST(ConstructInsert, GetNextElement) {
 	Construct testConstruct;
 
@@ -120,4 +119,47 @@ TEST(ConstructInsert, GetNextElement) {
 	nextElt = nextElt->GetNextElement();
 	ASSERT_EQ(secondValue, nextElt->GetValue());
 	std::cout << "-------------------------------------\n";
+}
+
+#endif
+
+TEST(ConstructIterate, NextElement) {
+	// To test the string insert in Construct
+	Construct testConstruct;
+	std::map<std::string,uintptr_t> testMap;
+
+	int len;
+	ifstream file("words.txt", std::ifstream::in);
+	ASSERT_TRUE(file.is_open());
+
+	// now read the file to insert into Construct
+	uintptr_t line = 1;
+	string inLine;
+	uintptr_t result;
+	uint8_t* key_ptr;
+
+	while(getline(file, inLine)) {
+		key_ptr = (uint8_t*)inLine.c_str();
+		// length + 1 is to include the NULL added at the end of the string.
+		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
+		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
+		ASSERT_EQ(nullptr, (void*)result);
+		testMap[inLine] = (uintptr_t)line;
+		line++;
+	}
+
+	Node* firstElement = testConstruct.GetFirstElement();
+	uintptr_t value = firstElement->GetValue();
+	Node* elt = firstElement;
+	// now iterate the map to get the sorted elements
+	for (std::map<std::string, uintptr_t>::iterator it = testMap.begin() ; it != testMap.end(); ++it ) {
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetLastElement()->GetValue())
+			break;
+		elt = elt->GetNextElement();
+		value = elt->GetValue();
+	}
+
 }

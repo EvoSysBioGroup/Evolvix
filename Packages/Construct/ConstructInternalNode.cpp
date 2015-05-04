@@ -144,5 +144,27 @@ Node* ConstructInternalNode::GetNextLeafNode(KeyValueSize parentIndex) {
 	return nextLowerNode->getFirstChild();
 }
 
+Node* ConstructInternalNode::GetPrevLeafNode(KeyValueSize parentIndex) {
+	// Get Next position in the node
+	std::cout << " get prev leaf node with index: ( " << parentIndex.first << " , " << parentIndex.second << " ) \n";
+	Node* prevLowerNode = State_ptr->GetPrevChild(parentIndex);
+	std::cout << prevLowerNode << std::endl;
+	if (!prevLowerNode) {
+		return this->GetPreviousInternalNode()->GetPrevLeafNode(this->GetParentIndex());
+	}
+	if (prevLowerNode->IsLeaf()) {
+		return nextLowerNode;
+	}
+	return prevLowerNode->getLastChild();
+}
+
+
+Node* ConstructInternalNode::getLastChild() {
+	ChildType child = this->State_ptr->GetLastChild();
+	if (child->IsLeaf())
+		return child;
+	return child->getLastChild();
+}
+
 
 

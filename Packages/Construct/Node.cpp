@@ -91,6 +91,13 @@ Node* Node::GetNextElement() {
 	return nextNode;
 }
 
+Node* Node::GetPreviousElement() {
+	std::cout << " get previous element " << this << "\n";
+	Node* prevNode = this->GetPreviousInternalNode();
+	Node* nextNode =  prevNode->GetPrevLeafNode(this->GetParentIndex());
+	return nextNode;
+}
+
 Node* Node::getFirstChild() {
 	throw "Unsupported operation on this node";
 }

@@ -43,6 +43,7 @@ public:
 	virtual KeyValueSize GetParentIndex() const;
 	virtual void SetParentIndex(KeyValueSize index);
 	Node* GetNextLeafNode(KeyValueSize parentIndex);
+	Node* GetPrevLeafNode(KeyValueSize parentIndex);
 	virtual Node* getFirstChild();
 
 private:
