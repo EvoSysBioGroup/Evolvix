@@ -45,6 +45,8 @@ public:
 	Node* GetNextLeafNode(KeyValueSize parentIndex);
 	Node* GetPrevLeafNode(KeyValueSize parentIndex);
 	virtual Node* getFirstChild();
+	virtual Node* getLastChild();
+
 
 private:
 	NodeState* State_ptr;

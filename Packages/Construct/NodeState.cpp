@@ -154,6 +154,14 @@ ChildType* NodeState4::Search(KeyType key) {
 //	return nullptr;
 }
 
+NodeState* NodeState4::Delete(KeyType key) {
+	if (length > Min_Size) {
+
+	} else {
+		std::cout << "Decrementing to LeafNode\n";
+	}
+}
+
 NodeState16::NodeState16(NodeState& oldState) :
 	Keys(Max_Size), Children(Max_Size), length(0) {
 	auto it = oldState.begin();

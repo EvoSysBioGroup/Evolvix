@@ -163,3 +163,45 @@ TEST(ConstructIterate, NextElement) {
 	}
 
 }
+
+TEST(ConstructIterate, PrevElement) {
+	// To test the string insert in Construct
+	Construct testConstruct;
+	std::map<std::string,uintptr_t> testMap;
+
+	int len;
+	ifstream file("words.txt", std::ifstream::in);
+	ASSERT_TRUE(file.is_open());
+
+	// now read the file to insert into Construct
+	uintptr_t line = 1;
+	string inLine;
+	uintptr_t result;
+	uint8_t* key_ptr;
+
+	while(getline(file, inLine)) {
+		key_ptr = (uint8_t*)inLine.c_str();
+		// length + 1 is to include the NULL added at the end of the string.
+		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
+		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
+		ASSERT_EQ(nullptr, (void*)result);
+		testMap[inLine] = (uintptr_t)line;
+		line++;
+	}
+
+	Node* lastElement = testConstruct.GetLastElement();
+	uintptr_t value = lastElement->GetValue();
+	Node* elt = lastElement;
+	// now iterate the map to get the sorted elements
+	std::map<std::string, uintptr_t>::iterator it = testMap.end();
+	do {
+		--it;
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetFirstElement()->GetValue())
+			break;
+		elt = elt->GetPreviousElement();
+		value = elt->GetValue();
+	} while (it != testMap.begin());
+}

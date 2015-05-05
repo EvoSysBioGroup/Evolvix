@@ -39,6 +39,7 @@ public:
 	virtual KeyValueSize Size() const = 0;
 	virtual NodeState* Insert(KeyType key, ChildType child);
 	virtual ChildType* Search(KeyType key) = 0;
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() = 0;
 	ChildType GetFirstChild();
 	ChildType GetLastChild();
@@ -181,12 +182,14 @@ public:
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
 	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
 	ChildArrayType Children;
 	size_t length;
 	static const uint8_t Max_Size = 4;
+	static const uint8_t Min_Size = 1;
 protected:
 	virtual KeyArrayType& GetKeys();
 	virtual ChildArrayType& GetChild();
@@ -199,12 +202,14 @@ public:
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
 	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
 	ChildArrayType Children;
 	size_t length;
 	static const uint8_t Max_Size = 16;
+	static const uint8_t Min_Size = 3;
 protected:
 	virtual KeyArrayType& GetKeys();
 	virtual ChildArrayType& GetChild();
@@ -218,6 +223,7 @@ public:
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
 	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -226,6 +232,7 @@ private:
 	size_t keyLength;
 	static const size_t Key_Size = 256;
 	static const size_t Child_Size = 48;
+	static const uint8_t Min_Size = 12;
 protected:
 	virtual KeyArrayType& GetKeys();
 	virtual ChildArrayType& GetChild();
@@ -242,6 +249,7 @@ public:
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);
 	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
 private:
 	KeyArrayType Keys;
@@ -249,6 +257,7 @@ private:
 	size_t length;
 	size_t MaxIndexSeen;
 	static const size_t Max_Size = 256;
+	static const uint8_t Min_Size = 37;
 protected:
 	virtual KeyArrayType& GetKeys();
 	virtual ChildArrayType& GetChild();

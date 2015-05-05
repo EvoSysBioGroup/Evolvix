@@ -153,7 +153,7 @@ Node* ConstructInternalNode::GetPrevLeafNode(KeyValueSize parentIndex) {
 		return this->GetPreviousInternalNode()->GetPrevLeafNode(this->GetParentIndex());
 	}
 	if (prevLowerNode->IsLeaf()) {
-		return nextLowerNode;
+		return prevLowerNode;
 	}
 	return prevLowerNode->getLastChild();
 }

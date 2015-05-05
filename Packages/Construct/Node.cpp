@@ -102,5 +102,10 @@ Node* Node::getFirstChild() {
 	throw "Unsupported operation on this node";
 }
 
+Node* Node::getLastChild() {
+	throw "Unsupported operation on this node";
+}
 
-
+Node* Node::GetPrevLeafNode(KeyValueSize index) {
+	throw "Unsupported operation on this node";
+}
