@@ -4,6 +4,7 @@ var devnull = require('dev-null');
 var traceur = require('gulp-traceur');
 var coffee = require('gulp-coffee');
 var gulpif = require('gulp-if');
+var babel = require('gulp-babel');
 var gulp = require('gulp');
 var path = require('path');
 var sh = require('shelljs');
@@ -73,10 +74,8 @@ gulp.task('browserify', function (callback) {
 });
 
 gulp.task('build', function (callback) {
-  gulp.src(['./src/**', '!./src/public/**'])
-    .pipe(gulpif(/[.]coffee$/, coffee()))
-    .pipe(gulpif(/[.]js$/, traceur()))
-    .pipe(gulp.dest('./build'))
+  gulp.src(['./src/**/*.js', '!./src/public/**'])
+    .pipe(babel()).pipe(gulp.dest('./build'))
     .on('end', callback);
 });
 

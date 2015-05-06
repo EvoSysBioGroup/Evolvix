@@ -1,4 +1,3 @@
-require('traceur/bin/traceur-runtime');
 const consoleWindow = require('./lib/console-window');
 const LogCatcher = require('./lib/log-catcher');
 const bodyParser = require('body-parser');
@@ -18,7 +17,7 @@ const SCRIPT_PATH = path.join(ROOT_PATH, 'build', 'public');
 const VIEW_PATH = path.join(ROOT_PATH, 'views');
 const LOG_PATH = path.join(ROOT_PATH, 'log.txt');
 
-let {version} = require('./../package.json');
+import {version} from './../package.json';
 
 let app = express();
 

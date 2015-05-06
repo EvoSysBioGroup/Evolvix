@@ -1,9 +1,9 @@
-let {exec} = require('child_process');
-let os = require('os');
+const {exec} = require('child_process');
+const os = require('os');
 
 module.exports = (arg) => {
-  let platform = os.platform();
-  let command = (platform === 'darwin') ? 'open'
+  const platform = os.platform();
+  const command = (platform === 'darwin') ? 'open'
               : (platform === 'win32') ? 'start'
               : (platform === 'linux') ? 'xdg-open'
               : null;
