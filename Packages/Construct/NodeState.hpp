@@ -41,6 +41,7 @@ public:
 	virtual ChildType* Search(KeyType key) = 0;
 	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() = 0;
+	virtual void DecrementSize() = 0;
 	ChildType GetFirstChild();
 	ChildType GetLastChild();
 	ChildType GetNextChild(KeyValueSize index);
@@ -184,6 +185,7 @@ public:
 	virtual ChildType* Search(KeyType key);
 	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
+	virtual void DecrementSize();
 private:
 	KeyArrayType Keys;
 	ChildArrayType Children;
@@ -204,6 +206,7 @@ public:
 	virtual ChildType* Search(KeyType key);
 	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
+	virtual void DecrementSize();
 private:
 	KeyArrayType Keys;
 	ChildArrayType Children;
@@ -225,6 +228,7 @@ public:
 	virtual ChildType* Search(KeyType key);
 	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
+	virtual void DecrementSize();
 private:
 	KeyArrayType Keys;
 	ChildArrayType Children;
@@ -251,6 +255,7 @@ public:
 	virtual ChildType* Search(KeyType key);
 	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize();
+	virtual void DecrementSize();
 private:
 	KeyArrayType Keys;
 	ChildArrayType Children;

@@ -128,7 +128,11 @@ KeyValueSize NodeState4::Size() const {
 }
 
 void NodeState4::IncrementSize() {
-	length++;
+	++length;
+}
+
+void NodeState4::DecrementSize() {
+	--length;
 }
 
 NodeState* NodeState4::Insert(KeyType key, ChildType child) {
@@ -156,7 +160,12 @@ ChildType* NodeState4::Search(KeyType key) {
 
 NodeState* NodeState4::Delete(KeyType key) {
 	if (length > Min_Size) {
-
+		// find the element in the key array and delete it
+		auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
+		Keys.erase(itPair.first, itPair.second);
+		int pos = itPair.Second - Keys.begin();
+		Children.erase(pos);
+		this->DecrementSize();
 	} else {
 		std::cout << "Decrementing to LeafNode\n";
 	}
@@ -189,7 +198,11 @@ KeyValueSize NodeState16::Size() const {
 }
 
 void NodeState16::IncrementSize() {
-	length++;
+	++length;
+}
+
+void NodeState16::DecrementSize() {
+	--length;
 }
 
 NodeState* NodeState16::Insert(KeyType key, ChildType child) {
@@ -258,6 +271,10 @@ KeyValueSize NodeState48::Size() const {
 
 void NodeState48::IncrementSize() {
 	++childLength;
+}
+
+void NodeState48::DecrementSize() {
+	--childLength;
 }
 
 NodeState* NodeState48::Insert(KeyType key, ChildType child) {
@@ -375,6 +392,9 @@ void NodeState256::IncrementSize() {
 	++length;
 }
 
+void NodeState256::DecrementSize() {
+	--length;
+}
 
 NodeState* NodeState256::Insert(KeyType key, ChildType child) {
 		//ChildType child_ptr(child);
