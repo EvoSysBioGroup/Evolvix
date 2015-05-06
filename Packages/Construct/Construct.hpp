@@ -76,9 +76,8 @@ public:
 	uintptr_t Search(KeyType key[], KeyLenType keyLen);
 	Node* GetFirstElement();
 	Node* GetLastElement();
-
 	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
-	//void PrintStatistics();
+
 protected:
 	uintptr_t _insert(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth, uintptr_t value, bool &isPresent_ptr);
 private:

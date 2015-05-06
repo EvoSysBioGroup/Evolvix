@@ -168,6 +168,7 @@ NodeState* NodeState4::Delete(KeyType key) {
 		this->DecrementSize();
 	} else {
 		std::cout << "Decrementing to LeafNode\n";
+
 	}
 }
 
