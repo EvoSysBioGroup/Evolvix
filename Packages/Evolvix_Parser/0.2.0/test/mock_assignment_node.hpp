@@ -50,12 +50,16 @@
 namespace Evolvix {
 class MockAssignmentNode : public AssignmentNode {
     public:
-        MockAssignmentNode(IdentifierNode* id, MockExpressionNode* expr) :
+        MockAssignmentNode(IdentifierNode* id, ExpressionNode* expr) :
             AssignmentNode(id, expr) { }
 
         virtual ~MockAssignmentNode() {}
 
         MOCK_CONST_METHOD0(getExpr, const ExpressionNode&());
+
+        const ExpressionNode& AssignmentNodeGetExpr() {
+            return AssignmentNode::getExpr();
+        }
 };
 }
 #endif

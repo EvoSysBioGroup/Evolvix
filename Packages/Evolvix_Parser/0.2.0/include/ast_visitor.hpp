@@ -42,8 +42,6 @@
 #ifndef AST_VISITOR_HPP
 #define AST_VISITOR_HPP
 
-#include <iostream>
-
 namespace Evolvix {
 
 class ASTNode;
