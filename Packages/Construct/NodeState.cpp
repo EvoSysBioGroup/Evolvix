@@ -159,17 +159,16 @@ ChildType* NodeState4::Search(KeyType key) {
 }
 
 NodeState* NodeState4::Delete(KeyType key) {
-	if (length > Min_Size) {
-		// find the element in the key array and delete it
-		auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
-		Keys.erase(itPair.first, itPair.second);
-		int pos = itPair.Second - Keys.begin();
-		Children.erase(pos);
-		this->DecrementSize();
-	} else {
-		std::cout << "Decrementing to LeafNode\n";
-
+	// find the element in the key array and delete it
+	auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
+	Keys.erase(itPair.first, itPair.second);
+	int pos = itPair.Second - Keys.begin();
+	Children.erase(pos);
+	this->DecrementSize();
+	if (Size().second == Min_Size) {
+		DeleteNode = true;
 	}
+	return this;
 }
 
 NodeState16::NodeState16(NodeState& oldState) :
@@ -227,6 +226,21 @@ ChildType* NodeState16::Search(KeyType key) {
 			return pair.second;
 	}
 //	return nullptr;
+}
+
+NodeState* NodeState16::Delete(KeyType key) {
+	// find the element in the key array and delete it
+	auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
+	Keys.erase(itPair.first, itPair.second);
+	int pos = itPair.Second - Keys.begin();
+	Children.erase(pos);
+	this->DecrementSize();
+	if (Size().second == Min_Size) {
+		std::cout << "Decrementing to NodeState4\n";
+		auto newState = new NodeState4(*this);
+		return newState;
+	}
+	return this;
 }
 
 NodeState48::NodeState48(NodeState& oldState) :
@@ -324,6 +338,19 @@ ChildType* NodeState48::Search(KeyType key) {
 //	return nullptr;
 }
 
+NodeState* NodeState48::Delete(KeyType key) {
+	// find the element in the key array and delete it
+	std::uint8_t pos = Keys[key];
+	Keys[key] = 48;
+	Children[pos-1] = nullptr;
+	this->DecrementSize();
+	if (Size().second == Min_Size) {
+		std::cout << "Decrementing to NodeState16\n";
+		auto newState = new NodeState16(*this);
+		return newState;
+	}
+	return this;
+}
 
 KeyValuePair NodeState48::GetValue(KeyValueSize Index) {
 	//auto pair = std::make_pair(Index.first,
@@ -423,6 +450,18 @@ ChildType* NodeState256::Search(KeyType key) {
 	}
 	//return nullptr;
 	 * */
+}
+
+NodeState* NodeState256::Delete(KeyType key) {
+	// find the element in the key array and delete
+	Children[key] = nullptr;
+	this->DecrementSize();
+	if (Size().second == Min_Size) {
+		std::cout << "Decrementing to NodeState16\n";
+		auto newState = new NodeState16(*this);
+		return newState;
+	}
+	return this;
 }
 
 KeyValuePair NodeState256::GetValue(KeyValueSize Index) {

@@ -33,6 +33,7 @@ typedef ChildArrayType::iterator ChildIterator;
 class NodeState {
 
 public:
+	bool DeleteNode = false;
 	NodeState();
 	virtual ~NodeState();
 	virtual KeyValueSize Size(std::uint8_t startPos) const;

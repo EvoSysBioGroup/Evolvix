@@ -49,7 +49,12 @@ Node** ConstructInternalNode::GetChild(KeyType key) {
 	return State_ptr->Search(key);
 }
 
-void ConstructInternalNode::Remove(KeyType key) {}
+void ConstructInternalNode::Delete(KeyType key) {
+	State_ptr = State_ptr->Delete(key);
+	if (State_ptr->DeleteNode) {
+		// The node has only one child in it, make it as a leaf
+	}
+}
 
 Node* ConstructInternalNode::GetPreviousInternalNode() {
 	return PrevNode_ptr;
