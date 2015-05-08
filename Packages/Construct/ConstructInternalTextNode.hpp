@@ -26,7 +26,8 @@ public:
     std::unique_ptr<ConstructInternalTextNode> NextTextNode_ptr;
     std::uint32_t PartialLength;
 
-    void AddTextNode(KeyType* key, size_t size);
+    void AppendTextNode(KeyType* key, size_t size);
+    void AppendTextNode(ConstructInternalTextNode* key, size_t size);
     ConstructInternalTextNode();
     uint32_t CountMismatch(KeyType* key, KeyLenType currentKeylen);
     uint8_t GetKey(int prefixMismatch);

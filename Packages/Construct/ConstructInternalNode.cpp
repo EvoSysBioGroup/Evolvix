@@ -53,6 +53,31 @@ void ConstructInternalNode::Delete(KeyType key) {
 	State_ptr = State_ptr->Delete(key);
 	if (State_ptr->DeleteNode) {
 		// The node has only one child in it, make it as a leaf
+		KeyValuePair pair = State_ptr->GetFirstKeyValuePair();
+		Node* child = *(pair.second);
+		if (!((pair.second)->IsLeaf())) {
+			// if the single child in the node is not a leaf
+			// modify the prefix of this node by adding the key and child's prefix to this node
+			if (!TextNode_ptr) {
+				this->Prefix_ptr = std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode());
+			}
+			// add to text node
+			this->Prefix_ptr->AppendTextNode(pair.first, 1);
+			this->Prefix_ptr->AppendTextNode(child->Prefix_ptr, child->PrefixLength);
+			// remove the links of the child's previous and return the child so that node_ptr is modified
+			child->SetPreviousPtr(this->PrevNode_ptr);
+			// move the prefix ptr to the child prefix_ptr
+			child->Prefix_ptr = std::move(this->Prefix_ptr);
+			//update Child node's prefix length
+
+		}
+		else {
+			// if the single child is a leaf node
+			// call change to leaf API (pass the prefix of this node and key )
+
+			// remove the link of child previous and next of partent node
+		}
+
 	}
 }
 

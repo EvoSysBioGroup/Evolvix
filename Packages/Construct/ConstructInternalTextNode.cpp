@@ -1,4 +1,4 @@
-/** 
+/** AppendTextNode
  * ConstructInternalTextNode class encapsulates the data memebers and member
  * functions needed to support operations on the ConstructInternalTextNode, 
  * which stores the prefix in the Constructs in the Adapative Radix Trees
@@ -10,12 +10,12 @@ ConstructInternalTextNode::ConstructInternalTextNode() :NextTextNode_ptr(nullptr
 }
 
 
-void ConstructInternalTextNode::AddTextNode(KeyType* key, size_t size) {
-	if (size <= PartialTextLen) {
+void ConstructInternalTextNode::AppendTextNode(KeyType* key, size_t size) {
+	if (size <= (PartialTextLen - PartialLength)) {
 		// copy the key to the allocated node and set the partial length
-		memcpy(PartialText, key, size);
+		memcpy(PartialText + PartialLength, key, size);
 		// set the partial len 
-		PartialLength = size;
+		PartialLength += size;
 		// set the link to nullptr
 		NextTextNode_ptr = std::move(nullptr);
 	}
@@ -23,21 +23,56 @@ void ConstructInternalTextNode::AddTextNode(KeyType* key, size_t size) {
 	{
 		int depth = 0;
 		ConstructInternalTextNode* currentNode = this;
-		while(size > PartialTextLen)
+		while(size > (PartialTextLen  - currentNode->PartialLength))
 		{
 			// copy the contents to first node
-			memcpy(currentNode->PartialText, key+depth, PartialTextLen);
+			memcpy(currentNode->PartialText + currentNode->PartialLength, key+depth, PartialTextLen - currentNode->PartialLength);
 			// now reduce the size and increase the depth
-			size = size-PartialTextLen;
-			depth = depth+PartialTextLen;
+			size  -= (PartialTextLen - currentNode->PartialLength);
+			depth += (PartialTextLen - currentNode->PartialLength);
 			// allocate for the next node 
 			currentNode->NextTextNode_ptr = std::move(std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode()));
-			currentNode->PartialLength = PartialTextLen;
+			currentNode->PartialLength  = PartialTextLen;
 			// change the current node to next node 
 			currentNode = NextTextNode_ptr.get();
 		}
 		memcpy(currentNode->PartialText, key+depth, size);
 		// set the partial len 
+		currentNode->PartialLength = size;
+		// set the link to nullptr
+		currentNode->NextTextNode_ptr = nullptr;
+	}
+	return;
+}
+
+void ConstructInternalTextNode::AppendTextNode(ConstructInternalTextNode* prefix_ptr, size_t size) {
+	if (size <= (PartialTextLen - PartialLength)) {
+		// copy the key to the allocated node and set the partial length
+		memcpy(PartialText + PartialLength, prefix_ptr->PartialText, size);
+		// set the partial len
+		PartialLength += size;
+		// set the link to nullptr
+		NextTextNode_ptr = std::move(nullptr);
+	}
+	else // size is greater than one node size
+	{
+		int depth = 0;
+		ConstructInternalTextNode* currentNode = this;
+		while(size > (PartialTextLen  - currentNode->PartialLength))
+		{
+			// copy the contents to first node
+			memcpy(currentNode->PartialText + currentNode->PartialLength, key+depth, PartialTextLen - currentNode->PartialLength);
+			// now reduce the size and increase the depth
+			size  -= (PartialTextLen - currentNode->PartialLength);
+			depth += (PartialTextLen - currentNode->PartialLength);
+			// allocate for the next node
+			currentNode->NextTextNode_ptr = std::move(std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode()));
+			currentNode->PartialLength  = PartialTextLen;
+			// change the current node to next node
+			currentNode = NextTextNode_ptr.get();
+		}
+		memcpy(currentNode->PartialText, key+depth, size);
+		// set the partial len
 		currentNode->PartialLength = size;
 		// set the link to nullptr
 		currentNode->NextTextNode_ptr = nullptr;
