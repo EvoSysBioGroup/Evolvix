@@ -1,5 +1,5 @@
 ///
-///  @file string_literal_node.hpp
+///  @file text_literal_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -43,6 +43,7 @@
 #define TEXT_LITERAL_NODE_HPP
 
 #include "expression_node.hpp"
+#include "interpreter.hpp"
 
 namespace Evolvix {
 class TextLiteralNode : public ExpressionNode {

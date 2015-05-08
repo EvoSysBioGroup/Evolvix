@@ -42,14 +42,24 @@
 #ifndef INTERPRETER_HPP
 #define INTERPRETER_HPP
 
+#include <iostream>
+
 #include "memory.hpp"
+#include "ast_visitor.hpp"
+#include "ast.hpp"
 
 namespace Evolvix {
-class Interpreter {
+class Interpreter : public ASTVisitor {
     public:
         Interpreter(Memory&);
-    private:
+
+        void accept(const ASTNode&) const override;
+
+        void accept(const AssignmentNode&) const override;
+
+private:
         Interpreter();
+        Memory& mem;
 };
 }
 #endif
