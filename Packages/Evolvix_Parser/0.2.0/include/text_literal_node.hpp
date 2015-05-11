@@ -43,7 +43,7 @@
 #define TEXT_LITERAL_NODE_HPP
 
 #include "expression_node.hpp"
-#include "interpreter.hpp"
+#include "text.hpp"
 
 namespace Evolvix {
 class TextLiteralNode : public ExpressionNode {
@@ -52,11 +52,13 @@ class TextLiteralNode : public ExpressionNode {
 
         virtual ~TextLiteralNode();
 
-        virtual void visit(const ASTVisitor* visitor) override;
-
         virtual const Type getType() const override;
 
-        virtual std::string toString() const override;
+        virtual std::unique_ptr<const Value> evaluate() const override;
+
+        virtual void visit(const ASTVisitor* visitor) override;
+
+        std::string toString() const override;
 
     private:
         const std::string token;

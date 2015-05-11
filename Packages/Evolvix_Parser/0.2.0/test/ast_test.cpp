@@ -48,7 +48,7 @@ class AssignmentNodeTest : public ::testing::Test {
     protected:
         AssignmentNodeTest()
         : id(new IdentifierNode("id")),
-          expr(new IntegerLiteralNode("1")),
+          expr(new NumberLiteralNode("1")),
           assignment(id, expr) {}
 
         IdentifierNode* id;
@@ -74,18 +74,18 @@ TEST(IdentifierNodeTest, empty_token) {
     EXPECT_THROW(IdentifierNode node(""), std::runtime_error);
 }
 
-TEST(IntegerLiteralNodeTest, getType) {
-    IntegerLiteralNode node("1");
+TEST(NumberLiteralNodeTest, getType) {
+    NumberLiteralNode node("1");
     EXPECT_EQ("integer", node.getType());
 }
 
-TEST(IntegerLiteralNodeTest, toString) {
-    IntegerLiteralNode node("1");
+TEST(NumberLiteralNodeTest, toString) {
+    NumberLiteralNode node("1");
     EXPECT_EQ("1", node.toString());
 }
 
-TEST(IntegerLiteralNodeTest, empty_token) {
-    EXPECT_THROW(IntegerLiteralNode node(""), std::runtime_error);
+TEST(NumberLiteralNodeTest, empty_token) {
+    EXPECT_THROW(NumberLiteralNode node(""), std::runtime_error);
 }
 
 TEST(TextLiteralNodeTest, toString) {
@@ -116,7 +116,7 @@ TEST_F(AssignmentNodeTest, getExpr) {
 
 TEST_F(AssignmentNodeTest, null_children) {
     IdentifierNode* id1 = nullptr;
-    ExpressionNode* expr1 = new IntegerLiteralNode("1");
+    ExpressionNode* expr1 = new NumberLiteralNode("1");
     EXPECT_THROW(AssignmentNode(id1, expr1), std::runtime_error);
 
     IdentifierNode* id2 = new IdentifierNode("id");
@@ -126,7 +126,7 @@ TEST_F(AssignmentNodeTest, null_children) {
 
 TEST(QuestNodeTest, addChild) {
     auto id = new IdentifierNode("id");
-    auto expr = new IntegerLiteralNode("1");
+    auto expr = new NumberLiteralNode("1");
     auto assignment = new AssignmentNode(id, expr);
 
     QuestNode quest;

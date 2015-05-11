@@ -47,7 +47,7 @@ assignment returns [AssignmentNode* node]
 expression returns [ExpressionNode* node]
 @init {$node = nullptr;}: (
     TEXT_LIT {$node = new TextLiteralNode($text);} |
-    INT_LIT {$node = new IntegerLiteralNode($text);}
+    NUM_LIT {$node = new NumberLiteralNode($text);}
 );
 
 identifier returns [IdentifierNode* node]
@@ -57,7 +57,7 @@ identifier returns [IdentifierNode* node]
 
 ID: ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*;
 
-INT_LIT: ('+'|'-')? ('0'..'9')+;
+NUM_LIT: ('+'|'-')? ('0'..'9')+;
 
 TEXT_LIT: '\'' (~('\\'|'\''))* '\'';
 

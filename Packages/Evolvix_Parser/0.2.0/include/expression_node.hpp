@@ -44,6 +44,7 @@
 
 #include "ast_node.hpp"
 #include "type.hpp"
+#include "value.hpp"
 
 namespace Evolvix {
 class ExpressionNode : public ASTNode {
@@ -51,6 +52,8 @@ class ExpressionNode : public ASTNode {
         virtual ~ExpressionNode() {}
 
         virtual const Type getType() const = 0;
+
+        virtual std::unique_ptr<const Value> evaluate() const = 0;
 };
 }
 
