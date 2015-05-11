@@ -62,9 +62,9 @@ execute_process(COMMAND python2 --version
 )
 
 if(python2_ret_code)
-    set(error_msg "PAPAGENO requires python2 to be in the path.")
-    set(error_msg "${error_msg}\nIf a python version 2.x is available, then make a symbolic link to it.\n\nFor example: 'sudo ln -s /usr/bin/python /usr/bin/python2'")
-    message(FATAL_ERROR ${error_msg})
+    set(warning_msg "PAPAGENO requires python2 to be in the path.")
+    set(warning_msg "${warning_msg}\nIf a python version 2.x is available, then make a symbolic link to it.\n\nFor example: 'sudo ln -s /usr/bin/python /usr/bin/python2'")
+    message(WARNING ${warning_msg})
 endif()
 
 #################################################################################
