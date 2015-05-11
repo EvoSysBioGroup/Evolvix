@@ -44,7 +44,12 @@
 namespace Evolvix {
 Number::Number(int64_t val) : Value(Type("number")), val(val) {}
 
-Number::Number(const std::string& str) : Number(std::stoi(str)) {}
+Number::Number(const Number& num) : Number(num.val) {}
+
+Number::Number(const std::string& str) try : Number(std::stoi(str)) {
+} catch (std::exception& e) {
+    throw std::runtime_error("Cannot parse token '" + str + " as a number");
+}
 
 Number Number::operator+(const Number& num) const {
     return Number(val + num.val);

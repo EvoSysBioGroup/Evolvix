@@ -43,6 +43,7 @@
 #define NUMBER_HPP
 
 #include <cstdint>
+#include <stdexcept>
 #include <string>
 #include "value.hpp"
 
@@ -50,6 +51,8 @@ namespace Evolvix {
 class Number : public Value {
     public:
         Number(const std::string&);
+
+        Number(const Number&);
 
         Number operator+(const Number&) const;
 
