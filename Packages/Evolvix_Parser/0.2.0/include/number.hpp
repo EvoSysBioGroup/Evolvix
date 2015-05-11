@@ -61,8 +61,6 @@ class Number : public Value {
 
         std::string toString() const override;
 
-        const Type type;
-
     private:
         Number(const int64_t);
 

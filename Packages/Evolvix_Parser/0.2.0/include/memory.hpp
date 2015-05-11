@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///
-///  Copyright (c) 6/27/13  Authors and contributors as listed in the corresponding
+///  Copyright (c) 6/26/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -42,9 +42,49 @@
 #ifndef MEMORY_HPP
 #define MEMORY_HPP
 
+#include <cstddef>
+#include <memory>
+#include <sstream>
+#include <unordered_map>
+#include "value.hpp"
+
 namespace Evolvix {
 class Memory {
+    public:
+        Memory();
+
+        template<typename T>
+        void set(size_t uid, const T& val) {
+            //check if uid is in map and if it is, then compare types?
+            //check on why assign works
+            values[uid] = (std::unique_ptr<Value>)std::make_unique<T>(val);
+        }
+
+        template<typename T>
+        const T& get(size_t uid) const {
+            try {
+                auto ptr = dynamic_cast<const T* const>(values.at(uid).get());
+                if (ptr) {
+                    return *ptr;
+                } else {
+                    std::stringstream stream;
+                    stream << "Invalid memory access at UID: " << uid
+                           << std::endl << "Expected type: " << typeid(T).name()
+                           << "\tActual type: " << values.at(uid)->type;
+                    throw std::runtime_error(stream.str().c_str());
+                }
+            } catch (const std::out_of_range& e) {
+                std::stringstream stream;
+                stream << "Invalid memory access at UID: " << uid << std::endl
+                       << e.what();
+                throw std::runtime_error(stream.str().c_str());
+            }
+        }
+
+    private:
+        std::unordered_map<size_t, std::unique_ptr<Value>> values;
 };
 }
+
 #endif
 

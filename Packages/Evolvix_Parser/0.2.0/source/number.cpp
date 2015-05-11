@@ -41,9 +41,8 @@
 
 #include <number.hpp>
 
-using namespace Evolvix;
-
-Number::Number(int64_t val) : type(Type("number")), val(val) {}
+namespace Evolvix {
+Number::Number(int64_t val) : Value(Type("number")), val(val) {}
 
 Number::Number(const std::string& str) : Number(std::stoi(str)) {}
 
@@ -65,5 +64,6 @@ Number Number::operator/(const Number& num) const {
 
 std::string Number::toString() const {
     return std::to_string(val);
+}
 }
 

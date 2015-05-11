@@ -48,6 +48,8 @@
 namespace Evolvix {
 class Value {
     public:
+        Value(Type type);
+
         virtual std::string toString() const = 0;
 
         const Type type;
