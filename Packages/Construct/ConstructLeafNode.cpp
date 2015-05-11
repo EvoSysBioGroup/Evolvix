@@ -131,3 +131,8 @@ KeyValueSize ConstructLeafNode::GetParentIndex() const {
 void ConstructLeafNode::SetParentIndex(KeyValueSize index) {
 	ParentIndex = index;
 }
+
+void ConstructLeafNode::AppendKeyToFront(KeyType* key, size_t size) {
+
+}
+virtual void AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size);

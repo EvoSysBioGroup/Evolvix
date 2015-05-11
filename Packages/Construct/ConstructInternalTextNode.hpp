@@ -27,7 +27,7 @@ public:
     std::uint32_t PartialLength;
 
     void AppendTextNode(KeyType* key, size_t size);
-    void AppendTextNode(ConstructInternalTextNode* key, size_t size);
+    void AppendTextNode(ConstructInternalTextNode* key);
     ConstructInternalTextNode();
     uint32_t CountMismatch(KeyType* key, KeyLenType currentKeylen);
     uint8_t GetKey(int prefixMismatch);

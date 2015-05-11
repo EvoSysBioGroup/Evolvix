@@ -48,6 +48,7 @@ public:
 	ChildType GetNextChild(KeyValueSize index);
 	ChildType GetPrevChild(KeyValueSize index);
 	virtual void UpdateParentIndex();
+	KeyValuePair GetFirstKeyValuePair();
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
 			KeyValuePair> {
 	public:

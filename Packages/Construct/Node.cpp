@@ -13,7 +13,7 @@ Node::~Node() {}
 void Node::Insert(KeyType key, Node* child) {
 	throw "Unsupported Operation for this node";
 }
-void Node::Delete(KeyType key) {
+Node* Node::Delete(KeyType key) {
 	throw "Unsupported Operation for this node";
 }
 Node** Node::GetChild(KeyType key) {

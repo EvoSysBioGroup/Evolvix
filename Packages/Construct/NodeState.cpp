@@ -72,6 +72,10 @@ ChildType NodeState::GetLastChild() {
 	return *(pair.second);
 }
 
+KeyValuePair NodeState::GetFirstKeyValuePair() {
+	return *(this->begin());
+}
+
 ChildType NodeState::GetNextChild(KeyValueSize index) {
 	NodeIterator it(this, index);
 	std::cout << " (" << index.first << " , " << index.second << " ) \n";

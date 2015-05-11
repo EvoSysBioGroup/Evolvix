@@ -25,7 +25,7 @@ public:
 	virtual ~Node();
 	// Operations in InternalNode
 	virtual void Insert(KeyType key, Node* child);
-	virtual void Delete(KeyType key);
+	virtual Node* Delete(KeyType key);
 	virtual Node** GetChild(KeyType key);
 	virtual PrefixLenType GetPrefixLength();
 	virtual Node* SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix);

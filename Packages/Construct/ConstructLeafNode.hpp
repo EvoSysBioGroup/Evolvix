@@ -61,6 +61,8 @@ public:
 	virtual KeyValueSize GetParentIndex() const;
 	virtual void SetParentIndex(KeyValueSize index);
 	virtual KeyType* GetElementKey() const;
+	virtual void AppendKeyToFront(KeyType* key, size_t size);
+	virtual void AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size);
 private:
 	// The remaining part of the key stored in the leaf
 	KeyType_ptr ConstructKey;

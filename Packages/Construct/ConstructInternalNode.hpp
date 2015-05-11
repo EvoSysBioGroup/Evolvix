@@ -31,7 +31,7 @@ public:
 	ConstructInternalNode(ConstructLeafNode* currentleaf_ptr, ConstructLeafNode* newLeaf_ptr, KeyLenType commonPrefix);
 	virtual ~ConstructInternalNode();
 	virtual void Insert(KeyType key, Node* child);
-	virtual void Delete(KeyType key);
+	virtual Node* Delete(KeyType key);
 	virtual Node** GetChild(KeyType key);
 	virtual Node* GetPreviousInternalNode();
 	virtual PrefixLenType GetPrefixLength();

@@ -49,7 +49,7 @@ Node** ConstructInternalNode::GetChild(KeyType key) {
 	return State_ptr->Search(key);
 }
 
-void ConstructInternalNode::Delete(KeyType key) {
+Node* ConstructInternalNode::Delete(KeyType key) {
 	State_ptr = State_ptr->Delete(key);
 	if (State_ptr->DeleteNode) {
 		// The node has only one child in it, make it as a leaf
@@ -63,22 +63,25 @@ void ConstructInternalNode::Delete(KeyType key) {
 			}
 			// add to text node
 			this->Prefix_ptr->AppendTextNode(pair.first, 1);
-			this->Prefix_ptr->AppendTextNode(child->Prefix_ptr, child->PrefixLength);
+			this->Prefix_ptr->AppendTextNode(child->Prefix_ptr.get());
 			// remove the links of the child's previous and return the child so that node_ptr is modified
 			child->SetPreviousPtr(this->PrevNode_ptr);
 			// move the prefix ptr to the child prefix_ptr
 			child->Prefix_ptr = std::move(this->Prefix_ptr);
 			//update Child node's prefix length
-
+			child->PrefixLength += this->PrefixLength + 1;
 		}
 		else {
 			// if the single child is a leaf node
 			// call change to leaf API (pass the prefix of this node and key )
-
-			// remove the link of child previous and next of partent node
+			child->AppendKeyToFront(pair.first, 1);
+			child->AppendKeyToFront(this->Prefix_ptr.get(), this->PrefixLength);
+			// remove the link of child previous and next of parent node
+			child->SetPreviousPtr(this->PrevNode_ptr);
 		}
-
+		return child;
 	}
+	return this;
 }
 
 Node* ConstructInternalNode::GetPreviousInternalNode() {
