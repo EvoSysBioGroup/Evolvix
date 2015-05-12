@@ -48,7 +48,7 @@
 namespace Evolvix {
 class SymbolTableValue {
     public:
-        void setAddr(const size_t addr);
+        SymbolTableValue(const size_t addr);
 
         size_t getAddr() const;
 
@@ -57,7 +57,10 @@ class SymbolTableValue {
         const Type& getType() const;
 
     private:
-        size_t addr;
+        SymbolTableValue();
+
+        const size_t addr;
+
         Type type;
 };
 }

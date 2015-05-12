@@ -52,6 +52,8 @@ class SymbolTable {
         virtual SymbolTableValue& operator[](const std::string& key);
 
     private:
+        size_t nextAddr = 0;
+
         std::map<std::string, SymbolTableValue> table;
 };
 }

@@ -41,13 +41,15 @@
 
 #include "symbol_table_value.hpp"
 
-using namespace Evolvix;
+namespace Evolvix {
+SymbolTableValue::SymbolTableValue() : addr(0) {}
 
-void SymbolTableValue::setAddr(const size_t addr) {this->addr = addr;}
+SymbolTableValue::SymbolTableValue(const size_t addr) : addr(addr) {}
 
 size_t SymbolTableValue::getAddr() const {return addr;}
 
 void SymbolTableValue::setType(Type t) {type = t;}
 
 const Type& SymbolTableValue::getType() const {return type;}
+}
 

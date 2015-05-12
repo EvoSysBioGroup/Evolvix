@@ -51,9 +51,9 @@ class IdentifierNode : public ASTNode {
 
         virtual ~IdentifierNode();
 
-        virtual std::string toString() const override;
-
         virtual void visit(const ASTVisitor* visitor) override;
+
+        virtual std::string toString() const override;
 
     private:
         IdentifierNode();

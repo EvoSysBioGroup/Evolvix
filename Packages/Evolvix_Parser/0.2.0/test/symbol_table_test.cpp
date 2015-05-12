@@ -50,14 +50,20 @@ TEST(symbol_table_tests, set_and_get_type) {
     EXPECT_EQ("myType", table["myID"].getType());
 }
 
+TEST(symbol_table_tests, increment_address) {
+    SymbolTable table;
+    EXPECT_EQ(0, table["thing1"].getAddr());
+    EXPECT_EQ(1, table["thing2"].getAddr());
+    EXPECT_EQ(0, table["thing1"].getAddr());
+}
+
 TEST(symbol_table_value_tests, set_address) {
-    SymbolTableValue val;
-    val.setAddr(1);
+    SymbolTableValue val(1);
     EXPECT_EQ(1, val.getAddr());
 }
 
 TEST(symbol_table_value_tests, set_type) {
-    SymbolTableValue val;
+    SymbolTableValue val(0);
     val.setType(Type("test_type"));
     EXPECT_EQ("test_type", val.getType());
 }

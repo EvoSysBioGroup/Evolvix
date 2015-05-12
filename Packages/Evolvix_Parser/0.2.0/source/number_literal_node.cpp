@@ -51,7 +51,7 @@ NumberLiteralNode::NumberLiteralNode(const std::string& token) : token(token) {
 NumberLiteralNode::~NumberLiteralNode() {}
 
 const Type NumberLiteralNode::getType() const {
-    return Type("integer");
+    return Type("number");
 }
 
 std::unique_ptr<const Value> NumberLiteralNode::evaluate() const {
