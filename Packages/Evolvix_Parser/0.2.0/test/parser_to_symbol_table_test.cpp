@@ -47,13 +47,14 @@ using namespace Evolvix;
 
 TEST(ParserToSymbolTable, integration) {
     Parser parser;
+    SymbolTable symbolTable;
+    TypeChecker typeChecker(symbolTable);
 
     std::string source("x is 'a'\ny is 5");
     std::unique_ptr<AST> ast = parser.parse(source);
+    ASSERT_TRUE(ast.get());
 
-    SymbolTable symbolTable;
-    TypeChecker typeChecker(symbolTable);
-    typeChecker.accept(ast->getHead());
+    typeChecker.check(*ast);
 
     auto xVal = symbolTable["x"];
     auto yVal = symbolTable["y"];

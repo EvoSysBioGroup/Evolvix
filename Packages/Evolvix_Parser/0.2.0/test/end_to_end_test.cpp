@@ -56,10 +56,9 @@ TEST(EndToEndTest, assignments) {
 
     std::string source("x is 'a'\ny is 5");
     std::unique_ptr<AST> ast = parser.parse(source);
-
     ASSERT_TRUE(ast.get());
 
-    typeChecker.accept(ast->getHead());
+    typeChecker.check(*ast);
     interpreter.interpret(*ast);
 
     EXPECT_EQ("a", mem.get<Text>(0).toString());

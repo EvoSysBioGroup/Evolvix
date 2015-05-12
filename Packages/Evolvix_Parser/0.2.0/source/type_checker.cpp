@@ -46,6 +46,10 @@ using namespace Evolvix;
 TypeChecker::TypeChecker(SymbolTable& symbolTable)
     : symbolTable(symbolTable) {}
 
+void TypeChecker::check(const AST& ast) {
+    accept(ast.getHead());
+}
+
 void TypeChecker::accept(const ASTNode& node) const {
     for (const auto& child : node) child->visit(this);
 }
