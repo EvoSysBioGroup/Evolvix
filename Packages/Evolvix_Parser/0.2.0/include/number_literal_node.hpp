@@ -1,5 +1,5 @@
 ///
-///  @file integer_literal_node.hpp
+///  @file number_literal_node.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,17 +39,17 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef INTEGER_LITERAL_NODE_HPP
-#define INTEGER_LITERAL_NODE_HPP
+#ifndef NUMBER_LITERAL_NODE_HPP
+#define NUMBER_LITERAL_NODE_HPP
 
 #include "expression_node.hpp"
 
 namespace Evolvix {
-class IntegerLiteralNode : public ExpressionNode {
+class NumberLiteralNode : public ExpressionNode {
     public:
-        IntegerLiteralNode(const std::string& token);
+        NumberLiteralNode(const std::string& token);
 
-        virtual ~IntegerLiteralNode();
+        virtual ~NumberLiteralNode();
 
         virtual std::string toString() const override;
 

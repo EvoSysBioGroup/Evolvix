@@ -1,5 +1,5 @@
 ///
-///  @file integer_literal_node.cpp
+///  @file number_literal_node.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,28 +39,27 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "integer_literal_node.hpp"
+#include "number_literal_node.hpp"
 
-using namespace Evolvix;
-
-IntegerLiteralNode::IntegerLiteralNode(const std::string& token) :
-    token(token) {
+namespace Evolvix {
+NumberLiteralNode::NumberLiteralNode(const std::string& token) : token(token) {
     if (token == "") {
-        throw std::runtime_error("Integer node cannot have an empty token.");
+        throw std::runtime_error("Number literal cannot have an empty token.");
     }
 }
 
-IntegerLiteralNode::~IntegerLiteralNode() {}
+NumberLiteralNode::~NumberLiteralNode() {}
 
-const Type IntegerLiteralNode::getType() const {
+const Type NumberLiteralNode::getType() const {
     return Type("integer");
 }
 
-std::string IntegerLiteralNode::toString() const {
+std::string NumberLiteralNode::toString() const {
     return token;
 }
 
-void IntegerLiteralNode::visit(const ASTVisitor* visitor) {
+void NumberLiteralNode::visit(const ASTVisitor* visitor) {
     visitor->accept(*this);
+}
 }
 
