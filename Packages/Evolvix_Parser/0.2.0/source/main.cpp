@@ -70,12 +70,11 @@ int main() {
     while (getline(std::cin, command)) {
         try {
             std::unique_ptr<Evolvix::AST> ast = parser.parse(command);
-
             typeChecker.accept(ast->getHead());
             interpreter.interpret(*ast);
-            //mem dump
+            std::cout << mem.toString() << std::endl;
         } catch (std::runtime_error e) {
-            std::cout << "The folowing error occured: " << std::endl << e.what();
+            std::cout << "The following error occured: " << std::endl << e.what();
         } catch (...) {
             std::cout << "An unknown error occured";
         }
