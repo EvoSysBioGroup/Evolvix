@@ -55,10 +55,15 @@ const Type TextLiteralNode::getType() const {
     return Type("text");
 }
 
-std::string TextLiteralNode::toString() const {
-    return token;
+std::unique_ptr<const Value> TextLiteralNode::evaluate() const {
+
 }
 
 void TextLiteralNode::visit(const ASTVisitor* visitor) {
     visitor->accept(*this);
 }
+
+std::string TextLiteralNode::toString() const {
+    return token;
+}
+

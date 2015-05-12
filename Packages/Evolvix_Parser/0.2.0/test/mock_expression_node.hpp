@@ -43,7 +43,6 @@
 #define MOCK_EXPRESSION_NODE_HPP
 
 #include "gmock/gmock.h"
-
 #include "expression_node.hpp"
 
 namespace Evolvix {
@@ -51,7 +50,11 @@ class MockExpressionNode : public ExpressionNode {
     public:
         MOCK_CONST_METHOD0(getType, const Type());
 
-        virtual std::string toString() const override {
+        std::unique_ptr<const Value> evaluate() const override {
+            return nullptr;
+        }
+
+        std::string toString() const override {
             return "mock expression";
         }
 };

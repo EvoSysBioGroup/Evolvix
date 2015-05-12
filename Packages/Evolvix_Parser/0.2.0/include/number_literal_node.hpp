@@ -43,6 +43,7 @@
 #define NUMBER_LITERAL_NODE_HPP
 
 #include "expression_node.hpp"
+#include <number.hpp>
 
 namespace Evolvix {
 class NumberLiteralNode : public ExpressionNode {
@@ -51,11 +52,13 @@ class NumberLiteralNode : public ExpressionNode {
 
         virtual ~NumberLiteralNode();
 
-        virtual std::string toString() const override;
-
         virtual const Type getType() const override;
 
+        virtual std::unique_ptr<const Value> evaluate() const override;
+
         virtual void visit(const ASTVisitor* visitor) override;
+
+        virtual std::string toString() const override;
 
     private:
         const std::string token;

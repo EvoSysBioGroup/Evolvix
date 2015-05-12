@@ -54,12 +54,16 @@ const Type NumberLiteralNode::getType() const {
     return Type("integer");
 }
 
-std::string NumberLiteralNode::toString() const {
-    return token;
+std::unique_ptr<const Value> NumberLiteralNode::evaluate() const {
+
 }
 
 void NumberLiteralNode::visit(const ASTVisitor* visitor) {
     visitor->accept(*this);
+}
+
+std::string NumberLiteralNode::toString() const {
+    return token;
 }
 }
 
