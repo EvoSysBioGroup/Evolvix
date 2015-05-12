@@ -70,6 +70,7 @@ Node* ConstructInternalNode::Delete(KeyType key) {
 			child->Prefix_ptr = std::move(this->Prefix_ptr);
 			//update Child node's prefix length
 			child->PrefixLength += this->PrefixLength + 1;
+			// update the parent index in the previous pointer
 		}
 		else {
 			// if the single child is a leaf node

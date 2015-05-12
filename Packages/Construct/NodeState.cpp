@@ -116,6 +116,17 @@ NodeState4::NodeState4() :
 	Keys(Max_Size), Children(Max_Size), length(0) {
 }
 
+NodeState4::NodeState4(NodeState& oldState) :
+	Keys(Max_Size), Children(Max_Size), length(0) {
+	auto it = oldState.begin();
+	auto newIt = this->begin();
+	for (; it != oldState.end(); it++) {
+		KeyValuePair pair = *it;
+		newIt.Insert(pair);
+		newIt++;
+	}
+}
+
 NodeState4::~NodeState4() {
 }
 
@@ -166,12 +177,13 @@ NodeState* NodeState4::Delete(KeyType key) {
 	// find the element in the key array and delete it
 	auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
 	Keys.erase(itPair.first, itPair.second);
-	int pos = itPair.Second - Keys.begin();
-	Children.erase(pos);
+	int pos = itPair.second - Keys.begin();
+	Children.erase(Children.begin() + pos);
 	this->DecrementSize();
 	if (Size().second == Min_Size) {
 		DeleteNode = true;
 	}
+	this->UpdateParentIndex();
 	return this;
 }
 
@@ -236,9 +248,10 @@ NodeState* NodeState16::Delete(KeyType key) {
 	// find the element in the key array and delete it
 	auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
 	Keys.erase(itPair.first, itPair.second);
-	int pos = itPair.Second - Keys.begin();
-	Children.erase(pos);
+	int pos = itPair.second - Keys.begin();
+	Children.erase(Children.begin() + pos);
 	this->DecrementSize();
+	this->UpdateParentIndex();
 	if (Size().second == Min_Size) {
 		std::cout << "Decrementing to NodeState4\n";
 		auto newState = new NodeState4(*this);

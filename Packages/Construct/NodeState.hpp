@@ -181,6 +181,7 @@ protected:
 class NodeState4: public NodeState {
 public:
 	NodeState4();
+	NodeState4(NodeState& oldState);
 	virtual ~NodeState4();
 	virtual KeyValueSize Size() const;
 	virtual NodeState* Insert(KeyType key, ChildType child);

@@ -161,3 +161,14 @@ void ConstructInternalTextNode::UpdateKey(int updateLocation){
     }
 }
 
+void ConstructInternalTextNode::CopyToArray(KeyType* keyArray) {
+	ConstructInternalTextNode* currentNode = this;
+	int depth = 0;
+	while (currentNode != NULL) {
+		memcpy(keyArray + depth, this->PartialText, this->PartialLength);
+		currentNode = currentNode->NextTextNode_ptr;
+		depth += this->PartialLength;
+	}
+	return;
+}
+
