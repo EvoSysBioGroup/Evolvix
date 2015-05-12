@@ -55,6 +55,8 @@ class Interpreter : public ASTVisitor {
     public:
         Interpreter(Memory&, SymbolTable&);
 
+        void interpret(const AST&);
+
         void accept(const ASTNode&) const override;
 
         void accept(const AssignmentNode&) const override;

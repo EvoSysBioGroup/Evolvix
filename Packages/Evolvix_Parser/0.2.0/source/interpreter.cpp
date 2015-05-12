@@ -46,6 +46,10 @@ using namespace Evolvix;
 Interpreter::Interpreter(Memory& mem, SymbolTable& symTable) :
     mem(mem), symTable(symTable) {}
 
+void Interpreter::interpret(const AST& ast) {
+    accept(ast.getHead());
+}
+
 void Interpreter::accept(const ASTNode& node) const {
     for (const auto& child : node) child->visit(this);
 }
