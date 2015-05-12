@@ -43,14 +43,22 @@
 
 using namespace Evolvix;
 
-Interpreter::Interpreter(Memory& mem) : mem(mem) {}
+Interpreter::Interpreter(Memory& mem, SymbolTable& symTable) :
+    mem(mem), symTable(symTable) {}
 
 void Interpreter::accept(const ASTNode& node) const {
     for (const auto& child : node) child->visit(this);
 }
 
 void Interpreter::accept(const AssignmentNode& node) const {
-    std::cout << "AssignmentNode" << std::endl;
-    node.getExpr();
+    const auto& expr = node.getExpr();
+    const auto& id = node.getID();
+    const auto val = expr.evaluate();
+    assert(val);
+
+    auto tableVal = symTable[id.toString()];
+    auto type = tableVal.getType();
+    //check types
+    mem.set(tableVal.getAddr(), *val);
 }
 

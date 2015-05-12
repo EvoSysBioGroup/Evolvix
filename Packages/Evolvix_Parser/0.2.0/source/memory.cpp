@@ -43,5 +43,11 @@
 
 namespace Evolvix {
     Memory::Memory() {}
+
+    void Memory::set(size_t uid, const Value& val) {
+        auto copy = val.copy();
+        assert(copy);
+        values[uid] = std::move(copy);
+    }
 }
 

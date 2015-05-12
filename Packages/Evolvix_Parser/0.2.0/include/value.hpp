@@ -42,6 +42,7 @@
 #ifndef VALUE_HPP
 #define VALUE_HPP
 
+#include <memory>
 #include <string>
 #include "type.hpp"
 
@@ -49,6 +50,8 @@ namespace Evolvix {
 class Value {
     public:
         Value(Type type);
+
+        virtual std::unique_ptr<const Value> copy() const = 0;
 
         virtual std::string toString() const = 0;
 
