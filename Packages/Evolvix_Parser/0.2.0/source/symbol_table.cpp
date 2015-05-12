@@ -41,9 +41,14 @@
 
 #include "symbol_table.hpp"
 
-using namespace Evolvix;
-
+namespace Evolvix {
 SymbolTableValue& SymbolTable::operator[](const std::string& key) {
-    return table[key];
+    auto pair = table.emplace(key, SymbolTableValue(nextAddr));
+    auto& symbolTableVal = pair.first->second;
+    bool inserted = pair.second;
+
+    if (inserted) ++nextAddr;
+    return symbolTableVal;
+}
 }
 

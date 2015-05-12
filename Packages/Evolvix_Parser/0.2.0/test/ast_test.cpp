@@ -76,7 +76,7 @@ TEST(IdentifierNodeTest, empty_token) {
 
 TEST(NumberLiteralNodeTest, getType) {
     NumberLiteralNode node("1");
-    EXPECT_EQ("integer", node.getType());
+    EXPECT_EQ("number", node.getType());
 }
 
 TEST(NumberLiteralNodeTest, toString) {

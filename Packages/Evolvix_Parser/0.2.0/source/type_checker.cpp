@@ -54,7 +54,7 @@ void TypeChecker::accept(const AssignmentNode& node) const {
     const auto type = node.getExpr().getType();
     const auto& id = node.getID();
     symbolTable[id.toString()].setType(type);
-    //store type in symbol table, check for conflict
-    //if has to visit another assignment, visit it
+    //will need to visit assignment node's children in the future
+    //when we support assignments on the RHS of another assignment
 }
 
