@@ -50,6 +50,8 @@ class TypeChecker : ASTVisitor {
     public:
         TypeChecker(SymbolTable&);
 
+        void check(const AST&);
+
         virtual void accept(const ASTNode&) const override;
 
         virtual void accept(const AssignmentNode&) const override;
