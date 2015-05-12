@@ -50,15 +50,17 @@ using namespace Evolvix;
 using ::testing::Return;
 using ::testing::Invoke;
 
-TEST(InterpreterTest, constructor) {
-    Memory mem;
-    SymbolTable symbolTable;
+class InterpreterTest : public ::testing::Test {
+    protected:
+        Memory mem;
+        SymbolTable symbolTable;
+};
+
+TEST_F(InterpreterTest, constructor) {
     Interpreter interpreter(mem, symbolTable);
 }
 
-TEST(InterpreterTest, interpret_text_assignment) {
-    Memory mem;
-    SymbolTable symbolTable;
+TEST_F(InterpreterTest, interpret_text_assignment) {
     Interpreter interpreter(mem, symbolTable);
     ExpressionNode* textNode = new TextLiteralNode("'test_text'");
     IdentifierNode* idNode = new IdentifierNode("id");
@@ -72,9 +74,7 @@ TEST(InterpreterTest, interpret_text_assignment) {
     EXPECT_EQ("test_text", mem.get(0).toString());
 }
 
-TEST(InterpreterTest, interpret_number_assignment) {
-    Memory mem;
-    SymbolTable symbolTable;
+TEST_F(InterpreterTest, interpret_number_assignment) {
     Interpreter interpreter(mem, symbolTable);
     ExpressionNode* numberNode = new NumberLiteralNode("42");
     IdentifierNode* idNode = new IdentifierNode("id");

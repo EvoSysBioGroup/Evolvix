@@ -54,6 +54,17 @@ int main() {
     Evolvix::Memory mem;
     Evolvix::Interpreter interpreter(mem, symbolTable);
 
+    std::cout << "  _______  ___      ___  ______    ___  ___      ___  __     ___  ___"
+    << std::endl << " /\"     \"||\"  \\    /\"  |/    \" \\  |\"  ||\"  \\    /\"  ||\" \\   |\"  \\/\"  |"
+    << std::endl << "(: ______) \\   \\  //  /// ____  \\ ||  | \\   \\  //  / ||  |   \\   \\  /  "
+    << std::endl << " \\/    |    \\\\  \\/. .//  /    ) :)|:  |  \\\\  \\/. ./  |:  |    \\\\  \\/"
+    << std::endl << " // ___)_    \\.    //(: (____/ //  \\  |___\\.    //   |.  |    /\\.  \\"
+    << std::endl << "(:      \"|    \\\\   /  \\        /  ( \\_|:  \\\\\\   /    /\\  |\\  /  \\   \\"
+    << std::endl << " \\_______)     \\__/    \\\"_____/    \\_______)\\__/    (__\\_|_)|___/\\___|"
+    << std::endl << std::endl <<std::endl;
+
+
+
     std::string command;
     std::cout << "> ";
     while (getline(std::cin, command)) {
@@ -63,8 +74,8 @@ int main() {
             typeChecker.accept(ast->getHead());
             interpreter.interpret(*ast);
             //mem dump
-        } catch (std::exception e) {
-            std::cout << "The folowing error occured: " << e.what();
+        } catch (std::runtime_error e) {
+            std::cout << "The folowing error occured: " << std::endl << e.what();
         } catch (...) {
             std::cout << "An unknown error occured";
         }
