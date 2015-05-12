@@ -107,6 +107,10 @@ set_target_properties(evolvix_parser_2 PROPERTIES
 	  INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
 
+add_executable(evolvix "${CMAKE_CURRENT_SOURCE_DIR}/source/main.cpp")
+target_link_libraries(evolvix
+    evolvix_parser_2
+)
 
 file(GLOB test_src "${CMAKE_CURRENT_SOURCE_DIR}/test/*.cpp")
 add_executable(parser_tests ${test_src})
@@ -115,3 +119,4 @@ add_test(parser_tests parser_tests)
 target_link_libraries(parser_tests
     evolvix_parser_2 gmock gmock_main gtest "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
+
