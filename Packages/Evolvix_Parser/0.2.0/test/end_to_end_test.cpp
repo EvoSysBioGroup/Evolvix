@@ -61,8 +61,7 @@ TEST(EndToEndTest, assignments) {
     typeChecker.check(*ast);
     interpreter.interpret(*ast);
 
-    EXPECT_EQ("a", mem.get<Text>(0).toString());
-
-    EXPECT_EQ("5", mem.get<Number>(1).toString());
+    EXPECT_EQ("a", mem.get(0).toString());
+    EXPECT_EQ("5", mem.get(1).toString());
 }
 

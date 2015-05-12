@@ -53,33 +53,13 @@ class MemoryTest : public ::testing::Test {
 
 TEST_F(MemoryTest, set_and_get_number) {
     Number num("1");
-    mem.set(0, num);
-    EXPECT_EQ("1", mem.get<Number>(0).toString());
+    mem.set(5, num);
+    EXPECT_EQ("1", mem.get(5).toString());
 }
 
-TEST_F(MemoryTest, set_number_get_text) {
-    Number num("1");
-    mem.set(0, num);
-    EXPECT_THROW(mem.get<Text>(0), std::runtime_error);
+TEST_F(MemoryTest, set_and_get_text) {
+    Text text("asd");
+    mem.set(5, text);
+    EXPECT_EQ("asd", mem.get(5).toString());
 }
-
-/*
-TEST_F(MemoryTest, set_and_get_string) {
-    mem.set(0, "myString");
-    EXPECT_EQ("myString", mem.get<std::string>(0));
-}
-
-TEST_F(MemoryTest, out_of_bounds_string) {
-    EXPECT_THROW(mem.get<std::string>(0), std::runtime_error);
-}
-
-TEST_F(MemoryTest, DISABLED_set_and_get_int) {
-    mem.set(0, 1);
-//    EXPECT_EQ(1, mem.get<int>(0));
-}
-
-TEST_F(MemoryTest, out_of_bounds_string) {
-    EXPECT_THROW(mem.get<std::string>(0), std::runtime_error);
-}
-*/
 

@@ -56,19 +56,9 @@ class Memory {
 
         void set(size_t uid, const Value&);
 
-        template<typename T>
-        const T& get(size_t uid) const {
-            try {
-                auto ptr = dynamic_cast<const T* const>(values.at(uid).get());
-                if (ptr) {
-                    return *ptr;
-                } else {
-                    std::stringstream stream;
-                    stream << "Invalid memory access at UID: " << uid
-                           << std::endl << "Expected type: " << typeid(T).name()
-                           << "\tActual type: " << values.at(uid)->type;
-                    throw std::runtime_error(stream.str().c_str());
-                }
+        const Value& get(size_t uid) const {
+            try{
+                return *values.at(uid);
             } catch (const std::out_of_range& e) {
                 std::stringstream stream;
                 stream << "Invalid memory access at UID: " << uid << std::endl

@@ -69,7 +69,7 @@ TEST(InterpreterTest, interpret_text_assignment) {
     );
 
     interpreter.accept(assignNode);
-    EXPECT_EQ("test_text", mem.get<Text>(0).toString());
+    EXPECT_EQ("test_text", mem.get(0).toString());
 }
 
 TEST(InterpreterTest, interpret_number_assignment) {
@@ -85,6 +85,6 @@ TEST(InterpreterTest, interpret_number_assignment) {
     );
 
     interpreter.accept(assignNode);
-    EXPECT_EQ("42", mem.get<Number>(0).toString());
+    EXPECT_EQ("42", mem.get(0).toString());
 }
 
