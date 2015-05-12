@@ -42,11 +42,15 @@
 #ifndef MEMORY_HPP
 #define MEMORY_HPP
 
+#include <algorithm>
 #include <assert.h>
 #include <cstddef>
+#include <iomanip>
 #include <memory>
 #include <sstream>
 #include <unordered_map>
+#include <sstream>
+#include <vector>
 #include "value.hpp"
 
 namespace Evolvix {
@@ -66,6 +70,8 @@ class Memory {
                 throw std::runtime_error(stream.str().c_str());
             }
         }
+
+        std::string toString() const;
 
     private:
         std::unordered_map<size_t, std::unique_ptr<const Value>> values;
