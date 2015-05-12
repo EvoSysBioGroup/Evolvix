@@ -53,6 +53,8 @@ class Text : public Value {
 
         Text(const std::string&);
 
+        std::unique_ptr<const Value> copy() const override;
+
         std::string toString() const override;
 
     private:

@@ -55,6 +55,14 @@ TEST(NumberTest, type) {
     EXPECT_EQ("number", num.type);
 }
 
+TEST(NumberTest, copy) {
+    Number num("123");
+    auto copy = num.copy();
+    ASSERT_TRUE(copy.get());
+    EXPECT_EQ("number", copy->type);
+    EXPECT_EQ("123", copy->toString());
+}
+
 TEST(NumberTest, string_constructor_odd_format) {
     Number num("    123   \t");
     EXPECT_EQ("123", num.toString());
@@ -101,6 +109,14 @@ TEST(TextTest, default_constructor) {
 TEST(TextTest, type) {
     Text text;
     EXPECT_EQ("text", text.type);
+}
+
+TEST(TextTest, copy) {
+    Text text("myText");
+    auto copy = text.copy();
+    ASSERT_TRUE(copy.get());
+    EXPECT_EQ("text", copy->type);
+    EXPECT_EQ("myText", copy->toString());
 }
 
 TEST(TextTest, toString) {

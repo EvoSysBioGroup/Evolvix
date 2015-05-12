@@ -54,6 +54,8 @@ class Number : public Value {
 
         Number(const Number&);
 
+        std::unique_ptr<const Value> copy() const override;
+
         Number operator+(const Number&) const;
 
         Number operator-(const Number&) const;

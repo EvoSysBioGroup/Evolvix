@@ -42,6 +42,7 @@
 #ifndef MEMORY_HPP
 #define MEMORY_HPP
 
+#include <assert.h>
 #include <cstddef>
 #include <memory>
 #include <sstream>
@@ -53,12 +54,7 @@ class Memory {
     public:
         Memory();
 
-        template<typename T>
-        void set(size_t uid, const T& val) {
-            //check if uid is in map and if it is, then compare types?
-            //check on why assign works
-            values[uid] = (std::unique_ptr<Value>)std::make_unique<T>(val);
-        }
+        void set(size_t uid, const Value&);
 
         template<typename T>
         const T& get(size_t uid) const {
@@ -82,7 +78,7 @@ class Memory {
         }
 
     private:
-        std::unordered_map<size_t, std::unique_ptr<Value>> values;
+        std::unordered_map<size_t, std::unique_ptr<const Value>> values;
 };
 }
 

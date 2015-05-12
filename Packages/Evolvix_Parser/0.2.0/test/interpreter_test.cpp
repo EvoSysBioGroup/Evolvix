@@ -52,12 +52,14 @@ using ::testing::Invoke;
 
 TEST(InterpreterTest, constructor) {
     Memory mem;
-    Interpreter interpreter(mem);
+    SymbolTable symbolTable;
+    Interpreter interpreter(mem, symbolTable);
 }
 
 TEST(InterpreterTest, interpret_text_assignment) {
     Memory mem;
-    Interpreter interpreter(mem);
+    SymbolTable symbolTable;
+    Interpreter interpreter(mem, symbolTable);
     ExpressionNode* textNode = new TextLiteralNode("'test_text'");
     IdentifierNode* idNode = new IdentifierNode("id");
     MockAssignmentNode assignNode(idNode, textNode);
@@ -67,5 +69,22 @@ TEST(InterpreterTest, interpret_text_assignment) {
     );
 
     interpreter.accept(assignNode);
+    EXPECT_EQ("test_text", mem.get<Text>(0).toString());
+}
+
+TEST(InterpreterTest, interpret_number_assignment) {
+    Memory mem;
+    SymbolTable symbolTable;
+    Interpreter interpreter(mem, symbolTable);
+    ExpressionNode* numberNode = new NumberLiteralNode("42");
+    IdentifierNode* idNode = new IdentifierNode("id");
+    MockAssignmentNode assignNode(idNode, numberNode);
+
+    EXPECT_CALL(assignNode, getExpr()).WillOnce(
+        Invoke(&assignNode, &MockAssignmentNode::AssignmentNodeGetExpr)
+    );
+
+    interpreter.accept(assignNode);
+    EXPECT_EQ("42", mem.get<Number>(0).toString());
 }
 

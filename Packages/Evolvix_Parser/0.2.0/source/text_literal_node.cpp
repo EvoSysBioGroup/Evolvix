@@ -56,7 +56,7 @@ const Type TextLiteralNode::getType() const {
 }
 
 std::unique_ptr<const Value> TextLiteralNode::evaluate() const {
-
+    return std::make_unique<Text>(token.substr(1, token.length() - 2));
 }
 
 void TextLiteralNode::visit(const ASTVisitor* visitor) {

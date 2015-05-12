@@ -46,6 +46,10 @@ Text::Text() : Value(Type("text")), val("") {}
 
 Text::Text(const std::string& val) : Value(Type("text")), val(val) {}
 
+std::unique_ptr<const Value> Text::copy() const {
+    return std::make_unique<Text>(*this);
+}
+
 std::string Text::toString() const {
     return val;
 }

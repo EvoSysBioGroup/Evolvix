@@ -79,6 +79,13 @@ TEST(NumberLiteralNodeTest, getType) {
     EXPECT_EQ("number", node.getType());
 }
 
+TEST(NumberLiteralNodeTest, evaluate) {
+    NumberLiteralNode node("1");
+    auto val = node.evaluate();
+    ASSERT_TRUE(val.get());
+    EXPECT_EQ("1", val->toString());
+}
+
 TEST(NumberLiteralNodeTest, toString) {
     NumberLiteralNode node("1");
     EXPECT_EQ("1", node.toString());
@@ -89,13 +96,27 @@ TEST(NumberLiteralNodeTest, empty_token) {
 }
 
 TEST(TextLiteralNodeTest, toString) {
-    TextLiteralNode node("asd");
-    EXPECT_EQ("asd", node.toString());
+    TextLiteralNode node("'asd'");
+    EXPECT_EQ("'asd'", node.toString());
 }
 
 TEST(TextLiteralNodeTest, getType) {
-    TextLiteralNode node("asd");
+    TextLiteralNode node("'asd'");
     EXPECT_EQ("text", node.getType());
+}
+
+TEST(TextLiteralNodeTest, evaluate) {
+    TextLiteralNode node("'test'");
+    auto val = node.evaluate();
+    ASSERT_TRUE(val.get());
+    EXPECT_EQ("test", val->toString());
+}
+
+TEST(TextLiteralNodeTest, evaluateEmptyString) {
+    TextLiteralNode node("''");
+    auto val = node.evaluate();
+    ASSERT_TRUE(val.get());
+    EXPECT_EQ("", val->toString());
 }
 
 TEST(TextLiteralNodeTest, empty_token) {

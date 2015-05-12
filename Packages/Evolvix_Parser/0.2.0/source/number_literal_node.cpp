@@ -55,7 +55,7 @@ const Type NumberLiteralNode::getType() const {
 }
 
 std::unique_ptr<const Value> NumberLiteralNode::evaluate() const {
-
+    return std::make_unique<const Number>(token);
 }
 
 void NumberLiteralNode::visit(const ASTVisitor* visitor) {
