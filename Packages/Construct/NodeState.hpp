@@ -40,7 +40,7 @@ public:
 	virtual KeyValueSize Size() const = 0;
 	virtual NodeState* Insert(KeyType key, ChildType child);
 	virtual ChildType* Search(KeyType key) = 0;
-	virtual NodeState* Delete(KeyType key);
+	virtual NodeState* Delete(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
 	virtual void DecrementSize() = 0;
 	ChildType GetFirstChild();

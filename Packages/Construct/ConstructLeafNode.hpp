@@ -10,9 +10,11 @@
 
 #include "Node.hpp"
 #include "ConstructInternalNode.hpp"
+#include "ConstructInternalTextNode.hpp"
 #include <string.h>
 
 class ConstructInternalNode;
+class ConstructInternalTextNode;
 
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;

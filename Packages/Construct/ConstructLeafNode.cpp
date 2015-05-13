@@ -142,7 +142,7 @@ void ConstructLeafNode::AppendKeyToFront(KeyType* key, size_t size) {
 
 void ConstructLeafNode::AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size) {
 	KeyType_ptr newConstructKey(new KeyType[this->KeyLength + size]);
-	prefix_ptr->CopyToLeaf(newConstructKey.get());
+	prefix_ptr->CopyToArray(newConstructKey.get());
 	memcpy(&newConstructKey.get()[size], this->ConstructKey.get(), this->KeyLength);
 	this->ConstructKey = std::move(newConstructKey);
 	this->KeyLength += size;

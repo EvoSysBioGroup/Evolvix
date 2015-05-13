@@ -52,7 +52,7 @@ void ConstructInternalTextNode::AppendTextNode(ConstructInternalTextNode* prefix
 	ConstructInternalTextNode* currentNode = prefix_ptr;
 	while (currentNode != NULL) {
 		this->AppendTextNode(currentNode->PartialText, currentNode->PartialLength);
-		currentNode = currentNode->NextTextNode_ptr;
+		currentNode = currentNode->NextTextNode_ptr.get();
 	}
 	return;
 }
@@ -166,7 +166,7 @@ void ConstructInternalTextNode::CopyToArray(KeyType* keyArray) {
 	int depth = 0;
 	while (currentNode != NULL) {
 		memcpy(keyArray + depth, this->PartialText, this->PartialLength);
-		currentNode = currentNode->NextTextNode_ptr;
+		currentNode = currentNode->NextTextNode_ptr.get();
 		depth += this->PartialLength;
 	}
 	return;

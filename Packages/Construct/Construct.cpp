@@ -184,6 +184,48 @@ uintptr_t Construct::Search(KeyType key[], KeyLenType keyLen) {
     }
     return (uintptr_t)nullptr;
 }
+Node* Construct::_delete(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth) {
+	// if the node is null, search terminated. This is the case for empty tree or no key matching
+	if (!(*node_ptr))
+		return NULL;
+	// if its a leaf node
+	if ((*node_ptr)->IsLeaf()) {
+		if((*node_ptr)->Matches(&key[depth], keyLength-depth)) {
+			// the leaf is matched
+			*node_ptr = nullptr;
+			return l;
+		}
+		return nullptr;
+	}
+
+	// Bail if the prefix does not match
+	if ((*node_ptr)->GetPrefixLength()) {
+		int prefixLen = (*node_ptr)->FindCommonPrefix(&key[depth], keyLength-depth);
+		if (prefixLen != (*node_ptr)->GetPrefixLength()) {
+			return nullptr;
+		}
+		depth += (*node_ptr)->GetPrefixLength();
+	}
+
+	// Find Child Node
+	Node** child = (*node_ptr)->GetChild(key[depth]);
+	if (!child)
+		return nullptr;
+	if ((*child)->IsLeaf()) {
+		depth += 1;
+		if ((*child)->Matches(&key[depth], keyLength-depth)) {
+			*node_ptr = (*child)->Delete(key[depth-1]);
+			return (*child);
+		}
+		return nullptr;
+	} else {
+		return this->_delete(child, key, keyLength, depth+1);
+	}
+}
+
+void Construct::Delete(KeyType key[], KeyLenType keyLen) {
+	this->_delete(&RootNode, key, keyLen, 0);
+}
 
 /**
  * This API gets the first element in the Construct.
