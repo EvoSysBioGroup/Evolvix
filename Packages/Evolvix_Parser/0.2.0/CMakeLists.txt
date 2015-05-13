@@ -73,7 +73,9 @@ endforeach()
 
 ## Now build the actual library
 
-file(GLOB_RECURSE Parser_Source_Files "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
+file(GLOB_RECURSE parser_source_files "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
+list(REMOVE_ITEM parser_source_files "${CMAKE_CURRENT_SOURCE_DIR}/source/main.cpp")
+
 
 source_group(Grammar_Files           FILES
     ${parser_grammar_files}
@@ -86,7 +88,7 @@ source_group(Generated_Parser_Files  FILES
 
 #Construct the library
 add_library(evolvix_parser_2 STATIC
-    ${Parser_Source_Files}
+    ${parser_source_files}
     ${generated_parser_sources}
 )
 
