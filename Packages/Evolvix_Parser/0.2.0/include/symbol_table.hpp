@@ -49,11 +49,22 @@
 namespace Evolvix {
 class SymbolTable {
     public:
+        typedef std::map<std::string, SymbolTableValue>::const_iterator Iterator;
+
         virtual SymbolTableValue& operator[](const std::string& key);
+
+        Iterator begin() const {
+            return table.begin();
+        }
+
+        Iterator end() const {
+            return table.end();
+        }
 
     private:
         size_t nextAddr = 0;
 
+        //use unordered map
         std::map<std::string, SymbolTableValue> table;
 };
 }

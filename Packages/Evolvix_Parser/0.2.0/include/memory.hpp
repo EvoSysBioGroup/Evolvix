@@ -71,8 +71,6 @@ class Memory {
             }
         }
 
-        std::string toString() const;
-
     private:
         std::unordered_map<size_t, std::unique_ptr<const Value>> values;
 };

@@ -49,26 +49,5 @@ namespace Evolvix {
         assert(copy);
         values[uid] = std::move(copy);
     }
-
-    std::string Memory::toString() const {
-        std::vector<std::pair<size_t, std::string>> sortedValues;
-        for (const auto& pair : values) {
-            sortedValues.push_back(std::make_pair(pair.first,
-                                                  pair.second->toString())
-                                  );
-        }
-        std::sort(sortedValues.begin(), sortedValues.end());
-        std::stringstream stream;
-        size_t width = 3;
-        stream << std::left;
-        stream << std::setw(width) << "UID" << " | "
-               << std::setw(width) << "VAL" << std::endl;
-        for (const auto& pair : sortedValues) {
-            stream << std::setw(width) << pair.first
-                   << " | "
-                   << std::setw(width) << pair.second << std::endl;
-        }
-        return stream.str();
-    }
 }
 

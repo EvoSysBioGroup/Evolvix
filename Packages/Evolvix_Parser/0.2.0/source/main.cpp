@@ -47,6 +47,8 @@
 #include "parser.hpp"
 #include "type_checker.hpp"
 
+void dumpMemory(const Evolvix::SymbolTable&, const Evolvix::Memory* const);
+
 int main() {
     Evolvix::Parser parser;
     Evolvix::SymbolTable symbolTable;
@@ -63,8 +65,6 @@ int main() {
     << std::endl << " \\_______)     \\__/    \\\"_____/    \\_______)\\__/    (__\\_|_)|___/\\___|"
     << std::endl << std::endl <<std::endl;
 
-
-
     std::string command;
     std::cout << "> ";
     while (getline(std::cin, command)) {
@@ -72,7 +72,7 @@ int main() {
             std::unique_ptr<Evolvix::AST> ast = parser.parse(command);
             typeChecker.accept(ast->getHead());
             interpreter.interpret(*ast);
-            std::cout << mem.toString() << std::endl;
+            dumpMemory(symbolTable, &mem);
         } catch (std::runtime_error e) {
             std::cout << "The following error occured: " << std::endl << e.what();
         } catch (...) {
@@ -80,5 +80,26 @@ int main() {
         }
         std::cout << std::endl << "> ";
     }
+}
+
+void dumpMemory(const Evolvix::SymbolTable& symTable,
+                const Evolvix::Memory* const mem) {
+    std::stringstream stream;
+    size_t width = 10;
+    stream << std::left;
+    stream << std::setw(width) << "NAME" << " | "
+           << std::setw(width) << "UID" << " | "
+           << std::setw(width) << "VAL" << std::endl;
+    for (const auto& pair : symTable) {
+        std::string name = pair.first;
+        const auto& symTableVal = pair.second;
+        const auto& memVal = mem->get(symTableVal.getAddr());
+        stream << std::setw(width) << name
+               << " | "
+               << std::setw(width) << symTableVal.getAddr()
+               << " | "
+               << std::setw(width) << memVal.toString() << std::endl;
+    }
+    std::cout << stream.str();
 }
 
