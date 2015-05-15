@@ -69,7 +69,6 @@ add_executable(Worker_Tests
 
 add_dependencies(Worker_Tests
 	Worker_Lib
-	Worker_Mock
 	gmock
 	gtest
 )
@@ -86,163 +85,15 @@ add_test(Worker_Tests Worker_Tests
 
 #copy the example Quests to the test directory
 add_custom_command(
+        DEPENDS Worker_MultiWorker
         TARGET Worker_Tests
         POST_BUILD
 
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
+            
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "$<TARGET_FILE:Worker_MultiWorker>"
+            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}"            
 )
-
-
-#######################
-##
-#  Worker_Mock
-##
-add_executable(Worker_Mock
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
-)
-
-target_link_libraries(Worker_Mock
-    Worker_Lib
-    MUPARSER_LIB
-)
-
-set_target_properties(Worker_Mock PROPERTIES LINKER_LANGUAGE "CXX")
-
-
-#######################
-##
-#  SSA_SDM
-##
-
-project(Worker_SSA_SDM_Tests) 
-
-add_executable(Worker_SSA_SDM_Tests
-	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_SDM_Tests.cpp"
-)
-
-add_dependencies(Worker_SSA_SDM_Tests
-	Worker_Lib
-	Worker_Tests
-	SSA_SDM_Lib
-	gmock
-	gtest
-)
-
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-
-target_link_libraries(Worker_SSA_SDM_Tests
-	${Common_Worker_Test_Libs}
-	SSA_SDM_Lib
-)
-
-add_test(Worker_SSA_SDM_Tests Worker_SSA_SDM_Tests
-    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
-)
-
-
-#######################
-##
-#  SSA_NRM
-##
-#
-#project(Worker_SSA_NRM_Tests) 
-#
-#add_executable(Worker_SSA_NRM_Tests
-#	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_SSA_NRM_Tests.cpp"
-#)
-#
-#include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-#
-#add_dependencies(Worker_SSA_NRM_Tests
-#	Worker_Lib
-#	Worker_Tests
-#	SSA_NRM_Lib
-#	gmock
-#	gtest
-#	boost
-#)
-
-#target_link_libraries(Worker_SSA_NRM_Tests
-#	${Common_Worker_Test_Libs}
-#	SSA_NRM_Lib
-#)
-
-#add_test(Worker_SSA_SDM_Tests Worker_SSA_NRM_Tests
-#    WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
-#)
-
-
-#######################
-##
-#  CFD
-##
-
-#project(Worker_CFD_Tests) 
-
-#add_executable(Worker_CFD_Tests
-#	"${CMAKE_CURRENT_SOURCE_DIR}/Worker_CFD_Tests.cpp"
-#)
-
-#include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-
-#add_dependencies(Worker_CFD_Tests
-#	Worker_Lib
-#	Worker_CFD
-#	gmock
-#	gtest
-#)
-
-#target_link_libraries(Worker_CFD_Tests
-#	${Common_Worker_Test_Libs}
-#	CFD_Lib
-#)
-
-## TODO This doesn't build on windows and is terribly annoying.  If you want this test to run, make sure it builds in Windows before re-enabling.
-
-#add_test(Worker_CFD_Tests Worker_CFD_Tests
-#     WORKING_DIRECTORY "${EVOLVIX_BUILD_WORKERS_DIR}/Test"
-#)
-
-#copy Worker_CFD to the test directory
-#add_custom_command(
-#        TARGET Worker_CFD_Tests
-#        POST_BUILD
-#
-#        COMMAND ${CMAKE_COMMAND} -E copy
-#            "${EVOLVIX_BUILD_WORKERS_DIR}/${CMAKE_CFG_INTDIR}/Worker_CFD"
-#            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Worker_CFD"
-#)
-
-#copy the example Quests to the test directory
-#add_custom_command(
-#        TARGET Worker_CFD_Tests
-#        POST_BUILD
-#
-#        COMMAND ${CMAKE_COMMAND} -E copy_directory
-#            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-#            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
-#)
-
-#move Info_For_CFD.txt next to the Worker_CFD executable
-#add_custom_command(
-#        TARGET Worker_CFD_Tests
-#        POST_BUILD
-#
-#        COMMAND ${CMAKE_COMMAND} -E copy
-#            "${CMAKE_CURRENT_SOURCE_DIR}/Info_For_CFD.txt"
-#            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Info_For_CFD.txt"
-#)
-
-#move Data.txt next to the Worker_CFD executable
-#add_custom_command(
-#        TARGET Worker_CFD_Tests
-#        POST_BUILD
-#
-#        COMMAND ${CMAKE_COMMAND} -E copy
-#            "${CMAKE_CURRENT_SOURCE_DIR}/Data.txt"
-#            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Data.txt"
-#)
-

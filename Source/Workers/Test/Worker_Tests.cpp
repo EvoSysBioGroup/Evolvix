@@ -123,32 +123,33 @@ protected:
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
-    auto Info_Long_Opt  = Get_Ret_Code_And_Output("Worker_Mock --Help");
-    auto Info_Short_Opt = Get_Ret_Code_And_Output("Worker_Mock -h");
+    auto Info_Long_Opt  = Get_Ret_Code_And_Output("Worker_MultiWorker --Help");
+    auto Info_Short_Opt = Get_Ret_Code_And_Output("Worker_MultiWorker -h");
 
     EXPECT_EQ(0, Info_Long_Opt.first);
     EXPECT_EQ(0, Info_Short_Opt.first);
 
     //checks that the help menu displays and that Worker_Mock's
     //Define_Extra_Opts function is called.
-    std::string Regex_str("Test run");
+    std::string Regex_str("Usage:");
     boost::regex Regex(Regex_str);
     EXPECT_TRUE(Regex_Found(Info_Long_Opt.second, Regex));
     EXPECT_TRUE(Regex_Found(Info_Short_Opt.second, Regex));
 }
 
 TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
-    auto Info = Get_Ret_Code_And_Output("Worker_Mock 2>&1");
+    auto Info = Get_Ret_Code_And_Output("Worker_MultiWorker 2>&1");
     EXPECT_EQ(1, Info.first); //ret code is 1 because default quest not found
-	std::string Regex_str("Could not find Quest file at *");
+	std::string Regex_str("Could not find Quest file at");
 	boost::regex Regex(Regex_str);
 	EXPECT_TRUE(Regex_Found(Info.second, Regex));
 }
 
+/*
 TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
     BFS::copy("Quest_Files/Default_Quest.Evolvix.epb",
-              "Default_Quest.Evolvix.epb");
-    auto Info = Get_Ret_Code_And_Output("Worker_Mock");
+              "./Default_Quest.Evolvix.epb");
+    auto Info = Get_Ret_Code_And_Output("Worker_MultiWorker");
     BFS::remove("./Default_Quest.Evolvix.epb");
 
     //check that the worker ran successfully
@@ -259,3 +260,4 @@ TEST_F(Prog_Opts_Tests, Change_Model_Multi_Token) {
                               "--Change_Model mRNA=5,TF=2");
     EXPECT_EQ(1, Info.first);
 }
+*/

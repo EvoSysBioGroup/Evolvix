@@ -57,10 +57,19 @@ EPB::Quest* Evolvix::Parser::parseEvolvixFile(const std::string quest_file_path)
     std::cout << "             ========== Parse End   =========="  << std::endl;  //"<<=== Parse End"
     eParser.loadtoQuest(quest);
     
-//    std::cout << "      ========== ProtoBuff Stream Start =========="  << std::endl;
-//    std::cout << quest->DebugString();
-//    std::cout << "      ========== ProtoBuff Stream End ============"  << std::endl;
-    
+    int totalErrors = 0;
+    if (eParser.getNumberOfSyntaxErrors()){
+        totalErrors = (int)eParser.getNumberOfSyntaxErrors();
+        ELOG(CRITICAL) << "The parser threw " << eParser.getNumberOfSyntaxErrors() << " errors while parsing.\n\n";
+    }
+    if (eLexer.getNumberOfSyntaxErrors()){
+        totalErrors += (int)eLexer.getNumberOfSyntaxErrors();
+        ELOG(CRITICAL) << "The lexer threw " << eLexer.getNumberOfSyntaxErrors() << " errors while lexing.\n\n";
+    }
+    if (totalErrors){
+        throw ::Evolvix::Parser_Exception("There were errors thrown while processing the Quest file.");
+    }
+
     return quest;
 }
 

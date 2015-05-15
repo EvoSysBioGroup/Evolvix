@@ -63,7 +63,7 @@ int E::Worker::execute(int argc, char* argv[]) {
 
             std::cout << Detailed_Version_String.str() << std::endl << std::endl;
             
-            std::cout << "Usage:  Worker_Name [Quest_File] [options]"
+            std::cout << "Usage:  Worker_MultiWorker [Quest_File] [options]"
                       << std::endl << std::endl
                       << Opts_Desc << std::endl;
             return 0;

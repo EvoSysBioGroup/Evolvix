@@ -131,16 +131,20 @@ EPB::Quest* Evolvix::Coordinator::ParseQuest(BFS::path questFilePath) {
     Evolvix::Parser myParser;
     
     // Parses the input file
-    auto internalRepresentation = myParser.parseEvolvixFile(questFilePath.string().c_str());
-    
-    if (internalRepresentation == nullptr){
-        std::stringstream exception_msg;
-        exception_msg << "Unhandled error in parser.  NULL was returned from processing: " << questFilePath.string();
-        ELOG(CRITICAL) << exception_msg.str();
-        throw Evolvix::Coordinator_Exception(exception_msg.str());
+    try {
+        auto internalRepresentation = myParser.parseEvolvixFile(questFilePath.string().c_str());
+        if (internalRepresentation == nullptr){
+            std::stringstream exception_msg;
+            exception_msg << "Unhandled error in parser.  NULL was returned from processing: " << questFilePath.string();
+            ELOG(CRITICAL) << exception_msg.str();
+            throw Evolvix::Coordinator_Exception(exception_msg.str());
+        }
+        
+        return internalRepresentation;
+    } catch (::Evolvix::Parser_Exception parser_excp) {
+        ELOG(CRITICAL) << parser_excp.what();
+        exit(1);
     }
-    
-    return internalRepresentation;
 }
 
 
