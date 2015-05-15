@@ -131,7 +131,7 @@ TEST_F(Prog_Opts_Tests, Help) {
 
     //checks that the help menu displays and that Worker_Mock's
     //Define_Extra_Opts function is called.
-    std::string Regex_str("Mock_Extra_Opt");
+    std::string Regex_str("Test run");
     boost::regex Regex(Regex_str);
     EXPECT_TRUE(Regex_Found(Info_Long_Opt.second, Regex));
     EXPECT_TRUE(Regex_Found(Info_Short_Opt.second, Regex));

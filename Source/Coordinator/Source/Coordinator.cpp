@@ -185,7 +185,7 @@ std::string Evolvix::Coordinator::getRunCmd(BFS::path epbFilePath){
     runCmd << epbFilePath.string() << "\" \"" << epbFilePath.stem() << "\" ";
     
 #ifdef _WIN32
-    run_cmd << "\"";
+    runCmd << "\"";
 #endif
     
     return runCmd.str();
