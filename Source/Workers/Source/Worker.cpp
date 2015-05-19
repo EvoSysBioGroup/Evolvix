@@ -129,11 +129,11 @@ std::string E::Worker::getQuestPath() {
     }
     else {
         quest_path = BFS::current_path();
-        if (BFS::exists(quest_path / "Debug" / "Default_Quest.Evolvix.txt.epb")) {
-            quest_path = quest_path / "Debug" / "Default_Quest.Evolvix.txt.epb";
+        if (BFS::exists(quest_path / "Debug" / "Default_Quest.Evolvix.epb")) {
+            quest_path = quest_path / "Debug" / "Default_Quest.Evolvix.epb";
         }
         else {
-            quest_path = BFS::current_path() / "Default_Quest.Evolvix.txt.epb";
+            quest_path = BFS::current_path() / "Default_Quest.Evolvix.epb";
         }
     }
 

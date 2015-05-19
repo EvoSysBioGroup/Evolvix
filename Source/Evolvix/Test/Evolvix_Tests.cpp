@@ -75,7 +75,7 @@ int main(int argc, char **argv) {
 class Prog_Opts_Tests : public ::testing::Test {
 protected:
     virtual void SetUp() {
-        Run_Regex = boost::regex(" is complete.");
+        Run_Regex = boost::regex("script completed.");
 
         BFS::current_path(Build_Dir);
     }

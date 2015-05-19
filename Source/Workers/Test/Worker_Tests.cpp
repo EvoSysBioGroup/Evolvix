@@ -76,7 +76,7 @@ int main(int argc, char **argv) {
 class Prog_Opts_Tests : public ::testing::Test {
 protected:
     virtual void SetUp() {
-        Run_Regex = boost::regex("Test run.");
+        Run_Regex = boost::regex("Writing Output Files");
 
         BFS::current_path(Build_Dir);
     }
@@ -118,6 +118,29 @@ protected:
         if(boost::regex_search(Output_rpar, Regex_rpar)) return true;
         return false;
     }
+    
+
+    void remove_ts_output(const std::string& output_path) {
+        
+        const boost::regex ts_file_filter("TS_*.txt");
+        
+        BFS::directory_iterator dir_end;
+        for(BFS::directory_iterator current_file(output_path);
+            current_file != dir_end; ++current_file)
+        {
+            // Ignore anything that is not a regular file
+            if(!BFS::is_regular_file(current_file->status()))
+                continue;
+            
+            // Ignore files that don't match the file filter
+            boost::smatch matches;
+            if(!boost::regex_match( current_file->path().filename().string(), matches, ts_file_filter))
+                continue;
+            
+            // The file name matches, so remove it
+            BFS::remove(current_file->path().filename().string());
+        }
+    }
 
     boost::regex Run_Regex;
 };
@@ -145,12 +168,12 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
 	EXPECT_TRUE(Regex_Found(Info.second, Regex));
 }
 
-/*
 TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
     BFS::copy("Quest_Files/Default_Quest.Evolvix.epb",
               "./Default_Quest.Evolvix.epb");
     auto Info = Get_Ret_Code_And_Output("Worker_MultiWorker");
     BFS::remove("./Default_Quest.Evolvix.epb");
+    remove_ts_output(BFS::current_path().string());
 
     //check that the worker ran successfully
     EXPECT_EQ(0, Info.first); //ret code should be 0
@@ -158,16 +181,17 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
 }
 
 TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
-    auto Info = Get_Ret_Code_And_Output("Worker_Mock Bad_Path.epb");
+    auto Info = Get_Ret_Code_And_Output("Worker_MultiWorker Bad_Path.epb");
     EXPECT_EQ(1, Info.first);
 }
 
+/*
 TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
-    std::string Cmd1 = "Worker_Mock Quest_Files/Transcription_Translation.epb";
+    std::string Cmd1 = "Worker_MultiWorker Quest_Files/Transcription_Translation.epb";
     auto Info_Positional
         = Get_Ret_Code_And_Output(Cmd1.c_str());
 
-    std::string Cmd2 = "Worker_Mock -qQuest_Files/Transcription_Translation.epb";
+    std::string Cmd2 = "Worker_MultiWorker -qQuest_Files/Transcription_Translation.epb";
     auto Info_Explicit
         = Get_Ret_Code_And_Output(Cmd2.c_str());
 

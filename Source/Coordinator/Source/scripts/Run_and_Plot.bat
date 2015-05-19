@@ -208,7 +208,7 @@ START "Opening PDF" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\PDFs\TS_Ov
 COPY  "%FIXED_LOG_PATH%" "%MOST_RECENT_PATH%\" >> "%FIXED_LOG_PATH%"
 MOVE  "%FIXED_LOG_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\" >> "%FIXED_LOG_PATH%"
 
-ECHO. && ECHO Running and plotting of %QUEST_EPB_FILE_NAME% is complete. && ECHO. && ECHO.
+ECHO. && ECHO Running and plotting of %QUEST_EPB_FILE_NAME% script completed. && ECHO. && ECHO.
 
 EXIT /b
 
