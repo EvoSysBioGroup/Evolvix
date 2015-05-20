@@ -42,13 +42,9 @@
 #include <number.hpp>
 
 namespace Evolvix {
-Number::Number(int64_t val) : Value(Type("number")), val(val) {}
+Number::Number(int64_t val) : Value_CRTP(Type("number")), val(val) {}
 
 Number::Number(const Number& num) : Number(num.val) {}
-
-std::unique_ptr<const Value> Number::copy() const {
-    return std::make_unique<const Number>(*this);
-}
 
 Number::Number(const std::string& str) try : Number(std::stoi(str)) {
 } catch (std::exception& e) {

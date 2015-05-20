@@ -42,6 +42,6 @@
 #include "value.hpp"
 
 namespace Evolvix {
-    Value::Value(Type type) : type(type) {}
+    Value::Value(const Type& type) : type(type) {}
 }
 

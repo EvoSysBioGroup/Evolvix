@@ -42,13 +42,9 @@
 #include <text.hpp>
 
 namespace Evolvix {
-Text::Text() : Value(Type("text")), val("") {}
+Text::Text() : Value_CRTP("text"), val("") {}
 
-Text::Text(const std::string& val) : Value(Type("text")), val(val) {}
-
-std::unique_ptr<const Value> Text::copy() const {
-    return std::make_unique<Text>(*this);
-}
+Text::Text(const std::string& val) : Value_CRTP(Type("text")), val(val) {}
 
 std::string Text::toString() const {
     return val;

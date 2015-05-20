@@ -45,16 +45,14 @@
 #include <cstdint>
 #include <stdexcept>
 #include <string>
-#include "value.hpp"
+#include "value_crtp.hpp"
 
 namespace Evolvix {
-class Number : public Value {
+class Number : public Value_CRTP<Number> {
     public:
         Number(const std::string&);
 
         Number(const Number&);
-
-        std::unique_ptr<const Value> copy() const override;
 
         Number operator+(const Number&) const;
 

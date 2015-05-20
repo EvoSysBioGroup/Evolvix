@@ -44,16 +44,14 @@
 
 #include <cstdint>
 #include <string>
-#include "value.hpp"
+#include "value_crtp.hpp"
 
 namespace Evolvix {
-class Text : public Value {
+class Text : public Value_CRTP<Text> {
     public:
         Text();
 
         Text(const std::string&);
-
-        std::unique_ptr<const Value> copy() const override;
 
         std::string toString() const override;
 

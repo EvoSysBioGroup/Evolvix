@@ -49,7 +49,7 @@
 namespace Evolvix {
 class Value {
     public:
-        Value(Type type);
+        Value(const Type& type);
 
         virtual std::unique_ptr<const Value> copy() const = 0;
 
