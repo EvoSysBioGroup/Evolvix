@@ -72,7 +72,6 @@ int E::Worker::execute(int argc, char* argv[]) {
         /// \todo add ELOG way to communicate with user
         std::cout << "Evolvix Worker Version " << EVOLVIX_VERSION_DISPLAY << " is starting." << std::endl;
         loadQuest();
-        Apply_Model_Changes();
         run();
         
     } catch(const std::exception& Ex_rpar) {
@@ -104,11 +103,12 @@ void E::Worker::Set_Opts(int argc, char* argv[]) {
 
 void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     namespace PO = ::boost::program_options;
+    
     Opts_Desc.add_options()
     ("Help,h", "Produce help message.")
     ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
     ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
-        "Change a field in the model. This overwrites data in the Quest file.");
+     "Change a field in the model. This overwrites data in the Quest file.");
     
     Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
 }
@@ -118,7 +118,11 @@ bool E::Worker::Help_Opt_Used() const {
 }
 
 void E::Worker::loadQuest(){
-    auto protobuf_msgs = parseProtoBuffFile(getQuestPath());
+    
+    auto protobuf_msgs = openQuestProtobufFile(getQuestPath());
+    
+    Apply_Model_Changes();
+    
     internal_representation.loadInstructions(protobuf_msgs->expressionlistmemory(0));
 }
 
@@ -154,6 +158,30 @@ void E::Worker::Apply_Model_Changes() {
         = variables_map["Change_Model"].as<std::vector<Model_Change>>();
     
     Warn_If_Duplicates(Changes);
+
+    for(auto Change : std::move(Changes)) {
+        std::string Part_Name = Change.Get_Field();
+        double Amount;
+        
+        std::cout << "Change model: " << Change.Get_Field() << "  Value: " << Change.Get_Value() << std::endl;
+        bool Success = true;
+        try {
+            Amount = boost::lexical_cast<double>(Change.Get_Value());
+            ELOG(CRITICAL) << "The change model flag is not currently implemented in this version of Evolvix.";
+            Success = false;
+            // if(! Int_Rep.Set_EIR__Part__Amount_Initial(std::move(Part_Name), Amount)) Success = false;
+        } catch(const boost::bad_lexical_cast& Ex_rpar) {
+            Success = false;
+        }
+        
+        if(!Success) {
+            std::stringstream ss;
+            ss << "Could not change model. Invalid option. "
+            << "Field: " << Change.Get_Field() << "\t"
+            << "Value: " << Change.Get_Value();
+            throw Worker_Exception(ss.str());
+        }
+    }
 }
 
 void E::Worker::Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar) const {

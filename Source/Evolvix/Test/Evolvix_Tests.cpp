@@ -149,8 +149,6 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
     auto Run_Info = Get_Ret_Code_And_Output("Evolvix");
 	BFS::remove("Default_Quest.Evolvix.txt");
 
-	std::cerr << "cout: " << Run_Info.second << std::endl;
-
     //check that the worker ran successfully
     EXPECT_EQ(0, Run_Info.first); //ret code should be 0
     EXPECT_TRUE(Regex_Found(Run_Info.second, Run_Regex));
@@ -219,8 +217,6 @@ TEST_F(Prog_Opts_Tests, Parse_Errors_Cause_Nonzero_Return_Code) {
     
     auto Run_Info = Get_Ret_Code_And_Output("Evolvix");
     BFS::remove("Default_Quest.Evolvix.txt");
-    
-    std::cerr << "cout: " << Run_Info.second << std::endl;
     
     //check that the worker ran successfully
     EXPECT_NE(0, Run_Info.first); //ret code should not be 0

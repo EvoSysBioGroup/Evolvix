@@ -139,13 +139,13 @@ private:
     virtual void run();
     
 
-    Internal_Rep::Protobuf::Quest* parseProtoBuffFile(std::string quest_path){
-        auto internal_representation = new Internal_Rep::Protobuf::Quest;
+    Internal_Rep::Protobuf::Quest* openQuestProtobufFile(std::string quest_path){
+        auto quest_proto = new Internal_Rep::Protobuf::Quest;
         std::ifstream quest_stream(quest_path.c_str(), std::ios::in | std::ios::binary);
-        if(!internal_representation->ParseFromIstream(&quest_stream)) {
+        if(!quest_proto->ParseFromIstream(&quest_stream)) {
             throw Worker_Exception("Failed to parse Quest file in the Worker.");
         }
-        return internal_representation;
+        return quest_proto;
     }
 };
 }
