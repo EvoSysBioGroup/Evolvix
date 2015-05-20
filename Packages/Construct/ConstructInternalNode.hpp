@@ -46,7 +46,7 @@ public:
 	Node* GetPrevLeafNode(KeyValueSize parentIndex);
 	virtual Node* getFirstChild();
 	virtual Node* getLastChild();
-
+	virtual void UpdateChildIndex();
 
 private:
 	NodeState* State_ptr;

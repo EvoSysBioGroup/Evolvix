@@ -4,6 +4,7 @@
 #include "gtest/gtest.h"
 #include <string>
 #include <map>
+#include <limits>
 
 using namespace std;
 
@@ -121,7 +122,6 @@ TEST(ConstructInsert, GetNextElement) {
 	std::cout << "-------------------------------------\n";
 }
 
-#endif
 
 TEST(ConstructIterate, NextElement) {
 	// To test the string insert in Construct
@@ -204,4 +204,193 @@ TEST(ConstructIterate, PrevElement) {
 		elt = elt->GetPreviousElement();
 		value = elt->GetValue();
 	} while (it != testMap.begin());
+}
+
+
+
+TEST(Construct, Delete) {
+	Construct testConstruct;
+	std::map<std::string,uintptr_t> testMap;
+
+	std::string first ("first");
+	uintptr_t firstValue = 1;
+	std::cout << "trying to insert " << first << " and value: " << firstValue << std::endl;
+	testConstruct.Insert((uint8_t*)first.c_str(), first.length() + 1, firstValue);
+	testMap[first] = firstValue;
+
+	std:string second ("second");
+	uintptr_t secondValue = 2;
+	std::cout << "trying to insert " << second << " and value: " << secondValue << std::endl;
+	testConstruct.Insert((uint8_t*)second.c_str(), second.length() + 1, secondValue);
+	testMap[second] = secondValue;
+
+	std::string last ("last");
+	uintptr_t lastValue = 5;
+	std::cout << "trying to insert " << last << " and value: " << lastValue << std::endl;
+	testConstruct.Insert((uint8_t*)last.c_str(), last.length() + 1, lastValue);
+	testMap[last] = lastValue;
+
+	std::string fourth ("lad");
+	uintptr_t fourthValue = 4;
+	std::cout << "trying to insert " << fourth << " and value: " << fourthValue << std::endl;
+	testConstruct.Insert((uint8_t*)fourth.c_str(), fourth.length() + 1, fourthValue);
+	testMap[fourth] = fourthValue;
+
+	std::string third ("lost");
+	uintptr_t thirdValue = 3;
+	std::cout << "trying to insert " << third << " and value: " << thirdValue << std::endl;
+	testConstruct.Insert((uint8_t*)third.c_str(), third.length() + 1, thirdValue);
+	testMap[third] = thirdValue;
+
+	Node* firstElement = testConstruct.GetFirstElement();
+	uintptr_t value = firstElement->GetValue();
+	Node* elt = firstElement;
+	// now iterate the map to get the sorted elements
+	for (std::map<std::string, uintptr_t>::iterator it = testMap.begin() ; it != testMap.end(); ++it ) {
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetLastElement()->GetValue())
+			break;
+		elt = elt->GetNextElement();
+		value = elt->GetValue();
+	}
+
+	// deleting the elements
+
+	std::cout << "#################################################\n";
+	std::cout << "trying to delete the key: " << fourth << std::endl;
+	testConstruct.Delete((uint8_t*)fourth.c_str(), fourth.length()+1);
+	testMap.erase(fourth);
+
+	firstElement = testConstruct.GetFirstElement();
+	value = firstElement->GetValue();
+	elt = firstElement;
+	// now iterate the map to get the sorted elements
+	for (std::map<std::string, uintptr_t>::iterator it = testMap.begin() ; it != testMap.end(); ++it ) {
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetLastElement()->GetValue())
+			break;
+		elt = elt->GetNextElement();
+		value = elt->GetValue();
+	}
+	std::cout << "#################################################\n";
+	std::cout << "trying to delete the key: " << last << std::endl;
+	testConstruct.Delete((uint8_t*)last.c_str(), last.length() + 1);
+	testMap.erase(last);
+
+	firstElement = testConstruct.GetFirstElement();
+	value = firstElement->GetValue();
+	elt = firstElement;
+	// now iterate the map to get the sorted elements
+	for (std::map<std::string, uintptr_t>::iterator it = testMap.begin() ; it != testMap.end(); ++it ) {
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetLastElement()->GetValue())
+			break;
+		elt = elt->GetNextElement();
+		value = elt->GetValue();
+	}
+
+	std::cout << "#################################################\n";
+	std::cout << "trying to delete the key: " << third << std::endl;
+	testConstruct.Delete((uint8_t*)third.c_str(), third.length() + 1);
+	testMap.erase(third);
+
+	firstElement = testConstruct.GetFirstElement();
+	value = firstElement->GetValue();
+	elt = firstElement;
+	// now iterate the map to get the sorted elements
+	for (std::map<std::string, uintptr_t>::iterator it = testMap.begin() ; it != testMap.end(); ++it ) {
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetLastElement()->GetValue())
+			break;
+		elt = elt->GetNextElement();
+		value = elt->GetValue();
+	}
+}
+
+#endif
+
+
+TEST(ConstructDelete, DeleteAndIterate) {
+	// To test the string insert in Construct
+	Construct testConstruct;
+	std::map<std::string,uintptr_t> testMap;
+
+	int len;
+	ifstream file("words.txt", std::ifstream::in);
+	ASSERT_TRUE(file.is_open());
+
+	// now read the file to insert into Construct
+	uintptr_t line = 1;
+	string inLine;
+	uintptr_t result;
+	uint8_t* key_ptr;
+
+	while(getline(file, inLine)) {
+		key_ptr = (uint8_t*)inLine.c_str();
+		// length + 1 is to include the NULL added at the end of the string.
+		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
+		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
+		ASSERT_EQ(nullptr, (void*)result);
+		testMap[inLine] = (uintptr_t)line;
+		line++;
+	}
+
+	int maxLine = line -1;
+
+	Node* firstElement = testConstruct.GetFirstElement();
+	uintptr_t value = firstElement->GetValue();
+	Node* elt = firstElement;
+	// now iterate the map to get the sorted elements
+	for (std::map<std::string, uintptr_t>::iterator it = testMap.begin() ; it != testMap.end(); ++it ) {
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetLastElement()->GetValue())
+			break;
+		elt = elt->GetNextElement();
+		value = elt->GetValue();
+	}
+
+	// deleting random elements and check the iteration
+	int randLineNo;
+	int numLinesToDelete = 10;
+	std::string randLine;
+
+	while (numLinesToDelete--) {
+		randLineNo = rand() % maxLine + 1;
+	    file.seekg(std::ios::beg);
+	    for(int i=0; i < randLineNo - 1; ++i){
+	        file.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+	    }
+	    file >> randLine ;
+		testConstruct.Delete((uint8_t*)randLine.c_str(), randLine.length() + 1);
+		testMap.erase(randLine);
+	}
+
+	// after deleting random line iterate the elements
+	firstElement = testConstruct.GetFirstElement();
+	value = firstElement->GetValue();
+	elt = firstElement;
+	// now iterate the map to get the sorted elements
+	for (std::map<std::string, uintptr_t>::iterator it = testMap.begin() ; it != testMap.end(); ++it ) {
+		std::cout << "-------------------------------------------------------\n";
+		std::cout << "checking for key: " << it->first << " got: (" << it->second << " , " << value << " ) \n";
+		ASSERT_EQ(it->second, value);
+		if (value == testConstruct.GetLastElement()->GetValue())
+			break;
+		elt = elt->GetNextElement();
+		value = elt->GetValue();
+	}
+
+
+
+
 }

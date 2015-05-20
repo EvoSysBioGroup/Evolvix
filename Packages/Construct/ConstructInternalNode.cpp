@@ -52,6 +52,7 @@ Node** ConstructInternalNode::GetChild(KeyType key) {
 Node* ConstructInternalNode::Delete(KeyType key) {
 	State_ptr = State_ptr->Delete(key);
 	if (State_ptr->DeleteNode) {
+		std::cout << "the node has only one child \n";
 		// The node has only one child in it, make it as a leaf
 		KeyValuePair pair = State_ptr->GetFirstKeyValuePair();
 		Node* child = *(pair.second);
@@ -75,6 +76,7 @@ Node* ConstructInternalNode::Delete(KeyType key) {
 		}
 		else {
 			// if the single child is a leaf node
+			std::cout << "if the single child is leaf \n";
 			ConstructLeafNode* leaf = (ConstructLeafNode*)child;
 			// call change to leaf API (pass the prefix of this node and key )
 			leaf->AppendKeyToFront(&pair.first, 1);
@@ -203,4 +205,7 @@ Node* ConstructInternalNode::getLastChild() {
 }
 
 
+void ConstructInternalNode::UpdateChildIndex() {
+	this->State_ptr->UpdateParentIndex();
+}
 

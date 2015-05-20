@@ -43,7 +43,7 @@ KeyValuePair NodeState::GetValue(KeyValueSize Index) {
 KeyValueSize NodeState::IncrementIndex(KeyValueSize oldIndex) {
 	++oldIndex.first;
 	++oldIndex.second;
-	std::cout << "++: (" << oldIndex.first << " , " << oldIndex.second << " ) \n";
+	//std::cout << "++: (" << oldIndex.first << " , " << oldIndex.second << " ) \n";
 	return oldIndex;
 }
 
@@ -173,15 +173,36 @@ ChildType* NodeState4::Search(KeyType key) {
 //	return nullptr;
 }
 
+void NodeState4::print() {
+	auto it = Keys.begin();
+	for ( ; it != Keys.end(); ++it ) {
+		std::cout << "key: " << *it << "\t";
+	}
+	std::cout << "\n";
+/*
+	for(const auto& pair : *this) {
+		std::cout << "key: " << pair.first << "\t";
+	}
+	*/
+}
+bool compare (KeyType left, KeyType right) {
+	std::cout << " ( " << left << " , " << right << " )\n";
+	return (left < right);
+}
+
 NodeState* NodeState4::Delete(KeyType key) {
 	// find the element in the key array and delete it
-	auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
-	Keys.erase(itPair.first, itPair.second);
-	int pos = itPair.second - Keys.begin();
+	this->print();
+	//auto itPair = std::equal_range(Keys.begin(), Keys.end(), key, compare);
+	auto it = std::find(Keys.begin(), Keys.end(), key);
+	int pos = it - Keys.begin();
+	Keys.erase(it);
+	std::cout << "In node state4 delete, pos:  " << pos << "\n";
 	Children.erase(Children.begin() + pos);
 	this->DecrementSize();
 	if (Size().second == Min_Size) {
 		DeleteNode = true;
+		return this;
 	}
 	this->UpdateParentIndex();
 	return this;
@@ -246,17 +267,19 @@ ChildType* NodeState16::Search(KeyType key) {
 
 NodeState* NodeState16::Delete(KeyType key) {
 	// find the element in the key array and delete it
-	auto itPair = std::equal_range(std::begin(Keys), std::end(Keys), key);
-	Keys.erase(itPair.first, itPair.second);
-	int pos = itPair.second - Keys.begin();
+	auto it = std::find(Keys.begin(), Keys.end(), key);
+	int pos = it - Keys.begin();
+	Keys.erase(it);
+	std::cout << "In node state16 delete, pos:  " << pos << "\n";
 	Children.erase(Children.begin() + pos);
 	this->DecrementSize();
-	this->UpdateParentIndex();
 	if (Size().second == Min_Size) {
 		std::cout << "Decrementing to NodeState4\n";
 		auto newState = new NodeState4(*this);
+		this->UpdateParentIndex();
 		return newState;
 	}
+	this->UpdateParentIndex();
 	return this;
 }
 

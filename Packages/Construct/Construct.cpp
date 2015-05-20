@@ -186,20 +186,24 @@ uintptr_t Construct::Search(KeyType key[], KeyLenType keyLen) {
 }
 Node* Construct::_delete(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth) {
 	// if the node is null, search terminated. This is the case for empty tree or no key matching
-	if (!(*node_ptr))
+	if (!(*node_ptr)) {
+		std::cout << "[delete] the node is null \n";
 		return NULL;
+	}
 	// if its a leaf node
 	if ((*node_ptr)->IsLeaf()) {
+		std::cout << "[delete] the node is a leaf \n";
 		if((*node_ptr)->Matches(&key[depth], keyLength-depth)) {
 			// the leaf is matched
 			*node_ptr = nullptr;
-			return l;
+			return *node_ptr;
 		}
 		return nullptr;
 	}
 
 	// Bail if the prefix does not match
 	if ((*node_ptr)->GetPrefixLength()) {
+		std::cout << "[delete] the node has a prefix \n";
 		int prefixLen = (*node_ptr)->FindCommonPrefix(&key[depth], keyLength-depth);
 		if (prefixLen != (*node_ptr)->GetPrefixLength()) {
 			return nullptr;
@@ -209,16 +213,24 @@ Node* Construct::_delete(Node** node_ptr, KeyType key[], KeyLenType keyLength, s
 
 	// Find Child Node
 	Node** child = (*node_ptr)->GetChild(key[depth]);
-	if (!child)
+	if (!child) {
+		std::cout << "[delete] the child is null \n";
 		return nullptr;
+	}
 	if ((*child)->IsLeaf()) {
 		depth += 1;
+		Node* temp = *node_ptr;
 		if ((*child)->Matches(&key[depth], keyLength-depth)) {
-			*node_ptr = (*child)->Delete(key[depth-1]);
+			std::cout << "[delete] the child is a leaf \n";
+			*node_ptr = (*node_ptr)->Delete(key[depth-1]);
+			if (temp != *node_ptr)
+				(*node_ptr)->GetPreviousInternalNode()->UpdateChildIndex();
+			std::cout << "[delete] after update \n";
 			return (*child);
 		}
 		return nullptr;
 	} else {
+		std::cout << "[delete] the child is a internal node \n";
 		return this->_delete(child, key, keyLength, depth+1);
 	}
 }
@@ -232,14 +244,12 @@ void Construct::Delete(KeyType key[], KeyLenType keyLen) {
  */
 
 Node* Construct::GetFirstElement(){
-	if (!firstElement)
-		firstElement = RootNode->GetFirstElement();
+	firstElement = RootNode->GetFirstElement();
 	return firstElement;
 }
 
 Node* Construct::GetLastElement() {
-	if (!lastElement)
-		lastElement = RootNode->GetLastElement();
+	lastElement = RootNode->GetLastElement();
 	return lastElement;
 }
 

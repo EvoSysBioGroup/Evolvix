@@ -19,14 +19,13 @@
 #include <utility>
 
 typedef std::vector<std::uint8_t> KeyArrayType;
-//typedef std::vector<std::unique_ptr<Node>> ChildArrayType;
-typedef std::vector<Node*> ChildArrayType;
+typedef std::shared_ptr<Node> ChildType_Smart;
+typedef Node* ChildType_ptr;
+typedef std::vector<ChildType> ChildArrayType;
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
-typedef Node* ChildType;
-typedef std::pair<KeyType, ChildType*> KeyValuePair;
+typedef std::pair<KeyType, ChildType&> KeyValuePair;
 typedef std::pair<size_t, size_t> KeyValueSize;
-typedef std::unique_ptr<Node> ConstructInternalNode_ptr;
 typedef KeyArrayType::iterator KeyIterator;
 typedef ChildArrayType::iterator ChildIterator;
 
@@ -39,14 +38,14 @@ public:
 	virtual KeyValueSize Size(std::uint8_t startPos) const;
 	virtual KeyValueSize Size() const = 0;
 	virtual NodeState* Insert(KeyType key, ChildType child);
-	virtual ChildType* Search(KeyType key) = 0;
+	virtual ChildType_Smart& Search(KeyType key) = 0;
 	virtual NodeState* Delete(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
 	virtual void DecrementSize() = 0;
-	ChildType GetFirstChild();
-	ChildType GetLastChild();
-	ChildType GetNextChild(KeyValueSize index);
-	ChildType GetPrevChild(KeyValueSize index);
+	ChildType_ptr GetFirstChild();
+	ChildType_ptr GetLastChild();
+	ChildType_ptr GetNextChild(KeyValueSize index);
+	ChildType_ptr GetPrevChild(KeyValueSize index);
 	virtual void UpdateParentIndex();
 	KeyValuePair GetFirstKeyValuePair();
 	class NodeIterator: std::iterator<std::random_access_iterator_tag,
@@ -195,6 +194,7 @@ private:
 	size_t length;
 	static const uint8_t Max_Size = 4;
 	static const uint8_t Min_Size = 1;
+	void print();
 protected:
 	virtual KeyArrayType& GetKeys();
 	virtual ChildArrayType& GetChild();

@@ -36,6 +36,7 @@ public:
 	virtual Node* GetPrevLeafNode(KeyValueSize index);
 	virtual Node* getFirstChild();
 	virtual Node* getLastChild();
+	virtual void UpdateChildIndex();
 	// Operations in LeafNode
 	virtual void UpdateLeaf(size_t CommonPrefix);
 	virtual void UpdateLeaf(Node* prev_ptr);

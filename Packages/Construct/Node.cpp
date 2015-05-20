@@ -36,6 +36,11 @@ Node* Node::GetLastElement() {
 	throw "Unsupported Operation for this node";
 }
 
+void Node::UpdateChildIndex() {
+	throw "Unsupported Operation for this node";
+}
+
+
 // Operations in LeafNode
 void Node::UpdateLeaf(size_t CommonPrefix) {
 	throw "Unsupported Operation for this node";
