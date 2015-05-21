@@ -13,11 +13,7 @@ NodeState::NodeState() {
 NodeState::~NodeState() {
 }
 
-KeyValueSize NodeState::Size(uint8_t startPos) const {
-	return std::make_pair(startPos, startPos);
-}
-
-NodeState* NodeState::Insert(KeyType key, ChildType child) {
+NodeState& NodeState::Insert(KeyType key, ChildType_ptr child) {
 	int pos = 0;
 	KeyValuePair pair;
 	auto it = this->begin();
@@ -138,6 +134,10 @@ ChildArrayType& NodeState4::GetChild() {
 	return Children;
 }
 
+KeyValueSize NodeState4::GetStartIndex() const {
+	return std::make_pair(Min_Size-1, Min_Size-1 );
+}
+
 KeyValueSize NodeState4::Size() const {
 	return std::make_pair(length, length);
 }
@@ -228,6 +228,10 @@ KeyArrayType& NodeState16::GetKeys() {
 
 ChildArrayType& NodeState16::GetChild() {
 	return Children;
+}
+
+KeyValueSize NodeState16::GetStartIndex() const {
+	return std::make_pair(Min_Size-1, Min_Size-1 );
 }
 
 KeyValueSize NodeState16::Size() const {
