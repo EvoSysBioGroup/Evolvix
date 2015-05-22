@@ -46,14 +46,11 @@ Set_Up_External_Project_gmock()
 
 add_executable(DAE_IDAS_Dense_Tests "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_Tests.cpp")
 
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-
-add_dependencies(DAE_IDAS_Dense_Tests gmock)
-
 add_test(DAE_IDAS_Dense_Tests DAE_IDAS_Dense_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_DAE_IDAS_DIR}/Test")
 
 target_link_libraries(DAE_IDAS_Dense_Tests
                       DAE_IDAS_Dense_Lib
+                      TIMESERIES_OBSERVER_0_1_0
                       "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
                       gmock
                       gmock_main

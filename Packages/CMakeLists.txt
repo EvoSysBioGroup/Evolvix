@@ -57,6 +57,7 @@ list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/node)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/Evolvix_Parser)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_unix)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_win)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/Timeseries_Observer)
 list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/virtualenv)
 
 foreach(package ${Detected_Packages})

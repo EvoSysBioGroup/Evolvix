@@ -39,7 +39,7 @@ endif()
 
 set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-3.0.0-rc6)
 
-add_custom_target(redis ALL
+add_custom_target(redis
     WORKING_DIRECTORY "${REDIS_DIR}"
     COMMAND make
 )

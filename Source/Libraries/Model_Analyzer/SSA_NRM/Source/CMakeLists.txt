@@ -67,13 +67,9 @@ add_library(SSA_NRM_Lib STATIC
     ${SSA_NRM_CPP_Files}
 )
 
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-
-add_dependencies(SSA_NRM_Lib muparser Internal_Rep_Lib TSM_Lib)
-
 target_link_libraries(SSA_NRM_Lib
     Internal_Rep_Lib
-    TSM_Lib
+    TIMESERIES_OBSERVER_0_1_0
     Logger_Lib
     MUPARSER_LIB
 )
