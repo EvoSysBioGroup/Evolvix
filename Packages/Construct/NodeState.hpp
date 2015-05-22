@@ -19,12 +19,12 @@
 #include <utility>
 
 typedef std::vector<std::uint8_t> KeyArrayType;
-typedef std::shared_ptr<Node> ChildType_Smart;
-typedef Node* ChildType_ptr;
-typedef std::vector<ChildType_Smart> ChildArrayType;
+//typedef std::shared_ptr<Node> ChildType_Smart;
+typedef Node* ChildType;
+typedef std::vector<ChildType> ChildArrayType;
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
-typedef std::pair<KeyType, ChildType_Smart&> KeyValuePair;
+typedef std::pair<KeyType, ChildType*> KeyValuePair;
 typedef std::pair<size_t, size_t> KeyValueSize;
 
 
@@ -33,19 +33,20 @@ class NodeState {
 public:
 	bool DeleteNode = false;
 
-	NodeState();
+	NodeState(int KeySize, int ChildrenSize);
+	NodeState(int KeySize, int ChildrenSize, KeyType KeyValue);
 	virtual ~NodeState();
-	virtual KeyValueSize GetStartIndex() const;
+	virtual KeyValueSize GetStartIndex() const = 0;
 	virtual KeyValueSize Size() const = 0;
-	virtual NodeState& Insert(KeyType key, ChildType_ptr& child);
-	virtual ChildType_Smart& Search(KeyType key) const = 0;
-	virtual NodeState& Delete(KeyType key) = 0;
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key) = 0;
+	virtual NodeState* Delete(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
 	virtual void DecrementSize() = 0;
-	ChildType_ptr GetFirstChild();
-	ChildType_ptr GetLastChild();
-	ChildType_ptr GetNextChild(KeyValueSize index);
-	ChildType_ptr GetPrevChild(KeyValueSize index);
+	ChildType GetFirstChild();
+	ChildType GetLastChild();
+	ChildType GetNextChild(KeyValueSize index);
+	ChildType GetPrevChild(KeyValueSize index);
 	virtual void UpdateParentIndex();
 	KeyValuePair GetFirstKeyValuePair();
 
@@ -174,9 +175,9 @@ protected:
 	KeyArrayType Keys;
 	ChildArrayType Children;
 
-	virtual const KeyArrayType& GetKeys() const = 0;
-	virtual const ChildArrayType& GetChild() const= 0;
-	virtual const KeyValuePair GetValue(KeyValueSize Index) const;
+	virtual KeyArrayType& GetKeys();
+	virtual ChildArrayType& GetChild();
+	virtual KeyValuePair GetValue(KeyValueSize Index);
 	virtual KeyValueSize IncrementIndex(KeyValueSize oldIndex);
 	virtual KeyValueSize DecrementIndex(KeyValueSize oldIndex);
 	virtual void InsertElements(KeyValuePair& inPair, KeyValueSize& Index);
@@ -188,16 +189,13 @@ public:
 	NodeState4();
 	NodeState4(NodeState& oldState);
 	virtual ~NodeState4();
+	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const override;
-	virtual NodeState& Insert(KeyType key, ChildType_ptr& child) override;
-	virtual ChildType_Smart& Search(KeyType key) const override;
-	virtual NodeState& Delete(KeyType key) override;
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
-
-protected:
-	virtual const KeyArrayType& GetKeys() const override;
-	virtual const ChildArrayType& GetChild() const override ;
 
 private:
 	size_t length;
@@ -211,16 +209,13 @@ class NodeState16: public NodeState {
 public:
 	NodeState16(NodeState& oldState);
 	virtual ~NodeState16();
+	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const;
-	virtual NodeState& Insert(KeyType key, ChildType_ptr& child) override;
-	virtual ChildType_Smart& Search(KeyType key) const override;
-	virtual NodeState& Delete(KeyType key) override;
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
-
-protected:
-	virtual const KeyArrayType& GetKeys() const override;
-	virtual const ChildArrayType& GetChild() const override ;
 
 private:
 	size_t length;
@@ -232,18 +227,16 @@ class NodeState48: public NodeState {
 public:
 	NodeState48(NodeState& oldState);
 	virtual ~NodeState48();
-	virtual KeyValueSize Size(std::uint8_t startPos) const;
+	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const;
-	virtual NodeState& Insert(KeyType key, ChildType_ptr& child) override;
-	virtual ChildType_Smart& Search(KeyType key) const override;
-	virtual NodeState& Delete(KeyType key) override;
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
 
 protected:
-	virtual const KeyArrayType& GetKeys() const override;
-	virtual const ChildArrayType& GetChild() const override ;
-	virtual const KeyValuePair GetValue(KeyValueSize Index) const override;
+	virtual KeyValuePair GetValue(KeyValueSize Index) override;
 	virtual KeyValueSize IncrementIndex(KeyValueSize oldIndex) override;
 	virtual KeyValueSize DecrementIndex(KeyValueSize oldIndex) override;
 
@@ -259,18 +252,16 @@ class NodeState256: public NodeState {
 public:
 	NodeState256(NodeState& oldState);
 	virtual ~NodeState256();
-	virtual KeyValueSize Size(std::uint8_t startPos) const;
+	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const;
-	virtual NodeState& Insert(KeyType key, ChildType_ptr& child) override;
-	virtual ChildType_Smart& Search(KeyType key) const override;
-	virtual NodeState& Delete(KeyType key) override;
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
 
 protected:
-	virtual const KeyArrayType& GetKeys() const override;
-	virtual const ChildArrayType& GetChild() const override ;
-	virtual const KeyValuePair GetValue(KeyValueSize Index) const override;
+	virtual KeyValuePair GetValue(KeyValueSize Index) override;
 	virtual KeyValueSize IncrementIndex(KeyValueSize oldIndex) override;
 	virtual KeyValueSize DecrementIndex(KeyValueSize oldIndex) override;
 

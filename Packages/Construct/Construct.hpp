@@ -90,7 +90,7 @@ enum PRINT_LEVELS {FATAL, WARN, INFO, DEBUG};
 
 struct ELOG
 {
-	bool print = false;
+	bool print = true;
 	ELOG(PRINT_LEVELS level)
 	{
 		switch(level){

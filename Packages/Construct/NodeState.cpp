@@ -7,13 +7,15 @@
 
 #include "NodeState.hpp"
 
-NodeState::NodeState() {
-}
+NodeState::NodeState(int KeySize, int ChildrenSize)
+	: Keys(KeySize), Children(ChildrenSize){}
 
-NodeState::~NodeState() {
-}
+NodeState::NodeState(int KeySize, int ChildrenSize, KeyType KeyValue)
+	: Keys(KeySize,KeyValue), Children(ChildrenSize){}
 
-NodeState& NodeState::Insert(KeyType key, ChildType_ptr child) {
+NodeState::~NodeState() {}
+
+NodeState* NodeState::Insert(KeyType key, ChildType child) {
 	int pos = 0;
 	KeyValuePair pair;
 	auto it = this->begin();
@@ -105,15 +107,25 @@ void NodeState::UpdateParentIndex() {
 		child->SetParentIndex(it.getIndex());
 	}
 }
+
+
+KeyArrayType& NodeState::GetKeys() {
+	return Keys;
+}
+
+ChildArrayType& NodeState::GetChild() {
+	return Children;
+}
+
 /* This Constructor is called when the ConstructInternalNode is
  *  first initialized.
  */
 NodeState4::NodeState4() :
-	Keys(Max_Size), Children(Max_Size), length(0) {
+		NodeState(Max_Size, Max_Size), length(0) {
 }
 
 NodeState4::NodeState4(NodeState& oldState) :
-	Keys(Max_Size), Children(Max_Size), length(0) {
+	NodeState(Max_Size, Max_Size),length(0) {
 	auto it = oldState.begin();
 	auto newIt = this->begin();
 	for (; it != oldState.end(); it++) {
@@ -126,13 +138,7 @@ NodeState4::NodeState4(NodeState& oldState) :
 NodeState4::~NodeState4() {
 }
 
-KeyArrayType& NodeState4::GetKeys() {
-	return Keys;
-}
 
-ChildArrayType& NodeState4::GetChild() {
-	return Children;
-}
 
 KeyValueSize NodeState4::GetStartIndex() const {
 	return std::make_pair(Min_Size-1, Min_Size-1 );
@@ -185,10 +191,7 @@ void NodeState4::print() {
 	}
 	*/
 }
-bool compare (KeyType left, KeyType right) {
-	std::cout << " ( " << left << " , " << right << " )\n";
-	return (left < right);
-}
+
 
 NodeState* NodeState4::Delete(KeyType key) {
 	// find the element in the key array and delete it
@@ -209,7 +212,7 @@ NodeState* NodeState4::Delete(KeyType key) {
 }
 
 NodeState16::NodeState16(NodeState& oldState) :
-	Keys(Max_Size), Children(Max_Size), length(0) {
+	NodeState(Max_Size, Max_Size), length(0) {
 	auto it = oldState.begin();
 	auto newIt = this->begin();
 	for (; it != oldState.end(); it++) {
@@ -222,16 +225,8 @@ NodeState16::NodeState16(NodeState& oldState) :
 NodeState16::~NodeState16() {
 }
 
-KeyArrayType& NodeState16::GetKeys() {
-	return Keys;
-}
-
-ChildArrayType& NodeState16::GetChild() {
-	return Children;
-}
-
 KeyValueSize NodeState16::GetStartIndex() const {
-	return std::make_pair(Min_Size-1, Min_Size-1 );
+	return std::make_pair(0, 0 );
 }
 
 KeyValueSize NodeState16::Size() const {
@@ -288,7 +283,7 @@ NodeState* NodeState16::Delete(KeyType key) {
 }
 
 NodeState48::NodeState48(NodeState& oldState) :
-	Keys(Key_Size, 48), Children(Child_Size), childLength(0), keyLength(0) {
+	NodeState(Key_Size, Child_Size, 48), childLength(0), keyLength(0) {
 	auto it = oldState.begin();
 	for (; it != oldState.end(); it++) {
 		KeyValuePair pair = *it;
@@ -299,15 +294,7 @@ NodeState48::NodeState48(NodeState& oldState) :
 NodeState48::~NodeState48() {
 }
 
-KeyArrayType& NodeState48::GetKeys() {
-	return Keys;
-}
-
-ChildArrayType& NodeState48::GetChild() {
-	return Children;
-}
-
-KeyValueSize NodeState48::Size(std::uint8_t startPos) const {
+KeyValueSize NodeState48::GetStartIndex() const {
 	int key_pos = 0, child_pos = 0;
 	auto keyIt = Keys.begin();
 	for ( ; keyIt != Keys.end(); keyIt++ ) {
@@ -424,7 +411,7 @@ KeyValueSize NodeState48::DecrementIndex(KeyValueSize oldIndex) {
 }
 
 NodeState256::NodeState256(NodeState& oldState) :
-	Children(Max_Size, nullptr), length(0), Keys(0), MaxIndexSeen(0) {
+	NodeState(0, Max_Size), length(0), MaxIndexSeen(0) {
 	auto it = oldState.begin();
 	for (; it != oldState.end(); it++) {
 		KeyValuePair pair = *it;
@@ -435,16 +422,7 @@ NodeState256::NodeState256(NodeState& oldState) :
 NodeState256::~NodeState256() {
 }
 
-
-KeyArrayType& NodeState256::GetKeys() {
-	return Keys;
-}
-
-ChildArrayType& NodeState256::GetChild() {
-	return Children;
-}
-
-KeyValueSize NodeState256::Size(std::uint8_t startPos) const {
+KeyValueSize NodeState256::GetStartIndex() const {
 	int pos = 0;
 	auto childIt = Children.begin();
 	for ( ; childIt != Children.end(); childIt++ ) {

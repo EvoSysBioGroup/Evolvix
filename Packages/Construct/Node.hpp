@@ -24,6 +24,7 @@ public:
 	Node();
 	virtual ~Node();
 	// Operations in InternalNode
+	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth);
 	virtual void Insert(KeyType key, Node* child);
 	virtual Node* Delete(KeyType key);
 	virtual Node** GetChild(KeyType key);
@@ -40,7 +41,7 @@ public:
 	// Operations in LeafNode
 	virtual void UpdateLeaf(size_t CommonPrefix);
 	virtual void UpdateLeaf(Node* prev_ptr);
-	virtual Node* UpgradeToNode(Node* newLeaf_ptr, int depth);
+	virtual Node* UpgradeToNode(Node* newLeaf_ptr);
 	virtual uintptr_t UpdateValue(uintptr_t newValue);
 	virtual bool Matches(KeyType* key, KeyLenType currentkeyLen);
 	virtual uintptr_t GetValue();

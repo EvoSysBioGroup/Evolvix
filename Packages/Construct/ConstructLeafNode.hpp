@@ -39,7 +39,7 @@ public:
 	 * This function upgrades the LeafNode to InternalNode.
 	 *
 	 */
-	virtual Node* UpgradeToNode(Node* node, int depth);
+	virtual Node* UpgradeToNode(Node* node);
 	/** THis function updates the value in the leaf node
 	 *
 	 */
@@ -65,6 +65,9 @@ public:
 	virtual KeyType* GetElementKey() const;
 	virtual void AppendKeyToFront(KeyType* key, size_t size);
 	virtual void AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size);
+
+	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) override;
+
 private:
 	// The remaining part of the key stored in the leaf
 	KeyType_ptr ConstructKey;
@@ -76,6 +79,12 @@ private:
 	Node* PrevNode_ptr;
 	// Parent Index
 	KeyValueSize ParentIndex;
+	// bool IsEmpty
+	bool IsEmpty;
+
+	void UpdateLeaf(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr);
+
+
 };
 
 #endif /* CONSTRUCTLEAFNODE_HPP */

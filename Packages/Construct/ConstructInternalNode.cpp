@@ -102,7 +102,7 @@ size_t ConstructInternalNode::FindCommonPrefix(KeyType* key, KeyLenType currentK
 	return this->Prefix_ptr->CountMismatch(key, currentKeylen);
 }
 
-Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix) {
+Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix, uintptr_t value) {
 	auto newIntNode_ptr = new ConstructInternalNode(this->PrevNode_ptr);
 	//ConstructInternalNode* newIntNode_ptr = (ConstructInternalNode*)newNode;
 	// setting the parent Index of the child node to this node.
@@ -122,6 +122,7 @@ Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen,
 	this->Prefix_ptr->UpdateKey(commonPrefix);
 	this->PrevNode_ptr = newIntNode_ptr;
 	newIntNode_ptr->State_ptr->UpdateParentIndex();
+
 	return newIntNode_ptr;
 }
 
@@ -208,4 +209,70 @@ Node* ConstructInternalNode::getLastChild() {
 void ConstructInternalNode::UpdateChildIndex() {
 	this->State_ptr->UpdateParentIndex();
 }
+
+
+
+
+Node* ConstructInternalNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t value, size_t depth){
+	if (this->GetPrefixLength()) {
+		ELOG(DEBUG) << "Internal node has a prefix\n";
+		PrefixLenType prefixDiff = this->FindCommonPrefix(&key[depth], Keylength-depth);
+		ELOG(DEBUG) << "prefix mismatch index: " << prefixDiff << " prefixLen: "
+				<< this->GetPrefixLength() << "\n";
+		if (prefixDiff >= this->GetPrefixLength()) {
+			depth += this->GetPrefixLength();
+			goto RECURSE_SEARCH;
+		}
+		// Split the commonPrfix and branch based on mismatch position
+		// and add the new leaf to the newly created node
+		//temp = std::unique_ptr<Node>((node_ptr)->SplitPrefix(&key[depth],keyLength-depth,prefixDiff));
+		//Node_ptr Leaf_ptr= std::unique_ptr<ConstructLeafNode>(new ConstructLeafNode(key, keyLength, value, node_ptr));
+		auto newNode_ptr = this->SplitPrefix(&key[depth],Keylength-depth,prefixDiff, value);
+		auto Leaf_ptr = new ConstructLeafNode(key, Keylength, value, newNode_ptr);
+		Leaf_ptr->UpdateLeaf(depth+prefixDiff);
+		newNode_ptr->Insert(key[depth+prefixDiff], Leaf_ptr);
+		return newNode_ptr;
+	}
+	RECURSE_SEARCH:
+		// Find a child to recurse to
+		ELOG(DEBUG) << "Trying to find a child in the node " << key[depth] << " in a Construct \n";
+		Node** child = this->GetChild(key[depth]);
+		/*
+		try {
+			myIterator = this->GetChild(key[depth]);
+			*myIterator = myIterator->put(...);
+		} catch(no key exception) {
+			//log message
+		}
+
+		/*overloaded assignment operator in class of child type
+		const Node& operator=(const Node& other) {
+			if(this == &other) {
+				//do not do anything
+			} else {
+				this->x = other.x;
+				//assign everything
+			}
+		}
+	*/
+		ELOG(DEBUG) << "returned after FindChild Child: " << child << "\n";
+		if (child) {
+			//ELOG(DEBUG) << " depth: " << depth << "\n" ;
+			//if(!(*child)->IsLeaf())
+			//	ELOG(DEBUG) << " childrenCount " << (*child)->GetChildrenCount() << " \n" ;
+			*child = (*child)->Put(key, Keylength,value, depth+1);
+			return this;
+			// way to pass depth
+		}
+		else
+			ELOG(DEBUG) << "Find child returned nullptr \n";
+
+		// No child, node goes within us
+		//Node_ptr leaf = std::unique_ptr<ConstructLeafNode>(new ConstructLeafNode(key, keyLength, value, node_ptr));
+		auto leaf = new ConstructLeafNode(key, Keylength, value, this);
+		this->Insert(key[depth], leaf);
+		leaf->UpdateLeaf(depth);
+		return this;
+}
+
 

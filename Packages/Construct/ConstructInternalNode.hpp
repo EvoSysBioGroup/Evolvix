@@ -36,7 +36,7 @@ public:
 	virtual Node* GetPreviousInternalNode();
 	virtual PrefixLenType GetPrefixLength();
 	virtual size_t FindCommonPrefix(KeyType* key, KeyLenType currentKeylen);
-	virtual Node* SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix);
+	virtual Node* SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix, uintptr_t value);
 	virtual size_t GetChildrenCount();
 	virtual Node* GetFirstElement();
 	virtual Node* GetLastElement();
@@ -47,6 +47,9 @@ public:
 	virtual Node* getFirstChild();
 	virtual Node* getLastChild();
 	virtual void UpdateChildIndex();
+
+	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) override;
+
 
 private:
 	NodeState* State_ptr;

@@ -9,7 +9,6 @@
 using namespace std;
 
 // Test Construct Insert
-#ifdef ALLTESTS
 TEST(ConstructInsert, String) {
 	// To test the string insert in Construct
 	Construct testConstruct;
@@ -48,6 +47,7 @@ TEST(ConstructInsert, String) {
 	}
 
 }
+#ifdef ALLTESTS
 
 TEST(ConstructInsert, GetFirstElementAndLastElement) {
 	Construct testConstruct;
@@ -315,8 +315,6 @@ TEST(Construct, Delete) {
 	}
 }
 
-#endif
-
 
 TEST(ConstructDelete, DeleteAndIterate) {
 	// To test the string insert in Construct
@@ -394,3 +392,4 @@ TEST(ConstructDelete, DeleteAndIterate) {
 
 
 }
+#endif

@@ -7,12 +7,13 @@
 
 #include "ConstructLeafNode.hpp"
 
-ConstructLeafNode::ConstructLeafNode() {}
+ConstructLeafNode::ConstructLeafNode(): IsEmpty(true) {}
 
 ConstructLeafNode::ConstructLeafNode(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr)
     : ConstructValue (value),
 	  PrevNode_ptr (prev_ptr),
 	  KeyLength (keyLen),
+	  IsEmpty(false),
 	  ConstructKey(new KeyType[keyLen]) {
 	  memcpy(ConstructKey.get(), key, keyLen * sizeof(KeyType));
 }
@@ -35,7 +36,7 @@ void ConstructLeafNode::UpdateLeaf(size_t CommonPrefixLength) {
  * This function upgrades the LeafNode to InternalNode.
  *
  */
-Node* ConstructLeafNode::UpgradeToNode(Node* node, int depth) {
+Node* ConstructLeafNode::UpgradeToNode(Node* node) {
 	ConstructLeafNode* newLeaf = (ConstructLeafNode*) node;
 	KeyLenType commonPrefix = this->FindCommonPrefix(newLeaf->ConstructKey.get(), newLeaf->KeyLength);
 	// Create a new Internal Node from LeafNode
@@ -147,3 +148,40 @@ void ConstructLeafNode::AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, 
 	this->ConstructKey = std::move(newConstructKey);
 	this->KeyLength += size;
 }
+
+void ConstructLeafNode::UpdateLeaf(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr) {
+	  ConstructKey = std::unique_ptr<KeyType>(new KeyType[keyLen]);
+	  memcpy(ConstructKey.get(), key, keyLen * sizeof(KeyType));
+	  ConstructValue  = value;
+	  PrevNode_ptr  = prev_ptr;
+	  KeyLength = keyLen ;
+	  IsEmpty = false;
+}
+
+Node* ConstructLeafNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t value, size_t depth) {
+	ELOG(DEBUG) << "in leaf node\n";
+	if (this->IsEmpty) {
+		ELOG(DEBUG) << "If the Construct is empty\n";
+		this->UpdateLeaf(key, Keylength, value, nullptr);
+		return this;
+	} else {
+		//ConstructLeafNode* leaf = (ConstructLeafNode*)node_ptr.get();
+		// check if we are updating an existing value in the leafNode
+		if (this->Matches(&key[depth], Keylength-depth)) {
+			// update value in the leaf node
+			this->UpdateValue(value);
+			return this;
+		}
+		// New value, we must split the leaf into a Nodetype4
+		// TODO: create a new leaf with stale previous pointer. this previous pointer can be updated
+		// only after creating a new node out of it.
+		//auto newLeaf_ptr= std::unique_ptr<ConstructLeafNode>();
+		auto newLeaf_ptr = new ConstructLeafNode(&key[depth], Keylength-depth, value, nullptr);
+		//temp= std::unique_ptr<Node>((node_ptr)->UpgradeToNode(newLeaf_ptr.get()));
+		return this->UpgradeToNode(newLeaf_ptr);
+	}
+}
+
+
+
+
