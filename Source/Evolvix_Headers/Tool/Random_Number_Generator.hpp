@@ -54,37 +54,30 @@ namespace Evolvix {
         typedef boost::random::mt19937::result_type result_type; ///< At the time of writing, it is a uint32_t.
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Default constructor
-        ///
-        Random_Number_Generator();
-        
-        ////////////////////////////////////////////////////////////////////////////////
-        ///  @brief     Destructor      ￼
-        ///
-        virtual ~Random_Number_Generator();
-        
-        ////////////////////////////////////////////////////////////////////////////////
         ///  @details   The number returned by this function should be given to a boost distribution, such as boost::random::uniform_real_distribution.
         ///  @return    ￼A pseudorandom number, which is provided by the underlying generator.￼
         ///
-        virtual result_type operator()();
+        virtual result_type operator()(){ return MT_Gen();}
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @brief     Seed the generator.
         ///  @param     uint32_t seed
         ///
-        virtual void Seed(const uint32_t);
-        
+        virtual void Seed(uint32_t Seed_vpar){ MT_Gen.seed(Seed_vpar);}
+
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Returns the smallest possible pseudorandom number, which is defined by the underlying generator.
         ///
-        virtual result_type min() BOOST_PREVENT_MACRO_SUBSTITUTION;
+        virtual result_type min() BOOST_PREVENT_MACRO_SUBSTITUTION {
+            return MT_Gen.min();
+        }
         
         ////////////////////////////////////////////////////////////////////////////////
         ///  @return    Returns the largest possible pseudorandom number, which is defined by the underlying generator.
         ///
-        virtual result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION;
-        
+        virtual result_type max() BOOST_PREVENT_MACRO_SUBSTITUTION {
+            return MT_Gen.max();
+        }
     private:
         boost::random::mt19937 MT_Gen; ///< The generator wrapped by this Random_Number_Generator class.
     };

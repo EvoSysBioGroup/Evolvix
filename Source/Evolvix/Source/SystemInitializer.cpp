@@ -41,16 +41,13 @@
 #ifndef _WIN32
 #include <unistd.h>
 #else
-#include <stdio.h>
-#include <direct.h>
+#include <Winsock2.h>
 #include <Windows.h>
 #endif
 
-#include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Version.hpp"
 #include "Evolvix_Headers/SystemInitializer.hpp"
 #include "Evolvix_Headers/CommandLineUI.hpp"
-#include "Evolvix_Headers/Coordinator.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
 #include <string>

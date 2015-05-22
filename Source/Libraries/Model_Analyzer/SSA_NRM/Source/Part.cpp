@@ -41,7 +41,7 @@
 
 #include <Evolvix_Headers/Model_Analyzer/SSA_NRM/Part.hpp>
 
-namespace NRM = ::Evolvix::Model_Analyzer::NRM;
+namespace NRM = ::Evolvix::Analyzers::NRM;
 namespace E   = ::Evolvix;
 
 NRM::Part::Part() {

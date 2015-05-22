@@ -1,5 +1,5 @@
 ///
-///  @file  Worker_DAE_IDAS_Dense.cpp
+///  @file  TimeSeries_Amounts_Manager.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///
-///  Copyright (c) 06/15/2013  Authors and contributors as listed in the corresponding
+///  Copyright (c) 6/21/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -32,36 +32,11 @@
 ///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 ///  OF THE POSSIBILITY OF SUCH DAMAGE.
 ////////////////////////////////////////////////////////////////////////////////
-///  @todo      <#ToDo_here#>
-///  @bug       <#ToDo_here#>
+///  @todo      none
+///  @bug       none
 ////////////////////////////////////////////////////////////////////////////////
-///  @brief     <#ToDo_brief_description#>
-///  @details   <#ToDo_detailed_description#>
+///  @brief     none
+///  @details   none
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Workers/Worker_DAE_IDAS_Dense.hpp"
-
-namespace E = Evolvix;
-
-int main(int argc, char* argv[]) {
-    E::Worker_DAE_IDAS_Dense myWorker;
-    return myWorker.Initialize_And_Run(argc, argv);
-}
-
-E::Worker_DAE_IDAS_Dense::Worker_DAE_IDAS_Dense() {}
-
-E::Worker_DAE_IDAS_Dense::~Worker_DAE_IDAS_Dense() {}
-
-void E::Worker_DAE_IDAS_Dense::Run() {
-    E::Model_Analyzer::DAE_IDAS_Dense DAE_Solver;
-
-
-    std::cout << "Initializing the DAE_IDAS_Dense Worker" << std::endl << std::endl;
-    DAE_Solver.Initialize(Int_Rep);
-    
-    E::Query::TimeSeries_Amounts_Manager TSM;
-    TSM.Initialize(Int_Rep);
-    
-    std::cout << "Starting the DAE_IDAS_Dense Worker" << std::endl << std::endl;
-    DAE_Solver.Start(TSM);
-}
+#include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/timeseries_values_observer.hpp"

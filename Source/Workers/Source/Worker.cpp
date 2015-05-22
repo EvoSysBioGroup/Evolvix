@@ -47,9 +47,7 @@ namespace BFS = ::boost::filesystem;
 E::Worker::Worker()
 : Opts_Desc("Allowed options") {}
 
-E::Worker::~Worker(){}
-
-int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
+int E::Worker::execute(int argc, char* argv[]) {
     try {
         Set_Opts(argc, argv);
         
@@ -65,7 +63,7 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
 
             std::cout << Detailed_Version_String.str() << std::endl << std::endl;
             
-            std::cout << "Usage:  Worker_Name [Quest_File] [options]"
+            std::cout << "Usage:  Worker_MultiWorker [Quest_File] [options]"
                       << std::endl << std::endl
                       << Opts_Desc << std::endl;
             return 0;
@@ -73,9 +71,9 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
         
         /// \todo add ELOG way to communicate with user
         std::cout << "Evolvix Worker Version " << EVOLVIX_VERSION_DISPLAY << " is starting." << std::endl;
-        Load_Quest();
-        Apply_Model_Changes();
-        Run();
+        loadQuest();
+        run();
+        
     } catch(const std::exception& Ex_rpar) {
         ELOG(CRITICAL) << Ex_rpar.what();
         return 1;
@@ -88,102 +86,94 @@ void E::Worker::Set_Opts(int argc, char* argv[]) {
     namespace PO = ::boost::program_options;
     
     Define_Basic_Opts(argc, argv);
-    Define_Extra_Opts(argc, argv);
     
     if(BFS::exists("Evolvix_Config.txt")) {
         std::ifstream Config_stream("Evolvix_Config.txt");
         if(!Config_stream) {
             throw Worker_Exception("Could not open Evolvix_Config.txt");
         }
-        PO::store(PO::parse_config_file(Config_stream, Opts_Desc), Var_Map);
+        PO::store(PO::parse_config_file(Config_stream, Opts_Desc), variables_map);
     }
     
     PO::store(PO::command_line_parser(argc, argv)
               .options(Opts_Desc).positional(Pos_Opts_Desc).run(),
-              Var_Map);
-    PO::notify(Var_Map);
+              variables_map);
+    PO::notify(variables_map);
 }
 
 void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     namespace PO = ::boost::program_options;
+    
     Opts_Desc.add_options()
     ("Help,h", "Produce help message.")
     ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
     ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
-        "Change a field in the model. This overwrites data in the Quest file.");
+     "Change a field in the model. This overwrites data in the Quest file.");
     
     Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
 }
 
-void E::Worker::Define_Extra_Opts(int argc, char* argv[]) {}
-
 bool E::Worker::Help_Opt_Used() const {
-    return Var_Map.count("Help") > 0; //returns true if --help option used
+    return variables_map.count("Help") > 0; //returns true if --help option used
 }
 
-void E::Worker::Load_Quest() {
-    /// \todo Change the code in this function once the Internal_Rep class exists
-    namespace EIR = Evolvix::Internal_Rep;
+void E::Worker::loadQuest(){
     
-    std::string Quest_Path = Get_Quest_Path();
+    auto protobuf_msgs = openQuestProtobufFile(getQuestPath());
     
-    EIR::Protobuf::Quest* Internal_Rep_ptr = new EIR::Protobuf::Quest;
-    std::ifstream Quest_Stream(Quest_Path.c_str(), std::ios::in | std::ios::binary);
-    if(! Internal_Rep_ptr->ParseFromIstream(&Quest_Stream)) {
-        throw Worker_Exception("Failed to parse Quest file in the Worker.");
-    }
+    Apply_Model_Changes();
     
-    ELOG(INFO) << "Using Quest file at " << Quest_Path;
-    
-    EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
-    Int_Rep = EIR::Interface_Output(Internal_Rep_ptr);
-    Quest_Transform.Expand_Representation();
-    Int_Rep.Set_EIR__Simulation__Simulation_ID(0);
+    internal_representation.loadInstructions(protobuf_msgs->expressionlistmemory(0));
 }
-    
-std::string E::Worker::Get_Quest_Path() {
-    BFS::path Quest_Path;
-    if(Var_Map.count("Quest")) {
-        Quest_Path = Var_Map["Quest"].as<std::string>();
+
+std::string E::Worker::getQuestPath() {
+    BFS::path quest_path;
+    if(variables_map.count("Quest")) {
+        quest_path = variables_map["Quest"].as<std::string>();
     }
     else {
-        Quest_Path = BFS::current_path();
-        if (BFS::exists(Quest_Path / "Debug" / "Default_Quest.Evolvix.epb")) {
-            Quest_Path = Quest_Path / "Debug" / "Default_Quest.Evolvix.epb";
+        quest_path = BFS::current_path();
+        if (BFS::exists(quest_path / "Debug" / "Default_Quest.Evolvix.epb")) {
+            quest_path = quest_path / "Debug" / "Default_Quest.Evolvix.epb";
         }
         else {
-            Quest_Path = BFS::current_path() / "Default_Quest.Evolvix.epb";
+            quest_path = BFS::current_path() / "Default_Quest.Evolvix.epb";
         }
     }
 
-    if (!BFS::exists(Quest_Path)) {
+    if (!BFS::exists(quest_path)) {
         std::stringstream stream;
-        stream << "Could not find Quest file at " << Quest_Path.string();
+        stream << "Could not find Quest file at " << quest_path.string();
         throw Worker_Exception(stream.str());
     }
-    return Quest_Path.string();
+    ELOG(INFO) << "Using Quest file at " << quest_path.string();
+    
+    return quest_path.string();
 }
 
 void E::Worker::Apply_Model_Changes() {
-    if(Var_Map.count("Change_Model") == 0) return;
+    if(variables_map.count("Change_Model") == 0) return;
     
     std::vector<Model_Change> Changes
-        = Var_Map["Change_Model"].as<std::vector<Model_Change>>();
+        = variables_map["Change_Model"].as<std::vector<Model_Change>>();
     
     Warn_If_Duplicates(Changes);
-    
+
     for(auto Change : std::move(Changes)) {
         std::string Part_Name = Change.Get_Field();
         double Amount;
-
+        
+        std::cout << "Change model: " << Change.Get_Field() << "  Value: " << Change.Get_Value() << std::endl;
         bool Success = true;
         try {
             Amount = boost::lexical_cast<double>(Change.Get_Value());
-            if(! Int_Rep.Set_EIR__Part__Amount_Initial(std::move(Part_Name), Amount)) Success = false;
+            ELOG(CRITICAL) << "The change model flag is not currently implemented in this version of Evolvix.";
+            Success = false;
+            // if(! Int_Rep.Set_EIR__Part__Amount_Initial(std::move(Part_Name), Amount)) Success = false;
         } catch(const boost::bad_lexical_cast& Ex_rpar) {
             Success = false;
         }
-
+        
         if(!Success) {
             std::stringstream ss;
             ss << "Could not change model. Invalid option. "
@@ -214,7 +204,7 @@ void E::Worker::Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar
     }
 }
 
-void E::Worker::Run() {
+void E::Worker::run() {
     throw Worker_Exception("Cannot run the Worker base class. Make sure "
                            "that the main function creates a derived Worker "
                            "object. Also check that the virtual Run() function "

@@ -20,7 +20,7 @@ Evolvix Quest DoubleOscillation_Dynamics  (
 )
 
     
-!L  Simulate stochastically until 100
+!L Simulate stochastically until 100
 Simulate deterministically until 100
  
 
@@ -31,24 +31,45 @@ Initial Amount of Foxes         = 40
 Initial Amount of Rabbits       = 150
 
 
- 
- 
- 
-TimeSeries  ( 
-        Report Simultaneously the Amount of Part	 Lynx, Hares , Foxes,Lynx, Lynx,Rabbits, Foxes,Rabbits 
+TimeSeries DefaultAmount (
+	Report Separately the Amount of Part Foxes, Rabbits
 )
-TimeSeries  ( 
-        Report Separately the Amount of Part         Lynx, Hares , Foxes, Rabbits
+
+TimeSeries DefaultFlux (
+	Report Separately the Flux of Part Lynx, Hares
 )
-TimeSeries  (  
-        Report Separately the Flux of Part           Lynx, Hares , Foxes, Rabbits
-) 
-TimeSeries  (  
-        Report Simultaneously the Flux of Part       Lynx, Hares , Foxes, Rabbits
+
+TimeSeries StepTime (
+		Report Separately the Flux of Part Lynx, Hares
+        Report whenever values change by 0.2 :[Time] 		
+)
+
+TimeSeries From_Until_Above_Below ( 
+        Report Separately the Amount of Part Lynx, Hares
+        From 20
+        Until 80
+        Ignore values below 4000  :["Animal"]
+        Ignore values above 10000 :["Animal"]
+)
+
+TimeSeries Filter (  
+        Report Simultaneously the Flux of Part Foxes, Rabbits
+        From 40
+        Until 80
+        Report whenever values change by 0.1 :[Relative]              
 ) 
 
+TimeSeries CrossingTimes (  
+        Report Simultaneously the Flux of Part Lynx, Hares
+        Report values when crossing times 10,35,18,20,70            
+) 
 
- 
+TimeSeries CrossingValues (  
+        Report Separately the Amount of Part Lynx, Hares
+        Report times when crossing values 8500, 15000
+)
+
+
 !L *************  Model 1
 
  

@@ -55,7 +55,6 @@ add_library(TSM_Lib STATIC
     ${TSM_Headers} 
 	${TSM_CPP_FIles}
 )
-	
-	
-add_dependencies(TSM_Lib Internal_Rep_Lib)
+
+include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 	
