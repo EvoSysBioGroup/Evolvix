@@ -33,17 +33,6 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
-    include("${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake")
-    include(Evolvix_External_Dependencies)
-    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
-    
-    include_directories("${EVOLVIX_SOURCE_DIR}")
-    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-endif()
-
-Set_Up_External_Project_boost()
-
 # Set the project name
 project(Workers)
 
@@ -60,6 +49,7 @@ add_library(Worker_Lib STATIC
 target_link_libraries(Worker_Lib
     Internal_Rep_Lib
     Logger_Lib
+    TIMESERIES_OBSERVER_0_1_0
     BOOST_FILESYSTEM_LIB
     BOOST_SYSTEM_LIB
     BOOST_LOG_LIB
@@ -74,12 +64,6 @@ if(UNIX AND NOT APPLE) #if Linux
    target_link_libraries(Worker_Lib rt) #already checked that rt exists
 endif()
 
-#######################
-##    
-#  TSO 
-## 
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-    
 #######################
 ##
 #  MultiWorker

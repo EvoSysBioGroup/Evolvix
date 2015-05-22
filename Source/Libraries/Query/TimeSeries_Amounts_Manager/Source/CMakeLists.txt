@@ -52,9 +52,8 @@ file(GLOB TSM_CPP_FIles "./*.cpp")
 
 #Construct the library
 add_library(TSM_Lib STATIC
+    TIMESERIES_OBSERVER_0_1_0
     ${TSM_Headers} 
 	${TSM_CPP_FIles}
 )
-
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
 	

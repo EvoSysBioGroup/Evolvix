@@ -67,12 +67,10 @@ add_library(CFD_Lib STATIC
     ${CFD_CPP_Files}
 )
 
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-
 target_link_libraries(CFD_Lib
     Internal_Rep_Lib
     Logger_Lib
-    TSM_Lib
+    TIMESERIES_OBSERVER_0_1_0
     MUPARSER_LIB
 )
 
