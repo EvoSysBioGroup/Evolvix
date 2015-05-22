@@ -181,17 +181,42 @@ TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
     EXPECT_EQ(1, Info.first);
 }
 
-TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
-    std::string Cmd1 = "Worker_MultiWorker Quest_Files/Transcription_Translation.epb";
-    auto Info_Positional
-        = Get_Ret_Code_And_Output(Cmd1.c_str());
-
-    std::string Cmd2 = "Worker_MultiWorker -qQuest_Files/Transcription_Translation.epb";
-    auto Info_Explicit
-        = Get_Ret_Code_And_Output(Cmd2.c_str());
+TEST_F(Prog_Opts_Tests, Bad_Quest_Fails_Gracefully) {
+    std::string Cmd = "Worker_MultiWorker Quest_Files/garbage.epb";
+    auto run_garbage = Get_Ret_Code_And_Output(Cmd.c_str());
     
     remove_ts_output(BFS::current_path().string());
+    
+    //check that the worker caught the issue and failed in a controlled way
+    EXPECT_EQ(1, run_garbage.first);
+    EXPECT_FALSE(Regex_Found(run_garbage.second, Run_Regex));
+    
+}
 
+TEST_F(Prog_Opts_Tests, DISABLED_Old_Quest_Format_Fails_Gracefully) {
+    std::string Cmd = "Worker_MultiWorker Quest_Files/int_rep_0.1.epb";
+    auto run_old = Get_Ret_Code_And_Output(Cmd.c_str());
+    
+    remove_ts_output(BFS::current_path().string());
+    
+    // This will cause a segmentation fault in protocol buffers
+    // This should be handled better, but it's not, so this is what we have
+    // The worker should be able to catch this and throw a return code and message
+    EXPECT_EQ(1, run_old.first);
+    boost::regex handled_segfault = boost::regex("Some useful message");
+    EXPECT_TRUE(Regex_Found(run_old.second, handled_segfault));
+    EXPECT_FALSE(Regex_Found(run_old.second, Run_Regex));
+}
+
+TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
+    std::string Cmd1 = "Worker_MultiWorker Quest_Files/Transcription_Translation.epb";
+    auto Info_Positional = Get_Ret_Code_And_Output(Cmd1.c_str());
+    
+    std::string Cmd2 = "Worker_MultiWorker -qQuest_Files/Transcription_Translation.epb";
+    auto Info_Explicit = Get_Ret_Code_And_Output(Cmd2.c_str());
+    
+    remove_ts_output(BFS::current_path().string());
+    
     //check that the worker ran
     EXPECT_EQ(0, Info_Positional.first);
     EXPECT_EQ(0, Info_Explicit.first);
