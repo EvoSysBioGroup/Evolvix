@@ -36,93 +36,11 @@ Construct::Construct() {
 
 Construct::~Construct() {}
 
-
-uintptr_t Construct::_insert(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth, uintptr_t value, bool &isPresent_ptr) {
-	ELOG(INFO) << "Inserting key: " << key << " to tree depth: " << depth << " node*: " << node_ptr <<  " \n";
-	RootNode = RootNode->Put(key, keyLength, value, depth);
-	return (uintptr_t)nullptr;
-
-
-	/*
-	if (!(*node_ptr)) {
-		ELOG(INFO) << "Empty Construct, adding the key as a leaf node\n";
-		*node_ptr = new ConstructLeafNode(key, keyLength, value, nullptr);
-		return (uintptr_t)nullptr;
-	}
-	// check if it is a leaf node
-	if ((*node_ptr)->IsLeaf()) {
-		ELOG(DEBUG) << "in leaf node\n";
-		//ConstructLeafNode* leaf = (ConstructLeafNode*)node_ptr.get();
-		// check if we are updating an existing value in the leafNode
-		if ((*node_ptr)->Matches(&key[depth], keyLength-depth)) {
-			// update value in the leaf node
-			return (*node_ptr)->UpdateValue(value);
-		}
-		// New value, we must split the leaf into a Nodetype4
-		// TODO: create a new leaf with stale previous pointer. this previous pointer can be updated
-		// only after creating a new node out of it.
-		//auto newLeaf_ptr= std::unique_ptr<ConstructLeafNode>();
-		auto newLeaf_ptr = new ConstructLeafNode(&key[depth], keyLength-depth, value, *node_ptr);
-		//temp= std::unique_ptr<Node>((node_ptr)->UpgradeToNode(newLeaf_ptr.get()));
-		*node_ptr = (*node_ptr)->UpgradeToNode(newLeaf_ptr, depth);
-		return (uintptr_t) nullptr;
-	}
-
-	ELOG(DEBUG) << "number of children: " << (*node_ptr)->GetChildrenCount() << "\n";
-	if ((*node_ptr)->GetPrefixLength()) {
-		ELOG(DEBUG) << "Internal node has a prefix\n";
-		PrefixLenType prefixDiff = (*node_ptr)->FindCommonPrefix(&key[depth], keyLength-depth);
-		ELOG(DEBUG) << "prefix mismatch index: " << prefixDiff << " prefixLen: "
-				<< (*node_ptr)->GetPrefixLength() << "\n";
-		if (prefixDiff >= (*node_ptr)->GetPrefixLength()) {
-			depth += (*node_ptr)->GetPrefixLength();
-			goto RECURSE_SEARCH;
-		}
-		// Split the commonPrfix and branch based on mismatch position
-		// and add the new leaf to the newly created node
-		//temp = std::unique_ptr<Node>((node_ptr)->SplitPrefix(&key[depth],keyLength-depth,prefixDiff));
-		*node_ptr = (*node_ptr)->SplitPrefix(&key[depth],keyLength-depth,prefixDiff);
-		//Node_ptr Leaf_ptr= std::unique_ptr<ConstructLeafNode>(new ConstructLeafNode(key, keyLength, value, node_ptr));
-		auto Leaf_ptr = new ConstructLeafNode(key, keyLength, value, *node_ptr);
-		Leaf_ptr->UpdateLeaf(depth+prefixDiff);
-		(*node_ptr)->Insert(key[depth+prefixDiff], Leaf_ptr);
-		return (uintptr_t) nullptr;
-	}
-RECURSE_SEARCH:
-	    // Find a child to recurse to
-		ELOG(DEBUG) << "Trying to find a child in the node " << key[depth] << " in a Construct \n";
-		Node** child = (*node_ptr)->GetChild(key[depth]);
-		ELOG(DEBUG) << "returned after FindChild Child: " << child << "\n";
-	    if (child) {
-	    	//ELOG(DEBUG) << " depth: " << depth << "\n" ;
-	    	//if(!(*child)->IsLeaf())
-	    	//	ELOG(DEBUG) << " childrenCount " << (*child)->GetChildrenCount() << " \n" ;
-	        return _insert(child, key, keyLength, depth+1, value, isPresent_ptr);
-	    }
-	    else
-	    	ELOG(DEBUG) << "Find child returned nullptr \n";
-
-	    // No child, node goes within us
-	    //Node_ptr leaf = std::unique_ptr<ConstructLeafNode>(new ConstructLeafNode(key, keyLength, value, node_ptr));
-	    auto leaf = new ConstructLeafNode(key, keyLength, value, *node_ptr);
-	    (*node_ptr)->Insert(key[depth], leaf);
-	    leaf->UpdateLeaf(depth);
-	    return (uintptr_t)nullptr;
-	    */
-}
-
-uintptr_t Construct::Insert(KeyType key[], KeyLenType keyLength,uintptr_t value) {
-	bool isPresent = false;
+void Construct::Insert(KeyType key[], KeyLenType keyLength,uintptr_t value) {
 	ELOG(INFO) << "--------------------------------------------------------------\n";
-	//Node* root = RootNode.get();
-	uintptr_t oldValue = this->_insert(&RootNode, key, keyLength, 0, value, isPresent);
-	//RootNode = std::move(std::unique_ptr<Node>(root));
-	//ELOG(DEBUG) << "type of root node " << RootNode->IsLeaf() << " \n";
-	if (isPresent)
-	{
-		this->NumberOfKeys++;
-	}
-	return oldValue;
+	size_t depth = 0;
+	RootNode = RootNode->Put(key, keyLength, value, depth);
+
 }
 
 /**
@@ -136,42 +54,18 @@ uintptr_t Construct::Insert(KeyType key[], KeyLenType keyLength,uintptr_t value)
 
 
 uintptr_t Construct::Search(KeyType key[], KeyLenType keyLen) {
-    Node* node = this->RootNode;
-    Node** child;
 	ELOG(INFO) << "--------------------------------------------------------------\n";
     ELOG(INFO) << "Calling search for the key: " << key << " keylen: " << keyLen  <<"\n";
     ELOG(DEBUG) << "RootNode = " << this->RootNode << "\n";
-    PrefixLenType prefixLen, depth = 0;
-    while (node) {
-    	// Might be a leaf
-        if (node->IsLeaf()) {
-        	ELOG(DEBUG) << "depth: " << depth << " Is leaf \n";
-            // Check if the expanded path matches
-            if (node->Matches(&key[depth], keyLen-depth)) {
-        		ELOG(DEBUG) << " Leaf key matches \n";
-                return node->GetValue();
-            }
-            return (uintptr_t)nullptr;
-        }
-
-        // Bail if the prefix does not match
-        if (node->GetPrefixLength()) {
-        	ELOG(DEBUG) << "prefix while searching\n";
-        	prefixLen = (node)->FindCommonPrefix(&key[depth], keyLen-depth);
-            if (prefixLen != node->GetPrefixLength())
-                return (uintptr_t)nullptr;
-            depth = depth + node->GetPrefixLength();
-        }
-        // Recursively search
-        child = node->GetChild(key[depth]);
-        node = (child) ? *child : nullptr;
-        if (node)
-            ELOG(DEBUG) << "searching for " << key[depth] << " child: " << child << "\n";
-        depth++;
-    }
-    return (uintptr_t)nullptr;
+    size_t depth = 0;
+    return this->RootNode->Get(key, keyLen, depth);
 }
+
 Node* Construct::_delete(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth) {
+
+	RootNode = RootNode->Erase(key, keyLength,  depth);
+	return (uintptr_t)nullptr;
+
 	// if the node is null, search terminated. This is the case for empty tree or no key matching
 	if (!(*node_ptr)) {
 		std::cout << "[delete] the node is null \n";

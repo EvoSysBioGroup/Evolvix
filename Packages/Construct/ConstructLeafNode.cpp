@@ -141,9 +141,9 @@ void ConstructLeafNode::AppendKeyToFront(KeyType* key, size_t size) {
 	this->KeyLength += size;
 }
 
-void ConstructLeafNode::AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size) {
+void ConstructLeafNode::AppendKeyToFront(Node& node, size_t size) {
 	KeyType_ptr newConstructKey(new KeyType[this->KeyLength + size]);
-	prefix_ptr->CopyToArray(newConstructKey.get());
+	node->CopyPrefixToArray(newConstructKey.get());
 	memcpy(&newConstructKey.get()[size], this->ConstructKey.get(), this->KeyLength);
 	this->ConstructKey = std::move(newConstructKey);
 	this->KeyLength += size;
@@ -182,6 +182,41 @@ Node* ConstructLeafNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t valu
 	}
 }
 
+uintptr_t ConstructLeafNode::Get(KeyType key[], KeyLenType keyLength,size_t depth) {
+	 if (this->Matches(&key[depth], keyLength-depth)) {
+		 ELOG(DEBUG) << " Leaf key matches \n";
+	     return this->GetValue();
+	 }
+	 return (uintptr_t)nullptr;
+}
+
+Node* ConstructLeafNode::Erase(KeyType key[], KeyLenType keyLength,size_t depth) {
+	ELOG(DEBUG) << "[Erase] In leaf node\n";
+	if (this->IsEmpty) {
+		ELOG(DEBUG) << "Construct is Empty, nothing to delete\n";
+		// maybe raise an exception ??
+		return this;
+	} else {
+		if(this->Matches(&key[depth], keyLength-depth)) {
+			ELOG(DEBUG) << "[Erase] Leaf matches with the key, hence deleting the leaf node\n";
+			return nullptr;
+		}else {
+			// since the leaf doesn't match, just return the same leaf or raise
+			// an exception and catch it in the higher level
+			ELOG(DEBUG) << "[Erase] Leaf doesn't match with the key, hence returning nullptr\n";
+			return this;
+		}
+	}
+}
+
+void ConstructLeafNode::CompressSingleChildNode(KeyType& key , Node& node) {
+	std::cout << "if the single child is leaf \n";
+	// call change to leaf API (pass the prefix of this node and key )
+	this->AppendKeyToFront(key, 1);
+	this->AppendKeyToFront(node, node.GetPrefixLength());
+	// remove the link of child previous and next of parent node
+	this->UpdateLeaf(node.GetPreviousInternalNode());
+}
 
 
 

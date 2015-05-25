@@ -36,13 +36,7 @@ ConstructInternalNode::~ConstructInternalNode() {
 }
 
 void ConstructInternalNode::Insert(KeyType key, Node* child) {
-
 	State_ptr = State_ptr->Insert(key, child);
-	/*if (State_ptr.get() != newStatePtr) {
-		std::cout <<  "changing the node state \n";
-		State_ptr = newStatePtr;
-	}
-	*/
 }
 
 Node** ConstructInternalNode::GetChild(KeyType key) {
@@ -52,38 +46,10 @@ Node** ConstructInternalNode::GetChild(KeyType key) {
 Node* ConstructInternalNode::Delete(KeyType key) {
 	State_ptr = State_ptr->Delete(key);
 	if (State_ptr->DeleteNode) {
-		std::cout << "the node has only one child \n";
-		// The node has only one child in it, make it as a leaf
+		std::cout << "[Erase]the node has only one child \n";
 		KeyValuePair pair = State_ptr->GetFirstKeyValuePair();
 		Node* child = *(pair.second);
-		if (!(child->IsLeaf())) {
-			// if the single child in the node is not a leaf
-			ConstructInternalNode* intNode = (ConstructInternalNode*)child;
-			// modify the prefix of this node by adding the key and child's prefix to this node
-			if (!Prefix_ptr) {
-				this->Prefix_ptr = std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode());
-			}
-			// add to text node
-			this->Prefix_ptr->AppendTextNode(&pair.first, 1);
-			this->Prefix_ptr->AppendTextNode(intNode->Prefix_ptr.get());
-			// remove the links of the child's previous and return the child so that node_ptr is modified
-			intNode->PrevNode_ptr = this->PrevNode_ptr;
-			// move the prefix ptr to the child prefix_ptr
-			intNode->Prefix_ptr = std::move(this->Prefix_ptr);
-			//update Child node's prefix length
-			intNode->PrefixLength += this->PrefixLength + 1;
-			// update the parent index in the previous pointer
-		}
-		else {
-			// if the single child is a leaf node
-			std::cout << "if the single child is leaf \n";
-			ConstructLeafNode* leaf = (ConstructLeafNode*)child;
-			// call change to leaf API (pass the prefix of this node and key )
-			leaf->AppendKeyToFront(&pair.first, 1);
-			leaf->AppendKeyToFront(this->Prefix_ptr.get(), this->PrefixLength);
-			// remove the link of child previous and next of parent node
-			leaf->UpdateLeaf(this->PrevNode_ptr);
-		}
+		chid->CompressSingleChildNode(pair.first, *this);
 		return child;
 	}
 	return this;
@@ -214,6 +180,7 @@ void ConstructInternalNode::UpdateChildIndex() {
 
 
 Node* ConstructInternalNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t value, size_t depth){
+
 	if (this->GetPrefixLength()) {
 		ELOG(DEBUG) << "Internal node has a prefix\n";
 		PrefixLenType prefixDiff = this->FindCommonPrefix(&key[depth], Keylength-depth);
@@ -225,8 +192,6 @@ Node* ConstructInternalNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t 
 		}
 		// Split the commonPrfix and branch based on mismatch position
 		// and add the new leaf to the newly created node
-		//temp = std::unique_ptr<Node>((node_ptr)->SplitPrefix(&key[depth],keyLength-depth,prefixDiff));
-		//Node_ptr Leaf_ptr= std::unique_ptr<ConstructLeafNode>(new ConstructLeafNode(key, keyLength, value, node_ptr));
 		auto newNode_ptr = this->SplitPrefix(&key[depth],Keylength-depth,prefixDiff, value);
 		auto Leaf_ptr = new ConstructLeafNode(key, Keylength, value, newNode_ptr);
 		Leaf_ptr->UpdateLeaf(depth+prefixDiff);
@@ -237,42 +202,97 @@ Node* ConstructInternalNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t 
 		// Find a child to recurse to
 		ELOG(DEBUG) << "Trying to find a child in the node " << key[depth] << " in a Construct \n";
 		Node** child = this->GetChild(key[depth]);
-		/*
-		try {
-			myIterator = this->GetChild(key[depth]);
-			*myIterator = myIterator->put(...);
-		} catch(no key exception) {
-			//log message
-		}
-
-		/*overloaded assignment operator in class of child type
-		const Node& operator=(const Node& other) {
-			if(this == &other) {
-				//do not do anything
-			} else {
-				this->x = other.x;
-				//assign everything
-			}
-		}
-	*/
 		ELOG(DEBUG) << "returned after FindChild Child: " << child << "\n";
 		if (child) {
-			//ELOG(DEBUG) << " depth: " << depth << "\n" ;
-			//if(!(*child)->IsLeaf())
-			//	ELOG(DEBUG) << " childrenCount " << (*child)->GetChildrenCount() << " \n" ;
 			*child = (*child)->Put(key, Keylength,value, depth+1);
 			return this;
-			// way to pass depth
 		}
 		else
 			ELOG(DEBUG) << "Find child returned nullptr \n";
 
 		// No child, node goes within us
-		//Node_ptr leaf = std::unique_ptr<ConstructLeafNode>(new ConstructLeafNode(key, keyLength, value, node_ptr));
 		auto leaf = new ConstructLeafNode(key, Keylength, value, this);
 		this->Insert(key[depth], leaf);
 		leaf->UpdateLeaf(depth);
 		return this;
 }
 
+uintptr_t ConstructInternalNode::Get(KeyType key[], KeyLenType keyLength,size_t depth) {
+	if (this->GetPrefixLength()) {
+		size_t prefixLen = this->FindCommonPrefix(&key[depth], keyLength-depth);
+		if (prefixLen != this->GetPrefixLength())
+			return (uintptr_t)nullptr;
+		depth = depth + this->GetPrefixLength();
+	}
+	// Recursively search
+	Node** child = this->GetChild(key[depth]);
+	if (child) {
+		return (*child)->Get(key, keyLength, depth + 1);
+	}
+}
 
+Node* ConstructInternalNode::Erase(KeyType key[], KeyLenType keyLength,size_t depth) {
+	ELOG(DEBUG) << "[Erase] In internal node\n";
+
+	// Bail if the prefix does not match
+	if (this->GetPrefixLength()) {
+		ELOG(DEBUG) << "[Erase] the internal node has a prefix \n";
+		int prefixLen = this->FindCommonPrefix(&key[depth], keyLength-depth);
+		if (prefixLen != this->GetPrefixLength()) {
+			return this;
+		}
+		depth += this->GetPrefixLength();
+	}
+
+	// Find Child Node
+	Node** child = this->GetChild(key[depth]);
+	if (!child) {
+		std::cout << "[Erase] Child is NULL, hence return the same node\n";
+		return this;
+	}
+	// if the erase API returns null, then the leaf gets deleted
+	Node* node_ptr;
+	if ((node_ptr = (*child)->Erase(key, keyLength, depth+1)) == nullptr) {
+		return this->Delete(key[depth]);
+	} else {
+		*child  = node_ptr;
+		this->UpdateChildIndex();
+		return this;
+	}
+}
+
+void ConstructInternalNode::CompressSingleChildNode(KeyType& key , Node& node) {
+	// modify the prefix of this node by adding the key and child's prefix to this node
+	if (!node.GetPrefixNode()) {
+		node.SetPrefixNode(new ConstructInternalTextNode());
+	}
+	node.GetPrefixNode()->AppendToPrefixNode(key, 1);
+	node.GetPrefixNode()->AppendToPrefixNode(this->Prefix_ptr.get());
+	/*
+	if (!node.Prefix_ptr) {
+		node.Prefix_ptr = std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode());
+	}
+	// add to text node
+	node.Prefix_ptr->AppendTextNode(key, 1);
+	node.Prefix_ptr->AppendTextNode(this->Prefix_ptr.get());
+	*/
+	// remove the links of the child's previous and return the child so that node_ptr is modified
+	this->PrevNode_ptr = node.GetPreviousInternalNode();
+	// move the prefix ptr to the child prefix_ptr
+	this->Prefix_ptr = std::move(node.GetPrefixNode());
+	//update Child node's prefix length
+	this->PrefixLength += node.GetPrefixLength() + 1;
+	// update the parent index in the previous pointer
+}
+
+
+void ConstructInternalNode::CopyPrefixToArray(KeyType* key) {
+	return this->Prefix_ptr->CopyToArray(key);
+}
+
+ConstructInternalTextNode* ConstructInternalNode::GetPrefixNode() {
+	return this->Prefix_ptr.get();
+}
+void ConstructInternalNode::SetPrefixNode(ConstructInternalTextNode* Prefix_in) {
+	this->Prefix_ptr = std::move(Prefix_in);
+}

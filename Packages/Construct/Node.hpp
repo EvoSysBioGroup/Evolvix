@@ -14,6 +14,8 @@
 #include <algorithm>
 #include <iostream>
 
+#include "ConstructInternalTextNode.hpp"
+
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 typedef std::uint32_t PrefixLenType;
@@ -25,6 +27,15 @@ public:
 	virtual ~Node();
 	// Operations in InternalNode
 	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth);
+	virtual uintptr_t Get(KeyType key[], KeyLenType keyLength,size_t depth);
+	virtual Node* Erase(KeyType key[], KeyLenType keyLength, size_t depth);
+	virtual void CompressSingleChildNode(KeyType& key , Node& node);
+	virtual void CopyPrefixToArray(KeyType* key);
+
+	virtual void SetPrefixNode(ConstructInternalTextNode* Prefix_in);
+
+	virtual ConstructInternalTextNode* GetPrefixNode();
+
 	virtual void Insert(KeyType key, Node* child);
 	virtual Node* Delete(KeyType key);
 	virtual Node** GetChild(KeyType key);

@@ -72,7 +72,7 @@ public:
 
     uint8_t FlipSign(uint8_t KeyByte);
 	unsigned countZeros(uint16_t bitField);
-	uintptr_t Insert(KeyType key[], KeyLenType keyLength, uintptr_t value);
+	void Insert(KeyType key[], KeyLenType keyLength, uintptr_t value);
 	uintptr_t Search(KeyType key[], KeyLenType keyLen);
 	void Delete(KeyType key[], KeyLenType keyLen);
 	Node* GetFirstElement();
@@ -80,7 +80,6 @@ public:
 	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
 
 protected:
-	uintptr_t _insert(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth, uintptr_t value, bool &isPresent_ptr);
 	Node* _delete(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth);
 private:
 	Node* firstElement;

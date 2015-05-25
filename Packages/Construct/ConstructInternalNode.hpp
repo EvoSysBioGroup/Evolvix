@@ -49,6 +49,12 @@ public:
 	virtual void UpdateChildIndex();
 
 	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) override;
+	virtual uintptr_t Get(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual Node* Erase(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual void CompressSingleChildNode(KeyType& key , Node& node) override;
+	virtual void CopyPrefixToArray(KeyType* key) override;
+	virtual void SetPrefixNode (ConstructInternalTextNode* Prefix_in) override;
+	virtual ConstructInternalTextNode* GetPrefixNode() override;
 
 
 private:

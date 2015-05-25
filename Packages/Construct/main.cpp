@@ -8,6 +8,9 @@
 
 using namespace std;
 
+#ifdef ALLTESTS
+
+
 // Test Construct Insert
 TEST(ConstructInsert, String) {
 	// To test the string insert in Construct
@@ -27,8 +30,7 @@ TEST(ConstructInsert, String) {
 		key_ptr = (uint8_t*)inLine.c_str();
 		// length + 1 is to include the NULL added at the end of the string.
 		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
-		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
-		ASSERT_EQ(nullptr, (void*)result);
+		testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
 		line++;
 	}
 
@@ -47,7 +49,6 @@ TEST(ConstructInsert, String) {
 	}
 
 }
-#ifdef ALLTESTS
 
 TEST(ConstructInsert, GetFirstElementAndLastElement) {
 	Construct testConstruct;
@@ -66,8 +67,7 @@ TEST(ConstructInsert, GetFirstElementAndLastElement) {
 			key_ptr = (uint8_t*)inLine.c_str();
 			// length + 1 is to include the NULL added at the end of the string.
 			std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
-			result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
-			ASSERT_EQ(nullptr, (void*)result);
+			testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
 			line++;
 		}
 
@@ -142,8 +142,7 @@ TEST(ConstructIterate, NextElement) {
 		key_ptr = (uint8_t*)inLine.c_str();
 		// length + 1 is to include the NULL added at the end of the string.
 		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
-		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
-		ASSERT_EQ(nullptr, (void*)result);
+		testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
 		testMap[inLine] = (uintptr_t)line;
 		line++;
 	}
@@ -183,8 +182,7 @@ TEST(ConstructIterate, PrevElement) {
 		key_ptr = (uint8_t*)inLine.c_str();
 		// length + 1 is to include the NULL added at the end of the string.
 		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
-		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
-		ASSERT_EQ(nullptr, (void*)result);
+		testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
 		testMap[inLine] = (uintptr_t)line;
 		line++;
 	}
@@ -205,7 +203,6 @@ TEST(ConstructIterate, PrevElement) {
 		value = elt->GetValue();
 	} while (it != testMap.begin());
 }
-
 
 
 TEST(Construct, Delete) {
@@ -315,6 +312,8 @@ TEST(Construct, Delete) {
 	}
 }
 
+#endif
+
 
 TEST(ConstructDelete, DeleteAndIterate) {
 	// To test the string insert in Construct
@@ -335,8 +334,7 @@ TEST(ConstructDelete, DeleteAndIterate) {
 		key_ptr = (uint8_t*)inLine.c_str();
 		// length + 1 is to include the NULL added at the end of the string.
 		std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
-		result = testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
-		ASSERT_EQ(nullptr, (void*)result);
+		testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
 		testMap[inLine] = (uintptr_t)line;
 		line++;
 	}
@@ -392,4 +390,3 @@ TEST(ConstructDelete, DeleteAndIterate) {
 
 
 }
-#endif

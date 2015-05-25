@@ -67,6 +67,10 @@ public:
 	virtual void AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size);
 
 	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) override;
+	virtual uintptr_t Get(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual Node* Erase(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual void CompressSingleChildNode(KeyType& key , Node& node) override;
+
 
 private:
 	// The remaining part of the key stored in the leaf
