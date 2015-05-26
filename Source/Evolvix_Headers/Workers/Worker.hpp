@@ -125,11 +125,16 @@ private:
     void Apply_Model_Changes();
     
     ////////////////////////////////////////////////////////////////////////////////
-    ///  @brief     Applies changes to the model, which are specified via the
-    ///             command line or the Evolvix_Config.txt file.
-    ///  @throws    Worker_Exception if an invalid Model_Change is found.
+    ///  @brief     Checks to see if there are multiple requested changes
+    ///             for a single parameter and just gives warning if yes.
     ///
     void Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar) const;
+
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Checks if any unknown parameters were introduced on the
+    ///             command line for model changes and gives warning if yes.
+    ///
+    void Warn_If_New_Parameters(const std::vector<Model_Change>& Changes_rpar);
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Runs the Worker.

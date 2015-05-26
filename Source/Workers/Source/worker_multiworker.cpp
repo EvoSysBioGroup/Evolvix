@@ -44,6 +44,6 @@
 int main(int argc, char* argv[]) {
     Evolvix::multiWorker myWorker;
     int ret_code = myWorker.execute(argc, argv);
-    std::cout << "return code: " << ret_code << std::endl;
+    std::cout << "Multiworker return code: " << ret_code << std::endl;
     return ret_code;
 }

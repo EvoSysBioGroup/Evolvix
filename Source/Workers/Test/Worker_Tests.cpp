@@ -243,9 +243,7 @@ TEST_F(Prog_Opts_Tests, Change_Model_Single_Token) {
     auto Info
     = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5");
-    EXPECT_EQ(1, Info.first);
-// Until this option is reimplmented using the new internal rep, this should fail
-//    EXPECT_EQ(0, Info.first);
+    EXPECT_EQ(0, Info.first);
 
     Info
     = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
@@ -299,9 +297,7 @@ TEST_F(Prog_Opts_Tests, Change_Model_Multi_Token) {
     auto Info
     = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
                               "--Change_Model mRNA=5 Protein=2 Gene=6");
-    EXPECT_EQ(1, Info.first);
-// Until this option is reimplmented using the new internal rep, this should fail
-//    EXPECT_EQ(0, Info.first);
+    EXPECT_EQ(0, Info.first);
 
     Info
     = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
