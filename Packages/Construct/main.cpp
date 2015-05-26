@@ -49,9 +49,12 @@ TEST(ConstructInsert, String) {
 	}
 
 }
+#endif
 
 TEST(ConstructInsert, GetFirstElementAndLastElement) {
 	Construct testConstruct;
+	std::map<std::string,uintptr_t> testMap;
+	std::map<std::string, uintptr_t>::iterator itBegin, itEnd;
 
 		int len;
 		ifstream file("words.txt", std::ifstream::in);
@@ -68,16 +71,20 @@ TEST(ConstructInsert, GetFirstElementAndLastElement) {
 			// length + 1 is to include the NULL added at the end of the string.
 			std::cout << "trying to insert " << key_ptr << " and value: " << line << std::endl;
 			testConstruct.Insert(key_ptr, inLine.length()+1, (uintptr_t)line);
+			testMap[inLine] = (uintptr_t)line;
 			line++;
 		}
-
+		itBegin = testMap.begin();
+		itEnd = testMap.end();
+		--itEnd;
 		Node* first_element = testConstruct.GetFirstElement();
 		std::cout << "first element value: " << first_element->GetValue() << "\n";
-		ASSERT_EQ(1, first_element->GetValue());
+		ASSERT_EQ(itBegin->second, first_element->GetValue());
 		Node* last_element = testConstruct.GetLastElement();
-		ASSERT_EQ(line-1, last_element->GetValue());
+		ASSERT_EQ(itEnd->second, last_element->GetValue());
 
 }
+#ifdef ALLTESTS
 
 TEST(ConstructInsert, GetNextElement) {
 	Construct testConstruct;
@@ -312,8 +319,7 @@ TEST(Construct, Delete) {
 	}
 }
 
-#endif
-
+//#ifdef ALL_TESTS
 
 TEST(ConstructDelete, DeleteAndIterate) {
 	// To test the string insert in Construct
@@ -385,8 +391,6 @@ TEST(ConstructDelete, DeleteAndIterate) {
 		elt = elt->GetNextElement();
 		value = elt->GetValue();
 	}
-
-
-
-
 }
+
+#endif

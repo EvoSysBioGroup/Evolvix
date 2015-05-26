@@ -22,7 +22,8 @@ class ConstructLeafNode;
 
 typedef std::shared_ptr<Node> Node_ptr;
 
-typedef std::uint8_t KeyType;
+typedef std::uint8_t Byte;
+typedef std::vector<Byte> KeyType;
 typedef std::uint32_t KeyLenType;
 
 class Construct{
@@ -72,15 +73,12 @@ public:
 
     uint8_t FlipSign(uint8_t KeyByte);
 	unsigned countZeros(uint16_t bitField);
-	void Insert(KeyType key[], KeyLenType keyLength, uintptr_t value);
-	uintptr_t Search(KeyType key[], KeyLenType keyLen);
-	void Delete(KeyType key[], KeyLenType keyLen);
+	void Insert(KeyType key, uintptr_t value);
+	uintptr_t Search(KeyType key );
+	void Delete(KeyType key);
 	Node* GetFirstElement();
 	Node* GetLastElement();
-	//uintptr_t Delete(uint8_t key[], uint32_t keyLen);
 
-protected:
-	Node* _delete(Node** node_ptr, KeyType key[], KeyLenType keyLength, size_t depth);
 private:
 	Node* firstElement;
 	Node* lastElement;
@@ -89,7 +87,7 @@ enum PRINT_LEVELS {FATAL, WARN, INFO, DEBUG};
 
 struct ELOG
 {
-	bool print = true;
+	bool print = false;
 	ELOG(PRINT_LEVELS level)
 	{
 		switch(level){
