@@ -49,7 +49,7 @@ Node* ConstructInternalNode::Delete(KeyType key) {
 		std::cout << "[Erase]the node has only one child \n";
 		KeyValuePair pair = State_ptr->GetFirstKeyValuePair();
 		Node* child = *(pair.second);
-		chid->CompressSingleChildNode(pair.first, *this);
+		child->CompressSingleChildNode(&pair.first, this);
 		return child;
 	}
 	return this;
@@ -261,38 +261,29 @@ Node* ConstructInternalNode::Erase(KeyType key[], KeyLenType keyLength,size_t de
 	}
 }
 
-void ConstructInternalNode::CompressSingleChildNode(KeyType& key , Node& node) {
+
+void ConstructInternalNode::CompressSingleChildNode(KeyType* key , Node* node) {
+	ConstructInternalNode* IntNode = (ConstructInternalNode *) node;
 	// modify the prefix of this node by adding the key and child's prefix to this node
-	if (!node.GetPrefixNode()) {
-		node.SetPrefixNode(new ConstructInternalTextNode());
-	}
-	node.GetPrefixNode()->AppendToPrefixNode(key, 1);
-	node.GetPrefixNode()->AppendToPrefixNode(this->Prefix_ptr.get());
-	/*
-	if (!node.Prefix_ptr) {
-		node.Prefix_ptr = std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode());
+	if (!IntNode->Prefix_ptr) {
+		IntNode->Prefix_ptr = (std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode()));
 	}
 	// add to text node
-	node.Prefix_ptr->AppendTextNode(key, 1);
-	node.Prefix_ptr->AppendTextNode(this->Prefix_ptr.get());
-	*/
+	IntNode->Prefix_ptr->AppendTextNode(key, 1);
+	IntNode->Prefix_ptr->AppendTextNode(this->Prefix_ptr.get());
+
 	// remove the links of the child's previous and return the child so that node_ptr is modified
-	this->PrevNode_ptr = node.GetPreviousInternalNode();
+	this->PrevNode_ptr = IntNode->GetPreviousInternalNode();
 	// move the prefix ptr to the child prefix_ptr
-	this->Prefix_ptr = std::move(node.GetPrefixNode());
+	this->Prefix_ptr = std::move(IntNode->Prefix_ptr);
 	//update Child node's prefix length
-	this->PrefixLength += node.GetPrefixLength() + 1;
+	this->PrefixLength += IntNode->GetPrefixLength() + 1;
 	// update the parent index in the previous pointer
 }
+
 
 
 void ConstructInternalNode::CopyPrefixToArray(KeyType* key) {
 	return this->Prefix_ptr->CopyToArray(key);
 }
 
-ConstructInternalTextNode* ConstructInternalNode::GetPrefixNode() {
-	return this->Prefix_ptr.get();
-}
-void ConstructInternalNode::SetPrefixNode(ConstructInternalTextNode* Prefix_in) {
-	this->Prefix_ptr = std::move(Prefix_in);
-}

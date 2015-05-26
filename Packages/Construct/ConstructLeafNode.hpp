@@ -10,11 +10,9 @@
 
 #include "Node.hpp"
 #include "ConstructInternalNode.hpp"
-#include "ConstructInternalTextNode.hpp"
 #include <string.h>
 
 class ConstructInternalNode;
-class ConstructInternalTextNode;
 
 typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
@@ -64,12 +62,12 @@ public:
 	virtual void SetParentIndex(KeyValueSize index);
 	virtual KeyType* GetElementKey() const;
 	virtual void AppendKeyToFront(KeyType* key, size_t size);
-	virtual void AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size);
+	virtual void AppendKeyToFront(Node* node, size_t size);
 
 	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) override;
 	virtual uintptr_t Get(KeyType key[], KeyLenType keyLength,size_t depth) override;
 	virtual Node* Erase(KeyType key[], KeyLenType keyLength,size_t depth) override;
-	virtual void CompressSingleChildNode(KeyType& key , Node& node) override;
+	virtual void CompressSingleChildNode(KeyType* key , Node* node) override;
 
 
 private:

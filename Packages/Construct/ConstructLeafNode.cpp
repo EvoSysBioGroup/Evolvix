@@ -141,7 +141,7 @@ void ConstructLeafNode::AppendKeyToFront(KeyType* key, size_t size) {
 	this->KeyLength += size;
 }
 
-void ConstructLeafNode::AppendKeyToFront(Node& node, size_t size) {
+void ConstructLeafNode::AppendKeyToFront(Node* node, size_t size) {
 	KeyType_ptr newConstructKey(new KeyType[this->KeyLength + size]);
 	node->CopyPrefixToArray(newConstructKey.get());
 	memcpy(&newConstructKey.get()[size], this->ConstructKey.get(), this->KeyLength);
@@ -209,13 +209,13 @@ Node* ConstructLeafNode::Erase(KeyType key[], KeyLenType keyLength,size_t depth)
 	}
 }
 
-void ConstructLeafNode::CompressSingleChildNode(KeyType& key , Node& node) {
+void ConstructLeafNode::CompressSingleChildNode(KeyType* key , Node* node) {
 	std::cout << "if the single child is leaf \n";
 	// call change to leaf API (pass the prefix of this node and key )
 	this->AppendKeyToFront(key, 1);
-	this->AppendKeyToFront(node, node.GetPrefixLength());
+	this->AppendKeyToFront(node, node->GetPrefixLength());
 	// remove the link of child previous and next of parent node
-	this->UpdateLeaf(node.GetPreviousInternalNode());
+	this->UpdateLeaf(node->GetPreviousInternalNode());
 }
 
 

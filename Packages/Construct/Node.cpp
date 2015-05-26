@@ -21,7 +21,7 @@ Node* Node::Erase(KeyType key[], KeyLenType keyLength, size_t depth) {
 	throw "Unsupported Operation for this node";
 }
 
-void Node::CompressSingleChildNode(KeyType& key , Node& node) {
+void Node::CompressSingleChildNode(KeyType* key , Node* node) {
 	throw "Unsupported Operation for this node";
 }
 
@@ -29,13 +29,6 @@ void Node::CopyPrefixToArray(KeyType* key) {
 	throw " Unsupported Operation for this node";
 }
 
-void Node::SetPrefixNode(ConstructInternalTextNode* Prefix_in) {
-	throw " Unsupported Operation for this node";
-}
-
-ConstructInternalTextNode* Node::GetPrefixNode() {
-	throw " Unsupported Operation for this node";
-}
 
 
 
