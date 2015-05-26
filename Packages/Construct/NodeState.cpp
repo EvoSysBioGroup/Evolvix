@@ -10,12 +10,12 @@
 NodeState::NodeState(int KeySize, int ChildrenSize)
 	: Keys(KeySize), Children(ChildrenSize){}
 
-NodeState::NodeState(int KeySize, int ChildrenSize, KeyType KeyValue)
+NodeState::NodeState(int KeySize, int ChildrenSize, Byte KeyValue)
 	: Keys(KeySize,KeyValue), Children(ChildrenSize){}
 
 NodeState::~NodeState() {}
 
-NodeState* NodeState::Insert(KeyType key, ChildType child) {
+NodeState* NodeState::Insert(Byte key, ChildType child) {
 	int pos = 0;
 	KeyValuePair pair;
 	auto it = this->begin();
@@ -156,7 +156,7 @@ void NodeState4::DecrementSize() {
 	--length;
 }
 
-NodeState* NodeState4::Insert(KeyType key, ChildType child) {
+NodeState* NodeState4::Insert(Byte key, ChildType child) {
 	if (length < Max_Size) {
 		NodeState::Insert(key, child);
 		return this;
@@ -169,7 +169,7 @@ NodeState* NodeState4::Insert(KeyType key, ChildType child) {
 	}
 }
 
-ChildType* NodeState4::Search(KeyType key) {
+ChildType* NodeState4::Search(Byte key) {
 	auto it = this->begin();
 	for ( ; it!=this->end(); it++) {
 		KeyValuePair pair = *it;
@@ -193,7 +193,7 @@ void NodeState4::print() {
 }
 
 
-NodeState* NodeState4::Delete(KeyType key) {
+NodeState* NodeState4::Delete(Byte key) {
 	// find the element in the key array and delete it
 	this->print();
 	//auto itPair = std::equal_range(Keys.begin(), Keys.end(), key, compare);
@@ -241,7 +241,7 @@ void NodeState16::DecrementSize() {
 	--length;
 }
 
-NodeState* NodeState16::Insert(KeyType key, ChildType child) {
+NodeState* NodeState16::Insert(Byte key, ChildType child) {
 	if (length < Max_Size) {
 		NodeState::Insert(key, child);
 		return this;
@@ -254,7 +254,7 @@ NodeState* NodeState16::Insert(KeyType key, ChildType child) {
 	}
 }
 
-ChildType* NodeState16::Search(KeyType key) {
+ChildType* NodeState16::Search(Byte key) {
 	auto it = this->begin();
 	for ( ; it!=this->end(); it++) {
 		KeyValuePair pair = *it;
@@ -264,7 +264,7 @@ ChildType* NodeState16::Search(KeyType key) {
 //	return nullptr;
 }
 
-NodeState* NodeState16::Delete(KeyType key) {
+NodeState* NodeState16::Delete(Byte key) {
 	// find the element in the key array and delete it
 	auto it = std::find(Keys.begin(), Keys.end(), key);
 	int pos = it - Keys.begin();
@@ -323,7 +323,7 @@ void NodeState48::DecrementSize() {
 	--childLength;
 }
 
-NodeState* NodeState48::Insert(KeyType key, ChildType child) {
+NodeState* NodeState48::Insert(Byte key, ChildType child) {
 	if (childLength < Child_Size) {
 		int pos;
 		if ((pos = this->GetKeys()[key]) == 48) {
@@ -353,7 +353,7 @@ NodeState* NodeState48::Insert(KeyType key, ChildType child) {
 	}
 }
 
-ChildType* NodeState48::Search(KeyType key) {
+ChildType* NodeState48::Search(Byte key) {
 	int pos = GetKeys()[key];
 	if (pos != 48) {
 		return &GetChild()[pos];
@@ -369,7 +369,7 @@ ChildType* NodeState48::Search(KeyType key) {
 //	return nullptr;
 }
 
-NodeState* NodeState48::Delete(KeyType key) {
+NodeState* NodeState48::Delete(Byte key) {
 	// find the element in the key array and delete it
 	std::uint8_t pos = Keys[key];
 	Keys[key] = 48;
@@ -446,7 +446,7 @@ void NodeState256::DecrementSize() {
 	--length;
 }
 
-NodeState* NodeState256::Insert(KeyType key, ChildType child) {
+NodeState* NodeState256::Insert(Byte key, ChildType child) {
 		//ChildType child_ptr(child);
 		if (this->GetChild()[key]) {
 			this->IncrementSize();
@@ -459,7 +459,7 @@ NodeState* NodeState256::Insert(KeyType key, ChildType child) {
 		return this;
 }
 
-ChildType* NodeState256::Search(KeyType key) {
+ChildType* NodeState256::Search(Byte key) {
 	if (key == 'y')
 		std::cout << "child: " << GetChild()[key] << "\n";
 	if (!GetChild()[key])
@@ -474,7 +474,7 @@ ChildType* NodeState256::Search(KeyType key) {
 	 * */
 }
 
-NodeState* NodeState256::Delete(KeyType key) {
+NodeState* NodeState256::Delete(Byte key) {
 	// find the element in the key array and delete
 	Children[key] = nullptr;
 	this->DecrementSize();

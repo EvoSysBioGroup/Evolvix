@@ -11,7 +11,8 @@
 
 class ConstructInternalNode;
 
-typedef std::uint8_t KeyType;
+typedef std::uint8_t Byte;
+typedef std::vector<Byte> KeyType;
 typedef std::uint32_t KeyLenType;
 
 

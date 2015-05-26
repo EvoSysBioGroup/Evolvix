@@ -9,7 +9,7 @@
 
 ConstructLeafNode::ConstructLeafNode(): IsEmpty(true) {}
 
-ConstructLeafNode::ConstructLeafNode(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr)
+ConstructLeafNode::ConstructLeafNode(KeyType key, KeyLenType keyLen, uintptr_t value, Node* prev_ptr)
     : ConstructValue (value),
 	  PrevNode_ptr (prev_ptr),
 	  KeyLength (keyLen),
@@ -133,7 +133,7 @@ void ConstructLeafNode::SetParentIndex(KeyValueSize index) {
 	ParentIndex = index;
 }
 
-void ConstructLeafNode::AppendKeyToFront(KeyType* key, size_t size) {
+void ConstructLeafNode::AppendKeyToFront(Byte key, size_t size) {
 	KeyType_ptr newConstructKey(new KeyType[this->KeyLength + size]);
 	memcpy(newConstructKey.get(), key, size);
 	memcpy(newConstructKey.get() + size, this->ConstructKey.get(), this->KeyLength);
@@ -149,7 +149,7 @@ void ConstructLeafNode::AppendKeyToFront(Node* node, size_t size) {
 	this->KeyLength += size;
 }
 
-void ConstructLeafNode::UpdateLeaf(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr) {
+void ConstructLeafNode::UpdateLeaf(KeyType key, KeyLenType keyLen, uintptr_t value, Node* prev_ptr) {
 	  ConstructKey = std::unique_ptr<KeyType>(new KeyType[keyLen]);
 	  memcpy(ConstructKey.get(), key, keyLen * sizeof(KeyType));
 	  ConstructValue  = value;
@@ -158,7 +158,7 @@ void ConstructLeafNode::UpdateLeaf(KeyType key[], KeyLenType keyLen, uintptr_t v
 	  IsEmpty = false;
 }
 
-Node* ConstructLeafNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t value, size_t depth) {
+Node* ConstructLeafNode::Put(KeyType key, KeyLenType Keylength, uintptr_t value, size_t depth) {
 	ELOG(DEBUG) << "in leaf node\n";
 	if (this->IsEmpty) {
 		ELOG(DEBUG) << "If the Construct is empty\n";
@@ -182,7 +182,7 @@ Node* ConstructLeafNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t valu
 	}
 }
 
-uintptr_t ConstructLeafNode::Get(KeyType key[], KeyLenType keyLength,size_t depth) {
+uintptr_t ConstructLeafNode::Get(KeyType key, KeyLenType keyLength,size_t depth) {
 	 if (this->Matches(&key[depth], keyLength-depth)) {
 		 ELOG(DEBUG) << " Leaf key matches \n";
 	     return this->GetValue();
@@ -190,7 +190,7 @@ uintptr_t ConstructLeafNode::Get(KeyType key[], KeyLenType keyLength,size_t dept
 	 return (uintptr_t)nullptr;
 }
 
-Node* ConstructLeafNode::Erase(KeyType key[], KeyLenType keyLength,size_t depth) {
+Node* ConstructLeafNode::Erase(KeyType key, KeyLenType keyLength,size_t depth) {
 	ELOG(DEBUG) << "[Erase] In leaf node\n";
 	if (this->IsEmpty) {
 		ELOG(DEBUG) << "Construct is Empty, nothing to delete\n";
@@ -209,7 +209,7 @@ Node* ConstructLeafNode::Erase(KeyType key[], KeyLenType keyLength,size_t depth)
 	}
 }
 
-void ConstructLeafNode::CompressSingleChildNode(KeyType* key , Node* node) {
+void ConstructLeafNode::CompressSingleChildNode(Byte key , Node* node) {
 	std::cout << "if the single child is leaf \n";
 	// call change to leaf API (pass the prefix of this node and key )
 	this->AppendKeyToFront(key, 1);

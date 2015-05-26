@@ -27,29 +27,29 @@ ConstructInternalNode::ConstructInternalNode(ConstructLeafNode* currentleaf_ptr,
 	}
 	this->SetParentIndex(currentleaf_ptr->GetParentIndex());
 	std::cout << "Adding leaves to node \n";
-	this->Insert(currentleaf_ptr->GetElementKey()[commonPrefix], (Node*)currentleaf_ptr);
-	this->Insert(newLeaf_ptr->GetElementKey()[commonPrefix], (Node*)newLeaf_ptr);
+	this->Insert(currentleaf_ptr->GetElementKey()->at(commonPrefix), (Node*)currentleaf_ptr);
+	this->Insert(newLeaf_ptr->GetElementKey()->at(commonPrefix), (Node*)newLeaf_ptr);
 }
 
 
 ConstructInternalNode::~ConstructInternalNode() {
 }
 
-void ConstructInternalNode::Insert(KeyType key, Node* child) {
+void ConstructInternalNode::Insert(Byte key, Node* child) {
 	State_ptr = State_ptr->Insert(key, child);
 }
 
-Node** ConstructInternalNode::GetChild(KeyType key) {
+Node** ConstructInternalNode::GetChild(Byte key) {
 	return State_ptr->Search(key);
 }
 
-Node* ConstructInternalNode::Delete(KeyType key) {
+Node* ConstructInternalNode::Delete(Byte key) {
 	State_ptr = State_ptr->Delete(key);
 	if (State_ptr->DeleteNode) {
 		std::cout << "[Erase]the node has only one child \n";
 		KeyValuePair pair = State_ptr->GetFirstKeyValuePair();
 		Node* child = *(pair.second);
-		child->CompressSingleChildNode(&pair.first, this);
+		child->CompressSingleChildNode(pair.first, this);
 		return child;
 	}
 	return this;
@@ -80,7 +80,7 @@ Node* ConstructInternalNode::SplitPrefix(KeyType* key, KeyLenType currentkeylen,
 		newIntNode_ptr->Prefix_ptr->AppendTextNode(key, commonPrefix);
 	}
 	// Adjust the Prefix of the old node
-	KeyType mismatchKey = this->Prefix_ptr->GetKey(commonPrefix);
+	Byte mismatchKey = this->Prefix_ptr->GetKey(commonPrefix);
 	// add the key to new node created and add the old node as its child
 	newIntNode_ptr->Insert(mismatchKey, this);
 	this->PrefixLength -= (commonPrefix + 1);
@@ -179,11 +179,11 @@ void ConstructInternalNode::UpdateChildIndex() {
 
 
 
-Node* ConstructInternalNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t value, size_t depth){
+Node* ConstructInternalNode::Put(KeyType& key, KeyLenType Keylength, uintptr_t value, size_t depth){
 
 	if (this->GetPrefixLength()) {
 		ELOG(DEBUG) << "Internal node has a prefix\n";
-		PrefixLenType prefixDiff = this->FindCommonPrefix(&key[depth], Keylength-depth);
+		PrefixLenType prefixDiff = this->FindCommonPrefix(key[depth], Keylength-depth);
 		ELOG(DEBUG) << "prefix mismatch index: " << prefixDiff << " prefixLen: "
 				<< this->GetPrefixLength() << "\n";
 		if (prefixDiff >= this->GetPrefixLength()) {
@@ -217,7 +217,7 @@ Node* ConstructInternalNode::Put(KeyType key[], KeyLenType Keylength, uintptr_t 
 		return this;
 }
 
-uintptr_t ConstructInternalNode::Get(KeyType key[], KeyLenType keyLength,size_t depth) {
+uintptr_t ConstructInternalNode::Get(KeyType key, KeyLenType keyLength,size_t depth) {
 	if (this->GetPrefixLength()) {
 		size_t prefixLen = this->FindCommonPrefix(&key[depth], keyLength-depth);
 		if (prefixLen != this->GetPrefixLength())
@@ -231,7 +231,7 @@ uintptr_t ConstructInternalNode::Get(KeyType key[], KeyLenType keyLength,size_t 
 	}
 }
 
-Node* ConstructInternalNode::Erase(KeyType key[], KeyLenType keyLength,size_t depth) {
+Node* ConstructInternalNode::Erase(KeyType key, KeyLenType keyLength,size_t depth) {
 	ELOG(DEBUG) << "[Erase] In internal node\n";
 
 	// Bail if the prefix does not match
@@ -261,15 +261,14 @@ Node* ConstructInternalNode::Erase(KeyType key[], KeyLenType keyLength,size_t de
 	}
 }
 
-
-void ConstructInternalNode::CompressSingleChildNode(KeyType* key , Node* node) {
+void ConstructInternalNode::CompressSingleChildNode(Byte key , Node* node) {
 	ConstructInternalNode* IntNode = (ConstructInternalNode *) node;
 	// modify the prefix of this node by adding the key and child's prefix to this node
 	if (!IntNode->Prefix_ptr) {
 		IntNode->Prefix_ptr = (std::unique_ptr<ConstructInternalTextNode>(new ConstructInternalTextNode()));
 	}
 	// add to text node
-	IntNode->Prefix_ptr->AppendTextNode(key, 1);
+	IntNode->Prefix_ptr->AppendTextNode(&key, 1);
 	IntNode->Prefix_ptr->AppendTextNode(this->Prefix_ptr.get());
 
 	// remove the links of the child's previous and return the child so that node_ptr is modified
@@ -280,7 +279,6 @@ void ConstructInternalNode::CompressSingleChildNode(KeyType* key , Node* node) {
 	this->PrefixLength += IntNode->GetPrefixLength() + 1;
 	// update the parent index in the previous pointer
 }
-
 
 
 void ConstructInternalNode::CopyPrefixToArray(KeyType* key) {
