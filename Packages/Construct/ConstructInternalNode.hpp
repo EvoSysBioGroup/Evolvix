@@ -19,8 +19,7 @@
 class ConstructInternalTextNode;
 class ConstructLeafNode;
 
-typedef std::uint8_t Byte;
-typedef std::vector<Byte> KeyType;
+typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 typedef std::unique_ptr<NodeState> NodeState_ptr;
 typedef std::unique_ptr<ConstructInternalTextNode> TextNode_ptr;
@@ -31,9 +30,9 @@ public:
 	ConstructInternalNode(Node* prevConstructNode_ptr);
 	ConstructInternalNode(ConstructLeafNode* currentleaf_ptr, ConstructLeafNode* newLeaf_ptr, KeyLenType commonPrefix);
 	virtual ~ConstructInternalNode();
-	virtual void Insert(Byte key, Node* child);
-	virtual Node* Delete(Byte key);
-	virtual Node** GetChild(Byte key);
+	virtual void Insert(KeyType key, Node* child);
+	virtual Node* Delete(KeyType key);
+	virtual Node** GetChild(KeyType key);
 	virtual Node* GetPreviousInternalNode();
 	virtual PrefixLenType GetPrefixLength();
 	virtual size_t FindCommonPrefix(KeyType* key, KeyLenType currentKeylen);
@@ -49,11 +48,14 @@ public:
 	virtual Node* getLastChild();
 	virtual void UpdateChildIndex();
 
-	virtual Node* Put(KeyType& key, KeyLenType keyLength, uintptr_t value, size_t depth) override;
-	virtual uintptr_t Get(KeyType key, KeyLenType keyLength,size_t depth) override;
-	virtual Node* Erase(KeyType key, KeyLenType keyLength,size_t depth) override;
-	virtual void CompressSingleChildNode(Byte key , Node* node) override;
+	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) override;
+	virtual uintptr_t Get(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual Node* Erase(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual void CompressSingleChildNode(KeyType& key , Node& node) override;
 	virtual void CopyPrefixToArray(KeyType* key) override;
+	virtual void SetPrefixNode (ConstructInternalTextNode* Prefix_in) override;
+	virtual ConstructInternalTextNode* GetPrefixNode() override;
+
 
 private:
 	NodeState* State_ptr;

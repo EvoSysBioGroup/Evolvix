@@ -10,18 +10,18 @@
 Node::Node() {}
 Node::~Node() {}
 // Operations in InternalNode
-Node* Node::Put(KeyType key, KeyLenType keyLength, uintptr_t value, size_t depth) {
+Node* Node::Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) {
 	throw "Unsupported Operation for this node";
 }
-uintptr_t Node::Get(KeyType key, KeyLenType keyLength,size_t depth) {
-	throw "Unsupported Operation for this node";
-}
-
-Node* Node::Erase(KeyType key, KeyLenType keyLength, size_t depth) {
+uintptr_t Node::Get(KeyType key[], KeyLenType keyLength,size_t depth) {
 	throw "Unsupported Operation for this node";
 }
 
-void Node::CompressSingleChildNode(Byte key , Node* node) {
+Node* Node::Erase(KeyType key[], KeyLenType keyLength, size_t depth) {
+	throw "Unsupported Operation for this node";
+}
+
+void Node::CompressSingleChildNode(KeyType& key , Node& node) {
 	throw "Unsupported Operation for this node";
 }
 
@@ -29,24 +29,23 @@ void Node::CopyPrefixToArray(KeyType* key) {
 	throw " Unsupported Operation for this node";
 }
 
+void Node::SetPrefixNode(ConstructInternalTextNode* Prefix_in) {
+	throw " Unsupported Operation for this node";
+}
 
-//void Node::SetPrefixNode(ConstructInternalTextNode* Prefix_in) {
-//	throw " Unsupported Operation for this node";
-//}
-//
-//ConstructInternalTextNode* Node::GetPrefixNode() {
-//	throw " Unsupported Operation for this node";
-//}
-
+ConstructInternalTextNode* Node::GetPrefixNode() {
+	throw " Unsupported Operation for this node";
+}
 
 
-void Node::Insert(Byte key, Node* child) {
+
+void Node::Insert(KeyType key, Node* child) {
 	throw "Unsupported Operation for this node";
 }
-Node* Node::Delete(Byte key) {
+Node* Node::Delete(KeyType key) {
 	throw "Unsupported Operation for this node";
 }
-Node** Node::GetChild(Byte key) {
+Node** Node::GetChild(KeyType key) {
 	throw "Unsupported Operation for this node";
 }
 PrefixLenType Node::GetPrefixLength() {

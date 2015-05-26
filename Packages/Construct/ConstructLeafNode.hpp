@@ -16,8 +16,7 @@
 class ConstructInternalNode;
 class ConstructInternalTextNode;
 
-typedef std::uint8_t Byte;
-typedef std::vector<Byte> KeyType;
+typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 typedef std::unique_ptr<KeyType> KeyType_ptr;
 typedef std::shared_ptr<Node> Node_ptr;
@@ -25,7 +24,7 @@ typedef std::shared_ptr<Node> Node_ptr;
 class ConstructLeafNode: public Node {
 public:
 	ConstructLeafNode();
-	ConstructLeafNode(KeyType key, KeyLenType keyLen, uintptr_t value, Node* prev_ptr);
+	ConstructLeafNode(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr);
 	virtual ~ConstructLeafNode();
 	/**
 	 * This API updates the leaf by stripping out the common
@@ -65,12 +64,12 @@ public:
 	virtual void SetParentIndex(KeyValueSize index);
 	virtual KeyType* GetElementKey() const;
 	virtual void AppendKeyToFront(KeyType* key, size_t size);
-	virtual void AppendKeyToFront(Node* node, size_t size);
+	virtual void AppendKeyToFront(ConstructInternalTextNode* prefix_ptr, size_t size);
 
-	virtual Node* Put(KeyType& key, KeyLenType keyLength, uintptr_t value, size_t depth) override;
-	virtual uintptr_t Get(KeyType key, KeyLenType keyLength,size_t depth) override;
-	virtual Node* Erase(KeyType key, KeyLenType keyLength,size_t depth) override;
-	virtual void CompressSingleChildNode(Byte key , Node* node) override;
+	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth) override;
+	virtual uintptr_t Get(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual Node* Erase(KeyType key[], KeyLenType keyLength,size_t depth) override;
+	virtual void CompressSingleChildNode(KeyType& key , Node& node) override;
 
 
 private:
@@ -87,7 +86,7 @@ private:
 	// bool IsEmpty
 	bool IsEmpty;
 
-	void UpdateLeaf(KeyType key, KeyLenType keyLen, uintptr_t value, Node* prev_ptr);
+	void UpdateLeaf(KeyType key[], KeyLenType keyLen, uintptr_t value, Node* prev_ptr);
 
 
 };

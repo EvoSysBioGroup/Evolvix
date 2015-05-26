@@ -14,8 +14,9 @@
 #include <algorithm>
 #include <iostream>
 
-typedef std::uint8_t Byte;
-typedef std::vector<Byte> KeyType;
+#include "ConstructInternalTextNode.hpp"
+
+typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
 typedef std::uint32_t PrefixLenType;
 typedef std::pair<size_t, size_t> KeyValueSize;
@@ -25,20 +26,19 @@ public:
 	Node();
 	virtual ~Node();
 	// Operations in InternalNode
-	virtual Node* Put(KeyType key, KeyLenType keyLength, uintptr_t value, size_t depth);
-	virtual uintptr_t Get(KeyType key, KeyLenType keyLength,size_t depth);
-	virtual Node* Erase(KeyType key, KeyLenType keyLength, size_t depth);
-	virtual void CompressSingleChildNode(Byte key , Node* node);
+	virtual Node* Put(KeyType key[], KeyLenType keyLength, uintptr_t value, size_t depth);
+	virtual uintptr_t Get(KeyType key[], KeyLenType keyLength,size_t depth);
+	virtual Node* Erase(KeyType key[], KeyLenType keyLength, size_t depth);
+	virtual void CompressSingleChildNode(KeyType& key , Node& node);
 	virtual void CopyPrefixToArray(KeyType* key);
 
-//	virtual void SetPrefixNode(ConstructInternalTextNode* Prefix_in);
-//
-//	virtual ConstructInternalTextNode* GetPrefixNode();
+	virtual void SetPrefixNode(ConstructInternalTextNode* Prefix_in);
 
+	virtual ConstructInternalTextNode* GetPrefixNode();
 
-	virtual void Insert(Byte key, Node* child);
-	virtual Node* Delete(Byte key);
-	virtual Node** GetChild(Byte key);;
+	virtual void Insert(KeyType key, Node* child);
+	virtual Node* Delete(KeyType key);
+	virtual Node** GetChild(KeyType key);
 	virtual PrefixLenType GetPrefixLength();
 	virtual Node* SplitPrefix(KeyType* key, KeyLenType currentkeylen, size_t commonPrefix);
 	virtual size_t GetChildrenCount();

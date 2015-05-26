@@ -22,13 +22,11 @@ typedef std::vector<std::uint8_t> KeyArrayType;
 //typedef std::shared_ptr<Node> ChildType_Smart;
 typedef Node* ChildType;
 typedef std::vector<ChildType> ChildArrayType;
-
-typedef std::uint8_t Byte;
-typedef std::vector<Byte> KeyType;
-
+typedef std::uint8_t KeyType;
 typedef std::uint32_t KeyLenType;
-typedef std::pair<Byte, ChildType*> KeyValuePair;
+typedef std::pair<KeyType, ChildType*> KeyValuePair;
 typedef std::pair<size_t, size_t> KeyValueSize;
+
 
 class NodeState {
 
@@ -36,13 +34,13 @@ public:
 	bool DeleteNode = false;
 
 	NodeState(int KeySize, int ChildrenSize);
-	NodeState(int KeySize, int ChildrenSize, Byte KeyValue);
+	NodeState(int KeySize, int ChildrenSize, KeyType KeyValue);
 	virtual ~NodeState();
 	virtual KeyValueSize GetStartIndex() const = 0;
 	virtual KeyValueSize Size() const = 0;
-	virtual NodeState* Insert(Byte key, ChildType child);
-	virtual ChildType* Search(Byte key) = 0;
-	virtual NodeState* Delete(Byte key) = 0;
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key) = 0;
+	virtual NodeState* Delete(KeyType key) = 0;
 	virtual void IncrementSize() = 0;
 	virtual void DecrementSize() = 0;
 	ChildType GetFirstChild();
@@ -193,9 +191,9 @@ public:
 	virtual ~NodeState4();
 	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const override;
-	virtual NodeState* Insert(Byte key, ChildType child);
-	virtual ChildType* Search(Byte key);
-	virtual NodeState* Delete(Byte key);
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
 
@@ -213,9 +211,9 @@ public:
 	virtual ~NodeState16();
 	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const;
-	virtual NodeState* Insert(Byte key, ChildType child);
-	virtual ChildType* Search(Byte key);
-	virtual NodeState* Delete(Byte key);
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
 
@@ -231,9 +229,9 @@ public:
 	virtual ~NodeState48();
 	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const;
-	virtual NodeState* Insert(Byte key, ChildType child);
-	virtual ChildType* Search(Byte key);
-	virtual NodeState* Delete(Byte key);
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
 
@@ -256,9 +254,9 @@ public:
 	virtual ~NodeState256();
 	virtual KeyValueSize GetStartIndex() const override;
 	virtual KeyValueSize Size() const;
-	virtual NodeState* Insert(Byte key, ChildType child);
-	virtual ChildType* Search(Byte key);
-	virtual NodeState* Delete(Byte key);
+	virtual NodeState* Insert(KeyType key, ChildType child);
+	virtual ChildType* Search(KeyType key);
+	virtual NodeState* Delete(KeyType key);
 	virtual void IncrementSize() override;
 	virtual void DecrementSize() override;
 
