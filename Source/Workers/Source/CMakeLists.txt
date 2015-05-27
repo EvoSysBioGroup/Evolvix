@@ -49,6 +49,7 @@ add_library(Worker_Lib STATIC
 target_link_libraries(Worker_Lib
     Internal_Rep_Lib
     Logger_Lib
+    MUPARSER_LIB
     TIMESERIES_OBSERVER_0_1_0
     BOOST_FILESYSTEM_LIB
     BOOST_SYSTEM_LIB
@@ -87,6 +88,7 @@ target_link_libraries(Worker_MultiWorker
 	SSA_SDM_Lib
 	DAE_IDAS_Dense_Lib
 )
+
 
 #######################
 ##
