@@ -35,7 +35,7 @@ namespace Evolvix {
             
             void setConvention(std::string convention){
                 current_convention = convention_map[convention];
-
+                
                 if(list_memory.expressionlist(current_list).expressions_size() != 0) {
                     list_memory.add_expressionlist();
                     current_list++;

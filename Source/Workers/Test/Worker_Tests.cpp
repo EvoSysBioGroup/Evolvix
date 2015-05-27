@@ -78,6 +78,8 @@ protected:
     virtual void SetUp() {
         Run_Regex = boost::regex("Writing Output Files");
         Help_Regex = boost::regex("Usage:");
+        Dupe_Change_Regex = boost::regex("Duplicated");
+        New_Change_Regex = boost::regex("Unknown paramater detected");
 
         BFS::current_path(Build_Dir);
     }
@@ -141,6 +143,8 @@ protected:
 
     boost::regex Run_Regex;
     boost::regex Help_Regex;
+    boost::regex New_Change_Regex;
+    boost::regex Dupe_Change_Regex;
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
@@ -229,7 +233,7 @@ TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
         = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb -h");
     EXPECT_EQ(0, Info.first);
 
-    //checks that the help menu displays and that Worker_Mock's
+    //checks that the help menu displays and that
     //Define_Extra_Opts function is called.
     EXPECT_TRUE(Regex_Found(Info.second, Help_Regex));
 
@@ -311,3 +315,56 @@ TEST_F(Prog_Opts_Tests, Change_Model_Multi_Token) {
 
     remove_ts_output(BFS::current_path().string());
 }
+
+TEST_F(Prog_Opts_Tests, Change_Model_Duplicate_Generates_Warning) {
+    auto Info
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model mRNA=5 mRNA=10 2>&1");
+    EXPECT_EQ(0, Info.first);
+    
+    //checks that the warning message is displayed
+    EXPECT_TRUE(Regex_Found(Info.second, Dupe_Change_Regex));
+    //checks that the worker actually ran
+    EXPECT_TRUE(Regex_Found(Info.second, Run_Regex));
+    
+    Info = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
+                                   "--Change_Model mRNA=5 mRNA=10 Gene=14 Gene=24 2>&1");
+    EXPECT_EQ(0, Info.first);
+    
+    EXPECT_TRUE(Regex_Found(Info.second, Dupe_Change_Regex));
+    EXPECT_TRUE(Regex_Found(Info.second, Run_Regex));
+    
+}
+
+TEST_F(Prog_Opts_Tests, Change_Model_New_Parameter_Generates_Warning) {
+    auto Info
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model ribosome=5 2>&1");
+    EXPECT_EQ(0, Info.first);
+    //checks that the warning message is displayed
+    EXPECT_TRUE(Regex_Found(Info.second, New_Change_Regex));
+    //checks that the worker actually ran
+    EXPECT_TRUE(Regex_Found(Info.second, Run_Regex));
+    
+    Info = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
+                                   "--Change_Model ribosome=5 polymerase=9 2>&1");
+    EXPECT_EQ(0, Info.first);
+    EXPECT_TRUE(Regex_Found(Info.second, New_Change_Regex));
+    EXPECT_TRUE(Regex_Found(Info.second, Run_Regex));
+    
+}
+
+TEST_F(Prog_Opts_Tests, Change_Model_New_Duplicate_Generates_Warning) {
+    auto Info
+    = Get_Ret_Code_And_Output("Worker_MultiWorker Quest_Files/Transcription_Translation.epb "
+                              "--Change_Model meh=6 meh=4 2>&1");
+    //checks that the worker actually ran properly
+    EXPECT_EQ(0, Info.first);
+    EXPECT_TRUE(Regex_Found(Info.second, Run_Regex));
+    
+    //checks that the warning message is displayed
+    EXPECT_TRUE(Regex_Found(Info.second, Dupe_Change_Regex));
+    EXPECT_TRUE(Regex_Found(Info.second, New_Change_Regex));
+    
+}
+

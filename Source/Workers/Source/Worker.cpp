@@ -166,13 +166,13 @@ void E::Worker::Apply_Model_Changes() {
     // Here we create a small quest that will contain the model change instructions
     EPB::Quest* change_instructions = new EPB::Quest;
     EIR::InterfaceInput interface_input;
-    interface_input.loadtoQuestFile(change_instructions);
 
     // And here is where the change instructions are actually applied to the model
     for(auto Change : std::move(Changes)) {
         std::cout << "Change model parameter: " << Change.Get_Field() << "  Value: " << Change.Get_Value() << std::endl;
         interface_input.call({ "setValue", Change.Get_Field(), Change.Get_Value()});        
     }
+    interface_input.loadtoQuestFile(change_instructions);
     internal_representation.loadInstructions(change_instructions->expressionlistmemory(0));
 }
 
