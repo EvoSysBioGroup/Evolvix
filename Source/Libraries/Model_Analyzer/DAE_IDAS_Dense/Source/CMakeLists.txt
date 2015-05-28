@@ -62,10 +62,9 @@ add_library(DAE_IDAS_Dense_Lib STATIC
 	
 add_dependencies(DAE_IDAS_Dense_Lib muparser idas)
 
-include_directories(${TIMESERIES_OBSERVER_0_1_0_INCLUDE_DIR})
-	
 target_link_libraries(DAE_IDAS_Dense_Lib
     Logger_Lib
+    TIMESERIES_OBSERVER_0_1_0
     MUPARSER_LIB
     SUNDIALS_IDAS_LIB
     SUNDIALS_NVECSER_LIB

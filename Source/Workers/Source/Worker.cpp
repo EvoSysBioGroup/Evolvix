@@ -38,34 +38,24 @@
 ///  @brief     Implements the Worker.
 ////////////////////////////////////////////////////////////////////////////////
 
-#include <Evolvix_Headers/Workers/Worker.hpp>
+#include "Evolvix_Headers/Workers/Worker.hpp""
+#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Version.hpp"
 
 namespace E = ::Evolvix;
+namespace EIR = Evolvix::Internal_Rep; 
+namespace EPB = EIR::Protobuf;
 namespace BFS = ::boost::filesystem;
 
-E::Worker::Worker()
-: Opts_Desc("Allowed options") {}
+E::Worker::Worker():Opts_Desc("Allowed options"){}
 
 int E::Worker::execute(int argc, char* argv[]) {
     try {
         Set_Opts(argc, argv);
         
-        if(Help_Opt_Used()) {
-            std::stringstream Detailed_Version_String;
-            Detailed_Version_String << std::endl << "This is the Evolvix Worker version " << EVOLVIX_VERSION_DISPLAY;
-            if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
-                Detailed_Version_String << std::endl << std::endl;
-                Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
-                Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
-                Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
-            }
-
-            std::cout << Detailed_Version_String.str() << std::endl << std::endl;
-            
-            std::cout << "Usage:  Worker_MultiWorker [Quest_File] [options]"
-                      << std::endl << std::endl
-                      << Opts_Desc << std::endl;
+        if(Help_Opt_Used())
+        {
+            Print_Help_Message();
             return 0;
         }
         
@@ -106,6 +96,7 @@ void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     
     Opts_Desc.add_options()
     ("Help,h", "Produce help message.")
+    ("Mock_Run,m", "Run everything in the set up, just don't execute the analyzer simulation.")
     ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
     ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
      "Change a field in the model. This overwrites data in the Quest file.");
@@ -113,23 +104,18 @@ void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
 }
 
-bool E::Worker::Help_Opt_Used() const {
-    return variables_map.count("Help") > 0; //returns true if --help option used
-}
-
 void E::Worker::loadQuest(){
     
-    auto protobuf_msgs = openQuestProtobufFile(getQuestPath());
-    
-    Apply_Model_Changes();
-    
+    auto protobuf_msgs = openQuestProtobufFile(getQuestPath());    
     internal_representation.loadInstructions(protobuf_msgs->expressionlistmemory(0));
+
+    Apply_Model_Changes();
 }
 
 std::string E::Worker::getQuestPath() {
     BFS::path quest_path;
     if(variables_map.count("Quest")) {
-        quest_path = variables_map["Quest"].as<std::string>();
+        quest_path = BFS::current_path() / variables_map["Quest"].as<std::string>();
     }
     else {
         quest_path = BFS::current_path();
@@ -157,52 +143,66 @@ void E::Worker::Apply_Model_Changes() {
     std::vector<Model_Change> Changes
         = variables_map["Change_Model"].as<std::vector<Model_Change>>();
     
+    // Check for bad things in the model change requests
     Warn_If_Duplicates(Changes);
+    Warn_If_New_Parameters(Changes);
 
+    // Here we create a small quest that will contain the model change instructions
+    EPB::Quest* change_instructions = new EPB::Quest;
+    EIR::InterfaceInput interface_input;
+
+    // And here is where the change instructions are actually applied to the model
     for(auto Change : std::move(Changes)) {
-        std::string Part_Name = Change.Get_Field();
-        double Amount;
-        
-        std::cout << "Change model: " << Change.Get_Field() << "  Value: " << Change.Get_Value() << std::endl;
-        bool Success = true;
-        try {
-            Amount = boost::lexical_cast<double>(Change.Get_Value());
-            ELOG(CRITICAL) << "The change model flag is not currently implemented in this version of Evolvix.";
-            Success = false;
-            // if(! Int_Rep.Set_EIR__Part__Amount_Initial(std::move(Part_Name), Amount)) Success = false;
-        } catch(const boost::bad_lexical_cast& Ex_rpar) {
-            Success = false;
-        }
-        
-        if(!Success) {
-            std::stringstream ss;
-            ss << "Could not change model. Invalid option. "
-            << "Field: " << Change.Get_Field() << "\t"
-            << "Value: " << Change.Get_Value();
-            throw Worker_Exception(ss.str());
-        }
+        std::cout << "Change model parameter: " << Change.Get_Field() << "  Value: " << Change.Get_Value() << std::endl;
+        interface_input.call({ "setValue", Change.Get_Field(), Change.Get_Value()});        
     }
+    interface_input.loadtoQuestFile(change_instructions);
+    internal_representation.loadInstructions(change_instructions->expressionlistmemory(0));
 }
 
 void E::Worker::Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar) const {
     //first we insert the Model_Change elements into a multimap
     std::multimap<std::string, Model_Change> Changes_Set;
-    for(auto Change : Changes_rpar) {
+    for (auto Change : Changes_rpar) {
         Changes_Set.insert(std::make_pair<>(Change.Get_Field(), Change));
     }
-    
+
     //now we check for duplicates
     auto it = Changes_Set.begin();
-    while(it != Changes_Set.end()) {
-        if(Changes_Set.count(it->first) > 1) {
+    while (it != Changes_Set.end()) {
+        if (Changes_Set.count(it->first) > 1) {
             std::stringstream ss;
             ss << "Duplicated --Change_Model option. "
-               << "Field: " << it->second.Get_Field();
+                << "Field: " << it->second.Get_Field();
             ELOG(WARNING) << ss.str();
         }
         it = Changes_Set.upper_bound(it->first);
     }
 }
+
+void E::Worker::Warn_If_New_Parameters(const std::vector<Model_Change>& Changes_rpar) {
+
+    //get parts from current model
+    auto task = internal_representation.getTask();
+    auto model = task->model;
+    auto parts = model->getParts();
+
+    // Iterate over the changes and then iterate over the parts looking for a match with each change
+    for (auto change : Changes_rpar) {
+        bool found = false;
+        for (auto part : parts) {
+            if (!part.get()->name.compare(change.Get_Field())) found = true;}
+
+        // No match is found, so print a warning and move on
+        if (!found) {
+            std::stringstream ss;
+            ss << "Unknown paramater detected in --Change_Model option. "
+                << "Field: " << change.Get_Field();
+            ELOG(WARNING) << ss.str();
+        }
+    }
+}
+
 
 void E::Worker::run() {
     throw Worker_Exception("Cannot run the Worker base class. Make sure "

@@ -40,7 +40,7 @@ endif()
 set(REDIS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/redis-2.8.19")
 set(REDIS_BUILD_DIR "${REDIS_DIR}/msvs/x64")
 
-add_custom_target(redis ALL
+add_custom_target(redis
     WORKING_DIRECTORY "${REDIS_DIR}/msvs"
     COMMAND msbuild RedisServer.sln /t:hiredis /t:RedisServer /p:Configuration=$<CONFIG>\;Platform=x64
 )
