@@ -56,17 +56,6 @@ set(Common_Worker_Test_Libs
     ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
-#######################
-##
-#  Worker_Mock
-##
-add_executable(Worker_Mock
-    "${CMAKE_CURRENT_SOURCE_DIR}/Worker_Mock.cpp"
-    "${EVOLVIX_HEADER_DIR}/Workers/Worker_Mock.hpp"
-)
-
-target_link_libraries(Worker_Mock Worker_Lib)
-
 
 #######################
 ##
@@ -80,7 +69,6 @@ add_executable(Worker_Tests
 
 add_dependencies(Worker_Tests
 	Worker_Lib
-	Worker_Mock
 	Worker_MultiWorker
 	gmock
 	gtest
@@ -98,17 +86,13 @@ add_test(Worker_Tests Worker_Tests
 
 #copy the example Quests to the test directory and the mock binary
 add_custom_command(
-        DEPENDS Worker_Mock
+        DEPENDS Worker_MultiWorker
         TARGET Worker_Tests
         POST_BUILD
 
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
             "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}/Quest_Files"
-            
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-            "$<TARGET_FILE:Worker_Mock>"
-            "${EVOLVIX_BUILD_WORKERS_DIR}/Test/${CMAKE_CFG_INTDIR}"
             
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different
             "$<TARGET_FILE:Worker_MultiWorker>"

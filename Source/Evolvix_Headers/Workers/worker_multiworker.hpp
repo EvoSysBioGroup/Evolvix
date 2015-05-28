@@ -45,8 +45,8 @@ namespace Evolvix {
     struct multiWorker : public Worker {
         
         multiWorker(){
-			analyzers["DAE_IDAS"] = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::DAE_IDAS_Dense>();};
-			analyzers["SSA_SDM"]  = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::SSA_SDM>();};
+            analyzers["DAE_IDAS"] = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::DAE_IDAS_Dense>();};
+            analyzers["SSA_SDM"]  = [this]() -> Analyzers::ModelAnalyzer_ptr {return createAnalyzer<Analyzers::SSA_SDM>();};
         }
         
         template<typename Analyzer>
@@ -59,19 +59,32 @@ namespace Evolvix {
             
             Query::EvolvixTSO tso;
             
-            std::cout << "Initializing the Worker with Simulator " << task->simulator->name << std::endl << std::endl;
+            std::cout  << "Initializing the Worker with Simulator " << task->simulator->name << std::endl;
             ELOG(INFO) << "Initializing the Worker with Simulator " << task->simulator->name;
             analyzer->initialize(task);
             tso.initialize(task);
 
-            std::cout << "Starting the Worker" << std::endl << std::endl;
+            std::cout  << "Starting the Worker" << std::endl;
             ELOG(INFO) << "Starting the Worker.";
-            analyzer->start(tso);
+
+            if (mock_run)
+            {
+                std::cout  << "Mock worker would have run here." << std::endl;
+                ELOG(INFO) << "Mock worker would have run here.";
+                
+                std::cout  << "TSO would write output here." << std::endl;
+                ELOG(INFO) << "TSO would write output here.";
+
+            } else {
+                
+                analyzer->start(tso);
+                
+                std::cout  << "Writing Output Files" << std::endl;
+                ELOG(INFO) << "Writing Output Files.";
+                tso.dumpToDisk();
+            }
             
-            std::cout << "Writing Output Files" << std::endl << std::endl;
-            ELOG(INFO) << "Writing Output Files.";
-            tso.dumpToDisk();
-            
+            std::cout  << "Worker finished." << std::endl << std::endl;
             ELOG(INFO) << "Worker finished.";
         }
 

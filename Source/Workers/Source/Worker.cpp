@@ -47,30 +47,21 @@ namespace EIR = Evolvix::Internal_Rep;
 namespace EPB = EIR::Protobuf;
 namespace BFS = ::boost::filesystem;
 
-E::Worker::Worker()
-: Opts_Desc("Allowed options") {}
+E::Worker::Worker():
+Opts_Desc("Allowed options"),
+mock_run(false){}
 
 int E::Worker::execute(int argc, char* argv[]) {
     try {
         Set_Opts(argc, argv);
         
-        if(Help_Opt_Used()) {
-            std::stringstream Detailed_Version_String;
-            Detailed_Version_String << std::endl << "This is the Evolvix Worker version " << EVOLVIX_VERSION_DISPLAY;
-            if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
-                Detailed_Version_String << std::endl << std::endl;
-                Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
-                Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
-                Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
-            }
-
-            std::cout << Detailed_Version_String.str() << std::endl << std::endl;
-            
-            std::cout << "Usage:  Worker_MultiWorker [Quest_File] [options]"
-                      << std::endl << std::endl
-                      << Opts_Desc << std::endl;
+        if(Help_Opt_Used())
+        {
+            Print_Help_Message();
             return 0;
         }
+        
+        if (Mock_Opt_Used()) mock_run = true;
         
         /// \todo add ELOG way to communicate with user
         std::cout << "Evolvix Worker Version " << EVOLVIX_VERSION_DISPLAY << " is starting." << std::endl;
@@ -109,15 +100,12 @@ void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     
     Opts_Desc.add_options()
     ("Help,h", "Produce help message.")
+    ("Mock_Run,m", "Run everything in the set up, just don't execute the analyzer simulation.")
     ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
     ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
      "Change a field in the model. This overwrites data in the Quest file.");
     
     Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
-}
-
-bool E::Worker::Help_Opt_Used() const {
-    return variables_map.count("Help") > 0; //returns true if --help option used
 }
 
 void E::Worker::loadQuest(){

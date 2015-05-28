@@ -83,6 +83,10 @@ protected:
     
     ///  @brief     Internal representation containing the Quest info.
     ::Evolvix::Internal_Rep::InternalRepresentation  internal_representation;
+    
+    ///  @brief     Flag for not actually running the analyzer
+    bool mock_run;
+
 private:
     typedef std::vector<Model_Change> Changes_vec_t;
     
@@ -101,7 +105,16 @@ private:
     ////////////////////////////////////////////////////////////////////////////////
     ///  @return    True if the --help option was used. False otherwise.
     ///
-    virtual bool Help_Opt_Used() const;
+    virtual bool Help_Opt_Used() const {
+        return variables_map.count("Help") > 0; //returns true if --Help option used
+    }
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @return    True if the --Mock_Run option was used. False otherwise.
+    ///
+    bool Mock_Opt_Used() const {
+        return variables_map.count("Mock_Run") > 0; //returns true if --Mock_Run option used
+    }
     
     ////////////////////////////////////////////////////////////////////////////////
     ///  @brief     Loads the quest specified by Quest_Path.
@@ -143,7 +156,10 @@ private:
     ///
     virtual void run();
     
-
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Read an Evolvix quest file in
+    ///  @throws    Evolvix::Worker_Exception if the read operation fails.
+    ///
     Internal_Rep::Protobuf::Quest* openQuestProtobufFile(std::string quest_path){
         auto quest_proto = new Internal_Rep::Protobuf::Quest;
         std::ifstream quest_stream(quest_path.c_str(), std::ios::in | std::ios::binary);
@@ -151,6 +167,27 @@ private:
             throw Worker_Exception("Failed to parse Quest file in the Worker.");
         }
         return quest_proto;
+    }
+    
+    ////////////////////////////////////////////////////////////////////////////////
+    ///  @brief     Prints the help message.
+    ///
+    void Print_Help_Message()
+    {
+        std::stringstream Detailed_Version_String;
+        Detailed_Version_String << std::endl << "This is the Evolvix Worker version " << EVOLVIX_VERSION_DISPLAY;
+        if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
+            Detailed_Version_String << std::endl << std::endl;
+            Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
+            Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
+            Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
+        }
+        
+        std::cout << Detailed_Version_String.str() << std::endl << std::endl;
+        
+        std::cout << "Usage:  Worker_MultiWorker [Quest_File] [options]"
+        << std::endl << std::endl
+        << Opts_Desc << std::endl;
     }
 };
 }
