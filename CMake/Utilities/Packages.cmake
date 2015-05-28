@@ -62,7 +62,7 @@ function(Git_Clone repo_source dest_dir commit_id)
         )
     else()
         message(STATUS "Attempting to clone ${repo_source}")
-        set(git_clone_cmd clone ${repo_source} --branch ${commit_id} --single-branch "${dest_dir}")
+        set(git_clone_cmd clone ${repo_source} --branch ${commit_id} "${dest_dir}")
         execute_process(
             COMMAND "${GIT_EXECUTABLE}" ${git_clone_cmd}
             RESULT_VARIABLE git_result
