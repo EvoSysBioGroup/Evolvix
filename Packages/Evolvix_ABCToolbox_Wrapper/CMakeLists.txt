@@ -45,19 +45,22 @@ set(${package_name}_git_repo https://github.com/sakeel/Evolvix_ABCToolbox_Wrappe
 
 
 # A guard to make sure we're using the right version
-if ((TARGET Worker_SSA_SDM AND TARGET Worker_DAE_IDAS_Dense))
+# Version 0.1.0 only works with individual workers
+if (TARGET Worker_SSA_SDM)
 
-#/////////////////////////////////////////////////////////////////////////////
-##
-#   Add Version 0.1.0
-##
-#/////////////////////////////////////////////////////////////////////////////
+    if (NOT TARGET Worker_MultiWorker)
+        # Let this version know it's current (i.e. make aliases)
+        set(${package_name}_Current TRUE)
+    endif()
+    
+    #/////////////////////////////////////////////////////////////////////////////
+    ##
+    #   Add Version 0.1.0
+    ##
+    #/////////////////////////////////////////////////////////////////////////////
 
     set(package_version 0.1.0)
     set(package_branch ${package_version})
-
-    # Let this version know it's current (i.e. make aliases)
-    set(${package_name}_Current TRUE)
 
     Populate_Evolvix_Package_Source(${package_name} ${package_version} ${package_name}_Current GIT ${${package_name}_git_repo} ${package_branch})
 
@@ -100,19 +103,21 @@ if ((TARGET Worker_SSA_SDM AND TARGET Worker_DAE_IDAS_Dense))
     # Turn off the current flag so any following version don't try to create aliases
     set(${package_name}_Current FALSE)
 
+endif()
 
 #################################################################################
 
 # A guard make sure we're using the right version
-elseif((TARGET Worker_MultiWorker))
+# Version 0.2.0 only works with the Worker_MultiWorker
+if((TARGET Worker_MultiWorker))
 
-#/////////////////////////////////////////////////////////////////////////////
-##
-#   Add Version 0.2.0
-##
-#/////////////////////////////////////////////////////////////////////////////
+    #/////////////////////////////////////////////////////////////////////////////
+    ##
+    #   Add Version 0.2.0
+    ##
+    #/////////////////////////////////////////////////////////////////////////////
 
-    set(package_version EWORKER-43)
+    set(package_version 0.2.0)
     set(package_branch ${package_version})
 
     # Let this version know it's current (i.e. make aliases)
@@ -129,7 +134,7 @@ elseif((TARGET Worker_MultiWorker))
     if (${package_name}_Current)
         set(target_name ${package_name})
     else()
-        set(target_name ${package_name}_temp)
+        set(target_name ${package_name}_0_2_0)
     endif()
 
     if(IS_DIRECTORY "${package_source_path}")
@@ -158,10 +163,8 @@ elseif((TARGET Worker_MultiWorker))
     
     # Turn off the current flag so any following version don't try to create aliases
     set(${package_name}_Current FALSE)
-
-#################################################################################
-else()
-    message(WARNING "No compatible configuration found for the Evolvix ABCToolbox wrapper. This package will not be available.")
 endif()
+    
+#################################################################################
 
 
