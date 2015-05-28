@@ -40,14 +40,12 @@ if(WIN32)
 	return()
 endif()
 
-# A temporary guard to force Iratxo's code to work
-if (NOT (TARGET Worker_SSA_SDM AND TARGET Worker_DAE_IDAS_Dense))
-    message(WARNING "Iratxo tried to break the worker.")
-    return()
-endif()
-
 set(package_name Evolvix_ABCToolbox_Wrapper)
 set(${package_name}_git_repo https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git)
+
+
+# A guard to make sure we're using the right version
+if ((TARGET Worker_SSA_SDM AND TARGET Worker_DAE_IDAS_Dense))
 
 #/////////////////////////////////////////////////////////////////////////////
 ##
@@ -55,45 +53,115 @@ set(${package_name}_git_repo https://github.com/sakeel/Evolvix_ABCToolbox_Wrappe
 ##
 #/////////////////////////////////////////////////////////////////////////////
 
-set(package_version 0.1.0)
-set(package_branch ${package_version})
+    set(package_version 0.1.0)
+    set(package_branch ${package_version})
 
-# Let this version know it's current (i.e. make aliases)
-set(${package_name}_Current TRUE)
+    # Let this version know it's current (i.e. make aliases)
+    set(${package_name}_Current TRUE)
 
-Populate_Evolvix_Package_Source(${package_name} ${package_version} ${package_name}_Current GIT ${${package_name}_git_repo} ${package_branch})
+    Populate_Evolvix_Package_Source(${package_name} ${package_version} ${package_name}_Current GIT ${${package_name}_git_repo} ${package_branch})
 
-set(package_source_path ${${package_name}_Package_Path})
-set(package_build_path  ${CMAKE_CURRENT_BINARY_DIR}/${package_version})
+    set(package_source_path ${${package_name}_Package_Path})
+    set(package_build_path  ${CMAKE_CURRENT_BINARY_DIR}/${package_version})
 
-# Here is where we're going to hack something together for now.
-# This should eventually be part of the cmake lists file in the repo itself
-if(IS_DIRECTORY "${package_source_path}")
-    add_custom_target(${package_name}
+    # Here is where we're going to hack something together for now.
+    # This should eventually be part of the cmake lists file in the repo itself
+    if (${package_name}_Current)
+        set(target_name ${package_name})
+    else()
+        set(target_name ${package_name}_0_1_0)
+    endif()
+
+    if(IS_DIRECTORY "${package_source_path}")
+        add_custom_target(${target_name}
     
-        # Make sure the dependencies build first
-        DEPENDS ABCestimator ABCsampler Evolvix Worker_SSA_SDM Worker_DAE_IDAS_Dense
+            # Make sure the dependencies build first
+            DEPENDS ABCestimator ABCsampler Evolvix Worker_SSA_SDM Worker_DAE_IDAS_Dense
 
-        # Copy the main dir with the scripts and move the demo quests file up a level
-        COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${package_source_path}" "${package_build_path}"
-        COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${package_build_path}/demo_quests" "${package_build_path}/../quests"
+            # Copy the main dir with the scripts and move the demo quests file up a level
+            COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${package_source_path}" "${package_build_path}"
+            COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${package_build_path}/demo_quests" "${package_build_path}/../quests"
 
-        # Copy the ABCToolbox binaries and plotting script over
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCestimator>" "${package_build_path}/ABCestimator"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE_DIR:ABCestimator>/plotPosteriorsGLM.r" "${package_build_path}/plotPosteriorsGLM.r"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCsampler>" "${package_build_path}/ABCsampler"
+            # Copy the ABCToolbox binaries and plotting script over
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCestimator>" "${package_build_path}/ABCestimator"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE_DIR:ABCestimator>/plotPosteriorsGLM.r" "${package_build_path}/plotPosteriorsGLM.r"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCsampler>" "${package_build_path}/ABCsampler"
 
-        # Lastly, copy over the Evolvix main and worker binaries
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Evolvix>" "${package_build_path}/Evolvix"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_SSA_SDM>" "${package_build_path}/Worker_SSA_SDM"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_DAE_IDAS_Dense>" "${package_build_path}/Worker_DAE_IDAS_Dense"
-    )
-else()
-    message(WARNING "The Evolvix ABCToolbox wrapper repo does not appear to have been downloaded correctly.")
-    message(WARNING "The Evolvix ABCToolbox wrapper will not be available during this build.")
-endif()
+            # Lastly, copy over the Evolvix main and worker binaries
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Evolvix>" "${package_build_path}/Evolvix"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_SSA_SDM>" "${package_build_path}/Worker_SSA_SDM"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_DAE_IDAS_Dense>" "${package_build_path}/Worker_DAE_IDAS_Dense"
+        )
+    else()
+        message(WARNING "The Evolvix ABCToolbox wrapper repo does not appear to have been downloaded correctly.")
+        message(WARNING "The Evolvix ABCToolbox wrapper will not be available during this build.")
+    endif()
+    
+    # Turn off the current flag so any following version don't try to create aliases
+    set(${package_name}_Current FALSE)
+
 
 #################################################################################
 
+# A guard make sure we're using the right version
+elseif((TARGET Worker_MultiWorker))
+
+#/////////////////////////////////////////////////////////////////////////////
+##
+#   Add Version 0.2.0
+##
+#/////////////////////////////////////////////////////////////////////////////
+
+    set(package_version EWORKER-43)
+    set(package_branch ${package_version})
+
+    # Let this version know it's current (i.e. make aliases)
+    set(${package_name}_Current TRUE)
+
+    Populate_Evolvix_Package_Source(${package_name} ${package_version} ${package_name}_Current GIT ${${package_name}_git_repo} ${package_branch})
+
+    set(package_source_path ${${package_name}_Package_Path})
+    set(package_build_path  ${CMAKE_CURRENT_BINARY_DIR}/${package_version})
+
+    # Here is where we're going to hack something together for now.
+    # This should eventually be part of the cmake lists file in the repo itself
+
+    if (${package_name}_Current)
+        set(target_name ${package_name})
+    else()
+        set(target_name ${package_name}_temp)
+    endif()
+
+    if(IS_DIRECTORY "${package_source_path}")
+        add_custom_target(${target_name}
+    
+            # Make sure the dependencies build first
+            DEPENDS ABCestimator ABCsampler Evolvix Worker_MultiWorker
+
+            # Copy the main dir with the scripts and move the demo quests file up a level
+            COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${package_source_path}" "${package_build_path}"
+            COMMAND "${CMAKE_COMMAND}" -E copy_directory    "${package_build_path}/demo_quests" "${package_build_path}/../quests"
+
+            # Copy the ABCToolbox binaries and plotting script over
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCestimator>" "${package_build_path}/ABCestimator"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE_DIR:ABCestimator>/plotPosteriorsGLM.r" "${package_build_path}/plotPosteriorsGLM.r"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCsampler>" "${package_build_path}/ABCsampler"
+
+            # Lastly, copy over the Evolvix main and worker binaries
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Evolvix>" "${package_build_path}/Evolvix"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_MultiWorker>" "${package_build_path}/Worker_MultiWorker"
+        )
+    else()
+        message(WARNING "The Evolvix ABCToolbox wrapper repo does not appear to have been downloaded correctly.")
+        message(WARNING "The Evolvix ABCToolbox wrapper will not be available during this build.")
+    endif()
+    
+    # Turn off the current flag so any following version don't try to create aliases
+    set(${package_name}_Current FALSE)
+
+#################################################################################
+else()
+    message(WARNING "No compatible configuration found for the Evolvix ABCToolbox wrapper. This package will not be available.")
+endif()
 
 
