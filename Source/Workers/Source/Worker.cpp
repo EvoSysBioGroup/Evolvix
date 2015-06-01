@@ -38,9 +38,7 @@
 ///  @brief     Implements the Worker.
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "Evolvix_Headers/Workers/Worker.hpp""
-#include "Evolvix_Headers/Internal_Rep.hpp"
-#include "Evolvix_Headers/Version.hpp"
+#include "Evolvix_Headers/Workers/Worker.hpp"
 
 namespace E = ::Evolvix;
 namespace EIR = Evolvix::Internal_Rep; 

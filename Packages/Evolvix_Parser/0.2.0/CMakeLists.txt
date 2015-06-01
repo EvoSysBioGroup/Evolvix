@@ -1,0 +1,116 @@
+#
+#  @file  CMakeLists.txt
+#
+#  Licensing of this file is governed by the Evolvix Contributors License Agreement
+#  as described at http://evolvix.org/intro/legal
+#
+#  The license chosen for this file is the BSD-3-Clause
+#  ( http://opensource.org/licenses/BSD-3-Clause ):
+#
+#  Copyright (c) 7/22/13  Authors and contributors as listed in the corresponding
+#                code repository of this file and associated organizations if applicable.
+#                All rights reserved.
+#/////////////////////////////////////////////////////////////////////////////
+#  Redistribution and use in source and binary forms, with or without modification,
+#  are permitted provided that the following conditions are met:
+#   - Redistributions of source code must retain the above copyright notice,
+#     this list of conditions and the following disclaimer.
+#   - Redistributions in binary form must reproduce the above copyright notice,
+#     this list of conditions and the following disclaimer in the documentation
+#     and/or other materials provided with the distribution.
+#   - Neither the names of authors nor the names of their organizations nor
+#     the names of other contributors to the project may be used to endorse or promote
+#     products derived from this software without specific prior written permission.
+#  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+#  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+#  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+#  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+#  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+#  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+#  OF THE POSSIBILITY OF SUCH DAMAGE.
+#/////////////////////////////////////////////////////////////////////////////
+
+# Set the project name
+set(project_name Evolvix_Parser)
+set(project_version 0_2_0)
+
+project(${project_name}_${project_version})
+
+# Grab all the grammar files
+file(GLOB parser_grammar_files "${CMAKE_CURRENT_SOURCE_DIR}/Grammar_Files/*.g")
+
+set(Generated_Files_Dir ${CMAKE_CURRENT_SOURCE_DIR}/Generated/Evolvix/Parser)
+
+set(generated_parser_headers)
+set(generated_parser_sources)
+set(generated_token_files)
+
+## Set up the commands for the generated language files
+foreach(grammar_file ${parser_grammar_files})
+
+    # Calculate the names of the generated files
+    get_filename_component(temp_base_name ${grammar_file} NAME_WE)
+    set(lexer_basename      ${temp_base_name}Lexer)
+    set(parser_basename     ${temp_base_name}Parser)
+
+    set(lexer_cpp           ${Generated_Files_Dir}/${lexer_basename}.cpp)
+    set(lexer_hpp           ${Generated_Files_Dir}/${lexer_basename}.hpp)
+    set(parser_cpp          ${Generated_Files_Dir}/${parser_basename}.cpp)
+    set(parser_hpp          ${Generated_Files_Dir}/${parser_basename}.hpp)
+    set(token_file          ${Generated_Files_Dir}/${temp_base_name}.tokens)
+
+    add_custom_command(
+        OUTPUT "${lexer_cpp}" "${lexer_hpp}" "${parser_cpp}" "${parser_hpp}" "${token_file}"
+        MAIN_DEPENDENCY "${grammar_file}"
+        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${Generated_Files_Dir} -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
+        VERBATIM
+    )
+
+    list(APPEND generated_parser_headers "${lexer_hpp}" "${parser_hpp}")
+    list(APPEND generated_parser_sources "${lexer_cpp}" "${parser_cpp}")
+    list(APPEND generated_token_files    "${token_file}")
+
+endforeach()
+
+## Now build the actual library
+
+file(GLOB_RECURSE Parser_Source_Files "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
+)
+
+source_group(Grammar_Files           FILES
+    ${parser_grammar_files}
+)
+source_group(Generated_Parser_Files  FILES
+    ${generated_parser_sources}
+    ${generated_parser_headers}
+    ${generated_token_files}
+)
+
+#Construct the library
+add_library(${project_name}_${project_version} STATIC
+    ${Parser_Source_Files}
+    ${generated_parser_sources}
+)
+
+include_directories(
+    "${CMAKE_CURRENT_SOURCE_DIR}/Include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Generated"
+    "${EVOLVIX_SOURCE_DIR}"
+)
+
+target_link_libraries(${project_name}_${project_version}
+    Evolvix_IntRep_0_2_0
+    Logger_Lib
+    BOOST_FILESYSTEM_LIB
+    ANTLR_CPP_3_4
+    MUPARSER_LIB
+)
+
+set_target_properties(${project_name}_${project_version} PROPERTIES
+	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/Include"
+)
+
+add_subdirectory(Test)

@@ -53,7 +53,6 @@
 
 #include <Evolvix_Headers/Tool/Propensity_Function_Utils.hpp>
 #include "Evolvix_Headers/Tool/Random_Number_Generator.hpp"
-#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
 #include "Evolvix_Headers/Workers/Worker_Exception.hpp"

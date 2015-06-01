@@ -42,7 +42,7 @@
 #ifndef COORDINATOR_H
 #define	COORDINATOR_H
 
-#include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix/Internal_Rep.hpp"
 #include "Evolvix_Headers/Coordinator/Exception.hpp"
 
 #include "boost/filesystem.hpp"

@@ -47,7 +47,7 @@ add_library(Worker_Lib STATIC
 )
 	
 target_link_libraries(Worker_Lib
-    Internal_Rep_Lib
+    Evolvix_IntRep_0_2_0
     Logger_Lib
     MUPARSER_LIB
     TIMESERIES_OBSERVER_0_1_0
