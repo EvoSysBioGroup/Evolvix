@@ -71,8 +71,8 @@ add_library(Coordinator STATIC
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (Coordinator
-    Evolvix_Parser
-    Internal_Rep_Lib
+    Evolvix_Parser_0_2_0
+    Evolvix_IntRep_0_2_0
     Logger_Lib
     Lex_Cast_Lib
     BOOST_FILESYSTEM_LIB
@@ -80,6 +80,15 @@ target_link_libraries (Coordinator
     BOOST_LOG_LIB
 )
 
+# Copy over the files necessary for testing after the test binary is built
+add_custom_command(
+        TARGET Coordinator
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/scripts"
+            "$<TARGET_FILE_DIR:Coordinator>/Scripts"
+)
 
 
 

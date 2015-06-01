@@ -85,7 +85,7 @@ endfunction()
 function(Populate_Evolvix_Package_Source package_name package_version package_current source_type)
 #Optional : source_location source_ID)
 
-    set(${package_name}_Package_Path ${EVOLVIX_SOURCE_PACKAGES_DIR}/${package_name}/${package_version})
+    set(${package_name}_Package_Path ${CMAKE_CURRENT_LIST_DIR}/${package_version})
     set(${package_name}_Package_Path ${${package_name}_Package_Path} PARENT_SCOPE)
     list(GET ARGN 0 source_location)
     list(GET ARGN 1 source_ID)

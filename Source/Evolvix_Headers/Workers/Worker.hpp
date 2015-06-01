@@ -48,8 +48,8 @@
 #include <Evolvix_Headers/Workers/Model_Change.hpp>
 
 #include "Evolvix_Headers/Version.hpp"
-#include <Evolvix_Headers/Logger.hpp>
-#include <Evolvix_Headers/Internal_Rep.hpp>
+#include "Evolvix_Headers/Logger.hpp"
+#include "Evolvix/Internal_Rep.hpp"
 
 #include <fstream>
 #include <sstream>

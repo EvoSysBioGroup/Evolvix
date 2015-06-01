@@ -42,7 +42,7 @@
 #ifndef COORDINATOR_H
 #define	COORDINATOR_H
 
-#include "Evolvix_Headers/Internal_Rep.hpp"
+#include "Evolvix/Internal_Rep.hpp"
 #include "Evolvix_Headers/Coordinator/Exception.hpp"
 
 #include "boost/filesystem.hpp"
@@ -63,13 +63,15 @@ namespace Evolvix {
         ~Coordinator(){};
         
         void RunQuest(BFS::path);
+        void MockRunQuest(BFS::path);
         void ParseQuestToDisk(BFS::path, BFS::path);
         EPB::Quest* ParseQuest(BFS::path);
         
     private:
         void writeEPBFile(EPB::Quest*, BFS::path);
         void writeDebugFile(EPB::Quest*, BFS::path);
-        std::string getRunCmd(BFS::path);
+        BFS::path GenerateQuestFile(BFS::path);
+        std::string getRunCmd(BFS::path, std::string);
         BFS::path applicationFilePath;
     };
 }

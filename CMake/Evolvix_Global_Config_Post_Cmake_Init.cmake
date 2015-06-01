@@ -39,7 +39,7 @@
 # System specific configuration
 #
 #########
-
+cmake_policy(SET CMP0054 NEW)
 #CMAKE_CXX_COMPILER_ID is not set until after the project is declared
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
 	set(EVOLVIX_COMPILER "msvc"                                           CACHE INTERNAL "")
