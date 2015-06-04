@@ -33,15 +33,15 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-project(${project_name}_${project_version}_Tests)
+project(${package_name}_${package_version}_Tests)
 
 file(GLOB source_files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
-add_executable(${project_name}_${project_version}_Tests
+add_executable(${package_name}_${package_version}_Tests
     ${source_files}
 )
 
-target_link_libraries(${project_name}_${project_version}_Tests
+target_link_libraries(${package_name}_${package_version}_Tests
         Evolvix_Parser_0_2_0
         gmock
         gtest
@@ -51,14 +51,14 @@ target_link_libraries(${project_name}_${project_version}_Tests
 )
 
 add_custom_command(
-        TARGET ${project_name}_${project_version}_Tests
+        TARGET ${package_name}_${package_version}_Tests
         POST_BUILD
 
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-            "$<TARGET_FILE_DIR:${project_name}_${project_version}_Tests>/Quest_Files"
+            "$<TARGET_FILE_DIR:${package_name}_${package_version}_Tests>/Quest_Files"
 )
 
-add_test(${project_name}_${project_version}_Tests
-    ${project_name}_${project_version}_Tests
+add_test(${package_name}_${package_version}_Tests
+    ${package_name}_${package_version}_Tests
 )

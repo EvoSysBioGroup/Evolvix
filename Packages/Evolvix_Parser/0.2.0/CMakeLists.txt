@@ -33,84 +33,43 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-# Set the project name
-set(project_name Evolvix_Parser)
-set(project_version 0_2_0)
+if(NOT package_name)
+    set(package_name Evolvix_Parser)
+endif()
+set(package_version 0_2_0)
 
-project(${project_name}_${project_version})
+if(TARGET ${package_name}_${package_version})
+    return()
+endif()
 
-# Grab all the grammar files
-file(GLOB parser_grammar_files "${CMAKE_CURRENT_SOURCE_DIR}/Grammar_Files/*.g")
+project(${package_name}_${package_version})
 
-set(Generated_Files_Dir ${CMAKE_CURRENT_SOURCE_DIR}/Generated/Evolvix/Parser)
+set(generated_dir ${CMAKE_CURRENT_SOURCE_DIR}/generated_parser)
+add_subdirectory("${generated_dir}")
 
-set(generated_parser_headers)
-set(generated_parser_sources)
-set(generated_token_files)
+set(source_dir ${CMAKE_CURRENT_SOURCE_DIR}/Source)
+set(include_dir ${CMAKE_CURRENT_SOURCE_DIR}/Include)
 
-## Set up the commands for the generated language files
-foreach(grammar_file ${parser_grammar_files})
+file(GLOB_RECURSE source_files "${source_dir}/*.cpp")
+file(GLOB_RECURSE header_files "${include_dir}/*.hpp")
 
-    # Calculate the names of the generated files
-    get_filename_component(temp_base_name ${grammar_file} NAME_WE)
-    set(lexer_basename      ${temp_base_name}Lexer)
-    set(parser_basename     ${temp_base_name}Parser)
-
-    set(lexer_cpp           ${Generated_Files_Dir}/${lexer_basename}.cpp)
-    set(lexer_hpp           ${Generated_Files_Dir}/${lexer_basename}.hpp)
-    set(parser_cpp          ${Generated_Files_Dir}/${parser_basename}.cpp)
-    set(parser_hpp          ${Generated_Files_Dir}/${parser_basename}.hpp)
-    set(token_file          ${Generated_Files_Dir}/${temp_base_name}.tokens)
-
-    add_custom_command(
-        OUTPUT "${lexer_cpp}" "${lexer_hpp}" "${parser_cpp}" "${parser_hpp}" "${token_file}"
-        MAIN_DEPENDENCY "${grammar_file}"
-        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${Generated_Files_Dir} -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
-        VERBATIM
-    )
-
-    list(APPEND generated_parser_headers "${lexer_hpp}" "${parser_hpp}")
-    list(APPEND generated_parser_sources "${lexer_cpp}" "${parser_cpp}")
-    list(APPEND generated_token_files    "${token_file}")
-
-endforeach()
-
-## Now build the actual library
-
-file(GLOB_RECURSE Parser_Source_Files "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
-)
-
-source_group(Grammar_Files           FILES
-    ${parser_grammar_files}
-)
-source_group(Generated_Parser_Files  FILES
-    ${generated_parser_sources}
-    ${generated_parser_headers}
-    ${generated_token_files}
-)
-
-#Construct the library
-add_library(${project_name}_${project_version} STATIC
-    ${Parser_Source_Files}
-    ${generated_parser_sources}
+add_library(${package_name}_${package_version} STATIC
+    ${source_files}
+    ${header_files}
 )
 
 include_directories(
-    "${CMAKE_CURRENT_SOURCE_DIR}/Include"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Generated"
-    "${EVOLVIX_SOURCE_DIR}"
+    "${include_dir}"
 )
 
-target_link_libraries(${project_name}_${project_version}
-    Evolvix_IntRep_0_2_0
+target_link_libraries(${package_name}_${package_version}
+    ${package_name}_${package_version}_generated
     Logger_Lib
     BOOST_FILESYSTEM_LIB
-    ANTLR_CPP_3_4
-    MUPARSER_LIB
 )
 
-set_target_properties(${project_name}_${project_version} PROPERTIES
-	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/Include"
+set_target_properties(${package_name}_${package_version} PROPERTIES
+	INTERFACE_INCLUDE_DIRECTORIES "${include_dir}"
 )
 
 add_subdirectory(Test)

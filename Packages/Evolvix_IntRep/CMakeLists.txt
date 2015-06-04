@@ -35,4 +35,10 @@
 
 set(package_name Evolvix_IntRep)
 
+set(${package_name}_current)
+
+add_subdirectory("0.1.0")
+
+set(${package_name}_current True)
 add_subdirectory("0.2.0")
+set(${package_name}_current)
