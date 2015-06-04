@@ -1,0 +1,251 @@
+/// 
+///  @file  Internal_Interface.hpp
+///  
+///  Licensing of this file is governed by the Evolvix Contributors License Agreement 
+///  as described at http://evolvix.org/intro/legal
+/// 
+///  The license chosen for this file is the BSD-3-Clause 
+///  ( http://opensource.org/licenses/BSD-3-Clause ):
+///  
+///  Copyright (c) 6/29/13  Authors and contributors as listed in the corresponding 
+///                code repository of this file and associated organizations if applicable.
+///                All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+///  Redistribution and use in source and binary forms, with or without modification, 
+///  are permitted provided that the following conditions are met:
+///   - Redistributions of source code must retain the above copyright notice, 
+///     this list of conditions and the following disclaimer.
+///   - Redistributions in binary form must reproduce the above copyright notice, 
+///     this list of conditions and the following disclaimer in the documentation 
+///     and/or other materials provided with the distribution.
+///   - Neither the names of authors nor the names of their organizations nor 
+///     the names of other contributors to the project may be used to endorse or promote 
+///     products derived from this software without specific prior written permission.
+///  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+///  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
+///  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+///  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
+///  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
+///  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+///  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
+///  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
+///  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED 
+///  OF THE POSSIBILITY OF SUCH DAMAGE.
+////////////////////////////////////////////////////////////////////////////////
+///  @todo      none
+///  @bug       none
+////////////////////////////////////////////////////////////////////////////////
+///  @brief     none
+///  @details   none
+////////////////////////////////////////////////////////////////////////////////
+
+#ifndef Internal_Rep_hpp
+#define Internal_Rep_hpp
+
+#include "Evolvix/Evolvix_IntRep/Quest/Evolvix_Protobuf_Full.pb.h"
+
+#include "Internal_Rep/Interface_Input.hpp"
+#include "Internal_Rep/Interface_Output.hpp"
+#include "Internal_Rep/Interface_Transformer.hpp"
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
+// the following code starts a test nucleous for the new Interface... 
+// should eventually move to a new file...
+
+namespace EIR_2013_Proto		= Evolvix::Internal_Rep::Protobuf ;
+namespace EIR_2013				= Evolvix::Internal_Rep ;
+
+// namespace EIR_2014	= Evolvix::Evolvix_Internal_Representation  ;  // Eventually replace with EIR!
+
+
+
+#include "Evolvix_Headers/Evolvix.hpp"
+#include "Evolvix/Internal_Rep.hpp"
+
+#include <boost/lexical_cast.hpp>
+#include <boost/unordered_map.hpp>
+#include <algorithm>
+#include <string>
+
+
+namespace Evolvix {
+
+namespace Evolvix_Internal_Representation {
+
+typedef   int64 Symbol_ID; 
+
+
+////////////////////////////////////////////////////////////////////////////////
+///  @brief   Interface for a Simulation Task
+///  @details The Parser, Compiler, Workers, Simulators, Coordinators etc can use 
+///           it to add, query, modify etc anything around a Simulation. 
+////////////////////////////////////////////////////////////////////////////////
+class SimulationTask {
+
+    private:
+			EIR_2013_Proto::Quest*  QuestRun_ptr;  // not const to allow setting this later, as e.g. needed for testing...
+         
+			std::string			    Computing_Time_Maxmum_Expression_in_Sec          ;    //  
+			double					Computing_Time_Maxmum_in_Sec					 ;    //  
+			double					Simulation_Time_Duration_Maxmum          ;    //  
+		
+			double					Simulation_Time_Start                    ;    //
+		
+			double					Simulation_Time_Stop                     ;    //  
+		
+			int64					Number_Of_Single_Run_Repeats_Planned     ;
+			int64					Number_Of_Single_Run_Repeats_Scheduled     ;
+			int64					Number_Of_Single_Run_Repeats_Results_Received    ;
+			
+			std::string				Method_of_Simulation                           ;    // 2014 addition
+			std::string				Simulation_Type_Stochastic_Deterministic       ;    // 2014 addition
+			std::string				Simulation_Type_Precise_Approximation          ;    // 2014 addition
+			
+			Symbol_ID				Simulation_ID	; 
+
+
+public: 
+
+ 			
+			SimulationTask	( EIR_2013_Proto::Quest* const QuestRun_ptr_vpar)  
+		    {	
+				// The following code is from:        Simulation_ID Add_Simulation();
+
+				
+				EIR_2013_Proto::Item_ID_Core *Item_ProtoBuf = new EIR_2013_Proto::Item_ID_Core;
+				QuestRun_ptr_vpar->add_simulation();
+				
+				Simulation_ID  = QuestRun_ptr_vpar->simulation_size()-1;
+				
+				std::string MemoID = "Simulation_" + boost::lexical_cast<std::string>(Simulation_ID) ;
+				
+				Item_ProtoBuf->set_current_id(Simulation_ID);
+				Item_ProtoBuf->set_memo_id(MemoID);
+				
+				QuestRun_ptr_vpar->
+					mutable_simulation((int)Simulation_ID)->
+					mutable_general()->
+					mutable_is()->
+					mutable_identity()->
+					set_allocated_item_id( Item_ProtoBuf ) ;
+				
+				QuestRun_ptr = QuestRun_ptr_vpar ;
+				Simulation_Time_Duration_Maxmum    = 0      ;    //  
+				Simulation_Time_Start              = 0      ;    //
+				Simulation_Time_Stop               = 0      ;    //  
+				Number_Of_Single_Run_Repeats_Planned  = 0   ;
+				Number_Of_Single_Run_Repeats_Scheduled  = 0   ;  //TODO: Should be called "Stochastic single run repeats..."
+				Number_Of_Single_Run_Repeats_Results_Received  = 0  ;
+				Method_of_Simulation                       =""    ;    // 2014 addition
+				Simulation_Type_Stochastic_Deterministic   =""    ;    // 2014 addition
+				Simulation_Type_Precise_Approximation      =""    ;    // 2014 addition
+				Computing_Time_Maxmum_Expression_in_Sec		= "" ;
+				Computing_Time_Maxmum_in_Sec		= 0 ;
+				
+				// cannot return Simulation_ID;   Constructor MUST return pointer to new....
+
+			}
+			
+            virtual ~SimulationTask () {};
+
+			Symbol_ID Get_Simulation_ID  (	  ) {
+				return this->Simulation_ID; 
+			} 
+
+			void Put_Link_to_QuestRun (	EIR_2013_Proto::Quest*  const QuestRun_ptr_vpar  ) {
+				QuestRun_ptr  = QuestRun_ptr_vpar;
+			} 
+
+			void Put_Simulation_Type_Stochastic_Deterministic	( 
+					// int Sim_ID_vpar , 
+					std::string Simulation_Type_Stochastic_Deterministic_vpar 
+			) {
+				Simulation_Type_Stochastic_Deterministic = Simulation_Type_Stochastic_Deterministic_vpar;
+			
+				QuestRun_ptr->
+					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->
+					mutable_specific()->
+					mutable_does()->
+					set_simulation_type_stochastic_deterministic (  Simulation_Type_Stochastic_Deterministic_vpar );
+			}
+
+			void Put_Method_of_Simulation	( 
+				//	int Sim_ID_vpar , 
+					std::string Method_of_Simulation_vpar 
+			) {
+				Method_of_Simulation = Method_of_Simulation_vpar;
+			
+				QuestRun_ptr->
+					mutable_simulation( Simulation_ID )->  // (int) Sim_ID_vpar)->
+					mutable_specific()->
+					mutable_does()->
+					set_method_of_simulation(  Method_of_Simulation_vpar );
+			}
+
+
+			void Put_Simulation_Single_Run_Repeats_Planned	( 
+					// int Sim_ID_vpar , 
+					std::string Number_Of_Single_Run_Repeats_Planned_vpar 
+			) {
+			
+				Number_Of_Single_Run_Repeats_Planned = 
+					boost::lexical_cast<int64>(	Number_Of_Single_Run_Repeats_Planned_vpar	);
+
+			
+				QuestRun_ptr->
+					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->
+					mutable_specific()->
+					mutable_does()->
+					set_number_of_runs(  Number_Of_Single_Run_Repeats_Planned );
+			
+			}
+    
+			void Put_Simulation_Single_Run_Repeat_CPU_Time_Limit	( 
+				// 	int Sim_ID_vpar , 
+					std::string Computing_Time_Maxmum_Expression_in_Sec_vpar 
+			) {
+			
+				Computing_Time_Maxmum_in_Sec = 
+					boost::lexical_cast<double>(	Computing_Time_Maxmum_Expression_in_Sec_vpar	);
+			
+				QuestRun_ptr->
+					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+					mutable_specific()->
+					mutable_does()->
+					set_computing_time_maxmum_expression_in_sec(  Computing_Time_Maxmum_Expression_in_Sec_vpar );
+				QuestRun_ptr->
+					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+					mutable_specific()->
+					mutable_does()->
+					set_computing_time_maxmum_in_sec(  Computing_Time_Maxmum_in_Sec );
+ 
+			}
+    
+
+
+
+};  // end def class Simulation  
+
+
+
+
+
+
+
+
+
+
+
+}; // close namespace Evolvix  
+}; // close namespace Evolvix_Internal_Representation  
+
+
+
+
+
+#endif

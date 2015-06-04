@@ -37,4 +37,4 @@ set(package_name Evolvix_Parser)
 
 add_subdirectory("0.2.0")
 
-#add_subdirectory("0.1.0")
+add_subdirectory("0.1.0")

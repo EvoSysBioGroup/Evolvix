@@ -42,7 +42,7 @@ add_executable(${package_name}_${package_version}_Tests
 )
 
 target_link_libraries(${package_name}_${package_version}_Tests
-        Evolvix_Parser_0_2_0
+        ${package_name}_${package_version}
         gmock
         gtest
         BOOST_FILESYSTEM_LIB

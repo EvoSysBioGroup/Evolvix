@@ -124,7 +124,6 @@ tokens
 //////
 //////
 
-#include "Evolvix/Parser.hpp"
 #include "Evolvix/Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
 
 #define IdentifierLength_DEFINED 10000
