@@ -33,7 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-project(${project_name}_${project_version}_QuestProto)
+project(${package_name}_${package_version}_QuestProto)
 
 set(source_files)
 set(header_files)
@@ -41,7 +41,7 @@ set(header_files)
 file(GLOB_RECURSE proto_files "${CMAKE_CURRENT_SOURCE_DIR}/quest_messages/*.proto")
 
 set(source_dir  ${CMAKE_CURRENT_SOURCE_DIR}/source)
-set(include_dir ${CMAKE_CURRENT_SOURCE_DIR}/include/Evolvix/${project_name}/Quest)
+set(include_dir ${CMAKE_CURRENT_SOURCE_DIR}/include/Evolvix/${package_name}/Quest)
 set(message_dir ${CMAKE_CURRENT_SOURCE_DIR}/quest_messages)
 
 # Put together the base of the protocol buffer command.
@@ -69,7 +69,7 @@ foreach(file ${proto_files})
     
 endforeach()
 
-add_library(${project_name}_${project_version}_QuestProto STATIC 
+add_library(${package_name}_${package_version}_QuestProto STATIC 
 	${header_files}
 	${source_files}
 )
@@ -77,12 +77,12 @@ add_library(${project_name}_${project_version}_QuestProto STATIC
 # Including the header dir explicitly is necessary, since the generated files assume they are all in the same directory, which they will not be
 include_directories("${include_dir}")
 
-target_link_libraries(${project_name}_${project_version}_QuestProto
+target_link_libraries(${package_name}_${package_version}_QuestProto
     PROTOBUF_LIB
     PROTOC_LIB
 )
 
-set_target_properties(${project_name}_${project_version}_QuestProto PROPERTIES
+set_target_properties(${package_name}_${package_version}_QuestProto PROPERTIES
 	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
 

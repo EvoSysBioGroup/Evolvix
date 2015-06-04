@@ -33,4 +33,6 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+set(package_name Evolvix_IntRep)
+
 add_subdirectory("0.2.0")

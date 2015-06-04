@@ -33,29 +33,35 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-# Set the project name
-set(project_name Evolvix_IntRep)
-set(project_version 0_2_0)
+# Set the package name if necessary
+if(NOT package_name)
+    set(package_name Evolvix_IntRep)
+endif()
 
-project(${project_name}_${project_version})
+set(package_version 0_2_0)
 
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/QuestProto")
+project(${package_name}_${package_version})
 
-file(GLOB           source_files    "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
-file(GLOB_RECURSE   header_files    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp")
+set(source_dir    ${CMAKE_CURRENT_SOURCE_DIR}/source)
+set(include_dir    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+set(protobuf_dir ${CMAKE_CURRENT_SOURCE_DIR}/QuestProto)
+
+file(GLOB_RECURSE   source_files    "${source_dir}/*.cpp")
+file(GLOB_RECURSE   header_files    "${include_dir}/*.hpp")
+
+add_subdirectory("${protobuf_dir}")
     
-add_library(${project_name}_${project_version} STATIC 
+add_library(${package_name}_${package_version} STATIC 
     ${source_files}
-    ${header_files})
-
-target_link_libraries(${project_name}_${project_version}
-    ${project_name}_${project_version}_QuestProto
+    ${header_files}
 )
 
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
-
-set_target_properties(${project_name}_${project_version} PROPERTIES
-	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
+target_link_libraries(${package_name}_${package_version}
+    ${package_name}_${package_version}_QuestProto
 )
 
-add_subdirectory(test)
+include_directories("${include_dir}")
+
+set_target_properties(${package_name}_${package_version} PROPERTIES
+	INTERFACE_INCLUDE_DIRECTORIES "${include_dir}"
+)
