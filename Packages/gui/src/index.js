@@ -37,30 +37,31 @@ app.use('/js', express.static(SCRIPT_PATH));
 app.use(express.static(PUBLIC_PATH));
 app.use('/quest', api);
 
-app.get('/', (req, res) => {
-  res.render('landing');
+app.get('*', (req, res) => {
+  res.render('view', {rendered: 'Hello'});
 });
 
-app.get('/:questId', (req, res) => {
-  let {questId} = req.params;
-  store.getQuest(questId, (err, info) => {
-    if (err || !info) res.render('error');
-    else res.render('editor', info);
-  });
-});
-
-app.get('/:questId/:runId', (req, res) => {
-  let {questId, runId} = req.params;
-  store.getQuest(questId, (err, quest) => {
-    if (err) return res.render('error');
-    store.getRun(questId, runId, (err, run) => {
-      if (err || !run) res.render('error');
-      else if (run.status === 'complete') res.render('viewer', {run});
-      else if (run.status === 'running') res.render('running', {run});
-      else res.render('run-failed', {run});
-    });
-  });
-});
+// app.get('/:questId', (req, res) => {
+//   let {questId} = req.params;
+//   store.getQuest(questId, (err, info) => {
+//     if (err || !info) res.render('error');
+//     else res.render('editor', info);
+//   });
+// });
+//
+// app.get('/:questId/:runId', (req, res) => {
+//   let {questId, runId} = req.params;
+//   store.getQuest(questId, (err, quest) => {
+//     if (err) return res.render('viewer');
+//     store.getRun(questId, runId, (err, run) => {
+//       console.log('\n\n\n',err,run,'\n\n\n')
+//       if (err || !run) res.render('error');
+//       else if (run.status === 'complete') res.render('viewer', {questId, runId});
+//       else if (run.status === 'running') res.render('running', {run});
+//       else res.render('run-failed', {run});
+//     });
+//   });
+// });
 
 app.use((req, res, next) => {
   let err = new Error('Not Found');

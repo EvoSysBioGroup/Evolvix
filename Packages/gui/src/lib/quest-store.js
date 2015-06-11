@@ -364,15 +364,6 @@ function runQuest(runPath) {
   });
 }
 
-function base64EncodeImage(path, callback) {
-  fs.readFile(path, function (err, content) {
-    if (err) return callback(err);
-    var data = content.toString('base64');
-    var encodedImg = ['data:', mime.lookup(path), ';base64,', data].join('');
-    return callback(null, encodedImg);
-  });
-}
-
 module.exports = {
   getQuests: getQuests,
   newQuest: newQuest,

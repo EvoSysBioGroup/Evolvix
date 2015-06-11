@@ -48,17 +48,11 @@ router.post('/import', function(req, res) {
   });
 });
 
-router.get('/:questId', function(req, res) {
-  store.getSrc(req.params.questId, function(err, src) {
-    if (err) {
-      console.log(err);
-      return res.send({
-        err: err.message
-      });
-    }
-    res.send({
-      src: src
-    });
+router.get('/:questId/source', function(req, res) {
+  const {questId} = req.params;
+  store.getSrc(questId, (err, src) => {
+    if (err) res.status(500).send(err.message);
+    else res.send(src);
   });
 });
 
@@ -71,6 +65,15 @@ router.get('/:questId/all', function(req, res) {
       });
     }
     res.download(file);
+  });
+});
+
+router.put('/:questId/source', (req, res) => {
+  const {questId} = req.params;
+  const {value} = req.body;
+  store.updateQuestSrc(questId, value, err => {
+    if (err) res.status(500).send(err.message);
+    else res.status(200).send();
   });
 });
 
@@ -142,66 +145,37 @@ router.get('/:questId/run/:runId', function(req, res) {
   });
 });
 
-router.get('/:questId/run/:runId/src', function(req, res) {
-  var questId = req.params.questId;
-  var runId = req.params.runId;
-  store.getRunSrc(questId, runId, function(err, src) {
-    if (err) {
-      console.log(err);
-      return res.send({
-        err: err.message
-      });
-    }
-    res.send({
-      src: src
-    });
+router.get('/:questId/run/:runId/src', (req, res) => {
+  const {questId, runId} = req.params;
+  store.getRunSrc(questId, runId, (err, src) => {
+    if (err) res.status(500).send(err.message);
+    else res.send(src);
   });
 });
 
-router.post('/:questId/run/:runId/annotation', function(req, res) {
-  var questId = req.params.questId;
-  var runId = req.params.runId;
-  var annotation = req.body.annotation;
-  store.setAnnotation(questId, runId, annotation, function(err) {
-    if (err) {
-      console.log(err);
-      return res.send({
-        err: err.message
-      });
-    }
-    res.send({});
+router.put('/:questId/run/:runId/annotation', (req, res) => {
+  const {questId, runId} = req.params;
+  const {value} = req.body;
+  const location = req.originalUrl;
+  store.setAnnotation(questId, runId, value, err => {
+    if (err) res.status(500).send(err.message);
+    else res.status(200).send();
   });
 });
 
-router.get('/:questId/run/:runId/annotation', function(req, res) {
-  var questId = req.params.questId;
-  var runId = req.params.runId;
-  store.getAnnotation(questId, runId, function(err, text) {
-    if (err) {
-      console.log(err);
-      return res.send({
-        err: err.message
-      });
-    }
-    res.send({
-      annotation: text
-    });
+router.get('/:questId/run/:runId/annotation', (req, res) => {
+  const {questId, runId} = req.params;
+  store.getAnnotation(questId, runId, (err, annotation) => {
+    if (err) res.status(500).send(err.message);
+    else res.send(annotation);
   });
 });
 
-router.get('/:questId/run/:runId/plot', function(req, res) {
-  var questId = req.params.questId;
-  var runId = req.params.runId;
-  store.getPlots(questId, runId, function(err, plotList) {
-    if (err) {
-      console.log(err);
-      return res.send({
-        err: err.message
-      });
-    }
-    res.send({
-      plots: plotList
-    });
+router.get('/:questId/run/:runId/plot', (req, res) => {
+  const {questId, runId} = req.params;
+  store.getPlots(questId, runId, (err, plotList) => {
+    if (err) res.status(500).send(err.message);
+    else res.send(plotList);
   });
 });
 

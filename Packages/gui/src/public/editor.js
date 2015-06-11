@@ -1,162 +1,82 @@
-/** @jsx React.DOM */
-/*jshint esnext:true */
-var React = require('react');
-var NavItem = require('react-bootstrap/NavItem');
-var Navbar = require('./navbar');
-var uuid = require('uuid').v1;
-var util = require('util');
-var key  = require('keymaster');
-var ace  = require('brace');
-var _    = require('lodash');
+import React from 'react';
+import FluxComponent from 'flummox/component';
+import StyleSheet from 'react-style';
+import ace from 'brace';
+import autobind from 'autobind-decorator';
+import {debounce} from 'decorate-this';
+import {NavBar, NavItem} from './components/navbar';
+import {Body, Main, Sidebar} from './util/styles';
 
-var ajax = require('./util/ajax');
-var get = ajax.get;
-var put = ajax.put;
-var post = ajax.post;
-var del = ajax.del;
 
-var Editor = React.createClass({
-  handleSave: function () {
-    this.refs.textArea.save();
+const Style = StyleSheet.create({
+  QuestEditor: {
+    display: 'flex',
+    position: 'relative',
+    flexGrow: 1
   },
-  handleRun: function () {
-    this.refs.textArea.save(function () {
-      this.refs.runList.run();
-    }.bind(this));
-  },
-  componentDidMount: function () {
-    document.addEventListener('keydown', function (e) {
-      var platform = navigator.platform;
-      var modifier = platform.match('Mac') ? e.metaKey : e.ctrlKey;
-      if (e.keyCode === 83 && modifier) { // 83 === S key
-        e.preventDefault();
-        this.refs.textArea.save();
+});
+
+export default class EditorAdaptor extends React.Component {
+  render() {
+    return <FluxComponent connectToStores={['editor']}>
+      <Editor {...this.props.params} />
+    </FluxComponent>;
+  }
+}
+class Editor extends React.Component {
+  async componentWillMount() {
+    const {questId} = this.props;
+    const {setIds, getSource} = this.props.flux.getActions('editor');
+    setIds({questId});
+    try {
+      await getSource({questId});
+    } catch (e) {
+      console.log(e.message);
+    }
+  }
+  render() {
+    return <div styles={[Body]}>
+      <NavBar>
+        <NavItem isBrand target='/'>Evolvix</NavItem>
+        <NavItem target='/docs'>Help</NavItem>
+        <NavItem alignRight>Export</NavItem>
+        <NavItem alignRight>Save</NavItem>
+        <NavItem alignRight>Run</NavItem>
+      </NavBar>
+      <main styles={[Main]}>
+        <sidebar styles={[Sidebar]}>
+          Help me
+        </sidebar>
+        <FluxComponent connectToStores={['editor']}>
+          <QuestEditor />
+        </FluxComponent>
+      </main>
+    </div>;
+  }
+}
+
+class QuestEditor extends React.Component {
+  componentDidMount() {
+    const node = React.findDOMNode(this);
+    this.editor = ace.edit(node);
+    this.editor.setSession(this.props.editSession);
+    this.editor.on('paste', this.handleChange);
+    this.editor.on('change', () => {
+      if (this.editor.curOp && this.editor.curOp.command.name) {
+        this.handleChange();
       }
-    }.bind(this));
-  },
-  render: function () {
-    var url = util.format('/quest/%s', this.props.id);
-    return React.DOM.div(null,
-      Navbar(null,
-        NavItem({onSelect: this.handleSave}, "Save"),
-        NavItem({onSelect: this.handleRun}, "Run"),
-        NavItem({href: util.format('%s/all', url)}, "Export")
-      ),
-      React.DOM.div({className: "container-fluid"},
-        React.DOM.div({className: "row"},
-          React.DOM.div({className: "col-sm-3 col-md-2 sidebar"},
-            RunList({ref: "runList", id: this.props.id, url: util.format('%s/run', url)})
-          ),
-          React.DOM.div({className: "col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main"},
-            TextAreaFrame({ref: "textArea", url: url})
-          )
-        )
-      )
-    );
+    });
   }
-});
-
-var RunList = React.createClass({
-  getInitialState: function () {
-    return {runs: []};
-  },
-  run: function () {
-    post(this.props.url, {id: this.props.id}, function (run) {
-      if (run.err) return console.log(run.err);
-      var runs = sortRuns(this.state.runs, run);
-      this.setState({runs: runs}, function () {
-        openRun(this.props.id, run.id);
-      }.bind(this));
-    }.bind(this));
-  },
-  componentDidMount: function () {
-    get(this.props.url, null, function (data) {
-      if (data.err) return console.log(data.err);
-      this.setState({runs: sortRuns(data.runs)});
-    }.bind(this));
-  },
-  deleteRuns: function () {
-    var checkedRuns = _.where(this.state.runs, {checked: true});
-    var rest = _.difference(this.state.runs, checkedRuns);
-    var checkedIds = _.pluck(checkedRuns, 'id');
-    del(this.props.url, {ids: checkedIds}, function (data) {
-      if (data.err) return console.log(data.err);
-      this.setState({runs: rest});
-    }.bind(this));
-  },
-  render: function () {
-    var runs = _.map(this.state.runs, function (run) {
-      return RunListItem({id: this.props.id, key: run.id, run: run});
-    }.bind(this));
-    return React.DOM.div(null,
-      React.DOM.div({className: 'nav run-nav'},
-        React.DOM.span({className: 'label'}, 'Runs'),
-        React.DOM.button({type: "button", className: "btn btn-default pull-right", onClick: this.deleteRuns},
-          React.DOM.span({className: "glyphicon glyphicon-trash"}), " Delete"
-        )
-      ),
-      React.DOM.ul({className: 'list-group checked-list-box'}, runs)
-    );
+  @autobind @debounce(1500) async handleChange() {
+    const {editSession, ids, flux} = this.props;
+    const {updateSource, updateSaveStatus} = flux.getActions('editor');
+    try {
+      await updateSource(ids, editSession.getValue());
+    } catch (e) {
+      console.log(e.message);
+    }
   }
-});
-
-var RunListItem = React.createClass({
-  handleCheck: function () {
-    this.props.run.checked = !this.props.run.checked;
-  },
-  handleClick: function () {
-    openRun(this.props.id, this.props.key);
-  },
-  render: function () {
-    var cleanedTimestamp = this.props.run.timestamp.split('T').join(' - ').split('.')[0];
-    return React.DOM.li({className: 'list-group-item', 'data-checked': true},
-      React.DOM.input({type: 'checkbox', onChange: this.handleCheck, checked: this.props.run.checked}),
-      React.DOM.a({href: '#', onClick: this.handleClick}, cleanedTimestamp),
-      React.DOM.p({className: 'annotation'}, this.props.run.annotation)
-    );
+  render() {
+    return <div styles={[Style.QuestEditor]} />;
   }
-});
-
-
-var TextAreaFrame = React.createClass({
-  getInitialState: function (){
-    return {doc: new ace.EditSession('')};
-  },
-  save: function (callback) {
-    var src = this.state.doc.getValue();
-    put(this.props.url, {src: src}, function (data) {
-      if (data.err) console.log(data.err);
-      if (callback) callback();
-    }.bind(this));
-  },
-  componentDidMount: function () {
-    var editor = ace.edit(this.getDOMNode());
-    editor.setSession(this.state.doc);
-
-    get(this.props.url, null, function (data) {
-      if (data.err) return console.log(data.err);
-      this.state.doc.setValue(data.src);
-    }.bind(this));
-  },
-  render: function () {
-    return React.DOM.div({className: 'editor'});
-  }
-});
-
-function openRun(questId, runId) {
-  // get Window height, make room for taskbar or menubar. 48 ought to do it.
-  var popupHeight = window.screen.height - 48;
-  var url = util.format('/%s/%s', questId, runId);
-  var options = [
-    'toolbar=0', 'location=0', 'menubar=0', 'width=866',
-    util.format('height=%d', popupHeight)
-  ].join();
-  open(url, uuid(), options);
 }
-
-function sortRuns() {
-  var runs = _.flatten(arguments);
-  return _.sortBy(runs, 'timestamp').reverse();
-}
-
-React.renderComponent(Editor({id: id}), document.body);

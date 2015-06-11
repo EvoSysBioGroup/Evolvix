@@ -4,7 +4,9 @@ var devnull = require('dev-null');
 var traceur = require('gulp-traceur');
 var coffee = require('gulp-coffee');
 var gulpif = require('gulp-if');
+var webpack = require('gulp-webpack');
 var gulp = require('gulp');
+var named = require('vinyl-named');
 var path = require('path');
 var sh = require('shelljs');
 var _ = require('lodash');
@@ -63,6 +65,28 @@ gulp.task('build-node', function (callback) {
   }
   sh.popd();
   callback();
+});
+
+gulp.task('webpack', function (callback) {
+  gulp.src('./src/public/index.js')
+    .pipe(named())
+    .pipe(webpack({
+      module: {
+        loaders: [
+          {
+            loader: 'babel', exclude: /node_modules/, query: {
+              stage: 0, optional: ['runtime', 'es7.decorators']
+            }
+          }
+        ]
+      }
+    }))
+    .pipe(gulp.dest('./build/public'))
+    .on('end', callback);
+});
+
+gulp.task('watch', function () {
+  gulp.watch(['./src/public/**/*.js'], ['webpack']);
 });
 
 gulp.task('browserify', function (callback) {
@@ -141,3 +165,5 @@ gulp.task('bundle', ['build', 'browserify', 'build-node'], function () {
     ].join(' '));
   }
 });
+
+gulp.task('default', ['webpack', 'watch']);

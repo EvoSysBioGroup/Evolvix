@@ -1,0 +1,19 @@
+doctype html
+html
+  head
+    style.
+      * {
+        margin:0; padding:0;
+      }
+      @font-face {
+        font-family: 'Roboto-Light';
+        src: url(/fonts/Roboto-Light.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: 'Roboto';
+        src: url(/fonts/Roboto-Regular.ttf) format('truetype');
+      }
+  body
+    .rendered
+      #{rendered}
+    script(src='/js/index.js')
