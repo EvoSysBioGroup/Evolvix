@@ -86,6 +86,7 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
     execute_process(
         WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
         COMMAND msbuild protobuf.sln /p:Configuration=${BUILD_TYPE} /m /p:Platform=${Protobuf_Platform} /target:libprotobuf /target:libprotobuf-lite /target:libprotoc /target:protoc
+        OUTPUT_QUIET
     )
     execute_process(
         WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
@@ -126,10 +127,12 @@ else()
     execute_process(
 	    WORKING_DIRECTORY "${My_Build_Dir}"
 		COMMAND ${protobuf_CONFIGURE_COMMAND}
+        OUTPUT_QUIET
 	)
     execute_process(
 	    WORKING_DIRECTORY "${My_Build_Dir}"
         COMMAND make -j32 install
+        OUTPUT_QUIET
 	)
 endif()
 

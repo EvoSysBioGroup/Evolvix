@@ -1,3 +1,11 @@
+
+find_package(PythonInterp REQUIRED)
+
+if(${PYTHON_VERSION_MAJOR} GREATER 2)
+    message(WARNING "Node is not currently compatible with Python version 3 or greater. Bypassing node configuration. The GUI will not be available.")
+    return()
+endif()
+
 include(ProcessorCount)
 ProcessorCount(NUM_PROCS)
 

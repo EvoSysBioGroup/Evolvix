@@ -33,14 +33,14 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+find_package(PythonInterp REQUIRED)
+
 set(VIRTUALENV_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/virtualenv-12.0.7)
 if(WIN32)
   set(VIRTUALENV_BIN_DIR "${CMAKE_CURRENT_BINARY_DIR}/Scripts" CACHE INTERNAL "")
 else()
   set(VIRTUALENV_BIN_DIR "${CMAKE_CURRENT_BINARY_DIR}/bin" CACHE INTERNAL "")
 endif()
-
-find_package(PythonInterp)
 
 add_custom_target(virtualenv
   WORKING_DIRECTORY "${VIRTUALENV_SRC_DIR}"
