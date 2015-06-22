@@ -80,6 +80,15 @@ target_link_libraries (Coordinator
     BOOST_LOG_LIB
 )
 
+# Copy over the files necessary for testing after the test binary is built
+add_custom_command(
+        TARGET Coordinator
+        POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/scripts"
+            "$<TARGET_FILE_DIR:Coordinator>/Scripts"
+)
 
 
 

@@ -1,5 +1,5 @@
 ///
-///  @file  SystemInitializer.hpp
+///  @file  CommandlineUI.hpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -39,16 +39,17 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef EVOLVIX_SYSTEMINITIALIZER_H
-#define	EVOLVIX_SYSTEMINITIALIZER_H
+#ifndef EVOLVIX_COMMANDLINEUI_H
+#define	EVOLVIX_COMMANDLINEUI_H
 
-#include "Evolvix_Headers/SystemInitializer/SI_Exception.hpp"
+#include "Evolvix_Headers/Evolvix.hpp"
+#include "Evolvix_Headers/Coordinator.hpp"
+#include "Evolvix/CommandLineUI/CLUI_Exception.hpp"
 
 #include <boost/program_options.hpp>
 #include <boost/filesystem.hpp>
 
 namespace BFS = ::boost::filesystem;
-
 
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -56,28 +57,32 @@ namespace BFS = ::boost::filesystem;
 ///  @sa      <#ToDo_see_also_name#>
 ////////////////////////////////////////////////////////////////////////////////
 namespace Evolvix {
-    class SystemInitializer {
+    class CommandLineUI {
     public:
-        
-        SystemInitializer();                                ///<  @brief     The default constructor.  This generally shouldn't be used.
-        SystemInitializer(int argc, char* argv[]);          ///<  @brief     The constructor that should most typically be used. Populates program options during construction.
-		~SystemInitializer();                               ///<  @brief     Default destructor
+        CommandLineUI();
 
-        void Initialize_Options(int argc, char* argv[]);    ///<  @brief     Used to initialize if not done during construction
-        void Execute_And_Monitor();                         ///<  @brief     Based on the configuration, run the appropriate functionality
-        void Shutdown();                                    ///<  @brief     Default destructor
+        CommandLineUI(int argc, char* argv[]);
+        
+        CommandLineUI(::boost::program_options::options_description,
+                      ::boost::program_options::positional_options_description,
+                      ::boost::program_options::variables_map,
+                      BFS::path);
+        
+		~CommandLineUI();
+        
+        void Run();
 
     protected:
         
-        ::boost::program_options::options_description Opts_Desc;                ///<  @brief     Describes the non-positional command line options.
-        ::boost::program_options::positional_options_description Pos_Opts_Desc; ///<  @brief     Describes the positional command line options.
-        ::boost::program_options::variables_map Var_Map;                        ///<  @brief     Stores the command line options with their values.
+        ::boost::program_options::options_description Opts_Desc;                ///  @brief     Describes the non-positional command line options.
+        ::boost::program_options::positional_options_description Pos_Opts_Desc; ///  @brief     Describes the positional command line options.
+        ::boost::program_options::variables_map Var_Map;                        ///  @brief     Stores the command line options with their values.
         
 private:
-        void Define_Basic_Opts(int argc, char* argv[]);     ///<  @brief     Describe the command line options
-        bool Help_Opt_Used() const;                         ///<  @brief     Determines if the help command was passed on the command line
-        void Load_Configuration_Files();                    ///<  @brief     Pull in configuration settings from config files.
-        BFS::path Application_File_Path;
+        void Set_Opts(int argc, char* argv[]);
+        void Define_Basic_Opts(int argc, char* argv[]);
+        bool Help_Opt_Used() const;
+        BFS::path            Application_File_Path;
     };
 }
-#endif	/* EVOLVIX_SYSTEMINITIALIZER_H */
+#endif	/* EVOLVIX_COMMANDLINEUI_H */

@@ -1,5 +1,5 @@
 ///
-///  @file  CommandlineUI.hpp
+///  @file  Main.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///
-///  Copyright (c) 08/09/2014  Authors and contributors as listed in the corresponding
+///  Copyright (c) 6/26/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -39,49 +39,29 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#ifndef EVOLVIX_COMMANDLINEUI_H
-#define	EVOLVIX_COMMANDLINEUI_H
+#include <string>
 
-#include "Evolvix_Headers/Evolvix.hpp"
-#include "Evolvix_Headers/Coordinator.hpp"
+#include "Evolvix/SystemInitializer.hpp"
 
-#include <boost/program_options.hpp>
-#include <boost/filesystem.hpp>
+namespace E   = Evolvix;
 
-namespace BFS = ::boost::filesystem;
+int main(int argc, char* argv[]) {
 
-////////////////////////////////////////////////////////////////////////////////
-///  @brief   <#ToDo_brief_description#>
-///  @details <#ToDo_detailed_description#>
-///  @sa      <#ToDo_see_also_name#>
-////////////////////////////////////////////////////////////////////////////////
-namespace Evolvix {
-    class CommandLineUI {
-    public:
-        CommandLineUI();
+    ///  @todo      Make a --condor arg to direct jobs to condor
+    ///  @todo      Make a -PE arg to direct jobs to condor
+    
 
-        CommandLineUI(int argc, char* argv[]);
-        
-        CommandLineUI(::boost::program_options::options_description,
-                      ::boost::program_options::positional_options_description,
-                      ::boost::program_options::variables_map,
-                      BFS::path);
-        
-		~CommandLineUI();
-        
-        void Run();
-
-    protected:
-        
-        ::boost::program_options::options_description Opts_Desc;                ///  @brief     Describes the non-positional command line options.
-        ::boost::program_options::positional_options_description Pos_Opts_Desc; ///  @brief     Describes the positional command line options.
-        ::boost::program_options::variables_map Var_Map;                        ///  @brief     Stores the command line options with their values.
-        
-private:
-        void Set_Opts(int argc, char* argv[]);
-        void Define_Basic_Opts(int argc, char* argv[]);
-        bool Help_Opt_Used() const;
-        BFS::path            Application_File_Path;
-    };
+    // Start by reading the command line args and the config files
+    Evolvix::SystemInitializer sys_init(argc, argv);
+    
+    // This runs Evolvix. Whether that's command line or a datacenter node.
+    sys_init.Execute_And_Monitor();
+    
+    sys_init.Shutdown();
+    
+    exit(0);
+    
 }
-#endif	/* EVOLVIX_COMMANDLINEUI_H */
+
+
+

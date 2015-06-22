@@ -39,8 +39,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "Evolvix_Headers/Version.hpp"
-#include "Evolvix_Headers/CommandLineUI.hpp"
-#include "Evolvix_Headers/CommandLineUI/CLUI_Exception.hpp"
+#include "Evolvix/CommandLineUI.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
 

@@ -34,11 +34,23 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 set(package_name Evolvix_IntRep)
+#include(EPM_Config)
 
-set(${package_name}_current)
+set(${package_name}_current 0_2_0)
 
-add_subdirectory("0.1.0")
+set(Detected_Versions)
 
-set(${package_name}_current True)
-add_subdirectory("0.2.0")
-set(${package_name}_current)
+# Get all the directories in packages
+file(GLOB dir_content "*")
+
+foreach(item ${dir_content})
+    if(IS_DIRECTORY "${item}")
+        if(EXISTS "${item}/CMakeLists.txt")
+            list(APPEND Detected_Versions ${item})
+        endif()
+    endif()
+endforeach()
+
+foreach(version_dir ${Detected_Versions})
+        add_subdirectory("${version_dir}")
+endforeach()

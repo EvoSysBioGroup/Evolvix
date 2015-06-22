@@ -79,7 +79,7 @@ add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source"
                  "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/lib"
 )
 
-add_executable(Worker_MultiWorker 
+add_executable(Worker_MultiWorker
     "${EVOLVIX_HEADER_DIR}/Workers/worker_multiworker.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/worker_multiworker.cpp"
 )

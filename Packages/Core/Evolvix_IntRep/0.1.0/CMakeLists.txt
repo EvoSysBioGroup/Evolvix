@@ -60,6 +60,10 @@ target_link_libraries(${package_name}_${package_version}
     ${package_name}_${package_version}_QuestProto
 )
 
+add_dependencies(${package_name}_${package_version}
+    boost
+)
+
 include_directories("${include_dir}")
 
 set_target_properties(${package_name}_${package_version} PROPERTIES

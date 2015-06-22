@@ -1,5 +1,5 @@
 ///
-///  @file  Main.cpp
+///  @file  Coordinator_Tests.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
@@ -7,7 +7,7 @@
 ///  The license chosen for this file is the BSD-3-Clause
 ///  ( http://opensource.org/licenses/BSD-3-Clause ):
 ///
-///  Copyright (c) 6/26/13  Authors and contributors as listed in the corresponding
+///  Copyright (c) 11/15/13  Authors and contributors as listed in the corresponding
 ///                code repository of this file and associated organizations if applicable.
 ///                All rights reserved.
 ////////////////////////////////////////////////////////////////////////////////
@@ -39,29 +39,88 @@
 ///  @details   <#ToDo_detailed_description#>
 ////////////////////////////////////////////////////////////////////////////////
 
-#include <string>
+#include <gtest/gtest.h>
+#include <stdio.h>
 
-#include "Evolvix_Headers/SystemInitializer.hpp"
+//std::regex isn't yet supported on gcc
+#include <boost/regex.hpp>
+#include <boost/filesystem.hpp>
 
-namespace E   = Evolvix;
+namespace BFS = ::boost::filesystem;
 
-int main(int argc, char* argv[]) {
-
-    ///  @todo      Make a --condor arg to direct jobs to condor
-    ///  @todo      Make a -PE arg to direct jobs to condor
-    
-
-    // Start by reading the command line args and the config files
-    Evolvix::SystemInitializer sys_init(argc, argv);
-    
-    // This runs Evolvix. Whether that's command line or a datacenter node.
-    sys_init.Execute_And_Monitor();
-    
-    sys_init.Shutdown();
-    
-    exit(0);
-    
+//since Build_Dir is in an unnamed namespace, it is not accessible outside the
+//translation unit
+namespace {
+    std::string Build_Dir;
 }
 
+class Build_Dir_Env : public ::testing::Environment {
+public:
+    Build_Dir_Env(const std::string& Dir_rpar) {
+        Build_Dir = Dir_rpar;
+    }
+};
 
+int main(int argc, char **argv) {
+    ::testing::InitGoogleTest(&argc, argv);
+
+    //argv[0] contains the path to the executable for this file
+    std::string Dir =
+        boost::filesystem::path(argv[0]).parent_path().string();
+    ::testing::AddGlobalTestEnvironment(new Build_Dir_Env(Dir));
+
+    return RUN_ALL_TESTS();
+}
+
+class CLUI_Tests : public ::testing::Test {
+protected:
+    virtual void SetUp() {
+        Run_Regex = boost::regex("script completed.");
+
+        BFS::current_path(Build_Dir);
+    }
+
+    static std::pair<int, std::string> Get_Ret_Code_And_Output(std::string Command) {
+		FILE* Pipe;
+#if defined(__linux__) || defined(__APPLE__)
+		Pipe = popen((std::string("./") + Command).c_str(), "r");
+#elif _WIN32
+		Pipe = _popen(Command.c_str(), "r");
+#else
+		ELOG(WARNING) << "Can't detect the OS.";
+#endif
+
+		if (!Pipe) return std::make_pair<>(1, "");
+
+		char Buffer[128];
+		std::string Output = "";
+		while (!feof(Pipe)) {
+			if (fgets(Buffer, 128, Pipe) != NULL)
+				Output += Buffer;
+		}
+
+		int returnCode = 1;
+#if defined(__linux__) || defined(__APPLE__)
+		returnCode = pclose(Pipe)/256;
+#elif _WIN32
+		returnCode = _pclose(Pipe);
+#else
+		throw std::runtime_error("Failed test due to unknown system");
+		return std::make_pair<>(returnCode, "");
+#endif
+		return std::make_pair<>(returnCode, Output);
+	}
+
+    static bool Regex_Found(const std::string& Output_rpar,
+                            const boost::regex& Regex_rpar) {
+        if(boost::regex_search(Output_rpar, Regex_rpar)) return true;
+        return false;
+    }
+
+    boost::regex Run_Regex;
+};
+
+TEST_F(CLUI_Tests, Tautology) {
+    EXPECT_EQ(0, 0);
+}
 

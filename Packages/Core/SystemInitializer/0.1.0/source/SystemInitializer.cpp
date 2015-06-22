@@ -46,8 +46,8 @@
 #endif
 
 #include "Evolvix_Headers/Version.hpp"
-#include "Evolvix_Headers/SystemInitializer.hpp"
-#include "Evolvix_Headers/CommandLineUI.hpp"
+#include "Evolvix/SystemInitializer.hpp"
+#include "Evolvix/CommandLineUI.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
 #include <string>

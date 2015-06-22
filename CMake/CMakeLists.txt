@@ -96,7 +96,6 @@ add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGG
 
 add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	    "${EVOLVIX_BUILD_WORKERS_DIR}")
 add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
-add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_SOURCE_DIR}"   	"${EVOLVIX_BUILD_EVOLVIX_DIR}")
 
 
 #######################
@@ -143,10 +142,7 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
         
     add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_TEST_DIR}"
         "${EVOLVIX_TEST_COORDINATOR_DIR}")
-        
-    add_subdirectory("${EVOLVIX_SOURCE_EVOLVIX_TEST_DIR}"
-        "${EVOLVIX_TEST_EVOLVIX_DIR}")
-        
+                
 endif()
 
 include("${CMAKE_MODULE_PATH}/Evolvix_CPack_Config.cmake")

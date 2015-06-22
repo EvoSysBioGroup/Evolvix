@@ -33,79 +33,23 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+set(test_target_name ${target_name}_Tests)
+project(${test_target_name})
 
-if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
-    include("${CMAKE_SOURCE_DIR}/../../../CMake/Evolvix_Global_Config.cmake")
-    include(Evolvix_External_Dependencies)
-    include(${EVOLVIX_CMAKE_UTILITY_PATH}/Evolvix_Utilities)
-    
-    include_directories("${EVOLVIX_SOURCE_DIR}")
-    include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
-endif()
+file(GLOB source_files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
-Set_Up_External_Project_gmock()
-Set_Up_External_Project_boost()
+add_executable(${test_target_name}
+    ${source_files}
+)
 
-set(Libs_Needed_For_Tests
+target_link_libraries(${test_target_name}
+    Logger_Lib
     BOOST_FILESYSTEM_LIB
-    BOOST_SYSTEM_LIB
-    BOOST_PROGRAM_OPTIONS_LIB
     BOOST_REGEX_LIB
-    gmock
-    gtest_main
     gtest
     ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
-
-#######################
-##
-#  Evolvix Tests
-##
-project(Evolvix_Tests)
-
-add_executable(Evolvix_Tests
-    "${CMAKE_CURRENT_SOURCE_DIR}/Evolvix_Tests.cpp"
+add_test(${test_target_name}
+    ${test_target_name}
 )
-
-add_dependencies(Evolvix_Tests
-	gmock
-	gtest
-	Evolvix
-)
-
-target_link_libraries(Evolvix_Tests
-	${Libs_Needed_For_Tests}
-	Coordinator
-)
-
-add_test(Evolvix_Tests Evolvix_Tests
-    WORKING_DIRECTORY "${EVOLVIX_BUILD_EVOLVIX_DIR}/Test/${CMAKE_CFG_INTDIR}/Evolvix"
-)
-
-#copy the example Quests to the test directory
-add_custom_command(
-        TARGET Evolvix_Tests
-        POST_BUILD
-
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-            "${EVOLVIX_TEST_EVOLVIX_DIR}/${CMAKE_CFG_INTDIR}/Quest_Files"
-)
-
-# Copy over the Evolvix binary and scripts and Quest file for testing.
-add_custom_command(
-        TARGET Evolvix_Tests
-        POST_BUILD
-
-        COMMAND ${CMAKE_COMMAND} -E copy
-            "${EVOLVIX_BUILD_EVOLVIX_DIR}/${CMAKE_CFG_INTDIR}/Evolvix${CMAKE_EXECUTABLE_SUFFIX}"
-            "${EVOLVIX_TEST_EVOLVIX_DIR}/${CMAKE_CFG_INTDIR}/Evolvix${CMAKE_EXECUTABLE_SUFFIX}"
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${EVOLVIX_BUILD_EVOLVIX_DIR}/${CMAKE_CFG_INTDIR}/Scripts"
-            "${EVOLVIX_TEST_EVOLVIX_DIR}/${CMAKE_CFG_INTDIR}/Scripts"
-        COMMAND ${CMAKE_COMMAND} -E copy
-            "${EVOLVIX_BUILD_EVOLVIX_DIR}/${CMAKE_CFG_INTDIR}/Quest.Plot.Configuration.R"
-            "${EVOLVIX_TEST_EVOLVIX_DIR}/${CMAKE_CFG_INTDIR}/Quest.Plot.Configuration.R"
-)
-

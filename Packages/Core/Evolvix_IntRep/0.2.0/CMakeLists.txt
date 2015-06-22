@@ -60,6 +60,11 @@ target_link_libraries(${package_name}_${package_version}
     ${package_name}_${package_version}_QuestProto
 )
 
+message(WARNING "Lex_Cast should be made into an interface library, so int rep doesn't need to explicitly add dependencies to boost.")
+add_dependencies(${package_name}_${package_version}
+    boost
+)
+
 include_directories("${include_dir}")
 
 set_target_properties(${package_name}_${package_version} PROPERTIES
