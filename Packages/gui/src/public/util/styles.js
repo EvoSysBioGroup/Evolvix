@@ -13,8 +13,8 @@ export const Pre = {
 };
 
 export const Sidebar = {
-  minWidth: '15em',
-  maxWidth: '15em',
+  minWidth: '18em',
+  maxWidth: '18em',
   display: 'flex',
   flexDirection: 'column'
 };
@@ -29,4 +29,19 @@ export const Body = {
 export const Main = {
   display: 'flex',
   flexGrow: 1
+};
+
+export const MaterialIcon = {
+  fontFamily: 'Material Icons',
+  fontWeight: 'normal',
+  fontStyle: 'normal',
+  fontSize: '1em',
+  display: 'inline-block',
+  textTransform: 'none',
+  letterSpacing: 'normal',
+  wordWrap: 'normal',
+  WebkitFontSmoothing: 'antialiased',
+  textRendering: 'optimizeLegibility',
+  MozOsxFontSmoothing: 'grayscale',
+  fontFeatureSettings: 'liga'
 };

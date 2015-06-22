@@ -5,7 +5,7 @@ import StyleSheet from 'react-style';
 import ace from 'brace';
 import autobind from 'autobind-decorator';
 import {debounce} from 'decorate-this';
-import {Pre, NoSelect, Body, Main, Sidebar} from './util/styles';
+import {Pre, NoSelect, MaterialIcon, Body, Main, Sidebar} from './util/styles';
 import {NavBar, NavItem} from './components/navbar';
 
 const Style = StyleSheet.create({
@@ -216,10 +216,8 @@ class PlotListItem extends React.Component {
   render() {
     const {url, name, onClick, selected} = this.props;
     const img_style = {maxWidth: '100%', maxHeight: '100%'};
-    const style = [
-      this.props.selected ? Style.Selected : null
-    ];
-    return <div onClick={onClick} styles={[Style.PlotListItem, style]}>
+    const styles = [Style.PlotListItem, selected ? Style.Selected : null];
+    return <div onClick={onClick} styles={styles}>
       <div styles={{display: 'flex', alignSelf: 'center'}}>{name}</div>
       <img src={url} styles={[img_style]} />
     </div>;

@@ -36,12 +36,13 @@ export default class ViewerActions extends Actions {
     const {questId, runId} = ids;
     const err = `Could not save annotation for quest: ${questId} run: ${runId}`;
     try {
-      await $.ajax(`/quest/${questId}/run/${runId}/annotation`, {
-        method: 'PUT', data: {value}
+      await fetch(`/quest/${questId}/run/${runId}/annotation`, {
+        method: 'put',
+        headers: {'Content-Type': 'text/plain'},
+        body: value
       });
       return value;
     } catch (e) {
-      console.log(e);
       throw new Error(err);
     }
   }

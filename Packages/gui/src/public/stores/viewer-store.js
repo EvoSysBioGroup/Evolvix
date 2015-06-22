@@ -24,7 +24,7 @@ export default class ViewerStore extends Store {
       },
       source: '',
       annotation: '',
-      orientation: 'row',
+      orientation: 'column',
       isAnnotating: false,
       showPlot: true,
       showQuest: true,

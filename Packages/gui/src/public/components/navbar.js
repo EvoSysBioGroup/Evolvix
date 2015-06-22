@@ -56,8 +56,8 @@ export class NavItem extends React.Component {
       this.props.isBrand ? Style.Brand : null,
       this.props.inactive ? Style.Inactive : null
     ];
-    const {children, onClick, target} = this.props;
+    const {children, onClick, target, download} = this.props;
     const href = isString(target) ? target : '#';
-    return <a {...{href, onClick, styles}}>{children}</a>;
+    return <a {...{href, onClick, styles, download}}>{children}</a>;
   }
 }

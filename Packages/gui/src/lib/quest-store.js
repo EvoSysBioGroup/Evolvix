@@ -1,10 +1,9 @@
-var StringStream = require('./string-stream');
-var Buffer = require('buffer').Buffer;
+var stream = require('stream');
 var exec = require('child_process').exec;
 var mime = require('mime');
 var uuid = require('uuid').v1;
-var path = require('path');
 var tar = require('tar-fs');
+var path = require('path');
 var fs = require('fs-extra');
 var os = require('os');
 
@@ -43,7 +42,7 @@ function newQuest(questName, callback) {
   var questId = uuid();
   var dirName = [questId, questName].join('-');
   var questPath = path.join(questsDir, dirName);
-  var info = {id: questId, name: questName};
+  var info = {questId, name: questName};
   if (!isValidQuestName(questName))
     return callback(new Error('invalid quest name'));
   fs.mkdir(questPath, function (err) {
@@ -63,19 +62,20 @@ function newQuest(questName, callback) {
   });
 }
 
-function importQuest(fileString, callback) {
-  var buffer = new Buffer(fileString, 'base64');
-  var fileStream = new StringStream(buffer.toString('ascii'));
-  var tarSink = tar.extract(tmpDir);
-  fileStream.pipe(tarSink);
-  tarSink.on('error', console.log.bind(console));
-  fileStream.on('end', function () {
+function importQuest(file, callback) {
+  const file_stream = new stream.Readable();
+  const extract = tar.extract(tmpDir);
+  file_stream.pipe(extract);
+  file_stream.push(file);
+  file_stream.push(null);
+  file_stream.on('end', function () {
     var infoPath = path.join(tmpDir, 'info.json');
     fs.readJSON(infoPath, function (err, info) {
       if (err) return callback(err);
       newQuest(info.name, function (err, token) {
         if (err) return callback(err);
-        getQuestDirName(token.id, function (err, dirName) {
+        getQuestDirName(token.questId, function (err, dirName) {
+          console.log(err, dirName);
           if (err) return callback(err);
           var newRunsPath = path.join(questsDir, dirName, 'runs');
           var oldRunsPath = path.join(tmpDir, 'runs');
@@ -91,7 +91,6 @@ function importQuest(fileString, callback) {
       });
     });
   });
-  fileStream.resume();
 }
 
 function exportQuest(questId, callback) {
@@ -133,9 +132,7 @@ function getQuests(callback) {
 function getQuest(questId, callback) {
   getQuests(function (err, quests) {
     if (err) return callback(err);
-    var quest = quests.filter(function (quest) {
-      return quest.id === questId;
-    });
+    var quest = quests.filter(quest => quest.questId === questId);
     if (quest.length < 1) {
       callback(new Error('Quest not found'));
     } else if (quest.length > 1) {
@@ -174,7 +171,7 @@ function hasQuest(questId, callback) {
 function getQuestDirName(questId, callback) {
   getQuest(questId, function (err, quest) {
     if (err) return callback(err);
-    callback(null, [quest.id, quest.name].join('-'));
+    callback(null, [quest.questId, quest.name].join('-'));
   });
 }
 
@@ -200,8 +197,7 @@ function newRun(questId, callback) {
     var runId = uuid();
     var timestamp = new Date().toISOString();
     var info = {
-      id: runId,
-      timestamp: timestamp,
+      runId, timestamp,
       annotation: '',
       status: 'running'
     };
@@ -247,7 +243,7 @@ function getRun(questId, runId, callback) {
   getRuns(questId, function (err, runs) {
     if (err) return callback(err);
     var run = runs.filter(function (run) {
-      return run.id === runId;
+      return run.runId === runId;
     })[0];
     if (!run) return callback(new Error('Run not found'));
     getRunSrc(questId, runId, function (err, src) {
@@ -274,17 +270,6 @@ function deleteRun(questId, runId, callback) {
     if (err) return callback(err);
     var runPath = path.join(questsDir, dirName, 'runs', runId);
     fs.remove(runPath, callback);
-  });
-}
-
-function deleteRuns(questId, runIds, callback) {
-  var errs = [];
-  var ratchet = createRatchet(runIds.length, () => callback(errs));
-  runIds.map(function (runId) {
-    deleteRun(questId, runId, function (err) {
-      if (err) errs.push(runId);
-      ratchet();
-    });
   });
 }
 
@@ -377,7 +362,7 @@ module.exports = {
   updateQuestSrc: updateQuestSrc,
   getRun: getRun,
   hasRun: hasRun,
-  deleteRuns: deleteRuns,
+  deleteRun: deleteRun,
   newRun: newRun,
   isRunComplete: isRunComplete,
   getRunOutput: getRunLog,
