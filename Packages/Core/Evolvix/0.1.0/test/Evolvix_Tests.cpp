@@ -146,7 +146,7 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
 	BFS::copy("Quest_Files/Default_Quest.Evolvix.txt",
              "Default_Quest.Evolvix.txt");
 	
-    auto Run_Info = Get_Ret_Code_And_Output("Evolvix");
+    auto Run_Info = Get_Ret_Code_And_Output("Evolvix -m");
 	BFS::remove("Default_Quest.Evolvix.txt");
 
     //check that the worker ran successfully
@@ -169,7 +169,7 @@ TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
     auto Info_Positional
         = Get_Ret_Code_And_Output(Cmd1.c_str());
 
-    std::string Cmd2 = "Evolvix -qNot_Default.txt";
+    std::string Cmd2 = "Evolvix -m -qNot_Default.txt";
     auto Info_Explicit
         = Get_Ret_Code_And_Output(Cmd2.c_str());
     BFS::remove("./Not_Default.txt");
@@ -183,7 +183,7 @@ TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
 
 TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
     auto Run_Info
-    = Get_Ret_Code_And_Output("Evolvix -h Quest_Files/Default_Quest.Evolvix.txt");
+    = Get_Ret_Code_And_Output("Evolvix -m -h Quest_Files/Default_Quest.Evolvix.txt");
     EXPECT_EQ(0, Run_Info.first);
     
     //checks that the help menu displays and that Worker_Mock's
@@ -197,7 +197,7 @@ TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
 
 TEST_F(Prog_Opts_Tests, Parse_Quest_Only) {
     auto Run_Info
-    = Get_Ret_Code_And_Output("Evolvix --quest Quest_Files/Default_Quest.Evolvix.txt --parse_only parsed_quest.epb");
+    = Get_Ret_Code_And_Output("Evolvix -m --quest Quest_Files/Default_Quest.Evolvix.txt --parse_only parsed_quest.epb");
     EXPECT_EQ(0, Run_Info.first);
     
     //checks that the help menu displays and that Worker_Mock's
@@ -215,7 +215,7 @@ TEST_F(Prog_Opts_Tests, Parse_Errors_Cause_Nonzero_Return_Code) {
     BFS::copy("Quest_Files/Broken_Quest.Evolvix.txt",
               "Default_Quest.Evolvix.txt");
     
-    auto Run_Info = Get_Ret_Code_And_Output("Evolvix");
+    auto Run_Info = Get_Ret_Code_And_Output("Evolvix -m");
     BFS::remove("Default_Quest.Evolvix.txt");
     
     //check that the worker ran successfully

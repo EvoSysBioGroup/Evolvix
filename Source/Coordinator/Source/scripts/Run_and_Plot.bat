@@ -50,6 +50,13 @@ IF NOT EXIST %2%.epb (
     EXIT /b
 )
 
+REM Check for the mock flag to bypass actual running of the worker
+IF [%3]==[-m] (
+    SET MOCK_RUN=-m
+) ELSE (
+    SET MOCK_RUN=
+)
+
 REM Set which type of worker to run
 SET WORKER_EXECUTABLE=Worker_MultiWorker.exe
 
@@ -176,8 +183,8 @@ IF EXIST "%WORKER_LOCAL_PATH%\%WORKER_EXECUTABLE%" (
 	)
 )
 
-ECHO Run Worker: "%WORKER_FULL_PATH%" ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> "%FIXED_LOG_PATH%"
-"%WORKER_FULL_PATH%" ..\Quest\%QUEST_EPB_FILE_NAME:"=%
+ECHO Run Worker: "%WORKER_FULL_PATH%" %MOCK_RUN% ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> "%FIXED_LOG_PATH%"
+"%WORKER_FULL_PATH%" %MOCK_RUN% ..\Quest\%QUEST_EPB_FILE_NAME:"=%
 
 ECHO. && ECHO Evolvix Worker completed running successfully.
 
@@ -193,7 +200,11 @@ SET CURRENT_DATE_AND_TIME=%ts:~0,4%-%ts:~4,2%-%ts:~6,2%__%ts:~8,10%
 REM Run the R script to generate the PDFs
 ECHO. && ECHO Running Rscript on data files.
 ECHO Rscript Cmd: "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R"  Results\Most_Recent\Raw_Time_Series Results\Most_Recent\PDFs  DATE_AND_TIME  >> "%FIXED_LOG_PATH%"
-"%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R" "%MOST_RECENT_PATH%\Raw_Time_Series" "%MOST_RECENT_PATH%\Quest\Quest.Plot.Configuration.R" "%MOST_RECENT_PATH%\PDFs" "%CURRENT_DATE_AND_TIME%"  >> "%FIXED_LOG_PATH%"
+IF [%MOCK_RUN%]==[] (
+    "%RSCRIPT_BIN%" "%COORD_ROOT_PATH%\Scripts\Plot_Time_Series_Data.R" "%MOST_RECENT_PATH%\Raw_Time_Series" "%MOST_RECENT_PATH%\Quest\Quest.Plot.Configuration.R" "%MOST_RECENT_PATH%\PDFs" "%CURRENT_DATE_AND_TIME%"  >> "%FIXED_LOG_PATH%"
+) ELSE (
+    ECHO R script would have been run here to generate the plots.
+)
 
 ECHO. && ECHO R script has completed processing data successfully.
 
@@ -203,7 +214,7 @@ IF NOT EXIST "%SAVE_RESULT_PATH%" MKDIR "%SAVE_RESULT_PATH%" >> "%FIXED_LOG_PATH
 
 XCOPY "%MOST_RECENT_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%" /S /I /Q >> "%FIXED_LOG_PATH%"
 
-START "Opening PDF" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\PDFs\TS_Overview.pdf"
+IF [%MOCK_RUN%]==[] START "Opening PDF" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\PDFs\TS_Overview.pdf"
 
 COPY  "%FIXED_LOG_PATH%" "%MOST_RECENT_PATH%\" >> "%FIXED_LOG_PATH%"
 MOVE  "%FIXED_LOG_PATH%" "%TEMP_RESULT_PATH%\eData_%CURRENT_DATE_AND_TIME%\" >> "%FIXED_LOG_PATH%"

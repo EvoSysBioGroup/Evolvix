@@ -170,6 +170,8 @@ void E::CommandLineUI::Run() {
 
     if (Var_Map.count("parse_only")){
         local_coord.ParseQuestToDisk(quest_file_path, BFS::path(Var_Map["parse_only"].as<std::string>()));
+    } else if (Var_Map.count("mock_run")){
+        local_coord.MockRunQuest(quest_file_path);
     } else {
         local_coord.RunQuest(quest_file_path);
     }

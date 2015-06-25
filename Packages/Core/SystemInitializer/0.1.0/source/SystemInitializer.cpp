@@ -141,6 +141,7 @@ void E::SystemInitializer::Define_Basic_Opts(int argc, char* argv[]) {
     ("commandline,l", "Force Evolvix to run in command line mode. This is the default.")
     ("quest,q", BPO::value<std::string>(), "An Evolvix Quest file to run")
     ("parse_only,p", BPO::value<std::string>()->implicit_value(""), "Parse a quest file into an epb file, but do not run the quest")
+    ("mock_run,m", BPO::value<std::string>()->implicit_value(""), "Do everything except run the analyzer and open results")
     ("config,c", BPO::value<std::string>(), "Specify configuration file to use");
     
     Pos_Opts_Desc.add("quest", 1); //the "1" means max # of quests is 1

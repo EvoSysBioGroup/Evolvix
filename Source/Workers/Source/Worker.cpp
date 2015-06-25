@@ -1,5 +1,5 @@
 ///
-///  @file  Worker_SSA_SDM.cpp
+///  @file  Worker.cpp
 ///
 ///  Licensing of this file is governed by the Evolvix Contributors License Agreement
 ///  as described at http://evolvix.org/intro/legal
