@@ -153,7 +153,7 @@ if((TARGET Worker_MultiWorker))
             COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:ABCsampler>" "${package_build_path}/ABCsampler"
 
             # Lastly, copy over the Evolvix main and worker binaries
-            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Evolvix>" "${package_build_path}/Evolvix"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Evolvix_0_1_0>" "${package_build_path}/Evolvix"
             COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:Worker_MultiWorker>" "${package_build_path}/Worker_MultiWorker"
         )
     else()
