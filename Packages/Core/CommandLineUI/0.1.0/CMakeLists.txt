@@ -63,6 +63,13 @@ set(package_major_version 0)
 set(package_minor_version 1)
 set(package_patch_version 0)
 
+# List the link libraries here so it's easier to set up a package
+set(package_link_libraries
+    Coordinator
+    Logger_Lib
+    BOOST_PROGRAM_OPTIONS_LIB
+)
+
 ###############################################################################
 ###
 #   End Package customization area
@@ -111,11 +118,8 @@ target_include_directories(${target_name} PUBLIC
 )
 
 # Tell CMake to link the necessary libraries to the current target
-# This is target specific and probably shouldn't be generalized, other than possibly universal libs like logging
 target_link_libraries(${target_name}
-    Coordinator
-    Logger_Lib
-    BOOST_PROGRAM_OPTIONS_LIB
+    ${package_link_libraries}
 )
 
 # Test if this is the default target version, in which case, make an alias for consumers to use

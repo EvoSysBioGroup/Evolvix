@@ -35,7 +35,7 @@
 
 set(package_name Evolvix_IntRep)
 
-set(${package_name}_current 0_2_0)
+set(package_current 0.2.0)
 
 set(Detected_Versions)
 

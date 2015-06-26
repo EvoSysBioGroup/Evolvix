@@ -36,7 +36,7 @@
 set(package_name Evolvix)
 
 # Set this value to whatever version string you want to be the default version for this package
-set(${package_name}_current 0_1_0)
+set(package_current 0.1.0)
 
 set(Detected_Versions)
 

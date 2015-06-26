@@ -33,7 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-project(${package_name}_${package_version}_QuestProto)
+project(${target_name}_QuestProto)
 
 set(source_files)
 set(header_files)
@@ -69,7 +69,7 @@ foreach(file ${proto_files})
     
 endforeach()
 
-add_library(${package_name}_${package_version}_QuestProto STATIC 
+add_library(${target_name}_QuestProto 
 	${header_files}
 	${source_files}
 )
@@ -77,12 +77,14 @@ add_library(${package_name}_${package_version}_QuestProto STATIC
 # Including the header dir explicitly is necessary, since the generated files assume they are all in the same directory, which they will not be
 include_directories("${include_dir}")
 
-target_link_libraries(${package_name}_${package_version}_QuestProto
+target_link_libraries(${target_name}_QuestProto
     PROTOBUF_LIB
     PROTOC_LIB
 )
 
-set_target_properties(${package_name}_${package_version}_QuestProto PROPERTIES
-	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
+# Include the libraries header files for building and for consuming packages
+target_include_directories(${target_name} PUBLIC
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>"
+    "$<INSTALL_INTERFACE:${include_dir}>"
 )
 
