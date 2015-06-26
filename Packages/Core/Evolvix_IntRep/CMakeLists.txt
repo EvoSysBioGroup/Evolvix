@@ -34,7 +34,6 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 set(package_name Evolvix_IntRep)
-#include(EPM_Config)
 
 set(${package_name}_current 0_2_0)
 

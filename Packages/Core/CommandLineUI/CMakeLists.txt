@@ -33,7 +33,6 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-#include(EPM_Config)
 set(package_name Evolvix_CLUI)
 
 # Set this value to whatever version string you want to be the default version for this package

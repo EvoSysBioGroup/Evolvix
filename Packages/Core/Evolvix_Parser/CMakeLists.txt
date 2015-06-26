@@ -7,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 4/14/15  Authors and contributors as listed in the corresponding
+#  Copyright (c) 6/1/15  Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -35,6 +35,21 @@
 
 set(package_name Evolvix_Parser)
 
-add_subdirectory("0.2.0")
+set(${package_name}_current 0_2_0)
 
-add_subdirectory("0.1.0")
+set(Detected_Versions)
+
+# Get all the directories in packages
+file(GLOB dir_content "*")
+
+foreach(item ${dir_content})
+    if(IS_DIRECTORY "${item}")
+        if(EXISTS "${item}/CMakeLists.txt")
+            list(APPEND Detected_Versions ${item})
+        endif()
+    endif()
+endforeach()
+
+foreach(version_dir ${Detected_Versions})
+        add_subdirectory("${version_dir}")
+endforeach()

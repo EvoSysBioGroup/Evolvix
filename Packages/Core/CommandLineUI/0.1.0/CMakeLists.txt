@@ -33,15 +33,18 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+# Silence quoted variable warning
 cmake_policy(SET CMP0054 NEW)
 
 # Set the package name if necessary
 if(NOT package_name)
-    set(package_name Evolvix_CLUI)
+    set(package_name ${package_prefix}Evolvix_CLUI${package_postfix})
 endif()
 
 # Set the package version string
-set(package_version 0_1_0)
+if(NOT package_version)
+    set(package_version 0_1_0)
+endif()
 
 # Generate the project name based on the package name and version
 set(target_name ${package_name}_${package_version})
@@ -80,7 +83,7 @@ target_link_libraries(${target_name}
 
 # Test if this is the default library version, in which case, make an alias for consumers to use
 if("${package_name}_current" STREQUAL "${package_version}")
-    add_executable(${package_name} ALIAS ${target_name})
+    add_library(${package_name} ALIAS ${target_name})
 endif()
 
 # Add the tests for this target

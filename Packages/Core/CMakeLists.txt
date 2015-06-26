@@ -35,8 +35,6 @@
 
 cmake_minimum_required(VERSION 3.0)
 
-include("${EVOLVIX_CMAKE_UTILITY_PATH}/Packages.cmake")
-
 set(Detected_Packages)
 
 # Get all the directories in packages
