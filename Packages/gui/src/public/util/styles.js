@@ -45,3 +45,21 @@ export const MaterialIcon = {
   MozOsxFontSmoothing: 'grayscale',
   fontFeatureSettings: 'liga'
 };
+
+export const FadeIn = {
+  visibility: 'visible',
+  opacity: 1,
+  transition: 'opacity 0.4s linear'
+};
+
+export const FadeOut = {
+  visibility: 'hidden',
+  opacity: 0,
+  transition: 'visibility 0s 0.4s, opacity 0.4s linear'
+};
+
+export const HorizontalDivider = {
+  minHeight: '1px',
+  maxHeight: '1px',
+  backgroundColor: 'darkgray'
+};

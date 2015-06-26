@@ -1,8 +1,9 @@
-const BodyParser = require('body-parser');
+import BodyParser from 'body-parser';
+import {Router} from 'express';
 
-var express = require('express');
-var router = express.Router();
-var store = require('./../lib/quest-store');
+import store from './../lib/quest-store';
+
+const router = new Router();
 
 const text_parser = BodyParser.text();
 const raw_parser = BodyParser.raw({limit: '20mb'});
@@ -43,9 +44,6 @@ router.delete('/', function(req, res) {
     }
     res.send({});
   });
-});
-
-router.post('/import', function(req, res) {
 });
 
 router.get('/:questId/source', (req, res) => {

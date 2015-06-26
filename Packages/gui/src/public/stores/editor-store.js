@@ -1,4 +1,5 @@
 import {Store} from 'flummox';
+import {List} from 'immutable';
 import {EditSession} from 'brace';
 
 export default class EditorStore extends Store {
@@ -13,22 +14,27 @@ export default class EditorStore extends Store {
     this.state = {
       ids: {questId: ''},
       editSession: new EditSession(''),
-      runs: []
+      runs: new List
     };
   }
   handleSetIds(ids) {
     this.setState({ids});
   }
   handleRunQuest(run) {
-    const runs = [run].concat(this.state.runs);
-    this.setState({runs});
+    this.setState(({runs}) => ({
+      runs: runs.unshift(run)
+    }));
   }
   handleDeleteRun(run) {
-    const runs = this.state.runs.filter(r => r.runId !== run.runId);
-    this.setState({runs});
+    const {runs} = this.state
+    this.setState({
+      runs: runs.filter(r => r.runId !== run.runId)
+    });
   }
   handleGetRuns(runs) {
-    this.setState({runs});
+    this.setState({
+      runs: new List(runs).reverse()
+    });
   }
   handleGetSource(source) {
     this.state.editSession.setValue(source, -1);

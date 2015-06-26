@@ -1,6 +1,6 @@
-const {Readable} = require('stream');
+import {Readable} from 'stream';
 
-class LogCatcher extends Readable {
+export default class LogCatcher extends Readable {
   constructor() {
     const write = process.stdout.write;
     super();
@@ -15,4 +15,3 @@ class LogCatcher extends Readable {
   }
   _read() {}
 };
-module.exports = LogCatcher;

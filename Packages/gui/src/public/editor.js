@@ -1,31 +1,17 @@
 import React from 'react/addons';
+import {Stack, Set, Range} from 'immutable';
 import FluxComponent from 'flummox/component';
 import StyleSheet from 'react-style';
-import {Toolbar, ToolbarGroup, RaisedButton, Styles, SvgIcon} from 'material-ui';
 import ace from 'brace';
 import autobind from 'autobind-decorator';
 import {first, tail, sortBy, findLast} from 'lodash';
 import {debounce} from 'decorate-this';
-import {NavBar, MaterialIcon, NavItem} from './components/navbar';
-import {OpenInNew} from './components/icons';
-import {Body, Main, Sidebar, NoSelect} from './util/styles';
-
-const ThemeManager = new Styles.ThemeManager;
-ThemeManager.setTheme({
-  getPalette() {
-    return {
-      primaryColor1: Styles.Colors.lightBlue500,
-      primary2Color: Styles.Colors.lightBlue700,
-      primary3Color: Styles.Colors.lightBlue100,
-      accent3Color: Styles.Colors.red500,
-      accent1Color: Styles.Colors.red200,
-      accent2Color: Styles.Colors.red100,
-    }
-  },
-  getComponentThemes(palette) {
-    return {};
-  }
-});
+import MaterialIcon from './components/material-icon';
+import {NavBar, NavItem} from './components/navbar';
+import {
+  Body, Main, Sidebar, NoSelect,
+  FadeIn, FadeOut, HorizontalDivider
+} from './util/styles';
 
 const Style = StyleSheet.create({
   QuestEditor: {
@@ -46,8 +32,11 @@ const Style = StyleSheet.create({
     minHeight: '3em',
     flexDirection: 'column',
     justifyContent: 'center',
-    borderBottom: 'solid 1px #F5F5F5',
+    // borderBottom: 'solid 1px #F5F5F5',
     padding: '0.5em'
+  },
+  SelectedRunListItem: {
+    backgroundColor: 'lightgray'
   },
   RunListItemAnnotation: {
     marginLeft: '2em',
@@ -63,16 +52,28 @@ const Style = StyleSheet.create({
   },
   Button: {
     display: 'flex',
-    fontSize: '1.125em',
+    alignItems: 'center',
+    minHeight: '2.25em',
+    minWidth: '4em',
+    textTransform: 'uppercase',
+    fontFamily: 'Roboto',
+    padding: '0 0.5em',
+    margin: '0.375em 0.5em',
+    borderRadius: '0.125em',
     cursor: 'pointer',
-    color: '#656565',
-    margin: '0.25em',
     justifyContent: 'center',
-    flexGrow: 1,
-    boxShadow: `0 0.08em 0.25em rgba(0,0,0,0.12),
-                0 0.08em 0.25em rgba(0,0,0,0.24)`
+    transition: 'all 450ms cubic-bezier(0.23, 1, 0.32, 1) 0ms'
   },
-  InactiveButton: {
+  ButtonHover: {
+     backgroundColor: 'rgba(153, 153, 153, 0.20)'
+  },
+  ButtonGroup: {
+    display: 'flex',
+    flexShrink: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-around'
+  },
+  DisabledButton: {
     backgroundColor: 'lightgray',
     color: '#656565',
     boxShadow: 'none',
@@ -84,10 +85,10 @@ const Style = StyleSheet.create({
     justifyContent: 'center',
     flexDirection: 'column'
   },
+  MultiSelect: {
+    overflow: 'auto'
+  },
   ModalBackground: {
-    transition: 'visibility 0s linear 0s, opacity 0.2s linear',
-    visibility: 'visible',
-    opacity: 1,
     position: 'absolute',
     top: 0, bottom: 0, left: 0, right: 0,
     zIndex: 10,
@@ -130,10 +131,6 @@ export default class EditorAdaptor extends React.Component {
   }
 }
 class Editor extends React.Component {
-  static childContextTypes = {muiTheme: React.PropTypes.object};
-  getChildContext() {
-    return {muiTheme: ThemeManager.getCurrentTheme()};
-  }
   async componentWillMount() {
     const {questId} = this.props;
     const {setIds, getSource, getRuns} = this.props.flux.getActions('editor');
@@ -148,10 +145,11 @@ class Editor extends React.Component {
   @autobind async handleRunClicked() {
     const {editSession, ids, flux} = this.props;
     const {updateSource, getRuns, runQuest} = flux.getActions('editor');
+    const {questId} = ids;
     try {
       await updateSource(ids, editSession.getValue());
-      const run = await runQuest(ids);
-      openRun(run);
+      const {runId} = await runQuest(ids);
+      openRun({questId, runId});
     } catch (e) {
       console.log(e.message);
     }
@@ -182,166 +180,166 @@ class Editor extends React.Component {
   }
 }
 
-class MultiSelectList extends React.Component {
+class RunList extends React.Component {
   constructor() {
     super();
-    this.state = {selected: [], pivot: [0]};
+    this.state = {
+      warn: false,
+      selected: new Set,
+      pivot: Stack.of(0)
+    };
   }
-  @autobind setSelected(key, val) {
-    const selected = [].concat(this.state.selected);
-    selected[key] = val;
-    return new Promise(resolve => this.setState({selected}, resolve));
+  @autobind handleOpen() {
+    const {runs, ids} = this.props;
+    const {selected} = this.state;
+    const {questId} = ids;
+    selected.forEach(key => openRun({questId, runId: runs.get(key).runId}));
   }
-  @autobind clearSelected() {
-    return new Promise(resolve => this.setState({selected: []}, resolve));
+  @autobind handleDelete() {
+    this.setState({warn: true});
   }
-  @autobind pushPivot(val) {
-    const pivot = [val].concat(this.state.pivot);
-    return new Promise(resolve => this.setState({pivot}, resolve));
+  @autobind clearWarning() {
+    return new Promise(resolve => this.setState({warn: false}, resolve));
+  }
+  @autobind async deleteSelected() {
+    const {selected} = this.state;
+    const {ids, flux, runs} = this.props;
+    const {deleteRun} = flux.getActions('editor');
+    const tasks = selected.map(key => deleteRun(ids, runs.get(key)));
+    try {
+      for (let task of tasks) await task;
+      await this.setSelected();
+      await this.clearWarning();
+    } catch (e) {
+      console.log(e.message);
+    }
+  }
+
+
+  @autobind select(...keys) {
+    return new Promise(resolve => this.setState(({selected}) => ({
+      selected: keys.reduce((set, key) => set.add(key), selected)
+    }), resolve));
+  }
+  @autobind deselect(...keys) {
+    return new Promise(resolve => this.setState(({selected}) => ({
+      selected: keys.reduce((set, key) => set.delete(key), selected)
+    }), resolve));
+  }
+  @autobind setSelected(...keys) {
+    return new Promise(resolve => this.setState(({selected}) => ({
+      selected: Set.of(...keys)
+    }), resolve));
+  }
+
+  @autobind pushPivot(key) {
+    return new Promise(resolve => this.setState(({pivot}) => ({
+      pivot: pivot.push(key)
+    }), resolve));
   }
   @autobind popPivot() {
-    const pivot = tail(this.state.pivot);
-    return new Promise(resolve => this.setState({pivot}, resolve));
+    return new Promise(resolve => this.setState(({pivot}) => ({
+      pivot: pivot.pop()
+    }), resolve));
   }
   @autobind setPivot(key) {
-    return new Promise(resolve => this.setState({pivot: [key]}, resolve));
+    return new Promise(resolve => this.setState({
+      pivot: Stack.of(key)
+    }, resolve));
   }
+
+
   @autobind async handleClick(event, key) {
-    const {ctrlKey, shiftKey} = event;
     const {pivot, selected} = this.state;
+    const {ctrlKey, shiftKey} = event;
     if (ctrlKey) {
-      if (selected[key]) {
-        await this.setSelected(key, false);
+      if (selected.includes(key)) {
+        await this.deselect(key);
         await this.popPivot();
       } else {
-        await this.setSelected(key, true);
+        await this.select(key);
         await this.pushPivot(key);
       }
     } else if (shiftKey) {
-      let first_pivot = first(pivot);
-      if (first_pivot == null) first_pivot = findLast(selected);
-      const [min, max] = sortBy([first_pivot, key]);
-      for (let i = min; i <= max; i++) await this.setSelected(i, true);
+      const bound = pivot.first() || selected.last()
+      this.select(...Range(bound, key).toSet().union([bound, key]).toArray());
     } else {
-      await this.clearSelected();
-      await this.setSelected(key, true);
+      await this.setSelected(key);
       await this.setPivot(key);
     }
   }
   render() {
-    const {selected} = this.state;
-    const {children} = this.props;
-    const {selectedStyle = {backgroundColor: 'lightgray'}} = this.props;
-    const action_bar = React.Children.filter(children, child =>
-      child.type.name === 'ActionBar'
-    );
-    React.Children.filter(children, child =>
-      child.type.name === 'SelectItem'
-    ).map(child => React.addons.cloneWithProps(child, {
-      onClick: e => this.handleClick(e, child.key),
-      style: selected[child.key] ? selectedStyle : null
-    }));
-    return <multi-select style={{overflow: 'auto'}}>
-      {items}
-    </multi-select>;
+    const {warn, selected} = this.state;
+    const {handleOpen, handleDelete} = this;
+    const runs = this.props.runs.map((run, key) => {
+      const props = {...run,
+        selected: selected.includes(key),
+        onClick: event => this.handleClick(event, key)
+      };
+      return <FluxComponent key={key} connectToStores={['editor']}>
+        <RunListItem {...props} />
+      </FluxComponent>;
+    });
+    const warning_props = {
+      active: warn,
+      onConfirm: this.deleteSelected,
+      onCancel: this.clearWarning
+    };
+    const disabled = selected.isEmpty();
+    const delete_props = {disabled,
+      onClick: handleDelete
+    };
+    const open_props = {disabled,
+      onClick: handleOpen
+    };
+    return <run-list styles={[Style.RunList]}>
+      <DeleteWarning {...warning_props} />
+      <ButtonGroup>
+        <Button {...delete_props}>Delete</Button>
+        <Button {...open_props}>Open</Button>
+      </ButtonGroup>
+      <div styles={[HorizontalDivider]} />
+      <multi-select styles={[Style.MultiSelect]}>
+        {runs.toArray()}
+      </multi-select>
+    </run-list>;
   }
 }
 
-class SelectItem extends React.Component {
+class ButtonGroup extends React.Component {
   render() {
-    return <item>{this.props.children}</item>;
+    const props = {styles: [Style.ButtonGroup]};
+    return <div {...props}>{this.props.children}</div>;
   }
 }
 
-class RunList extends React.Component {
+
+class Button extends React.Component {
   constructor() {
     super();
-    this.state = {deleteWarning: false};
-  }
-  @autobind handleOpen() {
-    const {runs, ids} = this.props;
-    const {questId} = ids;
-    const {selected} = this.refs['run-list'].state;
-    selected.forEach((v, k) => {
-      if (v) {
-        const {runId} = runs[k];
-        openRun({runId, questId});
-      }
-    });
-  }
-  @autobind handleDelete() {
-    this.setState({deleteWarning: true});
-  }
-  @autobind clearWarning() {
-    this.setState({deleteWarning: false});
-  }
-  @autobind async deleteSelected() {
-    const run_list = this.refs['run-list'];
-    const {selected} = run_list.state;
-    const {ids, flux, runs} = this.props;
-    const {deleteRun} = flux.getActions('editor');
-    selected.forEach((v, k) => v && deleteRun(ids, this.props.runs[k]));
-    await run_list.clearSelected();
-    this.clearWarning();
+    this.state = {hovered: false};
   }
   render() {
-    const {deleteWarning} = this.state;
-    const {handleOpen, handleDelete} = this;
-    const runs = this.props.runs.map((run, key) =>
-      <FluxComponent key={key} connectToStores={['editor']}>
-        <RunListItem {...run} />
-      </FluxComponent>
-    );
-    return <div styles={[Style.RunList]}>
-      <Toolbar>
-        <ToolbarGroup>
-          <RaisedButton label='Tanner'>
-
-          </RaisedButton>
-            <RaisedButton label='Delete' primary={true} />
-        </ToolbarGroup>
-      </Toolbar>
-    </div>;
-      // <DeleteWarning onCancel={this.clearWarning}
-      //   onConfirm={this.deleteSelected} isActive={deleteWarning} />
-      /* <MultiSelectList ref='run-list'>
-        <ActionBar>
-
-        </ActionBar>
-        {runs}
-      </MultiSelectList> */
-  }
-}
-
-class ActionBar extends React.Component {
-  render() {
-    return <div>{this.props.children}</div>;
-  }
-}
-
-class RunListBar extends React.Component {
-  render() {
-    const open_style = {backgroundColor: '#4CAF50', color: 'white'};
-    const delete_style = {backgroundColor: '#F44336', color: 'white'};
-    const {enabled, handleOpen, handleDelete} = this.props;
-    const noop = (e) => e.stopPropagation();
-    return <div styles={[Style.ButtonBar]}>
-      <div onClick={enabled ? handleOpen : noop}
-          styles={[Style.Button, enabled ? open_style : Style.InactiveButton]}>
-        <MaterialIcon styles={[Style.ButtonLabel]} name='open_in_new' />
-        <span styles={[Style.ButtonLabel]}>Open Runs</span>
-      </div>
-      <div onClick={enabled ? handleDelete : noop}
-        styles={[Style.Button, enabled ? delete_style : Style.InactiveButton]}>
-        <MaterialIcon styles={[Style.ButtonLabel]} name='delete' />
-        <span styles={[Style.ButtonLabel]}>Delete Runs</span>
-      </div>
+    const {disabled, onClick} = this.props;
+    const {hovered} = this.state;
+    const props = {
+      onClick: disabled ? null : onClick,
+      onMouseEnter: () => this.setState({hovered: true}),
+      onMouseLeave: () => this.setState({hovered: false}),
+      styles: [
+        NoSelect, Style.Button,
+        hovered ? Style.ButtonHover : null,
+        disabled ? Style.DisabledButton : null
+      ]
+    };
+    return <div {...props}>
+      {this.props.children}
     </div>;
   }
 }
 
 class RunListItem extends React.Component {
-  @autobind handleClick() {
+  @autobind open() {
     const {runId} = this.props;
     const {questId} = this.props.ids;
     openRun({questId, runId});
@@ -350,10 +348,14 @@ class RunListItem extends React.Component {
     return (new Date(ts)).toLocaleString();
   }
   render() {
-    const {onClick, style, timestamp, annotation} = this.props;
-    const styles = [NoSelect, Style.RunListItem].concat(style);
-    return <div styles={styles} onClick={onClick}
-                          onDoubleClick={this.handleClick}>
+    const {onClick, timestamp, annotation, selected} = this.props;
+    const props = {onClick,
+      onDoubleClick: this.open,
+      styles: [NoSelect, Style.RunListItem,
+        selected ? Style.SelectedRunListItem : null
+      ]
+    };
+    return <div {...props}>
       <div>{this.formatTimestamp(timestamp)}</div>
       <div styles={[Style.RunListItemAnnotation]}>{annotation}</div>
     </div>;
@@ -362,35 +364,23 @@ class RunListItem extends React.Component {
 
 class DeleteWarning extends React.Component {
   render() {
-    const {isActive, onCancel, onConfirm} = this.props;
+    const {active, onCancel, onConfirm} = this.props;
     const noop = (e) => e.stopPropagation();
-    const styles = [
-      Style.ModalBackground,
-      isActive ? {
-        visibility: 'visible',
-        opacity: 1,
-        transition: 'opacity 0.4s linear'
-      } : {
-        visibility: 'hidden',
-        opacity: 0,
-        transition: 'visibility 0s 0.4s, opacity 0.4s linear'
-      }
+    const styles = [NoSelect, Style.ModalBackground,
+      active ? FadeIn : FadeOut
     ];
+    const cancel_props = {onClick: onCancel};
+    const delete_props = {onClick: onConfirm};
     return <div styles={styles} onClick={onCancel}>
-      <div onClick={noop} styles={[NoSelect, Style.ModalWindow]}>
+      <div onClick={noop} styles={[Style.ModalWindow]}>
         <div styles={[Style.Header]}>Warning</div>
         <p>Are you sure you wish to delete the selected runs?</p>
         <br />
-        <div styles={[Style.ButtonBar]}>
-          <div onClick={onCancel} styles={[Style.Button]}>
-            <MaterialIcon styles={[Style.ButtonLabel]} name='cancel' />
-            <span styles={[Style.ButtonLabel]}>Cancel</span>
-          </div>
-          <div onClick={onConfirm} styles={[Style.Button]}>
-            <MaterialIcon styles={[Style.ButtonLabel]} name='delete' />
-            <span styles={[Style.ButtonLabel]}>Delete Runs</span>
-          </div>
-        </div>
+        <div styles={[HorizontalDivider]} />
+        <ButtonGroup>
+          <Button {...cancel_props}>Cancel</Button>
+          <Button {...delete_props}>Delete</Button>
+        </ButtonGroup>
       </div>
     </div>;
   }

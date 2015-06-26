@@ -1,11 +1,9 @@
-require('traceur/bin/traceur-runtime');
+import {first} from 'lodash';
 const consoleWindow = require('./lib/console-window');
 const LogCatcher = require('./lib/log-catcher');
-const bodyParser = require('body-parser');
 const findPort = require('find-port');
 const express = require('express');
 const logger = require('morgan');
-const store = require('./lib/quest-store');
 const icon = require('./lib/system-icon');
 const path = require('path');
 const open = require('./lib/open');
@@ -36,16 +34,16 @@ app.use(express.static(PUBLIC_PATH));
 app.use('/quest', api);
 
 app.get('*', (req, res) => {
-  res.render('view', {rendered: 'Hello'});
+  res.render('view');
 });
 
 process.on('icon', data => icon(data.url, data.version));
 process.on('console', data => consoleWindow(output));
 
 findPort(5000, 5100, (ports) => {
-  let port = ports[0];
+  const port = first(ports);
   if (!port) throw new Error('No ports available');
-  let url = `http://localhost:${port}/start`;
+  const url = `http://localhost:${port}/start`;
   process.emit('icon', {url, version});
   process.title = 'Evolvix'
   app.listen(port, () => {
