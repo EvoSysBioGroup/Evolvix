@@ -35,6 +35,9 @@
 
 cmake_minimum_required(VERSION 3.0)
 
+# Tell the packages beneath to use their version in the target name to avoid target name conflicts
+set(TARGET_APPEND_VERSION ON)
+
 set(Detected_Packages)
 
 # Get all the directories in packages
