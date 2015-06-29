@@ -49,7 +49,7 @@
 #include "Evolvix_Headers/Evolvix.hpp"
 #include "Evolvix_Headers/Tool/Lex_Cast.hpp"
 
-#include "Internal_Rep/Quest_Messages/Evolvix_Protobuf_Quest.pb.h"
+#include "Evolvix/Evolvix_IntRep/Quest/Evolvix_Protobuf_Quest.pb.h"
 
 namespace Evolvix {
     namespace Internal_Rep {

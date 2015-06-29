@@ -33,7 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-project(${package_name}_${package_version}_QuestProto)
+project(${target_name}_QuestProto)
 
 set(source_files)
 set(header_files)
@@ -41,11 +41,14 @@ set(header_files)
 file(GLOB_RECURSE proto_files "${CMAKE_CURRENT_SOURCE_DIR}/quest_messages/*.proto")
 
 set(source_dir  ${CMAKE_CURRENT_SOURCE_DIR}/source)
-set(include_dir ${CMAKE_CURRENT_SOURCE_DIR}/include/Evolvix/${package_name}/Quest)
+set(include_dir include)
 set(message_dir ${CMAKE_CURRENT_SOURCE_DIR}/quest_messages)
 
+set(Quest_dir      include/Evolvix/${package_name}/Quest)
+set(Quest_dir_full ${CMAKE_CURRENT_SOURCE_DIR}/${Quest_dir})
+
 # Put together the base of the protocol buffer command.
-set(Generate_Protobuf_COMMAND ${PROTOC_BIN} "-I=${message_dir}" "--cpp_out=${source_dir}")
+set(Generate_Protobuf_COMMAND "${PROTOC_BIN}" "-I=${message_dir}" "--cpp_out=${source_dir}")
 
 # Iterate through the *.proto files that were found and generate a custom command to produce sources from them
 foreach(file ${proto_files})
@@ -54,35 +57,40 @@ foreach(file ${proto_files})
     set(temp_base_name    ${temp_base_name}.pb)
 
     set(temp_header_src   ${source_dir}/${temp_base_name}.h)
-    set(temp_header_dest  ${include_dir}/${temp_base_name}.h)
+    set(temp_header_dest  ${Quest_dir_full}/${temp_base_name}.h)
     set(temp_cc_file_name ${source_dir}/${temp_base_name}.cc)
 
-    list(APPEND header_files ${temp_header_dest})
-    list(APPEND source_files ${temp_cc_file_name})
+    list(APPEND header_files "${temp_header_dest}")
+    list(APPEND source_files "${temp_cc_file_name}")
 
     add_custom_command(
-        OUTPUT ${temp_header_dest} ${temp_cc_file_name}
-        COMMAND ${Generate_Protobuf_COMMAND} ${file}
-        COMMAND ${CMAKE_COMMAND} -E rename ${temp_header_src} ${temp_header_dest}
-        DEPENDS ${file}
+        OUTPUT "${temp_header_dest}" "${temp_cc_file_name}"
+        COMMAND ${Generate_Protobuf_COMMAND} "${file}"
+        COMMAND ${CMAKE_COMMAND} -E rename "${temp_header_src}" "${temp_header_dest}"
+        DEPENDS "${file}"
     )
     
 endforeach()
 
-add_library(${package_name}_${package_version}_QuestProto STATIC 
+add_library(${target_name}_QuestProto 
 	${header_files}
 	${source_files}
 )
 
-# Including the header dir explicitly is necessary, since the generated files assume they are all in the same directory, which they will not be
-include_directories("${include_dir}")
-
-target_link_libraries(${package_name}_${package_version}_QuestProto
+target_link_libraries(${target_name}_QuestProto
     PROTOBUF_LIB
     PROTOC_LIB
 )
 
-set_target_properties(${package_name}_${package_version}_QuestProto PROPERTIES
-	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
+target_include_directories(${target_name}_QuestProto
+    
+    PUBLIC
+    # Include the libraries header files for building and for consuming packages
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>"
+    "$<INSTALL_INTERFACE:${include_dir}>"
+
+    # Including the header dir explicitly is necessary, since the generated files assume they are all in the same directory, which they will not be
+    "$<BUILD_INTERFACE:${Quest_dir_full}>"
+    "$<INSTALL_INTERFACE:${Quest_dir}>"
 )
 
