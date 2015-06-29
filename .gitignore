@@ -5,3 +5,7 @@
 !/DesignDocs/.git
 /Documentation/*
 !/Documentation/.git
+
+
+
+*.app

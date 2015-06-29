@@ -62,6 +62,16 @@ export default class EditorAdaptor extends React.Component {
     </FluxComponent>;
   }
 }
+
+// Whole view must be wrapped in a Flux components. , so I connect to editor store. So Editor component will receive properties
+// properties form the store.
+
+// if it is in an adaptor then the editor takes responsibilitz to give itself the properties that it needs
+// else a router would have to do it all.... *i want to render an editor....  ====> single responsibility issue
+
+//  EditorAdaptor is exported...   to provide the content expected by the "import Editor from './editor';    "
+
+
 class Editor extends React.Component {
   async componentWillMount() {
     const {questId} = this.props;
@@ -76,10 +86,31 @@ class Editor extends React.Component {
   }
   @autobind async handleRunClicked() {
     const {editSession, ids, flux} = this.props;
+    // above is a "Destructure" == Javascript feature saying:
+    // this.props is an object which contains: whatever is in the {  a,b,c }
+    //   AS LONG AS a,b,c are defined in this.props.
+    ///   ===> make the contents of an object available as local variables
+    ///   ====> super useful....   ==> pull all out and use as local...
+    ///   === like a name space scoping thing....     === By REFERENCE!
+
+    //   previously:    (before Javascript6 )
+    //      var editSession  = this.props.editSession    (for each var...)
+
     const {updateSource, getRuns, runQuest} = flux.getActions('editor');
     const {questId} = ids;
     try {
       await updateSource(ids, editSession.getValue());
+
+      // await yields flow to anybody else (eventloop) until
+      /// updateSource is what is being awaited,
+
+      //    await  can be in front of anything that returns a promise
+      //        (runtime error if awaiting something without promise)
+      ////     but if I want to be sure that I'm informed of completion,
+      //    I need to await a promise (promise without await will
+      // complete silently or not)
+
+
       const {runId} = await runQuest(ids);
       openRun({questId, runId});
     } catch (e) {
@@ -91,6 +122,29 @@ class Editor extends React.Component {
     open(`/quest/${questId}`);
   }
   render() {
+
+    /// JSX is only in Render...
+
+    // JSX syntax, entirely declaratively.
+    // NO COMMENTS in JSX...  (disturbs the transpilation .....
+    // filled recursively....)
+
+    // 1. div stypes gets a body with
+         /// Tanner has shared stypes (not worth putting in a class, but share
+         // ... eg. outer container fills 100% height + width see utile.)
+
+
+    /// ALL React components: Tanner follows face book on have large caps for
+    // Start/// all html5 are lowercase everyting
+
+    // Evolvix coponents have the following convention:
+
+    // alignRigh === exception, alightLeft doesnt exist as it is implied.
+
+    ///   onClick  == part of the React Event system:
+    //    this.handleRunClicked   means THIS class has a member function handle....
+
+
     return <div styles={[Body]}>
       <NavBar>
         <NavItem isBrand target='/'>Evolvix</NavItem>
@@ -112,13 +166,17 @@ class Editor extends React.Component {
   }
 }
 
+
+
+
 class RunList extends React.Component {
   constructor() {
     super();
     this.state = {
-      warn: false,
-      selected: new Set,
-      pivot: Stack.of(0)
+      warn: false,          // if you have some selected : click delete
+                        // => set warn to true => react displays the warning box.
+      selected: new Set,    // unordered set of Keys of those selected
+      pivot: Stack.of(0)     // first one to be clicked if anybody
     };
   }
   @autobind handleOpen() {
@@ -178,8 +236,12 @@ class RunList extends React.Component {
   }
   @autobind async handleClick(event, key) {
     const {pivot, selected} = this.state;
-    const {ctrlKey, shiftKey} = event;
-    if (ctrlKey) {
+    const {ctrlKey, metaKey, shiftKey} = event;
+    // indexOf returns an integer index of the location in an iterable
+    // (ie array or string). returns -1 if not there
+    const isMac = () => navigator.platform.indexOf('Mac') > -1;
+    const isWin = () => navigator.platform.indexOf('Win') > -1;
+    if ((isMac() && metaKey) || ctrlKey) {
       if (selected.includes(key)) {
         await this.deselect(key);
         await this.popPivot();
