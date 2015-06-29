@@ -33,32 +33,33 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-project(${package_name}_${package_version}_Tests)
+set(test_target_name ${target_name}_Tests)
+project(${test_target_name})
 
 file(GLOB source_files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
-add_executable(${package_name}_${package_version}_Tests
+add_executable(${test_target_name}
     ${source_files}
 )
 
-target_link_libraries(${package_name}_${package_version}_Tests
-        ${package_name}_${package_version}
-        gmock
-        gtest
-        BOOST_FILESYSTEM_LIB
-        BOOST_SYSTEM_LIB
-        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
+target_link_libraries(${test_target_name}
+    ${target_name}
+    Logger_Lib
+    BOOST_FILESYSTEM_LIB
+    BOOST_REGEX_LIB
+    gtest
+    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
 add_custom_command(
-        TARGET ${package_name}_${package_version}_Tests
+        TARGET ${test_target_name}
         POST_BUILD
 
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-            "$<TARGET_FILE_DIR:${package_name}_${package_version}_Tests>/Quest_Files"
+            "$<TARGET_FILE_DIR:${test_target_name}>/Quest_Files"
 )
 
-add_test(${package_name}_${package_version}_Tests
-    ${package_name}_${package_version}_Tests
+add_test(${test_target_name}
+    ${test_target_name}
 )

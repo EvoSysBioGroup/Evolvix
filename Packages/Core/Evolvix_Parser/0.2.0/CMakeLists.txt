@@ -124,7 +124,7 @@ target_include_directories(${target_name} PUBLIC
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${generated_dir}")
 
 # And add the target to the link list
-list(APPEND package_link_libraries ${package_name}_${package_version}_generated)
+list(APPEND package_link_libraries ${target_name}_generated)
 ########
 
 # Tell CMake to link the necessary libraries to the current target

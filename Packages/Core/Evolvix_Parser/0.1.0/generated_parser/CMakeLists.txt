@@ -33,11 +33,12 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-project(${package_name}_${package_version}_generated)
+set(generated_target ${target_name}_generated)
+project(${generated_target})
 
-set(source_dir   ${CMAKE_CURRENT_SOURCE_DIR}/source)
-set(grammar_dir ${CMAKE_CURRENT_SOURCE_DIR}/grammar_files)
-set(include_dir   ${CMAKE_CURRENT_SOURCE_DIR}/include)
+set(source_dir   source)
+set(grammar_dir  grammar_files)
+set(include_dir  include)
 set(header_dir   ${include_dir}/Evolvix/Parser)
 
 set(source_files)
@@ -45,11 +46,11 @@ set(header_files)
 set(token_files)
 
 # Grab all the grammar files
-file(GLOB grammar_files "${grammar_dir}/*.g")
+file(GLOB grammar_files "${CMAKE_CURRENT_SOURCE_DIR}/${grammar_dir}/*.g")
 
-if(NOT EXISTS "${source_dir}")
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}")
     execute_process(
-        COMMAND  ${CMAKE_COMMAND} -E make_directory "${source_dir}"
+        COMMAND  ${CMAKE_COMMAND} -E make_directory "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}"
     )
 endif()
 
@@ -58,22 +59,22 @@ foreach(grammar_file ${grammar_files})
 
     # Calculate the names of the generated files
     get_filename_component(temp_base_name ${grammar_file} NAME_WE)
-    set(lexer_basename      ${temp_base_name}Lexer)
-    set(parser_basename     ${temp_base_name}Parser)
+    set(lexer_basename   ${temp_base_name}Lexer)
+    set(parser_basename  ${temp_base_name}Parser)
 
-    set(tmp_lexer_hpp      ${source_dir}/${lexer_basename}.hpp)
-    set(tmp_parser_hpp    ${source_dir}/${parser_basename}.hpp)
+    set(tmp_lexer_hpp    ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${lexer_basename}.hpp)
+    set(tmp_parser_hpp   ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${parser_basename}.hpp)
 
-    set(dst_lexer_cpp       ${source_dir}/${lexer_basename}.cpp)
-    set(dst_lexer_hpp       ${header_dir}/${lexer_basename}.hpp)
-    set(dst_parser_cpp     ${source_dir}/${parser_basename}.cpp)
-    set(dst_parser_hpp     ${header_dir}/${parser_basename}.hpp)
-    set(dst_token_file       ${source_dir}/${temp_base_name}.tokens)
+    set(dst_lexer_cpp    ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${lexer_basename}.cpp)
+    set(dst_lexer_hpp    ${CMAKE_CURRENT_SOURCE_DIR}/${header_dir}/${lexer_basename}.hpp)
+    set(dst_parser_cpp   ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${parser_basename}.cpp)
+    set(dst_parser_hpp   ${CMAKE_CURRENT_SOURCE_DIR}/${header_dir}/${parser_basename}.hpp)
+    set(dst_token_file   ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${temp_base_name}.tokens)
     
     add_custom_command(
         OUTPUT  "${dst_lexer_cpp}" "${dst_parser_cpp}" "${dst_lexer_hpp}" "${dst_parser_hpp}" "${dst_token_file}"
         MAIN_DEPENDENCY "${grammar_file}"
-        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${source_dir} -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
+        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${CMAKE_CURRENT_SOURCE_DIR}/${source_dir} -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
         COMMAND ${CMAKE_COMMAND} -E rename "${tmp_lexer_hpp}" "${dst_lexer_hpp}" 
         COMMAND ${CMAKE_COMMAND} -E rename "${tmp_parser_hpp}" "${dst_parser_hpp}" 
         VERBATIM
@@ -93,12 +94,12 @@ source_group(Token_Files FILES
     ${token_files}
 )
 
-add_library(${package_name}_${package_version}_generated STATIC
+add_library(${generated_target}
     ${source_files}
     ${header_files}
 )
 
-target_link_libraries(${package_name}_${package_version}_generated
+target_link_libraries(${generated_target}
     Evolvix_IntRep_0_1_0
     Logger_Lib
     BOOST_FILESYSTEM_LIB
@@ -106,7 +107,12 @@ target_link_libraries(${package_name}_${package_version}_generated
     MUPARSER_LIB
 )
 
-target_include_directories(${package_name}_${package_version}_generated
-    PUBLIC "${include_dir}" "${header_dir}"
+# Include the libraries header files for building and for consuming packages
+target_include_directories(${generated_target}
+    PUBLIC
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>"
+    "$<INSTALL_INTERFACE:${include_dir}>"
+    
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${header_dir}>"
+    "$<INSTALL_INTERFACE:${header_dir}>"
 )
-
