@@ -63,3 +63,7 @@ export const HorizontalDivider = {
   maxHeight: '1px',
   backgroundColor: 'darkgray'
 };
+
+export const MultiSelect = {
+  overflow: 'auto'
+};

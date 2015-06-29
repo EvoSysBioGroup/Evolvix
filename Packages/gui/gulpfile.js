@@ -1,12 +1,7 @@
-var browserify = require('gulp-browserify');
-var mochify = require('mochify');
-var devnull = require('dev-null');
-var traceur = require('gulp-traceur');
-var coffee = require('gulp-coffee');
-var gulpif = require('gulp-if');
 var webpack = require('gulp-webpack');
-var gulp = require('gulp');
+var babel = require('gulp-babel');
 var named = require('vinyl-named');
+var gulp = require('gulp');
 var path = require('path');
 var sh = require('shelljs');
 var _ = require('lodash');
@@ -16,37 +11,7 @@ var PLATFORM = require('os').platform();
 var ROOT_DIR = path.join(__dirname);
 var PACKAGE_DIR = path.join(ROOT_DIR, '..', '..', 'Packages');
 
-function testEach(/* ...paths, callback */) {
-  var paths = _.initial(arguments);
-  var callback = _.last(arguments);
-  var len = paths.length;
-  var i = 0;
-  var cumulative = '';
-  paths.forEach(function (path) {
-    mochify(path, {
-      transform: ['famousify', 'cssify'],
-      output: devnull(), reporter: 'spec',
-      phantomjs: './node_modules/.bin/phantomjs'
-    }).bundle(function (err, output) {
-      cumulative += output.toString();
-      if (++i >= len) {
-        console.log(cumulative);
-        return callback();
-      }
-    });
-  });
-}
-
-
-gulp.task('test', function (callback) {
-  testEach(
-    './test/public/ConsoleSurface.js',
-    './test/public/NavItemSurface.js',
-    './test/public/SplitLayout.js',
-    './test/public/AceSurface.js',
-    callback
-  );
-});
+var babel_config = {stage: 0, ignore: '*.cs', optional: ['runtime', 'es7.decorators']};
 
 gulp.task('build-node', function (callback) {
   var target = path.join(ROOT_DIR, 'bin', PLATFORM, 'node');
@@ -67,44 +32,45 @@ gulp.task('build-node', function (callback) {
   callback();
 });
 
-gulp.task('webpack', function (callback) {
-  gulp.src('./src/public/index.js')
+gulp.task('webpack', function () {
+  var task = gulp.src('./src/public/index.js')
     .pipe(named())
     .pipe(webpack({
       module: {
         loaders: [
-          {
-            loader: 'babel', exclude: /node_modules/, query: {
-              stage: 0, optional: ['runtime', 'es7.decorators']
-            }
-          }
+          {loader: 'babel', exclude: /node_modules/, query: babel_config}
         ]
       }
     }))
-    .pipe(gulp.dest('./build/public'))
-    .on('end', callback);
+    .pipe(gulp.dest('./build/public'));
+  return new Promise(function (resolve, reject) {
+    task.on('end', resolve);
+    task.on('error', reject);
+  });
 });
 
 gulp.task('watch', function () {
   gulp.watch(['./src/public/**/*.js'], ['webpack']);
 });
 
-gulp.task('browserify', function (callback) {
-  gulp.src('./src/public/*.js')
-    .pipe(browserify({transform: ['famousify', 'cssify']}))
-    .pipe(gulp.dest('./build/public/'))
-    .on('end', callback);
+gulp.task('build', function () {
+  return Promise.all([
+    new Promise(function (resolve, reject) {
+      var task = gulp.src('./src/**/*.cs').pipe(gulp.dest('./build'));
+      task.on('end', resolve);
+      task.on('error', reject);
+    }),
+    new Promise(function (resolve, reject) {
+      var task = gulp.src(['./src/**/*.js', '!./src/public/**'])
+        .pipe(babel(babel_config))
+        .pipe(gulp.dest('./build'))
+      task.on('end', resolve);
+      task.on('error', reject);
+    })
+  ]);
 });
 
-gulp.task('build', function (callback) {
-  gulp.src(['./src/**', '!./src/public/**'])
-    .pipe(gulpif(/[.]coffee$/, coffee()))
-    .pipe(gulpif(/[.]js$/, traceur()))
-    .pipe(gulp.dest('./build'))
-    .on('end', callback);
-});
-
-gulp.task('bundle', ['build', 'browserify', 'build-node'], function () {
+gulp.task('bundle', ['build', 'webpack', 'build-node'], function () {
   sh.rm('-rf', 'release');
   if (PLATFORM === 'darwin') {
     var res_dir = path.join('release', 'Evolvix.app', 'Contents', 'Resources');

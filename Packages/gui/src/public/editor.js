@@ -8,8 +8,10 @@ import {first, tail, sortBy, findLast} from 'lodash';
 import {debounce} from 'decorate-this';
 import MaterialIcon from './components/material-icon';
 import {NavBar, NavItem} from './components/navbar';
+import Warning from './components/warning';
+import {Button, ButtonGroup} from './components/button';
 import {
-  Body, Main, Sidebar, NoSelect,
+  Body, Main, Sidebar, NoSelect, MultiSelect,
   FadeIn, FadeOut, HorizontalDivider
 } from './util/styles';
 
@@ -32,7 +34,6 @@ const Style = StyleSheet.create({
     minHeight: '3em',
     flexDirection: 'column',
     justifyContent: 'center',
-    // borderBottom: 'solid 1px #F5F5F5',
     padding: '0.5em'
   },
   SelectedRunListItem: {
@@ -42,75 +43,6 @@ const Style = StyleSheet.create({
     marginLeft: '2em',
     fontSize: '0.8em',
     whiteSpace: 'pre-wrap',
-  },
-  ButtonBar: {
-    display: 'flex',
-    flexBasis: '3em',
-    flexShrink: 0,
-    fontFamily: 'Roboto',
-    justifyContent: 'space-between'
-  },
-  Button: {
-    display: 'flex',
-    alignItems: 'center',
-    minHeight: '2.25em',
-    minWidth: '4em',
-    textTransform: 'uppercase',
-    fontFamily: 'Roboto',
-    padding: '0 0.5em',
-    margin: '0.375em 0.5em',
-    borderRadius: '0.125em',
-    cursor: 'pointer',
-    justifyContent: 'center',
-    transition: 'all 450ms cubic-bezier(0.23, 1, 0.32, 1) 0ms'
-  },
-  ButtonHover: {
-     backgroundColor: 'rgba(153, 153, 153, 0.20)'
-  },
-  ButtonGroup: {
-    display: 'flex',
-    flexShrink: 0,
-    flexDirection: 'row',
-    justifyContent: 'space-around'
-  },
-  DisabledButton: {
-    backgroundColor: 'lightgray',
-    color: '#656565',
-    boxShadow: 'none',
-    cursor: 'default'
-  },
-  ButtonLabel: {
-    fontSize: 'inherit',
-    display: 'flex',
-    justifyContent: 'center',
-    flexDirection: 'column'
-  },
-  MultiSelect: {
-    overflow: 'auto'
-  },
-  ModalBackground: {
-    position: 'absolute',
-    top: 0, bottom: 0, left: 0, right: 0,
-    zIndex: 10,
-    display: 'flex',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)'
-  },
-  ModalWindow: {
-    flexBasis: '16em',
-    alignSelf: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    borderRadius: '2em',
-    padding: '2em',
-    fontFamily: 'Roboto',
-    fontSize: '1.2em',
-    backgroundColor: 'white'
-  },
-  Header: {
-    lineHeight: '2em',
-    fontWeight: 'bold',
-    fontSize: '1.4em'
   },
   Toast: {
     position: 'absolute',
@@ -214,8 +146,6 @@ class RunList extends React.Component {
       console.log(e.message);
     }
   }
-
-
   @autobind select(...keys) {
     return new Promise(resolve => this.setState(({selected}) => ({
       selected: keys.reduce((set, key) => set.add(key), selected)
@@ -231,7 +161,6 @@ class RunList extends React.Component {
       selected: Set.of(...keys)
     }), resolve));
   }
-
   @autobind pushPivot(key) {
     return new Promise(resolve => this.setState(({pivot}) => ({
       pivot: pivot.push(key)
@@ -247,8 +176,6 @@ class RunList extends React.Component {
       pivot: Stack.of(key)
     }, resolve));
   }
-
-
   @autobind async handleClick(event, key) {
     const {pivot, selected} = this.state;
     const {ctrlKey, shiftKey} = event;
@@ -282,6 +209,8 @@ class RunList extends React.Component {
     });
     const warning_props = {
       active: warn,
+      confirm: 'Delete',
+      cancel: 'Cancel',
       onConfirm: this.deleteSelected,
       onCancel: this.clearWarning
     };
@@ -293,48 +222,18 @@ class RunList extends React.Component {
       onClick: handleOpen
     };
     return <run-list styles={[Style.RunList]}>
-      <DeleteWarning {...warning_props} />
+      <Warning {...warning_props}>
+        Are you sure you wish to delete the selected runs?
+      </Warning>
       <ButtonGroup>
         <Button {...delete_props}>Delete</Button>
         <Button {...open_props}>Open</Button>
       </ButtonGroup>
       <div styles={[HorizontalDivider]} />
-      <multi-select styles={[Style.MultiSelect]}>
+      <multi-select styles={[MultiSelect]}>
         {runs.toArray()}
       </multi-select>
     </run-list>;
-  }
-}
-
-class ButtonGroup extends React.Component {
-  render() {
-    const props = {styles: [Style.ButtonGroup]};
-    return <div {...props}>{this.props.children}</div>;
-  }
-}
-
-
-class Button extends React.Component {
-  constructor() {
-    super();
-    this.state = {hovered: false};
-  }
-  render() {
-    const {disabled, onClick} = this.props;
-    const {hovered} = this.state;
-    const props = {
-      onClick: disabled ? null : onClick,
-      onMouseEnter: () => this.setState({hovered: true}),
-      onMouseLeave: () => this.setState({hovered: false}),
-      styles: [
-        NoSelect, Style.Button,
-        hovered ? Style.ButtonHover : null,
-        disabled ? Style.DisabledButton : null
-      ]
-    };
-    return <div {...props}>
-      {this.props.children}
-    </div>;
   }
 }
 
@@ -362,29 +261,7 @@ class RunListItem extends React.Component {
   }
 }
 
-class DeleteWarning extends React.Component {
-  render() {
-    const {active, onCancel, onConfirm} = this.props;
-    const noop = (e) => e.stopPropagation();
-    const styles = [NoSelect, Style.ModalBackground,
-      active ? FadeIn : FadeOut
-    ];
-    const cancel_props = {onClick: onCancel};
-    const delete_props = {onClick: onConfirm};
-    return <div styles={styles} onClick={onCancel}>
-      <div onClick={noop} styles={[Style.ModalWindow]}>
-        <div styles={[Style.Header]}>Warning</div>
-        <p>Are you sure you wish to delete the selected runs?</p>
-        <br />
-        <div styles={[HorizontalDivider]} />
-        <ButtonGroup>
-          <Button {...cancel_props}>Cancel</Button>
-          <Button {...delete_props}>Delete</Button>
-        </ButtonGroup>
-      </div>
-    </div>;
-  }
-}
+
 
 class QuestEditor extends React.Component {
   constructor() {
