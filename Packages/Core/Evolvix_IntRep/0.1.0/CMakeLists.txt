@@ -69,9 +69,7 @@ set(package_patch_version 0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
-    Coordinator
     Logger_Lib
-    BOOST_PROGRAM_OPTIONS_LIB
     # Quest proto lib is added later on
 )
 message(WARNING "Lex_Cast should be made into an interface library, so int rep doesn't need to explicitly add dependencies to boost.")
