@@ -1,3 +1,18 @@
+
+# Tanner Engbretson 2015-06-01
+
+#### 
+#
+#  This file only specifies the name of the target, 
+#  not the name of the binary created.
+#
+#  The binary name needs to be changed in the node original build files.
+#   - Problem with moving after build => then make / XCode do not know 
+#     that the file is still there; copying it makes consistency problems...
+#   - potential solution: CPack time...
+
+
+
 include(ProcessorCount)
 ProcessorCount(NUM_PROCS)
 

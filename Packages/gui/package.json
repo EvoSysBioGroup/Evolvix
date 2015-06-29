@@ -20,7 +20,7 @@
     "famousify": "^0.1.5",
     "fetch": "^0.3.6",
     "find-port": "^1.0.0",
-    "flummox": "^4.0.0-alpha2",
+    "flummox": "4.0.0-alpha2",
     "fs-extra": "^0.10.0",
     "immutable": "^3.7.4",
     "jade": "*",
