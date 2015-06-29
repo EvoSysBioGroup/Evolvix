@@ -35,21 +35,11 @@
 
 cmake_minimum_required(VERSION 3.0)
 
+include(Utilities.cmake)
+
 # Tell the packages beneath to use their version in the target name to avoid target name conflicts
 set(TARGET_APPEND_VERSION ON)
 
-set(Detected_Packages)
+Detect_Packages("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Packages)
 
-# Get all the directories in packages
-file(GLOB dir_content "*")
-foreach(item ${dir_content})
-    if(IS_DIRECTORY "${item}")
-        if(EXISTS "${item}/CMakeLists.txt")
-            list(APPEND Detected_Packages ${item})
-        endif()
-    endif()
-endforeach()
-
-foreach(package ${Detected_Packages})
-        add_subdirectory("${package}")
-endforeach()
+Add_Packages(Detected_Packages)

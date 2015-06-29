@@ -35,21 +35,9 @@
 
 set(package_name Evolvix_Parser)
 
-set(${package_name}_current 0_2_0)
+# Set this value to whatever version string you want to be the default version for this package
+set(package_current 0.2.0)
 
-set(Detected_Versions)
+Detect_Versions("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Versions)
 
-# Get all the directories in packages
-file(GLOB dir_content "*")
-
-foreach(item ${dir_content})
-    if(IS_DIRECTORY "${item}")
-        if(EXISTS "${item}/CMakeLists.txt")
-            list(APPEND Detected_Versions ${item})
-        endif()
-    endif()
-endforeach()
-
-foreach(version_dir ${Detected_Versions})
-        add_subdirectory("${version_dir}")
-endforeach()
+Add_Versions(Detected_Versions)
