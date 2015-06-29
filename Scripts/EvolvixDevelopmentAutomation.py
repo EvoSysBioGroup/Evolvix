@@ -50,10 +50,14 @@ def parseArgs():
     parser = argparse.ArgumentParser(description='Configure the Evolvix project. Also handles some build automation.')
 
     parser.add_argument('-v', '--verbose', help='Give extra information during the script execution.', action='store_true')
-    parser.add_argument('-c', '--clean', help='Clean build directory prior to CMake meta-build.', action='store_true')
+    parser.add_argument('-c', '--clean', help='Clean build directory prior to a full run of CMake (you can specify the Generator to be used).', action='store_true')
     parser.add_argument('-b', '--build', help='Build the project after CMake meta-build is complete.', action='store_true')
     parser.add_argument('-t', '--test',  help='Run ctest after the build is complete.', action='store_true')
-    parser.add_argument('-G', '--Generator', type=str, help='Manually select the generator for CMake to configure.')
+    parser.add_argument('-G', '--Generator', type=str, help="""Manually select the generator for CMake to configure. 
+          \nFor example: \n
+          python ./EvolvixDevelopmentAutomation.py --clean -G Xcode  
+          \n If nothing is specified, then "make" is called on UNIX platforms 
+          \n On Windows only VisualStudio is supported out of the box. """)
     parser.add_argument('-d', '--doc', help='Generate the HTML and PDF documentation.', action='store_true')
 
     parser.add_argument('build_type', type=str, choices=['Release', 'Debug'], nargs='?', default='Debug', help='Specifies the build type for make-like generators.')
