@@ -1,0 +1,79 @@
+Evolvix Quest Foxes_and_Rabbits  (  Question :   "" )
+
+Initial Amount of asdf = 40     :["xy"]
+Initial Amount of  dfg = 150      :["xy"]
+ 
+Action    Rabbits_Breeding        ( Does ( Transform ( 
+ 
+   1 asdf    ---[ Rate =  0.06  ]---> 1 dfg
+
+)))
+
+Action    Rabbits_Breeding        (  
+ 
+   1 ert    ---[ Rate =  0.06  ]---> 1 dfzedg
+
+) 
+Action    Rabbits_Breeding        (  
+ 
+   1 ert    ---[Rate =  0.06  ]---> 1 dfzedg
+
+) 
+
+Action    Rabbits_Breeding        (  
+ 
+   1 ert    ------> 1 dfzedg
+
+) 
+
+Action    Rabbits_Breeding        (  
+ 
+   1 ert    ------------------[ Rate =  0.06  + asdf  
+    ]-----------------> 1 dfzedg
+
+) 
+
+Action    Rabbits_Breeding        (  
+ 
+   1 ert    ------------------[  Rate = 1  + asdf  + dfg  
+    ]-----------------> 1 dfzedg
+
+) 
+ 
+ Action    Rabbits_Breeding        (  
+ 
+   1 ert    ------------------[ + asdf  + 1 dfg +2 zui  
+    ]-----------------> 1 dfzedg
+
+) 
+ 
+ 
+ Action    Rabbits_Breeding        (  
+ 
+     ert    ---[+asdf+dfg+zui]--->   dfzedg
+
+) 
+ 
+ Action    Rabbits_Breeding        (  
+ 
+     ert    ---[Rate=3+asdf+dfg+zui]--->   dfzedg
+
+) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ !-- the following should not work
+ 
+ Action    Rabbits_Breeding        (  
+ 
+   1 ert    ------------------[ asdf  + dfg +zui ------  
+    ]-----------------> 1 dfzedg
+
+) 
+
+
+--!

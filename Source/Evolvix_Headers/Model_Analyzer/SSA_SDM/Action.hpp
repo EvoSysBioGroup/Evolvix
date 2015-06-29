@@ -46,7 +46,7 @@
 
 #include "Evolvix_Headers/Tool/nCr.hpp"
 #include "muParser/muParser.h"
-#include "Evolvix_Headers/Internal_Rep/internal_memory.hpp"
+#include "Evolvix/Internal_Rep/internal_memory.hpp"
 #include <Evolvix_Headers/Tool/Propensity_Function_Utils.hpp>
 
 #include <vector>

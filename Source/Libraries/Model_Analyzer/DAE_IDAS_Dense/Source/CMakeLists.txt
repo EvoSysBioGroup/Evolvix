@@ -60,10 +60,11 @@ add_library(DAE_IDAS_Dense_Lib STATIC
 	${DAE_IDAS_Dense_CPP_FILES}
 )
 	
-add_dependencies(DAE_IDAS_Dense_Lib muparser idas)
+add_dependencies(DAE_IDAS_Dense_Lib idas)
 
 target_link_libraries(DAE_IDAS_Dense_Lib
     Logger_Lib
+    Evolvix_IntRep_0_2_0
     TIMESERIES_OBSERVER_0_1_0
     MUPARSER_LIB
     SUNDIALS_IDAS_LIB

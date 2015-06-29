@@ -47,17 +47,12 @@ add_library(Worker_Lib STATIC
 )
 	
 target_link_libraries(Worker_Lib
-    Internal_Rep_Lib
+    Evolvix_IntRep_0_2_0
     Logger_Lib
     MUPARSER_LIB
     TIMESERIES_OBSERVER_0_1_0
     BOOST_FILESYSTEM_LIB
     BOOST_SYSTEM_LIB
-    BOOST_LOG_LIB
-    BOOST_THREAD_LIB
-    BOOST_LOG_SETUP_LIB
-    BOOST_CHRONO_LIB
-    BOOST_DATE_TIME_LIB
     BOOST_PROGRAM_OPTIONS_LIB
 )
 
@@ -79,7 +74,7 @@ add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Source"
                  "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/lib"
 )
 
-add_executable(Worker_MultiWorker 
+add_executable(Worker_MultiWorker
     "${EVOLVIX_HEADER_DIR}/Workers/worker_multiworker.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/worker_multiworker.cpp"
 )

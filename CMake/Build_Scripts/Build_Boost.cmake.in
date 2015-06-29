@@ -123,9 +123,19 @@ endif()
 
 message("Running boost build and install: ${boost_b2_Cmd} install")
 
+if(@EVOLVIX_COMPILER@ STREQUAL "msvc")
+    execute_process(
+        WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
+        COMMAND ${boost_b2_Cmd}
+        OUTPUT_QUIET
+        ERROR_QUIET
+    )
+endif()
+
 execute_process(
     WORKING_DIRECTORY @EVOLVIX_SOURCE_BOOST_DIR@
     COMMAND ${boost_b2_Cmd} install
+    OUTPUT_QUIET
 )
 
 execute_process(

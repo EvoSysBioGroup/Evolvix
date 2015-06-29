@@ -68,7 +68,7 @@ add_library(SSA_SDM_Lib STATIC
 )
 
 target_link_libraries(SSA_SDM_Lib
-    Internal_Rep_Lib
+    Evolvix_IntRep_0_2_0
     Logger_Lib
     TIMESERIES_OBSERVER_0_1_0
     MUPARSER_LIB

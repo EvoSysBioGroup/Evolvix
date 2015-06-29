@@ -72,7 +72,11 @@ mkdir -p "Results/Most_Recent/Quest" | tee -a "${FIXED_LOG_PATH}"
 QUEST_TXT_FILE_NAME=${1}
 QUEST_EPB_FILE_NAME=${2}.epb
 QUEST_EPB_DEBUG_FILE_NAME=${2}.debug.txt
-SIMULATION_TYPE=${3}
+
+if [[ "${3}" == "-m" ]]; then
+    echo -e "Mock running the worker.\n" | tee -a "${FIXED_LOG_PATH}"
+    MOCK_RUN=${3}
+fi
 
 echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n" | tee -a "${FIXED_LOG_PATH}"
 mv "${QUEST_EPB_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
@@ -118,8 +122,8 @@ else
 fi
 
 # Call the worker
-echo -e "Running Evolvix Worker:\n${WORKER_FULL_PATH}" >> "${FIXED_LOG_PATH}"
-"${WORKER_FULL_PATH}" ../Quest/${QUEST_EPB_FILE_NAME} | tee -a "${FIXED_LOG_PATH}"
+echo -e "Running Evolvix Worker:\n${WORKER_FULL_PATH} ${MOCK_RUN} ../Quest/${QUEST_EPB_FILE_NAME}" >> "${FIXED_LOG_PATH}"
+"${WORKER_FULL_PATH}" ${MOCK_RUN} ../Quest/${QUEST_EPB_FILE_NAME} | tee -a "${FIXED_LOG_PATH}"
 
 # Get back to the original directory
 popd >> "${FIXED_LOG_PATH}"
@@ -128,10 +132,15 @@ popd >> "${FIXED_LOG_PATH}"
 cp -r "${APPLICATION_DIR}/Quest.Plot.Configuration.R" "Results/Most_Recent/Quest/"  | tee -a "${FIXED_LOG_PATH}"
 echo "Copied Quest.Plot.Configuration.R for documenting the latest Quest. "  >> "${FIXED_LOG_PATH}"
 
-#run the R script to generate the PDFs
-echo -e "Plotting data produced by the worker\n" | tee -a "${FIXED_LOG_PATH}"
-Rscript "${APPLICATION_DIR}/Scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/Quest/Quest.Plot.Configuration.R ./Results/Most_Recent/PDFs DATE_AND_TIME >> "${FIXED_LOG_PATH}"
-echo -e "Plotting complete\n" | tee -a "${FIXED_LOG_PATH}"
+# Only do this if this is not a mock run
+if [[ -z "${MOCK_RUN}" ]]; then
+    #run the R script to generate the PDFs
+    echo -e "Plotting data produced by the worker\n" | tee -a "${FIXED_LOG_PATH}"
+    Rscript "${APPLICATION_DIR}/Scripts/Plot_Time_Series_Data.R" ./Results/Most_Recent/Raw_Time_Series ./Results/Most_Recent/Quest/Quest.Plot.Configuration.R ./Results/Most_Recent/PDFs DATE_AND_TIME >> "${FIXED_LOG_PATH}"
+    echo -e "Plotting complete\n" | tee -a "${FIXED_LOG_PATH}"
+else
+    echo -e "R script would have been run here to generate the plots."  | tee -a "${FIXED_LOG_PATH}"
+fi
 
 #make the archive folder
 mkdir -p "Results/Temporary"  >> "${FIXED_LOG_PATH}"
@@ -152,16 +161,18 @@ echo -e "*****************\n\nA copy of the new PDFs and raw time series data is
 # 
 # On MacOSX it is not necessary to specify the program, just use "open ..."
 #
-if [[ $(uname) == "Linux" ]]; then
-    open_pdf_cmd="xdg-open"
-elif [[ $(uname) == "Darwin" ]]; then
-    open_pdf_cmd="open"
-else
-    echo -e "Fatal error: Could not detect the OS.\n"
-    exit 1
+# Only do this if this is not a mock run
+if [[ -z "${MOCK_RUN}" ]]; then
+    if [[ $(uname) == "Linux" ]]; then
+        open_pdf_cmd="xdg-open"
+    elif [[ $(uname) == "Darwin" ]]; then
+        open_pdf_cmd="open"
+    else
+        echo -e "Fatal error: Could not detect the OS.\n"
+        exit 1
+    fi
+    $open_pdf_cmd "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a "${FIXED_LOG_PATH}"
 fi
-$open_pdf_cmd "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf" | tee -a "${FIXED_LOG_PATH}"
-
 
 # only at the very end and without leaving a trace in the files:
 # create a copy the most recently generated log and place it in the Evolvix directory (archive and most recent)

@@ -45,7 +45,6 @@
 #include <boost/filesystem/operations.hpp>
 
 #include "Evolvix_Headers/Model_Analyzer/SSA_SDM/SSA_SDM.hpp"
-#include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Query/TimeSeries_Amounts_Manager/timeseries_values_observer.hpp"
 
 namespace EMA = Evolvix::Analyzers;

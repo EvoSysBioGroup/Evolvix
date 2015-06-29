@@ -42,7 +42,7 @@
 #ifndef model_analyzer_hpp
 #define model_analyzer_hpp
 
-#include <Evolvix_Headers/Internal_Rep.hpp>
+#include "Evolvix/Internal_Rep.hpp"
 #include "Evolvix_Headers/Tool/transformer.hpp"
 #include "Evolvix_Headers/Tool/Lex_Cast.hpp"
 #include "Evolvix_Headers/Tool/nCr.hpp"

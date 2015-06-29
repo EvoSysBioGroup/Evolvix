@@ -94,6 +94,38 @@ Evolvix::Coordinator::Coordinator(BFS::path application_file_path)
 
 void Evolvix::Coordinator::RunQuest(BFS::path questFilePath) {
     
+    // Parse the quest file and write it to disk
+    GenerateQuestFile(questFilePath);
+    
+    //Set up run command
+    std::string runCmd = getRunCmd(questFilePath, "");
+    
+    //   Execute simulator
+    std::system(runCmd.c_str());
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+void Evolvix::Coordinator::MockRunQuest(BFS::path questFilePath) {
+    
+    // Parse the quest file and write it to disk
+    GenerateQuestFile(questFilePath);
+    
+    // Set up run command with the mock option. This would be easier if Windows didn't
+    // require the extra quotes so we could just append the flag to the run command
+    std::string runCmd = getRunCmd(questFilePath, "-m");
+    
+    std::cout << "Run command: " << runCmd << std::endl;
+    
+    //   Execute simulator
+    std::system(runCmd.c_str());
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+BFS::path Evolvix::Coordinator::GenerateQuestFile(BFS::path questFilePath) {
+    
     // Generate the EPB file path
     BFS::path epbPath = questFilePath;
     epbPath.replace_extension(".epb");
@@ -107,11 +139,7 @@ void Evolvix::Coordinator::RunQuest(BFS::path questFilePath) {
     // Write debug file
     writeDebugFile(internalRepresentation, BFS::path(epbPath.string() + ".debug.txt"));
     
-    //Set up run command
-    std::string runCmd = getRunCmd(questFilePath);
-    
-    //   Execute simulator
-    std::system(runCmd.c_str());
+    return epbPath;
 }
 
 
@@ -176,7 +204,7 @@ void Evolvix::Coordinator::writeDebugFile(EPB::Quest* internal_representation, B
 
 ////////////////////////////////////////////////////////////////////////////////
 
-std::string Evolvix::Coordinator::getRunCmd(BFS::path epbFilePath){
+std::string Evolvix::Coordinator::getRunCmd(BFS::path epbFilePath, std::string addl_args){
     
     std::stringstream runCmd;
     
@@ -186,7 +214,7 @@ std::string Evolvix::Coordinator::getRunCmd(BFS::path epbFilePath){
     runCmd << "\"" << applicationFilePath.string() << "/Scripts/Run_and_Plot.sh\" \"";
 #endif
     
-    runCmd << epbFilePath.string() << "\" \"" << epbFilePath.stem() << "\" ";
+    runCmd << epbFilePath.string() << "\" \"" << epbFilePath.stem() << "\" " << addl_args;
     
 #ifdef _WIN32
     runCmd << "\"";
@@ -194,4 +222,3 @@ std::string Evolvix::Coordinator::getRunCmd(BFS::path epbFilePath){
     
     return runCmd.str();
 }
-
