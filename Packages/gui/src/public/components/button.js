@@ -1,8 +1,8 @@
 import React from 'react/addons';
-import StyleSheet from 'react-style';
+import Radium from 'radium';
 import {NoSelect} from '../util/styles';
 
-const Style = StyleSheet.create({
+const Style = {
   Button: {
     display: 'flex',
     alignItems: 'center',
@@ -32,16 +32,17 @@ const Style = StyleSheet.create({
     boxShadow: 'none',
     cursor: 'default'
   },
-});
+};
 
+@Radium
 export class ButtonGroup extends React.Component {
   render() {
-    const props = {styles: [Style.ButtonGroup]};
+    const props = {style: [Style.ButtonGroup]};
     return <div {...props}>{this.props.children}</div>;
   }
 }
 
-
+@Radium
 export class Button extends React.Component {
   constructor() {
     super();
@@ -54,7 +55,7 @@ export class Button extends React.Component {
       onClick: disabled ? null : onClick,
       onMouseEnter: () => this.setState({hovered: true}),
       onMouseLeave: () => this.setState({hovered: false}),
-      styles: [
+      style: [
         NoSelect, Style.Button,
         hovered ? Style.ButtonHover : null,
         disabled ? Style.DisabledButton : null

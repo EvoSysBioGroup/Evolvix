@@ -1,9 +1,4 @@
 export const NoSelect = {
-  WebkitTouchCallout: 'none',
-  WebkitUserSelect: 'none',
-  KhtmlUserSelect: 'none',
-  MozUserSelect: 'none',
-  msUserSelect: 'none',
   userSelect: 'none'
 };
 
@@ -27,9 +22,16 @@ export const Body = {
 };
 
 export const Main = {
+  fontFamily: 'Roboto',
   display: 'flex',
   flexGrow: 1
 };
+
+export const Header = {
+  fontFamily: 'Roboto',
+  lineHeight: '2em',
+  fontSize: '1.4em'
+}
 
 export const MaterialIcon = {
   fontFamily: 'Material Icons',
