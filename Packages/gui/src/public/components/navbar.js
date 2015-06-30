@@ -1,10 +1,10 @@
 import React from 'react';
-import StyleSheet from 'react-style';
+import Radium from 'radium';
 import {isString, groupBy} from 'lodash';
 
 import {NoSelect} from '../util/styles';
 
-const Style = StyleSheet.create({
+const Style = {
   Navbar: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -35,29 +35,34 @@ const Style = StyleSheet.create({
   Inactive: {
     color: 'rgba(0, 0, 0, 0.4)'
   }
-});
+};
 
+@Radium
 export class NavBar extends React.Component {
   render() {
     const {alignRight} = this.props;
     const style = {display: 'flex', flexShrink: 0, flexDirection: 'row'};
-    const children = [].concat(this.props.children || []);
-    const {l, r} = groupBy(children, c => c.props.alignRight ? 'r' : 'l');
-    return <navbar styles={[Style.Navbar]}>
-      <div styles={[style, {justifyContent: 'begin'}]}>{l}</div>
-      <div styles={[style, {justifyContent: 'end'}]}>{r}</div>
+    const [left, right] = [[], []];
+    React.Children.forEach(this.props.children, child => {
+      if (child.props.alignRight) right.push(child);
+      else left.push(child);
+    });
+    return <navbar style={[Style.Navbar]}>
+      <div style={[style, {justifyContent: 'flex-start'}]}>{left}</div>
+      <div style={[style, {justifyContent: 'flex-end'}]}>{right}</div>
     </navbar>;
   }
 }
 
+@Radium
 export class NavItem extends React.Component {
   render() {
-    const styles = [Style.NavItem, NoSelect,
+    const style = [Style.NavItem, NoSelect,
       this.props.isBrand ? Style.Brand : null,
       this.props.inactive ? Style.Inactive : null
     ];
     const {children, onClick, target, download} = this.props;
     const href = isString(target) ? target : '#';
-    return <a {...{href, onClick, styles, download}}>{children}</a>;
+    return <a {...{href, onClick, style, download}}>{children}</a>;
   }
 }

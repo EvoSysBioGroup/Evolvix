@@ -1,12 +1,11 @@
 import React from 'react/addons';
 import {Stack, Set, Range} from 'immutable';
 import FluxComponent from 'flummox/component';
-import StyleSheet from 'react-style';
+import Radium from 'radium';
 import ace from 'brace';
 import autobind from 'autobind-decorator';
 import {first, tail, sortBy, findLast} from 'lodash';
 import {debounce} from 'decorate-this';
-import MaterialIcon from './components/material-icon';
 import {NavBar, NavItem} from './components/navbar';
 import Warning from './components/warning';
 import {Button, ButtonGroup} from './components/button';
@@ -15,7 +14,7 @@ import {
   FadeIn, FadeOut, HorizontalDivider
 } from './util/styles';
 
-const Style = StyleSheet.create({
+const Style = {
   QuestEditor: {
     display: 'flex',
     position: 'relative',
@@ -53,7 +52,7 @@ const Style = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.3)',
     fontFamily: 'Roboto'
   }
-});
+};
 
 export default class EditorAdaptor extends React.Component {
   render() {
@@ -62,6 +61,7 @@ export default class EditorAdaptor extends React.Component {
     </FluxComponent>;
   }
 }
+@Radium
 class Editor extends React.Component {
   async componentWillMount() {
     const {questId} = this.props;
@@ -91,15 +91,15 @@ class Editor extends React.Component {
     open(`/quest/${questId}`);
   }
   render() {
-    return <div styles={[Body]}>
+    return <div style={[Body]}>
       <NavBar>
         <NavItem isBrand target='/'>Evolvix</NavItem>
         <NavItem target='/docs'>Help</NavItem>
         <NavItem alignRight onClick={this.handleExportClicked}>Export</NavItem>
         <NavItem alignRight onClick={this.handleRunClicked}>Run</NavItem>
       </NavBar>
-      <main styles={[Main]}>
-        <sidebar styles={[Sidebar]}>
+      <main style={[Main]}>
+        <sidebar style={[Sidebar]}>
           <FluxComponent connectToStores={['editor']}>
             <RunList />
           </FluxComponent>
@@ -112,6 +112,7 @@ class Editor extends React.Component {
   }
 }
 
+@Radium
 class RunList extends React.Component {
   constructor() {
     super();
@@ -215,13 +216,9 @@ class RunList extends React.Component {
       onCancel: this.clearWarning
     };
     const disabled = selected.isEmpty();
-    const delete_props = {disabled,
-      onClick: handleDelete
-    };
-    const open_props = {disabled,
-      onClick: handleOpen
-    };
-    return <run-list styles={[Style.RunList]}>
+    const delete_props = {disabled, onClick: handleDelete};
+    const open_props = {disabled, onClick: handleOpen};
+    return <run-list style={[Style.RunList]}>
       <Warning {...warning_props}>
         Are you sure you wish to delete the selected runs?
       </Warning>
@@ -229,14 +226,15 @@ class RunList extends React.Component {
         <Button {...delete_props}>Delete</Button>
         <Button {...open_props}>Open</Button>
       </ButtonGroup>
-      <div styles={[HorizontalDivider]} />
-      <multi-select styles={[MultiSelect]}>
+      <div style={[HorizontalDivider]} />
+      <multi-select style={[MultiSelect]}>
         {runs.toArray()}
       </multi-select>
     </run-list>;
   }
 }
 
+@Radium
 class RunListItem extends React.Component {
   @autobind open() {
     const {runId} = this.props;
@@ -250,19 +248,19 @@ class RunListItem extends React.Component {
     const {onClick, timestamp, annotation, selected} = this.props;
     const props = {onClick,
       onDoubleClick: this.open,
-      styles: [NoSelect, Style.RunListItem,
+      style: [NoSelect, Style.RunListItem,
         selected ? Style.SelectedRunListItem : null
       ]
     };
     return <div {...props}>
       <div>{this.formatTimestamp(timestamp)}</div>
-      <div styles={[Style.RunListItemAnnotation]}>{annotation}</div>
+      <div style={[Style.RunListItemAnnotation]}>{annotation}</div>
     </div>;
   }
 }
 
 
-
+@Radium
 class QuestEditor extends React.Component {
   constructor() {
     super();
@@ -294,18 +292,17 @@ class QuestEditor extends React.Component {
   }
   render() {
     const {isToastShowing} = this.state;
-    return <div styles={[Style.QuestEditor]}>
+    return <div style={[Style.QuestEditor]}>
       <Toast {...{isToastShowing}}>Changes Saved...</Toast>
-      <editor ref='editor' styles={[{flexGrow: 1}]} />
+      <editor ref='editor' style={[{flexGrow: 1}]} />
     </div>;
   }
 }
 
+@Radium
 class Toast extends React.Component {
   render() {
-    const styles = [
-      NoSelect,
-      Style.Toast,
+    const style = [NoSelect, Style.Toast,
       this.props.isToastShowing ? {
         visibility: 'visible',
         opacity: 1,
@@ -316,7 +313,7 @@ class Toast extends React.Component {
         transition: 'visibility 0s 0.4s, opacity 0.4s linear'
       }
     ];
-    return <toast styles={styles}>{this.props.children}</toast>;
+    return <toast style={style}>{this.props.children}</toast>;
   }
 }
 

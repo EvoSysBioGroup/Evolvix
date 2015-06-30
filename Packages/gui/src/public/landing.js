@@ -1,20 +1,19 @@
 import React from 'react';
 import FluxComponent from 'flummox/component';
 import {Stack, Set, Range} from 'immutable';
-import StyleSheet from 'react-style';
+import Radium from 'radium';
 import autobind from 'autobind-decorator';
 import {Link} from 'react-router';
 import {first} from 'lodash';
 import {
-  NoSelect, Body, Main, MultiSelect, HorizontalDivider
+  NoSelect, Body, Main, Sidebar, MultiSelect, HorizontalDivider, Header
 } from './util/styles';
 import {NavBar, NavItem} from './components/navbar';
 import Warning from './components/warning';
 import {Button, ButtonGroup} from './components/button';
 
-const Style = StyleSheet.create({
+const Style = {
   QuestList: {
-    padding: '10em',
     display: 'flex',
     flexDirection: 'column',
     flexGrow: 1
@@ -31,8 +30,18 @@ const Style = StyleSheet.create({
   },
   SelectedQuestListItem: {
     backgroundColor: 'lightgray'
+  },
+  NewQuestForm: {
+    fontFamily: 'Roboto',
+    padding: '1em 4em'
+  },
+  TextInput: {
+    padding: '0.625em',
+    border: 'solid 1px #fff',
+    boxShadow: 'inset 1px 1px 2px 0 #707070',
+    transition: 'box-shadow 0.3s'
   }
-});
+};
 
 
 export default class LandingAdaptor extends React.Component {
@@ -42,6 +51,8 @@ export default class LandingAdaptor extends React.Component {
     </FluxComponent>;
   }
 }
+
+@Radium
 class Landing extends React.Component {
   @autobind handleImport() {
     const {flux} = this.props;
@@ -61,21 +72,62 @@ class Landing extends React.Component {
     getQuests();
   }
   render() {
-    return <div styles={[Body]}>
+    return <div style={[Body]}>
       <NavBar>
         <NavItem isBrand target='/'>Evolvix</NavItem>
         <NavItem target='/docs'>Help</NavItem>
         <NavItem alignRight onClick={this.handleImport}>Import</NavItem>
       </NavBar>
-      <main styles={[Main]}>
+      <main style={[Main]}>
+        <sidebar style={[Sidebar]}>
+          <FluxComponent connectToStores={['landing']}>
+            <QuestList />
+          </FluxComponent>
+        </sidebar>
         <FluxComponent connectToStores={['landing']}>
-          <QuestList />
+          <NewQuestForm />
         </FluxComponent>
       </main>
     </div>;
   }
 }
 
+@Radium
+class NewQuestForm extends React.Component {
+  @autobind onCreate() {
+    React.findDOMNode(this.refs.submit).click();
+  }
+  @autobind validate(e) {
+    const questName = e.target.questName.value;
+    if (!/^[a-z0-9_]{1,50}$/i.test(questName)) {
+      e.preventDefault();
+      alert(`Invalid quest name:
+        Please enter a quest name containing only numbers,
+        letters and underscores, no longer than 50 characters.`
+      );
+    }
+  }
+  render() {
+    const form_props = {
+      style: {display: 'flex', padding: '1em'},
+      onSubmit: this.validate,
+      method: 'post', action: '/quest',
+      encType: 'application/x-www-form-urlencoded'
+    };
+    return <div style={Style.NewQuestForm}>
+      <div>Create new quest:</div>
+      <form {...form_props}>
+        <input style={Style.TextInput} placeholder='Quest Name' type='text' name='questName'/>
+        <Button onClick={this.onCreate}>
+          Create
+          <input style={{display: 'none'}} ref='submit' type='submit' />
+        </Button>
+      </form>
+    </div>;
+  }
+}
+
+@Radium
 class QuestList extends React.Component {
   constructor() {
     super();
@@ -84,6 +136,13 @@ class QuestList extends React.Component {
       selected: new Set,
       pivot: Stack.of(0)
     };
+  }
+  @autobind handleExport() {
+    const {quests} = this.props;
+    this.state.selected.forEach(key => {
+      const {questId} = quests.get(key);
+      open(`/quest/${questId}`);
+    });
   }
   @autobind handleDelete() {
     this.setState({warn: true});
@@ -94,7 +153,7 @@ class QuestList extends React.Component {
   @autobind async deleteSelected() {
     const {selected} = this.state;
     const {flux, quests} = this.props;
-    const {deleteQuest} = flux.getActions('editor');
+    const {deleteQuest} = flux.getActions('landing');
     const tasks = selected.map(key => deleteQuest(quests.get(key)));
     try {
       for (let task of tasks) await task;
@@ -155,7 +214,7 @@ class QuestList extends React.Component {
   }
   render() {
     const {warn, selected} = this.state;
-    const {handleDelete} = this;
+    const {handleDelete, handleExport} = this;
     const quests = this.props.quests.map((quest, key) => {
       const props = {...quest,
         selected: selected.includes(key),
@@ -167,13 +226,15 @@ class QuestList extends React.Component {
     });
     const warning_props = {
       active: warn,
+      confirm: 'Delete',
+      cancel: 'Cancel',
       onConfirm: this.deleteSelected,
       onCancel: this.clearWarning
     };
     const disabled = selected.isEmpty();
     const delete_props = {disabled, onClick: handleDelete};
-    const export_props = {disabled, onClick: handleDelete};
-    return <quest-list styles={[Style.QuestList]}>
+    const export_props = {disabled, onClick: handleExport};
+    return <quest-list style={[Style.QuestList]}>
       <Warning {...warning_props}>
         Are you sure you wish to delete the selected quests?
       </Warning>
@@ -181,19 +242,24 @@ class QuestList extends React.Component {
         <Button {...delete_props}>Delete</Button>
         <Button {...export_props}>Export</Button>
       </ButtonGroup>
-      <div styles={[HorizontalDivider]} />
-      <multi-select styles={[MultiSelect]}>
-        {quests}
+      <div style={[HorizontalDivider]} />
+      <multi-select style={[MultiSelect]}>
+        {quests.toArray()}
       </multi-select>
     </quest-list>;
   }
 }
 
+@Radium
 class QuestListItem extends React.Component {
+  @autobind handleOpen() {
+    window.location = `/${this.props.questId}`;
+  }
   render() {
     const {questId, name, selected, onClick} = this.props;
     const props = {onClick,
-      styles: [NoSelect, Style.QuestListItem,
+      onDoubleClick: this.handleOpen,
+      style: [NoSelect, Style.QuestListItem,
         selected ? Style.SelectedQuestListItem : null
       ]
     };

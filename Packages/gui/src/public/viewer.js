@@ -1,14 +1,14 @@
 import React from 'react';
 import Rx from 'rx';
 import FluxComponent from 'flummox/component';
-import StyleSheet from 'react-style';
+import Radium from 'radium';
 import ace from 'brace';
 import autobind from 'autobind-decorator';
 import {debounce} from 'decorate-this';
 import {Pre, NoSelect, MaterialIcon, Body, Main, Sidebar} from './util/styles';
 import {NavBar, NavItem} from './components/navbar';
 
-const Style = StyleSheet.create({
+const Style = {
   Annotator: {
     display: 'flex',
     flexDirection: 'column',
@@ -52,8 +52,8 @@ const Style = StyleSheet.create({
   },
   Selected: {
     boxShadow: '0px 0px 20px 2px rgba(50, 50, 50, 0.75)'
-  }
-});
+  },
+};
 
 export default class ViewerAdaptor extends React.Component {
   render() {
@@ -62,15 +62,17 @@ export default class ViewerAdaptor extends React.Component {
     </FluxComponent>;
   }
 }
+
+@Radium
 class Viewer extends React.Component {
   constructor() {
     super();
     this.state = {keyListener: Rx.Observable.fromEvent(document, 'keydown')};
   }
   render() {
-    const {orientation, showPlot, showQuest, flux} = this.props;
+    const {orientation, showPlot, showQuest, flux, status} = this.props;
     const {rotate, toggleQuest, togglePlot} = flux.getActions('viewer');
-    return <div styles={[Body]}>
+    return <div style={[Body]}>
       <NavBar>
         <NavItem isBrand target='/'>Evolvix</NavItem>
         <NavItem target='/docs'>Help</NavItem>
@@ -82,8 +84,8 @@ class Viewer extends React.Component {
           onClick={e => toggleQuest(showQuest)}>Quest</NavItem>
         <NavItem alignRight onClick={() => rotate(orientation)}>Rotate</NavItem>
       </NavBar>
-      <main styles={[Main]}>
-        <sidebar styles={[Sidebar]}>
+      <main style={[Main]}>
+        <sidebar style={[Sidebar]}>
           <FluxComponent connectToStores={['viewer']}>
             <PlotList />
           </FluxComponent>
@@ -106,12 +108,11 @@ class Viewer extends React.Component {
   }
   async componentWillMount() {
     const {questId, runId} = this.props;
-    const {getPlots, getSource, getAnnotation, setIds, setSelected} =
+    const {getPlots, getSource, getAnnotation, setSelected, setIds} =
       this.props.flux.getActions('viewer');
-    const tasks = [getSource, getPlots, getAnnotation].map(task => task({
+    const tasks = [getSource, getPlots, getAnnotation, setIds].map(task => task({
       questId, runId
     }));
-    setIds({questId, runId});
     for (let task of tasks) try {
       await task;
     } catch (e) {
@@ -120,6 +121,7 @@ class Viewer extends React.Component {
     try {
       setSelected(0);
     } catch (e) {
+      window.location.reload();
       console.log(e.message);
     }
   }
@@ -149,43 +151,34 @@ class Viewer extends React.Component {
   }
 }
 
+@Radium
 class Split extends React.Component {
   render() {
     const style = {flexDirection: this.props.orientation};
-    return <div styles={[Style.Split, style]}>{this.props.children}</div>
+    return <div style={[Style.Split, style]}>{this.props.children}</div>
   }
 }
 
+@Radium
 class QuestViewer extends React.Component {
-  constructor() {
-    const editNode = document.createElement('editor');
-    const {style} = editNode;
-    style.top = style.bottom = style.left = style.right = 0;
-    style.position = 'absolute';
-    const editor = ace.edit(editNode);
+  componentDidMount() {
+    const node = React.findDOMNode(this);
+    const editor = ace.edit(node);
+    editor.setSession(this.props.editSession);
     editor.setOptions({
       readOnly: true,
       highlightActiveLine: false,
       highlightGutterLine: false
     });
     editor.renderer.$cursorLayer.element.style.opacity = 0; // hide the cursor
-    super();
-    this.state = {editNode, editor};
-  }
-  componentDidUpdate(old_props) {
-    if (this.props.source !== old_props.source) {
-      this.state.editor.setValue(this.props.source, -1);
-    }
-  }
-  componentDidMount() {
-    React.findDOMNode(this).appendChild(this.state.editNode);
   }
   render() {
     const style = {flexGrow: this.props.showQuest ? 1 : 0.000001};
-    return <div styles={[Style.QuestViewer, style]} />;
+    return <viewer style={[Style.QuestViewer, style]} />;
   }
 }
 
+@Radium
 class Plot extends React.Component {
   render() {
     const {showPlot} = this.props;
@@ -193,33 +186,35 @@ class Plot extends React.Component {
       backgroundImage: `url("${this.props.selected.url}")`,
       flexGrow: showPlot ? 1 : 0.000001
     };
-    return <div styles={[Style.Plot, style]} />;
+    return <div style={[Style.Plot, style]} />;
   }
 }
 
+@Radium
 class PlotList extends React.Component {
   render() {
     const {setSelected} = this.props.flux.getActions('viewer');
     const onKeyDown = e => e.preventDefault();
     const tabIndex = -1;
-    const styles = [Style.PlotList];
+    const style = [Style.PlotList];
     const list_items = this.props.plots.map((plot, key) => {
       const selected = this.props.selected.index === key;
       const onClick = () => setSelected(key);
       return <PlotListItem {...{selected, onClick, key}} {...plot} />;
     });
-    return <div {...{onKeyDown, tabIndex, styles}}>{list_items}</div>;
+    return <div {...{onKeyDown, tabIndex, style}}>{list_items}</div>;
   }
 }
 
+@Radium
 class PlotListItem extends React.Component {
   render() {
     const {url, name, onClick, selected} = this.props;
     const img_style = {maxWidth: '100%', maxHeight: '100%'};
-    const styles = [Style.PlotListItem, selected ? Style.Selected : null];
-    return <div onClick={onClick} styles={styles}>
-      <div styles={{display: 'flex', alignSelf: 'center'}}>{name}</div>
-      <img src={url} styles={[img_style]} />
+    const style = [Style.PlotListItem, selected ? Style.Selected : null];
+    return <div onClick={onClick} style={style}>
+      <div style={[{display: 'flex', alignSelf: 'center'}]}>{name}</div>
+      <img src={url} style={[img_style]} />
     </div>;
   }
   componentDidUpdate() {
@@ -234,6 +229,7 @@ class PlotListItem extends React.Component {
   }
 }
 
+@Radium
 class Annotator extends React.Component {
   constructor() {
     super();
@@ -271,17 +267,18 @@ class Annotator extends React.Component {
     const onClick = () => toggleIsAnnotating(isAnnotating);
     const editor = (this.props.isAnnotating) ? <textarea
       onChange={this.handleChange} ref='textarea'
-      value={value} styles={[editor_style]} /> : null;
-    return <div styles={[Style.Annotator]}>
+      value={value} style={[editor_style]} /> : null;
+    return <div style={[Style.Annotator]}>
       <AnnotationToggle {...{status, onClick}} />
       {editor}
     </div>;
   }
 }
 
+@Radium
 class AnnotationToggle extends React.Component {
   render() {
-    const style = {
+    const styles = {
       default: {backgroundColor: '#03A9F4'},
       success: {backgroundColor: '#4CAF50'},
       error: {backgroundColor: '#D50000'}
@@ -292,7 +289,7 @@ class AnnotationToggle extends React.Component {
       error: 'Changes not saved'
     };
     const {onClick, status} = this.props;
-    const styles = [Style.AnnotationToggle, style[status]];
-    return <div {...{styles, onClick}}>{message[status]}</div>;
+    const style = [Style.AnnotationToggle, styles[status]];
+    return <div {...{style, onClick}}>{message[status]}</div>;
   }
 }

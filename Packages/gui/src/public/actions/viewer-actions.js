@@ -16,6 +16,15 @@ export default class ViewerActions extends Actions {
       throw new Error(`No plots found for quest: ${questId} run: ${runId}`);
     }
   }
+  async getStatus(ids) {
+    const {questId, runId} = ids;
+    try {
+      const res = await fetch(`/quest/${questId}/run/${runId}/status`);
+      return await res.text();
+    } catch (e) {
+      throw new Error(`No status for quest: ${questId} run: ${runId}`);
+    }
+  }
   async getSource(ids) {
     const {questId, runId} = ids;
     try {

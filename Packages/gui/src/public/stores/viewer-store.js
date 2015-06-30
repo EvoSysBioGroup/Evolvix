@@ -1,5 +1,7 @@
 import {Store} from 'flummox';
 import {isUndefined} from 'lodash';
+import {EditSession} from 'brace';
+
 
 export default class ViewerStore extends Store {
   constructor(flux) {
@@ -7,6 +9,7 @@ export default class ViewerStore extends Store {
     const ids = flux.getActionIds('viewer');
     this.register(ids.getPlots, this.handleGetPlots);
     this.register(ids.getSource, this.handleGetSource);
+    this.register(ids.getStatus, this.handleGetStatus);
     this.register(ids.getAnnotation, this.handleGetAnnotation);
     this.register(ids.updateAnnotation, this.handleUpdateAnnotation);
     this.register(ids.setIds, this.handleSetIds);
@@ -16,13 +19,14 @@ export default class ViewerStore extends Store {
     this.register(ids.toggleQuest, this.handleToggleQuest);
     this.register(ids.toggleIsAnnotating, this.handleToggleIsAnnotating);
     this.state = {
+      status: '',
       ids: {questId: '', runId: ''},
       selected: {
         url: 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',
         name: '',
         index: -1
       },
-      source: '',
+      editSession: new EditSession(''),
       annotation: '',
       orientation: 'column',
       isAnnotating: false,
@@ -31,11 +35,14 @@ export default class ViewerStore extends Store {
       plots: []
     };
   }
+  handleGetStatus(status) {
+    this.setState({status});
+  }
   handleGetPlots(plots) {
     this.setState({plots});
   }
   handleGetSource(source) {
-    this.setState({source});
+    this.state.editSession.setValue(source, -1);
   }
   handleGetAnnotation(annotation) {
     this.setState({annotation});

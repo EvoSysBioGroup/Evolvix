@@ -15,11 +15,13 @@ var babel_config = {stage: 0, ignore: '*.cs', optional: ['runtime', 'es7.decorat
 
 gulp.task('build-node', function (callback) {
   var target = path.join(ROOT_DIR, 'bin', PLATFORM, 'node');
-  var node_dir = path.join(PACKAGE_DIR, 'node', '0.10.32');
+  var node_dir = path.join(PACKAGE_DIR, 'node', 'node-v0.12.0');
   sh.pushd(node_dir);
   sh.mkdir('-p', target);
   if (PLATFORM === 'linux' || PLATFORM === 'darwin') {
-    sh.exec(_.template('./configure --prefix=${target}', {target: target}));
+    console.log('a')
+    sh.exec(_.template('./configure --prefix=${target}')({target: target}));
+    console.log('b')
     sh.exec('make');
     sh.exec('make install');
   } else if (PLATFORM === 'win32') {

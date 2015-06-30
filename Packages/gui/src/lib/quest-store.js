@@ -151,17 +151,6 @@ function deleteQuest(questId, callback) {
   });
 }
 
-function deleteQuests(questIds, callback) {
-  var errs = [];
-  var ratchet = createRatchet(questIds.length, callback.bind(null, errs));
-  questIds.map(function (questId) {
-    deleteQuest(questId, function (err) {
-      if (err) errs.push(questId);
-      ratchet();
-    });
-  });
-}
-
 function hasQuest(questId, callback) {
   getQuest(questId, function (err, quest) {
     callback(err, !!quest);
@@ -287,6 +276,13 @@ function getRunLog(questId, runId, callback) {
   });
 }
 
+function getRunStatus(questId, runId, callback) {
+  getRun(questId, runId, function (err, run) {
+    if (err) return callback(err);
+    callback(null, run.status);
+  });
+}
+
 function getRunSrc(questId, runId, callback) {
   getQuestDirName(questId, function (err, dirName) {
     if (err) return callback(err);
@@ -354,7 +350,7 @@ module.exports = {
   newQuest: newQuest,
   importQuest: importQuest,
   exportQuest: exportQuest,
-  deleteQuests: deleteQuests,
+  deleteQuest: deleteQuest,
   getQuest: getQuest,
   hasQuest: hasQuest,
   getRuns: getRuns,
@@ -367,6 +363,7 @@ module.exports = {
   isRunComplete: isRunComplete,
   getRunOutput: getRunLog,
   getRunSrc: getRunSrc,
+  getRunStatus: getRunStatus,
   getPlot: getPlot,
   getPlots: getPlots,
   setAnnotation: setRunAnnotation,

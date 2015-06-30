@@ -21,20 +21,14 @@ export default class EditorStore extends Store {
     this.setState({ids});
   }
   handleRunQuest(run) {
-    this.setState(({runs}) => ({
-      runs: runs.unshift(run)
-    }));
+    this.setState(({runs}) => ({runs: runs.unshift(run)}));
   }
   handleDeleteRun(run) {
     const {runs} = this.state
-    this.setState({
-      runs: runs.filter(r => r.runId !== run.runId)
-    });
+    this.setState({runs: runs.filter(r => r.runId !== run.runId)});
   }
   handleGetRuns(runs) {
-    this.setState({
-      runs: new List(runs).reverse()
-    });
+    this.setState({runs: new List(runs).reverse()});
   }
   handleGetSource(source) {
     this.state.editSession.setValue(source, -1);

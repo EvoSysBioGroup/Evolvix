@@ -7,6 +7,7 @@ const router = new Router();
 
 const text_parser = BodyParser.text();
 const raw_parser = BodyParser.raw({limit: '20mb'});
+const url_parser = BodyParser.urlencoded({extended: false});
 
 router.get('/', (req, res) => {
   store.getQuests((err, quests) => {
@@ -15,34 +16,28 @@ router.get('/', (req, res) => {
   });
 });
 
-router.post('/', function(req, res) {
-  store.newQuest(req.body.questName, function(err, quest) {
-    if (err) {
-      console.log(err);
-      return res.send({err: err.message});
-    }
-    res.send(quest);
+router.post('/', url_parser, (req, res) => {
+  const {questName} = req.body;
+  store.newQuest(questName, (err, quest) => {
+    if (err) res.status(500).send(err.message);
+    else res.redirect(`/${quest.questId}`);
   });
 });
 
 router.post('/:questName\.:ext?', raw_parser, (req, res) => {
   const {questName} = req.params;
   const file = req.body;
-  store.importQuest(file, (err, token) => {
+  store.importQuest(file, (err, quest) => {
     if (err) res.status(500).send(err.message);
-    else res.send(token);
+    else res.send(quest);
   });
 });
 
-router.delete('/', function(req, res) {
-  store.deleteQuests(req.body.ids, function(err) {
-    if (err) {
-      console.log(err);
-      return res.send({
-        err: err.message
-      });
-    }
-    res.send({});
+router.delete('/:questId', (req, res) => {
+  const {questId} = req.params;
+  store.deleteQuest(questId, (err) => {
+    if (err) res.status(500).send(err.message);
+    else res.send();
   });
 });
 
@@ -113,6 +108,14 @@ router.get('/:questId/run/:runId/src', (req, res) => {
   store.getRunSrc(questId, runId, (err, src) => {
     if (err) res.status(500).send(err.message);
     else res.send(src);
+  });
+});
+
+router.get('/:questId/run/:runId/status', (req, res) => {
+  const {questId, runId} = req.params;
+  store.getRunStatus(questId, runId, (err, status) => {
+    if (err) res.status(500).send(err.message);
+    else res.send(status);
   });
 });
 
