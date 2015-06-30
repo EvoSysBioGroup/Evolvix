@@ -186,3 +186,22 @@ set(EVOLVIX_EXAMPLE_QUEST_FILES
     CACHE INTERNAL ""
 )
 
+
+
+
+
+#########
+#########
+#
+# Vars for the new build system. Just so they are nice and organized when the old system goes away
+#
+#########
+
+set(CMAKE_INSTALL_PREFIX        ${CMAKE_BINARY_DIR}/Install CACHE INTERNAL "")
+
+set(EXPORT_NAME                 EvolvixTargets  CACHE INTERNAL "")
+
+set(PACKAGE_BIN_DIR             bin     CACHE INTERNAL "")
+set(PACKAGE_INCLUDE_DIR         include CACHE INTERNAL "")
+set(PACKAGE_LIB_DIR             lib     CACHE INTERNAL "")
+

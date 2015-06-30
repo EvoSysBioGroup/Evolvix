@@ -36,7 +36,7 @@
 set(package_name Evolvix)
 
 # Set this value to whatever version string you want to be the default version for this package
-set(package_current 0.1.0)
+set(package_default_version 0.1.0)
 
 Detect_Versions("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Versions)
 
