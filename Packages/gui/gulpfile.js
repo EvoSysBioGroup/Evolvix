@@ -100,7 +100,7 @@ gulp.task('bundle', ['build', 'webpack', 'build-node'], function () {
     sh.exec([
       path.join('bin', PLATFORM, 'node', 'bin', 'node'),
       path.join('bin', PLATFORM, 'node', 'lib', 'node_modules', 'npm', 'cli.js'),
-      'install NodObjC'
+      'install nodobjc'
     ].join(' '));
   } else if (PLATFORM === 'win32') {
     var res_dir = path.join('release', 'data');
