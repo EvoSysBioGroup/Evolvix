@@ -54,9 +54,9 @@ endif()
 set(package_type library)
 
 # Set the locations of the source files
-set(source_dir  ${CMAKE_CURRENT_SOURCE_DIR}/source)
+set(source_dir  source)
 set(include_dir include)
-set(test_dir    ${CMAKE_CURRENT_SOURCE_DIR}/test)
+set(test_dir    test)
 
 # Use these to set the version. The package command will set the CMake version vars
 set(package_major_version 0)
@@ -69,6 +69,10 @@ set(package_link_libraries
     Logger_Lib
     BOOST_PROGRAM_OPTIONS_LIB
 )
+
+# Set the compatability string. This can be anything, but the full package version makes accidentally linking disimilar version impossible
+# **note that this is the variable name to evaluate later, not the string itself 
+set(compatible_version_var package_version_point)
 
 ###############################################################################
 ###
@@ -96,8 +100,8 @@ project(${target_name}
 )
 
 # Grab all the source files, both cpp and hpp files to add for IDE's like Xcode and MSVC
-file(GLOB_RECURSE   source_files    "${source_dir}/*.cpp")
-file(GLOB_RECURSE   header_files    "${include_dir}/*.hpp")
+file(GLOB_RECURSE   source_files    "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/*.cpp")
+file(GLOB_RECURSE   header_files    "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}/*.hpp")
 
 # Build the target
 set(target_add_parameters
@@ -132,4 +136,41 @@ if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_poin
 endif()
 
 # Add the tests for this target
-add_subdirectory("${test_dir}")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+
+
+################################
+# Now handle the package details
+generate_export_header(${target_name})
+set_property(TARGET ${target_name} PROPERTY SOVERSION ${package_major_version}.${package_minor_version})
+
+# Set the compatability string
+set_property(TARGET ${target_name} APPEND PROPERTY
+  COMPATIBLE_INTERFACE_STRING ${target_name}_VERSION ${${compatible_version_var}}
+)
+
+install(TARGETS ${target_name} EXPORT ${target_name}_Targets
+  LIBRARY DESTINATION lib/${target_name}/${package_version_point}
+  ARCHIVE DESTINATION lib
+  RUNTIME DESTINATION bin
+  INCLUDES DESTINATION include
+)
+
+install(
+  FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}_export.h"
+  DESTINATION
+    ${include_dir}/???
+)
+
+foreach(header_file ${header_files})
+    file(RELATIVE_PATH rel_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" ${header_file})
+    install(
+      FILES
+        ${header_file}
+        "${CMAKE_CURRENT_BINARY_DIR}/${target_name}_export.h"
+      DESTINATION
+        ${include_dir}/${rel_path}
+    )
+endforeach()
+
