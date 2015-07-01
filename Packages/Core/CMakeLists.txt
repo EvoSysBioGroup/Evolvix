@@ -37,6 +37,9 @@ cmake_minimum_required(VERSION 3.0)
 
 include(Utilities.cmake)
 
+# Make sure we error out if someone did something silly, like set an absolute install path
+set(CPACK_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION ON)
+
 # Tell the packages beneath to use their version in the target name to avoid target name conflicts
 set(TARGET_APPEND_VERSION ON)
 
