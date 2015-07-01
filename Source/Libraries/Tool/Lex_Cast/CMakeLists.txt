@@ -52,3 +52,10 @@ add_library(Lex_Cast_Lib STATIC
 	${Lex_Cast_CPP_File})
 
 add_dependencies(Lex_Cast_Lib boost)
+
+install(TARGETS Lex_Cast_Lib EXPORT EvolvixTargets
+  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
+  RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
+  INCLUDES DESTINATION "${PACKAGE_INCLUDE_DIR}"
+)

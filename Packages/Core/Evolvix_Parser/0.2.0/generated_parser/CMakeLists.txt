@@ -116,3 +116,10 @@ target_include_directories(${generated_target}
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${header_dir}>"
     "$<INSTALL_INTERFACE:${header_dir}>"
 )
+
+install(TARGETS ${generated_target} EXPORT EvolvixTargets
+  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
+  RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
+  INCLUDES DESTINATION "${PACKAGE_INCLUDE_DIR}"
+)

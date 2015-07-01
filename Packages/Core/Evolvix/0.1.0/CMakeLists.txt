@@ -165,3 +165,10 @@ add_custom_command(
         "${CMAKE_SOURCE_DIR}/../Examples/Models/Demo/Default_Quest.Evolvix.txt"
         "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
 )
+
+install(TARGETS ${target_name} EXPORT EvolvixTargets
+  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
+  RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
+  INCLUDES DESTINATION "${PACKAGE_INCLUDE_DIR}"
+)

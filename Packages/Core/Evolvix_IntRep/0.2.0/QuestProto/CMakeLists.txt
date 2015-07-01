@@ -94,3 +94,10 @@ target_include_directories(${target_name}_QuestProto
     "$<INSTALL_INTERFACE:${Quest_dir}>"
 )
 
+install(TARGETS ${target_name}_QuestProto EXPORT EvolvixTargets
+  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
+  RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
+  INCLUDES DESTINATION "${PACKAGE_INCLUDE_DIR}"
+)
+

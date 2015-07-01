@@ -72,7 +72,7 @@ set(package_patch_version 0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
-    PRIVATE Coordinator
+    PUBLIC Coordinator
     PRIVATE Logger_Lib
     PRIVATE BOOST_PROGRAM_OPTIONS_LIB
 )
@@ -154,7 +154,7 @@ include(GenerateExportHeader)
 
 generate_export_header(${target_name})
 
-install(TARGETS ${target_name} EXPORT ${target_name}Targets
+install(TARGETS ${target_name} EXPORT EvolvixTargets
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
@@ -186,7 +186,7 @@ write_basic_package_version_file(
   COMPATIBILITY ExactVersion
 )
 
-export(EXPORT ${target_name}Targets
+export(EXPORT EvolvixTargets
   FILE "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Targets.cmake"
   NAMESPACE Evolvix::
 )
@@ -199,7 +199,7 @@ configure_package_config_file(
 )
 
 set(ConfigPackageLocation cmake/${target_name})
-install(EXPORT ${target_name}Targets
+install(EXPORT EvolvixTargets
   FILE
     ${target_name}Targets.cmake
   NAMESPACE

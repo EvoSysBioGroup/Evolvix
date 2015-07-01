@@ -143,3 +143,9 @@ if(test_dir)
     add_subdirectory("${test_dir}")
 endif()
 
+install(TARGETS ${target_name} EXPORT EvolvixTargets
+  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
+  RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
+  INCLUDES DESTINATION "${PACKAGE_INCLUDE_DIR}"
+)

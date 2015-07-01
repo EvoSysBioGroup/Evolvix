@@ -161,6 +161,11 @@ set(EVOLVIX_BUILD_TOOL_DIR ${EVOLVIX_BUILD_LIB_DIR}/Tool                        
 # The universal dependency include dirs
 include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 
+set(PACKAGE_BIN_DIR     bin     CACHE INTERNAL "")
+set(PACKAGE_INCLUDE_DIR include CACHE INTERNAL "")
+set(PACKAGE_LIB_DIR     lib     CACHE INTERNAL "")
+
+
 #########
 #########
 #

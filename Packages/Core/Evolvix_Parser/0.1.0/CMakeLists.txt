@@ -143,3 +143,10 @@ endif()
 
 # Add the tests for this target
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+
+install(TARGETS ${target_name} EXPORT EvolvixTargets
+  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
+  RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
+  INCLUDES DESTINATION "${PACKAGE_INCLUDE_DIR}"
+)

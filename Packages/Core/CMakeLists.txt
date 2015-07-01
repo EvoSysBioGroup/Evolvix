@@ -40,8 +40,15 @@ include(Utilities.cmake)
 # Make sure we error out if someone did something silly, like set an absolute install path
 set(CPACK_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION ON)
 
-# Tell the packages beneath to use their version in the target name to avoid target name conflicts
-set(TARGET_APPEND_VERSION ON)
+set(TARGET_APPEND_VERSION ON CACHE BOOL "Tell sub-packages whether or not to use their full version to avoid version conflicts")
+
+set(EVOLVIX_SUPERBUILD ON  CACHE BOOL "Is this the main Evolvix repo that builds everything else?")
+set(EVOLVIX_BUILD_ALL  OFF CACHE BOOL "Build all the packages and their versions. Could take a while.")
+set(EVOLVIX_TEST_ALL   OFF CACHE BOOL "Run all tests on all packages and versions. Forces EVOLVIX_BUILD_ALL to ON.")
+
+set(EVOLVIX_CMAKE_VERBOSE   OFF CACHE BOOL "Generate verbose CMake messages? Helps with debugging meta-build issues.")
+set(EVOLVIX_BUILD_VERBOSE   OFF CACHE BOOL "Generate all the compiler and linker messages? Helps improve code quality.")
+set(EVOLVIX_BUILD_PEDANTIC  ON  CACHE BOOL "Adhere to strict language standards? This improves portability.")
 
 Detect_Packages("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Packages)
 
