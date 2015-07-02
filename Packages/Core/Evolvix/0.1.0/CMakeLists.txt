@@ -101,6 +101,7 @@ file(GLOB_RECURSE   source_files    "${source_dir}/*.cpp")
 # Build the target
 set(target_add_parameters
     ${target_name} 
+    ${DEFAULT_EXCLUDE_FROM_ALL}
     ${source_files}
 )
 if("${package_type}" STREQUAL "library")
@@ -166,7 +167,7 @@ add_custom_command(
         "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
 )
 
-install(TARGETS ${target_name} EXPORT EvolvixTargets
+install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"

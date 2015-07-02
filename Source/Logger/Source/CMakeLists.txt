@@ -64,7 +64,7 @@ if(UNIX AND NOT APPLE) #if Linux
     target_link_libraries(Logger_Lib ${CMAKE_THREAD_LIBS_INIT} rt)
 endif()
 
-install(TARGETS Logger_Lib EXPORT EvolvixTargets
+install(TARGETS Logger_Lib EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"

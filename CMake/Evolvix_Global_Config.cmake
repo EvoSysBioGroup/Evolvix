@@ -161,11 +161,6 @@ set(EVOLVIX_BUILD_TOOL_DIR ${EVOLVIX_BUILD_LIB_DIR}/Tool                        
 # The universal dependency include dirs
 include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 
-set(PACKAGE_BIN_DIR     bin     CACHE INTERNAL "")
-set(PACKAGE_INCLUDE_DIR include CACHE INTERNAL "")
-set(PACKAGE_LIB_DIR     lib     CACHE INTERNAL "")
-
-
 #########
 #########
 #
@@ -190,4 +185,23 @@ set(EVOLVIX_EXAMPLE_QUEST_FILES
     ${EVOLVIX_ROOT_DIR}/Examples/Models/Start_Here/2_PredatorPrey_SimpleToy.Evolvix.txt
     CACHE INTERNAL ""
 )
+
+
+
+
+
+#########
+#########
+#
+# Vars for the new build system. Just so they are nice and organized when the old system goes away
+#
+#########
+
+set(CMAKE_INSTALL_PREFIX        ${CMAKE_BINARY_DIR}/Install CACHE INTERNAL "")
+
+set(EXPORT_NAME                 EvolvixTargets  CACHE INTERNAL "")
+
+set(PACKAGE_BIN_DIR             bin     CACHE INTERNAL "")
+set(PACKAGE_INCLUDE_DIR         include CACHE INTERNAL "")
+set(PACKAGE_LIB_DIR             lib     CACHE INTERNAL "")
 

@@ -73,6 +73,7 @@ foreach(file ${proto_files})
 endforeach()
 
 add_library(${target_name}_QuestProto 
+    ${DEFAULT_EXCLUDE_FROM_ALL}
 	${header_files}
 	${source_files}
 )
@@ -94,7 +95,7 @@ target_include_directories(${target_name}_QuestProto
     "$<INSTALL_INTERFACE:${Quest_dir}>"
 )
 
-install(TARGETS ${target_name}_QuestProto EXPORT EvolvixTargets
+install(TARGETS ${target_name}_QuestProto EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"

@@ -95,6 +95,7 @@ source_group(Token_Files FILES
 )
 
 add_library(${generated_target}
+    ${DEFAULT_EXCLUDE_FROM_ALL}
     ${source_files}
     ${header_files}
 )
@@ -117,7 +118,7 @@ target_include_directories(${generated_target}
     "$<INSTALL_INTERFACE:${header_dir}>"
 )
 
-install(TARGETS ${generated_target} EXPORT EvolvixTargets
+install(TARGETS ${generated_target} EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"

@@ -33,7 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-set(package_name Evolvix_CLUI)
+set(package_name CommandLineUI)
 
 # Set this value to whatever version string you want to be the default version for this package
 set(package_current 0.1.0)

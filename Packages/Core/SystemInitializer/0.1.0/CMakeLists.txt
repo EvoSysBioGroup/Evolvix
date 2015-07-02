@@ -65,7 +65,7 @@ set(package_patch_version 0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
-    Evolvix_CLUI_0_1_0
+    CommandLineUI_0_1_0
     Logger_Lib
     BOOST_PROGRAM_OPTIONS_LIB
 )
@@ -102,6 +102,7 @@ file(GLOB_RECURSE   header_files    "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}/
 # Build the target
 set(target_add_parameters
     ${target_name} 
+    ${DEFAULT_EXCLUDE_FROM_ALL}
     ${source_files}
     ${header_files}
 )
@@ -134,7 +135,7 @@ endif()
 # Add the tests for this target
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
 
-install(TARGETS ${target_name} EXPORT EvolvixTargets
+install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"

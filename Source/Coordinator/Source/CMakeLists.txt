@@ -90,7 +90,7 @@ add_custom_command(
             "$<TARGET_FILE_DIR:Coordinator>/Scripts"
 )
 
-install(TARGETS Coordinator EXPORT EvolvixTargets
+install(TARGETS Coordinator EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"

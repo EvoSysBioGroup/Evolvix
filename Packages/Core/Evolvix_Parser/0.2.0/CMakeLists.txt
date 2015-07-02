@@ -104,6 +104,7 @@ file(GLOB_RECURSE header_files "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}/*.hpp
 # Build the target
 set(target_add_parameters
     ${target_name} 
+    ${DEFAULT_EXCLUDE_FROM_ALL}
     ${source_files}
     ${header_files}
 )
@@ -144,7 +145,7 @@ endif()
 # Add the tests for this target
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
 
-install(TARGETS ${target_name} EXPORT EvolvixTargets
+install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
