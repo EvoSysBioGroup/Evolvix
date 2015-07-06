@@ -181,6 +181,7 @@ install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}/${package_evolvix_rel_header_path}"
   RUNTIME DESTINATION "${package_evolvix_bin_base}"
   INCLUDES DESTINATION "${package_evolvix_header_base}"
+  OPTIONAL
 )
 
 install(
