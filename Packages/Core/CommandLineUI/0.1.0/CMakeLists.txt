@@ -138,6 +138,13 @@ set(target_add_parameters
 )
 if("${package_type}" STREQUAL "library")
     add_library(${target_add_parameters})
+    
+    # Set the compiler definitions for consumers of the target
+    if(NOT BUILD_SHARED_LIBRARIES)
+        target_compile_definitions(${target_name}
+            PUBLIC ${package_name}_STATIC_DEFINE
+        )
+    endif()
 elseif("${package_type}" STREQUAL "executable")
     add_executable(${target_add_parameters})
 endif()
@@ -174,19 +181,23 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
 ##
 include(GenerateExportHeader)
 
-generate_export_header(${target_name})
+generate_export_header(${target_name}
+    BASE_NAME ${package_name}
+)
 
 install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
-  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}/${package_evolvix_rel_header_path}"
-  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}/${package_evolvix_rel_header_path}"
+  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${package_evolvix_bin_base}"
   INCLUDES DESTINATION "${package_evolvix_header_base}"
   OPTIONAL
 )
 
+set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR}/Evolvix)
+
 install(
     FILES
-        "${CMAKE_CURRENT_BINARY_DIR}/${target_name}_export.h"
+        "${CMAKE_CURRENT_BINARY_DIR}/${package_name}_export.h"
     DESTINATION
         "${package_evolvix_header_base}/${package_evolvix_rel_header_path}"
 )
@@ -205,19 +216,19 @@ endforeach()
 
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
-  "${CMAKE_CURRENT_BINARY_DIR}/${target_name}ConfigVersion.cmake"
+  "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
   VERSION ${package_version_point}
   COMPATIBILITY ExactVersion
 )
 
 export(EXPORT ${EXPORT_NAME}
-  FILE "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Targets.cmake"
+  FILE "${target_cmake_config_output_path}/${target_name}Targets.cmake"
   NAMESPACE Evolvix::
 )
 
 configure_package_config_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/${package_name}Config.cmake.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Config.cmake"
+    "${target_cmake_config_output_path}/${target_name}Config.cmake"
     INSTALL_DESTINATION cmake
     NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
@@ -233,8 +244,8 @@ install(EXPORT ${EXPORT_NAME}
 )
 install(
   FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Config.cmake"
-    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}ConfigVersion.cmake"
+    "${target_cmake_config_output_path}/${target_name}Config.cmake"
+    "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
   DESTINATION
     "${ConfigPackageLocation}"
 )
