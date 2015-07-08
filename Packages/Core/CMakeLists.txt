@@ -57,6 +57,8 @@ option(PACKAGE_BUILD_PEDANTIC "Adhere to strict language standards? This improve
 # Make sure we error out if someone did something silly, like set an absolute install path
 set(CPACK_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION ON)
 
+# Now find the packages
 Detect_Packages("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Packages)
 
+# And add them to the project
 Add_Packages(Detected_Packages)

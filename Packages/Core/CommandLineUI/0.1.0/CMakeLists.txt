@@ -145,9 +145,35 @@ if("${package_type}" STREQUAL "library")
             PUBLIC ${package_name}_STATIC_DEFINE
         )
     endif()
+    set_target_properties(${target_name} PROPERTIES
+	
+    	# Set the public version string
+    	VERSION ${package_version_point}
+		
+    	# Set the shared library soversion for compatability
+    	SOVERSION ${package_major_version}
+    )
+
 elseif("${package_type}" STREQUAL "executable")
     add_executable(${target_add_parameters})
+    set_target_properties(${target_name} PROPERTIES
+        # Make sure the name of the binary does not have the version in it
+        OUTPUT_NAME ${package_name}
+        # Otherwise, you could set version like:
+    	# Set the public version string
+    	#VERSION ${package_version_point}
+        # Which will create a bin named package_version and a symlink to it named package
+    )
 endif()
+
+set_target_properties(${target_name} PROPERTIES
+	# Publish the version details for consumers
+	INTERFACE_${target_name}_MAJOR_VERSION ${package_major_version}
+	INTERFACE_${target_name}_MINOR_VERSION ${package_minor_version}
+	INTERFACE_${target_name}_PATCH_VERSION ${package_patch_version}
+	INTERFACE_${target_name}_RELEASE_VERSION ${package_release_version}
+	INTERFACE_${target_name}_MERGE_VERSION ${package_merge_version}
+)
 
 # Include the libraries header files for building and for consuming packages
 target_include_directories(${target_name} PUBLIC
@@ -179,11 +205,36 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
 ##
 #  Handle the packaging and installation configuration
 ##
-include(GenerateExportHeader)
 
-generate_export_header(${target_name}
-    BASE_NAME ${package_name}
-)
+set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR}/Evolvix)
+
+if("${package_type}" STREQUAL "library")
+	include(GenerateExportHeader)
+
+	generate_export_header(${target_name}
+	    BASE_NAME ${package_name}
+	)
+
+	install(
+	    FILES
+	        "${CMAKE_CURRENT_BINARY_DIR}/${package_name}_export.h"
+	    DESTINATION
+	        "${package_evolvix_header_base}/${package_evolvix_rel_header_path}"
+	)
+	
+	foreach(header_file ${header_files})
+	    file(RELATIVE_PATH rel_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
+	    get_filename_component(rel_install_dir "${rel_path}" DIRECTORY)
+	    file(TO_CMAKE_PATH "${package_evolvix_header_base}/${rel_install_dir}" rel_install_dir)
+	    install(
+	      FILES
+	        "${header_file}"
+	      DESTINATION
+	        "${rel_install_dir}"
+	    )
+	endforeach()
+
+endif()
 
 install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
@@ -192,27 +243,6 @@ install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   INCLUDES DESTINATION "${package_evolvix_header_base}"
   OPTIONAL
 )
-
-set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR}/Evolvix)
-
-install(
-    FILES
-        "${CMAKE_CURRENT_BINARY_DIR}/${package_name}_export.h"
-    DESTINATION
-        "${package_evolvix_header_base}/${package_evolvix_rel_header_path}"
-)
-
-foreach(header_file ${header_files})
-    file(RELATIVE_PATH rel_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
-    get_filename_component(rel_install_dir "${rel_path}" DIRECTORY)
-    file(TO_CMAKE_PATH "${package_evolvix_header_base}/${rel_install_dir}" rel_install_dir)
-    install(
-      FILES
-        "${header_file}"
-      DESTINATION
-        "${rel_install_dir}"
-    )
-endforeach()
 
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(

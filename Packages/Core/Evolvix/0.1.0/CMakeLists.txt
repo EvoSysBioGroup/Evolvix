@@ -57,18 +57,30 @@ set(package_type executable)
 set(source_dir  ${CMAKE_CURRENT_SOURCE_DIR}/source)
 set(test_dir    ${CMAKE_CURRENT_SOURCE_DIR}/test)
 
+# Set the install locations
+set(PACKAGE_BIN_DIR bin)
+set(PACKAGE_INCLUDE_DIR  include)
+set(PACKAGE_LIB_DIR lib)
+set(package_evolvix_header_root  Evolvix)
+
 # Use these to set the version. The package command will set the CMake version vars
 set(package_major_version 0)
 set(package_minor_version 1)
 set(package_patch_version 0)
+set(package_release_version 0)
+set(package_merge_version 0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
-    Evolvix_SystemInitializer_0_1_0
-    Logger_Lib
-    BOOST_FILESYSTEM_LIB
-    BOOST_PROGRAM_OPTIONS_LIB
+    PRIVATE Evolvix_SystemInitializer_0_1_0
+    PRIVATE Logger_Lib
+    PRIVATE BOOST_FILESYSTEM_LIB
+    PRIVATE BOOST_PROGRAM_OPTIONS_LIB
 )
+
+# Set the compatability string. This can be anything, but the full package version makes accidentally linking disimilar version impossible
+# **note that this is the variable name to evaluate later, not the string itself 
+set(compatible_version_var package_version_point)
 
 ###############################################################################
 ###
@@ -91,12 +103,30 @@ else()
     set(target_name ${package_name})
 endif()
 
+set(package_evolvix_rel_header_path  ${package_evolvix_header_root})
+set(package_evolvix_header_base ${PACKAGE_INCLUDE_DIR}/${package_evolvix_rel_header_path}/${package_version_point})
+set(package_evolvix_bin_base ${PACKAGE_BIN_DIR})
+
+# Test if this is the default target version and set flag for later use
+if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
+    set(target_current ON)
+else()
+    set(target_current OFF)
+endif()
+
 project(${target_name}
     VERSION ${package_version_point}
 )
 
 # Grab all the source files, both cpp and hpp files to add for IDE's like Xcode and MSVC
 file(GLOB_RECURSE   source_files    "${source_dir}/*.cpp")
+
+# If this is the current version, make sure we include it in ALL, otherwise, use the global setting
+if(target_current)
+    set(target_exclude_from_all)
+else()
+    set(target_exclude_from_all ${DEFAULT_EXCLUDE_FROM_ALL})
+endif()
 
 # Build the target
 set(target_add_parameters
@@ -106,12 +136,42 @@ set(target_add_parameters
 )
 if("${package_type}" STREQUAL "library")
     add_library(${target_add_parameters})
+    
+    # Set the compiler definitions for consumers of the target
+    if(NOT BUILD_SHARED_LIBRARIES)
+        target_compile_definitions(${target_name}
+            PUBLIC ${package_name}_STATIC_DEFINE
+        )
+    endif()
+    set_target_properties(${target_name} PROPERTIES
+        
+        # Set the public version string
+        VERSION ${package_version_point}
+
+        # Set the shared library soversion for compatability
+        SOVERSION ${package_major_version}
+
+    )
 elseif("${package_type}" STREQUAL "executable")
     add_executable(${target_add_parameters})
+    set_target_properties(${target_name} PROPERTIES
+        # Make sure the name of the binary does not have the version in it
+        OUTPUT_NAME ${package_name}
+        # Otherwise, you could set version like:
+    	# Set the public version string
+    	#VERSION ${package_version_point}
+        # Which will create a bin named package_version and a symlink to it named package
+    )
 endif()
 
-# Make sure the name of the binary does not have the version in it
-set_target_properties(${target_name} PROPERTIES OUTPUT_NAME ${package_name})
+set_target_properties(${target_name} PROPERTIES	
+    # Publish the version details for consumers
+    INTERFACE_${target_name}_MAJOR_VERSION ${package_major_version}
+    INTERFACE_${target_name}_MINOR_VERSION ${package_minor_version}
+    INTERFACE_${target_name}_PATCH_VERSION ${package_patch_version}
+    INTERFACE_${target_name}_RELEASE_VERSION ${package_release_version}
+    INTERFACE_${target_name}_MERGE_VERSION ${package_merge_version}
+)
 
 # Tell CMake to link the necessary libraries to the current target
 target_link_libraries(${target_name}
@@ -119,7 +179,7 @@ target_link_libraries(${target_name}
 )
 
 # Test if this is the default target version, in which case, make an alias for consumers to use
-if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
+if(target_current)
     if("${package_type}" STREQUAL "library")
         add_library(${package_name} ALIAS ${target_name})
     else()
@@ -167,10 +227,81 @@ add_custom_command(
         "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
 )
 
+#################################
+##
+#  Handle the packaging and installation configuration
+##
+
+set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR}/Evolvix)
+
+if("${package_type}" STREQUAL "library")
+    include(GenerateExportHeader)
+
+    generate_export_header(${target_name}
+        BASE_NAME ${package_name}
+    )
+
+    install(
+        FILES
+            "${CMAKE_CURRENT_BINARY_DIR}/${package_name}_export.h"
+        DESTINATION
+            "${package_evolvix_header_base}/${package_evolvix_rel_header_path}"
+    )
+
+    foreach(header_file ${header_files})
+        file(RELATIVE_PATH rel_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
+        get_filename_component(rel_install_dir "${rel_path}" DIRECTORY)
+        file(TO_CMAKE_PATH "${package_evolvix_header_base}/${rel_install_dir}" rel_install_dir)
+        install(
+            FILES
+                "${header_file}"
+            DESTINATION
+                "${rel_install_dir}"
+        )
+    endforeach()
+
+endif()
+
 install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
-  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
-  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
-  RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
-  INCLUDES DESTINATION "${PACKAGE_INCLUDE_DIR}"
-  OPTIONAL
+    LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
+    ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
+    RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
+    INCLUDES DESTINATION "${package_evolvix_header_base}"
+    OPTIONAL
+)
+
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(
+    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}ConfigVersion.cmake"
+    VERSION ${package_version_point}
+    COMPATIBILITY ExactVersion
+)
+
+export(EXPORT ${EXPORT_NAME}
+    FILE "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Targets.cmake"
+    NAMESPACE Evolvix::
+)
+
+configure_package_config_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/${package_name}Config.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Config.cmake"
+    INSTALL_DESTINATION cmake
+    NO_CHECK_REQUIRED_COMPONENTS_MACRO
+)
+
+set(ConfigPackageLocation cmake)
+install(EXPORT ${EXPORT_NAME}
+    FILE
+        ${target_name}Targets.cmake
+    NAMESPACE
+        Evolvix::
+    DESTINATION
+        "${ConfigPackageLocation}"
+)
+install(
+    FILES
+        "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Config.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/${target_name}ConfigVersion.cmake"
+    DESTINATION
+        "${ConfigPackageLocation}"
 )
