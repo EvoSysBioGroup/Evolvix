@@ -85,7 +85,7 @@ set(package_version_under   ${package_major_version}_${package_minor_version}_${
 set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
 
 # Generate the target name based on the package name and version if specified
-if(TARGET_APPEND_VERSION)
+if(EPM_TARGET_APPEND_VERSION)
     set(target_name ${package_name}_${package_version_under})
 else()
     set(target_name ${package_name})

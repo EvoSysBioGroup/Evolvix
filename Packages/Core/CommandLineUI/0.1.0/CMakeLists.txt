@@ -58,11 +58,20 @@ set(source_dir  source)
 set(include_dir include)
 set(test_dir    test)
 
-# Set the install locations
-set(PACKAGE_BIN_DIR bin)
-set(PACKAGE_INCLUDE_DIR  include)
-set(PACKAGE_LIB_DIR lib)
-set(package_evolvix_header_root  Evolvix)
+if(EPM_SUPERBUILD_PACKAGE)
+    # Set the install locations relative to the superbuild install root
+    set(package_bin_root ${EPM_SB_INSTALL_BIN_PATH})
+    set(package_lib_root  ${EPM_SB_INSTALL_LIB_PATH})
+    set(package_archive_root  ${EPM_SB_INSTALL_INCLUDE_PATH})
+    set(package_include_root  ${EPM_SB_INSTALL_INCLUDE_PATH})
+    # include path is complicated:
+    #   <prefix>/(${all_include} OR ${SB_INCLUDE})/${package_name}[/${version_point}[/${SB_INCLUDE}]/${package_name]
+else()
+    set(package_bin_root ${EPM_INSTALL_BIN_ROOT})
+    set(package_lib_root  ${EPM_INSTALL_LIB_PATH})
+    set(package_archive_root  ${EPM_INSTALL_INCLUDE_PATH})
+    set(package_include_root  ${EPM_INSTALL_INCLUDE_PATH})
+endif()
 
 # Use these to set the version. The package command will set the CMake version vars
 set(package_major_version 0)
@@ -88,24 +97,23 @@ set(compatible_version_var package_version_point)
 ###
 ###############################################################################
 
-
 # Allow parent packages to specify prefixes and postfixes for compatibility reasons
-set(package_name ${PACKAGE_PREFIX}${package_name}${PACKAGE_POSTFIX})
+set(package_name ${EPM_PACKAGE_PREFIX}${package_name}${EPM_PACKAGE_SUFFIX})
 
 # Build the version vars for later use
 set(package_version_under   ${package_major_version}_${package_minor_version}_${package_patch_version})
 set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
 
+set(package_header_path  ${package_include_root}/${package_name})
+
 # Generate the target name based on the package name and version if specified
-if(TARGET_APPEND_VERSION)
+if(EPM_SUPPORT_MULTIPLE_VERSIONS)
     set(target_name ${package_name}_${package_version_under})
+    set(package_include_path ${package_include_root}/${package_header_path}/${package_version_point})
 else()
     set(target_name ${package_name})
+    set(package_include_path ${package_header_path})
 endif()
-
-set(package_evolvix_rel_header_path  ${package_evolvix_header_root}/${package_name})
-set(package_evolvix_header_base ${PACKAGE_INCLUDE_DIR}/${package_evolvix_rel_header_path}/${package_version_point})
-set(package_evolvix_bin_base ${PACKAGE_BIN_DIR}/${package_evolvix_rel_header_path}/${package_version_point})
 
 # Test if this is the default target version and set flag for later use
 if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
@@ -139,31 +147,36 @@ set(target_add_parameters
 if("${package_type}" STREQUAL "library")
     add_library(${target_add_parameters})
     
-    # Set the compiler definitions for consumers of the target
+    set_target_properties(${target_name} PROPERTIES
+    	# Set the public version string
+    	VERSION ${package_version_point}
+    )
+    
     if(NOT BUILD_SHARED_LIBRARIES)
+        # Set the compiler definitions for consumers of the static target
         target_compile_definitions(${target_name}
             PUBLIC ${package_name}_STATIC_DEFINE
         )
+    else()
+        set_target_properties(${target_name} PROPERTIES
+            # Set the shared library soversion for compatability
+            SOVERSION ${package_major_version}
+        )
     endif()
-    set_target_properties(${target_name} PROPERTIES
-	
-    	# Set the public version string
-    	VERSION ${package_version_point}
-		
-    	# Set the shared library soversion for compatability
-    	SOVERSION ${package_major_version}
-    )
 
 elseif("${package_type}" STREQUAL "executable")
     add_executable(${target_add_parameters})
     set_target_properties(${target_name} PROPERTIES
-        # Make sure the name of the binary does not have the version in it
+        # Make sure the name of the binary does not have the version in it even if the target does
         OUTPUT_NAME ${package_name}
-        # Otherwise, you could set version like:
-    	# Set the public version string
-    	#VERSION ${package_version_point}
-        # Which will create a bin named package_version and a symlink to it named package
     )
+    if(EPM_SUPPORT_MULTIPLE_VERSIONS)
+        set_target_properties(${target_name} PROPERTIES
+            # Set the public version string
+            # This will name the binary as ${package_name}-${package_version_point} and make a ${package_name} symlink
+            VERSION ${package_version_point}
+        )
+    endif()
 endif()
 
 set_target_properties(${target_name} PROPERTIES
@@ -178,7 +191,7 @@ set_target_properties(${target_name} PROPERTIES
 # Include the libraries header files for building and for consuming packages
 target_include_directories(${target_name} PUBLIC
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>"
-    "$<INSTALL_INTERFACE:${package_evolvix_header_base}>"
+    "$<INSTALL_INTERFACE:${package_include_path}>"
 )
 
 # Tell CMake to link the necessary libraries to the current target
@@ -187,7 +200,7 @@ target_link_libraries(${target_name}
 )
 
 # Test if this is the default target version, in which case, make an alias for consumers to use
-if(target_current)
+if(target_current AND EPM_SUPPORT_MULTIPLE_VERSIONS)
     if("${package_type}" STREQUAL "library")
         add_library(${package_name} ALIAS ${target_name})
     else()
@@ -206,7 +219,7 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
 #  Handle the packaging and installation configuration
 ##
 
-set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR}/Evolvix)
+set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR})
 
 if("${package_type}" STREQUAL "library")
 	include(GenerateExportHeader)
