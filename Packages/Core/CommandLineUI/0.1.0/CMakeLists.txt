@@ -53,32 +53,22 @@ endif()
 # Set the package type. Must be either 'library' or 'executable'
 set(package_type    library)
 
-# Set the locations of the source files
+# Set the locations of the source files relative to this CMakeLists.txt file
 set(source_dir  source)
 set(include_dir include)
 set(test_dir    test)
 
-if(EPM_SUPERBUILD_PACKAGE)
-    # Set the install locations relative to the superbuild install root
-    set(package_bin_root ${EPM_SB_INSTALL_BIN_PATH})
-    set(package_lib_root  ${EPM_SB_INSTALL_LIB_PATH})
-    set(package_archive_root  ${EPM_SB_INSTALL_INCLUDE_PATH})
-    set(package_include_root  ${EPM_SB_INSTALL_INCLUDE_PATH})
-    # include path is complicated:
-    #   <prefix>/(${all_include} OR ${SB_INCLUDE})/${package_name}[/${version_point}[/${SB_INCLUDE}]/${package_name]
-else()
-    set(package_bin_root ${EPM_INSTALL_BIN_ROOT})
-    set(package_lib_root  ${EPM_INSTALL_LIB_PATH})
-    set(package_archive_root  ${EPM_INSTALL_INCLUDE_PATH})
-    set(package_include_root  ${EPM_INSTALL_INCLUDE_PATH})
-endif()
+set(package_bin_path            ${EVOLVIX_BIN_ROOT})
+set(package_lib_path            ${EVOLVIX_LIB_ROOT})
+set(package_archive_path        ${EVOLVIX_LIB_ROOT})
+set(package_header_rel_path     ${EVOLVIX_HEADER_DIR_NAME}/${package_name})
 
 # Use these to set the version. The package command will set the CMake version vars
-set(package_major_version 0)
-set(package_minor_version 1)
-set(package_patch_version 0)
+set(package_major_version   0)
+set(package_minor_version   1)
+set(package_patch_version   0)
 set(package_release_version 0)
-set(package_merge_version 0)
+set(package_merge_version   0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
@@ -97,23 +87,20 @@ set(compatible_version_var package_version_point)
 ###
 ###############################################################################
 
-# Allow parent packages to specify prefixes and postfixes for compatibility reasons
-set(package_name ${EPM_PACKAGE_PREFIX}${package_name}${EPM_PACKAGE_SUFFIX})
-
 # Build the version vars for later use
 set(package_version_under   ${package_major_version}_${package_minor_version}_${package_patch_version})
 set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
 
-set(package_header_path  ${package_include_root}/${package_name})
-
-# Generate the target name based on the package name and version if specified
 if(EPM_SUPPORT_MULTIPLE_VERSIONS)
+    # Generate the target name based on the package name and version if specified
     set(target_name ${package_name}_${package_version_under})
-    set(package_include_path ${package_include_root}/${package_header_path}/${package_version_point})
+    # Set up the public include path for the project
+    set(package_include_path ${EVOLVIX_INCLUDE_ROOT}/${package_header_rel_path}/${package_version_point})
 else()
     set(target_name ${package_name})
-    set(package_include_path ${package_header_path})
+    set(package_include_path ${EVOLVIX_INCLUDE_ROOT})
 endif()
+set(package_header_path  ${package_include_path}/${package_header_rel_path})
 
 # Test if this is the default target version and set flag for later use
 if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
@@ -191,6 +178,7 @@ set_target_properties(${target_name} PROPERTIES
 # Include the libraries header files for building and for consuming packages
 target_include_directories(${target_name} PUBLIC
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>"
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
     "$<INSTALL_INTERFACE:${package_include_path}>"
 )
 
@@ -224,36 +212,38 @@ set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR})
 if("${package_type}" STREQUAL "library")
 	include(GenerateExportHeader)
 
+   set(package_export_header "${CMAKE_CURRENT_BINARY_DIR}/include/${package_header_rel_path}/${package_name}_export.h")
 	generate_export_header(${target_name}
 	    BASE_NAME ${package_name}
+        EXPORT_FILE_NAME "${package_export_header}"
 	)
 
 	install(
 	    FILES
-	        "${CMAKE_CURRENT_BINARY_DIR}/${package_name}_export.h"
+	        "${package_export_header}"
 	    DESTINATION
-	        "${package_evolvix_header_base}/${package_evolvix_rel_header_path}"
+	        "${package_header_path}"
 	)
 	
 	foreach(header_file ${header_files})
-	    file(RELATIVE_PATH rel_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
-	    get_filename_component(rel_install_dir "${rel_path}" DIRECTORY)
-	    file(TO_CMAKE_PATH "${package_evolvix_header_base}/${rel_install_dir}" rel_install_dir)
+	    file(RELATIVE_PATH relative_header_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
+	    get_filename_component(relative_header_install_dir "${relative_header_path}" DIRECTORY)
+	    file(TO_CMAKE_PATH "${package_include_path}/${relative_header_install_dir}" relative_header_install_dir)
 	    install(
 	      FILES
 	        "${header_file}"
 	      DESTINATION
-	        "${rel_install_dir}"
+	        "${relative_header_install_dir}"
 	    )
 	endforeach()
 
 endif()
 
 install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
-  LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
-  ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
-  RUNTIME DESTINATION "${package_evolvix_bin_base}"
-  INCLUDES DESTINATION "${package_evolvix_header_base}"
+  LIBRARY DESTINATION   "${package_lib_path}"
+  ARCHIVE DESTINATION   "${package_archive_path}"
+  RUNTIME DESTINATION   "${package_bin_path}"
+  INCLUDES DESTINATION  "${package_header_path}"
   OPTIONAL
 )
 

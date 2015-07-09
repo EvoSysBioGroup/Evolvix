@@ -53,15 +53,15 @@ endif()
 # Set the package type. Must be either 'library' or 'executable'
 set(package_type executable)
 
-# Set the locations of the source files
-set(source_dir  ${CMAKE_CURRENT_SOURCE_DIR}/source)
-set(test_dir    ${CMAKE_CURRENT_SOURCE_DIR}/test)
+# Set the locations of the source files relative to this CMakeLists.txt file
+set(source_dir  source)
+set(test_dir    test)
 
 # Set the install locations
-set(PACKAGE_BIN_DIR bin)
-set(PACKAGE_INCLUDE_DIR  include)
-set(PACKAGE_LIB_DIR lib)
-set(package_evolvix_header_root  Evolvix)
+set(package_bin_path ${EVOLVIX_BIN_ROOT})
+set(package_lib_path  ${EVOLVIX_LIB_ROOT})
+set(package_archive_path  ${EVOLVIX_LIB_ROOT})
+set(package_header_rel_path  ${EVOLVIX_HEADER_DIR_NAME}/${package_name})
 
 # Use these to set the version. The package command will set the CMake version vars
 set(package_major_version 0)
@@ -88,24 +88,20 @@ set(compatible_version_var package_version_point)
 ###
 ###############################################################################
 
-
-# Allow parent packages to specify prefixes and postfixes for compatibility reasons
-set(package_name ${PACKAGE_PREFIX}${package_name}${PACKAGE_POSTFIX})
-
 # Build the version vars for later use
 set(package_version_under   ${package_major_version}_${package_minor_version}_${package_patch_version})
 set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
 
-# Generate the target name based on the package name and version if specified
-if(EPM_TARGET_APPEND_VERSION)
+if(EPM_SUPPORT_MULTIPLE_VERSIONS)
+    # Generate the target name based on the package name and version if specified
     set(target_name ${package_name}_${package_version_under})
+    # Set up the public include path for the project
+    set(package_include_path ${EVOLVIX_INCLUDE_ROOT}/${package_header_rel_path}/${package_version_point})
 else()
     set(target_name ${package_name})
+    set(package_include_path ${EVOLVIX_INCLUDE_ROOT})
 endif()
-
-set(package_evolvix_rel_header_path  ${package_evolvix_header_root})
-set(package_evolvix_header_base ${PACKAGE_INCLUDE_DIR}/${package_evolvix_rel_header_path}/${package_version_point})
-set(package_evolvix_bin_base ${PACKAGE_BIN_DIR})
+set(package_header_path  ${package_include_path}/${package_header_rel_path})
 
 # Test if this is the default target version and set flag for later use
 if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
@@ -119,7 +115,7 @@ project(${target_name}
 )
 
 # Grab all the source files, both cpp and hpp files to add for IDE's like Xcode and MSVC
-file(GLOB_RECURSE   source_files    "${source_dir}/*.cpp")
+file(GLOB_RECURSE   source_files    "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/*.cpp")
 
 # If this is the current version, make sure we include it in ALL, otherwise, use the global setting
 if(target_current)
@@ -188,7 +184,7 @@ if(target_current)
 endif()
 
 # Add the tests for this target
-add_subdirectory("${test_dir}")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
 
 # Copy over the files from the coordinator
 add_custom_command(
