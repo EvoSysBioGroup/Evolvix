@@ -168,11 +168,11 @@ endif()
 
 set_target_properties(${target_name} PROPERTIES
 	# Publish the version details for consumers
-	INTERFACE_${target_name}_MAJOR_VERSION ${package_major_version}
-	INTERFACE_${target_name}_MINOR_VERSION ${package_minor_version}
-	INTERFACE_${target_name}_PATCH_VERSION ${package_patch_version}
-	INTERFACE_${target_name}_RELEASE_VERSION ${package_release_version}
-	INTERFACE_${target_name}_MERGE_VERSION ${package_merge_version}
+	INTERFACE_${target_name}_MAJOR_VERSION 		${package_major_version}
+	INTERFACE_${target_name}_MINOR_VERSION 		${package_minor_version}
+	INTERFACE_${target_name}_PATCH_VERSION 		${package_patch_version}
+	INTERFACE_${target_name}_RELEASE_VERSION	${package_release_version}
+	INTERFACE_${target_name}_MERGE_VERSION 		${package_merge_version}
 )
 
 # Include the libraries header files for building and for consuming packages
@@ -207,9 +207,11 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
 #  Handle the packaging and installation configuration
 ##
 
+# Set the path for the CMake config files. The root current bin dir should be fine.
 set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR})
 
 if("${package_type}" STREQUAL "library")
+    # if this is a library, we need to export lib settings and install the header files
 	include(GenerateExportHeader)
 
    set(package_export_header "${CMAKE_CURRENT_BINARY_DIR}/include/${package_header_rel_path}/${package_name}_export.h")
@@ -239,6 +241,7 @@ if("${package_type}" STREQUAL "library")
 
 endif()
 
+# Tell CMake what to use as root dirs for each artifact type
 install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION   "${package_lib_path}"
   ARCHIVE DESTINATION   "${package_archive_path}"
@@ -247,6 +250,7 @@ install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
   OPTIONAL
 )
 
+# Publish some version info so consumers know what version this is
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
   "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
@@ -259,6 +263,8 @@ export(EXPORT ${EXPORT_NAME}
   NAMESPACE Evolvix::
 )
 
+# For both libs and bins, publish some configuration info that is useful when consuming this target
+# This is target specific and the .in file needs to be tailored to the target. Some won't need this.
 configure_package_config_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/${package_name}Config.cmake.in"
     "${target_cmake_config_output_path}/${target_name}Config.cmake"
@@ -266,6 +272,7 @@ configure_package_config_file(
     NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
 
+# Now tell CMake to install the CMake config files along with the target
 set(ConfigPackageLocation cmake)
 install(EXPORT ${EXPORT_NAME}
   FILE

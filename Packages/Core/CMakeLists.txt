@@ -129,6 +129,11 @@ set(EVOLVIX_HEADER_DIR_NAME  Evolvix)
 
 set(EVOLVIX_LIB_PREFIX e CACHE STRING "What to prefix on Evolvix lib files to avoid collisions with other projects in common lib folders.")
 
+set(EVOLVIX_TEST_STANDARD_LINK_LIBS
+    PRIVATE Logger_Lib
+    PRIVATE gtest
+    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
+)
 ##########################
 ##  This is where the packages get included in the project
 ##########################

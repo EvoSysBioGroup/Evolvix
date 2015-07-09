@@ -95,13 +95,9 @@ set(package_version_point   ${package_major_version}.${package_minor_version}.${
 if(EPM_SUPPORT_MULTIPLE_VERSIONS)
     # Generate the target name based on the package name and version if specified
     set(target_name ${package_name}_${package_version_under})
-    # Set up the public include path for the project
-    set(package_include_path ${EVOLVIX_INCLUDE_ROOT}/${package_header_rel_path}/${package_version_point})
 else()
     set(target_name ${package_name})
-    set(package_include_path ${EVOLVIX_INCLUDE_ROOT})
 endif()
-set(package_header_path  ${package_include_path}/${package_header_rel_path})
 
 # Test if this is the default target version and set flag for later use
 if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
@@ -133,40 +129,45 @@ set(target_add_parameters
 if("${package_type}" STREQUAL "library")
     add_library(${target_add_parameters})
     
-    # Set the compiler definitions for consumers of the target
+    set_target_properties(${target_name} PROPERTIES
+    	# Set the public version string
+    	VERSION ${package_version_point}
+    )
+    
     if(NOT BUILD_SHARED_LIBRARIES)
+        # Set the compiler definitions for consumers of the static target
         target_compile_definitions(${target_name}
             PUBLIC ${package_name}_STATIC_DEFINE
         )
+    else()
+        set_target_properties(${target_name} PROPERTIES
+            # Set the shared library soversion for compatability
+            SOVERSION ${package_major_version}
+        )
     endif()
-    set_target_properties(${target_name} PROPERTIES
-        
-        # Set the public version string
-        VERSION ${package_version_point}
 
-        # Set the shared library soversion for compatability
-        SOVERSION ${package_major_version}
-
-    )
 elseif("${package_type}" STREQUAL "executable")
     add_executable(${target_add_parameters})
     set_target_properties(${target_name} PROPERTIES
-        # Make sure the name of the binary does not have the version in it
+        # Make sure the name of the binary does not have the version in it even if the target does
         OUTPUT_NAME ${package_name}
-        # Otherwise, you could set version like:
-    	# Set the public version string
-    	#VERSION ${package_version_point}
-        # Which will create a bin named package_version and a symlink to it named package
     )
+    if(EPM_SUPPORT_MULTIPLE_VERSIONS)
+        set_target_properties(${target_name} PROPERTIES
+            # Set the public version string
+            # This will name the binary as ${package_name}-${package_version_point} and make a ${package_name} symlink
+            VERSION ${package_version_point}
+        )
+    endif()
 endif()
 
 set_target_properties(${target_name} PROPERTIES	
     # Publish the version details for consumers
-    INTERFACE_${target_name}_MAJOR_VERSION ${package_major_version}
-    INTERFACE_${target_name}_MINOR_VERSION ${package_minor_version}
-    INTERFACE_${target_name}_PATCH_VERSION ${package_patch_version}
-    INTERFACE_${target_name}_RELEASE_VERSION ${package_release_version}
-    INTERFACE_${target_name}_MERGE_VERSION ${package_merge_version}
+    INTERFACE_${target_name}_MAJOR_VERSION 		${package_major_version}
+    INTERFACE_${target_name}_MINOR_VERSION 		${package_minor_version}
+    INTERFACE_${target_name}_PATCH_VERSION 		${package_patch_version}
+    INTERFACE_${target_name}_RELEASE_VERSION 	${package_release_version}
+    INTERFACE_${target_name}_MERGE_VERSION 		${package_merge_version}
 )
 
 # Tell CMake to link the necessary libraries to the current target
@@ -175,7 +176,7 @@ target_link_libraries(${target_name}
 )
 
 # Test if this is the default target version, in which case, make an alias for consumers to use
-if(target_current)
+if(target_current AND EPM_SUPPORT_MULTIPLE_VERSIONS)
     if("${package_type}" STREQUAL "library")
         add_library(${package_name} ALIAS ${target_name})
     else()
@@ -228,76 +229,85 @@ add_custom_command(
 #  Handle the packaging and installation configuration
 ##
 
-set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR}/Evolvix)
+# Set the path for the CMake config files. The root current bin dir should be fine.
+set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR})
 
 if("${package_type}" STREQUAL "library")
-    include(GenerateExportHeader)
+    # if this is a library, we need to export lib settings and install the header files
+	include(GenerateExportHeader)
 
-    generate_export_header(${target_name}
-        BASE_NAME ${package_name}
-    )
+   set(package_export_header "${CMAKE_CURRENT_BINARY_DIR}/include/${package_header_rel_path}/${package_name}_export.h")
+	generate_export_header(${target_name}
+	    BASE_NAME ${package_name}
+        EXPORT_FILE_NAME "${package_export_header}"
+	)
 
-    install(
-        FILES
-            "${CMAKE_CURRENT_BINARY_DIR}/${package_name}_export.h"
-        DESTINATION
-            "${package_evolvix_header_base}/${package_evolvix_rel_header_path}"
-    )
-
-    foreach(header_file ${header_files})
-        file(RELATIVE_PATH rel_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
-        get_filename_component(rel_install_dir "${rel_path}" DIRECTORY)
-        file(TO_CMAKE_PATH "${package_evolvix_header_base}/${rel_install_dir}" rel_install_dir)
-        install(
-            FILES
-                "${header_file}"
-            DESTINATION
-                "${rel_install_dir}"
-        )
-    endforeach()
+	install(
+	    FILES
+	        "${package_export_header}"
+	    DESTINATION
+	        "${package_header_path}"
+	)
+	
+	foreach(header_file ${header_files})
+	    file(RELATIVE_PATH relative_header_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
+	    get_filename_component(relative_header_install_dir "${relative_header_path}" DIRECTORY)
+	    file(TO_CMAKE_PATH "${package_include_path}/${relative_header_install_dir}" relative_header_install_dir)
+	    install(
+	      FILES
+	        "${header_file}"
+	      DESTINATION
+	        "${relative_header_install_dir}"
+	    )
+	endforeach()
 
 endif()
 
+# Tell CMake what to use as root dirs for each artifact type
 install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
-    LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
-    ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
-    RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
-    INCLUDES DESTINATION "${package_evolvix_header_base}"
-    OPTIONAL
+  LIBRARY DESTINATION   "${package_lib_path}"
+  ARCHIVE DESTINATION   "${package_archive_path}"
+  RUNTIME DESTINATION   "${package_bin_path}"
+  INCLUDES DESTINATION  "${package_header_path}"
+  OPTIONAL
 )
 
+# Publish some version info so consumers know what version this is
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
-    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}ConfigVersion.cmake"
-    VERSION ${package_version_point}
-    COMPATIBILITY ExactVersion
+  "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
+  VERSION ${package_version_point}
+  COMPATIBILITY ExactVersion
 )
 
 export(EXPORT ${EXPORT_NAME}
-    FILE "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Targets.cmake"
-    NAMESPACE Evolvix::
+  FILE "${target_cmake_config_output_path}/${target_name}Targets.cmake"
+  NAMESPACE Evolvix::
 )
 
+# For both libs and bins, publish some configuration info that is useful when consuming this target
+# This is target specific and the .in file needs to be tailored to the target. Some won't need this.
 configure_package_config_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/${package_name}Config.cmake.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Config.cmake"
+    "${target_cmake_config_output_path}/${target_name}Config.cmake"
     INSTALL_DESTINATION cmake
     NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
 
+# Now tell CMake to install the CMake config files along with the target
 set(ConfigPackageLocation cmake)
 install(EXPORT ${EXPORT_NAME}
-    FILE
-        ${target_name}Targets.cmake
-    NAMESPACE
-        Evolvix::
-    DESTINATION
-        "${ConfigPackageLocation}"
+  FILE
+    ${target_name}Targets.cmake
+  NAMESPACE
+    Evolvix::
+  DESTINATION
+    "${ConfigPackageLocation}"
 )
 install(
-    FILES
-        "${CMAKE_CURRENT_BINARY_DIR}/${target_name}Config.cmake"
-        "${CMAKE_CURRENT_BINARY_DIR}/${target_name}ConfigVersion.cmake"
-    DESTINATION
-        "${ConfigPackageLocation}"
+  FILES
+    "${target_cmake_config_output_path}/${target_name}Config.cmake"
+    "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
+  DESTINATION
+    "${ConfigPackageLocation}"
 )
