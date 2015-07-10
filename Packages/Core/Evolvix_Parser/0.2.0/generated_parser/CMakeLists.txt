@@ -34,12 +34,14 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 set(generated_target ${target_name}_generated)
+set(generated_target ${generated_target} PARENT_SCOPE)
+
 project(${generated_target})
 
 set(source_dir   source)
 set(grammar_dir  grammar_files)
 set(include_dir  include)
-set(header_dir   ${include_dir}/Evolvix/Parser)
+set(header_dir   ${package_header_path})
 
 set(source_files)
 set(header_files)
@@ -55,6 +57,8 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}")
 endif()
 
 ## Set up the commands for the generated language files
+set(abs_source_dir ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir})
+set(abs_header_dir ${CMAKE_CURRENT_SOURCE_DIR}/${header_dir})
 foreach(grammar_file ${grammar_files})
 
     # Calculate the names of the generated files
@@ -62,19 +66,19 @@ foreach(grammar_file ${grammar_files})
     set(lexer_basename   ${temp_base_name}Lexer)
     set(parser_basename  ${temp_base_name}Parser)
 
-    set(tmp_lexer_hpp    ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${lexer_basename}.hpp)
-    set(tmp_parser_hpp   ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${parser_basename}.hpp)
+    set(tmp_lexer_hpp    ${abs_source_dir}/${lexer_basename}.hpp)
+    set(tmp_parser_hpp   ${abs_source_dir}/${parser_basename}.hpp)
 
-    set(dst_lexer_cpp    ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${lexer_basename}.cpp)
-    set(dst_lexer_hpp    ${CMAKE_CURRENT_SOURCE_DIR}/${header_dir}/${lexer_basename}.hpp)
-    set(dst_parser_cpp   ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${parser_basename}.cpp)
-    set(dst_parser_hpp   ${CMAKE_CURRENT_SOURCE_DIR}/${header_dir}/${parser_basename}.hpp)
-    set(dst_token_file   ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${temp_base_name}.tokens)
+    set(dst_lexer_cpp    ${abs_source_dir}/${lexer_basename}.cpp)
+    set(dst_lexer_hpp    ${abs_header_dir}/${lexer_basename}.hpp)
+    set(dst_parser_cpp   ${abs_source_dir}/${parser_basename}.cpp)
+    set(dst_parser_hpp   ${abs_header_dir}/${parser_basename}.hpp)
+    set(dst_token_file   ${abs_source_dir}/${temp_base_name}.tokens)
     
     add_custom_command(
         OUTPUT  "${dst_lexer_cpp}" "${dst_parser_cpp}" "${dst_lexer_hpp}" "${dst_parser_hpp}" "${dst_token_file}"
         MAIN_DEPENDENCY "${grammar_file}"
-        COMMAND ${CMAKE_COMMAND} -DGrammar_File:STRING=${grammar_file} -DGenerated_Dest:STRING=${CMAKE_CURRENT_SOURCE_DIR}/${source_dir} -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
+        COMMAND ${CMAKE_COMMAND} "-DGrammar_File:STRING=${grammar_file}" "-DGenerated_Dest:STRING=${abs_source_dir}" -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
         COMMAND ${CMAKE_COMMAND} -E rename "${tmp_lexer_hpp}" "${dst_lexer_hpp}" 
         COMMAND ${CMAKE_COMMAND} -E rename "${tmp_parser_hpp}" "${dst_parser_hpp}" 
         VERBATIM
@@ -101,11 +105,10 @@ add_library(${generated_target}
 )
 
 target_link_libraries(${generated_target}
-    Evolvix_IntRep_0_2_0
-    Logger_Lib
-    BOOST_FILESYSTEM_LIB
-    ANTLR_CPP_3_4
-    MUPARSER_LIB
+    PUBLIC ANTLR_CPP_3_4
+    PUBLIC Evolvix_IntRep_0_2_0
+    PRIVATE Logger_Lib
+    PRIVATE MUPARSER_LIB
 )
 
 # Include the libraries header files for building and for consuming packages

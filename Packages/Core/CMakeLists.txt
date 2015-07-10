@@ -68,9 +68,9 @@ set(CPACK_COMPONENTS_ALL_IN_ONE_PACKAGE ON CACHE BOOL "Put all components into a
 
 set(EPM_SUPPORT_MULTIPLE_VERSIONS ON CACHE BOOL "Should packages try to support multiple versions of themselves?")
 
-set(EPM_HOME_FOLDER Evolvix_Home CACHE STRING "The path relative to <prefix> where all things should go.")
-set(EPM_DEV_FOLDER "${EPM_HOME_FOLDER}/Dev" CACHE STRING "The path relative to <prefix> where all things development should go.")
-set(EPM_RUN_FOLDER "${EPM_HOME_FOLDER}/Run" CACHE STRING "The path relative to <prefix> where components necessary to run userland Evolvix go.")
+set(EPM_HOME_FOLDER  CACHE STRING "The path relative to <prefix> where all things should go.")
+set(EPM_DEV_FOLDER  CACHE STRING "The path relative to <prefix> where all things development should go.")
+set(EPM_RUN_FOLDER  CACHE STRING "The path relative to <prefix> where components necessary to run userland Evolvix go.")
 
 ##########################
 ##  Package Options
