@@ -181,7 +181,7 @@ target_include_directories(${target_name} PUBLIC
 
 # Specific to the internal representation lib
 add_subdirectory("${protobuf_dir}")
-list(APPEND package_link_libraries ${target_name_quest})
+list(APPEND package_link_libraries PUBLIC ${target_name_quest})
 
 # Tell CMake to link the necessary libraries to the current target
 target_link_libraries(${target_name}

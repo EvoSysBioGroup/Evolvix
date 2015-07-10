@@ -49,24 +49,28 @@ set(source_dir  source)
 set(include_dir include)
 set(message_dir quest_messages)
 
+set(abs_source_dir ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir})
+set(abs_message_dir ${CMAKE_CURRENT_SOURCE_DIR}/${message_dir})
+
 # Output path for the quest header files.
-set(Quest_Header_Relative_Path  ${package_header_path}/Quest)
+set(Quest_Header_Relative_Path  ${include_dir}/Evolvix/${package_name}/Quest)
+set(Quest_Header_Absolute_Path  ${CMAKE_CURRENT_SOURCE_DIR}/${Quest_Header_Relative_Path})
 
 # Put together the base of the protocol buffer command.
 # This puts all the output into the source dir. Then we move the headers to the header dir
-set(Generate_Protobuf_COMMAND "${PROTOC_BIN}" "-I=${message_dir}" "--cpp_out=${source_dir}")
+set(Generate_Protobuf_COMMAND "${PROTOC_BIN}" "-I=${abs_message_dir}" "--cpp_out=${abs_source_dir}")
 
 # Iterate through the *.proto files that were found and generate a custom command to produce sources from them
-file(GLOB_RECURSE proto_files "${CMAKE_CURRENT_SOURCE_DIR}/${message_dir}/*.proto")
+file(GLOB_RECURSE proto_files "${abs_message_dir}/*.proto")
 foreach(file ${proto_files})
 
     get_filename_component(temp_base_name ${file} NAME_WE)
     set(temp_base_name    ${temp_base_name}.pb)
 
     # Construct the paths where the files will be generated and where they headers should be moved
-    set(temp_header_src   "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${temp_base_name}.h")
-    set(temp_header_dest  "${CMAKE_CURRENT_SOURCE_DIR}/${Quest_Header_Relative_Path}/${temp_base_name}.h")
-    set(temp_cc_file_name "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/${temp_base_name}.cc")
+    set(temp_header_src   "${abs_source_dir}/${temp_base_name}.h")
+    set(temp_header_dest  "${Quest_Header_Absolute_Path}/${temp_base_name}.h")
+    set(temp_cc_file_name "${abs_source_dir}/${temp_base_name}.cc")
 
     # Add the constructed file paths to the list of files to build the target with
     list(APPEND header_files "${temp_header_dest}")
@@ -89,19 +93,18 @@ add_library(${target_name_quest}
 )
 
 target_link_libraries(${target_name_quest}
-    PROTOBUF_LIB
-    PROTOC_LIB
+    PUBLIC PROTOBUF_LIB
+    PUBLIC PROTOC_LIB
 )
 
 target_include_directories(${target_name_quest}
-    
     PUBLIC
     # Include the libraries header files for building and for consuming packages
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>"
     "$<INSTALL_INTERFACE:${include_dir}>"
 
     # Including the header dir explicitly is necessary, since the generated files assume they are all in the same directory, which they will not be
-    "$<BUILD_INTERFACE:${Quest_dir_full}>"
+    "$<BUILD_INTERFACE:${Quest_Header_Absolute_Path}>"
     "$<INSTALL_INTERFACE:${Quest_dir}>"
 )
 

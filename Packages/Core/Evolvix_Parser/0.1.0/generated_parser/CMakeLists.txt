@@ -41,7 +41,7 @@ project(${generated_target})
 set(source_dir   source)
 set(grammar_dir  grammar_files)
 set(include_dir  include)
-set(header_dir   ${package_header_path})
+set(header_dir   ${include_dir}/Evolvix/Parser)
 
 set(source_files)
 set(header_files)

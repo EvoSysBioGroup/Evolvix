@@ -72,7 +72,7 @@ set(package_merge_version 0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
-    PRIVATE Evolvix_SystemInitializer_0_1_0
+    PRIVATE SystemInitializer_0_1_0
     PRIVATE Logger_Lib
     PRIVATE BOOST_FILESYSTEM_LIB
     PRIVATE BOOST_PROGRAM_OPTIONS_LIB
@@ -152,13 +152,13 @@ elseif("${package_type}" STREQUAL "executable")
         # Make sure the name of the binary does not have the version in it even if the target does
         OUTPUT_NAME ${package_name}
     )
-    if(EPM_SUPPORT_MULTIPLE_VERSIONS)
-        set_target_properties(${target_name} PROPERTIES
+    #if(EPM_SUPPORT_MULTIPLE_VERSIONS)
+    #    set_target_properties(${target_name} PROPERTIES
             # Set the public version string
             # This will name the binary as ${package_name}-${package_version_point} and make a ${package_name} symlink
-            VERSION ${package_version_point}
-        )
-    endif()
+    #        VERSION ${package_version_point}
+    #    )
+    #endif()
 endif()
 
 set_target_properties(${target_name} PROPERTIES	

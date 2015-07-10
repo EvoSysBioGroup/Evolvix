@@ -53,7 +53,7 @@ set(abs_source_dir ${CMAKE_CURRENT_SOURCE_DIR}/${source_dir})
 set(abs_message_dir ${CMAKE_CURRENT_SOURCE_DIR}/${message_dir})
 
 # Output path for the quest header files.
-set(Quest_Header_Relative_Path  ${package_header_path}/Quest)
+set(Quest_Header_Relative_Path  ${include_dir}/Evolvix/${package_name}/Quest)
 set(Quest_Header_Absolute_Path  ${CMAKE_CURRENT_SOURCE_DIR}/${Quest_Header_Relative_Path})
 
 # Put together the base of the protocol buffer command.
@@ -93,8 +93,8 @@ add_library(${target_name_quest}
 )
 
 target_link_libraries(${target_name_quest}
-    PROTOBUF_LIB
-    PROTOC_LIB
+    PUBLIC PROTOBUF_LIB
+    PUBLIC PROTOC_LIB
 )
 
 target_include_directories(${target_name_quest}
@@ -105,7 +105,7 @@ target_include_directories(${target_name_quest}
     "$<INSTALL_INTERFACE:${include_dir}>"
 
     # Including the header dir explicitly is necessary, since the generated files assume they are all in the same directory, which they will not be
-    "$<BUILD_INTERFACE:${Quest_dir_full}>"
+    "$<BUILD_INTERFACE:${Quest_Header_Absolute_Path}>"
     "$<INSTALL_INTERFACE:${Quest_dir}>"
 )
 
