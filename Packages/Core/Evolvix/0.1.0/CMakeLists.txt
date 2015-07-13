@@ -184,9 +184,6 @@ if(target_current AND EPM_SUPPORT_MULTIPLE_VERSIONS)
     endif()
 endif()
 
-# Add the tests for this target
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
-
 # Copy over the files from the coordinator
 add_custom_command(
     TARGET ${target_name}
@@ -223,6 +220,13 @@ add_custom_command(
         "${CMAKE_SOURCE_DIR}/../Examples/Models/Demo/Default_Quest.Evolvix.txt"
         "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
 )
+
+# Add the tests for this target
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+else()
+    message(WARNING "${target_name} should have some tests associated with it, but it doesn't...")
+endif()
 
 #################################
 ##

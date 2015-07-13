@@ -197,9 +197,11 @@ if(target_current AND EPM_SUPPORT_MULTIPLE_VERSIONS)
 endif()
 
 # Add the tests for this target
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
-
-
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+else()
+    message(WARNING "${target_name} should have some tests associated with it, but it doesn't...")
+endif()
 
 
 #################################
@@ -243,24 +245,24 @@ endif()
 
 # Tell CMake what to use as root dirs for each artifact type
 install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
-  LIBRARY DESTINATION   "${package_lib_path}"
-  ARCHIVE DESTINATION   "${package_archive_path}"
-  RUNTIME DESTINATION   "${package_bin_path}"
-  INCLUDES DESTINATION  "${package_header_path}"
-  OPTIONAL
+    LIBRARY DESTINATION   "${package_lib_path}"
+    ARCHIVE DESTINATION   "${package_archive_path}"
+    RUNTIME DESTINATION   "${package_bin_path}"
+    INCLUDES DESTINATION  "${package_header_path}"
+    OPTIONAL
 )
 
 # Publish some version info so consumers know what version this is
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
-  "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
-  VERSION ${package_version_point}
-  COMPATIBILITY ExactVersion
+    "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
+    VERSION ${package_version_point}
+    COMPATIBILITY ExactVersion
 )
 
 export(EXPORT ${EXPORT_NAME}
-  FILE "${target_cmake_config_output_path}/${target_name}Targets.cmake"
-  NAMESPACE Evolvix::
+    FILE "${target_cmake_config_output_path}/${target_name}Targets.cmake"
+    NAMESPACE Evolvix::
 )
 
 # For both libs and bins, publish some configuration info that is useful when consuming this target
@@ -275,17 +277,17 @@ configure_package_config_file(
 # Now tell CMake to install the CMake config files along with the target
 set(ConfigPackageLocation cmake)
 install(EXPORT ${EXPORT_NAME}
-  FILE
-    ${target_name}Targets.cmake
-  NAMESPACE
-    Evolvix::
-  DESTINATION
-    "${ConfigPackageLocation}"
+    FILE
+        ${target_name}Targets.cmake
+    NAMESPACE
+        Evolvix::
+    DESTINATION
+        "${ConfigPackageLocation}"
 )
 install(
-  FILES
-    "${target_cmake_config_output_path}/${target_name}Config.cmake"
-    "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
-  DESTINATION
-    "${ConfigPackageLocation}"
+    FILES
+        "${target_cmake_config_output_path}/${target_name}Config.cmake"
+        "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
+    DESTINATION
+        "${ConfigPackageLocation}"
 )

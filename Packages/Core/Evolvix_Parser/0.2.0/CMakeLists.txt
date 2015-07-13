@@ -76,6 +76,7 @@ set(package_merge_version   0)
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
     PRIVATE Logger_Lib
+    PRIVATE Generated_Parser_0_2_0
     PRIVATE BOOST_FILESYSTEM_LIB
     PUBLIC Evolvix_IntRep_0_2_0
 )
@@ -185,14 +186,6 @@ target_include_directories(${target_name} PUBLIC
     "$<INSTALL_INTERFACE:${package_include_path}>"
 )
 
-########
-# Add the ANTLR target so it's available for this parser to use
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${generated_dir}")
-
-# And add the target to the link list
-list(APPEND package_link_libraries PRIVATE ${generated_target})
-########
-
 # Tell CMake to link the necessary libraries to the current target
 target_link_libraries(${target_name}
     ${package_link_libraries}
@@ -208,7 +201,11 @@ if(target_current AND EPM_SUPPORT_MULTIPLE_VERSIONS)
 endif()
 
 # Add the tests for this target
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+else()
+    message(WARNING "${target_name} should have some tests associated with it, but it doesn't...")
+endif()
 
 
 

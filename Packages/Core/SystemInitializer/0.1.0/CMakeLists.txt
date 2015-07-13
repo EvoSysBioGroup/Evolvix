@@ -197,8 +197,11 @@ if(target_current AND EPM_SUPPORT_MULTIPLE_VERSIONS)
 endif()
 
 # Add the tests for this target
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
-
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
+else()
+    message(WARNING "${target_name} should have some tests associated with it, but it doesn't...")
+endif()
 
 
 
