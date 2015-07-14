@@ -77,7 +77,7 @@ set(package_merge_version   0)
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
     PRIVATE Logger_Lib
-    PUBLIC QuestProto_0_1_0
+    PUBLIC  QuestProto_0_1_0
 )
 
 ###############################################################################
@@ -87,12 +87,12 @@ set(package_link_libraries
 ###############################################################################
 
 # Build the version vars for later use
-set(package_version_under   ${package_major_version}_${package_minor_version}_${package_patch_version})
-set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
+set(package_version_underscore  ${package_major_version}_${package_minor_version}_${package_patch_version})
+set(package_version_point       ${package_major_version}.${package_minor_version}.${package_patch_version})
 
 if(EPM_SUPPORT_MULTIPLE_VERSIONS)
     # Generate the target name based on the package name and version if specified
-    set(target_name ${package_name}_${package_version_under})
+    set(target_name ${package_name}_${package_version_underscore})
     # Set up the public include path for the project
     set(package_include_path ${EVOLVIX_INCLUDE_ROOT}/${package_header_rel_path}/${package_version_point})
 else()
@@ -102,7 +102,7 @@ endif()
 set(package_header_path  ${package_include_path}/${package_header_rel_path})
 
 # Test if this is the default target version and set flag for later use
-if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
+if(NOT package_default_version OR ("${package_default_version}" STREQUAL "${package_version_point}"))
     set(target_current ON)
 else()
     set(target_current OFF)

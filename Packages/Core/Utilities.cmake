@@ -33,19 +33,32 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+####################
+# This macro will look in a given root directory for sub-folders with CMakeLists files
+# It then passes the list on to the calling code in the variable named in Detected_Dirs_Var
+####################
+
 macro(Detect_CMake_Subdirs Root_Dir Detected_Dirs_Var)
+
+    # Clear the incoming variable
+    # For example, this becomes 'set(Detected_Versions)' if Detected_Versions is the
+    # variable name that is being passed in to the macro
     set(${Detected_Dirs_Var})
 
-    # Get all the directories in packages
-    file(GLOB dir_content "${Root_Dir}/*")
-    foreach(item ${dir_content})
-        if(IS_DIRECTORY "${item}")
-            if(EXISTS "${item}/CMakeLists.txt")
-                list(APPEND ${Detected_Dirs_Var} "${item}")
+    file(GLOB dir_content "${Root_Dir}/*")      # Get all the content in the Root_Dir
+    foreach(item ${dir_content})                # Loop through the content one item at a time
+        if(IS_DIRECTORY "${item}")              # Filter for only directories
+            if(EXISTS "${item}/CMakeLists.txt") # Filter for dirs with CMakeLists files only
+                list(APPEND ${Detected_Dirs_Var} "${item}") # Add those dirs to the list
             endif()
         endif()
     endforeach()
 endmacro()
+
+
+####################
+# Take a variable with directories to add, loop over them, and add them
+####################
 
 macro(Add_CMake_Subdirs Detected_Dirs_Var)
     foreach(subdir ${${Detected_Dirs_Var}})
@@ -53,7 +66,14 @@ macro(Add_CMake_Subdirs Detected_Dirs_Var)
     endforeach()
 endmacro()
 
-# Just some alias hacks to make calls easier to understand in the context
+
+
+####################
+# Some alias hacks to make calls easier to understand in the calling context
+# These just rename the above macros to be context specific
+####################
+
+# Package context
 macro(Detect_Packages Source_Dir Detected_Packages_Var)
     Detect_CMake_Subdirs("${Source_Dir}" ${Detected_Packages_Var})
 endmacro()
@@ -61,6 +81,7 @@ macro(Add_Packages Detected_Packages_Var)
     Add_CMake_Subdirs(${Detected_Packages_Var})
 endmacro()
 
+# Version context
 macro(Detect_Versions Source_Dir Detected_Versions_Var)
     Detect_CMake_Subdirs("${Source_Dir}" ${Detected_Versions_Var})
 endmacro()

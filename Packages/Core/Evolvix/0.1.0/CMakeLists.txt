@@ -89,18 +89,18 @@ set(compatible_version_var package_version_point)
 ###############################################################################
 
 # Build the version vars for later use
-set(package_version_under   ${package_major_version}_${package_minor_version}_${package_patch_version})
+set(package_version_underscore   ${package_major_version}_${package_minor_version}_${package_patch_version})
 set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
 
 if(EPM_SUPPORT_MULTIPLE_VERSIONS)
     # Generate the target name based on the package name and version if specified
-    set(target_name ${package_name}_${package_version_under})
+    set(target_name ${package_name}_${package_version_underscore})
 else()
     set(target_name ${package_name})
 endif()
 
 # Test if this is the default target version and set flag for later use
-if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
+if(NOT package_default_version OR ("${package_default_version}" STREQUAL "${package_version_point}"))
     set(target_current ON)
 else()
     set(target_current OFF)
