@@ -61,8 +61,13 @@ macro(epm_target_prep)
     )
 
     # Grab all the source files, both cpp and hpp files to add for IDE's like Xcode and MSVC
-    file(GLOB_RECURSE   source_files    "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/*.cpp")
-    file(GLOB_RECURSE   header_files    "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}/*.hpp")
+    if(source_dir AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}")
+        file(GLOB_RECURSE   source_files    "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/*.cpp")
+    endif()
+    
+    if(include_dir AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}")
+        file(GLOB_RECURSE   header_files    "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}/*.hpp")
+    endif()
 
     # If this is the current version, make sure we include it in ALL, otherwise, use the global setting
     if(target_current)
@@ -71,6 +76,10 @@ macro(epm_target_prep)
         set(target_exclude_from_all ${DEFAULT_EXCLUDE_FROM_ALL})
     endif()
 
+endmacro()
+
+macro(epm_target_add)
+    
     # Build the target
     set(target_add_parameters
         ${target_name}
@@ -78,9 +87,7 @@ macro(epm_target_prep)
         ${source_files}
         ${header_files}
     )
-endmacro()
-
-macro(epm_target_add)
+    
     if("${package_type}" STREQUAL "library")
         add_library(${target_add_parameters})
     

@@ -86,6 +86,9 @@ set(compatible_version_var package_version_point)
 #   End Package customization area
 ###
 ###############################################################################
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${EPM_PACKAGE_SPECIFIC_MACROS_FILE_NAME}")
+    include("${CMAKE_CURRENT_SOURCE_DIR}/${EPM_PACKAGE_SPECIFIC_MACROS_FILE_NAME}")
+endif()
 
 epm_target_prep()
 

@@ -76,6 +76,8 @@ set(EPM_RUN_FOLDER  CACHE STRING "The path relative to <prefix> where components
 ##  Package Options
 ##########################
 option(EPM_BUILD_ALL  "Build all the packages and their versions? This could take a while." OFF)
+set(EPM_PACKAGE_SPECIFIC_MACROS_FILE_NAME Package_Specific_Macros.cmake CACHE STRING "The name of the file containing supporting macro code.")
+mark_as_advanced(EPM_PACKAGE_SPECIFIC_MACROS_FILE_NAME)
 
 ##########################
 ## Install options
@@ -129,6 +131,9 @@ set(EVOLVIX_HEADER_DIR_NAME  Evolvix)
 
 set(EVOLVIX_LIB_PREFIX e CACHE STRING "What to prefix on Evolvix lib files to avoid collisions with other projects in common lib folders.")
 
+set(EVOLVIX_TARGET_STANDARD_LINK_LIBS
+    PRIVATE Logger_Lib
+)
 set(EVOLVIX_TEST_STANDARD_LINK_LIBS
     PRIVATE Logger_Lib
     PRIVATE gtest
