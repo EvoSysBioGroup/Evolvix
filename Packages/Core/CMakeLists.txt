@@ -83,10 +83,10 @@ option(EPM_BUILD_ALL  "Build all the packages and their versions? This could tak
 # This all probably seems convoluted, and it is. But we need each of these broken down like this for the packages.
 # At least the way I'm doing this we do. There may be a more elegant way to decide where to install super build
 # package files vs external dependencies, but that's for another version.
-set(EPM_INSTALL_BIN_ROOT "${EPM_DEV_FOLDER}/bin" CACHE STRING "The root location to install binaries into for all projects.")
-set(EPM_INSTALL_LIB_ROOT "${EPM_DEV_FOLDER}/lib" CACHE STRING "The root location to install shared libraries into for all projects.")
-set(EPM_INSTALL_ARCHIVE_ROOT "${EPM_DEV_FOLDER}/lib" CACHE STRING "The root location to install static libraries into for all projects.")
-set(EPM_INSTALL_INCLUDE_ROOT "${EPM_DEV_FOLDER}/include" CACHE STRING "The root location to install headers into for all projects.")
+set(EPM_INSTALL_BIN_ROOT "bin" CACHE STRING "The root location to install binaries into for all projects.")
+set(EPM_INSTALL_LIB_ROOT "lib" CACHE STRING "The root location to install shared libraries into for all projects.")
+set(EPM_INSTALL_ARCHIVE_ROOT "lib" CACHE STRING "The root location to install static libraries into for all projects.")
+set(EPM_INSTALL_INCLUDE_ROOT "include" CACHE STRING "The root location to install headers into for all projects.")
 
 ##########################
 ## EPM Packaging options
