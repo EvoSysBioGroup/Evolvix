@@ -80,7 +80,7 @@ macro(epm_target_prep)
     )
 endmacro()
 
-macro(epm_add_target)
+macro(epm_target_add)
     if("${package_type}" STREQUAL "library")
         add_library(${target_add_parameters})
     
@@ -160,6 +160,98 @@ endmacro()
 
 
 
+
+
+
+
+macro(epm_target_install_prep)
+    # Set the path for the CMake config files. The root current bin dir should be fine.
+    set(target_cmake_config_output_path ${CMAKE_CURRENT_BINARY_DIR})
+endmacro()
+
+macro(epm_target_install)
+    if("${package_type}" STREQUAL "library")
+        # if this is a library, we need to export lib settings and install the header files
+    	include(GenerateExportHeader)
+
+       set(package_export_header "${CMAKE_CURRENT_BINARY_DIR}/include/${package_header_rel_path}/${package_name}_export.h")
+    	generate_export_header(${target_name}
+    	    BASE_NAME ${package_name}
+            EXPORT_FILE_NAME "${package_export_header}"
+    	)
+
+    	install(
+    	    FILES
+    	        "${package_export_header}"
+    	    DESTINATION
+    	        "${package_header_path}"
+    	)
+	
+    	foreach(header_file ${header_files})
+    	    file(RELATIVE_PATH relative_header_path "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}" "${header_file}")
+    	    get_filename_component(relative_header_install_dir "${relative_header_path}" DIRECTORY)
+    	    file(TO_CMAKE_PATH "${package_include_path}/${relative_header_install_dir}" relative_header_install_dir)
+    	    install(
+    	      FILES
+    	        "${header_file}"
+    	      DESTINATION
+    	        "${relative_header_install_dir}"
+    	    )
+    	endforeach()
+
+    endif()
+
+    # Tell CMake what to use as root dirs for each artifact type
+    install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
+        LIBRARY DESTINATION   "${package_lib_path}"
+        ARCHIVE DESTINATION   "${package_archive_path}"
+        RUNTIME DESTINATION   "${package_bin_path}"
+        INCLUDES DESTINATION  "${package_header_path}"
+        OPTIONAL
+    )
+endmacro()
+
+macro(epm_target_install_cmake_configure)
+    # Publish some version info so consumers know what version this is
+    include(CMakePackageConfigHelpers)
+    write_basic_package_version_file(
+        "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
+        VERSION ${package_version_point}
+        COMPATIBILITY ExactVersion
+    )
+
+    export(EXPORT ${EXPORT_NAME}
+        FILE "${target_cmake_config_output_path}/${target_name}Targets.cmake"
+        NAMESPACE Evolvix::
+    )
+
+    # For both libs and bins, publish some configuration info that is useful when consuming this target
+    # This is target specific and the .in file needs to be tailored to the target. Some won't need this.
+    configure_package_config_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/${package_name}Config.cmake.in"
+        "${target_cmake_config_output_path}/${target_name}Config.cmake"
+        INSTALL_DESTINATION cmake
+        NO_CHECK_REQUIRED_COMPONENTS_MACRO
+    )
+
+    # Now tell CMake to install the CMake config files along with the target
+    set(ConfigPackageLocation cmake)
+    install(EXPORT ${EXPORT_NAME}
+        FILE
+            ${target_name}Targets.cmake
+        NAMESPACE
+            Evolvix::
+        DESTINATION
+            "${ConfigPackageLocation}"
+    )
+    install(
+        FILES
+            "${target_cmake_config_output_path}/${target_name}Config.cmake"
+            "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
+        DESTINATION
+            "${ConfigPackageLocation}"
+    )
+endmacro()
 
 
 
