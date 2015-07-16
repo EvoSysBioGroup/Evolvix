@@ -87,122 +87,13 @@ set(compatible_version_var package_version_point)
 ###
 ###############################################################################
 
-# Build the version vars for later use
-set(package_version_underscore   ${package_major_version}_${package_minor_version}_${package_patch_version})
-set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
+epm_target_prep()
 
-if(EPM_SUPPORT_MULTIPLE_VERSIONS)
-    # Generate the target name based on the package name and version if specified
-    set(target_name ${package_name}_${package_version_underscore})
-    # Set up the public include path for the project
-    set(package_include_path ${EVOLVIX_INCLUDE_ROOT}/${package_header_rel_path}/${package_version_point})
-else()
-    set(target_name ${package_name})
-    set(package_include_path ${EVOLVIX_INCLUDE_ROOT})
-endif()
-set(package_header_path  ${package_include_path}/${package_header_rel_path})
+epm_target_add()
 
-# Test if this is the default target version and set flag for later use
-if(NOT package_default_version OR ("${package_default_version}" STREQUAL "${package_version_point}"))
-    set(target_current ON)
-else()
-    set(target_current OFF)
-endif()
+epm_target_configure()
 
-project(${target_name}
-    VERSION ${package_version_point}
-)
-
-# Grab all the source files, both cpp and hpp files to add for IDE's like Xcode and MSVC
-file(GLOB_RECURSE   source_files    "${CMAKE_CURRENT_SOURCE_DIR}/${source_dir}/*.cpp")
-file(GLOB_RECURSE   header_files    "${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}/*.hpp")
-
-# If this is the current version, make sure we include it in ALL, otherwise, use the global setting
-if(target_current)
-    set(target_exclude_from_all)
-else()
-    set(target_exclude_from_all ${DEFAULT_EXCLUDE_FROM_ALL})
-endif()
-
-# Build the target
-set(target_add_parameters
-    ${target_name}
-    ${target_exclude_from_all}
-    ${source_files}
-    ${header_files}
-)
-if("${package_type}" STREQUAL "library")
-    add_library(${target_add_parameters})
-    
-    set_target_properties(${target_name} PROPERTIES
-    	# Set the public version string
-    	VERSION ${package_version_point}
-    )
-    
-    if(NOT BUILD_SHARED_LIBRARIES)
-        # Set the compiler definitions for consumers of the static target
-        target_compile_definitions(${target_name}
-            PUBLIC ${package_name}_STATIC_DEFINE
-        )
-    else()
-        set_target_properties(${target_name} PROPERTIES
-            # Set the shared library soversion for compatability
-            SOVERSION ${package_major_version}
-        )
-    endif()
-
-elseif("${package_type}" STREQUAL "executable")
-    add_executable(${target_add_parameters})
-    set_target_properties(${target_name} PROPERTIES
-        # Make sure the name of the binary does not have the version in it even if the target does
-        OUTPUT_NAME ${package_name}
-    )
-    if(EPM_SUPPORT_MULTIPLE_VERSIONS)
-        set_target_properties(${target_name} PROPERTIES
-            # Set the public version string
-            # This will name the binary as ${package_name}-${package_version_point} and make a ${package_name} symlink
-            VERSION ${package_version_point}
-        )
-    endif()
-endif()
-
-set_target_properties(${target_name} PROPERTIES
-	# Publish the version details for consumers
-	INTERFACE_${target_name}_MAJOR_VERSION 		${package_major_version}
-	INTERFACE_${target_name}_MINOR_VERSION 		${package_minor_version}
-	INTERFACE_${target_name}_PATCH_VERSION 		${package_patch_version}
-	INTERFACE_${target_name}_RELEASE_VERSION	${package_release_version}
-	INTERFACE_${target_name}_MERGE_VERSION 		${package_merge_version}
-)
-
-# Include the libraries header files for building and for consuming packages
-target_include_directories(${target_name} PUBLIC
-    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>"
-    "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
-    "$<INSTALL_INTERFACE:${package_include_path}>"
-)
-
-# Tell CMake to link the necessary libraries to the current target
-target_link_libraries(${target_name}
-    ${package_link_libraries}
-)
-
-# Test if this is the default target version, in which case, make an alias for consumers to use
-if(target_current AND EPM_SUPPORT_MULTIPLE_VERSIONS)
-    if("${package_type}" STREQUAL "library")
-        add_library(${package_name} ALIAS ${target_name})
-    else()
-        add_executable(${package_name} ALIAS ${target_name})
-    endif()
-endif()
-
-# Add the tests for this target
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
-    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/${test_dir}")
-else()
-    message(WARNING "${target_name} should have some tests associated with it, but it doesn't...")
-endif()
-
+epm_target_add_tests()
 
 #################################
 ##
