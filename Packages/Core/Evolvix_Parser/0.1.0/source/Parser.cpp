@@ -42,8 +42,8 @@
 #include "Evolvix/Parser.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
-#include "Evolvix/Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
-#include "Evolvix/Parser/Evolvix_Language_Definition_ANTLRParser.hpp"
+#include "Evolvix/Generated_Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
+#include "Evolvix/Generated_Parser/Evolvix_Language_Definition_ANTLRParser.hpp"
 
 #include <iostream>
 

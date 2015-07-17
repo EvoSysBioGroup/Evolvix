@@ -60,7 +60,7 @@ if(${EVOLVIX_COMPILER} STREQUAL msvc)
 
 else()
     # Set warnings high so we tend towards better coding practices
-    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -O0 -Wall -pedantic" CACHE INTERNAL "")
+    set(EVOLVIX_CMAKE_CXX_FLAGS      "${CMAKE_CXX_FLAGS} -Wall -pedantic" CACHE INTERNAL "")
     set(EVOLVIX_CMAKE_CXX_FLAGS_DEPS  ${CMAKE_CXX_FLAGS}                  CACHE INTERNAL "")
 endif()
 

@@ -53,115 +53,64 @@ endif()
 # Set the package type. Must be either 'library' or 'executable'
 set(package_type executable)
 
-# Set the locations of the source files
-set(source_dir  ${CMAKE_CURRENT_SOURCE_DIR}/source)
-set(test_dir    ${CMAKE_CURRENT_SOURCE_DIR}/test)
+# Set the locations of the source files relative to this CMakeLists.txt file
+set(source_dir  source)
+set(test_dir    test)
+set(include_dir)
+
+# Set the install locations
+set(package_bin_path ${EVOLVIX_BIN_ROOT})
+set(package_lib_path  ${EVOLVIX_LIB_ROOT})
+set(package_archive_path  ${EVOLVIX_LIB_ROOT})
+set(package_header_rel_path  ${EVOLVIX_HEADER_DIR_NAME}/${package_name})
 
 # Use these to set the version. The package command will set the CMake version vars
 set(package_major_version 0)
 set(package_minor_version 1)
 set(package_patch_version 0)
+set(package_release_version 0)
+set(package_merge_version 0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
-    Evolvix_SystemInitializer_0_1_0
-    Logger_Lib
-    BOOST_FILESYSTEM_LIB
-    BOOST_PROGRAM_OPTIONS_LIB
+    PRIVATE SystemInitializer_0_1_0
+    PRIVATE Logger_Lib
+    PRIVATE BOOST_FILESYSTEM_LIB
+    PRIVATE BOOST_PROGRAM_OPTIONS_LIB
 )
+
+# Set the compatability string. This can be anything, but the full package version makes accidentally linking disimilar version impossible
+# **note that this is the variable name to evaluate later, not the string itself 
+set(compatible_version_var package_version_point)
 
 ###############################################################################
 ###
 #   End Package customization area
 ###
 ###############################################################################
-
-
-# Allow parent packages to specify prefixes and postfixes for compatibility reasons
-set(package_name ${PACKAGE_PREFIX}${package_name}${PACKAGE_POSTFIX})
-
-# Build the version vars for later use
-set(package_version_under   ${package_major_version}_${package_minor_version}_${package_patch_version})
-set(package_version_point   ${package_major_version}.${package_minor_version}.${package_patch_version})
-
-# Generate the target name based on the package name and version if specified
-if(TARGET_APPEND_VERSION)
-    set(target_name ${package_name}_${package_version_under})
-else()
-    set(target_name ${package_name})
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${EPM_PACKAGE_SPECIFIC_MACROS_FILE_NAME}")
+    include("${CMAKE_CURRENT_SOURCE_DIR}/${EPM_PACKAGE_SPECIFIC_MACROS_FILE_NAME}")
 endif()
 
-project(${target_name}
-    VERSION ${package_version_point}
-)
+epm_target_prep()
 
-# Grab all the source files, both cpp and hpp files to add for IDE's like Xcode and MSVC
-file(GLOB_RECURSE   source_files    "${source_dir}/*.cpp")
+epm_target_add()
 
-# Build the target
-set(target_add_parameters
-    ${target_name} 
-    ${source_files}
-)
-if("${package_type}" STREQUAL "library")
-    add_library(${target_add_parameters})
-elseif("${package_type}" STREQUAL "executable")
-    add_executable(${target_add_parameters})
-endif()
+epm_target_configure()
 
-# Make sure the name of the binary does not have the version in it
-set_target_properties(${target_name} PROPERTIES OUTPUT_NAME ${package_name})
+Import_Supporting_Files()
 
-# Tell CMake to link the necessary libraries to the current target
-target_link_libraries(${target_name}
-    ${package_link_libraries}
-)
+epm_target_add_tests()
 
-# Test if this is the default target version, in which case, make an alias for consumers to use
-if(NOT package_current OR ("${package_current}" STREQUAL "${package_version_point}"))
-    if("${package_type}" STREQUAL "library")
-        add_library(${package_name} ALIAS ${target_name})
-    else()
-        add_executable(${package_name} ALIAS ${target_name})
-    endif()
-endif()
+#################################
+##
+#  Handle the packaging and installation configuration
+##
 
-# Add the tests for this target
-add_subdirectory("${test_dir}")
+epm_target_install_prep()
 
-# Copy over the files from the coordinator
-add_custom_command(
-    TARGET ${target_name}
-    DEPENDS Coordinator
+epm_target_install()
 
-    # Copy the support files from the coordinator
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "$<TARGET_FILE_DIR:Coordinator>/Scripts"
-        "$<TARGET_FILE_DIR:${target_name}>/Scripts"
-    COMMAND ${CMAKE_COMMAND} -E rename
-        "$<TARGET_FILE_DIR:${target_name}>/Scripts/Quest.Plot.Configuration.R"
-        "$<TARGET_FILE_DIR:${target_name}>/Quest.Plot.Configuration.R"        
-)
+Install_Supporting_Files()
 
-# Copy over the files from the coordinator
-add_custom_command(
-    TARGET ${target_name}
-    DEPENDS Worker_MultiWorker
-
-    # Copy the support files from the coordinator
-    COMMAND ${CMAKE_COMMAND} -E make_directory
-        "$<TARGET_FILE_DIR:${target_name}>/Workers"
-    COMMAND ${CMAKE_COMMAND} -E copy
-        "$<TARGET_FILE:Worker_MultiWorker>"
-        "$<TARGET_FILE_DIR:${target_name}>/Workers"
-)
-
-# Grab a default quest file
-# This should be parser specific, but this works for now.... sort of
-add_custom_command(
-    TARGET ${target_name}
-    
-    COMMAND ${CMAKE_COMMAND} -E copy
-        "${CMAKE_SOURCE_DIR}/../Examples/Models/Demo/Default_Quest.Evolvix.txt"
-        "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
-)
+epm_target_install_cmake_configure()

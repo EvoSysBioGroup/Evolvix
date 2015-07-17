@@ -43,11 +43,9 @@ add_executable(${test_target_name}
 )
 
 target_link_libraries(${test_target_name}
-    Logger_Lib
-    BOOST_FILESYSTEM_LIB
-    BOOST_REGEX_LIB
-    gtest
-    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
+    ${EVOLVIX_TEST_STANDARD_LINK_LIBS}
+    PRIVATE BOOST_FILESYSTEM_LIB
+    PRIVATE BOOST_REGEX_LIB
 )
 
 add_test(${test_target_name}
