@@ -33,6 +33,10 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+
+# This is all a bit fragile, what with the hardcoded names and all. This should
+# be done properly through the interface, but that's for another day.
+
 macro(Import_Supporting_Files)
     # Copy over the files from the coordinator
     add_custom_command(
@@ -47,7 +51,7 @@ macro(Import_Supporting_Files)
             "$<TARGET_FILE_DIR:${target_name}>/Scripts/Quest.Plot.Configuration.R"
             "$<TARGET_FILE_DIR:${target_name}>/Quest.Plot.Configuration.R"        
     )
-
+    
     # Copy over the files from the coordinator
     add_custom_command(
         TARGET ${target_name}
@@ -70,4 +74,33 @@ macro(Import_Supporting_Files)
             "${CMAKE_SOURCE_DIR}/../Examples/Models/Demo/Default_Quest.Evolvix.txt"
             "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
     )
+endmacro()
+
+
+macro(Install_Supporting_Files)    
+    # At the time of writing this, CMake does not support generator expressions
+    # in install(DIRECTORY) commands, or regex in install(FILES | PROGRAMS) so
+    # each file needs to be specified explicitly. This is pretty fragile and
+    # definitely kludgy.
+    
+    install(
+        FILES
+            "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
+            "$<TARGET_FILE_DIR:${target_name}>/Quest.Plot.Configuration.R"
+        DESTINATION
+            "${package_bin_path}"
+        COMPONENT ${COMPONENT_NAME}
+    )
+    
+    install(
+        PROGRAMS
+        "$<TARGET_FILE_DIR:${target_name}>/Scripts/Run_and_Plot.sh"
+        "$<TARGET_FILE_DIR:${target_name}>/Scripts/Run_and_Plot.bat"
+        "$<TARGET_FILE_DIR:${target_name}>/Scripts/Plot_Time_Series_Data.R"
+        DESTINATION
+            "${package_bin_path}/Scripts"
+        COMPONENT ${COMPONENT_NAME}
+    )
+    
+    
 endmacro()

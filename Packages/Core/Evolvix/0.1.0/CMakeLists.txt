@@ -111,4 +111,6 @@ epm_target_install_prep()
 
 epm_target_install()
 
+Install_Supporting_Files()
+
 epm_target_install_cmake_configure()

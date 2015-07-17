@@ -115,11 +115,11 @@ macro(epm_target_add)
             OUTPUT_NAME ${package_name}
         )
         if(EPM_SUPPORT_MULTIPLE_VERSIONS)
-            set_target_properties(${target_name} PROPERTIES
+#            set_target_properties(${target_name} PROPERTIES
                 # Set the public version string
                 # This will name the binary as ${package_name}-${package_version_point} and make a ${package_name} symlink
-                VERSION ${package_version_point}
-            )
+#                VERSION ${package_version_point}
+#            )
         endif()
     endif()
 endmacro()
@@ -192,6 +192,8 @@ macro(epm_target_install)
     	        "${package_export_header}"
     	    DESTINATION
     	        "${package_header_path}"
+            COMPONENT ${COMPONENT_NAME}
+            
     	)
 	
     	foreach(header_file ${header_files})
@@ -209,7 +211,9 @@ macro(epm_target_install)
     endif()
 
     # Tell CMake what to use as root dirs for each artifact type
-    install(TARGETS ${target_name} EXPORT ${EXPORT_NAME}
+    install(TARGETS ${target_name}
+        EXPORT ${EXPORT_NAME}
+        COMPONENT ${COMPONENT_NAME}
         LIBRARY DESTINATION   "${package_lib_path}"
         ARCHIVE DESTINATION   "${package_archive_path}"
         RUNTIME DESTINATION   "${package_bin_path}"
@@ -250,6 +254,7 @@ macro(epm_target_install_cmake_configure)
             Evolvix::
         DESTINATION
             "${ConfigPackageLocation}"
+        COMPONENT ${COMPONENT_NAME}
     )
     install(
         FILES
@@ -257,6 +262,7 @@ macro(epm_target_install_cmake_configure)
             "${target_cmake_config_output_path}/${target_name}ConfigVersion.cmake"
         DESTINATION
             "${ConfigPackageLocation}"
+        COMPONENT ${COMPONENT_NAME}
     )
 endmacro()
 

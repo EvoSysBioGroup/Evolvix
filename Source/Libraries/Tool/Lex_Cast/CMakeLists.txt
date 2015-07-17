@@ -53,7 +53,7 @@ add_library(Lex_Cast_Lib STATIC
 
 add_dependencies(Lex_Cast_Lib boost)
 
-install(TARGETS Lex_Cast_Lib EXPORT ${EXPORT_NAME}
+install(TARGETS Lex_Cast_Lib EXPORT Evolvix
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"
   ARCHIVE DESTINATION "${PACKAGE_LIB_DIR}"
   RUNTIME DESTINATION "${PACKAGE_BIN_DIR}"
