@@ -72,6 +72,7 @@ set(APPLICATION_NAME ${PROJECT_NAME})
 
 include("${CMAKE_MODULE_PATH}/Evolvix_Global_Config_Post_Cmake_Init.cmake")
 
+include("${EVOLVIX_CMAKE_UTILITY_PATH}/CompilerChecks.cmake")
 include("${EVOLVIX_CMAKE_UTILITY_PATH}/Configure_Version_Header.cmake")
 
 include(CTest)
