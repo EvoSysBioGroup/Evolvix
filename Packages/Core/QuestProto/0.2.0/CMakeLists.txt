@@ -106,6 +106,14 @@ target_include_directories(${target_name} PUBLIC
     "$<INSTALL_INTERFACE:${Quest_dir}>"
 )
 
+if (HAS_NO_SHORTEN_64_TO_32)
+    set_target_properties(${target_name} PROPERTIES COMPILE_FLAGS "-Wno-shorten-64-to-32")
+endif()
+
+if(MSVC)
+    set_target_properties(${target_name} PROPERTIES COMPILE_FLAGS "/w")
+endif()
+
 epm_target_add_tests()
 
 #################################
