@@ -129,8 +129,6 @@ set(EVOLVIX_ARCHIVE_ROOT  ${EPM_INSTALL_ARCHIVE_ROOT})
 set(EVOLVIX_INCLUDE_ROOT  ${EPM_INSTALL_INCLUDE_ROOT})
 set(EVOLVIX_HEADER_DIR_NAME  Evolvix)
 
-set(EXPORT_NAME Evolvix)
-set(COMPONENT_NAME Evolvix)
 
 set(EVOLVIX_LIB_PREFIX e CACHE STRING "What to prefix on Evolvix lib files to avoid collisions with other projects in common lib folders.")
 

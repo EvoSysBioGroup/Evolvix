@@ -200,6 +200,7 @@ set(EVOLVIX_EXAMPLE_QUEST_FILES
 set(CMAKE_INSTALL_PREFIX        ${CMAKE_BINARY_DIR}/Install CACHE INTERNAL "")
 
 set(EXPORT_NAME                 EvolvixTargets  CACHE INTERNAL "")
+set(COMPONENT_NAME              EvolvixTargets  CACHE INTERNAL "")
 
 set(PACKAGE_BIN_DIR             bin     CACHE INTERNAL "")
 set(PACKAGE_INCLUDE_DIR         include CACHE INTERNAL "")
