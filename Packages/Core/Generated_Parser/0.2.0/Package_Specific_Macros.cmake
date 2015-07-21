@@ -85,6 +85,10 @@ macro(Generate_Parser_Source)
 
     endforeach()
 
+    foreach(file ${source_files})
+        set_source_files_properties(${file} PROPERTIES COMPILE_FLAGS "-w")
+    endforeach()
+
     source_group(Grammar_Files FILES
         ${grammar_files}
     )

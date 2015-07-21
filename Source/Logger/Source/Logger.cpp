@@ -116,7 +116,7 @@ void E::Logger::Initialize_stdout_Sink() {
     boost::shared_ptr<std::ostream> ostream_ptr
     (
      &std::clog,
-     Logging::empty_deleter()
+     boost::null_deleter()
     );
 
     Backend_ptr->add_stream(ostream_ptr);

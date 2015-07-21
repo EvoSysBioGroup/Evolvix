@@ -88,7 +88,7 @@ void EIR::Interface_Transformer::Construct_muParser_Expressions_DAE() {
             std::stringstream Rate;
             
             Rate << Internal_Rep_ptr->
-            action(Actions[(int)i]).
+            action((int)Actions[(int)i]).
             specific().
             does().
             parttransformation_exponentialwaitingtime_forward().
@@ -241,32 +241,32 @@ void EIR::Interface_Transformer::Construct_TimeSeries(){
         
         for( size_t Current_TS = 0; Current_TS < Interface_Out.Get_EIR__TimeSeriesAmountsManager__ID_Maximal(); Current_TS++){
             if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Start(Current_TS) == -1){
-                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                Internal_Rep_ptr->mutable_timeseries((int)Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->
                 set_starttime(Interface_Out.Get_EIR__Time__Simulation_Start());
             }
             
             if(Interface_Out.Get_EIR__TimeSeriesAmountsManager__Time_Stop(Current_TS) == -1){
-                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                Internal_Rep_ptr->mutable_timeseries((int)Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->
                 set_stoptime(Interface_Out.Get_EIR__Time__Simulation_Stop());
             }
      
             if (Interface_Out.Get_EIR__TimeSeriesAmountsManager__Flux(Current_TS) && Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TS) == -1){
                 
-                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                Internal_Rep_ptr->mutable_timeseries((int)Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->set_accuracymethod(4);
                 
-                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                Internal_Rep_ptr->mutable_timeseries((int)Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->set_accuracy(Interface_Out.Get_EIR__Time__Simulation_Stop()/2000);
             }
             
             if (Interface_Out.Get_EIR__TimeSeriesAmountsManager__PhaseDiagram(Current_TS) && Interface_Out.Get_EIR__TimeSeriesAmountsManager__AcurracyTolerance(Current_TS) == -1){
                 
-                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                Internal_Rep_ptr->mutable_timeseries((int)Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->set_accuracymethod(4);
                 
-                Internal_Rep_ptr->mutable_timeseries(Current_TS)->
+                Internal_Rep_ptr->mutable_timeseries((int)Current_TS)->
                 mutable_specific()->mutable_does()->mutable_amount_details()->set_accuracy(Interface_Out.Get_EIR__Time__Simulation_Stop()/3000);
             }
             
