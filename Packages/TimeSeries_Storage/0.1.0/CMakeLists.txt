@@ -35,6 +35,12 @@
 
 cmake_minimum_required(VERSION 3.0)
 
+if(WIN32 AND NOT UNIX)
+    message(WARNING "Using time_series_storage on Windows with redis will probably cause you much grief. Good luck.")
+    message(WARNING "I would recommend replacing redis with something else.")
+    return()
+endif()
+    
 file(GLOB header_files "${CMAKE_CURRENT_SOURCE_DIR}/include/time_series_storage/*.hpp")
 file(GLOB source_files "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 file(GLOB test_files "${CMAKE_CURRENT_SOURCE_DIR}/src/tests/*.cpp")
@@ -56,12 +62,16 @@ target_link_libraries(time_series_storage_lib
     BOOST_THREAD_LIB #need to go after BOOST_LOG_LIB
     BOOST_DATE_TIME_LIB
     BOOST_LOG_SETUP_LIB)   
-add_dependencies(time_series_storage_lib boost)
     
 add_executable(time_series_storage_tests EXCLUDE_FROM_ALL
     ${test_files}
 )
-target_link_libraries(time_series_storage_tests time_series_storage_lib gmock gmock_main gtest)
+target_link_libraries(time_series_storage_tests
+    PRIVATE time_series_storage_lib
+    PRIVATE gmock_main
+    PRIVATE gmock
+    PRIVATE gtest
+)
 
-# This will need to be added back in when needed.
-# add_test(NAME time_series_storage_tests COMMAND time_series_storage_tests $<TARGET_FILE:redis_server>)
+# If you want to use this package, you should re-enable this. Use at your own risk.
+#add_test(NAME time_series_storage_tests COMMAND time_series_storage_tests $<TARGET_FILE:redis_server>)
