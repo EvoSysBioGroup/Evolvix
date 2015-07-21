@@ -26,23 +26,23 @@ protected:
 
 //Add_Data tests
 
-TEST_F(RedisPlotsDatasetTests, AddDataForgotToCallNewTS) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_AddDataForgotToCallNewTS) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     EXPECT_THROW(Dataset_ptr->Add_Data(Quest_ID, "X", 0, 1), MLMCExcept);
 }
 
 //Get_Times tests
 
-TEST_F(RedisPlotsDatasetTests, GetTimesBeforeDataAdded) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetTimesBeforeDataAdded) {
     EXPECT_THROW(Dataset_ptr->Get_Times(Quest_ID, "X", 0), MLMCExcept);
 }
 
-TEST_F(RedisPlotsDatasetTests, GetTimesWhenTSIDTooLarge) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetTimesWhenTSIDTooLarge) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0);
     EXPECT_THROW(Dataset_ptr->Get_Times(Quest_ID, "X", 1), MLMCExcept);
 }
 
-TEST_F(RedisPlotsDatasetTests, GetTimesForMultipleTSIDs) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetTimesForMultipleTSIDs) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0);
     Dataset_ptr->Add_Data(Quest_ID, "X", 2, 1);
     
@@ -70,17 +70,17 @@ TEST_F(RedisPlotsDatasetTests, GetTimesForMultipleTSIDs) {
 
 //Get_Amounts tests
 
-TEST_F(RedisPlotsDatasetTests, GetAmountsBeforeDataAdded) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetAmountsBeforeDataAdded) {
     EXPECT_THROW(Dataset_ptr->Get_Amounts_For_TS(Quest_ID, "X", 0), MLMCExcept);
 }
 
-TEST_F(RedisPlotsDatasetTests, GetAmountsForWrongTSID) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetAmountsForWrongTSID) {
     //time = 1, amount=0
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0);
     EXPECT_THROW(Dataset_ptr->Get_Amounts_For_TS(Quest_ID, "X", 1), MLMCExcept);
 }
 
-TEST_F(RedisPlotsDatasetTests, GetAmounts) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetAmounts) {
     //time, amount
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 10);
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 11);
@@ -101,7 +101,7 @@ TEST_F(RedisPlotsDatasetTests, GetAmounts) {
 
 //Get_Part_Names tests
 
-TEST_F(RedisPlotsDatasetTests, GetPartNames) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetPartNames) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     Dataset_ptr->Add_Data(Quest_ID, "Y", 0, 0);
     Dataset_ptr->Add_Data(Quest_ID, "Z", 0, 0);
@@ -121,7 +121,7 @@ TEST_F(RedisPlotsDatasetTests, GetPartNames) {
 
 
 //Get TS_IDs
-TEST_F(RedisPlotsDatasetTests, GetTSIDs) {
+TEST_F(RedisPlotsDatasetTests, DISABLED_GetTSIDs) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     Dataset_ptr->New_TS();
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);

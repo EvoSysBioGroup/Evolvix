@@ -36,19 +36,11 @@
 cmake_minimum_required(VERSION 3.0)
 
 include("${EVOLVIX_CMAKE_UTILITY_PATH}/Packages.cmake")
+include(Utilities.cmake)
 
-set(Detected_Package_Directories)
+# Now find the packages
+Detect_Packages("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Packages)
 
-# Get all the directories in packages
-file(GLOB dir_content "*")
-foreach(item ${dir_content})
-    if(IS_DIRECTORY "${item}")
-        if(EXISTS "${item}/CMakeLists.txt")
-            list(APPEND Detected_Package_Directories ${item})
-        endif()
-    endif()
-endforeach()
+# And add them to the project
+Add_Packages(Detected_Packages)
 
-foreach(package_dir ${Detected_Package_Directories})
-        add_subdirectory("${package_dir}")
-endforeach()

@@ -130,7 +130,7 @@ public:
                 }
                 
                 //check that Offset+Index fits into a size_t
-                if(Offset > std::numeric_limits<size_t>::max() - Index) {
+                if(Offset > ((std::numeric_limits<size_t>::max)() - Index)) {
                     throw MLMCExcept("Out of bounds iterator.");
                 }
                 

@@ -35,24 +35,24 @@ TEST_F(RedisMeansDatasetTests, Speed) {
 
 //Add_Data tests
 
-TEST_F(RedisMeansDatasetTests, AddDataInvalidData) {
+TEST_F(RedisMeansDatasetTests, DISABLED_AddDataInvalidData) {
     EXPECT_THROW(Dataset_ptr->Add_Data(Quest_ID, "X", -1, 5), MLMCExcept);
     EXPECT_THROW(Dataset_ptr->Add_Data(Quest_ID, "", 10, 1), MLMCExcept);
     EXPECT_THROW(Dataset_ptr->Add_Data(Quest_ID, "X", 0, -1), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, AddDataInvalidTimeAfterNewTSCalled) {
+TEST_F(RedisMeansDatasetTests, DISABLED_AddDataInvalidTimeAfterNewTSCalled) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     Dataset_ptr->New_TS();
     EXPECT_THROW(Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, AddDataForgotToCallNewTS) {
+TEST_F(RedisMeansDatasetTests, DISABLED_AddDataForgotToCallNewTS) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     EXPECT_THROW(Dataset_ptr->Add_Data(Quest_ID, "X", 0, 1), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, AddDataTooFewTimes) {
+TEST_F(RedisMeansDatasetTests, DISABLED_AddDataTooFewTimes) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     Dataset_ptr->Add_Data(Quest_ID, "Y", 1, 0);
     
@@ -61,7 +61,7 @@ TEST_F(RedisMeansDatasetTests, AddDataTooFewTimes) {
     EXPECT_THROW(Dataset_ptr->New_TS(), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, AddDataRepeatedTimes) {
+TEST_F(RedisMeansDatasetTests, DISABLED_AddDataRepeatedTimes) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     EXPECT_THROW(Dataset_ptr->Add_Data(Quest_ID, "X", 0, 1), MLMCExcept);
 }
@@ -69,17 +69,17 @@ TEST_F(RedisMeansDatasetTests, AddDataRepeatedTimes) {
 
 //general Data_Proxy tests
 
-TEST_F(RedisMeansDatasetTests, DataProxyDefaultConstructor) {
+TEST_F(RedisMeansDatasetTests, DISABLED_DataProxyDefaultConstructor) {
     EXPECT_THROW(Redis_Data_Proxy<double> Proxy, MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, DataProxyNullReply) {
+TEST_F(RedisMeansDatasetTests, DISABLED_DataProxyNullReply) {
     Redis_Data_Proxy<double> Proxy(nullptr);
     EXPECT_THROW(Proxy.Size(), MLMCExcept);
     EXPECT_THROW(Proxy[0], MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, DataProxyBracketOperatorOutOfBounds) {
+TEST_F(RedisMeansDatasetTests, DISABLED_DataProxyBracketOperatorOutOfBounds) {
     //time = 1, amount=0
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0);
     
@@ -92,16 +92,16 @@ TEST_F(RedisMeansDatasetTests, DataProxyBracketOperatorOutOfBounds) {
 
 //Get_Times tests
 
-TEST_F(RedisMeansDatasetTests, GetTimesBeforeDataAdded) {
+TEST_F(RedisMeansDatasetTests, DISABLED_GetTimesBeforeDataAdded) {
     EXPECT_THROW(Dataset_ptr->Get_Times(Quest_ID, "X", 0), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, GetTimesWhenTSIDTooLarge) {
+TEST_F(RedisMeansDatasetTests, DISABLED_GetTimesWhenTSIDTooLarge) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0);
     EXPECT_THROW(Dataset_ptr->Get_Times(Quest_ID, "X", 1), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, GetTimesForMultipleTSIDs) {
+TEST_F(RedisMeansDatasetTests, DISABLED_GetTimesForMultipleTSIDs) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0);
     Dataset_ptr->Add_Data(Quest_ID, "X", 2, 1);
     
@@ -130,17 +130,17 @@ TEST_F(RedisMeansDatasetTests, GetTimesForMultipleTSIDs) {
 
 //Get_Amounts tests
 
-TEST_F(RedisMeansDatasetTests, GetAmountsBeforeDataAdded) {
+TEST_F(RedisMeansDatasetTests, DISABLED_GetAmountsBeforeDataAdded) {
     EXPECT_THROW(Dataset_ptr->Get_Amounts_At_Time(Quest_ID, "X", 0), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, GetAmountsForWrongTime) {
+TEST_F(RedisMeansDatasetTests, DISABLED_GetAmountsForWrongTime) {
     //time = 1, amount=0
     Dataset_ptr->Add_Data(Quest_ID, "X", 1, 0);
     EXPECT_THROW(Dataset_ptr->Get_Amounts_At_Time(Quest_ID, "X", 2), MLMCExcept);
 }
 
-TEST_F(RedisMeansDatasetTests, GetAmounts) {
+TEST_F(RedisMeansDatasetTests, DISABLED_GetAmounts) {
     //time = 0, amount=2
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 1);
     
@@ -168,7 +168,7 @@ TEST_F(RedisMeansDatasetTests, GetAmounts) {
 
 //Get_Part_Names tests
 
-TEST_F(RedisMeansDatasetTests, GetPartNames) {
+TEST_F(RedisMeansDatasetTests, DISABLED_GetPartNames) {
     Dataset_ptr->Add_Data(Quest_ID, "X", 0, 0);
     Dataset_ptr->Add_Data(Quest_ID, "Y", 0, 0);
     Dataset_ptr->Add_Data(Quest_ID, "Z", 0, 0);

@@ -83,27 +83,27 @@ protected:
 
 ///////////// CRITICAL TESTS /////////////
 
-TEST_F(LoggerCriticalTests, DefaultLoggingBeforeEnable) {
+TEST_F(LoggerCriticalTests, DISABLED_DefaultLoggingBeforeEnable) {
     LOG(CRITICAL) << "critical message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerCriticalTests, DefaultLoggingAfterEnable) {
+TEST_F(LoggerCriticalTests, DISABLED_DefaultLoggingAfterEnable) {
     Logger::Enable_Default_Logging();
     LOG(CRITICAL) << "critical message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerCriticalTests, DebuggingLogging) {
+TEST_F(LoggerCriticalTests, DISABLED_DebuggingLogging) {
     Logger::Enable_Debug_Logging();
     LOG(CRITICAL) << "critical message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerCriticalTests, DebuggingThenDefaultLogging) {
+TEST_F(LoggerCriticalTests, DISABLED_DebuggingThenDefaultLogging) {
     Logger::Enable_Debug_Logging();
     Logger::Enable_Default_Logging();
     LOG(CRITICAL) << "critical message";
@@ -113,27 +113,27 @@ TEST_F(LoggerCriticalTests, DebuggingThenDefaultLogging) {
 
 ///////////// WARNING TESTS /////////////
 
-TEST_F(LoggerWarningTests, DefaultLoggingBeforeEnable) {
+TEST_F(LoggerWarningTests, DISABLED_DefaultLoggingBeforeEnable) {
     LOG(WARNING) << "warning message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerWarningTests, DefaultLoggingAfterEnable) {
+TEST_F(LoggerWarningTests, DISABLED_DefaultLoggingAfterEnable) {
     Logger::Enable_Default_Logging();
     LOG(WARNING) << "warning message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerWarningTests, DebuggingLogging) {
+TEST_F(LoggerWarningTests, DISABLED_DebuggingLogging) {
     Logger::Enable_Debug_Logging();
     LOG(WARNING) << "warning message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerWarningTests, DebuggingThenDefaultLogging) {
+TEST_F(LoggerWarningTests, DISABLED_DebuggingThenDefaultLogging) {
     Logger::Enable_Debug_Logging();
     Logger::Enable_Default_Logging();
     LOG(WARNING) << "warning message";
@@ -143,27 +143,27 @@ TEST_F(LoggerWarningTests, DebuggingThenDefaultLogging) {
 
 ///////////// INFO TESTS /////////////
 
-TEST_F(LoggerInfoTests, DefaultLoggingBeforeEnable) {
+TEST_F(LoggerInfoTests, DISABLED_DefaultLoggingBeforeEnable) {
     LOG(INFO) << "info message";
     EXPECT_FALSE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerInfoTests, DefaultLoggingAfterEnable) {
+TEST_F(LoggerInfoTests, DISABLED_DefaultLoggingAfterEnable) {
     Logger::Enable_Default_Logging();
     LOG(INFO) << "info message";
     EXPECT_FALSE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerInfoTests, DebuggingLogging) {
+TEST_F(LoggerInfoTests, DISABLED_DebuggingLogging) {
     Logger::Enable_Debug_Logging();
     LOG(INFO) << "info message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerInfoTests, DebuggingThenDefaultLogging) {
+TEST_F(LoggerInfoTests, DISABLED_DebuggingThenDefaultLogging) {
     Logger::Enable_Debug_Logging();
     Logger::Enable_Default_Logging();
     LOG(INFO) << "info message";
@@ -173,27 +173,27 @@ TEST_F(LoggerInfoTests, DebuggingThenDefaultLogging) {
 
 ///////////// DEBUGGING TESTS /////////////
 
-TEST_F(LoggerDebugTests, DefaultLoggingBeforeEnable) {
+TEST_F(LoggerDebugTests, DISABLED_DefaultLoggingBeforeEnable) {
     LOG(DEBUGGING) << "debug message";
     EXPECT_FALSE(Check_For_message(stdout_Stream_ptr));
     EXPECT_FALSE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerDebugTests, DefaultLoggingAfterEnable) {
+TEST_F(LoggerDebugTests, DISABLED_DefaultLoggingAfterEnable) {
     Logger::Enable_Default_Logging();
     LOG(DEBUGGING) << "debug message";
     EXPECT_FALSE(Check_For_message(stdout_Stream_ptr));
     EXPECT_FALSE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerDebugTests, DebuggingLogging) {
+TEST_F(LoggerDebugTests, DISABLED_DebuggingLogging) {
     Logger::Enable_Debug_Logging();
     LOG(DEBUGGING) << "debug message";
     EXPECT_TRUE(Check_For_message(stdout_Stream_ptr));
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerDebugTests, DebuggingThenDefaultLogging) {
+TEST_F(LoggerDebugTests, DISABLED_DebuggingThenDefaultLogging) {
     Logger::Enable_Debug_Logging();
     Logger::Enable_Default_Logging();
     LOG(DEBUGGING) << "debug message";
@@ -203,7 +203,7 @@ TEST_F(LoggerDebugTests, DebuggingThenDefaultLogging) {
 
 ///////////// NOTIFY_USER TESTS /////////////
 
-TEST_F(LoggerNotifyUserTests, DefaultLoggingBeforeEnable) {
+TEST_F(LoggerNotifyUserTests, DISABLED_DefaultLoggingBeforeEnable) {
     NOTIFY_USER << "notify user message";
     
     message_Regex = std::regex("^notify user message");
@@ -213,7 +213,7 @@ TEST_F(LoggerNotifyUserTests, DefaultLoggingBeforeEnable) {
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerNotifyUserTests, DefaultLoggingAfterEnable) {
+TEST_F(LoggerNotifyUserTests, DISABLED_DefaultLoggingAfterEnable) {
     Logger::Enable_Default_Logging();
     NOTIFY_USER << "notify user message";
     
@@ -224,7 +224,7 @@ TEST_F(LoggerNotifyUserTests, DefaultLoggingAfterEnable) {
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerNotifyUserTests, DebuggingLogging) {
+TEST_F(LoggerNotifyUserTests, DISABLED_DebuggingLogging) {
     Logger::Enable_Debug_Logging();
     NOTIFY_USER << "notify user message";
     
@@ -235,7 +235,7 @@ TEST_F(LoggerNotifyUserTests, DebuggingLogging) {
     EXPECT_TRUE(Check_For_message(Log_File_Stream_ptr));
 }
 
-TEST_F(LoggerNotifyUserTests, DebuggingThenDefaultLogging) {
+TEST_F(LoggerNotifyUserTests, DISABLED_DebuggingThenDefaultLogging) {
     Logger::Enable_Debug_Logging();
     NOTIFY_USER << "notify user message";
     
