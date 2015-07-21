@@ -43,7 +43,7 @@ Set_Up_External_Project_gmock()
 Set_Up_External_Project_boost()
 
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
-add_library(time_series_storage_lib EXCLUDE_FROM_ALL
+add_library(time_series_storage_lib
     ${header_files}
     ${source_files}
 )
@@ -58,10 +58,9 @@ target_link_libraries(time_series_storage_lib
     BOOST_LOG_SETUP_LIB)   
 add_dependencies(time_series_storage_lib boost)
     
-add_executable(time_series_storage_tests EXCLUDE_FROM_ALL
+add_executable(time_series_storage_tests
     ${test_files}
 )
 target_link_libraries(time_series_storage_tests time_series_storage_lib gmock gmock_main gtest)
 
-# This will need to be added back in when needed.
-# add_test(NAME time_series_storage_tests COMMAND time_series_storage_tests $<TARGET_FILE:redis_server>)
+add_test(NAME time_series_storage_tests COMMAND time_series_storage_tests $<TARGET_FILE:redis_server>)
