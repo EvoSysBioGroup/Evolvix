@@ -56,10 +56,70 @@ set(HDF5_ENABLE_SZIP_SUPPORT  ON)
 set(HDF5_LIB_DEPENDENCIES szip zlib)
  
 # Add the HDF5 project
+cmake_policy(PUSH)
+cmake_policy(SET CMP0054 OLD) # use old if evaluation for version 1.8.14 (.15 patch 1 fixes this)
 add_subdirectory ("${CMAKE_CURRENT_SOURCE_DIR}/hdf5-1.8.14")
+cmake_policy(POP)
 
-set_property(TARGET hdf5
-    APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_HDF5_DIR}/hdf5-1.8.14"
+if(HAS_NO_SHORTEN_64_TO_32)
+    set(hdf5_compile_flags PRIVATE ${NO_SHORTEN_64_TO_32})
+endif()
+if(HAS_NO_UNDEF)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_UNDEF})
+endif()
+if(HAS_NO_IMPLICIT_FUNCTION_DECLARATION)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_IMPLICIT_FUNCTION_DECLARATION})
+endif()
+if(HAS_NO_SIGN_CONVERSION)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_SIGN_CONVERSION})
+endif()
+if(HAS_NO_BAD_FUNCTION_CAST)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_BAD_FUNCTION_CAST})
+endif()
+if(HAS_NO_CAST_ALIGN)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_CAST_ALIGN})
+endif()
+if(HAS_NO_CONVERSION)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_CONVERSION})
+endif()
+if(HAS_NO_INCOMPATIBLE_POINTER_TYPES_DISCARDS_QUALIFIERS)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_INCOMPATIBLE_POINTER_TYPES_DISCARDS_QUALIFIERS})
+endif()
+if(HAS_NO_UNUSED_PARAMETER)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_UNUSED_PARAMETER})
+endif()
+if(HAS_NO_UNUSED_FUNCTION)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_UNUSED_FUNCTION})
+endif()
+if(HAS_NO_SWITCH)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_SWITCH})
+endif()
+if(HAS_NO_TAUTOLOGICAL_CONSTANT_OUT_OF_RANGE_COMPARE)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_TAUTOLOGICAL_CONSTANT_OUT_OF_RANGE_COMPARE})
+endif()
+if(HAS_NO_PARENTHESES_EQUALITY)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_PARENTHESES_EQUALITY})
+endif()
+if(HAS_NO_SHADOW)
+    list(APPEND hdf5_compile_flags PRIVATE ${NO_SHADOW})
+endif()
+
+# If this is Windows, just turn off all warnings...
+if(MSVC)
+    set(hdf5_compile_flags "/w")
+endif()
+
+set(hdf5_targets
+    hdf5
+    H5detect
+    H5make_libsettings
+)
+foreach(hdf5_target ${hdf5_targets})
+    target_compile_options(${hdf5_target} BEFORE ${hdf5_compile_flags})
+endforeach()
+
+target_include_directories(hdf5 PUBLIC
+    "$<BUILD_INTERFACE:${EVOLVIX_BUILD_HDF5_DIR}/hdf5-1.8.14>"
 )
 
 

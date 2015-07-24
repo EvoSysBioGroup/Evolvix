@@ -564,7 +564,7 @@ function(Set_Up_External_Project_HDF5)
     Set_Up_External_Project_zlib()
     
     add_subdirectory("${EVOLVIX_SOURCE_HDF5_DIR}" "${EVOLVIX_BUILD_HDF5_DIR}")
-
+    
 endfunction()
 
 
@@ -577,26 +577,29 @@ function(Set_Up_External_Project_szip)
 	endif()
     
     set(SZIP_EXTERNALLY_CONFIGURED 1)
+    set(SZIP_ENABLE_ENCODING 1)
+    
+    set(CMAKE_C_FLAGS)
     
     add_subdirectory("${EVOLVIX_SOURCE_SZIP_DIR}" "${EVOLVIX_BUILD_SZIP_DIR}")
-
-    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip")
-        execute_process(
-            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
-        )
+    set(SZIP_DIR "${EVOLVIX_BUILD_SZIP_DIR}" CACHE INTERNAL "")
+    
+    if(HAS_NO_BITWISE_OP_PARENTHESES)
+        set(szip_compile_flags PRIVATE ${NO_BITWISE_OP_PARENTHESES})
     endif()
-
-    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip/szlib.h")
-        execute_process(
-            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/szlib.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
-            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/szip_adpt.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
-            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/ricehdf.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
-            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_SZIP_DIR}/src/rice.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/szip"
-        )
+    if(HAS_NO_EXTERN_INITIALIZER)
+        list(APPEND szip_compile_flags PRIVATE ${NO_EXTERN_INITIALIZER})
     endif()
     
-    set_property(TARGET szip
-        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
+    if(MSVC)
+        set(szip_compile_flags "/w")
+    endif()
+    
+    target_compile_options(szip         ${szip_compile_flags})
+    target_compile_options(szip_example ${szip_compile_flags})
+
+    target_include_directories(szip PUBLIC
+        "$<BUILD_INTERFACE:${EVOLVIX_SOURCE_SZIP_DIR}/src>"
     )
 
 endfunction()
@@ -612,6 +615,7 @@ function(Set_Up_External_Project_zlib)
     set(ZLIB_EXTERNALLY_CONFIGURED 1)
 
     add_subdirectory("${EVOLVIX_SOURCE_ZLIB_DIR}" "${EVOLVIX_BUILD_ZLIB_DIR}")
+    set(ZLIB_DIR "${EVOLVIX_BUILD_ZLIB_DIR}" CACHE INTERNAL "")
 
     if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib")
         execute_process(
