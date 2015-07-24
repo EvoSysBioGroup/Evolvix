@@ -106,7 +106,7 @@ endif()
 
 # If this is Windows, just turn off all warnings...
 if(MSVC)
-    set(hdf5_compile_flags PRIVATE "/w")
+    set(hdf5_compile_flags PRIVATE "/MP" "/w")
 endif()
 
 set(hdf5_targets
@@ -118,8 +118,10 @@ foreach(hdf5_target ${hdf5_targets})
     target_compile_options(${hdf5_target} BEFORE ${hdf5_compile_flags})
 endforeach()
 
-target_link_libraries(hdf5 PRIVATE szip)
-
+target_include_directories(hdf5 PRIVATE
+    $<TARGET_PROPERTY:szip,INCLUDE_DIRECTORIES>
+    $<TARGET_PROPERTY:zlib,INCLUDE_DIRECTORIES>
+)
 target_include_directories(hdf5 PUBLIC
     "$<BUILD_INTERFACE:${EVOLVIX_BUILD_HDF5_DIR}/hdf5-1.8.14>"
 )

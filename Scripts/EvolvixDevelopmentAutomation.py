@@ -145,22 +145,22 @@ def removeFSObject(fsObjectPath):
 
 #################################################################################
 
-# Update Sundials runtime when building on Windows.
-def updateSundialsRuntime():
+# Update runtime when building on Windows.
+def updateRuntime():
     
     # If this isn't Windows, we don't need to be doing this
     if (not isWindows):
-        printErrorMessage("updateSundialsRuntime called on an operating system other than Windows.")
+        printErrorMessage("updateRuntime called on an operating system other than Windows.")
         return False
     
     global buildRoot, cmakeDir
 
     os.chdir(buildRoot)
 
-    sundialCmake = os.path.join(cmakeDir, "Utilities\\Update_Sundials_Runtime.cmake")
-    cmakeCmd = ["cmake", "-P", sundialCmake]
+    runtimeCmake = os.path.join(cmakeDir, "Utilities\\Update_Runtime.cmake")
+    cmakeCmd = ["cmake", "-P", runtimeCmake]
 
-    print ("Updating Sundials runtime.")
+    print ("Updating project runtime linking.")
     print ("Command: " + ' '.join(cmakeCmd))
     if (subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=True)):
         return False
@@ -268,9 +268,9 @@ def launchCMake():
     if (0 != subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
 
-    # update sundials runtime on windows
+    # update runtime linking on windows
     if (isWindows):
-        if (not updateSundialsRuntime()):
+        if (not updateRuntime()):
             return False
 		
     return True

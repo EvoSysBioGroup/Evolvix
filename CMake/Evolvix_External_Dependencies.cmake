@@ -592,15 +592,15 @@ function(Set_Up_External_Project_szip)
     endif()
     
     if(MSVC)
-        set(szip_compile_flags PRIVATE "/w")
+        set(szip_compile_flags PRIVATE "/MP" PRIVATE "/w")
     endif()
     
     target_compile_options(szip         ${szip_compile_flags})
     target_compile_options(szip_example ${szip_compile_flags})
 
-    target_include_directories(szip PUBLIC
-        "$<BUILD_INTERFACE:${EVOLVIX_SOURCE_SZIP_DIR}/src>"
-    )
+#    target_include_directories(szip PUBLIC
+#        "$<BUILD_INTERFACE:${EVOLVIX_SOURCE_SZIP_DIR}/src>"
+#    )
 
 endfunction()
 
@@ -629,9 +629,17 @@ function(Set_Up_External_Project_zlib)
         )
     endif()
 
-    set_property(TARGET zlib
-        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
-    )
+    if(MSVC)
+        set(zlib_compile_flags PRIVATE "/MP" PRIVATE "/w")
+    endif()
+    
+    target_compile_options(zlib         ${zlib_compile_flags})
+    target_compile_options(zlib_example ${zlib_compile_flags})
+
+#    target_include_directories(zlib PUBLIC
+#        "$<BUILD_INTERFACE:${EVOLVIX_BUILD_DEPS_HEADER_DIR}>"
+#        "$<BUILD_INTERFACE:${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib>"
+#    )
 
 endfunction()
 

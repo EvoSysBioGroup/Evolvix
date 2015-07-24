@@ -53,8 +53,10 @@ file(GLOB package_src_files
 )
 add_library(${my_target_name} ${package_src_files})
 target_link_libraries(${my_target_name}
-    hdf5
-    Logger_Lib
+    PUBLIC hdf5
+    PRIVATE Logger_Lib
+    PUBLIC zlib
+    PUBLIC szip
 )
 set_property(TARGET ${my_target_name}
     APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
