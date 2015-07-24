@@ -592,7 +592,7 @@ function(Set_Up_External_Project_szip)
     endif()
     
     if(MSVC)
-        set(szip_compile_flags "/w")
+        set(szip_compile_flags PRIVATE "/w")
     endif()
     
     target_compile_options(szip         ${szip_compile_flags})
