@@ -85,7 +85,7 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
 
     execute_process(
         WORKING_DIRECTORY "@EVOLVIX_SOURCE_PROTOBUF_MSVC_DIR@"
-        COMMAND msbuild protobuf.sln /p:Configuration=${BUILD_TYPE} /w /m /p:Platform=${Protobuf_Platform} /target:libprotobuf /target:libprotobuf-lite /target:libprotoc /target:protoc
+        COMMAND msbuild protobuf.sln /p:Configuration=${BUILD_TYPE} /m /p:Platform=${Protobuf_Platform} /target:libprotobuf /target:libprotobuf-lite /target:libprotoc /target:protoc
         OUTPUT_QUIET
     )
     execute_process(
@@ -111,14 +111,10 @@ else()
     #See issue ESHARED-81 for --disable-maintainer-mode flag explanation
     set(protobuf_CONFIGURE_COMMAND "@EVOLVIX_SOURCE_PROTOBUF_DIR@/configure" --prefix=@EVOLVIX_BUILD_DEPS_DIR@ --libdir=${Protobuf_Lib_Path} --disable-shared --disable-maintainer-mode)
 
-    if(@HAS_NO_UNUSED_FUNCTION@)
-        set(protobuf_compile_flags @NO_UNUSED_FUNCTION@)
-    endif()
-
     if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
-		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11 ${Debug_Flag} -O3 ${protobuf_compile_flags}")
+		set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=g++" "CXXFLAGS=-std=c++11 ${Debug_Flag} -O3")
     elseif(@EVOLVIX_COMPILER@ STREQUAL "clang")
-        set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++ ${Debug_Flag} -O4 ${protobuf_compile_flags}")
+        set(protobuf_Config_Cmd ${protobuf_CONFIGURE_COMMAND} "CXX=clang++" "CXXFLAGS=-std=c++11 -stdlib=libc++ ${Debug_Flag} -O4")
 	else()
         message(FATAL_ERROR "Add a new elseif block for your compiler in the Cmake/Evolvix_External_Dependencies.cmake script so that protocol buffers builds correctly using your build tool of choice.")
 	endif()
