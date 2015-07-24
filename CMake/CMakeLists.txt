@@ -70,6 +70,8 @@ project(Evolvix)
 
 set(APPLICATION_NAME ${PROJECT_NAME})
 
+option (EVOLVIX_ENABLE_DEPENDENCY_WARNINGS "Show compiler warnings for external dependencies?" OFF)
+
 include("${CMAKE_MODULE_PATH}/Evolvix_Global_Config_Post_Cmake_Init.cmake")
 
 include("${EVOLVIX_CMAKE_UTILITY_PATH}/CompilerChecks.cmake")

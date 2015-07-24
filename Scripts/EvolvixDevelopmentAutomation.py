@@ -53,6 +53,7 @@ def parseArgs():
     parser.add_argument('-c', '--clean', help='Clean build directory prior to CMake meta-build.', action='store_true')
     parser.add_argument('-b', '--build', help='Build the project after CMake meta-build is complete.', action='store_true')
     parser.add_argument('-t', '--test',  help='Run ctest after the build is complete.', action='store_true')
+    parser.add_argument('--enabledepwarns', help='Have the compiler show all the warning from the external dependencies', action='store_true')
     parser.add_argument('-G', '--Generator', type=str, help='Manually select the generator for CMake to configure.')
     parser.add_argument('-d', '--doc', help='Generate the HTML and PDF documentation.', action='store_true')
 
@@ -247,6 +248,9 @@ def launchCMake():
     
     # Put the build type for good measure. Multi-cfg generators will ignore it
     cmakeCmd = ["cmake", "-DCMAKE_BUILD_TYPE=" + args.build_type]
+    
+    if (args.enabledepwarns):
+        cmakeCmd.append("-DEVOLVIX_ENABLE_DEPENDENCY_WARNINGS:BOOL=ON")
     
     # If a generator was specified, then use it. Otherwise, let CMake decide what to use
     if (evolvixGenerator):

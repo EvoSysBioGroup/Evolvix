@@ -583,18 +583,24 @@ function(Set_Up_External_Project_szip)
     
     add_subdirectory("${EVOLVIX_SOURCE_SZIP_DIR}" "${EVOLVIX_BUILD_SZIP_DIR}")
     set(SZIP_DIR "${EVOLVIX_BUILD_SZIP_DIR}" CACHE INTERNAL "")
-    
-    if(HAS_NO_BITWISE_OP_PARENTHESES)
-        set(szip_compile_flags PRIVATE ${NO_BITWISE_OP_PARENTHESES})
+
+    if(NOT EVOLVIX_ENABLE_DEPENDENCY_WARNINGS)
+        if(HAS_DISABLE_ALL_WARNINGS)
+            set(szip_compile_flags PRIVATE ${DISABLE_ALL_WARNINGS})
+        else()
+            if(HAS_NO_BITWISE_OP_PARENTHESES)
+                set(szip_compile_flags PRIVATE ${NO_BITWISE_OP_PARENTHESES})
+            endif()
+            if(HAS_NO_EXTERN_INITIALIZER)
+                list(APPEND szip_compile_flags PRIVATE ${NO_EXTERN_INITIALIZER})
+            endif()
+        endif()
     endif()
-    if(HAS_NO_EXTERN_INITIALIZER)
-        list(APPEND szip_compile_flags PRIVATE ${NO_EXTERN_INITIALIZER})
+
+    if(HAS_MULTIPROCESSOR_COMPILATION)
+        list(APPEND szip_compile_flags PRIVATE ${MULTIPROCESSOR_COMPILATION})
     endif()
-    
-    if(MSVC)
-        set(szip_compile_flags PRIVATE "/MP" PRIVATE "/w")
-    endif()
-    
+        
     if(DEFINED szip_compile_flags)
         target_compile_options(szip         ${szip_compile_flags})
         target_compile_options(szip_example ${szip_compile_flags})
@@ -627,8 +633,14 @@ function(Set_Up_External_Project_zlib)
         )
     endif()
 
-    if(MSVC)
-        set(zlib_compile_flags PRIVATE "/MP" PRIVATE "/w")
+    if(NOT EVOLVIX_ENABLE_DEPENDENCY_WARNINGS)
+        if(HAS_DISABLE_ALL_WARNINGS)
+            set(zlib_compile_flags PRIVATE ${DISABLE_ALL_WARNINGS})
+        endif()
+    endif()
+
+    if(HAS_MULTIPROCESSOR_COMPILATION)
+        list(APPEND zlib_compile_flags PRIVATE ${MULTIPROCESSOR_COMPILATION})
     endif()
         
     if(DEFINED zlib_compile_flags)

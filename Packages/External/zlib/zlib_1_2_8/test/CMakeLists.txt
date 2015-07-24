@@ -42,7 +42,7 @@ if (HAVE_OFF64_T)
   TARGET_C_PROPERTIES (zlib_example64 ${LIB_TYPE} "-D_FILE_OFFSET_BITS=64" " ")
   target_link_libraries (zlib_example64 ${ZLIB_LIB_TARGET})
 
-  add_test (NAME zlib_example64 COMMAND $<TARGET_FILE:example64>)
+  add_test (NAME zlib_example64 COMMAND $<TARGET_FILE:zlib_example64>)
 
   #-- Adding test for minigzip64
   add_executable (minigzip64 ../minigzip.c)
