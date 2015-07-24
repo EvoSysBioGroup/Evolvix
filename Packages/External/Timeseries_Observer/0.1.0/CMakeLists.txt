@@ -38,7 +38,20 @@ add_library(TIMESERIES_OBSERVER_0_1_0 INTERFACE IMPORTED GLOBAL)
 set_target_properties(TIMESERIES_OBSERVER_0_1_0 PROPERTIES
 	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/Source/include"
 )
-
 target_link_libraries(TIMESERIES_OBSERVER_0_1_0
     INTERFACE MUPARSER_LIB
 )
+
+set(tso_include_dir ${CMAKE_CURRENT_SOURCE_DIR}/include/TimeSeries_Observer)
+file(GLOB apis        "${tso_include_dir}/apis/*.hpp")
+file(GLOB components  "${tso_include_dir}/components/*.hpp")
+file(GLOB interpreter "${tso_include_dir}/interpreter/*.hpp")
+file(GLOB operations  "${tso_include_dir}/operations/*.hpp")
+
+source_group("observer"    FILES ${tso_include_dir}/TSVM.hpp)
+source_group("apis"        FILES ${apis})
+source_group("components"  FILES ${components})
+source_group("interpreter" FILES ${interpreter})
+source_group("operations"  FILES ${operations})
+
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/Source/tests")
