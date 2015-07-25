@@ -85,14 +85,14 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Evolvix::Coordinator::Coordinator(BFS::path application_file_path)
+Evolvix::Coordinator::Coordinator(const BFS::path& application_file_path)
 :applicationFilePath(application_file_path)
 {}
 
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Evolvix::Coordinator::RunQuest(BFS::path questFilePath) {
+void Evolvix::Coordinator::RunQuest(const BFS::path& questFilePath) {
     
     // Parse the quest file and write it to disk
     GenerateQuestFile(questFilePath);
@@ -107,7 +107,7 @@ void Evolvix::Coordinator::RunQuest(BFS::path questFilePath) {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Evolvix::Coordinator::MockRunQuest(BFS::path questFilePath) {
+void Evolvix::Coordinator::MockRunQuest(const BFS::path& questFilePath) {
     
     // Parse the quest file and write it to disk
     GenerateQuestFile(questFilePath);
@@ -124,7 +124,7 @@ void Evolvix::Coordinator::MockRunQuest(BFS::path questFilePath) {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-BFS::path Evolvix::Coordinator::GenerateQuestFile(BFS::path questFilePath) {
+BFS::path Evolvix::Coordinator::GenerateQuestFile(const BFS::path& questFilePath) {
     
     // Generate the EPB file path
     BFS::path epbPath = questFilePath;
@@ -145,7 +145,7 @@ BFS::path Evolvix::Coordinator::GenerateQuestFile(BFS::path questFilePath) {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Evolvix::Coordinator::ParseQuestToDisk(BFS::path questFilePath, BFS::path outputFilePath) {
+void Evolvix::Coordinator::ParseQuestToDisk(const BFS::path& questFilePath, const BFS::path& outputFilePath) {
     
     auto internalRepresentation = ParseQuest(questFilePath);
     writeEPBFile(internalRepresentation, outputFilePath);
@@ -154,7 +154,7 @@ void Evolvix::Coordinator::ParseQuestToDisk(BFS::path questFilePath, BFS::path o
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EPB::Quest* Evolvix::Coordinator::ParseQuest(BFS::path questFilePath) {
+EPB::Quest* Evolvix::Coordinator::ParseQuest(const BFS::path &questFilePath) {
     
     Evolvix::Parser myParser;
     
@@ -178,7 +178,7 @@ EPB::Quest* Evolvix::Coordinator::ParseQuest(BFS::path questFilePath) {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Evolvix::Coordinator::writeEPBFile(EPB::Quest* quest_ptr, BFS::path output_file_path) {
+void Evolvix::Coordinator::writeEPBFile(const EPB::Quest* quest_ptr, const BFS::path &output_file_path) {
     
     std::fstream output(output_file_path.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
     
@@ -194,7 +194,7 @@ void Evolvix::Coordinator::writeEPBFile(EPB::Quest* quest_ptr, BFS::path output_
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Evolvix::Coordinator::writeDebugFile(EPB::Quest* internal_representation, BFS::path outputFilePath){
+void Evolvix::Coordinator::writeDebugFile(const EPB::Quest* internal_representation, const BFS::path &outputFilePath){
     
     std::fstream output(outputFilePath.string().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
     output << internal_representation->DebugString();
@@ -204,20 +204,31 @@ void Evolvix::Coordinator::writeDebugFile(EPB::Quest* internal_representation, B
 
 ////////////////////////////////////////////////////////////////////////////////
 
-std::string Evolvix::Coordinator::getRunCmd(BFS::path epbFilePath, std::string addl_args){
+std::string Evolvix::Coordinator::getRunCmd(const BFS::path &epbFilePath, const std::string &addl_args){
     
     std::stringstream runCmd;
     
 #ifdef _WIN32
-    runCmd << "\"\"" << applicationFilePath.string() << "\\Scripts\\Run_and_Plot.bat\" \"";
+    runCmd << "\"\"" << applicationFilePath.string() << "\\Scripts\\Run_and_Plot.bat\"";
 #else
-    runCmd << "\"" << applicationFilePath.string() << "/Scripts/Run_and_Plot.sh\" \"";
+    runCmd << "\"" << applicationFilePath.string() << "/Scripts/Run_and_Plot.sh\"";
 #endif
     
-    runCmd << epbFilePath.string() << "\" \"" << epbFilePath.stem() << "\" " << addl_args;
+    runCmd << " \"" << epbFilePath.string() << "\"";
+    runCmd << " \"" << epbFilePath.stem()   << "\"";
+    
+    std::istringstream iss_args(addl_args);
+    std::vector<std::string> args{
+                std::istream_iterator<std::string>{iss_args},
+                std::istream_iterator<std::string>{}
+    };
+    
+    for(auto& arg : args) {
+        runCmd << " \"" << arg << "\"";
+    }
     
 #ifdef _WIN32
-    runCmd << "\"";
+    runCmd << " \"";
 #endif
     
     return runCmd.str();

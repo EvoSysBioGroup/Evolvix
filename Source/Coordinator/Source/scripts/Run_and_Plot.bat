@@ -51,7 +51,7 @@ IF NOT EXIST %2%.epb (
 )
 
 REM Check for the mock flag to bypass actual running of the worker
-IF [%3]==[-m] (
+IF [%3] == ["-m"] (
     SET MOCK_RUN=-m
 ) ELSE (
     SET MOCK_RUN=
@@ -184,7 +184,7 @@ IF EXIST "%WORKER_LOCAL_PATH%\%WORKER_EXECUTABLE%" (
 )
 
 ECHO Run Worker: "%WORKER_FULL_PATH%" %MOCK_RUN% ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> "%FIXED_LOG_PATH%"
-"%WORKER_FULL_PATH%" %MOCK_RUN% ..\Quest\%QUEST_EPB_FILE_NAME:"=%
+"%WORKER_FULL_PATH%" %MOCK_RUN% ..\Quest\%QUEST_EPB_FILE_NAME:"=% >> "%FIXED_LOG_PATH%"
 
 ECHO. && ECHO Evolvix Worker completed running successfully.
 

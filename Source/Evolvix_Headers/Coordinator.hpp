@@ -58,20 +58,20 @@ namespace EPB = Evolvix::Internal_Rep::Protobuf;
 namespace Evolvix {
     class Coordinator {
     public:
-        Coordinator(BFS::path);
+        Coordinator(const BFS::path&);
         
         ~Coordinator(){};
         
-        void RunQuest(BFS::path);
-        void MockRunQuest(BFS::path);
-        void ParseQuestToDisk(BFS::path, BFS::path);
-        EPB::Quest* ParseQuest(BFS::path);
+        void RunQuest(const BFS::path&);
+        void MockRunQuest(const BFS::path&);
+        void ParseQuestToDisk(const BFS::path&, const BFS::path&);
+        EPB::Quest* ParseQuest(const BFS::path&);
         
     private:
-        void writeEPBFile(EPB::Quest*, BFS::path);
-        void writeDebugFile(EPB::Quest*, BFS::path);
-        BFS::path GenerateQuestFile(BFS::path);
-        std::string getRunCmd(BFS::path, std::string);
+        void writeEPBFile(const EPB::Quest*, const BFS::path&);
+        void writeDebugFile(const EPB::Quest*, const BFS::path&);
+        BFS::path GenerateQuestFile(const BFS::path&);
+        std::string getRunCmd(const BFS::path&, const std::string&);
         BFS::path applicationFilePath;
     };
 }
