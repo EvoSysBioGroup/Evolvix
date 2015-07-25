@@ -1,0 +1,40 @@
+#-----------------------------------------------------------------------------
+# SZIP Config file for compiling against SZIP build directory
+#-----------------------------------------------------------------------------
+@PACKAGE_INIT@
+
+string(TOUPPER @SZIP_PACKAGE@ SZIP_PACKAGE_NAME)
+
+#-----------------------------------------------------------------------------
+# User Options
+#-----------------------------------------------------------------------------
+set (${SZIP_PACKAGE_NAME}_ENABLE_ENCODING      @SZIP_ENABLE_ENCODING@)
+set (${SZIP_PACKAGE_NAME}_BUILD_SHARED_LIBS    @BUILD_SHARED_LIBS@)
+set (${SZIP_PACKAGE_NAME}_EXPORT_LIBRARIES     @SZIP_LIBRARIES_TO_EXPORT@)
+
+#-----------------------------------------------------------------------------
+# Directories
+#-----------------------------------------------------------------------------
+set (${SZIP_PACKAGE_NAME}_INCLUDE_DIR "@PACKAGE_INCLUDE_INSTALL_DIR@")
+
+set (${SZIP_PACKAGE_NAME}_SHARE_DIR "@PACKAGE_SHARE_INSTALL_DIR@")
+set_and_check (${SZIP_PACKAGE_NAME}_BUILD_DIR "@PACKAGE_CURRENT_BUILD_DIR@")
+
+#-----------------------------------------------------------------------------
+# Version Strings
+#-----------------------------------------------------------------------------
+set (${SZIP_PACKAGE_NAME}_VERSION_STRING @SZIP_VERSION_STRING@)
+set (${SZIP_PACKAGE_NAME}_VERSION_MAJOR  @SZIP_VERSION_MAJOR@)
+set (${SZIP_PACKAGE_NAME}_VERSION_MINOR  @SZIP_VERSION_MINOR@)
+
+#-----------------------------------------------------------------------------
+# Don't include targets if this file is being picked up by another
+# project which has already build SZIP as a subproject
+#-----------------------------------------------------------------------------
+if (NOT TARGET "@SZIP_PACKAGE@")
+  include (@PACKAGE_SHARE_INSTALL_DIR@/@SZIP_PACKAGE@@SZIP_PACKAGE_EXT@-targets.cmake)
+endif ()
+
+check_required_components (${SZIP_PACKAGE_NAME})
+
+set (${SZIP_PACKAGE_NAME}_LIBRARIES ${${SZIP_PACKAGE_NAME}_EXPORT_LIBRARIES})

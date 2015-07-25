@@ -107,7 +107,7 @@ if("@EVOLVIX_COMPILER@" STREQUAL "msvc")
     
 else()
 
-    set(My_Parallel_Compilation_Flag -j32)
+    set(My_Parallel_Compilation_Flag -j24)
 
     if(@EVOLVIX_COMPILER@ STREQUAL "gcc")
         set(CMAKE_CXX_FLAGS -std=c++11\ ${Debug_Flag})

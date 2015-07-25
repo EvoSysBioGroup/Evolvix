@@ -53,6 +53,7 @@ def parseArgs():
     parser.add_argument('-c', '--clean', help='Clean build directory prior to CMake meta-build.', action='store_true')
     parser.add_argument('-b', '--build', help='Build the project after CMake meta-build is complete.', action='store_true')
     parser.add_argument('-t', '--test',  help='Run ctest after the build is complete.', action='store_true')
+    parser.add_argument('--enabledepwarns', help='Have the compiler show all the warning from the external dependencies', action='store_true')
     parser.add_argument('-G', '--Generator', type=str, help='Manually select the generator for CMake to configure.')
     parser.add_argument('-d', '--doc', help='Generate the HTML and PDF documentation.', action='store_true')
 
@@ -145,22 +146,22 @@ def removeFSObject(fsObjectPath):
 
 #################################################################################
 
-# Update Sundials runtime when building on Windows.
-def updateSundialsRuntime():
+# Update runtime when building on Windows.
+def updateRuntime():
     
     # If this isn't Windows, we don't need to be doing this
     if (not isWindows):
-        printErrorMessage("updateSundialsRuntime called on an operating system other than Windows.")
+        printErrorMessage("updateRuntime called on an operating system other than Windows.")
         return False
     
     global buildRoot, cmakeDir
 
     os.chdir(buildRoot)
 
-    sundialCmake = os.path.join(cmakeDir, "Utilities\\Update_Sundials_Runtime.cmake")
-    cmakeCmd = ["cmake", "-P", sundialCmake]
+    runtimeCmake = os.path.join(cmakeDir, "Utilities\\Update_Runtime.cmake")
+    cmakeCmd = ["cmake", "-P", runtimeCmake]
 
-    print ("Updating Sundials runtime.")
+    print ("Updating project runtime linking.")
     print ("Command: " + ' '.join(cmakeCmd))
     if (subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=True)):
         return False
@@ -248,6 +249,9 @@ def launchCMake():
     # Put the build type for good measure. Multi-cfg generators will ignore it
     cmakeCmd = ["cmake", "-DCMAKE_BUILD_TYPE=" + args.build_type]
     
+    if (args.enabledepwarns):
+        cmakeCmd.append("-DEVOLVIX_ENABLE_DEPENDENCY_WARNINGS:BOOL=ON")
+    
     # If a generator was specified, then use it. Otherwise, let CMake decide what to use
     if (evolvixGenerator):
         cmakeCmd.append("-G")
@@ -268,9 +272,9 @@ def launchCMake():
     if (0 != subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=shellParams)):
         return False
 
-    # update sundials runtime on windows
+    # update runtime linking on windows
     if (isWindows):
-        if (not updateSundialsRuntime()):
+        if (not updateRuntime()):
             return False
 		
     return True
