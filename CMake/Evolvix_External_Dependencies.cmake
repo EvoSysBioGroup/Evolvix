@@ -279,7 +279,7 @@ function(Set_Up_External_Project_boost)
 
     set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
 
-    if(${EVOLVIX_COMPILER} STREQUAL msvc)
+    if("${EVOLVIX_COMPILER}" STREQUAL "msvc")
 	    set(boost_Lib_Prefix    lib)
 
         if(MSVC10)
@@ -357,7 +357,7 @@ function(Set_Up_External_Project_protocol_buffers)
         return()
     endif()
 
-    if(${EVOLVIX_COMPILER} STREQUAL     "msvc")
+    if("${EVOLVIX_COMPILER}" STREQUAL "msvc")
         set(Protobuf_Lib_Prefix         lib)
         set(Protobuf_protoc_Binary_Extension ".exe")
     else()

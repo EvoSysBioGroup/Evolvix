@@ -37,21 +37,21 @@ REM ****************************************************************************
 
 
 REM Check for an input text Quest filename
-IF [%1%]==[] ECHO No parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
-IF NOT EXIST %1% (
-    ECHO Quest filename %1% passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
+IF [%~1%]==[] ECHO No parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
+IF NOT EXIST "%~1%" (
+    ECHO Quest filename %1 passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
     EXIT /b
 )
 
 REM Check for an input Protobuf Quest filename
-IF [%2]==[] ECHO Not enough parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
-IF NOT EXIST %2%.epb (
-    ECHO Processed Quest filename %2%.epb passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
+IF [%~2%]==[] ECHO Not enough parameters passed to the Run_and_Plot.bat script. Exiting. && EXIT /b
+IF NOT EXIST "%~2%.epb" (
+    ECHO Processed Quest filename %~2%.epb passed to the Run_and_Plot.bat script invalid. File does not exist. Exiting.
     EXIT /b
 )
 
 REM Check for the mock flag to bypass actual running of the worker
-IF [%3] == ["-m"] (
+IF [%~3] == [-m] (
     SET MOCK_RUN=-m
 ) ELSE (
     SET MOCK_RUN=
@@ -76,10 +76,15 @@ ECHO Run_and_Plot.bat Log File. Timestamp: %ts%  > "%FIXED_LOG_PATH%"
 
 REM Check for a user defined R path
 IF DEFINED USER_DEFINED_RSCRIPT_PATH (
-	IF EXIST "%USER_DEFINED_RSCRIPT_PATH%\Rscript.exe" (
-		SET RSCRIPT_PATH=%USER_DEFINED_RSCRIPT_PATH%
-		SET RSCRIPT_BIN=%RSCRIPT_PATH%\Rscript.exe
-	) ELSE ECHO Unable to find the Rscript.exe file in %RSCRIPT_PATH%. Exiting. && EXIT /b
+    IF EXIST "%USER_DEFINED_RSCRIPT_PATH%\Rscript.exe" (
+        SET RSCRIPT_PATH=%USER_DEFINED_RSCRIPT_PATH%
+        SET RSCRIPT_BIN=%RSCRIPT_PATH%\Rscript.exe
+    ) ELSE (
+        ECHO Unable to find the Rscript.exe file in %RSCRIPT_PATH%.
+        IF [%MOCK_RUN%]==[] (
+            EXIT /b
+        )
+    )
 )
 
 
@@ -91,26 +96,29 @@ IF NOT DEFINED RSCRIPT_PATH FOR /F "delims=" %%d IN ('DIR /B ^"C:\Program Files 
 IF NOT DEFINED RSCRIPT_PATH FOR /F "delims=" %%d IN ('DIR /B ^"C:\R\R*^"') DO SET RSCRIPT_PATH=C:\R\%%d
 IF NOT DEFINED RSCRIPT_PATH FOR /F "delims=" %%d IN ('DIR /B ^"%COORD_ROOT_PATH%\..\..\..\..\..\..\R\b*^"') DO SET RSCRIPT_PATH=%COORD_ROOT_PATH%\..\..\..\..\..\..\R
 IF NOT DEFINED RSCRIPT_PATH (
-	ECHO. && ECHO. && ECHO.
-	ECHO *** Unable to find the R directory. *** Exiting.
-    ECHO Current path -> %CD%
-	ECHO. && ECHO. && ECHO.
-	EXIT /b
+    ECHO. && ECHO. && ECHO.
+    ECHO *** Unable to find the R directory.
+    ECHO. && ECHO. && ECHO.
+    IF [%MOCK_RUN%]==[] (
+        EXIT /b
+    )
 )
 
 REM Now look for the actual Rscript.exe binary file.  Could be 32 or 64 bit.  Prefer 64 bit.
 IF EXIST "%RSCRIPT_PATH%\bin\x64\Rscript.exe" (
-	SET RSCRIPT_PATH=%RSCRIPT_PATH%\bin\x64
-	SET RSCRIPT_BIN=%RSCRIPT_PATH%\bin\x64\Rscript.exe
+    SET RSCRIPT_PATH=%RSCRIPT_PATH%\bin\x64
+    SET RSCRIPT_BIN=%RSCRIPT_PATH%\bin\x64\Rscript.exe
 ) ELSE (
-	IF EXIST "%RSCRIPT_PATH%\bin\Rscript.exe" (
-		SET RSCRIPT_PATH=%RSCRIPT_PATH%\bin
-		SET RSCRIPT_BIN=%RSCRIPT_PATH%\bin\Rscript.exe
-	) ELSE (
-		ECHO Unable to find the Rscript.exe file in %RSCRIPT_PATH%. Exiting. && EXIT /b
-	)
+    IF EXIST "%RSCRIPT_PATH%\bin\Rscript.exe" (
+        SET RSCRIPT_PATH=%RSCRIPT_PATH%\bin
+        SET RSCRIPT_BIN=%RSCRIPT_PATH%\bin\Rscript.exe
+    ) ELSE (
+        ECHO Unable to find the Rscript.exe file in %RSCRIPT_PATH%.
+        IF [%MOCK_RUN%]==[] (
+            EXIT /b
+        )
+    )
 )
-
 
 SET MOST_RECENT_PATH=Results\Most_Recent
 SET TEMP_RESULT_PATH=Results\Temporary
