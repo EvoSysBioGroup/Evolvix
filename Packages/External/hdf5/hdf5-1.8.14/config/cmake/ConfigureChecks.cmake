@@ -119,8 +119,22 @@ endif (WINDOWS)
 # END of WINDOWS Hard code Values
 # ----------------------------------------------------------------------
 
-CHECK_FUNCTION_EXISTS (difftime          H5_HAVE_DIFFTIME)
-#CHECK_FUNCTION_EXISTS (gettimeofday      H5_HAVE_GETTIMEOFDAY)
+#-----------------------------------------------------------------------------
+# This MACRO is a wrapper to publish the test results so other projects don't
+# need to do the same test over again.
+#-----------------------------------------------------------------------------
+macro(CHECK_FUNCTION_EXISTS_ONCE NAME VARIABLE)
+  CHECK_FUNCTION_EXISTS(${NAME} ${VARIABLE})
+  if(${VARIABLE})
+    set(${VARIABLE} ${${VARIABLE}} CACHE INTERNAL "")
+  else()
+    set(${VARIABLE} OFF CACHE INTERNAL "")
+  endif()
+endmacro()
+
+# ----------------------------------------------------------------------
+CHECK_FUNCTION_EXISTS_ONCE (difftime          H5_HAVE_DIFFTIME)
+#CHECK_FUNCTION_EXISTS_ONCE (gettimeofday      H5_HAVE_GETTIMEOFDAY)
 #  Since gettimeofday is not defined any where standard, lets look in all the
 #  usual places. On MSVC we are just going to use ::clock()
 if (NOT MSVC)
@@ -162,7 +176,7 @@ endif (NOT MSVC)
 
 # Find the library containing clock_gettime()
 if (NOT WINDOWS)
-  CHECK_FUNCTION_EXISTS(clock_gettime CLOCK_GETTIME_IN_LIBC)
+  CHECK_FUNCTION_EXISTS_ONCE(clock_gettime CLOCK_GETTIME_IN_LIBC)
   CHECK_LIBRARY_EXISTS(rt clock_gettime "" CLOCK_GETTIME_IN_LIBRT)
   CHECK_LIBRARY_EXISTS(posix4 clock_gettime "" CLOCK_GETTIME_IN_LIBPOSIX4)
   if (CLOCK_GETTIME_IN_LIBC)
