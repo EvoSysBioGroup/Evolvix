@@ -67,19 +67,6 @@ set(EVOLVIX_BUILD_LLVM_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/llvm)
 set(Evolvix_Build_LLVM_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_LLVM.cmake.in)
 set(Evolvix_Build_LLVM_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_LLVM.cmake)
 
-# boost
-set(EVOLVIX_BOOST_MAJOR_VERSION "1")
-set(EVOLVIX_BOOST_MINOR_VERSION "56")
-set(EVOLVIX_BOOST_PATCH_VERSION "0")
-
-set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost)
-set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MAJOR_VERSION})
-set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_MINOR_VERSION})
-set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_BOOST_DIR}_${EVOLVIX_BOOST_PATCH_VERSION})
-set(Evolvix_Build_boost_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_Boost.cmake.in)
-set(Evolvix_Build_boost_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_Boost.cmake)
-set(EVOLVIX_BUILD_BOOST_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR})
-
 # muparser 
 set(EVOLVIX_SOURCE_MUPARSER_DIR         ${EVOLVIX_SOURCE_DEPS_DIR}/Free/muparser/muparser_v2_2_3)
 set(EVOLVIX_SOURCE_MUPARSER_MSVC_DIR    ${EVOLVIX_SOURCE_MUPARSER_DIR}/build/msvc2010)
@@ -141,9 +128,8 @@ set(EVOLVIX_SOURCE_ZLIB_DIR             ${EVOLVIX_SOURCE_PACKAGES_EXTERNAL_DIR}/
 set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
-function(Build_All_Evolvix_External_Dependencies)
+macro(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_LLVM()
-    Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
@@ -153,7 +139,7 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_szip()
     Set_Up_External_Project_zlib()
     Set_Up_External_Project_ncurses()
-endfunction()
+endmacro()
 
 
 # Build llvm using CMake
@@ -235,101 +221,6 @@ function(Set_Up_External_Project_LLVM)
     set(EVOLVIX_LLVM_LIBRARIES          "${EVOLVIX_LLVM_LIBRARIES}"             CACHE INTERNAL "")
     set(EVOLVIX_LLVM_LINK_LIBRARIES     "${EVOLVIX_LLVM_LINK_LIBRARIES}"        CACHE INTERNAL "")
     set(EVOLVIX_LLVM_D_LINK_LIBRARIES   "${EVOLVIX_LLVM_D_LINK_LIBRARIES}"      CACHE INTERNAL "")
-    
-endfunction()
-
-
-
-#
-# If you need to add a boost library, you need to add it to the source folder and then add the name below to the list of lib names
-#
-# Details on how to add a lib to the source can be found here:
-# https://evosysbio.atlassian.net/wiki/display/EDOCS/Including+Boost+Libraries
-#
-function(Set_Up_External_Project_boost)
-    if(TARGET boost)    
-		return()	
-    endif()
- 
-    add_custom_target(boost
-        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_boost_Out_Script}"
-    )
-
-	set(Visual_Studio FALSE)
-    # ToDo: Change boost lib names so 32 and 64 it lib names don't conflict
-    
-    set(Evolvix_boost_libs
-        atomic
-        chrono
-        context
-        date_time
-        exception
-        filesystem
-        locale
-        log
-        log_setup
-        prg_exec_monitor
-        program_options
-        regex
-        system
-        test_exec_monitor
-        thread
-        unit_test_framework
-    )
-
-    set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
-
-    if("${EVOLVIX_COMPILER}" STREQUAL "msvc")
-	    set(boost_Lib_Prefix    lib)
-
-        if(MSVC10)
-            set(boost_msvc_version vc100)
-        elseif(MSVC11)
-            set(boost_msvc_version vc110)
-        elseif(MSVC12)
-            set(boost_msvc_version vc120)
-        endif()
-		set(boost_Lib_Suffix    ${boost_Version}${CMAKE_STATIC_LIBRARY_SUFFIX}) 
-		set(boost_D_Lib_Suffix  -${boost_msvc_version}-mt-sgd-${boost_Lib_Suffix}) 
-		set(boost_Lib_Suffix    -${boost_msvc_version}-mt-s-${boost_Lib_Suffix})
-
-    else()
-	    set(boost_Lib_Prefix    ${CMAKE_STATIC_LIBRARY_PREFIX})
-		set(boost_D_Lib_Suffix  ${CMAKE_STATIC_LIBRARY_SUFFIX})
-		set(boost_Lib_Suffix    ${CMAKE_STATIC_LIBRARY_SUFFIX})
-
-    endif()
-
-    set(BOOST_DEBUG_LIBS)
-    set(BOOST_RELEASE_LIBS)
-
-    foreach(boost_lib ${Evolvix_boost_libs})
-        set(Boost_D_Lib_Name ${boost_Lib_Prefix}boost_${boost_lib}${boost_D_Lib_Suffix})
-        set(Boost_Lib_Name   ${boost_Lib_Prefix}boost_${boost_lib}${boost_Lib_Suffix})
-
-        list(APPEND BOOST_DEBUG_LIBS   ${Boost_D_Lib_Name})
-        list(APPEND BOOST_RELEASE_LIBS ${Boost_Lib_Name})
-
-        set(BOOST_VAR BOOST_${boost_lib}_LIB)
-        string(TOUPPER ${BOOST_VAR} BOOST_VAR)
-
-        add_library( ${BOOST_VAR} STATIC IMPORTED GLOBAL )
-        add_dependencies(${BOOST_VAR} boost)
-        
-        set_target_properties( ${BOOST_VAR} PROPERTIES
-            IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${Boost_D_Lib_Name}"
-            IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${Boost_Lib_Name}"
-        )
-        set_property(TARGET ${BOOST_VAR}
-            APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
-        )
-    endforeach()
-
-    configure_file(
-        ${Evolvix_Build_boost_In_Script}
-        ${Evolvix_Build_boost_Out_Script}
-        @ONLY
-    )
     
 endfunction()
 

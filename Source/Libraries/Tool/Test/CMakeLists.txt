@@ -42,8 +42,9 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_gmock()
-Set_Up_External_Project_boost()
+project(Tool_Tests)
+
+hunter_add_package(Boost)
 
 file(GLOB Tool_Tests_CPP_Files
     "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
@@ -51,13 +52,16 @@ file(GLOB Tool_Tests_CPP_Files
 
 add_executable(Tool_Tests ${Tool_Tests_CPP_Files})
 
-add_dependencies(Tool_Tests gmock gtest boost)
+add_dependencies(Tool_Tests gmock gtest)
 
+hunter_add_package(Boost)
+find_package(Boost REQUIRED)
 target_link_libraries(Tool_Tests
-                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
-                      gmock
-                      gmock_main
-                      gtest
+    "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
+    gmock
+    gmock_main
+    gtest
+    Boost::boost
 )
 
 add_test(Tool_Tests Tool_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_TOOL_DIR}/Test")

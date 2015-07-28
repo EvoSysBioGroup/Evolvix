@@ -42,11 +42,14 @@ add_executable(${test_target_name}
     ${source_files}
 )
 
+hunter_add_package(Boost COMPONENTS regex system filesystem)
+find_package(Boost CONFIG REQUIRED regex system filesystem)
+
 target_link_libraries(${test_target_name}
     ${EVOLVIX_TEST_STANDARD_LINK_LIBS}
-    BOOST_FILESYSTEM_LIB
-    BOOST_SYSTEM_LIB
-    BOOST_REGEX_LIB
+    PRIVATE Boost::filesystem
+    PRIVATE Boost::system
+    PRIVATE Boost::regex
 )
 
 add_test(${test_target_name}

@@ -50,9 +50,13 @@ add_dependencies(Logger_Tests gmock)
 
 add_test(Logger_Tests Logger_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_LOGGER_DIR}/Test")
 
+hunter_add_package(Boost)
+find_package(Boost REQUIRED)
 target_link_libraries(Logger_Tests
-                      Logger_Lib
-                      gmock
-                      gmock_main
-                      gtest
+    PRIVATE
+        Boost::boost
+        Logger_Lib
+        gmock
+        gmock_main
+        gtest
 )

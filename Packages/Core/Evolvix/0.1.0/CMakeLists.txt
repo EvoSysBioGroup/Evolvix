@@ -72,11 +72,13 @@ set(package_release_version 0)
 set(package_merge_version 0)
 
 # List the link libraries here so it's easier to set up a package
+hunter_add_package(Boost COMPONENTS program_options filesystem)
+find_package(Boost CONFIG REQUIRED program_options filesystem)
 set(package_link_libraries
     PRIVATE SystemInitializer_0_1_0
     PRIVATE Logger_Lib
-    PRIVATE BOOST_FILESYSTEM_LIB
-    PRIVATE BOOST_PROGRAM_OPTIONS_LIB
+    PRIVATE Boost::filesystem
+    PRIVATE Boost::program_options
 )
 
 # Set the compatability string. This can be anything, but the full package version makes accidentally linking disimilar version impossible

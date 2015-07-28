@@ -44,17 +44,20 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_gmock()
-Set_Up_External_Project_boost()
 
+
+hunter_add_package(Boost COMPONENTS program_options regex system filesystem)
+find_package(Boost CONFIG REQUIRED  program_options regex system filesystem)
 set(Libs_Needed_For_Tests
-    BOOST_FILESYSTEM_LIB
-    BOOST_SYSTEM_LIB
-    BOOST_PROGRAM_OPTIONS_LIB
-    BOOST_REGEX_LIB
-    gmock
-    gtest_main
-    gtest
-    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
+    PRIVATE
+        Boost::filesystem
+        Boost::system
+        Boost::program_options
+        Boost::regex
+        gmock
+        gtest_main
+        gtest
+        ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
 

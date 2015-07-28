@@ -42,7 +42,7 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories(${EVOLVIX_BUILD_DEPS_DIR}/include)
 endif()
 
-Set_Up_External_Project_boost()
+
 
 project(Coordinator)
 
@@ -70,14 +70,18 @@ add_library(Coordinator STATIC
 )
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
+hunter_add_package(Boost COMPONENTS log system filesystem)
+find_package(Boost CONFIG REQUIRED  log system filesystem)
 target_link_libraries (Coordinator
-    Evolvix_Parser_0_2_0
-    Evolvix_IntRep_0_2_0
-    Logger_Lib
-    Lex_Cast_Lib
-    BOOST_FILESYSTEM_LIB
-    BOOST_SYSTEM_LIB
-    BOOST_LOG_LIB
+    PUBLIC
+        Evolvix_IntRep_0_2_0
+    PRIVATE
+        Evolvix_Parser_0_2_0
+        Logger_Lib
+        Lex_Cast_Lib
+        Boost::filesystem
+        Boost::system
+        Boost::log
 )
 
 # Copy over the files necessary for testing after the test binary is built

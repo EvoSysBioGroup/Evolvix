@@ -62,12 +62,18 @@ add_library(DAE_IDAS_Dense_Lib STATIC
 	
 add_dependencies(DAE_IDAS_Dense_Lib idas)
 
+hunter_add_package(Boost)
+find_package(Boost REQUIRED)
+
 target_link_libraries(DAE_IDAS_Dense_Lib
-    Logger_Lib
-    Evolvix_IntRep_0_2_0
-    TIMESERIES_OBSERVER_0_1_0
-    MUPARSER_LIB
-    SUNDIALS_IDAS_LIB
-    SUNDIALS_NVECSER_LIB
+    PUBLIC
+        Evolvix_IntRep_0_2_0
+        TIMESERIES_OBSERVER_0_1_0
+    PRIVATE 
+        Boost::boost
+        Logger_Lib
+        MUPARSER_LIB
+        SUNDIALS_IDAS_LIB
+        SUNDIALS_NVECSER_LIB
 )
 

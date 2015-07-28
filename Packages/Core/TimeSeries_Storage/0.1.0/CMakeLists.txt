@@ -46,7 +46,7 @@ file(GLOB source_files "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 file(GLOB test_files "${CMAKE_CURRENT_SOURCE_DIR}/src/tests/*.cpp")
 
 Set_Up_External_Project_gmock()
-Set_Up_External_Project_boost()
+
 
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
 add_library(time_series_storage_lib EXCLUDE_FROM_ALL
@@ -54,23 +54,28 @@ add_library(time_series_storage_lib EXCLUDE_FROM_ALL
     ${source_files}
 )
 
+hunter_add_package(Boost COMPONENTS log log_setup system filesystem thread date_time)
+find_package(Boost CONFIG REQUIRED  log log_setup system filesystem thread date_time)
 target_link_libraries(time_series_storage_lib
-    redis_lib
-    BOOST_SYSTEM_LIB
-    BOOST_LOG_LIB
-    BOOST_FILESYSTEM_LIB #need to go after BOOST_LOG_LIB
-    BOOST_THREAD_LIB #need to go after BOOST_LOG_LIB
-    BOOST_DATE_TIME_LIB
-    BOOST_LOG_SETUP_LIB)   
+    PRIVATE
+        redis_lib
+        Boost::log
+        Boost::log_setup
+        Boost::system
+        Boost::filesystem
+        Boost::thread
+        Boost::date_time
+)
     
 add_executable(time_series_storage_tests EXCLUDE_FROM_ALL
     ${test_files}
 )
 target_link_libraries(time_series_storage_tests
-    PRIVATE time_series_storage_lib
-    PRIVATE gmock_main
-    PRIVATE gmock
-    PRIVATE gtest
+    PRIVATE
+        time_series_storage_lib
+        gmock_main
+        gmock
+        gtest
 )
 
 # If you want to use this package, you should re-enable this. Use at your own risk.

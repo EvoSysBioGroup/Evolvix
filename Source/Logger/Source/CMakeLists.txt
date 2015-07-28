@@ -42,7 +42,7 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_boost()
+
 
 add_library(Logger_Lib
                 "${CMAKE_CURRENT_SOURCE_DIR}/Logger.cpp"
@@ -51,13 +51,16 @@ add_library(Logger_Lib
                 "${EVOLVIX_HEADER_DIR}/Record.hpp"
 )
 
+hunter_add_package(Boost COMPONENTS log log_setup system filesystem thread date_time)
+find_package(Boost CONFIG REQUIRED  log log_setup system filesystem thread date_time)
 target_link_libraries(Logger_Lib
-    BOOST_SYSTEM_LIB
-    BOOST_LOG_LIB
-    BOOST_FILESYSTEM_LIB #need to go after BOOST_LOG_LIB
-    BOOST_THREAD_LIB #need to go after BOOST_LOG_LIB
-    BOOST_DATE_TIME_LIB
-    BOOST_LOG_SETUP_LIB
+    PRIVATE
+        Boost::log
+        Boost::log_setup
+        Boost::filesystem
+        Boost::system
+        Boost::thread
+        Boost::date_time
 )
 
 if(UNIX AND NOT APPLE) #if Linux

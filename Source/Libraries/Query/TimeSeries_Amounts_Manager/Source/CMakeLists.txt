@@ -42,7 +42,7 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_boost()
+
 
 #Gather all the header files for the TSM library
 file(GLOB TSM_Headers "${EVOLVIX_HEADER_DIR}/Query/TimeSeries_Amounts_Manager/*.hpp")

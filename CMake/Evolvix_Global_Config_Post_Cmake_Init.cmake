@@ -87,7 +87,7 @@ else()
 endif()
 
 if(UNIX AND NOT APPLE) #if Linux
-    find_package(Threads REQUIRED) #need to link this to anything that uses BOOST_LOG_LIB
+    find_package(Threads REQUIRED) #need to link this to anything that uses Boost:log
     check_library_exists(rt clock_gettime "time.h" HAVE_CLOCK_GETTIME)
     if(NOT HAVE_CLOCK_GETTIME)
         message(FATAL_ERROR "Could not find clock_gettime in the library rt.")

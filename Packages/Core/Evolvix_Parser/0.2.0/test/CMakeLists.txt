@@ -42,11 +42,13 @@ add_executable(${test_target_name}
     ${source_files}
 )
 
-target_link_libraries(${test_target_name}
+hunter_add_package(Boost COMPONENTS regex filesystem)
+find_package(Boost CONFIG REQUIRED regex filesystem)
+target_link_libraries(${test_target_name} PRIVATE
     ${target_name}
     Logger_Lib
-    BOOST_FILESYSTEM_LIB
-    BOOST_REGEX_LIB
+    Boost::filesystem
+    Boost::regex
     gtest
     ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )

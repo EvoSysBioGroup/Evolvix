@@ -45,15 +45,17 @@ add_library(Worker_Lib STATIC
 	"${CMAKE_CURRENT_SOURCE_DIR}/Worker.cpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/Model_Change.cpp"
 )
-	
-target_link_libraries(Worker_Lib
+
+hunter_add_package(Boost COMPONENTS program_options system filesystem)
+find_package(Boost CONFIG REQUIRED  program_options system filesystem)
+target_link_libraries(Worker_Lib PRIVATE
     Evolvix_IntRep_0_2_0
     Logger_Lib
     MUPARSER_LIB
     TIMESERIES_OBSERVER_0_1_0
-    BOOST_FILESYSTEM_LIB
-    BOOST_SYSTEM_LIB
-    BOOST_PROGRAM_OPTIONS_LIB
+    Boost::filesystem
+    Boost::system
+    Boost::program_options
 )
 
 if(UNIX AND NOT APPLE) #if Linux
@@ -78,10 +80,15 @@ add_executable(Worker_MultiWorker
     "${EVOLVIX_HEADER_DIR}/Workers/worker_multiworker.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/worker_multiworker.cpp"
 )
+
+hunter_add_package(Boost)
+find_package(Boost REQUIRED)
 target_link_libraries(Worker_MultiWorker
-	Worker_Lib
-	SSA_SDM_Lib
-	DAE_IDAS_Dense_Lib
+    PRIVATE
+    	Worker_Lib
+    	SSA_SDM_Lib
+    	DAE_IDAS_Dense_Lib
+        Boost::boost
 )
 
 

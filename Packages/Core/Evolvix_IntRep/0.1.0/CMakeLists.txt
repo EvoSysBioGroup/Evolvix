@@ -75,9 +75,14 @@ set(package_release_version 0)
 set(package_merge_version   0)
 
 # List the link libraries here so it's easier to set up a package
+hunter_add_package(Boost)
+find_package(Boost REQUIRED)
 set(package_link_libraries
-    PRIVATE Logger_Lib
-    PUBLIC  QuestProto_0_1_0
+    PUBLIC
+        Boost::boost
+        QuestProto_0_1_0
+    PRIVATE
+        Logger_Lib
 )
 
 ###############################################################################

@@ -71,10 +71,14 @@ set(package_release_version 0)
 set(package_merge_version   0)
 
 # List the link libraries here so it's easier to set up a package
+hunter_add_package(Boost COMPONENTS program_options)
+find_package(Boost CONFIG REQUIRED program_options)
 set(package_link_libraries
-    PUBLIC Coordinator
-    PRIVATE Logger_Lib
-    PRIVATE BOOST_PROGRAM_OPTIONS_LIB
+    PUBLIC
+        Coordinator
+    PRIVATE
+        Logger_Lib
+        Boost::program_options
 )
 
 # Set the compatability string. This can be anything, but the full package version makes accidentally linking disimilar version impossible

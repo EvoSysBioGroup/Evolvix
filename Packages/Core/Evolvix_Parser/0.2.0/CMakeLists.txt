@@ -74,10 +74,12 @@ set(package_release_version 0)
 set(package_merge_version   0)
 
 # List the link libraries here so it's easier to set up a package
+hunter_add_package(Boost COMPONENTS filesystem)
+find_package(Boost CONFIG REQUIRED  filesystem)
 set(package_link_libraries
     PRIVATE Logger_Lib
     PRIVATE Generated_Parser_0_2_0
-    PRIVATE BOOST_FILESYSTEM_LIB
+    PRIVATE Boost::filesystem
     PUBLIC Evolvix_IntRep_0_2_0
 )
 

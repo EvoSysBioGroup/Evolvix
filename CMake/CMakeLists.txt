@@ -65,6 +65,12 @@ if(EVOLVIX_EXIT_BEFORE_META_BUILD)
     return()
 endif()
 
+include("HunterGate.cmake")
+HunterGate(
+    URL "https://github.com/ruslo/hunter/archive/v0.10.9.tar.gz"
+    SHA1 "53b198e364dc7bc8360fc545f798563229bd7e20"
+)
+
 # Set the project name.
 project(Evolvix)
 
@@ -72,14 +78,14 @@ set(APPLICATION_NAME ${PROJECT_NAME})
 
 option (EVOLVIX_ENABLE_DEPENDENCY_WARNINGS "Show compiler warnings for external dependencies?" OFF)
 
-include("${CMAKE_MODULE_PATH}/Evolvix_Global_Config_Post_Cmake_Init.cmake")
+include("${CMAKE_SOURCE_DIR}/Evolvix_Global_Config_Post_Cmake_Init.cmake")
 
 include("${EVOLVIX_CMAKE_UTILITY_PATH}/CompilerChecks.cmake")
 include("${EVOLVIX_CMAKE_UTILITY_PATH}/Configure_Version_Header.cmake")
 
 include(CTest)
 
-include("${CMAKE_MODULE_PATH}/Evolvix_External_Dependencies.cmake")
+include("${CMAKE_SOURCE_DIR}/Evolvix_External_Dependencies.cmake")
 
 # Set up all the external projects included in the Evolvix repository
 Build_All_Evolvix_External_Dependencies()
@@ -148,7 +154,7 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
                 
 endif()
 
-include("${CMAKE_MODULE_PATH}/Evolvix_CPack_Config.cmake")
+include("${CMAKE_SOURCE_DIR}/Evolvix_CPack_Config.cmake")
 
 
 

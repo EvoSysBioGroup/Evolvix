@@ -67,11 +67,16 @@ add_library(SSA_SDM_Lib STATIC
     ${SSA_SDM_CPP_Files}
 )
 
+hunter_add_package(Boost)
+find_package(Boost REQUIRED)
 target_link_libraries(SSA_SDM_Lib
-    Evolvix_IntRep_0_2_0
-    Logger_Lib
-    TIMESERIES_OBSERVER_0_1_0
-    MUPARSER_LIB
+    PUBLIC
+        Evolvix_IntRep_0_2_0
+        TIMESERIES_OBSERVER_0_1_0
+    PRIVATE
+        Boost::boost
+        Logger_Lib
+        MUPARSER_LIB
 )
 
 

@@ -42,7 +42,9 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_boost()
+
+
+project(Lex_Cast)
 
 set(Lex_Cast_Header "${EVOLVIX_SOURCE_DIR}/Evolvix_Headers/Tool/Lex_Cast.hpp")
 set(Lex_Cast_CPP_File "${CMAKE_CURRENT_SOURCE_DIR}/Lex_Cast.cpp")
@@ -51,7 +53,11 @@ add_library(Lex_Cast_Lib STATIC
 	${Lex_Cast_Header} 
 	${Lex_Cast_CPP_File})
 
-add_dependencies(Lex_Cast_Lib boost)
+hunter_add_package(Boost)
+find_package(Boost REQUIRED)
+target_link_libraries(Lex_Cast_Lib
+    PRIVATE Boost::boost
+)
 
 install(TARGETS Lex_Cast_Lib EXPORT ${EXPORT_NAME}
   LIBRARY DESTINATION "${PACKAGE_LIB_DIR}"

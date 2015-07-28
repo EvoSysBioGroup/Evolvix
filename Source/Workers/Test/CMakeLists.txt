@@ -44,16 +44,19 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
 endif()
 
 Set_Up_External_Project_gmock()
-Set_Up_External_Project_boost()
 
+
+hunter_add_package(Boost COMPONENTS program_options system filesystem)
+find_package(Boost CONFIG REQUIRED  program_options system filesystem)
 set(Common_Worker_Test_Libs
-    BOOST_FILESYSTEM_LIB
-    BOOST_SYSTEM_LIB
-    BOOST_PROGRAM_OPTIONS_LIB
-    gmock
-    gtest_main
-    gtest
-    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
+    PRIVATE
+        Boost::filesystem
+        Boost::system
+        Boost::program_options
+        gmock
+        gtest_main
+        gtest
+        ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
 
@@ -74,10 +77,13 @@ add_dependencies(Worker_Tests
 	gtest
 )
 
+hunter_add_package(Boost COMPONENTS regex)
+find_package(Boost CONFIG REQUIRED  regex)
 target_link_libraries(Worker_Tests
 	${Common_Worker_Test_Libs}
-	Worker_Lib
-    BOOST_REGEX_LIB
+	PRIVATE
+        Worker_Lib
+        Boost::regex
 )
 
 add_test(Worker_Tests Worker_Tests
