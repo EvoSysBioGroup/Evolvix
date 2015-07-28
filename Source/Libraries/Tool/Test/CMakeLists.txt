@@ -55,7 +55,7 @@ add_executable(Tool_Tests ${Tool_Tests_CPP_Files})
 add_dependencies(Tool_Tests gmock gtest)
 
 hunter_add_package(Boost)
-find_package(Boost REQUIRED)
+find_package(Boost CONFIG REQUIRED)
 target_link_libraries(Tool_Tests
     "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
     gmock

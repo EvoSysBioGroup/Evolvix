@@ -82,7 +82,7 @@ add_executable(Worker_MultiWorker
 )
 
 hunter_add_package(Boost)
-find_package(Boost REQUIRED)
+find_package(Boost CONFIG REQUIRED)
 target_link_libraries(Worker_MultiWorker
     PRIVATE
     	Worker_Lib

@@ -67,8 +67,8 @@ endif()
 
 include("HunterGate.cmake")
 HunterGate(
-    URL "https://github.com/ruslo/hunter/archive/v0.10.9.tar.gz"
-    SHA1 "53b198e364dc7bc8360fc545f798563229bd7e20"
+    URL "https://github.com/ruslo/hunter/archive/v0.12.3.tar.gz"
+    SHA1 "0dc8f1acca07afbe2c291f4c5555cfd88e49e372"
 )
 
 # Set the project name.

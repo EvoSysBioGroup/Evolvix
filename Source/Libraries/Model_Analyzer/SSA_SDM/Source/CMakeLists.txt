@@ -68,7 +68,7 @@ add_library(SSA_SDM_Lib STATIC
 )
 
 hunter_add_package(Boost)
-find_package(Boost REQUIRED)
+find_package(Boost CONFIG REQUIRED)
 target_link_libraries(SSA_SDM_Lib
     PUBLIC
         Evolvix_IntRep_0_2_0

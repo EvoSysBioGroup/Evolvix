@@ -76,7 +76,7 @@ set(package_merge_version   0)
 
 # List the link libraries here so it's easier to set up a package
 hunter_add_package(Boost)
-find_package(Boost REQUIRED)
+find_package(Boost CONFIG REQUIRED)
 set(package_link_libraries
     PUBLIC
         Boost::boost

@@ -52,11 +52,16 @@ file(GLOB package_src_files
     "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp"
 )
 add_library(${my_target_name} ${package_src_files})
+
+
+hunter_add_package(hdf5)
+find_package(ZLIB CONFIG REQUIRED)
+find_package(szip CONFIG REQUIRED)
+find_package(hdf5 CONFIG REQUIRED)
+
 target_link_libraries(${my_target_name}
     PUBLIC hdf5
     PRIVATE Logger_Lib
-    PUBLIC zlib
-    PUBLIC szip
 )
 set_property(TARGET ${my_target_name}
     APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"

@@ -63,7 +63,7 @@ add_library(DAE_IDAS_Dense_Lib STATIC
 add_dependencies(DAE_IDAS_Dense_Lib idas)
 
 hunter_add_package(Boost)
-find_package(Boost REQUIRED)
+find_package(Boost CONFIG REQUIRED)
 
 target_link_libraries(DAE_IDAS_Dense_Lib
     PUBLIC

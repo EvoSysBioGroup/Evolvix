@@ -54,7 +54,7 @@ add_library(Lex_Cast_Lib STATIC
 	${Lex_Cast_CPP_File})
 
 hunter_add_package(Boost)
-find_package(Boost REQUIRED)
+find_package(Boost CONFIG REQUIRED)
 target_link_libraries(Lex_Cast_Lib
     PRIVATE Boost::boost
 )

@@ -74,13 +74,6 @@ set(EVOLVIX_BUILD_MUPARSER_DIR          ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/muparser
 set(Evolvix_Build_muParser_In_Script    ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_muParser.cmake.in)
 set(Evolvix_Build_muParser_Out_Script   ${Evolvix_Build_Scripts_Path}/Build_muParser.cmake)
 
-# ncurses
-set(EVOLVIX_SOURCE_NCURSES_DIR          ${EVOLVIX_SOURCE_PACKAGES_EXTERNAL_DIR}/ncurses/ncurses-5.9)
-set(EVOLVIX_BUILD_NCURSES_SCRIPT        ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/Build_muParser.cmake)
-set(EVOLVIX_BUILD_NCURSES_DIR           ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/ncurses)
-set(Evolvix_Build_ncurses_In_Script     ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_ncurses.cmake.in)
-set(Evolvix_Build_ncurses_Out_Script    ${Evolvix_Build_Scripts_Path}/Build_ncurses.cmake)
-
 # ZeroMQ
 set(EVOLVIX_SOURCE_ZEROMQ_DIR           ${EVOLVIX_SOURCE_PACKAGES_EXTERNAL_DIR}/zeromq/4.0.4)
 set(EVOLVIX_SOURCE_ZEROMQ_MSVC_DIR      ${EVOLVIX_SOURCE_ZEROMQ_DIR}/builds/msvc)
@@ -113,21 +106,6 @@ set(EVOLVIX_BUILD_GMOCK_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/gmock)
 set(EVOLVIX_SOURCE_GTEST_DIR            ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
 set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
 
-# HDF5
-set(EVOLVIX_SOURCE_HDF5_DIR             ${EVOLVIX_SOURCE_PACKAGES_EXTERNAL_DIR}/hdf5)
-set(EVOLVIX_BUILD_HDF5_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/hdf5)
-set(Evolvix_Build_HDF5_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_hdf5.cmake.in)
-set(Evolvix_Build_HDF5_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_hdf5.cmake)
-
-# Szip
-set(EVOLVIX_SOURCE_SZIP_DIR             ${EVOLVIX_SOURCE_PACKAGES_EXTERNAL_DIR}/szip/szip_2_1)
-set(EVOLVIX_BUILD_SZIP_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/szip)
-
-# zlib
-set(EVOLVIX_SOURCE_ZLIB_DIR             ${EVOLVIX_SOURCE_PACKAGES_EXTERNAL_DIR}/zlib/zlib_1_2_8)
-set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
-
-
 macro(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_LLVM()
     Set_Up_External_Project_gmock()
@@ -135,10 +113,6 @@ macro(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_zeromq()
     Set_Up_External_Project_IDAS()
-    Set_Up_External_Project_HDF5()
-    Set_Up_External_Project_szip()
-    Set_Up_External_Project_zlib()
-    Set_Up_External_Project_ncurses()
 endmacro()
 
 
@@ -441,138 +415,3 @@ function(Set_Up_External_Project_IDAS)
     )
 
 endfunction()
-
-
-
-# Build HDF5 using a script.  HDF5 has a really nice CMake setup, and it seems easier to configure it externally to Evolvix.
-# HDF5 also doesn't seem to play nice with Xcode, so building it using make seems to be more straightforward.
-function(Set_Up_External_Project_HDF5)
-    if(TARGET hdf5)
- 		return()
-	endif()
-	
-    Set_Up_External_Project_szip()
-    Set_Up_External_Project_zlib()
-    
-    add_subdirectory("${EVOLVIX_SOURCE_HDF5_DIR}" "${EVOLVIX_BUILD_HDF5_DIR}")
-    
-endfunction()
-
-
-
-
-# Build szip using CMake
-function(Set_Up_External_Project_szip)
-    if(TARGET szip)
- 		return()
-	endif()
-    
-    set(SZIP_EXTERNALLY_CONFIGURED 1)
-    set(SZIP_ENABLE_ENCODING 1)
-    
-    set(CMAKE_C_FLAGS)
-    
-    add_subdirectory("${EVOLVIX_SOURCE_SZIP_DIR}" "${EVOLVIX_BUILD_SZIP_DIR}")
-    set(SZIP_DIR "${EVOLVIX_BUILD_SZIP_DIR}" CACHE INTERNAL "")
-
-    if(NOT EVOLVIX_ENABLE_DEPENDENCY_WARNINGS)
-        if(HAS_DISABLE_ALL_WARNINGS)
-            set(szip_compile_flags PRIVATE ${DISABLE_ALL_WARNINGS})
-        else()
-            if(HAS_NO_BITWISE_OP_PARENTHESES)
-                set(szip_compile_flags PRIVATE ${NO_BITWISE_OP_PARENTHESES})
-            endif()
-            if(HAS_NO_EXTERN_INITIALIZER)
-                list(APPEND szip_compile_flags PRIVATE ${NO_EXTERN_INITIALIZER})
-            endif()
-        endif()
-    endif()
-
-    if(HAS_MULTIPROCESSOR_COMPILATION)
-        list(APPEND szip_compile_flags PRIVATE ${MULTIPROCESSOR_COMPILATION})
-    endif()
-        
-    if(DEFINED szip_compile_flags)
-        target_compile_options(szip         ${szip_compile_flags})
-        target_compile_options(szip_example ${szip_compile_flags})
-    endif()
-
-endfunction()
-
-
-# Build zlib using CMake
-function(Set_Up_External_Project_zlib)
-
-    if(TARGET zlib)
- 		return()
-	endif()
-        
-    set(ZLIB_EXTERNALLY_CONFIGURED 1)
-
-    add_subdirectory("${EVOLVIX_SOURCE_ZLIB_DIR}" "${EVOLVIX_BUILD_ZLIB_DIR}")
-    set(ZLIB_DIR "${EVOLVIX_BUILD_ZLIB_DIR}" CACHE INTERNAL "")
-
-    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib")
-        execute_process(
-            COMMAND ${CMAKE_COMMAND} -E make_directory "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib"
-        )
-    endif()
-    
-    if(NOT EXISTS "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib/zlib.h")
-        execute_process(
-            COMMAND ${CMAKE_COMMAND} -E copy "${EVOLVIX_SOURCE_ZLIB_DIR}/zlib.h" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/zlib"
-        )
-    endif()
-
-    if(NOT EVOLVIX_ENABLE_DEPENDENCY_WARNINGS)
-        if(HAS_DISABLE_ALL_WARNINGS)
-            set(zlib_compile_flags PRIVATE ${DISABLE_ALL_WARNINGS})
-        endif()
-    endif()
-
-    if(HAS_MULTIPROCESSOR_COMPILATION)
-        list(APPEND zlib_compile_flags PRIVATE ${MULTIPROCESSOR_COMPILATION})
-    endif()
-        
-    if(DEFINED zlib_compile_flags)
-        target_compile_options(zlib         ${zlib_compile_flags})
-        target_compile_options(zlib_example ${zlib_compile_flags})
-    endif()
-
-endfunction()
-
-
-# Built using a script
-function(Set_Up_External_Project_ncurses)
-    if(TARGET ncurses)
-        return()
-    endif()  
-   
-    set(NCURSES_LIB_NAME  ${CMAKE_STATIC_LIBRARY_PREFIX}ncursesw${CMAKE_STATIC_LIBRARY_SUFFIX})
-
-    configure_file(
-        ${Evolvix_Build_ncurses_In_Script}
-        ${Evolvix_Build_ncurses_Out_Script}
-        @ONLY
-    )
-    
-    add_custom_target(ncurses
-        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_ncurses_Out_Script}"
-    )
-    
-    add_library( NCURSES_LIB STATIC IMPORTED GLOBAL )
-    add_dependencies( NCURSES_LIB ncurses )
-    
-    set_target_properties( NCURSES_LIB PROPERTIES
-        IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${NCURSES_LIB_NAME}"
-        IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${NCURSES_LIB_NAME}"
-    )
-    set_property(TARGET ncurses
-        APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
-    )
-
-endfunction()
-
-
-
-
