@@ -1,4 +1,4 @@
-/Build/*
+/Build
 *.pyc
 .DS_Store
 /DesignDocs/*

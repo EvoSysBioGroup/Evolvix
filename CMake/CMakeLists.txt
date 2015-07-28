@@ -65,6 +65,7 @@ if(EVOLVIX_EXIT_BEFORE_META_BUILD)
     return()
 endif()
 
+set(HUNTER_ROOT "${CMAKE_SOURCE_DIR}/Build_Cache")
 include("HunterGate.cmake")
 HunterGate(
     URL "https://github.com/ruslo/hunter/archive/v0.12.3.tar.gz"
