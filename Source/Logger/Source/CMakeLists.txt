@@ -63,7 +63,7 @@ target_link_libraries(Logger_Lib
 )
 
 if(UNIX AND NOT APPLE) #if Linux
-    target_link_libraries(Logger_Lib ${CMAKE_THREAD_LIBS_INIT} rt)
+    target_link_libraries(Logger_Lib PRIVATE ${CMAKE_THREAD_LIBS_INIT} rt)
 endif()
 
 install(TARGETS Logger_Lib EXPORT ${EXPORT_NAME}

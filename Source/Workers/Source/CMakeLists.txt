@@ -59,7 +59,7 @@ target_link_libraries(Worker_Lib PRIVATE
 )
 
 if(UNIX AND NOT APPLE) #if Linux
-   target_link_libraries(Worker_Lib rt) #already checked that rt exists
+   target_link_libraries(Worker_Lib PRIVATE rt) #already checked that rt exists
 endif()
 
 #######################
