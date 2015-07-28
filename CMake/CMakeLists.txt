@@ -97,8 +97,11 @@ add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Source"     "${EVOLVIX_BUILD_LOGG
 #  Add executables of the Evolvix project to the build system
 ##
 
-add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	    "${EVOLVIX_BUILD_WORKERS_DIR}")
-add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
+# 2015-07-27 Disabled by LL for experimenting with the new Evolvix_Core_Interpreter
+#            which should be built automatically with the packages below.
+
+# add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Source"	    "${EVOLVIX_BUILD_WORKERS_DIR}")
+# add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_SOURCE_DIR}" "${EVOLVIX_BUILD_COORDINATOR_DIR}")
 
 
 #######################
@@ -115,8 +118,8 @@ add_subdirectory("${EVOLVIX_SOURCE_PACKAGES_DIR}" "${EVOLVIX_BUILD_PACKAGES_DIR}
 #  Add additional targets
 ##
 
-add_subdirectory("${DOCUMENTATION_SOURCE_DIR}" "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
-add_subdirectory("${DESIGN_DOCS_SOURCE_DIR}" "${EVOLVIX_BUILD_DESIGN_DOCS_DIR}")
+# add_subdirectory("${DOCUMENTATION_SOURCE_DIR}" "${EVOLVIX_BUILD_DOCUMENTATION_DIR}")
+# add_subdirectory(  "${DESIGN_DOCS_SOURCE_DIR}" "${EVOLVIX_BUILD_DESIGN_DOCS_DIR}")
 
 #######################
 ##
@@ -128,23 +131,23 @@ if(NOT EVOLVIX_DONT_GENERATE_TEST_TARGETS)
         find_package(Threads) #need this for gtest
     endif()
 
-    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
-        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
+#    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/SSA_SDM/Test"
+#        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/SSA_SDM/Test")
 
 #    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Model_Analyzer/CFD/Test"
 #        "${EVOLVIX_BUILD_LIB_DIR}/Model_Analyzer/CFD/Test")
         
-    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Test"
-        "${EVOLVIX_BUILD_LIB_DIR}/Tool/Test")
+#    add_subdirectory("${EVOLVIX_SOURCE_LIB_DIR}/Tool/Test"
+#        "${EVOLVIX_BUILD_LIB_DIR}/Tool/Test")
 
     add_subdirectory("${EVOLVIX_SOURCE_LOGGER_DIR}/Test"
         "${EVOLVIX_BUILD_LOGGER_DIR}/Test")
 
-    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
-        "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
+#    add_subdirectory("${EVOLVIX_SOURCE_WORKERS_DIR}/Test"
+#        "${EVOLVIX_BUILD_WORKERS_DIR}/Test")
         
-    add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_TEST_DIR}"
-        "${EVOLVIX_TEST_COORDINATOR_DIR}")
+#    add_subdirectory("${EVOLVIX_SOURCE_COORDINATOR_TEST_DIR}"
+#        "${EVOLVIX_TEST_COORDINATOR_DIR}")
                 
 endif()
 

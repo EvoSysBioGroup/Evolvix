@@ -1,9 +1,17 @@
-[submodule "Documentation"]
-	path = Documentation
-	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-Documentation
-[submodule "DesignDocs"]
-	path = DesignDocs
-	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-DesignDocs
+
+# LL: 2015-07-27
+#     Removed Submodules for documentation from the 
+#     main repo, as they create too much trouble with 
+#     detached HEAD branches that risk losing commits.
+#     The Evolvix Home Folder will have other mechanisms
+#     to keep versions in sync.
+
+#[submodule "Documentation"]
+#	path = Documentation
+#	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-Documentation
+#[submodule "DesignDocs"]
+#	path = DesignDocs
+#	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-DesignDocs
 [submodule "Packages/External/Timeseries_Observer/0.1.0/Source"]
 	path = Packages/External/Timeseries_Observer/0.1.0/Source
 	url = gitolite@esbg-git-1.discovery.wisc.edu:RMODEL_IFL_TimeSeriesObserver

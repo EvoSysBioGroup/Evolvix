@@ -1,7 +1,22 @@
 /Build/*
 *.pyc
 .DS_Store
+
+
+
+# LL: 2015-07-27
+#     Removed Submodules for documentation from the 
+#     main repo, as they create too much trouble with 
+#     detached HEAD branches that risk losing commits.
+#     The Evolvix Home Folder will have other mechanisms
+#     to keep versions in sync.
+
+# Just leave empty place-holders here that are not committed 
+# with this repo here and can house independent repos that 
+# will later have to be committed independently. 
+
 /DesignDocs/*
-!/DesignDocs/.git
 /Documentation/*
-!/Documentation/.git
+
+#!/DesignDocs/.git
+#!/Documentation/.git
