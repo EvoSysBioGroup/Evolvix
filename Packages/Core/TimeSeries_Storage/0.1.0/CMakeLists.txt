@@ -45,8 +45,6 @@ file(GLOB header_files "${CMAKE_CURRENT_SOURCE_DIR}/include/time_series_storage/
 file(GLOB source_files "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 file(GLOB test_files "${CMAKE_CURRENT_SOURCE_DIR}/src/tests/*.cpp")
 
-Set_Up_External_Project_gmock()
-
 
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
 add_library(time_series_storage_lib EXCLUDE_FROM_ALL
@@ -72,9 +70,7 @@ add_executable(time_series_storage_tests EXCLUDE_FROM_ALL
 target_link_libraries(time_series_storage_tests
     PRIVATE
         time_series_storage_lib
-        gmock_main
-        gmock
-        gtest
+        ${EVOLVIX_TEST_STANDARD_LINK_LIBS}
 )
 
 # If you want to use this package, you should re-enable this. Use at your own risk.

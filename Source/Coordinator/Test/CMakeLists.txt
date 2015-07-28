@@ -43,20 +43,19 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_gmock()
-
-
 hunter_add_package(Boost COMPONENTS program_options regex system filesystem)
 find_package(Boost CONFIG REQUIRED  program_options regex system filesystem)
+
+hunter_add_package(GTest)
+find_package(GTest CONFIG REQUIRED)
+
 set(Libs_Needed_For_Tests
     PRIVATE
+        GTest::gtest
         Boost::filesystem
         Boost::system
         Boost::program_options
         Boost::regex
-        gmock
-        gtest_main
-        gtest
         ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
@@ -69,11 +68,6 @@ project(Coordinator_Tests)
 
 add_executable(Coordinator_Tests
     "${CMAKE_CURRENT_SOURCE_DIR}/Coordinator_Tests.cpp"
-)
-
-add_dependencies(Coordinator_Tests
-	gmock
-	gtest
 )
 
 target_link_libraries(Coordinator_Tests

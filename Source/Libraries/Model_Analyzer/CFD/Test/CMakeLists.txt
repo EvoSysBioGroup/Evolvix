@@ -42,21 +42,21 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_gmock()
-
 file(GLOB CFD_Tests_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
 add_executable(CFD_Tests
     ${CFD_Tests_CPP_Files}
     "${EVOLVIX_HEADER_DIR}/Tool/Mock_Random_Number_Generator")
 
+hunter_add_package(GTest)
+find_package(GTest CONFIG REQUIRED)
+    
 target_link_libraries(CFD_Tests
-                      CFD_Lib
-                      TIMESERIES_OBSERVER_0_1_0
-                      gmock
-                      gmock_main
-                      gtest
-                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
+    PRIVATE
+        CFD_Lib
+        TIMESERIES_OBSERVER_0_1_0
+        GTest::gtest
+        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 
 add_test(CFD_Tests CFD_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_CFD_DIR}/Test")

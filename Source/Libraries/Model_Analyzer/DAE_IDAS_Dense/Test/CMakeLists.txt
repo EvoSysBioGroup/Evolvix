@@ -42,18 +42,18 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_gmock()
-
 add_executable(DAE_IDAS_Dense_Tests "${CMAKE_CURRENT_SOURCE_DIR}/DAE_IDAS_Dense_Tests.cpp")
 
 add_test(DAE_IDAS_Dense_Tests DAE_IDAS_Dense_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_DAE_IDAS_DIR}/Test")
 
+hunter_add_package(GTest)
+find_package(GTest CONFIG REQUIRED)
+
 target_link_libraries(DAE_IDAS_Dense_Tests
-                      DAE_IDAS_Dense_Lib
-                      TIMESERIES_OBSERVER_0_1_0
-                      "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
-                      gmock
-                      gmock_main
-                      gtest
+    PRIVATE
+        GTest::gtest
+        DAE_IDAS_Dense_Lib
+        TIMESERIES_OBSERVER_0_1_0
+        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 

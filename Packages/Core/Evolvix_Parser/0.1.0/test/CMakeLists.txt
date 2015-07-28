@@ -46,11 +46,9 @@ hunter_add_package(Boost COMPONENTS regex filesystem)
 find_package(Boost CONFIG REQUIRED regex filesystem)
 target_link_libraries(${test_target_name} PRIVATE
     ${target_name}
-    Logger_Lib
+    ${EVOLVIX_TEST_STANDARD_LINK_LIBS}
     Boost::filesystem
     Boost::regex
-    gtest
-    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
 )
 
 add_custom_command(

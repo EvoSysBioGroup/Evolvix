@@ -42,19 +42,19 @@ if(${CMAKE_SOURCE_DIR} EQUAL ${CMAKE_CURRENT_LIST_DIR})
     include_directories("${EVOLVIX_BUILD_DEPS_DIR}/include")
 endif()
 
-Set_Up_External_Project_gmock()
-
 file(GLOB SSA_SDM_Test_CPP_Files "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
 add_executable(SSA_SDM_Tests ${SSA_SDM_Test_CPP_Files} ${SSA_SDM_Test_Headers})
 
+hunter_add_package(GTest)
+find_package(GTest CONFIG REQUIRED)
+
 target_link_libraries(SSA_SDM_Tests
-                        SSA_SDM_Lib
-                        TIMESERIES_OBSERVER_0_1_0
-                        gmock
-                        gmock_main
-                        gtest
-                        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
+    PRIVATE
+        SSA_SDM_Lib
+        TIMESERIES_OBSERVER_0_1_0
+        GTest::main
+        "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
 )
 
 add_test(SSA_SDM_Tests SSA_SDM_Tests WORKING_DIRECTORY "${EVOLVIX_BUILD_SSA_SDM_DIR}/Test")

@@ -98,17 +98,8 @@ set(EVOLVIX_BUILD_IDAS_DIR              ${EVOLVIX_BUILD_SUNDIALS_DIR}/idas)
 set(Evolvix_Build_IDAS_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_IDAS.cmake.in)
 set(Evolvix_Build_IDAS_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_IDAS.cmake)
 
-# gmock
-set(EVOLVIX_SOURCE_GMOCK_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/google/gmock-1.7.0)
-set(EVOLVIX_BUILD_GMOCK_DIR             ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/gmock)
-
-# gtest
-set(EVOLVIX_SOURCE_GTEST_DIR            ${EVOLVIX_SOURCE_GMOCK_DIR}/gtest)
-set(EVOLVIX_BUILD_GTEST_DIR             ${EVOLVIX_BUILD_GMOCK_DIR}/gtest)
-
 macro(Build_All_Evolvix_External_Dependencies)
 #    Set_Up_External_Project_LLVM()
-    Set_Up_External_Project_gmock()
     Set_Up_External_Project_protocol_buffers()
     Set_Up_External_Project_muparser()
     Set_Up_External_Project_zeromq()
@@ -197,23 +188,6 @@ function(Set_Up_External_Project_LLVM)
     set(EVOLVIX_LLVM_D_LINK_LIBRARIES   "${EVOLVIX_LLVM_D_LINK_LIBRARIES}"      CACHE INTERNAL "")
     
 endfunction()
-
-
-# This builds both gmock and gtest using their project cmake configuration, but added as a sub-directory, as though it was part of our project
-# I did this because it only build as debug when it was added as an external project.  Maybe that was my fault or not, but this was an easy fix.
-function(Set_Up_External_Project_gmock)
-    if(TARGET gmock AND TARGET gtest)
- 		return()
-	endif()
-    
-    add_subdirectory("${EVOLVIX_SOURCE_GMOCK_DIR}" "${EVOLVIX_BUILD_GMOCK_DIR}")
-
-	execute_process(
-		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GMOCK_DIR}/include/gmock" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/gmock"
-		COMMAND ${CMAKE_COMMAND} -E copy_directory "${EVOLVIX_SOURCE_GTEST_DIR}/include/gtest" "${EVOLVIX_BUILD_DEPS_HEADER_DIR}/gtest"
-	)
-endfunction()
-
 
 
 # Built using a script
@@ -342,11 +316,6 @@ function(Set_Up_External_Project_zeromq)
 
 endfunction()
 
-
-# IDAS is an interesting dependency.  It comes with it's own cmake setup, but it wouldn't take the settings to statically link to
-# to the C++ runtime libs on Windows.  It also would build every time, regardless of changes or not.  Pretty annoying since it triggered
-# a cascade of rebuilding. It had been included as a sub-directory, but I decided to script it instead.  Seems better this way, especially since
-# the config header wasn't always copied correctly.  This way it's always configured correctly and installed where it should be.
 
 function(Set_Up_External_Project_IDAS)
     if(TARGET idas)

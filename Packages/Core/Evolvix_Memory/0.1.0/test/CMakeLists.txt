@@ -33,12 +33,6 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-set(Libs_Needed_For_Tests
-    gtest_main
-    gtest
-    ${CMAKE_THREAD_LIBS_INIT} #non-empty unless using Linux
-)
-
 #######################
 ##
 #  Evolvix_Memory Tests
@@ -50,9 +44,9 @@ add_executable(Evolvix_Memory_Tests
 )
 
 target_link_libraries(Evolvix_Memory_Tests
-	${Libs_Needed_For_Tests}
+	${EVOLVIX_TEST_STANDARD_LINK_LIBS}
+    GTest::main
 	evolvixmemorylib_0_1_0
-    Logger_Lib
 )
 
 add_test(Evolvix_Memory_Tests Evolvix_Memory_Tests)

@@ -52,15 +52,15 @@ file(GLOB Tool_Tests_CPP_Files
 
 add_executable(Tool_Tests ${Tool_Tests_CPP_Files})
 
-add_dependencies(Tool_Tests gmock gtest)
-
 hunter_add_package(Boost)
 find_package(Boost CONFIG REQUIRED)
+
+hunter_add_package(GTest)
+find_package(GTest CONFIG REQUIRED)
+
 target_link_libraries(Tool_Tests
     "${CMAKE_THREAD_LIBS_INIT}" #only non-empty for Linux
-    gmock
-    gmock_main
-    gtest
+    GTest::main
     Boost::boost
 )
 
