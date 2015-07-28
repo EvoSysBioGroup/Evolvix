@@ -54,13 +54,12 @@ add_library(time_series_storage_lib EXCLUDE_FROM_ALL
     ${source_files}
 )
 
-hunter_add_package(Boost COMPONENTS log log_setup system filesystem thread date_time)
-find_package(Boost CONFIG REQUIRED  log log_setup system filesystem thread date_time)
+hunter_add_package(Boost COMPONENTS log system filesystem thread date_time)
+find_package(Boost CONFIG REQUIRED  log system filesystem thread date_time)
 target_link_libraries(time_series_storage_lib
     PRIVATE
         redis_lib
         Boost::log
-        Boost::log_setup
         Boost::system
         Boost::filesystem
         Boost::thread

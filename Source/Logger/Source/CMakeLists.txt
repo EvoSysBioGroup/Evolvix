@@ -51,12 +51,11 @@ add_library(Logger_Lib
                 "${EVOLVIX_HEADER_DIR}/Record.hpp"
 )
 
-hunter_add_package(Boost COMPONENTS log log_setup system filesystem thread date_time)
-find_package(Boost CONFIG REQUIRED  log log_setup system filesystem thread date_time)
+hunter_add_package(Boost COMPONENTS log system filesystem thread date_time)
+find_package(Boost CONFIG REQUIRED  log system filesystem thread date_time)
 target_link_libraries(Logger_Lib
     PRIVATE
         Boost::log
-        Boost::log_setup
         Boost::filesystem
         Boost::system
         Boost::thread
