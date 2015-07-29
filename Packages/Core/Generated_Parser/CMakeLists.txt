@@ -7,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 6/1/15  Authors and contributors as listed in the corresponding
+#  Copyright (c) 2015-07-27 Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -36,7 +36,7 @@
 set(package_name Generated_Parser)
 
 # Set this value to whatever version string you want to be the default version for this package
-set(package_default_version 0.2.0)
+set(package_default_version 0.4.0)
 
 Detect_Versions("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Versions)
 

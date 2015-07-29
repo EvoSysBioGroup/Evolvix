@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+
+set_and_check(@target_name@_BIN_DIR "@PACKAGE_BIN_DIR@")
+set_and_check(@target_name@_LIB_DIR "@PACKAGE_LIB_DIR@")
+set_and_check(@target_name@_INCLUDE_DIR "@PACKAGE_INCLUDE_DIR@")
