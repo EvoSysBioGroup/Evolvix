@@ -36,7 +36,7 @@
 # Add the TSO header only library
 add_library(TIMESERIES_OBSERVER_0_1_0 INTERFACE IMPORTED GLOBAL)
 set_target_properties(TIMESERIES_OBSERVER_0_1_0 PROPERTIES
-	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/Source/include"
+	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
 target_link_libraries(TIMESERIES_OBSERVER_0_1_0
     INTERFACE MUPARSER_LIB
@@ -54,4 +54,4 @@ source_group("components"  FILES ${components})
 source_group("interpreter" FILES ${interpreter})
 source_group("operations"  FILES ${operations})
 
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/Source/tests")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/tests")

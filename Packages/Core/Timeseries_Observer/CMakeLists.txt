@@ -7,7 +7,7 @@
 #  The license chosen for this file is the BSD-3-Clause
 #  ( http://opensource.org/licenses/BSD-3-Clause ):
 #
-#  Copyright (c) 4/14/15  Authors and contributors as listed in the corresponding
+#  Copyright (c) 6/1/15  Authors and contributors as listed in the corresponding
 #                code repository of this file and associated organizations if applicable.
 #                All rights reserved.
 #/////////////////////////////////////////////////////////////////////////////
@@ -33,4 +33,11 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
-add_subdirectory("0.1.0")
+set(package_name Timeseries_Observer)
+
+# Set this value to whatever version string you want to be the default version for this package
+set(package_default_version 0.1.0)
+
+Detect_Versions("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Versions)
+
+Add_Versions(Detected_Versions)

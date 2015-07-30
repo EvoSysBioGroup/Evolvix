@@ -1,0 +1,43 @@
+TimeSeries Rules
+
+Separately
+-Cant use multi-inputs
+	An example of this is to calculate the value of A+B+C = D. The reason is that time needs
+	to be the same among A, B and C in order to perform this operation. When the parts are 
+	observed separately there is no guarantee that this will be the case.
+
+Simultaneously
+- Cant use GetValue, LimitValue, DiscretizeValue
+
+    The problem is that values cannot be excluded by a function like 
+            GetValue (ReportingTimes for a fixed value, excluding some?? or all?? others?)
+    when they are to be included by "simultaneously"
+    
+    Maybe this can be easily addressed by making "simultaneously" ALWAYS a if any reports, all report, no matter what.
+    (and if users request non-overlapping ranges, then that is their problem ...)
+    Would that help? ==> then you could *blindly* get all values whenever anything is recorded...
+    
+    
+    only the limiter/filter I'm not sure how those fit in.... 
+    (or probably rather not: please spell out the problem)
+    
+    Thanks.
+    
+    
+    
+
+	The reasoning behind this is that filtering or adding datapoints by value affect the sync
+	of the datapoints. 
+	
+	Excluder is the only exception.
+	        Itatxo, I'm not sure what you mean...
+	        
+
+- Reporting with hint does nothing
+	Datapoints need to be synced. Thus the hint is useless in this case since all the observed
+	datapoints are required regardless of changes or not in every reported time step.
+	
+	Iratxo, what is the "Hint"? I am not sure I understand this comment
+	
+	
+
