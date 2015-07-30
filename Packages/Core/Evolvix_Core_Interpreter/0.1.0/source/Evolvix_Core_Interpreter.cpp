@@ -44,7 +44,7 @@
 
 // #include "Evolvix/SystemInitializer.hpp"
 
-namespace E   = Evolvix;
+// namespace E   = Evolvix;
 
 int main(int argc, char* argv[]) {
 

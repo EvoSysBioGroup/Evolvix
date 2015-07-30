@@ -42,9 +42,16 @@
 #ifndef EVOLVIX_COMMANDLINEUI_H
 #define	EVOLVIX_COMMANDLINEUI_H
 
-#include "Evolvix_Headers/Evolvix.hpp"
-#include "Evolvix_Headers/Coordinator.hpp"
-#include "Evolvix/CommandLineUI/CLUI_Exception.hpp"
+
+// OLD way of including GET RID OF THIS TODO LL
+    //    #include "Evolvix_Headers/Evolvix.hpp"
+    #include "Evolvix_Headers/Coordinator.hpp"
+
+
+//  Below is how headers ought to be cited. 
+
+
+#include "Evolvix/Evolvix_Core_Library/CLUI_Exception.hpp"
 
 #include <boost/program_options.hpp>
 #include <boost/filesystem.hpp>

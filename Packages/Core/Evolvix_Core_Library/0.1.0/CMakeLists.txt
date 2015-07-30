@@ -86,10 +86,16 @@ set(package_link_libraries
 
     PRIVATE   hdf5                          # HDF5 does not publish versions... TODO mechanism for locking it in.
     
-#    PUBLIC Coordinator                      # calls parser, generates epb file, passes file to worker calls R...
-      PRIVATE Logger_Lib
-                                            # not needed here is a repl thing....    PRIVATE BOOST_PROGRAM_OPTIONS_LIB
-                                            #        PRIVATE BOOST_REGEX_LIB             # should now be in C++11
+    PUBLIC  Coordinator                      # calls parser, generates epb file, passes file to worker calls R...
+
+
+    PRIVATE Logger_Lib
+       
+    PRIVATE BOOST_PROGRAM_OPTIONS_LIB
+       
+       
+        # not needed here is a repl thing....    PRIVATE BOOST_PROGRAM_OPTIONS_LIB
+                      #    PRIVATE BOOST_REGEX_LIB             # should now be in C++11
 
 )
 

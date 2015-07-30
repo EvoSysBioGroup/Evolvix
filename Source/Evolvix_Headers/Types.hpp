@@ -68,7 +68,7 @@
 #ifndef _Evolvix_Types_hpp
 #define _Evolvix_Types_hpp
 
-#include <boost/cstdint.hpp>
+#include "boost/cstdint.hpp"
 #include <cstdint>
 #include <climits>
 ///< @todo Either remove this after upgrading boost or make this portable as described above
