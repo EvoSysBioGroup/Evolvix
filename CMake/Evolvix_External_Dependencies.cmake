@@ -69,7 +69,7 @@ set(Evolvix_Build_LLVM_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_LLVM
 
 # boost
 set(EVOLVIX_BOOST_MAJOR_VERSION "1")
-set(EVOLVIX_BOOST_MINOR_VERSION "56")
+set(EVOLVIX_BOOST_MINOR_VERSION "58")
 set(EVOLVIX_BOOST_PATCH_VERSION "0")
 
 set(EVOLVIX_SOURCE_BOOST_DIR            ${EVOLVIX_SOURCE_DEPS_DIR}/Free/boost/boost)
@@ -256,9 +256,17 @@ function(Set_Up_External_Project_boost)
     )
 
 	set(Visual_Studio FALSE)
-    # ToDo: Change boost lib names so 32 and 64 it lib names don't conflict
+    # ToDo: Change boost lib names so 32 and 64 bit lib names don't conflict
+    #       Build paths do not currently include 64/32 bit info  ==> upgrading that needs done (may be only be 2-3 lines in cmake)
     
-    set(Evolvix_boost_libs
+    
+    ####   This list is saying at metabuild time that these libs will exist so 
+    ####   CMake does not have to build all of boost before showing an XCode project file etc. 
+    
+    # This is the boost 1_58 (we hope... worked for 1_56) list of ALL libraries that are compiled 
+    # (and not header only and NOT USED BY US) 
+    #
+    set(Evolvix_boost_libs___Deactivated
         atomic
         chrono
         context
@@ -276,6 +284,166 @@ function(Set_Up_External_Project_boost)
         thread
         unit_test_framework
     )
+    
+
+    # This is the boost 1_58 list of ALL libraries that are compiled 
+    # (and not header only ) 
+    #
+    set(Evolvix_boost_libs
+        atomic
+        chrono
+        context
+        date_time
+        exception
+        filesystem
+        locale
+        log
+        log_setup
+        prg_exec_monitor
+        program_options
+        regex
+        system
+        test_exec_monitor
+        thread
+        unit_test_framework
+
+        # NOT USED BY US for now 2015-07
+        container
+        coroutine
+        graph
+        iostreams
+        math_c99
+        math_c99f
+        math_c99l
+        math_tr1
+        math_tr1f
+        math_tr1l
+        python
+        random
+        serialization
+        signals
+        timer
+        wave
+        wserialization
+    )
+
+
+            
+            # This is the full boost 1_58 list of ALL libraries including the "header only libs"
+            set(Evolvix_boost_libs___Deactivated
+                accumulators
+                algorithm
+                align
+                any
+                array
+                asio
+                assert
+                assign
+                atomic
+                bimap
+                bind
+                chrono
+                circular_buffer
+                compatibility
+                concept_check
+                config
+                container
+                context
+                conversion
+                core
+                coroutine
+                crc
+                date_time
+                detail
+                disjoint_sets
+                dynamic_bitset
+                endian
+                exception
+                filesystem
+                flyweight
+                foreach
+                format
+                function
+                function_types
+                functional
+                fusion
+                geometry
+                gil
+                graph
+                graph_parallel
+                heap
+                icl
+                integer
+                interprocess
+                intrusive
+                io
+                iostreams
+                iterator
+                lambda
+                lexical_cast
+                local_function
+                locale
+                lockfree
+                log
+                logic
+                math
+                move
+                mpi
+                mpl
+                msm
+                multi_array
+                multi_index
+                multiprecision
+                numeric
+                optional
+                parameter
+                phoenix
+                polygon
+                pool
+                predef
+                preprocessor
+                program_options
+                property_map
+                property_tree
+                proto
+                ptr_container
+                python
+                random
+                range
+                ratio
+                rational
+                regex
+                scope_exit
+                serialization
+                signals
+                signals2
+                smart_ptr
+                sort
+                spirit
+                statechart
+                static_assert
+                system
+                test
+                thread
+                throw_exception
+                timer
+                tokenizer
+                tr1
+                tti
+                tuple
+                type_erasure
+                type_index
+                type_traits
+                typeof
+                units
+                unordered
+                utility
+                uuid
+                variant
+                wave
+                winapi
+                xpressive
+            )
 
     set(boost_Version "${EVOLVIX_BOOST_MAJOR_VERSION}_${EVOLVIX_BOOST_MINOR_VERSION}")
 
