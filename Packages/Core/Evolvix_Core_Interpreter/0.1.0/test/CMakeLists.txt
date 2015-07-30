@@ -53,30 +53,35 @@ add_test(${test_target_name}
     ${test_target_name}
 )
 
-# Copy over the files necessary for testing after the test binary is built
-add_custom_command(
-    TARGET  ${test_target_name}
-    DEPENDS      ${target_name}
 
-    # Copy the Evolvix binary itself and it's support files
-    COMMAND ${CMAKE_COMMAND} -E copy
-        "$<TARGET_FILE:${target_name}>"
-        "$<TARGET_FILE_DIR:${test_target_name}>"
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "$<TARGET_FILE_DIR:${target_name}>/Scripts"
-        "$<TARGET_FILE_DIR:${test_target_name}>/Scripts"
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "$<TARGET_FILE_DIR:${target_name}>/Workers"
-        "$<TARGET_FILE_DIR:${test_target_name}>/Workers"
-    COMMAND ${CMAKE_COMMAND} -E copy
-        "$<TARGET_FILE_DIR:${target_name}>/Quest.Plot.Configuration.R"
-        "$<TARGET_FILE_DIR:${test_target_name}>/Quest.Plot.Configuration.R"
-        
-    # Copy the Quest files specific for testing
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
-        "$<TARGET_FILE_DIR:${test_target_name}>/Quest_Files"        
-    COMMAND ${CMAKE_COMMAND} -E copy
-        "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
-        "$<TARGET_FILE_DIR:${test_target_name}>/Quest_Files/Default_Quest.Evolvix.txt"
-)
+### can use Evolvix target as a reference......
+###  this is not needed for just local code
+###  if I need to just import files, then use code like the one below 
+
+### # Copy over the files necessary for testing after the test binary is built
+### add_custom_command(
+###    TARGET  ${test_target_name}
+###    DEPENDS      ${target_name}
+###
+###    # Copy the Evolvix binary itself and it's support files
+###    COMMAND ${CMAKE_COMMAND} -E copy
+###        "$<TARGET_FILE:${target_name}>"
+###        "$<TARGET_FILE_DIR:${test_target_name}>"
+###    COMMAND ${CMAKE_COMMAND} -E copy_directory
+###        "$<TARGET_FILE_DIR:${target_name}>/Scripts"
+###        "$<TARGET_FILE_DIR:${test_target_name}>/Scripts"
+###    COMMAND ${CMAKE_COMMAND} -E copy_directory
+###        "$<TARGET_FILE_DIR:${target_name}>/Workers"
+###        "$<TARGET_FILE_DIR:${test_target_name}>/Workers"
+###    COMMAND ${CMAKE_COMMAND} -E copy
+###        "$<TARGET_FILE_DIR:${target_name}>/Quest.Plot.Configuration.R"
+###        "$<TARGET_FILE_DIR:${test_target_name}>/Quest.Plot.Configuration.R"
+###        
+###    # Copy the Quest files specific for testing
+###    COMMAND ${CMAKE_COMMAND} -E copy_directory
+###        "${CMAKE_CURRENT_SOURCE_DIR}/Quest_Files"
+###        "$<TARGET_FILE_DIR:${test_target_name}>/Quest_Files"        
+###    COMMAND ${CMAKE_COMMAND} -E copy
+###        "$<TARGET_FILE_DIR:${target_name}>/Default_Quest.Evolvix.txt"
+###        "$<TARGET_FILE_DIR:${test_target_name}>/Quest_Files/Default_Quest.Evolvix.txt"
+###)

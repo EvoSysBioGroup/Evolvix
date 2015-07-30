@@ -121,107 +121,107 @@ protected:
 };
 
 
-
-TEST_F(Prog_Opts_Tests, Help) {
-    auto Run_Info_Long_Opt  = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter --help  2>&1");
-    auto Run_Info_Short_Opt = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -h  2>&1");
-
-    // Return code should be 0
-    EXPECT_EQ(0, Run_Info_Long_Opt.first);
-    EXPECT_EQ(0, Run_Info_Short_Opt.first);
-
-    //checks that the help menu displays and that Evolvix_Core_Interpreter's
-    //Define_Extra_Opts function is called.
-    std::string Regex_str("Usage:  Evolvix_Core_Interpreter");
-    boost::regex Regex(Regex_str);
-    EXPECT_TRUE(Regex_Found(Run_Info_Long_Opt.second, Regex));
-    EXPECT_TRUE(Regex_Found(Run_Info_Short_Opt.second, Regex));
-}
-
-TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
-    auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter 2>&1");
-
-    EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("No default file")));
-}
-
-TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
-	BFS::copy("Quest_Files/Default_Quest.Evolvix.txt",
-             "Default_Quest.Evolvix.txt");
-	
-    auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m 2>&1");
-	BFS::remove("Default_Quest.Evolvix.txt");
-
-    //check that the worker ran successfully
-    EXPECT_EQ(0, Run_Info.first); //ret code should be 0
-    EXPECT_TRUE(Regex_Found(Run_Info.second, Run_Regex));
-}
-
-TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
-    auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter Bad_Path.txt 2>&1");
-    
-    std::string Regex_str("The quest file: \"Bad_Path.txt\" was not found.");
-    boost::regex Regex(Regex_str);
-    EXPECT_TRUE(Regex_Found(Run_Info.second, Regex));
-}
-
-TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
-    BFS::copy("Quest_Files/Default_Quest.Evolvix.txt",
-              "Not_Default.txt");
-    std::string Cmd1 = "Evolvix_Core_Interpreter -m Not_Default.txt  2>&1";
-    auto Info_Positional
-        = Get_Ret_Code_And_Output(Cmd1.c_str());
-
-    std::string Cmd2 = "Evolvix_Core_Interpreter -m -qNot_Default.txt  2>&1";
-    auto Info_Explicit
-        = Get_Ret_Code_And_Output(Cmd2.c_str());
-    BFS::remove("./Not_Default.txt");
-
-    //check that the worker ran
-    EXPECT_EQ(0, Info_Positional.first);
-    EXPECT_EQ(0, Info_Explicit.first);
-    EXPECT_TRUE(Regex_Found(Info_Positional.second, Run_Regex));
-    EXPECT_TRUE(Regex_Found(Info_Explicit.second,   Run_Regex));
-}
-
-TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
-    auto Run_Info
-    = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m -h Quest_Files/Default_Quest.Evolvix.txt  2>&1");
-    EXPECT_EQ(0, Run_Info.first);
-    
-    //checks that the help menu displays and that Worker_Mock's
-    //Define_Extra_Opts function is called.
-    EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("options")));
-    
-    //check that the worker did not run
-    EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
-    
-}
-
-TEST_F(Prog_Opts_Tests, Parse_Quest_Only) {
-    auto Run_Info
-    = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m --quest Quest_Files/Default_Quest.Evolvix.txt --parse_only parsed_quest.epb  2>&1");
-    EXPECT_EQ(0, Run_Info.first);
-    
-    //checks that the help menu displays and that Worker_Mock's
-    //Define_Extra_Opts function is called.
-    EXPECT_TRUE(BFS::exists(BFS::path("parsed_quest.epb")));
-    
-    BFS::remove("Default_Quest.Evolvix.txt");
-    
-    //check that the worker did not run
-    EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
-    
-}
-
-TEST_F(Prog_Opts_Tests, Parse_Errors_Cause_Nonzero_Return_Code) {
-    BFS::copy("Quest_Files/Broken_Quest.Evolvix.txt",
-              "Default_Quest.Evolvix.txt");
-    
-    auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m  2>&1");
-    BFS::remove("Default_Quest.Evolvix.txt");
-    
-    //check that the worker ran successfully
-    EXPECT_NE(0, Run_Info.first); //ret code should not be 0
-}
+// 
+// TEST_F(Prog_Opts_Tests, Help) {
+//     auto Run_Info_Long_Opt  = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter --help  2>&1");
+//     auto Run_Info_Short_Opt = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -h  2>&1");
+// 
+//     // Return code should be 0
+//     EXPECT_EQ(0, Run_Info_Long_Opt.first);
+//     EXPECT_EQ(0, Run_Info_Short_Opt.first);
+// 
+//     //checks that the help menu displays and that Evolvix_Core_Interpreter's
+//     //Define_Extra_Opts function is called.
+//     std::string Regex_str("Usage:  Evolvix_Core_Interpreter");
+//     boost::regex Regex(Regex_str);
+//     EXPECT_TRUE(Regex_Found(Run_Info_Long_Opt.second, Regex));
+//     EXPECT_TRUE(Regex_Found(Run_Info_Short_Opt.second, Regex));
+// }
+// 
+// TEST_F(Prog_Opts_Tests, Default_Quest_Not_There) {
+//     auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter 2>&1");
+// 
+//     EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("No default file")));
+// }
+// 
+// TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
+// 	BFS::copy("Quest_Files/Default_Quest.Evolvix.txt",
+//              "Default_Quest.Evolvix.txt");
+// 	
+//     auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m 2>&1");
+// 	BFS::remove("Default_Quest.Evolvix.txt");
+// 
+//     //check that the worker ran successfully
+//     EXPECT_EQ(0, Run_Info.first); //ret code should be 0
+//     EXPECT_TRUE(Regex_Found(Run_Info.second, Run_Regex));
+// }
+// 
+// TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
+//     auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter Bad_Path.txt 2>&1");
+//     
+//     std::string Regex_str("The quest file: \"Bad_Path.txt\" was not found.");
+//     boost::regex Regex(Regex_str);
+//     EXPECT_TRUE(Regex_Found(Run_Info.second, Regex));
+// }
+// 
+// TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
+//     BFS::copy("Quest_Files/Default_Quest.Evolvix.txt",
+//               "Not_Default.txt");
+//     std::string Cmd1 = "Evolvix_Core_Interpreter -m Not_Default.txt  2>&1";
+//     auto Info_Positional
+//         = Get_Ret_Code_And_Output(Cmd1.c_str());
+// 
+//     std::string Cmd2 = "Evolvix_Core_Interpreter -m -qNot_Default.txt  2>&1";
+//     auto Info_Explicit
+//         = Get_Ret_Code_And_Output(Cmd2.c_str());
+//     BFS::remove("./Not_Default.txt");
+// 
+//     //check that the worker ran
+//     EXPECT_EQ(0, Info_Positional.first);
+//     EXPECT_EQ(0, Info_Explicit.first);
+//     EXPECT_TRUE(Regex_Found(Info_Positional.second, Run_Regex));
+//     EXPECT_TRUE(Regex_Found(Info_Explicit.second,   Run_Regex));
+// }
+// 
+// TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
+//     auto Run_Info
+//     = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m -h Quest_Files/Default_Quest.Evolvix.txt  2>&1");
+//     EXPECT_EQ(0, Run_Info.first);
+//     
+//     //checks that the help menu displays and that Worker_Mock's
+//     //Define_Extra_Opts function is called.
+//     EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("options")));
+//     
+//     //check that the worker did not run
+//     EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
+//     
+// }
+// 
+// TEST_F(Prog_Opts_Tests, Parse_Quest_Only) {
+//     auto Run_Info
+//     = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m --quest Quest_Files/Default_Quest.Evolvix.txt --parse_only parsed_quest.epb  2>&1");
+//     EXPECT_EQ(0, Run_Info.first);
+//     
+//     //checks that the help menu displays and that Worker_Mock's
+//     //Define_Extra_Opts function is called.
+//     EXPECT_TRUE(BFS::exists(BFS::path("parsed_quest.epb")));
+//     
+//     BFS::remove("Default_Quest.Evolvix.txt");
+//     
+//     //check that the worker did not run
+//     EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
+//     
+// }
+// 
+// TEST_F(Prog_Opts_Tests, Parse_Errors_Cause_Nonzero_Return_Code) {
+//     BFS::copy("Quest_Files/Broken_Quest.Evolvix.txt",
+//               "Default_Quest.Evolvix.txt");
+//     
+//     auto Run_Info = Get_Ret_Code_And_Output("Evolvix_Core_Interpreter -m  2>&1");
+//     BFS::remove("Default_Quest.Evolvix.txt");
+//     
+//     //check that the worker ran successfully
+//     EXPECT_NE(0, Run_Info.first); //ret code should not be 0
+// }
 
 
