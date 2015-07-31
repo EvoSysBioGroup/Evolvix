@@ -207,3 +207,5 @@ set(PACKAGE_BIN_DIR             bin     CACHE INTERNAL "")
 set(PACKAGE_INCLUDE_DIR         include CACHE INTERNAL "")
 set(PACKAGE_LIB_DIR             lib     CACHE INTERNAL "")
 
+include(ProcessorCount)
+ProcessorCount(EVOLVIX_PARALLEL_JOBS)

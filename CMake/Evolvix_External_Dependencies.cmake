@@ -62,7 +62,7 @@ set(Evolvix_Build_ANTLR_In_Script       ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}
 set(Evolvix_Build_ANTLR_Out_Script      ${Evolvix_Build_Scripts_Path}/Build_ANTLR.cmake)
 
 # llvm
-set(EVOLVIX_SOURCE_LLVM_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/llvm/llvm-3.4)
+set(EVOLVIX_SOURCE_LLVM_DIR             ${EVOLVIX_SOURCE_PACKAGES_DIR}/External/llvm/llvm-3.6.2)
 set(EVOLVIX_BUILD_LLVM_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/llvm)
 set(Evolvix_Build_LLVM_In_Script        ${EVOLVIX_SOURCE_DEPS_BUILD_SCRIPTS_DIR}/Build_LLVM.cmake.in)
 set(Evolvix_Build_LLVM_Out_Script       ${Evolvix_Build_Scripts_Path}/Build_LLVM.cmake)
@@ -142,7 +142,7 @@ set(EVOLVIX_BUILD_ZLIB_DIR              ${EVOLVIX_BUILD_DEPS_BUILD_DIR}/zlib)
 
 
 function(Build_All_Evolvix_External_Dependencies)
-#    Set_Up_External_Project_LLVM()
+    Set_Up_External_Project_LLVM()
     Set_Up_External_Project_boost()
     Set_Up_External_Project_gmock()
     Set_Up_External_Project_protocol_buffers()
@@ -160,7 +160,7 @@ endfunction()
 # Build llvm using CMake
 function(Set_Up_External_Project_LLVM)
 
-    if(TARGET LLVM)
+    if(TARGET LLVM OR WIN32)
  		return()
 	endif()
 	
@@ -172,15 +172,12 @@ function(Set_Up_External_Project_LLVM)
         @ONLY
     )
     
-    add_custom_target(llvm ALL
-        COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR} -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}"
-    )
-    
-    add_dependencies(llvm ncurses)
-    
     # A bit of a hack, but we want LLVM to be built at cmake meta-build time
     execute_process(
-        COMMAND ${CMAKE_COMMAND} -DLLVM_BUILD_ONLY_TARGETS:STRING=llvm-config -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE} -P "${Evolvix_Build_LLVM_Out_Script}" 
+        COMMAND ${CMAKE_COMMAND}
+            -DLLVM_BUILD_ONLY_TARGETS:STRING=llvm-config
+            -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
+            -P "${Evolvix_Build_LLVM_Out_Script}" 
     )
     
 	set(llvm_config_tool "${EVOLVIX_BUILD_LLVM_DIR}/${CMAKE_BUILD_TYPE}/bin/llvm-config")
@@ -197,13 +194,23 @@ function(Set_Up_External_Project_LLVM)
     string(REGEX REPLACE "-l" "" configured_llvm_libs ${configured_llvm_libs})
     string(REGEX REPLACE " " ";" configured_llvm_libs ${configured_llvm_libs})
     
+    add_custom_target(llvm
+        COMMAND ${CMAKE_COMMAND}
+            -DLLVM_BUILD_ONLY_TARGETS:STRING="${configured_llvm_libs};install"
+            -DCFG_INTDIR:STRING=${CMAKE_CFG_INTDIR}
+            -DBUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
+            -P "${Evolvix_Build_LLVM_Out_Script}"
+    )
+    
+    add_dependencies(llvm ncurses)
+        
     foreach(llvm_lib ${configured_llvm_libs})
     
         set(llvm_var LLVM_${llvm_lib}_LIB)
         string(TOUPPER ${llvm_var} llvm_var)
         set(llvm_lib_name ${CMAKE_STATIC_LIBRARY_PREFIX}${llvm_lib}${CMAKE_STATIC_LIBRARY_SUFFIX})
 
-        add_library( ${llvm_var} STATIC IMPORTED GLOBAL )
+        add_library( ${llvm_var} STATIC IMPORTED GLOBAL)
         add_dependencies(${llvm_var} llvm)
 
         set_property(TARGET ${llvm_var}
@@ -214,21 +221,27 @@ function(Set_Up_External_Project_LLVM)
             IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${llvm_lib_name}"
             IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${llvm_lib_name}"
         )
+        list(APPEND EVOLVIX_LLVM_LIBRARIES ${llvm_var})
     endforeach()
     
     # Use the LLVM configuration binary to get LLVM configuration details
     execute_process(
         COMMAND "${llvm_config_tool}" --cxxflags
         OUTPUT_VARIABLE EVOLVIX_LLVM_COMPILE_FLAGS
+          OUTPUT_STRIP_TRAILING_WHITESPACE
     )
     execute_process(
         COMMAND "${llvm_config_tool}" --ldflags
         OUTPUT_VARIABLE EVOLVIX_LLVM_LINKER_FLAGS
+          OUTPUT_STRIP_TRAILING_WHITESPACE
     )
     execute_process(
         COMMAND "${llvm_config_tool}" --cppflags
         OUTPUT_VARIABLE EVOLVIX_LLVM_PREPROCESSOR_FLAGS
+          OUTPUT_STRIP_TRAILING_WHITESPACE
     )
+    
+    string(REGEX REPLACE " " ";" EVOLVIX_LLVM_PREPROCESSOR_FLAGS ${EVOLVIX_LLVM_PREPROCESSOR_FLAGS})
 
     set(EVOLVIX_LLVM_COMPILE_FLAGS      "${EVOLVIX_LLVM_COMPILE_FLAGS}"         CACHE INTERNAL "")
     set(EVOLVIX_LLVM_LINKER_FLAGS       "${EVOLVIX_LLVM_LINKER_FLAGS}"          CACHE INTERNAL "")
