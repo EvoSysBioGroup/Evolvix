@@ -153,6 +153,7 @@ function(Build_All_Evolvix_External_Dependencies)
     Set_Up_External_Project_szip()
     Set_Up_External_Project_zlib()
     Set_Up_External_Project_ncurses()
+    Set_Up_External_Project_zeromq()
 endfunction()
 
 
@@ -468,12 +469,19 @@ function(Set_Up_External_Project_zeromq)
         @ONLY
     )
     
-    add_custom_target(zeromq
+    add_custom_target(zeromq ALL
         COMMAND ${CMAKE_COMMAND} -DCFG_INTDIR:STRING="${CMAKE_CFG_INTDIR}" -DBUILD_TYPE:STRING="${CMAKE_BUILD_TYPE}" -P "${Evolvix_Build_zeromq_Out_Script}"
     )
-    set_property(TARGET zeromq
+    add_library( libzmq STATIC IMPORTED GLOBAL )
+    set_target_properties(libzmq
+        PROPERTIES
+            IMPORTED_LOCATION_DEBUG   "${EVOLVIX_BUILD_DEPS_LIB_D_DIR}/${ZEROMQ_D_LIB_NAME}"
+            IMPORTED_LOCATION_RELEASE "${EVOLVIX_BUILD_DEPS_LIB_DIR}/${ZEROMQ_LIB_NAME}"
+    )
+    set_property(TARGET libzmq
         APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${EVOLVIX_BUILD_DEPS_HEADER_DIR}"
     )
+    add_dependencies( libzmq zeromq )
 
 endfunction()
 

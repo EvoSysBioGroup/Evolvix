@@ -70,7 +70,7 @@ if(NOT ${zeromq_Libs_Found} STREQUAL "TRUE")
     
         execute_process(
             WORKING_DIRECTORY "@EVOLVIX_SOURCE_ZEROMQ_MSVC_DIR@"
-            COMMAND msbuild msvc.sln /p:Configuration=${CFG_INTDIR} /m /p:Platform=x64 /target:libzmq
+            COMMAND msbuild libzmq.sln /p:Configuration=${CFG_INTDIR} /m /p:Platform=x64 /target:libzmq
         )
 
 	    # Copy the libs into the dependencies lib dir
