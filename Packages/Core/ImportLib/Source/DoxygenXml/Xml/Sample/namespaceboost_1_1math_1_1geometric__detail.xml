@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.10">
+  <compounddef id="namespaceboost_1_1math_1_1geometric__detail" kind="namespace" language="C++">
+    <compoundname>boost::math::geometric_detail</compoundname>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1geometric__detail_1ade45afb83106673049797e79c2098166" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::geometric_detail::check_success_fraction</definition>
+        <argsstring>(const char *function, const RealType &amp;p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_success_fraction</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" line="70" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" bodystart="70" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1geometric__detail_1a122e990b471d8933b19d656505dd1271" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::geometric_detail::check_dist</definition>
+        <argsstring>(const char *function, const RealType &amp;p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" line="83" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" bodystart="83" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1geometric__detail_1af1c2e6d0985b6cfa56e84adf129990a9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::geometric_detail::check_dist_and_k</definition>
+        <argsstring>(const char *function, const RealType &amp;p, RealType k, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_k</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>k</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" line="89" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" bodystart="89" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1geometric__detail_1a17293b0d52145a21460a3d551f43b4c2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::geometric_detail::check_dist_and_prob</definition>
+        <argsstring>(const char *function, RealType p, RealType prob, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_prob</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>prob</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" line="106" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" bodystart="106" bodyend="113"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/geometric.hpp" line="67" column="1"/>
+  </compounddef>
+</doxygen>
