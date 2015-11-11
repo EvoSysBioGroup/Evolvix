@@ -165,14 +165,14 @@ function extractFunctionsEpilog(dname, namespaceName, tableId, checkBoxName)
 
 function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBoxName)
 {
-    var path ="//Namespace[@name='"+namespaceName+"']";
+    var path ="//memberdef[@kind='function']";
     var xpathResult = getXPathData(dname, path);
 
     var demangledName = "";
-    var demangledNamespace = xpathResult[0].attributes.demangled.nodeValue;
+
     var funcName = " ";
 
-    var members = xpathResult[0].attributes.members.nodeValue;
+    //var members = xpathResult[0].attributes.members.nodeValue;
     var arrFuncWithNameSpace;
     var strFuncNameWithoutNamespace;
 
@@ -185,6 +185,111 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
     var strFuncNewNamePrefixed = "";
     for (var i=0;i<xpathResult.length;i++)
     {
+        var demangledNamespace = xpathResult[i].childNodes[5].innerHTML;
+        srNo++;
+        idFuncDemangled = idFuncDemangledPrefix + srNo;
+        idFuncOrigName = idFuncOrigNamePrefix + srNo;
+        idFuncOrigArgs = idFuncOrigArgsPrefix + srNo;
+        idMemberType = idMemberTypePrefix + srNo;
+        idFuncNewName = idFuncNewNamePrefix + srNo;
+
+
+        // Lets get the function name without
+        //if ("function" == (allNamespaceMembers[k].localName).toLowerCase())
+        if (1)
+        {   
+        /*
+            arrFunNameAndArg = (demangledName).trim().split("(");
+
+            // comma seperated function arguments.
+            funcArgs = arrFunNameAndArg[arrFunNameAndArg.length - 1].trim().split(")");
+
+            // when converting array to string, there seems to be "," at the end.
+            // So this step removes suffix of ","
+            funcArgs = funcArgs.toString()[funcArgs.toString().length - 1] == "," ? 
+                        funcArgs.toString().substring(0, funcArgs.toString().length - 1) : 
+                        funcArgs.toString(); */
+            arrFuncWithNameSpace = (demangledNamespace).split("::");
+            strFuncNameWithoutNamespace = arrFuncWithNameSpace[arrFuncWithNameSpace.length - 1];
+            strFuncNewNamePrefixed = strFuncPrefixForLib + strFuncNameWithoutNamespace + strFuncSuffixForLib;
+
+            defaultTags = "";//funcArgs;
+
+            strFuncOrigName = "<input type=\"hidden\" name=\"" + idFuncOrigName + "\" value=\""+ strFuncNameWithoutNamespace + "\" id=\"" + idFuncOrigName + "\">";
+            strFuncOrigArgs = "<input type=\"hidden\" name=\"" + idFuncOrigArgs + "\" value=\""+ defaultTags + "\" id=\"" + idFuncOrigArgs + "\">";
+        }
+        else
+        {
+            defaultTags = "NULL";
+            strFuncNameWithoutNamespace = "";
+            strFuncOrigName = " ";
+            strFuncOrigArgs = " ";
+            strFuncNewNamePrefixed = "";
+        }
+
+        
+        //if ("namespace" == (allNamespaceMembers[k].localName).toLowerCase())
+        if (0)
+        {
+            // Extract child namespace members.
+            extractFunctions(dname, allNamespaceMembers[k].attributes.name.nodeValue, selectBoxName);
+
+            strAnchorTagPrefix = "<a href='#' onclick=\"openUrl('xml2headerGenerationUI.html', '" + funcName + "');\" target='_blank'>";
+            strAnchorTagSuffix = "</a>";
+        }
+        else
+        {
+            strAnchorTagPrefix = "";
+            strAnchorTagSuffix = "";
+        }
+        
+        document.write("<tr><td>  <input type='checkbox' name='"+ selectBoxName + "" + srNo +"' id='"+ selectBoxName + "" + srNo +"' value='"+ srNo +"' checked></td>");
+        document.write("<td> " + srNo + " </td><td> " + j + " </td> <td> " + i + "</td>");
+
+        //document.write('<br><br> Members  = :  <br><pre>' + allNamespaceMembers[k].);
+
+        // Function name with namespace, followed by 2 hidden text inputs containing
+        // a) trimmed version of function name
+        // b) orig. function args
+        document.write("<td id=\"" + idFuncDemangled + "\"> " + strAnchorTagPrefix + htmlEscape(demangledName) + strAnchorTagSuffix);
+        document.write(strFuncOrigName);
+        document.write(strFuncOrigArgs);
+        document.write("</td>");
+
+
+        document.write("<td id=\"" + idMemberType + "\">" + demangledName + "</td>");
+        document.write("<td> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\"></td>");
+        document.write("<td id='tr" + rowNumber +"'>");
+        initSelectBox4CurrRow('tr' + rowNumber, rowNumber);
+        document.write("</td>");
+
+        document.write("<td> ");
+        var divIdentifier = ("innerContainerRow" + rowNumber.toString() + "").toString();
+        addSelectBox(divIdentifier, rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+
+        document.write("<input type = 'button' name='Add Params List' value='Add Param'\" onclick=\" addSelectBox('" + divIdentifier + "', " + rowNumber + ", selectBoxIncrement( " + rowNumber + "), titleBar, defaultTags);\"></td>");
+        document.write("<td> " + demangledNamespace + "</td></tr>");
+
+        rowNumber++;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    /*
+    
         var eachMemberIdArray = members.trim().split(" ");
         for (var j = 0; j < eachMemberIdArray.length;j++)
         {
@@ -289,7 +394,7 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
                     document.write("<input type = 'button' name='Add Params List' value='Add Param'\" onclick=\" addSelectBox('" + divIdentifier + "', " + rowNumber + ", selectBoxIncrement( " + rowNumber + "), titleBar, defaultTags);\"></td>");
                     document.write("<td> " + demangledNamespace + "</td></tr>");
 
-                    rowNumber++;
+                    rowNumber++;*/
                     /*
                     //Create an input type dynamically.
                     var element = document.createElement("input");
@@ -303,8 +408,9 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
                     var divElem = document.getElementById("funcList");
                     // divElem.parentNode.appendChild(element);
                     */
-                }
+        /*        }
         }
+        */
     }
 }
 
