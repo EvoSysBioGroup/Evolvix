@@ -95,17 +95,23 @@
                         <div class="container">
 
                             <header>
-                                <h2>About Me</h2>
+                                <h2>About Evolvix</h2>
                             </header>
 
                             <a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a>
 
-                            <p>Tincidunt eu elit diam magnis pretium accumsan etiam id urna. Ridiculus
-                            ultricies curae quis et rhoncus velit. Lobortis elementum aliquet nec vitae
-                            laoreet eget cubilia quam non etiam odio tincidunt montes. Elementum sem
-                            parturient nulla quam placerat viverra mauris non cum elit tempus ullamcorper
-                            dolor. Libero rutrum ut lacinia donec curae mus vel quisque sociis nec
-                            ornare iaculis.</p>
+                            <p> 
+                            
+    <h3> What is Evolvix? </h3> <br/>
+        Evolvix exists to make rigorous modeling easy. Evolvix is a new model description language specification and an associated modeling platform that is currently being designed to be:
+<ul>
+    <li> Simple: makes it easy for humans to read and build rigorous computational models  </li>
+    <li> Automated: makes computers do as much of scientific analyses as possible</li>
+    <li> Educational: helps to introduce non-quantitative students to modeling with an exceptionally clear syntax</li>
+    <li> Professional: satisfies demands of professional researchers by enabling applicability to diverse problems</li>
+    <li> Multi-Discipline: built by biologists with biology in mind, yet designed flexibly for modeling applications in any field </li>
+</ul>
+                            </p>
 
                         </div>
                     </section>
@@ -118,10 +124,7 @@
                                 <h2>Contact</h2>
                             </header>
 
-                            <p>Elementum sem parturient nulla quam placerat viverra
-                            mauris non cum elit tempus ullamcorper dolor. Libero rutrum ut lacinia
-                            donec curae mus. Eleifend id porttitor ac ultricies lobortis sem nunc
-                            orci ridiculus faucibus a consectetur. Porttitor curae mauris urna mi dolor.</p>
+                            <p>Evolvix.</p>
 
                             <form method="post" action="#">
                                 <div class="row">
@@ -146,7 +149,7 @@
 
                 <!-- Copyright -->
                     <ul class="copyright">
-                        <li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+                        <li>&copy; Untitled. All rights reserved.</li><li>Free Template: <a href="http://html5up.net">HTML5 UP</a></li>
                     </ul>
 
             </div>
