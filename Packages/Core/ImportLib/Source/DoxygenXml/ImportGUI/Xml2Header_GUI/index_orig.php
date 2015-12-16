@@ -281,136 +281,6 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         document.write("<td> " + demangledNamespace + "</td></tr>");
 
         rowNumber++;
-    
-    
-    
-    
-    
-    
-    
-    /*
-    
-        var eachMemberIdArray = members.trim().split(" ");
-        for (var j = 0; j < eachMemberIdArray.length;j++)
-        {
-                // lets get the tags that have this ID field
-                // var path ="//*[@id='" + eachMemberIdArray[j] + "']/descendant-or-self::tezt()";
-                var path ="//*[@id='" + eachMemberIdArray[j] + "']";
-                var allNamespaceMembers = getXPathData(dname, path)
-
-                if (0 == allNamespaceMembers.length)
-                    continue;
-
-
-                for (var k = 0; k < allNamespaceMembers.length;k++)
-                {
-                    funcName = (undefined === allNamespaceMembers[k].attributes.name) ?
-                        " " :
-                        allNamespaceMembers[k].attributes.name.nodeValue;
-
-                     demangledName = (undefined === allNamespaceMembers[k].attributes.demangled) ?
-                        funcName :
-                        allNamespaceMembers[k].attributes.demangled.nodeValue;
-
-
-                    if ("namespace" == (allNamespaceMembers[k].localName).toLowerCase())
-                    {
-                        // Extract child namespace members.
-                        extractFunctions(dname, allNamespaceMembers[k].attributes.name.nodeValue, selectBoxName);
-
-                        strAnchorTagPrefix = "<a href='#' onclick=\"openUrl('xml2headerGenerationUI.html', '" + funcName + "');\" target='_blank'>";
-                        strAnchorTagSuffix = "</a>";
-                    }
-                    else
-                    {
-                        strAnchorTagPrefix = "";
-                        strAnchorTagSuffix = "";
-                    }
-
-                    srNo++;
-                    idFuncDemangled = idFuncDemangledPrefix + srNo;
-                    idFuncOrigName = idFuncOrigNamePrefix + srNo;
-                    idFuncOrigArgs = idFuncOrigArgsPrefix + srNo;
-                    idMemberType = idMemberTypePrefix + srNo;
-                    idFuncNewName = idFuncNewNamePrefix + srNo;
-
-
-                    // Lets get the function name without
-                    if ("function" == (allNamespaceMembers[k].localName).toLowerCase())
-                    {
-                        arrFunNameAndArg = (demangledName).trim().split("(");
-
-                        // comma seperated function arguments.
-                        funcArgs = arrFunNameAndArg[arrFunNameAndArg.length - 1].trim().split(")");
-
-                        // when converting array to string, there seems to be "," at the end.
-                        // So this step removes suffix of ","
-                        funcArgs = funcArgs.toString()[funcArgs.toString().length - 1] == "," ? 
-                                    funcArgs.toString().substring(0, funcArgs.toString().length - 1) : 
-                                    funcArgs.toString();
-                        arrFuncWithNameSpace = (arrFunNameAndArg[0]).split("::");
-                        strFuncNameWithoutNamespace = arrFuncWithNameSpace[arrFuncWithNameSpace.length - 1];
-                        strFuncNewNamePrefixed = strFuncPrefixForLib + strFuncNameWithoutNamespace + strFuncSuffixForLib;
-
-                        defaultTags = funcArgs;
-
-
-                        strFuncOrigName = "<input type=\"hidden\" name=\"" + idFuncOrigName + "\" value=\""+ strFuncNameWithoutNamespace + "\" id=\"" + idFuncOrigName + "\">";
-                        strFuncOrigArgs = "<input type=\"hidden\" name=\"" + idFuncOrigArgs + "\" value=\""+ funcArgs + "\" id=\"" + idFuncOrigArgs + "\">";
-                    }
-                    else
-                    {
-                        defaultTags = "NULL";
-                        strFuncNameWithoutNamespace = "";
-                        strFuncOrigName = " ";
-                        strFuncOrigArgs = " ";
-                        strFuncNewNamePrefixed = "";
-                    }
-
-                    document.write("<tr><td>  <input type='checkbox' name='"+ selectBoxName + "" + srNo +"' id='"+ selectBoxName + "" + srNo +"' value='"+ srNo +"' checked></td>");
-                    document.write("<td> " + srNo + " </td><td> " + j + " </td> <td> " + eachMemberIdArray[j] + "</td>");
-
-                    //document.write('<br><br> Members  = :  <br><pre>' + allNamespaceMembers[k].);
-
-                    // Function name with namespace, followed by 2 hidden text inputs containing
-                    // a) trimmed version of function name
-                    // b) orig. function args
-                    document.write("<td id=\"" + idFuncDemangled + "\"> " + strAnchorTagPrefix + htmlEscape(demangledName) + strAnchorTagSuffix);
-                    document.write(strFuncOrigName);
-                    document.write(strFuncOrigArgs);
-                    document.write("</td>");
-
-
-                    document.write("<td id=\"" + idMemberType + "\">" + allNamespaceMembers[k].localName + "</td>");
-                    document.write("<td> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\"></td>");
-                    document.write("<td id='tr" + rowNumber +"'>");
-                    initSelectBox4CurrRow('tr' + rowNumber, rowNumber);
-                    document.write("</td>");
-
-                    document.write("<td> ");
-                    var divIdentifier = ("innerContainerRow" + rowNumber.toString() + "").toString();
-                    addSelectBox(divIdentifier, rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-
-                    document.write("<input type = 'button' name='Add Params List' value='Add Param'\" onclick=\" addSelectBox('" + divIdentifier + "', " + rowNumber + ", selectBoxIncrement( " + rowNumber + "), titleBar, defaultTags);\"></td>");
-                    document.write("<td> " + demangledNamespace + "</td></tr>");
-
-                    rowNumber++;*/
-                    /*
-                    //Create an input type dynamically.
-                    var element = document.createElement("input");
-
-                    //Assign different attributes to the element.
-                    element.setAttribute("type", "text");
-                    element.setAttribute("value", demangledName);
-                    element.setAttribute("name", "Test Name");
-                    element.setAttribute("style", "width:700px");
-
-                    var divElem = document.getElementById("funcList");
-                    // divElem.parentNode.appendChild(element);
-                    */
-        /*        }
-        }
-        */
     }
 }
 
@@ -785,11 +655,11 @@ function appendHash(hashStr)
 }
 
 var dname = "boostMathFunc.xml";
+//var dnamesInDir = ["boostMathFunc.xml"];
 var defaultName = "container_detail";
 var hashStr = window.location.hash.substr(1);
 var namespaceName = (hashStr == "") ? "boost" : hashStr;
 var xhttpObj = loadXMLDoc(dname);
-//var namespaceName= "multiprecision"; // std
 var allTypedefs = getAllTypedefs(dname, namespaceName)
 var path ="//Namespace";
 var comboName = "allNamespaces";
@@ -816,7 +686,22 @@ generateCombo(dname, path, comboName);
 </div>
 
 
+<?php
+//$dir    = '.';
+//$filesList = scandir($dir);
+//print_r($filesList);
+
+
+$filesInDir = array();
+foreach (glob("BoostXml/*.xml") as $file)
+{
+    $filesInDir[] = $file;
+}
+// print_r($filesInDir);
+?>
+
 <script type="text/javascript" language="javascript">
+var dnamesInDir = <?php echo '["' . implode('", "', $filesInDir) . '"]' ?>;
 
 // Call this function first in the html file to initialize
 // the global variables required for the X-Editable.
@@ -824,19 +709,24 @@ generateCombo(dname, path, comboName);
 //addSelectBox("header2", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
 
 
-    var titleBar = "Enter arguments";
-    var defaultTags = "int, float, double"
-    //addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-    //addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-    //addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-    //addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-    //addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+var titleBar = "Enter arguments";
+var defaultTags = "int, float, double"
+//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
 
 initIndent(maxIndent);
 addGenerateCodeBtn(btnName, selectBoxName);
 
 extractFunctionsProlog(dname, namespaceName, tableId, checkBoxName);
-extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBoxName);
+
+// Go through all the XML files generated iby the Boost in the XML folder and emit the functions list for each of them.
+for (i = 0; i < dnamesInDir.length; i++)
+{
+    extractFunctions(dnamesInDir[i], namespaceName, selectBoxName, tableId, checkBoxName);
+}
 extractFunctionsEpilog(dname, namespaceName, tableId, checkBoxName);
 
 // Commenting typedef generation logic for now.
