@@ -184,7 +184,8 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
     var strFuncNewNamePrefixed = "";
     for (var i=0;i<xpathResult.length;i++)
     {
-        var demangledNamespace = xpathResult[i].childNodes[5].innerHTML;
+        //var demangledNamespace = xpathResult[i].childNodes[5].innerHTML; //*[@id="namespaceboost_1_1math_1_1geometric__detail_1ade45afb83106673049797e79c2098166"]/definition
+        var demangledNamespace = xpathResult[i].getElementsByTagName('definition')[0].textContent;//xpathResult[i].definition.innerHTML;
         srNo++;
         idFuncDemangled = idFuncDemangledPrefix + srNo;
         idFuncOrigName = idFuncOrigNamePrefix + srNo;
@@ -199,20 +200,28 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         {   
         /*
             arrFunNameAndArg = (demangledName).trim().split("(");
+        */
+            // Function arguments: comma seperated.
+            funcArgs = xpathResult[i].getElementsByTagName('argsstring')[0].textContent; //arrFunNameAndArg[arrFunNameAndArg.length - 1].trim().split(")");
 
-            // comma seperated function arguments.
-            funcArgs = arrFunNameAndArg[arrFunNameAndArg.length - 1].trim().split(")");
+            // lets remove prefix "(" and suffix ")" from the function args.
+            funcArgs = funcArgs.substring(1);
+            funcArgs = funcArgs.substring(0, funcArgs.length - 1);
 
+            
+        /*
             // when converting array to string, there seems to be "," at the end.
             // So this step removes suffix of ","
             funcArgs = funcArgs.toString()[funcArgs.toString().length - 1] == "," ? 
                         funcArgs.toString().substring(0, funcArgs.toString().length - 1) : 
-                        funcArgs.toString(); */
+                        funcArgs.toString(); 
+        */
             arrFuncWithNameSpace = (demangledNamespace).split("::");
-            strFuncNameWithoutNamespace = arrFuncWithNameSpace[arrFuncWithNameSpace.length - 1];
+            strFuncNameWithoutNamespace = xpathResult[i].getElementsByTagName('name')[0].textContent;//arrFuncWithNameSpace[arrFuncWithNameSpace.length - 1];
+            demangledName = strFuncNameWithoutNamespace;
             strFuncNewNamePrefixed = strFuncPrefixForLib + strFuncNameWithoutNamespace + strFuncSuffixForLib;
 
-            defaultTags = "";//funcArgs;
+            defaultTags = funcArgs;
 
             strFuncOrigName = "<input type=\"hidden\" name=\"" + idFuncOrigName + "\" value=\""+ strFuncNameWithoutNamespace + "\" id=\"" + idFuncOrigName + "\">";
             strFuncOrigArgs = "<input type=\"hidden\" name=\"" + idFuncOrigArgs + "\" value=\""+ defaultTags + "\" id=\"" + idFuncOrigArgs + "\">";
@@ -226,8 +235,8 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
             strFuncNewNamePrefixed = "";
         }
 
-        
-        //if ("namespace" == (allNamespaceMembers[k].localName).toLowerCase())
+        // If a namespace has a recursive namespace, then call same function again.
+        // If ("namespace" == (allNamespaceMembers[k].localName).toLowerCase())
         if (0)
         {
             // Extract child namespace members.
@@ -256,7 +265,9 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         document.write("</td>");
 
 
-        document.write("<td id=\"" + idMemberType + "\">" + demangledName + "</td>");
+        document.write("<td id=\"" + idMemberType + "\">" + "function" + "</td>");
+        //document.write("<td id=\"" + idFuncArgs + "\">" + strFuncOrigArgs + "</td>");
+        
         document.write("<td> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\"></td>");
         document.write("<td id='tr" + rowNumber +"'>");
         initSelectBox4CurrRow('tr' + rowNumber, rowNumber);
@@ -270,16 +281,6 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         document.write("<td> " + demangledNamespace + "</td></tr>");
 
         rowNumber++;
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     
     
     
@@ -557,6 +558,13 @@ function generateHeadersFromSelected(selectBoxName)
     var strResult = " ";
     var currIndent = 0;
     
+    // Lets get prefix to be used for the functions.
+    var nodeFuncPrefixForLib = document.getElementById(idFuncPrefixForLib);
+    var nodeFuncSuffixForLib = document.getElementById(idFuncSuffixForLib);
+    var strFuncPrefixForLib = nodeFuncPrefixForLib.value.toString();
+    var strFuncSuffixForLib = nodeFuncSuffixForLib.value.toString();
+    var strFuncNewNamePrefixed;
+
     strResult = "namespace " + txtNewNamespace.value.toString();
     strResult += "\n{ \n";
     txtAreaResult.innerHTML = strResult;
@@ -565,16 +573,18 @@ function generateHeadersFromSelected(selectBoxName)
     for (var i = 1; i <= srNo; i++)
     {
         var idFuncDemangled = idFuncDemangledPrefix + i;
-        var idMemberType = idMemberTypePrefix + i;
         var idFuncNewName = idFuncNewNamePrefix + i;
+        var idMemberType = idMemberTypePrefix + i;
         var idSelectBox = selectBoxName + i;
         var idFuncOrigName = idFuncOrigNamePrefix + i;
         var idFuncOrigArgs = idFuncOrigArgsPrefix + i;
 
+        // TODO: Fix this: must take correct name
+        
 
         // Retrieve nodes of table cell.
         var nodeSelectBox = document.getElementById(idSelectBox);
-        var nodeMemberType = document.getElementById(idMemberType)
+        var nodeMemberType = document.getElementById(idMemberType);
         var nodeFuncDemangled = document.getElementById(idFuncDemangled);
         var nodeFuncNewName = document.getElementById(idFuncNewName);
         var nodeFuncOrigName = document.getElementById(idFuncOrigName);
@@ -585,9 +595,8 @@ function generateHeadersFromSelected(selectBoxName)
         var strSelectBoxChecked = nodeSelectBox.checked;
         var strMemberType = nodeMemberType.innerText.toString();
         var strFuncDemangled = nodeFuncDemangled.innerText.toString();
-        var strFuncNewName = nodeFuncNewName.value.toString();
-
-        
+        var strFuncNewName = strFuncNewNamePrefixed = strFuncPrefixForLib + 
+                strFuncDemangled + strFuncSuffixForLib;
         
         var strCurrFunc = "";
 
@@ -597,6 +606,10 @@ function generateHeadersFromSelected(selectBoxName)
             var strFuncOrigArgs = nodeFuncOrigArgs.value.toString();
             var strFuncDemangledWithoutArgs = strFuncDemangled.split("(")[0];
             
+            /*
+             // GCC XML didnt reported variable name. So we were generating random 
+            //  variable nameas as shown below.
+            // Not required for Doxygen.
             var arrFuncOrigArgs = strFuncOrigArgs.split(",");
             var paramsWithVarName = "";
             var varName = "";
@@ -612,10 +625,13 @@ function generateHeadersFromSelected(selectBoxName)
             //removing the extra ", " from the end.
             paramsWithVarName = paramsWithVarName.substring(0, paramsWithVarName.length - 2);
             varList = varList.substring(0, varList.length - 2);
-            
-            strCurrFunc += getIndent(currIndent) + strFuncNewName + "(" + paramsWithVarName + ") \n";
+            */
+            strCurrFunc += getIndent(currIndent) + strFuncNewName + "(" + strFuncOrigArgs + ") \n";
             strCurrFunc += getIndent(currIndent) + "{ \n";      currIndent += 4;
-            strCurrFunc += getIndent(currIndent) + strFuncDemangledWithoutArgs + "(" + varList + ");\n"; currIndent -= 4;            
+            
+            // TODO: Fix this. Needs to have only arguments list and not all the data types.
+            strCurrFunc += getIndent(currIndent) + strFuncDemangledWithoutArgs + "(" + strFuncOrigArgs + ");\n";
+            currIndent -= 4;            
             strCurrFunc += getIndent(currIndent) + "} \n\n";    
         }
         else
