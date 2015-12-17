@@ -2,7 +2,7 @@
 <!-- including headers stored in this file. -->
 
  <link rel="import" href="headersX-EditableEmitter.html">
-
+<script type="text/javascript" language="javascript" src="supportLib.js"></script>
 
 <!-- Data Tables -->
 
@@ -36,7 +36,7 @@ $(document).ready(function() {
 <script type="text/javascript" language="javascript">
 var xhttpObjMap = {};
 var selectBox = {};
-var indentDictionary = {};
+
 
 // id's of various table cells
 var idFuncDemangledPrefix = "idFuncDemangled";
@@ -57,76 +57,7 @@ function htmlEscape(str) {
             .replace(/>/g, '&gt;');
 }
 
-function loadXMLDoc(dname)
-{
-    var xhttp;
 
-    if (xhttpObjMap[dname] !== undefined)
-    {
-        return xhttpObjMap[dname];
-    }
-
-    if (window.XMLHttpRequest)
-    {
-        xhttp=new XMLHttpRequest();
-    }
-    else
-    {
-        xhttp=new ActiveXObject("Microsoft.XMLHTTP");
-    }
-    xhttp.open("GET",dname,false);
-    try
-    {
-        xhttp.responseType="msxml-document"
-    }
-    catch(err)
-    {
-
-    }
-    // Helping IE
-    xhttp.send("");
-    xhttpObjMap[dname] = xhttp;
-    return xhttp;
-}
-
-function getXPathData(dname, path)
-{
-    var xhttpObj=loadXMLDoc(dname);
-    var xml=xhttpObj.responseXML;
-    var xpathDataStr = [];
-
-
-    // code for IE
-    if (window.ActiveXObject || xhttpObj.responseType=="msxml-document")
-    {
-        xml.setProperty("SelectionLanguage","XPath");
-        nodes=xml.selectNodes(path);
-        for (i=0;i<nodes.length;i++)
-        {
-          //document.write(nodes[i].childNodes[0].nodeValue);
-          document.write(nodes[i]);
-          document.write("<br>");
-          xpathDataStr.push(nodes[i].value);
-        }
-    }
-    // code for Chrome, Firefox, Opera, etc.
-    else if (document.implementation && document.implementation.createDocument)
-    {
-        var nodes=xml.evaluate(path, xml, null, XPathResult.ANY_TYPE, null);
-        var result=nodes.iterateNext();
-
-        while (result)
-        {
-            //document.write("<hr><br><br><b> printing node number in while loop:<br>");
-            //document.write(nodes[i].childNodes[0].nodeValue);
-            //document.write(result.value);
-            xpathDataStr.push(result);
-
-            result=nodes.iterateNext();
-        }
-    }
-    return xpathDataStr;
-}
 
 function extractFunctionsProlog(dname, namespaceName, tableId, checkBoxName)
 {
@@ -156,8 +87,6 @@ function extractFunctionsEpilog(dname, namespaceName, tableId, checkBoxName)
     //showOnlySelectedItem(" '" + checkBoxName + "' ", tableId );
     //$('table.display').DataTable().column(5).search("", true, false).draw();
 }
-
-
 
 function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBoxName)
 {
@@ -388,18 +317,6 @@ function extractTypedefs(dname, namespaceName)
 }
 
 
-function sortXmlOnDemangledName(first, second) {
-      if (first.attributes.demangled.nodeValue > second.attributes.demangled.nodeValue) {
-        return 1;
-      }
-      if (first.attributes.demangled.nodeValue < second.attributes.demangled.nodeValue) {
-        return -1;
-      }
-      // first must be equal to second
-      return 0;
-    }
-
-
 function generateCombo(dname, path, comboName)
 {
     var xpathResult = getXPathData(dname, path);
@@ -422,29 +339,6 @@ function generateCombo(dname, path, comboName)
 
     document.write("</select>");
     document.write("<button onclick=\"openUrl('xml2headerGenerationUI.html', getSelectedItem('" + comboName + "'));\" >Explore this Namespace </button>");
-}
-
-function initIndent(maxIndent)
-{
-    for (i = 0; i < maxIndent; i++)
-    {
-        strIndent = "";
-        for (j = 0; j < i; j++)
-            strIndent += " ";
-    
-        indentDictionary[i] = strIndent;
-    }
-    
-}
-
-function getIndent(currIndent)
-{
-    return indentDictionary[currIndent];
-}
-
-function getRandomInt(min, max) 
-{
-  return Math.floor(Math.random() * (max - min)) + min;
 }
 
 function generateHeadersFromSelected(selectBoxName)
@@ -564,12 +458,6 @@ function generateHeadersFromSelected(selectBoxName)
     txtAreaResult.innerHTML += strResult;
 }
 
-function copyToClipBoard(resultBox)
-{
-    var txtAreaResult = document.getElementById(resultBox);
-    window.prompt("To copy to clipboard press => Ctrl+C, Enter", txtAreaResult.innerHTML);
-}
-
 function addGenerateCodeBtn(btnName, selectBoxName)
 {
     document.write("<h3><u>Configuration Panel:</u></h3>");
@@ -613,13 +501,6 @@ function generateCheckBox(checkBoxName, strCheckBoxName, tableId)
     document.write("</div>");
 }
 
-function filterGlobal () {
-    $('#example').DataTable().search(
-        $('#global_filter').val(),
-        $('#global_regex').prop('checked'),
-        $('#global_smart').prop('checked')
-    ).draw();
-}
 
 
 function showOnlySelectedItem(checkBoxName, tableId)
@@ -687,17 +568,6 @@ function getAllTypedefs(dname, namespaceName)
     return nodesList;
 }
 
-function openUrl(urlName, hashTag)
-{
-    window.open(urlName + "#" + hashTag, "_blank");
-}
-
-function appendHash(hashStr)
-{
-        window.location.hash =hashStr;
-        return false;
-}
-
 var dname = "boostMathFunc.xml";
 //var dnamesInDir = ["boostMathFunc.xml"];
 var defaultName = "container_detail";
@@ -736,17 +606,11 @@ generateCombo(dname, path, comboName);
 
 
 <?php
-//$dir    = '.';
-//$filesList = scandir($dir);
-//print_r($filesList);
-
-
-$filesInDir = array();
-foreach (glob("BoostXml/*.xml") as $file)
-{
+    $filesInDir = array();
+    foreach (glob("BoostXml/*.xml") as $file)
+    {
     $filesInDir[] = $file;
-}
-// print_r($filesInDir);
+    }
 ?>
 
 <script type="text/javascript" language="javascript">
