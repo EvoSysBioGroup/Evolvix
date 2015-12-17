@@ -76,10 +76,10 @@
 
                 <!-- Portfolio -->
                     <section id="portfolio" class="two">
-                        <div class="container">
+                        <div class="container" style="margin-left: 5%; margin-right: 5%; width:95%">
 
                             <header>
-                                <h2>Boost Math</h2>
+                                <h2>ImportLib Utility</h2>
                             </header>
 
                             <p>Functions extracted from boost math library as shown below. </p>
