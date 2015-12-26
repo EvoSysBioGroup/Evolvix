@@ -1,0 +1,296 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.10">
+  <compounddef id="namespaceboost_1_1math_1_1binomial__detail" kind="namespace" language="C++">
+    <compoundname>boost::math::binomial_detail</compoundname>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1binomial__detail_1a4a644f15e1745d9f2dee03abc5a9c81d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::binomial_detail::check_N</definition>
+        <argsstring>(const char *function, const RealType &amp;N, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_N</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>N</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="103" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" bodystart="103" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1binomial__detail_1abbf309b953fba898c00ffb4f39bd774b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::binomial_detail::check_success_fraction</definition>
+        <argsstring>(const char *function, const RealType &amp;p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_success_fraction</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="115" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" bodystart="115" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1binomial__detail_1a1bb6a66a776cb0c239a9cab6091622ed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::binomial_detail::check_dist</definition>
+        <argsstring>(const char *function, const RealType &amp;N, const RealType &amp;p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>N</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="127" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" bodystart="127" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1binomial__detail_1aeaadbd3b3655587afd26a1f72b896bcf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::binomial_detail::check_dist_and_k</definition>
+        <argsstring>(const char *function, const RealType &amp;N, const RealType &amp;p, RealType k, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_k</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>N</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>k</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="135" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" bodystart="135" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1binomial__detail_1a896690963ea600d0c84b81dc9d66463f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::binomial_detail::check_dist_and_prob</definition>
+        <argsstring>(const char *function, const RealType &amp;N, RealType p, RealType prob, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_prob</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>N</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>prob</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="156" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" bodystart="156" bodyend="161"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1binomial__detail_1a0a95629e71484add6565fce23b05f642" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T boost::math::binomial_detail::inverse_binomial_cornish_fisher</definition>
+        <argsstring>(T n, T sf, T p, T q, const Policy &amp;pol)</argsstring>
+        <name>inverse_binomial_cornish_fisher</name>
+        <param>
+          <type>T</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>sf</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>q</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="164" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" bodystart="164" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1binomial__detail_1a46a6376e8e61149aef78b1229aabcd1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>RealType</type>
+        <definition>RealType boost::math::binomial_detail::quantile_imp</definition>
+        <argsstring>(const binomial_distribution&lt; RealType, Policy &gt; &amp;dist, const RealType &amp;p, const RealType &amp;q, bool comp)</argsstring>
+        <name>quantile_imp</name>
+        <param>
+          <type>const <ref refid="classboost_1_1math_1_1binomial__distribution" kindref="compound">binomial_distribution</ref>&lt; RealType, Policy &gt; &amp;</type>
+          <declname>dist</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>q</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>comp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="199" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" bodystart="199" bodyend="274"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/binomial.hpp" line="100" column="1"/>
+  </compounddef>
+</doxygen>

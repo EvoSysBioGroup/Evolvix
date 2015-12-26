@@ -16,19 +16,19 @@
     </head>
     <body>
 
-        <!-- Header -->
+        <!-- Header --> <!--
             <div id="header">
 
                 <div class="top">
 
-                    <!-- Logo -->
+                    <!-- Logo --><!--
                         <div id="logo">
                             <span class="image avatar48"><img src="images/avatar.jpg" alt="" /></span>
                             <h1 id="title">Evolvix: LibImporter</h1>
                             <p>C++ to Doxygen XML o Evolvix code gen.</p>
                         </div>
 
-                    <!-- Nav -->
+                   --> <!-- Nav --><!--
                         <nav id="nav">
                             <ul>
                                 <li><a href="#top" id="top-link" class="skel-layers-ignoreHref"><span class="icon fa-home">Intro</span></a></li>
@@ -43,7 +43,7 @@
 
                 <div class="bottom">
 
-                    <!-- Social Icons -->
+                    --><!-- Social Icons --><!--
                         <ul class="icons">
                             <li><a href="#" class="icon fa-twitter"><span class="label">Twitter</span></a></li>
                             <li><a href="#" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
@@ -55,9 +55,11 @@
                 </div>
 
             </div>
-
+-->
         <!-- Main -->
-            <div id="main">
+            <div id="main" 
+    style="margin-left: 0px;"
+>
 
                 <!-- Intro -->
                     <section id="top" class="one dark cover">

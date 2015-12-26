@@ -1,0 +1,341 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.10">
+  <compounddef id="namespaceboost_1_1math_1_1arcsine__detail" kind="namespace" language="C++">
+    <compoundname>boost::math::arcsine_detail</compoundname>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1a3f111e5c0c31ac2943aaff1b8c7836e3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_x_min</definition>
+        <argsstring>(const char *function, const RealType &amp;x, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_x_min</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="57" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="57" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1af849bc163fc97cbb14035a41aeea61c6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_x_max</definition>
+        <argsstring>(const char *function, const RealType &amp;x, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_x_max</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="70" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="70" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1a0f98cd05dd0656417bf7226b24ca10fe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_x_minmax</definition>
+        <argsstring>(const char *function, const RealType &amp;x_min, const RealType &amp;x_max, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_x_minmax</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_min</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_max</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="84" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="84" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1a0224c1517018558267f1f2dba0d4b324" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_prob</definition>
+        <argsstring>(const char *function, const RealType &amp;p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_prob</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="103" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="103" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1ad1d950010cc391ea8ce5f94e7cbd8d55" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_x</definition>
+        <argsstring>(const char *function, const RealType &amp;x_min, const RealType &amp;x_max, const RealType &amp;x, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_x</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_min</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_max</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="116" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="116" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1a0cd7b9fb80ca1b5b100ae07c415e4d25" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_dist</definition>
+        <argsstring>(const char *function, const RealType &amp;x_min, const RealType &amp;x_max, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_min</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_max</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="140" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="140" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1a3c6bcf61e702e2edfaa2ebf6d6de9439" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_dist_and_x</definition>
+        <argsstring>(const char *function, const RealType &amp;x_min, const RealType &amp;x_max, RealType x, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_x</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_min</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_max</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="148" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="148" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1arcsine__detail_1a7388a4da571e15b521a3dc06aac47e2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::arcsine_detail::check_dist_and_prob</definition>
+        <argsstring>(const char *function, const RealType &amp;x_min, const RealType &amp;x_max, RealType p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_prob</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_min</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x_max</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="155" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" bodystart="155" bodyend="159"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/arcsine.hpp" line="53" column="1"/>
+  </compounddef>
+</doxygen>

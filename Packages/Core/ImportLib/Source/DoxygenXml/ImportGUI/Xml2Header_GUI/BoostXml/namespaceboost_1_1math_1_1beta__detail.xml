@@ -1,0 +1,366 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.10">
+  <compounddef id="namespaceboost_1_1math_1_1beta__detail" kind="namespace" language="C++">
+    <compoundname>boost::math::beta_detail</compoundname>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1a227c7a2d4002a60a0543b87930a0edeb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_alpha</definition>
+        <argsstring>(const char *function, const RealType &amp;alpha, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_alpha</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>alpha</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="50" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="50" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1a4d5cf30f67d6129c93433a6a330b23e0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_beta</definition>
+        <argsstring>(const char *function, const RealType &amp;beta, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_beta</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>beta</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="63" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="63" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1aa71ce62f823c784ee0f5fdc33596eeac" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_prob</definition>
+        <argsstring>(const char *function, const RealType &amp;p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_prob</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="76" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="76" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1abf2420f58223a399ed7a240fdf826081" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_x</definition>
+        <argsstring>(const char *function, const RealType &amp;x, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_x</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="89" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="89" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1a643431d71094b892544f0bc133960129" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_dist</definition>
+        <argsstring>(const char *function, const RealType &amp;alpha, const RealType &amp;beta, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>alpha</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>beta</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="102" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="102" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1a7c1439572356913e0790fee0e6d96424" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_dist_and_x</definition>
+        <argsstring>(const char *function, const RealType &amp;alpha, const RealType &amp;beta, RealType x, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_x</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>alpha</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>beta</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="109" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="109" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1a8cd576eb2e03d3d5752c3d1d97deddf4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_dist_and_prob</definition>
+        <argsstring>(const char *function, const RealType &amp;alpha, const RealType &amp;beta, RealType p, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_dist_and_prob</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>alpha</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>beta</declname>
+        </param>
+        <param>
+          <type>RealType</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="116" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="116" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1aeb822bbbbe6f1a598e7bc34520182ba7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_mean</definition>
+        <argsstring>(const char *function, const RealType &amp;mean, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_mean</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>mean</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="123" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="123" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceboost_1_1math_1_1beta__detail_1a78f70cbec6e273fdfbe84dcc980f908a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class RealType</type>
+          </param>
+          <param>
+            <type>class Policy</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool boost::math::beta_detail::check_variance</definition>
+        <argsstring>(const char *function, const RealType &amp;variance, RealType *result, const Policy &amp;pol)</argsstring>
+        <name>check_variance</name>
+        <param>
+          <type>const char *</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>const RealType &amp;</type>
+          <declname>variance</declname>
+        </param>
+        <param>
+          <type>RealType *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const Policy &amp;</type>
+          <declname>pol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="135" column="1" bodyfile="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" bodystart="135" bodyend="145"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math/distributions/beta.hpp" line="47" column="1"/>
+  </compounddef>
+</doxygen>

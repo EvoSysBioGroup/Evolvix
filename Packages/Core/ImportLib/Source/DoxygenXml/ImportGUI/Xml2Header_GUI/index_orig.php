@@ -62,7 +62,8 @@ function htmlEscape(str) {
 function extractFunctionsProlog(dname, namespaceName, tableId, checkBoxName)
 {
     document.write("<div id='funcList' style='background-color: #e1ffff; overflow:auto; width:95%' >");
-    document.write("<hr><h3><u> All members found in namespace</u> = " + namespaceName + "</h3><hr>");
+    <!-- (TODO) -->
+    document.write("<hr><h3><u> All members found in namespace</u> = " + namespaceName + " </h3><hr>");
 
 
     var strCheckBoxName  = [{value: 'Function', text: 'Function' },
@@ -77,7 +78,7 @@ function extractFunctionsProlog(dname, namespaceName, tableId, checkBoxName)
     generateCheckBox(checkBoxName, strCheckBoxName, "'" + tableId + "'");
 
 
-    document.write("<br/><br/><br/><table id='" + tableId + "' border='1'  class='display'  cellspacing='0' width='95%'> <thead> <tr> <th>Select</th><th>Sr<br>No</th> <th>Member <br>Position</th><th>Member <br>ID</th> <th>Function demangled name </th> <th> Member type </th> <th> New Func name</th><th> Params list</th><th>Add Params</th><th>Namespace name</th></tr></thead>");
+    document.write("<br/><br/><br/><table id='" + tableId + "' border='1'  class='display'  cellspacing='0' width='95%'> <thead> <tr> <th>Select</th><th>Sr<br>No</th> <th>Member <br>ID</th><th>Orig. <br/>Namespace</th> <th>Return  <br>Type</th><th>Function demangled name </th> <th> Member type </th> <th> New Func name</th><th> Params list</th><th>Add Params</th></tr></thead>");
 }
 
 function extractFunctionsEpilog(dname, namespaceName, tableId, checkBoxName)
@@ -208,15 +209,23 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         }
         
         document.write("<tr><td>  <input type='checkbox' name='"+ selectBoxName + "" + srNo +"' id='"+ selectBoxName + "" + srNo +"' value='"+ srNo +"' checked></td>");
-        document.write("<td> " + srNo + " </td><td> " + j + " </td> <td> " + i + "</td>");
+        document.write("<td> " + srNo + " </td>");
 
         //document.write('<br><br> Members  = :  <br><pre>' + allNamespaceMembers[k].);
 
         // Function name with namespace, followed by 2 hidden text inputs containing
         // a) trimmed version of function name
         // b) orig. function args
+        
+        document.write("<td> " + g_arrNamespaceName[i + 1] + " <br>");
+        document.write("<br/> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ g_arrNamespaceName[i + 1] + "\" id=\"" + idFuncNewName + "\">");
+        document.write("</td>");
+        
         document.write("<td id=\"" + idFuncDemangled + "\"> " + strAnchorTagPrefix + htmlEscape(demangledName) + strAnchorTagSuffix);
         document.write(strFuncOrigName);
+        document.write("<br/> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\">");
+        
+         document.write("<td> " + i + "</td> <td> Return Type </td> ");
         document.write(strFuncOrigArgs);
         document.write("</td>");
 
@@ -233,8 +242,8 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         var divIdentifier = ("innerContainerRow" + rowNumber.toString() + "").toString();
         addSelectBox(divIdentifier, rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
 
-        document.write("<input type = 'button' name='Add Params List' value='Add Param'\" onclick=\" addSelectBox('" + divIdentifier + "', " + rowNumber + ", selectBoxIncrement( " + rowNumber + "), titleBar, defaultTags);\"></td>");
-        document.write("<td> " + g_arrNamespaceName[i + 1] + "</td></tr>");
+        document.write("<input type = 'button' name='Add Params List' value='+'\" onclick=\" addSelectBox('" + divIdentifier + "', " + rowNumber + ", selectBoxIncrement( " + rowNumber + "), titleBar, defaultTags);\"></td>");
+        document.write("</tr>");
 
         rowNumber++;
     }
@@ -606,10 +615,13 @@ generateCombo(dname, path, comboName);
 
 
 <?php
+
+    // TODO: LAurence to replace this php block with javascript based file access.
+    // This block is just access filesystem to get entire list of the XML files.
     $filesInDir = array();
     foreach (glob("BoostXml/*.xml") as $file)
     {
-    $filesInDir[] = $file;
+        $filesInDir[] = $file;
     }
 ?>
 
