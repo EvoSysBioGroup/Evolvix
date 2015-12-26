@@ -86,7 +86,7 @@ def main(argv):
     print ("Doxygen Gen. Output folder = ", outputGenFolder)
     print ("Current Script folder = ", scriptFolder)
 
-    doxygenPath = "C:\\Program Files\\doxygen\\bin\\doxygen.exe"
+    doxygenPath = "doxygen.exe"
     doxyFile = "DefaultDoxyFile.txt"
     
     # cmd = ["type", doxyFile, "|", doxygenPath, "-"]
