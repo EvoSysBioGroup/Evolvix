@@ -57,8 +57,6 @@ function htmlEscape(str) {
             .replace(/>/g, '&gt;');
 }
 
-
-
 function extractFunctionsProlog(dname, namespaceName, tableId, checkBoxName)
 {
     document.write("<div id='funcList' style='background-color: #e1ffff; overflow:auto; width:95%' >");
@@ -97,7 +95,6 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
     var demangledName = "";
     var funcName = " ";
 
-    //var members = xpathResult[0].attributes.members.nodeValue;
     var arrFuncWithNameSpace;
     var strFuncNameWithoutNamespace;
 
@@ -114,7 +111,6 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
     var strFuncNewNamePrefixed = "";
     for (var i=0;i<xpathResult.length;i++)
     {
-        //var demangledNamespace = xpathResult[i].childNodes[5].innerHTML; //*[@id="namespaceboost_1_1math_1_1geometric__detail_1ade45afb83106673049797e79c2098166"]/definition
         var demangledNamespace = xpathResult[i].getElementsByTagName('definition')[0].textContent;//xpathResult[i].definition.innerHTML;
         var tmpNamespaceName = demangledNamespace.trim().split(" ");
 
@@ -129,7 +125,6 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         idMemberType = idMemberTypePrefix + srNo;
         idFuncNewName = idFuncNewNamePrefix + srNo;
 
-
         // Lets get the function name without
         //if ("function" == (allNamespaceMembers[k].localName).toLowerCase())
         if (1)
@@ -138,9 +133,6 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
             var arrFuncParamDeclName = Array();
             var arrFuncReturnType = Array();
 
-            /*
-                arrFunNameAndArg = (demangledName).trim().split("(");
-            */
             // Function arguments: comma seperated.
             funcArgs = xpathResult[i].getElementsByTagName('argsstring')[0].textContent; //arrFunNameAndArg[arrFunNameAndArg.length - 1].trim().split(")");
 
@@ -173,15 +165,8 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
             g_arrFuncParamType[srNo] = arrFuncParamType;
             g_arrNamespaceName[srNo] = tmpNamespaceName[tmpNamespaceName.length - 1];
 
-            /*
-            // when converting array to string, there seems to be "," at the end.
-            // So this step removes suffix of ","
-            funcArgs = funcArgs.toString()[funcArgs.toString().length - 1] == "," ? 
-                        funcArgs.toString().substring(0, funcArgs.toString().length - 1) : 
-                        funcArgs.toString(); 
-            */
             arrFuncWithNameSpace = (demangledNamespace).split("::");
-            strFuncNameWithoutNamespace = xpathResult[i].getElementsByTagName('name')[0].textContent;//arrFuncWithNameSpace[arrFuncWithNameSpace.length - 1];
+            strFuncNameWithoutNamespace = xpathResult[i].getElementsByTagName('name')[0].textContent;
             demangledName = strFuncNameWithoutNamespace;
             strFuncNewNamePrefixed = strFuncPrefixForLib + strFuncNameWithoutNamespace + strFuncSuffixForLib;
 
@@ -218,30 +203,19 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         document.write("<tr><td>  <input type='checkbox' name='"+ selectBoxName + "" + srNo +"' id='"+ selectBoxName + "" + srNo +"' value='"+ srNo +"' checked></td>");
         document.write("<td> " + srNo + " </td>");
         document.write("<td> <textarea rows='4' cols='50' >" + fileName + "</textarea></td> <td> " + lineNo + " </td> ");
-        //document.write('<br><br> Members  = :  <br><pre>' + allNamespaceMembers[k].);
 
-        // Function name with namespace, followed by 2 hidden text inputs containing
-        // a) trimmed version of function name
-        // b) orig. function args
-        
         document.write("<td> " + g_arrNamespaceName[i + 1] + " <br>");
         document.write("<textarea rows='3' cols='80' name=\"" + idFuncNewName + "\" value=\""+ g_arrNamespaceName[i + 1] + "\" id=\"" + idFuncNewName + "\" style='margin:0px; padding: 0px'>" + g_arrNamespaceName[i + 1] + " </textarea>");
-
-
-
         document.write("</td>");
         
         document.write("<td id=\"" + idFuncDemangled + "\"> " + strAnchorTagPrefix + htmlEscape(demangledName) + strAnchorTagSuffix);
         document.write(strFuncOrigName);
         document.write("<br/>  <textarea rows='3' cols='80' name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\">" + strFuncNewNamePrefixed + "</textarea>");
-        
 
         document.write(strFuncOrigArgs);
         document.write("</td>");
 
-
         document.write("<td id=\"" + idMemberType + "\">" + "function" + "</td>");
-        //document.write("<td id=\"" + idFuncArgs + "\">" + strFuncOrigArgs + "</td>");
 
         document.write("<td> " + g_arrFuncReturnType[srNo] + "<br/> <textarea rows='3' cols='80' name=\"" + idFuncNewName + "\" value=\""+ g_arrFuncReturnType[srNo] + "\" id=\"" + idFuncNewName + "\">" + g_arrFuncReturnType[srNo] + "</textarea></td>");
 
@@ -269,11 +243,6 @@ function extractTypedefs(dname, namespaceName)
     var path ="//Namespace[@name='"+namespaceName+"']/@members";
     var xpathResult = getXPathData(dname, path);
     var srNo = 0;
-    //path="/bookstore/book[price>35]/title"; //Namespace id="_3219" name="multiprecision"
-    //path="/GCC_XML";
-    //path = "//*[@Namespace]";
-    //path="//*/[@name='multiprecision']";
-    //[@name="multiprecision"]
 
     document.write("<div id='typedefList' style='background-color: #a8fffe;' >");
     document.write("<hr><h2><u>Typedefs in namespace</u> = " + namespaceName + "</h2><hr>");
@@ -286,12 +255,8 @@ function extractTypedefs(dname, namespaceName)
         for (var j = 0; j < eachMemberIdArray.length;j++)
         {
             // lets get the tags that have this ID field
-            // var path ="//*[@id='" + eachMemberIdArray[j] + "']/descendant-or-self::tezt()";
             var path ="//Typedef[@id='" + eachMemberIdArray[j] + "']";
             var allNamespaceMembers = getXPathData(dname, path);
-
-            // var allNamespaceMembers = getAllTypedefs(dname, namespaceName)
-
 
             if (0 == allNamespaceMembers.length)
                 continue;
@@ -309,30 +274,13 @@ function extractTypedefs(dname, namespaceName)
                     " " :
                     allNamespaceMembers[k].attributes.name.nodeValue;
 
-                // <input type="checkbox" name="vehicle" value="Bike">
                 document.write("<tr><td>  <input type='checkbox' name='"+ srNo++ +" value='"+ srNo +"'></td>");
                 document.write("<td> " + srNo + " </td><td> " + j + " </td><td> " + eachMemberIdArray[j] + "</td>");
 
-                //document.write('<br><br> Members  = :  <br><pre>' + allNamespaceMembers[k].);
                 document.write("<td> " + htmlEscape( demangledTypedefName ) + "</td>");
                 document.write("<td> " + htmlEscape( typedefName ) + "</td>");
                 document.write("<td>" + allNamespaceMembers[k].localName + "</td>");
                 document.write("</tr>");
-
-                /*
-                //Create an input type dynamically.
-                var element = document.createElement("input");
-
-                //Assign different attributes to the element.
-                element.setAttribute("type", "text");
-                element.setAttribute("value", htmlEscape( demangledTypedefName + " ---- " + typedefName));
-                element.setAttribute("name", "Test Name");
-                element.setAttribute("style", "width:900px");
-
-                var divElem = document.getElementById("funcList");
-                divElem.parentNode.appendChild(element);
-                */
-
             }
         }
     }
@@ -352,7 +300,6 @@ function generateCombo(dname, path, comboName)
 
     for (var i = 0; i < xpathResult.length; i++)
     {
-        //name = xpathResult[i].attributes.name.nodeValue;
         name = xpathResult[i].attributes.demangled.nodeValue;
         selectBox[comboName].push(xpathResult[i].attributes.name.nodeValue);
         id = xpathResult[i].attributes.id.nodeValue;
@@ -399,7 +346,6 @@ function generateHeadersFromSelected(selectBoxName)
         var idFuncOrigArgs = idFuncOrigArgsPrefix + i;
 
         // TODO: Fix this: must take correct name
-        
 
         // Retrieve nodes of table cell.
         var nodeSelectBox = document.getElementById(idSelectBox);
@@ -437,26 +383,7 @@ function generateHeadersFromSelected(selectBoxName)
                     strFuncOrigArgs += ", ";
                 }
             }
-            /*
-             // GCC XML didnt reported variable name. So we were generating random 
-            //  variable nameas as shown below.
-            // Not required for Doxygen.
-            var arrFuncOrigArgs = strFuncOrigArgs.split(",");
-            var paramsWithVarName = "";
-            var varName = "";
-            var varList = "";
-            for (var param = 0; param < arrFuncOrigArgs.length; param++)
-            {
-                paramsWithVarName += arrFuncOrigArgs[param].trim();
-                varName = " param" + getRandomInt(1, 100000) + ", ";
-                varList += varName;
-                paramsWithVarName += varName;
-            }
-            
-            //removing the extra ", " from the end.
-            paramsWithVarName = paramsWithVarName.substring(0, paramsWithVarName.length - 2);
-            varList = varList.substring(0, varList.length - 2);
-            */
+
             strCurrFunc += getIndent(currIndent) + strFuncNewName + "(" + strFuncOrigArgsWithDataType + ") \n";
             strCurrFunc += getIndent(currIndent) + "{ \n";      currIndent += 4;
             
@@ -510,8 +437,6 @@ function addGenerateResultBox(resultBox, btnName)
     document.write("<button id='" + btnName + "' onclick=\"copyToClipBoard('" + resultBox + "');\" >Copy Result to ClipBoard </button>");
 }
 
-// strCheckBoxName  = [{value: 'function', text: 'Function' }, {value: 'class', text: 'Class' }, {value: 'namespace', text: 'Namespace' },]
-// generateCheckBox(checkBoxName, strCheckBoxName, tableId)
 function generateCheckBox(checkBoxName, strCheckBoxName, tableId)
 {
     var value;
@@ -548,9 +473,6 @@ function showOnlySelectedItem(checkBoxName, tableId)
         filterStr += checkValues[i];
     }
 
-    //$('#' + tableId ).fnFilter('function', null, true, false);
-    //$('#funcTable').fnFilter('Enumeration|Variable', null, true, false);
-
     // this one works
     //$('#funcTable').DataTable().search(filterStr, true, false).draw();
     $('#' + tableId).DataTable().column(5).search(filterStr, true, false).draw();
@@ -562,18 +484,11 @@ function getSelectedItem(comboName)
     return selectBox[comboName][selectTag.selectedIndex];
 }
 
-// getAllTypedefs(dname, namespaceName)
-// Create the combo list.
-// allNamespaceMembers[k].attributes.name.nodeValue
-
-
 function getAllTypedefs(dname, namespaceName)
 {
     var path ="//Namespace[@name='"+namespaceName+"']/@members";
     var xpathResult = getXPathData(dname, path);
     var nodesList = new Array();
-
-    //document.write(xpathResult[0].nodeValue + "<br/><br/>");
 
     for (var i=0;i<xpathResult.length;i++)
     {
@@ -590,7 +505,6 @@ function getAllTypedefs(dname, namespaceName)
                 for (var k = 0; k < allNamespaceMembers.length;k++)
                 {
                     nodesList.push(allNamespaceMembers[k]);
-                    //document.write("<br> " + htmlEscape( allNamespaceMembers[k].attributes.name.nodeValue));
                 }
         }
     }
@@ -624,9 +538,6 @@ var g_arrNamespaceName = {};
 
 </script>
 
-
-
-
 <?php
 
     // TODO: Laurence to replace this php block with javascript based file access.
@@ -640,11 +551,6 @@ var g_arrNamespaceName = {};
 
 <script type="text/javascript" language="javascript">
 var fNamesInDir = <?php echo '["' . implode('", "', $filesInDir) . '"]' ?>;
-
-// Call this function first in the html file to initialize
-// the global variables required for the X-Editable.
-// initSelectBox4CurrPage()
-//addSelectBox("header2", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
 </script>
 
 <div id="header2" style="background-color: #03fdfa;" >
