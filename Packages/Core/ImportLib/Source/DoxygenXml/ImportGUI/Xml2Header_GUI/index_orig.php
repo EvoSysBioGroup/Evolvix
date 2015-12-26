@@ -78,7 +78,7 @@ function extractFunctionsProlog(dname, namespaceName, tableId, checkBoxName)
     generateCheckBox(checkBoxName, strCheckBoxName, "'" + tableId + "'");
 
 
-    document.write("<br/><br/><br/><table id='" + tableId + "' border='1'  class='display'  cellspacing='0' width='95%'> <thead> <tr> <th>Select</th><th>Sr<br>No</th> <th>Member <br>ID</th><th>Orig. <br/>Namespace</th> <th>Return  <br>Type</th><th>Function demangled name </th> <th> Member type </th> <th> New Func name</th><th> Params list</th><th>Add Params</th></tr></thead>");
+    document.write("<br/><br/><br/><table id='" + tableId + "' border='1'  class='display'  cellspacing='0' width='95%'> <thead> <tr> <th>Select <br/>(only these <br/>will be <br/> replaced<br/>  with prefix / suffix)</th><th>Sr<br>No</th> <th>File Name</th><th>Line No</th> <th>Orig. <br/>Namespace</th> <th>Function demangled name </th> <th> Member type </th> <th>Return  <br>Type</th><th> Params list</th><th>Add / Remove Func.</th><th>Export Selected</th></tr></thead>");
 }
 
 function extractFunctionsEpilog(dname, namespaceName, tableId, checkBoxName)
@@ -93,9 +93,8 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
 {
     var path ="//memberdef[@kind='function']";
     var xpathResult = getXPathData(dname, path);
-
+    var exportSelectBoxName = "export" + selectBoxName;
     var demangledName = "";
-
     var funcName = " ";
 
     //var members = xpathResult[0].attributes.members.nodeValue;
@@ -107,13 +106,21 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
     
     var strFuncPrefixForLib = nodeFuncPrefixForLib.value.toString();
     var strFuncSuffixForLib = nodeFuncSuffixForLib.value.toString();
-    
+
+    var fileName = "";
+    var lineNo = "";
+    var columnNo = "";
+
     var strFuncNewNamePrefixed = "";
     for (var i=0;i<xpathResult.length;i++)
     {
         //var demangledNamespace = xpathResult[i].childNodes[5].innerHTML; //*[@id="namespaceboost_1_1math_1_1geometric__detail_1ade45afb83106673049797e79c2098166"]/definition
         var demangledNamespace = xpathResult[i].getElementsByTagName('definition')[0].textContent;//xpathResult[i].definition.innerHTML;
         var tmpNamespaceName = demangledNamespace.trim().split(" ");
+
+        fileName = xpathResult[i].getElementsByTagName('location')[0].getAttribute("file");
+        lineNo = xpathResult[i].getElementsByTagName('location')[0].getAttribute("line");
+        columnNo = xpathResult[i].getElementsByTagName('location')[0].getAttribute("column");
 
         srNo++;
         idFuncDemangled = idFuncDemangledPrefix + srNo;
@@ -210,7 +217,7 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         
         document.write("<tr><td>  <input type='checkbox' name='"+ selectBoxName + "" + srNo +"' id='"+ selectBoxName + "" + srNo +"' value='"+ srNo +"' checked></td>");
         document.write("<td> " + srNo + " </td>");
-
+        document.write("<td> <textarea rows='4' cols='50' >" + fileName + "</textarea></td> <td> " + lineNo + " </td> ");
         //document.write('<br><br> Members  = :  <br><pre>' + allNamespaceMembers[k].);
 
         // Function name with namespace, followed by 2 hidden text inputs containing
@@ -218,23 +225,27 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         // b) orig. function args
         
         document.write("<td> " + g_arrNamespaceName[i + 1] + " <br>");
-        document.write("<br/> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ g_arrNamespaceName[i + 1] + "\" id=\"" + idFuncNewName + "\">");
+        document.write("<textarea rows='3' cols='80' name=\"" + idFuncNewName + "\" value=\""+ g_arrNamespaceName[i + 1] + "\" id=\"" + idFuncNewName + "\" style='margin:0px; padding: 0px'>" + g_arrNamespaceName[i + 1] + " </textarea>");
+
+
+
         document.write("</td>");
         
         document.write("<td id=\"" + idFuncDemangled + "\"> " + strAnchorTagPrefix + htmlEscape(demangledName) + strAnchorTagSuffix);
         document.write(strFuncOrigName);
-        document.write("<br/> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\">");
+        document.write("<br/>  <textarea rows='3' cols='80' name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\">" + strFuncNewNamePrefixed + "</textarea>");
         
-         document.write("<td> " + i + "</td> <td> Return Type </td> ");
+
         document.write(strFuncOrigArgs);
         document.write("</td>");
 
 
         document.write("<td id=\"" + idMemberType + "\">" + "function" + "</td>");
         //document.write("<td id=\"" + idFuncArgs + "\">" + strFuncOrigArgs + "</td>");
-        
-        document.write("<td> <input type=\"text\" name=\"" + idFuncNewName + "\" value=\""+ strFuncNewNamePrefixed + "\" id=\"" + idFuncNewName + "\"></td>");
-        document.write("<td id='tr" + rowNumber +"'>");
+
+        document.write("<td> " + g_arrFuncReturnType[srNo] + "<br/> <textarea rows='3' cols='80' name=\"" + idFuncNewName + "\" value=\""+ g_arrFuncReturnType[srNo] + "\" id=\"" + idFuncNewName + "\">" + g_arrFuncReturnType[srNo] + "</textarea></td>");
+
+        document.write("<td id='tr" + rowNumber +"'>" + defaultTags + " <br>");
         initSelectBox4CurrRow('tr' + rowNumber, rowNumber);
         document.write("</td>");
 
@@ -242,7 +253,10 @@ function extractFunctions(dname, namespaceName, selectBoxName, tableId, checkBox
         var divIdentifier = ("innerContainerRow" + rowNumber.toString() + "").toString();
         addSelectBox(divIdentifier, rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
 
-        document.write("<input type = 'button' name='Add Params List' value='+'\" onclick=\" addSelectBox('" + divIdentifier + "', " + rowNumber + ", selectBoxIncrement( " + rowNumber + "), titleBar, defaultTags);\"></td>");
+        document.write("<input type = 'button' name='Clone Row' value='+'\" onclick=\" cloneSelectedRow('" + divIdentifier + "', " + rowNumber + ");\"> <br/><br/>");
+        document.write("<input type = 'button' name='Delete Selected Row' value='-'\" onclick=\" deleteSelectedRow('" + divIdentifier + "', " + rowNumber + ");\">");
+        document.write("</td>");
+        document.write("<td>  <input type='checkbox' name='"+ exportSelectBoxName + "" + srNo +"' id='"+ exportSelectBoxName + "" + srNo +"' value='"+ srNo +"' checked></td>");
         document.write("</tr>");
 
         rowNumber++;
@@ -348,6 +362,12 @@ function generateCombo(dname, path, comboName)
 
     document.write("</select>");
     document.write("<button onclick=\"openUrl('xml2headerGenerationUI.html', getSelectedItem('" + comboName + "'));\" >Explore this Namespace </button>");
+}
+
+function prefillSelectedWithNewValues(selectBoxName)
+{
+    window.alert("TODO: Prefill the table contents with this new values.");
+
 }
 
 function generateHeadersFromSelected(selectBoxName)
@@ -480,7 +500,7 @@ function addGenerateCodeBtn(btnName, selectBoxName)
     document.write("<br> float = <input type='text' name='evoFloat' value='float' id='evoFloat'>");
     document.write("<br> double = <input type='text' name='evoDouble' value='double' id='evoDouble'>");
 
-    document.write("<br/><button  id='" + btnName + "' onclick=\"generateHeadersFromSelected('" + selectBoxName + "');\" >Generate Headers From Selected Functions </button>");
+    document.write("<br/><button  id='" + btnName + "' onclick=\"prefillSelectedWithNewValues('" + selectBoxName + "');\" >Prefill Selected Functions </button>");
 }
 
 
@@ -578,12 +598,11 @@ function getAllTypedefs(dname, namespaceName)
 }
 
 var dname = "boostMathFunc.xml";
-//var dnamesInDir = ["boostMathFunc.xml"];
 var defaultName = "container_detail";
 var hashStr = window.location.hash.substr(1);
 var namespaceName = (hashStr == "") ? "boost" : hashStr;
-var xhttpObj = loadXMLDoc(dname);
-var allTypedefs = getAllTypedefs(dname, namespaceName)
+var xhttpObj ;
+var allTypedefs;
 var path ="//Namespace";
 var comboName = "allNamespaces";
 var btnName = "btnGenerateCode";
@@ -593,7 +612,8 @@ var selectBoxName = "selectBox4Members";
 var selectBoxSize = 0;
 var tableId = "funcTable";
 var checkBoxName = "func1CheckBox";
-
+var titleBar = "Enter arguments";
+var defaultTags = "int, float, double";
 var srNo = 0;
 var maxIndent = 80;
 
@@ -604,19 +624,12 @@ var g_arrNamespaceName = {};
 
 </script>
 
-<div id="header2" style="background-color: #03fdfa;" >
- <h2><u>All namespaces in current XML file</u></h2>
 
-<script type="text/javascript" language="javascript">
-generateCombo(dname, path, comboName);
-</script>
-<br/><br/>
-</div>
 
 
 <?php
 
-    // TODO: LAurence to replace this php block with javascript based file access.
+    // TODO: Laurence to replace this php block with javascript based file access.
     // This block is just access filesystem to get entire list of the XML files.
     $filesInDir = array();
     foreach (glob("BoostXml/*.xml") as $file)
@@ -626,37 +639,43 @@ generateCombo(dname, path, comboName);
 ?>
 
 <script type="text/javascript" language="javascript">
-var dnamesInDir = <?php echo '["' . implode('", "', $filesInDir) . '"]' ?>;
+var fNamesInDir = <?php echo '["' . implode('", "', $filesInDir) . '"]' ?>;
 
 // Call this function first in the html file to initialize
 // the global variables required for the X-Editable.
 // initSelectBox4CurrPage()
 //addSelectBox("header2", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+</script>
+
+<div id="header2" style="background-color: #03fdfa;" >
+    <h2><u>All namespaces in current XML file</u></h2>
+
+<script type="text/javascript" language="javascript">
+    generateCombo(fNamesInDir[0], path, comboName);
+</script>
+<br/><br/>
+</div>
 
 
-var titleBar = "Enter arguments";
-var defaultTags = "int, float, double"
-//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
-//addSelectBox("innerContainer", rowNumber, selectBoxIncrement(rowNumber), titleBar, defaultTags);
+<script type="text/javascript" language="javascript">
+xhttpObj = loadXMLDoc(fNamesInDir[0]);
+allTypedefs = getAllTypedefs(fNamesInDir[0], namespaceName);
 
 initIndent(maxIndent);
 addGenerateCodeBtn(btnName, selectBoxName);
 
-extractFunctionsProlog(dname, namespaceName, tableId, checkBoxName);
+extractFunctionsProlog(fNamesInDir[0], namespaceName, tableId, checkBoxName);
 
 // Go through all the XML files generated iby the Boost in the XML folder and emit the functions list for each of them.
-for (i = 0; i < dnamesInDir.length; i++)
+for (i = 0; i < fNamesInDir.length; i++)
 {
-    extractFunctions(dnamesInDir[i], namespaceName, selectBoxName, tableId, checkBoxName);
+    extractFunctions(fNamesInDir[i], namespaceName, selectBoxName, tableId, checkBoxName);
 }
-extractFunctionsEpilog(dname, namespaceName, tableId, checkBoxName);
+extractFunctionsEpilog(fNamesInDir[0], namespaceName, tableId, checkBoxName);
 
 // Commenting typedef generation logic for now.
-// extractTypedefs(dname, namespaceName);
-
+// extractTypedefs(fNamesInDir[0], namespaceName);
+document.write("<br/><button  id='" + btnName + "Final' onclick=\"generateHeadersFromSelected('" + selectBoxName + "');\" >Generate Headers using Exported Function List </button><br/><br/>");
 addGenerateResultBox(resultBox, btnNameCopyClipboard);
 
 generateHeadersFromSelected(selectBoxName);
