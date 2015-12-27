@@ -8,7 +8,7 @@ PROJECT_NAME           = DoxyForTemplatePrj
 PROJECT_NUMBER         = 
 PROJECT_BRIEF          = "Test prj for checking Doxygen support For Template"
 PROJECT_LOGO           = 
-OUTPUT_DIRECTORY       = C:\Evolvix\4_Evolvix\20151013_Doxygen_Work_for_Cpp_Libs\20151019_DoxyForTemplate\wrkspc\generatedOp
+#OUTPUT_DIRECTORY       = C:\Evolvix\4_Evolvix\20151013_Doxygen_Work_for_Cpp_Libs\20151019_DoxyForTemplate\wrkspc\generatedOp
 CREATE_SUBDIRS         = NO
 ALLOW_UNICODE_NAMES    = NO
 OUTPUT_LANGUAGE        = English
@@ -110,7 +110,7 @@ WARN_LOGFILE           =
 #---------------------------------------------------------------------------
 # Configuration options related to the input files
 #---------------------------------------------------------------------------
-INPUT                  = C:\Evolvix\docs\Boost\boost_1_59_0\boost_1_59_0\boost\math
+#INPUT                  = C:\Evolvix\docs\Boost\boost_1_59_0\boost_1_59_0\boost\math
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.c \
                          *.cc \
