@@ -1,0 +1,139 @@
+
+
+
+Vaibhav live session for running Doxygen....
+
+
+
+
+
+
+
+repo    524f9276118a42be562fd03e47fbe7cbb0694d09     2015-12-26
+
+/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Doxygen/CppToDoxygen
+LLMac2010-OSX10:CppToDoxygen LL$ 
+
+
+
+
+
+
+LLMac2010-OSX10:CppToDoxygen LL$ python Generate_Doxygen.py --ifile /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Source/Dependencies/Free/boost/boost_1_56_0/boost/chrono --ofile /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/Doxygen-LibImporter-Test-FolderLL cp DefaultDoxyFile.txt tmp1.txt
+
+--------------------------------EVOLVIX-----------------------------------------
+........................Executing Doxygen Generator.............................
+--------------------------------------------------------------------------------
+('Input Source code folder = ', '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Source/Dependencies/Free/boost/boost_1_56_0/boost/chrono')
+('Doxygen Gen. Output folder = ', '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/Doxygen-LibImporter-Test-FolderLL')
+('Current Script folder = ', '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Doxygen/CppToDoxygen')
+['cp', 'DefaultDoxyFile.txt', 'tmpConfigFile.txt']
+
+
+
+TODO>    manually      ['cp', 'DefaultDoxyFile.txt', 'tmpConfigFile.txt']
+ (by vaibhav:   needed for python script....)
+
+
+
+Problem> it did not find the doxzgen command>
+                vaibhav> test>   
+                        LLMac2010-OSX10:CppToDoxygen LL$ cat tmpConfigFile.txt | doxygen -
+                                -bash: doxygen: command not found
+
+
+Path on LL machine>
+
+
+/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources/doxygen
+
+
+cat tmpConfigFile.txt | /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources/doxygen -
+
+worked>  
+
+
+Generate XML output for dir /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Source/
+Generate XML output for dir /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Source/Dependencies/Free/boost/boost_1_56_0/boost/chrono/io/utility/
+Generate XML output for dir /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Source/Dependencies/Free/boost/boost_1_56_0/boost/chrono/detail/inlined/win/
+lookup cache used 1657/65536 hits=22598 misses=1806
+finished...
+LLMac2010-OSX10:CppToDoxygen LL$ 
+
+
+
+
+    should have generated something>
+    in the outputfolder>    
+    
+                    html
+                    xml
+    
+    
+    
+    
+    LLMac2010-OSX10:CppToDoxygen LL$ echo $PATH
+/Users/LL/Desktop/____EHF/Platform/Anaconda/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/TeX/texbin
+
+    export PATH=/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources:$PATH
+
+    export PATH=$PATH:/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources
+
+
+
+
+export PATH=/Users/LL/Desktop/____EHF/Platform/Anaconda/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/TeX/texbin
+
+
+)))++++=====>   now with doyzgen in the path it should work....
+
+
+
+
+
+Xml2Header_GUI
+   This is the hot development folder
+            assets                                  templlate related css, javscript fonts....                      
+            boostMathFunc.xml                       sample file deletable...
+            BoostXml                                this is where the doxygen output needs to go to be reccognized by the ImporterLib   
+            headersX-Editable.html                  SPECIAL  Javascript for the select box option Support from Vaibhav uses 3rd party component for this....     x-editable select2 menue... = jquery menue....
+            headersX-EditableEmitter.html           SPECIAL  Javascript for the select box option Support from Vaibhav uses 3rd party component for this....   
+            images                                  template related...
+            index__start_this_by_node_server.js     
+            index_orig.html                         old file can be deleted.
+            index_orig.php                          nothing to do with php == heavy javascript logic....  >>>>>>>> Core logic....
+            index.html                               old file can be deleted.
+            index.php                               Latest Template with correponding include "index_orig.php"            to adjust templates....   any javascript that can access file system or else php....
+            LICENSE.txt                             Template related licnese
+            media                                   for data tables related images..... js resources...
+            README.txt                              Template ready me
+            supportLib.js                           javascript for all supporting functions across multiple pages (from Vaibhav)
+            xEditableSelectBox.html                 Deletable.... SPECIAL   for the select box option Support from Vaibhav uses 3rd party component for this....   
+
+
+
+
+After deleting files:
+
+
+   This is the hot development folder of Vaibhav in the end
+                 assets
+                BoostXml
+                headersX-Editable.html
+                headersX-EditableEmitter.html
+                images
+                index__start_this_by_node_server.js
+                index_orig.php
+                index.php
+                LICENSE.txt
+                media
+                README.txt
+                supportLib.js
+
+
+
+
+
+
+
+

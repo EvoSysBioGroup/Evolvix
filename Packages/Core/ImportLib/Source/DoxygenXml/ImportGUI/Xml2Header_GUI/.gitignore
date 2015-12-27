@@ -1,0 +1,2 @@
+# ignore the current local xml raw file folder produced by doxygen
+BoostXml/*

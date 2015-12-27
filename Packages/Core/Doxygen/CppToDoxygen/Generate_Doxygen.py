@@ -105,25 +105,29 @@ def main(argv):
     outDirPath = "OUTPUT_DIRECTORY = " + outputGenFolder
     
     # TODO: Update this to platform independent executable name.
+    #  doxygenPath   ==  path to executable (todo put in EHome)
     if (isWindows):
         doxygenPath = "doxygen.exe"
         cmdForFileContentCat = "type"
         cmdForFileCopy = "copy"
     else:
-        doxygenPath = "doxygen"
+        doxygenPath = "/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources/doxygen"
         cmdForFileContentCat = "cat"
         cmdForFileCopy = "cp"
     
     # Lets create a temporary config file.
-    cmd = [cmdForFileCopy, "DefaultDoxyFile.txt", tmpConfigFile]
-    retCode = execCmd(cmd)
+    cmd = ["cp", "DefaultDoxyFile.txt", tmpConfigFile]
+    
+    print( cmd )
+    
+    #retCode = execCmd(cmd)
     
     with open(tmpConfigFile, "a") as doxygenTmpConfigFile:
         doxygenTmpConfigFile.write(inDirPath + "\n")
         doxygenTmpConfigFile.write(outDirPath + "\n")
 
     cmd = [cmdForFileContentCat, tmpConfigFile, "|", doxygenPath, "-"]
-    retCode = execCmd(cmd)
+    retCode = execCmd(cmd)          #  TODO get this to run to run doxzgen on the .... mac on the sourcode folder ifile to ofile
 
 
 if __name__ == "__main__":
