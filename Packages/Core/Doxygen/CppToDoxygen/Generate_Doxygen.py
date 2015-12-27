@@ -55,11 +55,17 @@ def removeFSObject(fsObjectPath):
 
 def execCmd(cmd):
     retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=True)
+    return retCode
     
 ############################################*####################################
 # Doxygen Generator Script
 ################################################################################
 def main(argv):
+    # Identify current OS.
+    isWindows=(platform.system().lower().find("windows") > -1)
+    isLinux=(platform.system().lower().find("linux") > -1)
+    isMac=(platform.system().lower().find("darwin") > -1)
+
     inputSourceFolder = '.'
     outputGenFolder = '.'
     print('')
@@ -80,10 +86,8 @@ def main(argv):
             sys.exit()
         elif o in ("-i", "--ifile"):
             inputSourceFolder = a
-            print ("****Input Source code folder = ", a)
         elif o in ("-o", "--ofile"):
             outputGenFolder = a
-            print ("*****Doxygen Gen. Output folder = ", a)
         else:
             sys.exit()
     
@@ -94,36 +98,32 @@ def main(argv):
     print ("Doxygen Gen. Output folder = ", outputGenFolder)
     print ("Current Script folder = ", scriptFolder)
 
-    # TODO: Update this to platform independent executable name.
-    doxygenPath = "doxygen.exe"
     doxyFile = "DefaultDoxyFile.txt"
     tmpConfigFile = "tmpConfigFile.txt"
 
-    # cmd = ["type", doxyFile, "|", doxygenPath, "-"]
-    # cmd = ["type", doxyFile, "&", "echo", "'OUTPUT_DIRECTORY=C:/output/'", "&", "echo", "'INPUT=C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math'", "|", doxygenPath, "-"]
     inDirPath = "INPUT = " + inputSourceFolder
     outDirPath = "OUTPUT_DIRECTORY = " + outputGenFolder
     
+    # TODO: Update this to platform independent executable name.
+    if (isWindows):
+        doxygenPath = "doxygen.exe"
+        cmdForFileContentCat = "type"
+        cmdForFileCopy = "copy"
+    else:
+        doxygenPath = "doxygen"
+        cmdForFileContentCat = "cat"
+        cmdForFileCopy = "cp"
+    
+    # Lets create a temporary config file.
+    cmd = [cmdForFileCopy, "DefaultDoxyFile.txt", tmpConfigFile]
+    retCode = execCmd(cmd)
+    
+    with open(tmpConfigFile, "a") as doxygenTmpConfigFile:
+        doxygenTmpConfigFile.write(inDirPath + "\n")
+        doxygenTmpConfigFile.write(outDirPath + "\n")
 
-    cmd = ["copy", "DefaultDoxyFile.txt", tmpConfigFile]
-    execCmd(cmd)
-    
-    #cmd = ["echo", inDirPath.strip().strip("\""), ">>" + tmpConfigFile]
-    #execCmd(cmd)
-    
-    #cmd = ["echo", outDirPath.strip().strip("\""), ">>" + tmpConfigFile]
-    #execCmd(cmd)
-
-    
-    with open(tmpConfigFile, "a") as myfile:
-        myfile.write(inDirPath + "\n")
-        myfile.write(outDirPath)
-    
-    # paramsList = " & " + inDirPath + " & " + outDirPath 
-    # paramsList = "( type " + doxyFile + " & " + inDirPath + " & " + outDirPath + ")"
-    cmd = ["type", tmpConfigFile, "|", doxygenPath, "-"]
-    #cmd = [paramsList, "|", doxygenPath, "-"]
-    retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=True)
+    cmd = [cmdForFileContentCat, tmpConfigFile, "|", doxygenPath, "-"]
+    retCode = execCmd(cmd)
 
 
 if __name__ == "__main__":
