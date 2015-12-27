@@ -54,7 +54,7 @@ def removeFSObject(fsObjectPath):
     elif os.path.isdir(fsObjectPath) : shutil.rmtree(fsObjectPath)
 
 def execCmd(cmd):
-    retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=True)
+    retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=False)   # Must be True for windows only and Linux and Mac should be FALSE
     return retCode
     
 ############################################*####################################
@@ -111,7 +111,7 @@ def main(argv):
         cmdForFileContentCat = "type"
         cmdForFileCopy = "copy"
     else:
-        doxygenPath = "/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources/doxygen"
+        doxygenPath = "/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources/doxygen"      #  TODO fine a relative path with installer.... LL
         cmdForFileContentCat = "cat"
         cmdForFileCopy = "cp"
     
@@ -120,13 +120,15 @@ def main(argv):
     
     print( cmd )
     
-    #retCode = execCmd(cmd)
+    retCode = execCmd(cmd)
     
     with open(tmpConfigFile, "a") as doxygenTmpConfigFile:
         doxygenTmpConfigFile.write(inDirPath + "\n")
         doxygenTmpConfigFile.write(outDirPath + "\n")
 
-    cmd = [cmdForFileContentCat, tmpConfigFile, "|", doxygenPath, "-"]
+    # cmd = [cmdForFileContentCat, tmpConfigFile, "|", doxygenPath, "-"]
+    cmd = [doxygenPath, tmpConfigFile ]
+    print( cmd )
     retCode = execCmd(cmd)          #  TODO get this to run to run doxzgen on the .... mac on the sourcode folder ifile to ofile
 
 
