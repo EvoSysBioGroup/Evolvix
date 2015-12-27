@@ -3,4 +3,11 @@
 *.png binary 
 *.pdf binary 
 
+*.doc   binary 
+*.xls   binary 
+*.xlsx  binary 
+*.docx  binary 
+*.ppt   binary 
+*.pptx  binary 
+
 *.g   text eol=lf 
