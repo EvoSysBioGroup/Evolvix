@@ -53,32 +53,40 @@ def removeFSObject(fsObjectPath):
     if os.path.isfile(fsObjectPath)  : os.remove(fsObjectPath)
     elif os.path.isdir(fsObjectPath) : shutil.rmtree(fsObjectPath)
 
+def execCmd(cmd):
+    retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=True)
+    
 ############################################*####################################
 # Doxygen Generator Script
 ################################################################################
 def main(argv):
     inputSourceFolder = '.'
-    outputGenFolder = './DoxygenOutput/'
+    outputGenFolder = '.'
     print('')
     print ("--------------------------------EVOLVIX-----------------------------------------")
     print ("........................Executing Doxygen Generator.............................")
     print ("--------------------------------------------------------------------------------")
     try:
-        opts, args = getopt.getopt(argv,"hi:",["ifile="])
+        opts, args = getopt.getopt(sys.argv[1:],"hio:v",["help", "ifile=", "ofile="])
     except getopt.GetoptError:
-        print ("Generate_Doxygen.py -i <inputSourceFolder> ")
+        print ("Generate_Doxygen.py --ifile <inputSourceFolder> --ofile <outputGenFolder>")
         sys.exit(2)
-    for opt, arg in opts:
-        if opt == '-h':
-            print ("Usage   : python Generate_Doxygen.py -i <inputSourceFolder> -o <outputGenFolder>")
-            print ("Example : python Generate_Doxygen.py -i '/home/ubuntu/boost/'  -o <outputGenFolder>")
+    for o, a in opts:
+        if o == "-v":
+            verbose = True
+        elif o in ("-h", "--help"):
+            print ("Usage   : python Generate_Doxygen.py --ifile <inputSourceFolder> --ofile <outputGenFolder>")
+            print ("Example : python Generate_Doxygen.py --ifile '/home/ubuntu/boost/'  --ofile <outputGenFolder>")
             sys.exit()
-        elif opt in ("-i", "--ifile"):
-            inputSourceFolder = arg
-        elif opt in ("-o", "--ofile"):
-            outputGenFolder = arg
+        elif o in ("-i", "--ifile"):
+            inputSourceFolder = a
+            print ("****Input Source code folder = ", a)
+        elif o in ("-o", "--ofile"):
+            outputGenFolder = a
+            print ("*****Doxygen Gen. Output folder = ", a)
         else:
             sys.exit()
+    
     
     scriptFolder = os.path.dirname(os.path.realpath(__file__))
     folderPath = os.path.join(scriptFolder, '')
@@ -86,12 +94,35 @@ def main(argv):
     print ("Doxygen Gen. Output folder = ", outputGenFolder)
     print ("Current Script folder = ", scriptFolder)
 
-    doxygenPath = "C:\\Program Files\\doxygen\\bin\\doxygen.exe"
+    # TODO: Update this to platform independent executable name.
+    doxygenPath = "doxygen.exe"
     doxyFile = "DefaultDoxyFile.txt"
-    
+    tmpConfigFile = "tmpConfigFile.txt"
+
     # cmd = ["type", doxyFile, "|", doxygenPath, "-"]
     # cmd = ["type", doxyFile, "&", "echo", "'OUTPUT_DIRECTORY=C:/output/'", "&", "echo", "'INPUT=C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math'", "|", doxygenPath, "-"]
-    cmd = ["type", doxyFile, "|", doxygenPath, "-"]
+    inDirPath = "INPUT = " + inputSourceFolder
+    outDirPath = "OUTPUT_DIRECTORY = " + outputGenFolder
+    
+
+    cmd = ["copy", "DefaultDoxyFile.txt", tmpConfigFile]
+    execCmd(cmd)
+    
+    #cmd = ["echo", inDirPath.strip().strip("\""), ">>" + tmpConfigFile]
+    #execCmd(cmd)
+    
+    #cmd = ["echo", outDirPath.strip().strip("\""), ">>" + tmpConfigFile]
+    #execCmd(cmd)
+
+    
+    with open(tmpConfigFile, "a") as myfile:
+        myfile.write(inDirPath + "\n")
+        myfile.write(outDirPath)
+    
+    # paramsList = " & " + inDirPath + " & " + outDirPath 
+    # paramsList = "( type " + doxyFile + " & " + inDirPath + " & " + outDirPath + ")"
+    cmd = ["type", tmpConfigFile, "|", doxygenPath, "-"]
+    #cmd = [paramsList, "|", doxygenPath, "-"]
     retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=True)
 
 
