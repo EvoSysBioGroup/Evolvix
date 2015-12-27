@@ -55,6 +55,7 @@ def removeFSObject(fsObjectPath):
 
 def execCmd(cmd):
     retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=True)
+    return retCode
     
 ############################################*####################################
 # Doxygen Generator Script
@@ -80,10 +81,8 @@ def main(argv):
             sys.exit()
         elif o in ("-i", "--ifile"):
             inputSourceFolder = a
-            print ("****Input Source code folder = ", a)
         elif o in ("-o", "--ofile"):
             outputGenFolder = a
-            print ("*****Doxygen Gen. Output folder = ", a)
         else:
             sys.exit()
     
@@ -99,31 +98,19 @@ def main(argv):
     doxyFile = "DefaultDoxyFile.txt"
     tmpConfigFile = "tmpConfigFile.txt"
 
-    # cmd = ["type", doxyFile, "|", doxygenPath, "-"]
-    # cmd = ["type", doxyFile, "&", "echo", "'OUTPUT_DIRECTORY=C:/output/'", "&", "echo", "'INPUT=C:/Evolvix/docs/Boost/boost_1_59_0/boost_1_59_0/boost/math'", "|", doxygenPath, "-"]
     inDirPath = "INPUT = " + inputSourceFolder
-    outDirPath = "OUTPUT_DIRECTORY = " + outputGenFolder
-    
+    outDirPath = "OUTPUT_DIRECTORY = " + outputGenFolder  
 
+    # Lets create a temporary config file.
     cmd = ["copy", "DefaultDoxyFile.txt", tmpConfigFile]
-    execCmd(cmd)
+    retCode = execCmd(cmd)
     
-    #cmd = ["echo", inDirPath.strip().strip("\""), ">>" + tmpConfigFile]
-    #execCmd(cmd)
-    
-    #cmd = ["echo", outDirPath.strip().strip("\""), ">>" + tmpConfigFile]
-    #execCmd(cmd)
+    with open(tmpConfigFile, "a") as doxygenTmpConfigFile:
+        doxygenTmpConfigFile.write(inDirPath + "\n")
+        doxygenTmpConfigFile.write(outDirPath + "\n")
 
-    
-    with open(tmpConfigFile, "a") as myfile:
-        myfile.write(inDirPath + "\n")
-        myfile.write(outDirPath)
-    
-    # paramsList = " & " + inDirPath + " & " + outDirPath 
-    # paramsList = "( type " + doxyFile + " & " + inDirPath + " & " + outDirPath + ")"
     cmd = ["type", tmpConfigFile, "|", doxygenPath, "-"]
-    #cmd = [paramsList, "|", doxygenPath, "-"]
-    retCode = subprocess.check_call(cmd, stderr=subprocess.STDOUT, shell=True)
+    retCode = execCmd(cmd)
 
 
 if __name__ == "__main__":
