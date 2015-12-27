@@ -61,6 +61,11 @@ def execCmd(cmd):
 # Doxygen Generator Script
 ################################################################################
 def main(argv):
+    # Identify current OS.
+    isWindows=(platform.system().lower().find("windows") > -1)
+    isLinux=(platform.system().lower().find("linux") > -1)
+    isMac=(platform.system().lower().find("darwin") > -1)
+
     inputSourceFolder = '.'
     outputGenFolder = '.'
     print('')
@@ -93,23 +98,31 @@ def main(argv):
     print ("Doxygen Gen. Output folder = ", outputGenFolder)
     print ("Current Script folder = ", scriptFolder)
 
-    # TODO: Update this to platform independent executable name.
-    doxygenPath = "doxygen.exe"
     doxyFile = "DefaultDoxyFile.txt"
     tmpConfigFile = "tmpConfigFile.txt"
 
     inDirPath = "INPUT = " + inputSourceFolder
-    outDirPath = "OUTPUT_DIRECTORY = " + outputGenFolder  
-
+    outDirPath = "OUTPUT_DIRECTORY = " + outputGenFolder
+    
+    # TODO: Update this to platform independent executable name.
+    if (isWindows):
+        doxygenPath = "doxygen.exe"
+        cmdForFileContentCat = "type"
+        cmdForFileCopy = "copy"
+    else:
+        doxygenPath = "doxygen"
+        cmdForFileContentCat = "cat"
+        cmdForFileCopy = "cp"
+    
     # Lets create a temporary config file.
-    cmd = ["copy", "DefaultDoxyFile.txt", tmpConfigFile]
+    cmd = [cmdForFileCopy, "DefaultDoxyFile.txt", tmpConfigFile]
     retCode = execCmd(cmd)
     
     with open(tmpConfigFile, "a") as doxygenTmpConfigFile:
         doxygenTmpConfigFile.write(inDirPath + "\n")
         doxygenTmpConfigFile.write(outDirPath + "\n")
 
-    cmd = ["type", tmpConfigFile, "|", doxygenPath, "-"]
+    cmd = [cmdForFileContentCat, tmpConfigFile, "|", doxygenPath, "-"]
     retCode = execCmd(cmd)
 
 
