@@ -152,8 +152,8 @@ tokens
 //////
 
 
-#include "Evolvix_Headers/Parser.hpp"
-#include "Evolvix_Headers/Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
+#include "Evolvix/Parser.hpp"
+#include "Evolvix/Parser/Evolvix_Language_Definition_ANTLRLexer.hpp"
 
 #define IdentifierLength_DEFINED 10000
 #define ANTLR_text_size_minimum_DEFINED 0  // bytecount of actual string + null-byte  as given by  identifier.text->size
