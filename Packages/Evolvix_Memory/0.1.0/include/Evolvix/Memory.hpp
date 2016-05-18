@@ -43,6 +43,9 @@
 #define	EVOLVIX_MEMORY_H
 
 #include "Evolvix/Memory/Exception.hpp"
+#include "Evolvix_Headers/Logger.hpp"
+
+ 
 
 ////////////////////////////////////////////////////////////////////////////////
 ///  @brief   <#ToDo_brief_description#>
@@ -57,6 +60,62 @@ namespace Evolvix {
 		~Memory();
         
         int run();
+		
+		
+		////////////////////////////////////////////////////////////////////////////////
+        ///  @brief   Test error reporting in panic situations
+        ///  @details Purpose of the function is to test if Evolvix Memory is 
+        ///  working well enough to report *any* error at Evolvix Runtime. 
+        ///  It does so by 
+        ///    1. try catch an official error to test recognize EIR problems
+        ///    2. pass it on to the offical error log (to allow outside checks 
+        ///       if everything works)
+        ///  @sa      ToDo_see_also_name
+		///  @param    ErrorMessage   Configure the output to show up in the Log
+		///  @return   Result of the test: 0 for Fail and 1 for OK.
+        ////////////////////////////////////////////////////////////////////////////////
+		bool Test_Memory_Error_Log (std::string ErrorMessage);
+     
+        
+//       https://github.com/NickStrupat/CacheLineSize   
+//       #ifndef CACHELINESIZE_H_INCLUDED
+//  #define CACHELINESIZE_H_INCLUDED
+
+// Author: Nick Strupat
+// Date: October 29, 2010
+// Returns the cache line size (in bytes) of the processor, or 0 on failure
+
+// #include <stddef.h>
+
+    std::size_t CacheLineSizeBytes();
+
+
+		
+		
+		
+		
     };
 }
 #endif	/* EVOLVIX_MEMORY_H */
+
+
+
+
+
+
+
+/// LL development scraps:
+
+        
+		
+		
+		////////////////////////////////////////////////////////////////////////////////
+        ///  @brief   <#ToDo_brief_description#>
+        ///  @details <#ToDo_detailed_description#>
+        ///  @sa      <#ToDo_see_also_name#>
+		///  @param    ToDo_Name   ToDo_Description
+		///  @return   ToDo_Description_of_return
+        ////////////////////////////////////////////////////////////////////////////////
+
+        
+		

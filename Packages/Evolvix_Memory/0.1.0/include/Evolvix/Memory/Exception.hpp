@@ -47,6 +47,15 @@
 namespace Evolvix {
     class Memory_Exception : public std::runtime_error {
     public:
+    
+    // LL Comment:  shortcut to instatitate member variables in C++11 (avoids cpp...init)
+    // 
+    // This is a c++ header only wrapper class with NO other functions...
+    // WITH implementation ONLY for the Constructor!
+    
+    //
+    // FunctionName (parameters list) : functioncall
+    // 
         Memory_Exception() :
         std::runtime_error("Undefined initializer exception.") {}
         

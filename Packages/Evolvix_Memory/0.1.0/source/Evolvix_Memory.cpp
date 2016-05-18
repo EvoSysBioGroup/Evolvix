@@ -13,6 +13,7 @@
  * access to either file, you may request a copy from help@hdfgroup.org.     *
  * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
+
 /*
  * This example shows how to create a compound datatype,
  * write an array which has the compound datatype to the file,
@@ -40,6 +41,8 @@
 #endif
 
 #include "Evolvix/Memory.hpp"
+#include <stddef.h>   // for the cache line size
+
 
 const H5std_string FILE_NAME( "SDScompound.h5" );
 const H5std_string DATASET_NAME( "ArrayOfStructures" );
@@ -54,9 +57,108 @@ namespace E   = Evolvix;
 E::Memory::Memory() {}
 E::Memory::~Memory() {}
 
+
+size_t E::Memory::CacheLineSizeBytes () {
+    
+    return (64); // assumed bytes... Maybe we get a live cross platform way of doing this...
+
+
+// https://github.com/NickStrupat/CacheLineSize
+
+// Author: Nick Strupat
+// Date: October 29, 2010
+// Returns the cache line size (in bytes) of the processor, or 0 on failure
+}
+
+
+
+
+bool E::Memory::Test_Memory_Error_Log (std::string ErrorMessage) {
+
+    // Todo:
+    // 1. try catch an official error to be used to indicate EIR problems
+    // 2. pass it on to the offical error log (to allow outside checks if everything works)
+
+
+
+
+
+
+
+
+// ----------- Kurt's Logging infrastructure: 
+
+
+//  @brief     Use this macro for logging.
+//  @details   Use it like this: 
+//                    ELOG(Severity) << "My message" << MyValue << MyFn()<< "end";
+//             The macro does not evaluate the insertion operators unless
+//             the message will actually be recorded, so you do not have to
+//             worry about unrecorded messages slowing down the code.
+
+// Technically what it does: is 1 if statement:..
+//      #define ELOG(Sev) if(Evolvix::Logger::Accepting_Sink_Exists(Sev)) \
+//                                  *Evolvix::Logger::Create_Record(Sev)
+
+
+//  @brief     Use these macros for reporting the severity level of messages.
+//  #define CRITICAL   Evolvix::Severity::Critical      always to file + cout!!
+//  #define WARNING     Evolvix::Severity::Warning      only file???
+//  #define INFO        Evolvix::Severity::Info             only file
+//  #define DEBUG       Evolvix::Severity::Debug       File + cout??
+
+
+    ELOG(CRITICAL) << "Hello test logging memory" ;
+
+
+    try {  // outer try...
+
+    
+        try {
+    
+            throw E::Memory_Exception (ErrorMessage) ;  // core error message
+    
+        } 
+    
+        catch (E::Memory_Exception ErrorMessage_Caught)   {
+    
+            std::cout 
+                << "catch (E::Memory_Exception ErrorMessage_Caught) reports: \n"  
+                << ErrorMessage_Caught.what() ;
+    
+            // add the function context and throw on...
+        
+            std::string ErrorMessage_ToBeThrown = ErrorMessage_Caught.what(); 
+            ErrorMessage_ToBeThrown.append("Context of where this was caught");
+        
+            throw E::Memory_Exception (ErrorMessage_ToBeThrown );  // core error message augmented by new context
+        }
+    
+    
+    
+    } // end of outer try to test if I can properly report a stack of function calls of depth 2
+    
+    catch (...)   {
+    
+        // TODO: This should go to the Error log to and if it did successfully
+        
+        // read it here form the error log. 
+        // If done successfully, then error reporting works
+        
+        return (true);  // this should always be reached
+    
+    }
+
+    return (false);  // this should never be reached
+
+};
+
+
+
+
 int E::Memory::run(void)
 {
-   /* First structure  and dataset*/
+   /* First structure  and dataset   */                     // 1.  just C data struct
    typedef struct s1_t {
 	int    a;
 	float  b;

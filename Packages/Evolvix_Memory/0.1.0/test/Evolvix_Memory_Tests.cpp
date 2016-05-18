@@ -42,9 +42,50 @@
 #include "Evolvix/Memory.hpp"
 #include <gtest/gtest.h>
 
-TEST(Evolvix_Memory_Tests, Run) {
-    ::Evolvix::Memory demo;
-    EXPECT_EQ(0, demo.run());
+
+
+
+// More on how Gtest works
+// https://code.google.com/p/googletest/wiki/Primer
+
+
+// Seths initial test to test the testing.
+TEST(							// This starts a new test .Copy all of this for next test.
+	Evolvix_Memory_Tests,		// Name of the test suite
+	Test_1_Run					// Name of the Test, no spaces allowed affects output 
+								// any code asking for a test with this name
+) {
+    ::Evolvix::Memory demo;		// Instantiates the Memory class ready for testing
+	
+	
+    EXPECT_EQ(0, demo.run());	
+		// Run the test by calling the "run" function, which is expected 
+		// in this case to return an integer with value 0.
+		// EXPECT_EQ  is the Google Gtest Magic, which tests equality.
+		
+		// Other such Magic things are found at: 
+		// https://code.google.com/p/googletest/wiki/Primer
+}
+
+
+// To test the panic error reporting for emegencies
+TEST(							// This starts a new test .Copy all of this for next test.
+	Evolvix_Memory_Tests,		 
+	Test_2_Panic_Error_Message_Fn 
+) {
+
+    // Set up the Log that reports errors
+    
+
+    // Throw the message that should get reported 
+    ::Evolvix::Memory PanicTestMemory;			
+    EXPECT_EQ(true, PanicTestMemory.Test_Memory_Error_Log( "Panic error reporting test by test suite..."));	
+    
+    
+    // Get the message again out from the log
+    
+    
+		
 }
 
 
