@@ -136,4 +136,22 @@ After deleting files:
 
 
 
+----------------
+
+
+THIs worked on the mac:
+
+    LLMac2010-OSX10:CppToDoxygen LL$ cat tmpConfigFile.txt | /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/Doxygen.app/Contents/Resources/doxygen -
+
+
+        ==> paste files into BoostXML folder then 
+        
+        run index.php       from a webserver.... 
+        sholud serve the index.hmtl...
+
+
+
+
+
+
 

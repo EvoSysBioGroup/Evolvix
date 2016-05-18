@@ -1,0 +1,238 @@
+scraps from doxygen install
+
+
+
+
+        add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/doxygen-1.8.10")
+
+------------------
+
+
+
+GIT repository
+
+
+The GIT repository for doxygen is hosted on GitHub. In this repository you can be find the latest "bleeding edge" version of doxygen.
+
+If you have GIT installed, you should do the following to get the initial copy of the repository:
+
+git clone https://github.com/doxygen/doxygen.git
+cd doxygen
+After that you can use
+mkdir build
+cd build
+cmake -G "Unix Makefiles" ..
+make
+To force a fresh build after an earlier check-out simple remove the build directory and redo the steps above.
+After the binaries have been built, you can use
+
+make install
+to install them.
+Public access to the GIT repository is read-only at the moment. So it is not possible to commit changes, but you can send me patches (use diff -u) if you think they should end up in the mainline, and I'll review and include them.
+
+
+
+
+
+-------------------
+
+set(DOXYGEN__SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/doxygen-1.8.10")
+
+
+
+
+cmake_minimum_required(VERSION 3.0)
+
+include("${EVOLVIX_CMAKE_UTILITY_PATH}/Packages.cmake")
+include(Utilities.cmake)
+
+# Now find the packages
+Detect_Packages("${CMAKE_CURRENT_SOURCE_DIR}" Detected_Packages)
+
+# And add them to the project
+Add_Packages(Detected_Packages)
+
+# ----------   packages building
+
+
+
+cmake_minimum_required(VERSION 3.0)
+
+include("${EVOLVIX_CMAKE_UTILITY_PATH}/Packages.cmake")
+
+set(Detected_Packages)
+
+# Get all the directories in packages
+#file(GLOB dir_content "*")
+#foreach(item ${dir_content})
+#    if(IS_DIRECTORY "${item}")
+#        if(EXISTS "${item}/CMakeLists.txt")
+#            list(APPEND Detected_Packages ${item})
+#        endif()
+#    endif()
+#endforeach()
+
+# Manually add packages here using list append
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/ANTLR)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/ABCToolbox)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/node)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_unix)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/redis_win)
+list(APPEND Detected_Packages ${CMAKE_CURRENT_LIST_DIR}/virtualenv)
+
+foreach(package ${Detected_Packages})
+        add_subdirectory("${package}")
+endforeach()
+
+
+
+# ----------   Doxygen building
+
+
+
+set(DOXYGEN__SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/doxygen-1.8.10")
+
+add_custom_target(doxygen
+    WORKING_DIRECTORY "${DOXYGEN__SOURCE_DIR}"
+    COMMAND make
+)
+
+
+                     add_custom_target(npm
+                      COMMAND NODE_BINARY "${NPM_SRC}" install npm
+                      WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+                    )
+                    add_executable(NPM_BINARY IMPORTED GLOBAL)
+                    add_dependencies(NPM_BINARY npm)
+                    set_target_properties(NPM_BINARY PROPERTIES
+                      IMPORTED_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/node_modules/.bin/npm"
+                    )
+
+
+
+
+
+            # ----------   redis
+
+
+
+                                if(NOT UNIX)
+                                    return()
+                                endif()
+
+            set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-3.0.0-rc6)
+
+            add_custom_target(redis
+                WORKING_DIRECTORY "${REDIS_DIR}"
+                COMMAND make
+            )
+
+            add_library(redis_lib STATIC IMPORTED GLOBAL)
+            add_dependencies(redis_lib redis)
+            set_target_properties(redis_lib PROPERTIES
+                IMPORTED_LOCATION "${REDIS_DIR}/deps/hiredis/libhiredis.a"
+                INTERFACE_INCLUDE_DIRECTORIES "${REDIS_DIR}/deps"
+            )
+
+            add_executable(redis_server IMPORTED GLOBAL)
+            set_target_properties(redis_server PROPERTIES
+                IMPORTED_LOCATION "${REDIS_DIR}/src/redis-server"
+            )
+
+
+
+
+
+
+# ----------   node
+
+
+                find_package(PythonInterp REQUIRED)
+
+                if(${PYTHON_VERSION_MAJOR} GREATER 2)
+                    message(WARNING "Node is not currently compatible with Python version 3 or greater. Bypassing node configuration. The GUI will not be available.")
+                    return()
+                endif()
+
+                include(ProcessorCount)
+                ProcessorCount(NUM_PROCS)
+
+set(NODE_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/node-v0.12.0")
+
+                execute_process(
+                  WORKING_DIRECTORY "${NODE_SRC_DIR}"
+    COMMAND python configure
+                )
+
+                if(WIN32)
+                  add_custom_target(node
+                    COMMAND vcbuild.bat noprojgen nosign x64
+                    WORKING_DIRECTORY "${NODE_SRC_DIR}"
+                  )
+                else()
+  add_custom_target(node
+    COMMAND make -j ${NUM_PROCS}
+    WORKING_DIRECTORY "${NODE_SRC_DIR}"
+  )
+                endif()
+
+add_executable(NODE_BINARY IMPORTED GLOBAL)
+add_dependencies(NODE_BINARY node)
+
+                        if(WIN32)
+                          set_target_properties(NODE_BINARY PROPERTIES
+                            IMPORTED_LOCATION "${NODE_SRC_DIR}/Release/node.exe"
+                          )
+                        else()
+                          set_target_properties(NODE_BINARY PROPERTIES
+  IMPORTED_LOCATION "${NODE_SRC_DIR}/out/Release/node"
+                          )
+                        endif()
+
+
+
+
+
+# --- NPM
+
+        set(NPM_SRC "${NODE_SRC_DIR}/deps/npm/bin/npm-cli.js")
+        add_custom_target(npm
+          COMMAND NODE_BINARY "${NPM_SRC}" install npm
+          WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+        )
+        add_executable(NPM_BINARY IMPORTED GLOBAL)
+        add_dependencies(NPM_BINARY npm)
+        set_target_properties(NPM_BINARY PROPERTIES
+          IMPORTED_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/node_modules/.bin/npm"
+        )
+
+
+
+
+
+# ----------   redis
+
+
+
+                    if(NOT UNIX)
+                        return()
+                    endif()
+
+set(REDIS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/redis-3.0.0-rc6)
+
+add_custom_target(redis
+    WORKING_DIRECTORY "${REDIS_DIR}"
+    COMMAND make
+)
+
+add_library(redis_lib STATIC IMPORTED GLOBAL)
+add_dependencies(redis_lib redis)
+set_target_properties(redis_lib PROPERTIES
+	IMPORTED_LOCATION "${REDIS_DIR}/deps/hiredis/libhiredis.a"
+	INTERFACE_INCLUDE_DIRECTORIES "${REDIS_DIR}/deps"
+)
+
+add_executable(redis_server IMPORTED GLOBAL)
+set_target_properties(redis_server PROPERTIES
+	IMPORTED_LOCATION "${REDIS_DIR}/src/redis-server"
+)
