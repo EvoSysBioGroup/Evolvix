@@ -73,7 +73,7 @@ set(package_merge_version   0)
 
 # List the link libraries here so it's easier to set up a package
 set(package_link_libraries
-    PUBLIC ANTLR_CPP_3_4
+    PUBLIC ANTLR_CPP_3_5_2
     PUBLIC Evolvix_IntRep_0_6_0
     PRIVATE Logger_Lib
     PRIVATE MUPARSER_LIB

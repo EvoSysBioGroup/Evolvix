@@ -3,7 +3,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
 
 options
 {
-    language = Cpp;
+    language=Cpp;   
     
     backtrack=true;  	// helps resolve ambiguities, especially during protoyping
     memoize=true;		// makes backtrack more efficient at the cost of memory
@@ -321,7 +321,8 @@ c_QuestFile   // returns []
 				|  		c_Statement_Implicit  	// ws* 		
 				|		c_DebugStatement
 				)*
-		EOF 
+		END_OF_FILE
+		// EOF     2016-07-25 LL Outcommented, since EOF is not technically part of a file (and has a negative value)
 	;
 
 
@@ -651,8 +652,8 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-	 		{   $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
+		( b_Number_Unsigned   ws* )? b_Identifier ws*
+	 		{   $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $b_Identifier.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
@@ -699,8 +700,8 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
-	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
+		( b_Number_Unsigned   ws* )? b_Identifier ws*
+	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $b_Identifier.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	
@@ -751,8 +752,8 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*	 		
-	 		{   $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
+		( b_Number_Unsigned   ws* )? b_Identifier ws*	 		
+	 		{   $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $b_Identifier.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text;  		 
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
@@ -804,8 +805,8 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 			} 
 	;
 
-d_ParameterRoleType_demanded_by_Rate :	IDENTIFIER ;
-d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // b_String ;  /// b_Number_Unsigned
+d_ParameterRoleType_demanded_by_Rate :	b_Identifier ;
+d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // b_ String ;  /// b_ Number_Unsigned
 
 i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 	scope {       	 
@@ -819,7 +820,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward \n";
 		}
 	}
-	:	b_String //  // IDENTIFIER
+	:	b_String //  // b_ Identifier
 	 		{   // Do we need this C++ block??
 	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
 				// DEBUG:
@@ -843,7 +844,7 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward \n";
 		}
 	}
-	:	b_Number_Unsigned // b_Number_Unsigned // b_Float_Unsigned // b_Number_Unsigned // b_String
+	:	b_Number_Unsigned // b_Number_ Unsigned // b_ Float_Unsigned // b_ Number_Unsigned // b_ String
 	 		{  // was  $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = $ b_Number_Unsigned.text; 
 	 		   
 	 		   //now: store in action
@@ -1065,9 +1066,9 @@ d_Rate_Does_Compute_Exponential_Computation
 	;
 	
 	
-b_Parameter_Type  			:	IDENTIFIER		;
-b_Parameter_Name_Short  	:	IDENTIFIER		;
-b_Parameter_Name_Speaking  	:	IDENTIFIER		;
+b_Parameter_Type  			:	b_Identifier		;
+b_Parameter_Name_Short  	:	b_Identifier		;
+b_Parameter_Name_Speaking  	:	b_Identifier		;
 b_Equation  				:	b_String		;
 	
 ///////////////////////////////// Rate Statement End //////////////////////////////////////////
@@ -1380,9 +1381,9 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		}
 	}  
 ;	
-s_TimeSeries_Is_CombinationType : IDENTIFIER
+s_TimeSeries_Is_CombinationType : b_Identifier
 	{    // "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)
-		$c_TimeSeries_Statement::CombinationType = $IDENTIFIER.text ;
+		$c_TimeSeries_Statement::CombinationType = $b_Identifier.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl;
@@ -1391,7 +1392,7 @@ s_TimeSeries_Is_CombinationType : IDENTIFIER
 ;
 s_TimeSeries_Is_DerivativeOrder     		
 		// "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, .....
-: (Keyword_Amount) | (Keyword_Flux) // IDENTIFIER  	
+: (Keyword_Amount) | (Keyword_Flux) // b_Identifier  	
 ;
 d_TimeSeries_Does_Observe_Parts_Identifier_List   			// list of parts with commas...
  	@after {     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
@@ -1477,9 +1478,9 @@ d_TimeSeries_Does_AccuracyMethod
 		// Not here: 													   Report whenever times change by ...      /// see below
 		// (option  = 3):       |  Time                                 |   1      [   "anytimeunit" ]
 		
-	('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')? 
+	('%')? ws* b_Identifier ws* ('WRMS')? ws* ('Difference')? 
 	{
-		$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
+		$c_TimeSeries_Statement::AccuracyMethod = $b_Identifier.text ;
 		// DEBUG: 
 	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl;
@@ -1523,9 +1524,9 @@ d_TimeSeries_Does_Results_File_Name : b_String
 ;
 b_Units : ':[' ws* b_String ws* ']';
 
-d_TimeSeries_Does_Observe_Part : IDENTIFIER 
+d_TimeSeries_Does_Observe_Part : b_Identifier 
 	{
-		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $IDENTIFIER.text ;
+		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $b_Identifier.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
@@ -1557,8 +1558,8 @@ i_Part_Initialize_Amount
 		}
  	}
 	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
-			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::UserName = $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
-			 '=' ws* b_Part_Initialize_Amount_Amount  (ws* b_Units )? 		{   $i_Part_Initialize_Amount::Value 	= $b_Part_Initialize_Amount_Amount.text;   }
+			'of' ws+ ('.')? b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::UserName = $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
+			 ('=' | 'is')  ws* b_Part_Initialize_Amount_Amount  (ws* b_Units )? 		{   $i_Part_Initialize_Amount::Value 	= $b_Part_Initialize_Amount_Amount.text;   }
 			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
 				interface_input.call({"addPart", $i_Part_Initialize_Amount::UserName});
@@ -1573,7 +1574,7 @@ i_Part_Initialize_Amount
 		)
 	;
  
- b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
+ b_Part_Initialize_Amount_Part_IdentifierName  	:	b_Identifier ;
  b_Part_Initialize_Amount_Amount  				:	b_Number_Unsigned ;
 		
 /////////////////////////////////  *** implicit *** Part_Initialize_Amount Statement End //////////////////////////////////////////
@@ -1653,7 +1654,7 @@ i_Simulate_Easy_Start
 		(
 			'from'  ws+ b_Simulation_Time_Start ws* {   $i_Simulate_Easy_Start::Simulation_Time_Start = $b_Simulation_Time_Start.text;   } 
 		)?
-		(	( 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units? ws* )?	
+		(	( 'until')  ws* b_Simulation_Time_Stop ws* (	  b_Units ws* )?	
 				{    $i_Simulate_Easy_Start::Simulation_Time_Stop = $b_Simulation_Time_Stop.text;   } 
 		)?
 		
@@ -1846,9 +1847,9 @@ d_InfoBlock
 							) 			
 							(  	b_AuthorLine  	ws* )*	 		// optional
 						)
-						|
-						(	// Only AuthorLines, no details. 
-						)
+						
+							// Only AuthorLines, no details. 
+						
 					)	// end of options after one AuthorLine		 
 			 )  // End of option: Authorline after OneLineSummary
 			 |
@@ -2057,7 +2058,7 @@ b_DetailsText
 	;
 b_ResearcherID
 	:	( 	K_By  | K_by	)  ws* 
-			// maybe crash causing??	(	IDENTIFIER  ws* { $ b_AuthorLine::ResearcherID = $ b_ResearcherID.text   ; }   // Alternative: $ IDENTIFIER->getText(); 
+			// maybe crash causing??	(	b_Identifier  ws* { $ b_AuthorLine::ResearcherID = $ b_ResearcherID.text   ; }   // Alternative: $ b_Identifier->getText(); 
  	 	(	b_UserName ws*
  	 	
    	 	    // TODO: eventually introduce replace here....  b_Identifier_or_String_or_ReplaceStatement   ws* 
@@ -2076,9 +2077,9 @@ b_ResearcherID
 
 b_Date
 	:	( 	K_On  | K_on	)  ws* 
-		(	DATE   ws* { $b_AuthorLine::Date = $DATE.text  ;  } )   // Alternative: $ IDENTIFIER->getText();  
-// 	 	| 	b_String    ws* 
-// 	 	| 	b_ReplaceStatement ws* 
+		(	b_DateYear   ws* { $b_AuthorLine::Date = $b_DateYear.text  ;  } )   // Alternative: $ b_ Identifier-> get Text();  
+// 	 	| 	b_ String    ws* 
+// 	 	| 	b_ ReplaceStatement ws* 
 		 
 		{
 			//DEBUG: 
@@ -2152,8 +2153,8 @@ b_UserName
 		// DEBUG: 
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_3_enum ) ) {
 							std::cout 	<< "    Complete Content of:   Basic Data for     UserName at Line "  
-							<< $b_UserName::LineNumber  << " Position "  
-							<< $b_UserName::PositionInLine << " ==  "
+							//<< $b_UserName::LineNumber  << " Position "  
+							// << $b_UserName::PositionInLine << " ==  "
 							<< $b_UserName::FinalString << std::endl;
 					}
 	
@@ -2168,27 +2169,23 @@ b_UserName
 
 	
 	
-	    STRING
-			{   $b_UserName::FinalString 		= $STRING->getText()  ; 
-				$b_UserName::LineNumber 		= $STRING->get_line() ; 
-				$b_UserName::PositionInLine 	= $STRING->get_charPositionInLine() ; 
+	    b_String
+			{   	$b_UserName::FinalString 		= $b_String.text  ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-							std::cout  << "    STRING =   "  << $STRING->getText()  << std::endl   ; 
+							std::cout  << "    b_String =   "  << $b_String.text  << std::endl   ; 
 					}
 			}	
-	|	IDENTIFIER
-			{   $b_UserName::FinalString 		= $IDENTIFIER->getText()  ; 
-				$b_UserName::LineNumber 		= $IDENTIFIER->get_line() ; 
-				$b_UserName::PositionInLine 	= $IDENTIFIER->get_charPositionInLine() ; 
+	|	b_Identifier
+			{   	$b_UserName::FinalString 		= $b_Identifier.text ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-						 std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
+						 std::cout  << "    b_Identifier =   "  << $b_Identifier.text << std::endl   ; 
 					}
 			}	
 	;
 	
-	
+
 
 b_UserName_UNUI  :	b_UserName ;
 b_UserName_UIUN  :	b_UserName ;
@@ -2221,31 +2218,28 @@ b_UserIndex
 					}
 	
 	}	
-	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
-			{   $b_UserIndex::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
-				$b_UserIndex::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+	:	b_Unsigned_Integer_Or_UserIndex_1Level
+			{   $b_UserIndex::FinalString 		= $b_Unsigned_Integer_Or_UserIndex_1Level.text  ; 
+				
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-						 std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+						 std::cout  << "    b_Unsigned_Integer_Or_UserIndex_1Level =   "  << $b_Unsigned_Integer_Or_UserIndex_1Level.text  << std::endl   ; 
 					}
 			}	
-	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
-			{   $b_UserIndex::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
-				$b_UserIndex::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+	|	b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level
+			{   $b_UserIndex::FinalString 		= $b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level.text  ; 
+				
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 			std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			 			std::cout  << "    b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level =   "  << $b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level.text  << std::endl   ; 
 					}
 			}	
-	|	USERINDEX_3LEVEL_OR_MORE
-			{   $b_UserIndex::FinalString 		= $USERINDEX_3LEVEL_OR_MORE->getText()  ; 
-				$b_UserIndex::LineNumber 		= $USERINDEX_3LEVEL_OR_MORE->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $USERINDEX_3LEVEL_OR_MORE->get_charPositionInLine() ; 
+	|	b_UserIndex_3Level_Or_More
+			{   $b_UserIndex::FinalString 		= $b_UserIndex_3Level_Or_More.text  ; 
+				
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 				std::cout  << "    USERINDEX_3LEVEL_OR_MORE =   "  << $USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
+			 				std::cout  << "    b_UserIndex_3Level_Or_More =   "  << $b_UserIndex_3Level_Or_More.text  << std::endl   ; 
 					}
 			}	
 	;
@@ -2273,31 +2267,28 @@ b_Number_Unsigned
 										<< " Position "  << $b_Number_Unsigned::PositionInLine << " ==  "<< $b_Number_Unsigned::FinalString << std::endl;
 					}
 	}	
-	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
-			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+	:	b_Unsigned_Integer_Or_UserIndex_1Level
+			{   $b_Number_Unsigned::FinalString 		= $b_Unsigned_Integer_Or_UserIndex_1Level.text  ; 
+				 
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  			std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+			  			std::cout  << "    b_Unsigned_Integer_Or_UserIndex_1Level =   "  << $b_Unsigned_Integer_Or_UserIndex_1Level.text  << std::endl   ; 
 					}
 			}	
-	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
-			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+	|	b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level
+			{   $b_Number_Unsigned::FinalString 		= $b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level.text  ; 
+				 
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  				std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			  				std::cout  << "    b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level =   "  << $b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level.text  << std::endl   ; 
 					}
 			}	
-	|	UNSIGNED_FLOAT_WITH_EXPONENT
-			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
+	|	b_Unsigned_Float_With_Exponent
+			{   $b_Number_Unsigned::FinalString 		= $b_Unsigned_Float_With_Exponent.text  ; 
+				 
 			// DEBUG
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  				std::cout  << "    UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
+			  				std::cout  << "    b_Unsigned_Float_With_Exponent =   "  << $b_Unsigned_Float_With_Exponent.text  << std::endl   ; 
 					}
 			}	
 	;
@@ -2305,31 +2296,8 @@ b_Number_Unsigned
 	
 	
 b_Integer_Unsigned
-	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+	:	b_Unsigned_Integer_Or_UserIndex_1Level
 	;
-
-
-b_String
-	:
-		STRING
-			{ 	// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 				std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
-					}
-			}	
-    ;    
-    
-b_Identifier
-	:	IDENTIFIER  
-	   	{
-			// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-					 		std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
-							//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
-					}
-		}
-	;
-
 
 
 //  Replace or  Adjust  / Process / Compute ...
@@ -2535,7 +2503,7 @@ b_Integer_Signed :	('+'|'-') DIGITS
     ;
 
 b_Number_Unsigned 
- 	:	 b_Float_Unsigned |  b_Integer // b_Integer_UnsignedÊ'.'? b_Integer_Unsigned? b_Exponent?
+ 	:	 b_Float_Unsigned |  b_Integer // b_Integer_Unsignedï¿½'.'? b_Integer_Unsigned? b_Exponent?
 ;
 b_Float_Signed
 	:	('+'|'-')? b_Float_Unsigned
@@ -2589,16 +2557,6 @@ K_INFOTYPE
  
  
  
- 
- 
-
-IDENTIFIER  
-	:	 (LETTER ) ( LETTER | DIGIT |'_')*   ( LETTER | DIGIT )
-    ;
-
-
-
-
 
 
 // MINUS   :			 '-' ;
@@ -2609,6 +2567,50 @@ IDENTIFIER
 // DIGITS		:  DIGIT+ ; // ('0'..'9')+ 	;	
 
 // NUMBER_SETH	: 	DIGIT+('.'DIGIT+)?   ;
+
+b_Unsigned_Integer_Or_UserIndex_1Level 
+	:	 UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL 
+	;
+	
+b_Unsigned_Float_With_No_Exponent_Or_UserIndex_2Level 
+	:	 UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 
+	;
+
+b_Unsigned_Float_With_Exponent 
+	:	 UNSIGNED_FLOAT_WITH_EXPONENT 
+	;
+
+b_UserIndex_3Level_Or_More 
+	:	 USERINDEX_3LEVEL_OR_MORE 
+	;
+
+b_DateYear
+	: DATE
+	;
+
+
+ 
+ 
+b_String
+	:
+		STRING
+			
+    ;    
+    
+b_Identifier
+	:	IDENTIFIER  
+	   	
+
+	;
+
+
+ 
+
+IDENTIFIER  
+	:	 (LETTER ) ( LETTER | DIGIT | UNDERSCORE )*   ( LETTER | DIGIT )
+    ;
+
+
 
 
 
@@ -2642,7 +2644,7 @@ fragment DIGIT	 		: ('0'..'9')  ;
 fragment DOT	 		: '.'  ;
 fragment EXPONENT	 	: ('e'|'E') ('+'|'-')? DIGIT+ ;
 fragment LETTER	 		: ('a'..'z') | ('A'..'Z')  ;
-
+fragment UNDERSCORE	: '_' ;
 
 DOT_OPERATOR	:	 DOT ;
 
@@ -2669,7 +2671,7 @@ b_Integer_Signed :	('+'|'-') DIGITS
     ;
 
 b_Number_Unsigned 
- 	:	 b_Float_Unsigned |  b_Integer // b_Integer_UnsignedÊ'.'? b_Integer_Unsigned? b_Exponent?
+ 	:	 b_Float_Unsigned |  b_Integer // b_Integer_Unsignedï¿½'.'? b_Integer_Unsigned? b_Exponent?
 ;
 b_Float_Signed
 	:	('+'|'-')? b_Float_Unsigned
@@ -2703,7 +2705,7 @@ b_Exponent
 //   /--  --/      ==  This is nice and easy on the eyes; reserve for something else, 
 //                     like drawing escapable pictures in Infoblocks: e.g. http://stackoverflow.com/questions/2542156/openssl-ssl-encryption
 //   // /{{  }}/   ==  This is very rare, see http://symbolhound.com/?q=%2F%7B%7B 
-//   // /¤  ¤/     ==  This is very rare, see http://symbolhound.com/?q=%2F¤+   BUT Hard to find on US keyboard  AND the parser has problems with this...
+//   // /ï¿½  ï¿½/     ==  This is very rare, see http://symbolhound.com/?q=%2Fï¿½+   BUT Hard to find on US keyboard  AND the parser has problems with this...
 //   // /!!  !!/   ==  This is very rare, see http://symbolhound.com/?q=%21%21%2F    WORKS!
 
 
@@ -2713,10 +2715,10 @@ b_Exponent
 // Current favorite:
 //    // for single line comment (to follow the c++ standard...); this is the recommended type of comments and hence easy
 //    
-//    /!!  to open and !!/ to close a multi line comment. This is very rare, see http://symbolhound.com/?q=%2F¤+
+//    /!!  to open and !!/ to close a multi line comment. This is very rare, see http://symbolhound.com/?q=%2Fï¿½+
 //    This is harder to find on the US keyboard. But Multi-line comments shouldn't be used a lot, just in emergencies, so making this harder to access is OK.
 											// This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
-											// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /¤ are to be ¤/ commented out.
+											// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /ï¿½ are to be ï¿½/ commented out.
 
     
 COMMENT_MULTI_LINE_NESTED_Unimportant   
@@ -2737,7 +2739,10 @@ COMMENT_MULTI_LINE_NESTED_Unimportant
 
 // Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
 COMMENT_SINGLE_LINE  
-    :   '!' ( COMMENT_SINGLE_LINE_START_BIG | COMMENT_SINGLE_LINE_START_SMALL )  ~('\n'|'\r')*  ( LINE_ENDING | EOF )	
+    :   '!' ( COMMENT_SINGLE_LINE_START_BIG | COMMENT_SINGLE_LINE_START_SMALL )  ~('\n'|'\r')*  ( LINE_ENDING  )	
+    		// or EOF removed from Singlecomment, as EOF is never part of a file. Hence A comment should not be the very last thing that does not end without a proper line ending
+    		// EOF     2016-07-25 LL Outcommented, since EOF is not technically part of a file (and has a negative value)
+
     	{$channel=HIDDEN;} // Hide these comments from parser works much better than not...   
     ;
 
@@ -2826,6 +2831,11 @@ STRING_TRIPLE_QUOTED
     
   */  
 
+END_OF_FILE 
+	:	EOF 
+	;
+
+
 STRING		
 	// use a subset of Python strings as starting point:  
 	// http://marc.info/?l=antlr-interest&m=120485776953797
@@ -2844,12 +2854,13 @@ STRING
        	 //  -  Is it really not possible to bring back the line of arbitrary many quotes to help optical demarkation of Details text.
        	        	 
          '"""'   (options {greedy=false;}:.)* '"""'   // works
-        |   '"' (ESC_SEQ|~('\\'|'\n'|'"'))* '"'        // TODO: Should the \n be in here? Why can't that be in a String??  . Also, handle EOF better...
+        |   '"'  (options {greedy=false;}: ESC_SEQ|~('\\'|'\n'|'"'))* '"'        // TODO: Should the \n be in here? Why can't that be in a String??  . Also, handle EOF better...
         )
 	;
 	
 
 
+fragment 
 ESC_SEQ
     :   '\\' ('b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')
     |   UNICODE_ESC

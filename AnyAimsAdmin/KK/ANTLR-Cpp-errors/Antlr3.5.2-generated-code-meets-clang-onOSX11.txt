@@ -1,0 +1,217 @@
+
+set(ANTLR_COMMAND "/Library/Java/JavaVirtualMachines/jdk1.8.0_92.jdk/Contents/Home/bin/java" -jar "/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/External/ANTLR/3.5.2/antlr-3.5.2-complete.jar" -o "${Generated_Dest}" ${ANTLR_OPTIONS})
+
+
+
+/Library/Java/JavaVirtualMachines/jdk1.8.0_92.jdk/Contents/Home/bin/java -jar "/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/External/ANTLR/3.5.2/antlr-3.5.2-complete.jar" -o "${Generated_Dest}" ${ANTLR_OPTIONS})
+
+
+
+
+
+
+L Loewe -- ANTLR 3.5.2 Type incompatibility saga.... to get it all to build on the latest clang on OSX11:
+
+Analysis: A type check conducted that wasn't done previously now resulted in an error when compiling the generated code....
+What helped:
+
+    https://github.com/antlr/antlr3/issues/182
+
+
+
+
+CompileC /Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Generated_Parser/0.6.0/Evolvix.build/Debug/Generated_Parser_0_6_0.build/
+Objects-normal/x86_64/Evolvix_Language_Definition_ANTLRParser.o 
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp 
+
+normal x86_64 c++ com.apple.compilers.llvm.clang.1_0.compiler
+
+    cd /Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/CMake
+    export LANG=en_US.US-ASCII
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c++ -arch x86_64 -fmessage-length=0 
+    -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit=0 -std=c++11 -stdlib=libc++ -Wno-trigraphs -fpascal-strings -O0 
+    -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors 
+    -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body 
+    -Wno-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion 
+    -Wno-enum-conversion -Wno-shorten-64-to-32 -Wno-newline-eof -Wno-c++11-extensions -DCMAKE_INTDIR=\"Debug\" -DGenerated_Parser_STATIC_DEFINE -DBOOST_CHRONO_HEADER_ONLY 
+    -DEvolvix_IntRep_STATIC_DEFINE -DQuestProto_STATIC_DEFINE -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk 
+    -fasm-blocks -fstrict-aliasing -Wdeprecated-declarations -Winvalid-offsetof -mmacosx-version-min=10.11 -g -Wno-sign-conversion 
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Generated_Parser/0.6.0/Debug/include 
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Dependencies/include 
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Source 
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/include
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Generated_Parser/0.6.0/include
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/include/Evolvix/Generated_Parser
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/External/ANTLR/3.5.2/include
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Evolvix_IntRep/0.6.0/include
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Evolvix_IntRep/0.6.0/include
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/QuestProto/0.6.0/include
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/QuestProto/0.6.0/include
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/QuestProto/0.6.0/include/Evolvix/QuestProto
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Generated_Parser/0.6.0/Evolvix.build/Debug/Generated_Parser_0_6_0.build/DerivedSources/x86_64
+    -I/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Generated_Parser/0.6.0/Evolvix.build/Debug/Generated_Parser_0_6_0.build/DerivedSources 
+    -Wmost -Wno-four-char-constants -Wno-unknown-pragmas -F/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Generated_Parser/0.6.0/Debug 
+    -fvisibility=hidden -fvisibility-inlines-hidden -w -MMD 
+    
+    -MT dependencies -MF 
+    /Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/
+    Generated_Parser/0.6.0/Evolvix.build/Debug/Generated_Parser_0_6_0.build/Objects-normal/x86_64/Evolvix_Language_Definition_ANTL
+    RParser.d --serialize-diagnostics /Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian
+    ---XcodeBuild/Build/Packages/Core/Generated_Parser/0.6.0/Evolvix.build/Debug/Generated_Parser_0_6_0.build/Objects-normal/x86_6
+    4/Evolvix_Language_Definition_ANTLRParser.dia -c /Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MA
+    A-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp -o /Users
+    /LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/Packages/Core/Genera
+    ted_Parser/0.6.0/Evolvix.build/Debug/Generated_Parser_0_6_0.build/Objects-normal/x86_64/Evolvix_Language_Definition_ANTLRParser.o
+
+
+
+error: assigning to 
+'ImplTraits::CommonTokenType *' (aka '
+
+antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *') 
+from incompatible type 
+'const CommonTokenType *'      (aka 'const 
+
+antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+
+
+CommonTokenType::TOKEN_EOF
+
+
+Solution maybe under:
+
+https://github.com/antlr/antlr3/issues/182
+
+
+    Gariben commented on Jan 6
+    If you try to build the C++ Target in HPUX, somehow the pair in the TokensType::iterator has a different value than the reference... the ANTLR_MARKER becomes const-qualified, and therefore you can't dereference the pair, breaking any instances with TokensType::iterators being dereferenced.
+
+    I don't know why this is happening, but I was able to get it to build by const qualifying the UnOrderedMapType and OrderedMapType in antlr3memory.h    (= antlr3memory.hpp on my system, LL):
+
+            template<class KeyType, class ValueType>
+            class UnOrderedMapType : public std::map< KeyType, ValueType, std::less<KeyType>, 
+                                                AllocatorType<std::pair<const KeyType, ValueType> > >
+            {
+            };
+
+            template<class KeyType, class ValueType>
+            class OrderedMapType : public std::map< KeyType, ValueType, std::less<KeyType>, 
+                                                AllocatorType<std::pair<const KeyType, ValueType> > >
+            {
+            };
+
+
+
+But that didn't really fix it; However, the following removed errors (by removing this form the file, outcommenitng doesn#t work)
+
+
+                    #		// # $b_UserName::LineNumber 		    = $b_String.start ; 
+                    #		// # $b_UserName::PositionInLine 		= $b_String->get_charPositionInLine() ; 
+
+
+
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:25533:25: 
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *') 
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            IDENTIFIER9 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_i_Action_Does_Transform_Parts_x_Modifying_Interaction2201);
+                        ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+                        
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:25792:26: 
+error: assigning to 
+'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *') 
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            IDENTIFIER11 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_i_Action_Does_Transform_Parts_x_Event_Producing_Part2252);
+                         ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                         
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:26056:26: 
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *') 
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            IDENTIFIER13 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_i_Action_Does_Transform_Parts_x_Event_Consuming_Part2300);
+                         ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                         
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:38212:26: 
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *') 
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            IDENTIFIER36 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_s_TimeSeries_Is_CombinationType4138);
+                         ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                         
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:39716:26: 
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *') 
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            IDENTIFIER41 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_d_TimeSeries_Does_AccuracyMethod4378);
+                         ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                         
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:40471:26: 
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *') 
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            IDENTIFIER45 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_d_TimeSeries_Does_Observe_Part4479);
+                         ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:53529:24:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                DATE58 =  this->matchToken(DATE, &FOLLOW_DATE_in_b_Date7711);
+                       ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54088:27:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        STRING61 =  this->matchToken(STRING, &FOLLOW_STRING_in_b_UserName7937);
+                                 ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54119:31:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        IDENTIFIER62 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_b_UserName7948);
+                                     ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54581:57:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL63 =  this->matchToken(UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL, &FOLLOW_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL_in_b_UserIndex8032);
+                                                               ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54612:72:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL64 =  this->matchToken(UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL, &FOLLOW_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL_in_b_UserIndex8043);
+                                                                              ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54643:45:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        USERINDEX_3LEVEL_OR_MORE65 =  this->matchToken(USERINDEX_3LEVEL_OR_MORE, &FOLLOW_USERINDEX_3LEVEL_OR_MORE_in_b_UserIndex8054);
+                                                   ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54811:57:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL66 =  this->matchToken(UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL, &FOLLOW_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL_in_b_Number_Unsigned8095);
+                                                               ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54842:72:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL67 =  this->matchToken(UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL, &FOLLOW_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL_in_b_Number_Unsigned8106);
+                                                                              ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:54873:49:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+                        UNSIGNED_FLOAT_WITH_EXPONENT68 =  this->matchToken(UNSIGNED_FLOAT_WITH_EXPONENT, &FOLLOW_UNSIGNED_FLOAT_WITH_EXPONENT_in_b_Number_Unsigned8117);
+                                                       ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:55045:22:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            STRING69 =  this->matchToken(STRING, &FOLLOW_STRING_in_b_String8153);
+                     ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/LL/LLRepositories/Evolvix_LL-Coding-General/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Core/Generated_Parser/0.6.0/source/Evolvix_Language_Definition_ANTLRParser.cpp:55126:26:  
+error: assigning to 'ImplTraits::CommonTokenType *' (aka 'antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')  
+from incompatible type 'const CommonTokenType *' (aka 'const antlr3::CommonToken<antlr3::Traits<Evolvix_Language_Definition_ANTLRLexer, Evolvix_Language_Definition_ANTLRParser, UserTraits, antlr3::Empty> > *')
+            IDENTIFIER70 =  this->matchToken(IDENTIFIER, &FOLLOW_IDENTIFIER_in_b_Identifier8181);
+                         ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+17 errors generated.
