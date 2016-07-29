@@ -73,7 +73,7 @@ macro(Generate_Parser_Source)
         add_custom_command(
             OUTPUT  "${dst_lexer_cpp}" "${dst_parser_cpp}" "${dst_lexer_hpp}" "${dst_parser_hpp}" "${dst_token_file}"
             MAIN_DEPENDENCY "${grammar_file}"
-            COMMAND ${CMAKE_COMMAND} "-DGrammar_File:STRING=${grammar_file}" "-DGenerated_Dest:STRING=${abs_source_dir}" -P $<TARGET_FILE:ANTLR_3_4_GRAMMAR_PROCESSOR>
+            COMMAND ${CMAKE_COMMAND} "-DGrammar_File:STRING=${grammar_file}" "-DGenerated_Dest:STRING=${abs_source_dir}" -P $<TARGET_FILE:ANTLR_3_5_2_GRAMMAR_PROCESSOR>
             COMMAND ${CMAKE_COMMAND} -E rename "${tmp_lexer_hpp}" "${dst_lexer_hpp}" 
             COMMAND ${CMAKE_COMMAND} -E rename "${tmp_parser_hpp}" "${dst_parser_hpp}" 
             VERBATIM

@@ -33,4 +33,7 @@
 #  OF THE POSSIBILITY OF SUCH DAMAGE.
 #/////////////////////////////////////////////////////////////////////////////
 
+add_subdirectory("3.5.2")
+
+# All this was previously working with ANTLR 4.3
 add_subdirectory("3.4")
