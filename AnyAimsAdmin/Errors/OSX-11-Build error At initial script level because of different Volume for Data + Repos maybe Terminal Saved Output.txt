@@ -1,0 +1,70 @@
+
+
+-- Found Java: /Library/Java/JavaVirtualMachines/jdk1.8.0_102.jdk/Contents/Home/bin/java (found version "1.8.0.102") 
+-- Attempting to provide ABCToolbox version 2.0.0 source.
+-- ABCToolbox version 2.0.0 is the current version.
+git clone args: 'https://github.com/sakeel/ABCtoolbox.git' '/Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/External/ABCToolbox/2.0.0' 'dev-2.0.0'
+-- Attempting to clone https://github.com/sakeel/ABCtoolbox.git
+Cloning into '/Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/External/ABCToolbox/2.0.0'...
+-- Cloning of commit dev-2.0.0 in git repository https://github.com/sakeel/ABCtoolbox.git to /Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/External/ABCToolbox/2.0.0.
+creating  icu_config.gypi
+{ 'target_defaults': { 'cflags': [],
+                       'default_configuration': 'Release',
+                       'defines': [],
+                       'include_dirs': [],
+                       'libraries': []},
+  'variables': { 'clang': 1,
+                 'host_arch': 'x64',
+                 'icu_small': 'false',
+                 'node_install_npm': 'true',
+                 'node_prefix': '',
+                 'node_shared_cares': 'false',
+                 'node_shared_http_parser': 'false',
+                 'node_shared_libuv': 'false',
+                 'node_shared_openssl': 'false',
+                 'node_shared_v8': 'false',
+                 'node_shared_zlib': 'false',
+                 'node_tag': '',
+                 'node_use_dtrace': 'true',
+                 'node_use_etw': 'false',
+                 'node_use_mdb': 'false',
+                 'node_use_openssl': 'true',
+                 'node_use_perfctr': 'false',
+                 'openssl_no_asm': 0,
+                 'python': '/usr/bin/python',
+                 'target_arch': 'x64',
+                 'uv_library': 'static_library',
+                 'uv_parent_path': '/deps/uv/',
+                 'uv_use_dtrace': 'true',
+                 'v8_enable_gdbjit': 0,
+                 'v8_enable_i18n_support': 0,
+                 'v8_no_strict_aliasing': 1,
+                 'v8_optimized_debug': 0,
+                 'v8_random_seed': 0,
+                 'v8_use_snapshot': 'true',
+                 'want_separate_host_toolset': 0}}
+creating  config.gypi
+creating  config.mk
+-- Attempting to provide Evolvix_ABCToolbox_Wrapper version 0.2.0 source.
+-- Evolvix_ABCToolbox_Wrapper version 0.2.0 is the current version.
+git clone args: 'https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git' '/Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0' '0.2.0'
+-- Attempting to clone https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git
+Cloning into '/Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0'...
+-- Cloning of commit 0.2.0 in git repository https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git to /Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0.
+-- Trying to determine OS X version using uname
+-- OS X version successfully determined
+-- Platform and version string: OSX_11
+-- Configuring incomplete, errors occurred!
+See also "/Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/CMakeFiles/CMakeOutput.log".
+See also "/Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/Build/CMakeFiles/CMakeError.log".
+Traceback (most recent call last):
+  File "./EvolvixDevelopmentAutomation.py", line 452, in <module>
+    main(sys.argv[1:])
+  File "./EvolvixDevelopmentAutomation.py", line 431, in main
+    if (not launchCMake()):
+  File "./EvolvixDevelopmentAutomation.py", line 272, in launchCMake
+    if (0 != subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=shellParams)):
+  File "/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/subprocess.py", line 540, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['cmake', '-DCMAKE_BUILD_TYPE=Debug', '-G', 'Xcode', '/Volumes/Data/LL_Repos_OSX_11/Evolvix-working-2016-06-MAA-Fix-for-Brian---XcodeBuild/CMake']' returned non-zero exit status 1
+LLs-Mac-Pro:Scripts LL$ 
