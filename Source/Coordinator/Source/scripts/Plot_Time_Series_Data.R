@@ -1,7 +1,7 @@
 #!/usr/bin/Rscript
 #THIS IS THE LATEST WORKING VERSION
 
-cat("\n\n*****************\nR-plotting has started ... \n")
+cat(paste ("\n\n*****************\nR-plotting has started at ", date(), " ... \n" ))
 #cat("\nSetting directories and Timestamp..\n")
 #set directories and Timestamp
 
@@ -9,13 +9,23 @@ TS_Directory             <- commandArgs(TRUE)[1]
 Quest_Configuration_File <- commandArgs(TRUE)[2]
 PDF_Directory            <- commandArgs(TRUE)[3]
 DATE_AND_TIME            <- commandArgs(TRUE)[4]
-cat("    Gathering the Time Series files..\n")
-TS.InputFiles <- list.files(TS_Directory, pattern="^TS_.*\\.txt$", full=TRUE)
-NumFile <- length(TS.InputFiles)
-vec_Time <- rep(NA, 2*NumFile)
-vec_Count <- rep(NA, 2*NumFile)
-TS.OutputFiles= rep(NA, NumFile)
-empty <- matrix(c(0,0),ncol=2)
+cat("     Gathering the Time Series files...\n")
+TS.InputFiles       <- list.files(TS_Directory, pattern="^TS_.*\\.txt$", full=TRUE)
+NumFile             <- length(TS.InputFiles)
+vec_Time            <- rep(NA, 2*NumFile)
+vec_Count           <- rep(NA, 2*NumFile)
+TS.OutputFiles       = rep(NA, NumFile)
+empty               <- matrix(c(0,0),ncol=2)
+
+cat(paste(
+    "TS_Directory       = "  , TS_Directory  ,
+    "Quest_Configuration_File       = "  , Quest_Configuration_File  ,
+    "PDF_Directory       = "  , PDF_Directory  ,
+    "DATE_AND_TIME       = "  , DATE_AND_TIME  ,
+    "TS.InputFiles       = "  , TS.InputFiles  ,
+    "NumFile       = "  , NumFile  ,
+))
+
 
 #PDF Paramaters
 PDFWidth <- 3.375
@@ -349,6 +359,5 @@ if( PhaseDiagram_Overview == TRUE){
 
 
 dev.off()
-
-cat("\nR-plotting has finished ... \n*****************\n\n")
+cat(paste ("\nR-plotting has finished at ", date(), " ... \n*****************\n\n" ))
 

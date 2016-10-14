@@ -69,7 +69,7 @@ namespace Evolvix {
                             }
                             break;
                         default:
-                            std::cout << "No valid Convention" << std::endl;
+                            std::cout << "This Expression is not a valid Evolvix Calling Convention as determined by loadInstructions(const Protobuf::ExpressionListMemory_Message& memory) " << std::endl;
                     }
                 }
             }

@@ -40,22 +40,36 @@
 #  @details   none
 #////////////////////////////////////////////////////////////////////////////////
 
+
+######## Changes by LL_2016_10_11  (to make moves to Windows .bat file easier)
+
+
+echo "\nTimestamp 1 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
+
+
 # Exit if anything fails
 set -e
+
+###### 1. 
 
 #Store the full path to the Evolvix-working directory
 #need to add code to make sure that the script is running from the right spot
 APPLICATION_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
-DATE_AND_TIME=$(date +%Y-%m-%d__%Hh%Mm%Ss)
+DATE_AND_TIME=$(date +%Y_%m_%d_%Hh%Mm%Ss)
 
 # Fix a position for the run and plot log.
 LOG_NAME=Run_and_Plot.log
 FIXED_LOG_PATH=${APPLICATION_DIR}/${LOG_NAME}
 
 # Start a log file
-echo -e "Run_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n\n" > "${FIXED_LOG_PATH}"
+echo -e "\nRun_and_Plot.sh Log File. Timestamp: ${DATE_AND_TIME}\n" > "${FIXED_LOG_PATH}"
 
-echo -e "\n\n\n*****************\n" | tee -a "${FIXED_LOG_PATH}"
+echo -e "\n\n*****************\n" | tee -a "${FIXED_LOG_PATH}"
+
+echo "\nTimestamp 2 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
+
 
 rm -rf "Results/Most_Recent/" | tee -a "${FIXED_LOG_PATH}"
 
@@ -63,6 +77,8 @@ rm -rf "Results/Most_Recent/" | tee -a "${FIXED_LOG_PATH}"
 mkdir -p "Results/Most_Recent/Raw_Time_Series" | tee -a "${FIXED_LOG_PATH}"
 mkdir -p "Results/Most_Recent/PDFs" | tee -a "${FIXED_LOG_PATH}"
 mkdir -p "Results/Most_Recent/Quest" | tee -a "${FIXED_LOG_PATH}"
+
+echo "\nTimestamp 3 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
 
 #Get command line parameters
 [ $# -eq 0 ]    && echo -e "No command line parameters given.  Exiting." | tee -a "${FIXED_LOG_PATH}" && exit -1
@@ -74,9 +90,13 @@ QUEST_EPB_FILE_NAME=${2}.epb
 QUEST_EPB_DEBUG_FILE_NAME=${2}.debug.txt
 
 if [[ "${3}" == "-m" ]]; then
-    echo -e "Mock running the worker.\n" | tee -a "${FIXED_LOG_PATH}"
+    echo -e "Mock running the worker .\n" | tee -a "${FIXED_LOG_PATH}"
     MOCK_RUN=${3}
 fi
+
+
+echo "\nTimestamp 4 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
 
 echo -e "Using processed Quest file ${QUEST_EPB_FILE_NAME}.\n" | tee -a "${FIXED_LOG_PATH}"
 mv "${QUEST_EPB_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
@@ -84,6 +104,9 @@ if [ -f "${QUEST_EPB_DEBUG_FILE_NAME}" ]; then
     mv "${QUEST_EPB_DEBUG_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
 fi
 cp "${QUEST_TXT_FILE_NAME}" Results/Most_Recent/Quest/ >> "${FIXED_LOG_PATH}"
+
+
+echo "\nTimestamp 5 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
 
 
 #change directory so the Evolvix time series data output goes into the right spot
@@ -107,6 +130,10 @@ WORKER_BUILD_PATH_TEST=${APPLICATION_DIR}/../../../Workers/${Build_IntDir}
 WORKER_BUILD_PATH_MAKE=${APPLICATION_DIR}/../Workers/${Build_IntDir}
 WORKER_PACKAGE_PATH=${APPLICATION_DIR}/Workers
 
+
+echo "\nTimestamp 6 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
+
 # Now detect which location the binary is in.  If no binary is found, exit the script.
 if [ -f "${WORKER_PACKAGE_PATH}/${WORKER_BIN}" ]; then
   WORKER_FULL_PATH=${WORKER_PACKAGE_PATH}/${WORKER_BIN}
@@ -121,9 +148,20 @@ else
   exit 1
 fi
 
+
+
+echo "\nTimestamp 7 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
+
 # Call the worker
 echo -e "Running Evolvix Worker:\n${WORKER_FULL_PATH} ${MOCK_RUN} ../Quest/${QUEST_EPB_FILE_NAME}" >> "${FIXED_LOG_PATH}"
 "${WORKER_FULL_PATH}" ${MOCK_RUN} ../Quest/${QUEST_EPB_FILE_NAME} | tee -a "${FIXED_LOG_PATH}"
+
+
+
+echo "\nTimestamp 8 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
+
 
 # Get back to the original directory
 popd >> "${FIXED_LOG_PATH}"
@@ -131,6 +169,11 @@ popd >> "${FIXED_LOG_PATH}"
 # copy the Quest.Plot.Configuration.R script
 cp -r "${APPLICATION_DIR}/Quest.Plot.Configuration.R" "Results/Most_Recent/Quest/"  | tee -a "${FIXED_LOG_PATH}"
 echo "Copied Quest.Plot.Configuration.R for documenting the latest Quest. "  >> "${FIXED_LOG_PATH}"
+
+
+
+echo "\nTimestamp 9 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
 
 # Only do this if this is not a mock run
 if [[ -z "${MOCK_RUN}" ]]; then
@@ -142,6 +185,9 @@ else
     echo -e "R script would have been run here to generate the plots."  | tee -a "${FIXED_LOG_PATH}"
 fi
 
+echo "\nTimestamp 10 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
+
 #make the archive folder
 mkdir -p "Results/Temporary"  >> "${FIXED_LOG_PATH}"
 
@@ -150,6 +196,10 @@ cp -r "Results/Most_Recent" "Results/Temporary/" | tee -a "${FIXED_LOG_PATH}"
 mv "Results/Temporary/Most_Recent" "Results/Temporary/eData_${DATE_AND_TIME}" | tee -a "${FIXED_LOG_PATH}"
 
 echo -e "*****************\n\nA copy of the new PDFs and raw time series data is in Results/Most_Recent.\n\nThe new data is archived in Results/Temporary/eData_${DATE_AND_TIME}\n\n\n" | tee -a "${FIXED_LOG_PATH}"
+
+
+echo "\nTimestamp 11 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+
 
 # Open the overview PDF
 #
@@ -179,3 +229,8 @@ fi
 cp -r "${FIXED_LOG_PATH}" "Results/Temporary/eData_${DATE_AND_TIME}/"
 mv    "${FIXED_LOG_PATH}" "Results/Most_Recent/"
 echo "Run_and_Plot.sh script completed.  Exiting."
+
+
+
+echo "\nTimestamp 12 --- $(date +%Y_%m_%d_%Hh%Mm%Ss)\n\n"
+

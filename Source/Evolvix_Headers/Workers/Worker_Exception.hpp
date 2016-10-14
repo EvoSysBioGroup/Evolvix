@@ -48,7 +48,7 @@ namespace Evolvix {
     class Worker_Exception : public std::runtime_error {
     public:
         Worker_Exception() :
-        std::runtime_error("Worker exception.") {}
+        std::runtime_error("Problem: class Worker_Exception : public std::runtime_error was activated!") {}
         
         Worker_Exception(const std::string& Msg_rpar) :
         std::runtime_error(Msg_rpar) {}

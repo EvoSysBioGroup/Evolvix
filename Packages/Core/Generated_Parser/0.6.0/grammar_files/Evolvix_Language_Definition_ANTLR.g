@@ -90,7 +90,7 @@ tokens
 
  	K_Debug			= 'Debug' ; 
  	K_Parser		= 'Parser' ; 
- 	K_Transformer	= 'Transformer' ; 
+ 	K_Transformer		= 'Transformer' ; 
  	K_Analyzer		= 'Analyzer' ; 
  	K_Verbosity		= 'Verbosity' ; 
  	K_verbosity		= 'verbosity' ; 
@@ -139,14 +139,16 @@ namespace EPB = EIR::Protobuf;
 
 @lexer::header {
 // Evolvix-lexer file automatically produced by ANTLRv3
-// Copyright Laurence Loewe 2011,2012,2013,2014
+// Copyright Laurence Loewe 2011,2012,2013,2014,2015,2016
 #include <iostream>
 }
 
 @parser::header {
 // Evolvix-parser file automatically produced by ANTLRv3
-// Copyright Laurence Loewe 2011,2012,2013,2014
+// Copyright Laurence Loewe 2011,2012,2013,2014,2015,2016
 #include <iostream>
+#include <string>
+#include <set>
 }
 
 @lexer::traits 
@@ -180,8 +182,35 @@ namespace EPB = EIR::Protobuf;
         EIR::InterfaceInput interface_input;
                 
     public:
+
+    	std::set<std::string>  			IdentifierNames_Unique_Set ;	
+    	std::set<std::string>::iterator  	NameIterator ;	
+    		// purpose: Add EACH identifier to produce an ordered list that is easily visually checked for typos...
+    		// Add names immediately after parsing each   b_Identifier (but not the ones with .text immediately after it!) by adding: 
+    		// b_Identifier { IdentifierNames_Unique_Set.insert( $ b_Identifier.text ) ;  } // warning: cannot keep $ next to b_Ide... name lest ANTLR throws errors
+    		// b_Identifier { IdentifierNames_Unique_Set.insert(MyIdentifierName_String_Text) ;  }
+    		// Print the whole list for debugging, by listing the content of the set:
+    		// 		std::cout << "The sources of this Quest contain the following set of IdentifierNames: " << std::endl;
+    		// 		for ( NameIterator=IdentifierNames_Unique_Set.begin() ; NameIterator != IdentifierNames_Unique_Set.end(); NameIterator++ ) {
+    		//				std::cout <<  *NameIterator << std::endl;
+    		//		}
+
+    		
+    	
     	void loadtoQuest(EPB::Quest* quest);
-		void setDefaultVerbosity();                
+    	
+    	
+    	long		Debug_Parser_Verbosity_Last_Used_in_File ;
+	
+
+
+	
+      	  std::string Parser_Welcome   	; 
+      	   std::string Debug_DocuText  ;
+	
+
+    	
+	void setDefaultVerbosity();                
         // The following debug verbosities are above individual files
         long	Debug_Verbosity_Max; 				// max for all executables like parser, transformers, analyzers.
         
@@ -201,7 +230,7 @@ namespace EPB = EIR::Protobuf;
         enum {
         	DebugParser__Lexer_Errors_enum 					= 100 , 
         	DebugParser__Parser_Errors_enum 				= 500 , 
-        	DebugParser__DebugStatement_Reporting_enum 		= 900 , 
+        	DebugParser__DebugStatement_NameList_Reporting_enum 		= 950 , 
         	
         	DebugParser__Category_Initialization_enum 		= 1000 , 
         	DebugParser__Category_Initialization_PrintAfter_enum 	= 1800 , 
@@ -225,18 +254,53 @@ namespace EPB = EIR::Protobuf;
         } ;
 }
 
-@members {
-	void Evolvix_Language_Definition_ANTLRParser::setDefaultVerbosity(){
-		Debug_Parser_Verbosity              = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
-        Debug_Verbosity_Max 				= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
 
-        Debug_Parser_Verbosity_Max 			= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+@members {
+
+void Evolvix_Language_Definition_ANTLRParser::setDefaultVerbosity(){
+      	  Parser_Welcome  = "Evolvix Parser Prototype 2016_10_10_LL MMv0r3c2 D25 " 	; 
+      	  Debug_DocuText  = ""  
+      			   "|   Parsing-Errors: Lexer = 100, Parser = 500, DebugStatement = 900, Parser Verbosity Default = 999;\n"  
+		           "|   Initialization: Category_Init = 1000, _PrintAfter = 1800, Section_Init = 2000,  _Summary = 2500,\n" 
+		           "|   Field_Init = 3000, _Summary = 3500,    DetailData_Init    = 4000,         BasicData_Init = 5000,\n" 
+		           "|   BasicData_Level_2 = 6000, BasicData_Level_3 = 7000, BasicData_Level_4 = 8000,  Lexer_Init= 9000;\n" 
+		           "|   Verbosity Highest = 1e6 = 1000000;    Lower Verbosity ===> Report Only Higher Priority Messages.\n" ;
+	
+	
+	 Debug_Parser_Verbosity_Last_Used_in_File  = 1000000   ; 
+	
+	Debug_Parser_Verbosity              		= 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+   //   Debug_Verbosity_Max 				=  was  1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Verbosity_Max 				= 1000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+
+        Debug_Parser_Verbosity_Max 			= 1000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
         	
         	// TODO adjust the following as needed.
-        Debug_Transformer_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        Debug_Analyzer_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        Debug_Transformer_X_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-        Debug_Analyzer_X_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Transformer_Verbosity_Max 	= 1000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Analyzer_Verbosity_Max 		= 1000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Transformer_X_Verbosity_Max 	= 1000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+        Debug_Analyzer_X_Verbosity_Max 		= 1000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+ 
+ 
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DebugStatement_NameList_Reporting_enum ) ) 
+		{ std::cout  << "\n"
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   
+		           << "|   " << std::endl  
+		           << "|   " << Parser_Welcome   << std::endl  
+		           << "|   " << std::endl  
+			   << "|   Debugging reports only if Detail Importance matches Current Verbosity  =  "  << Debug_Parser_Verbosity  << std::endl
+		           << "|   Debugging reports all available Details when set to Maximal Verbosity  =  "  << Debug_Verbosity_Max     << std::endl
+		           << "|   " << std::endl  
+		           <<  Debug_DocuText   
+		           << "|   " << std::endl  
+			   << "|   Example: Change debugging verbosity from within Evolvix code with                 :  Debug  statements." << std::endl
+			   << "|            To report more syntax analyses about a statement, add on the line before :  Debug  Verbosity = 2000 "  << std::endl
+			   << "|            To get details where needed without getting swamped use these switches   :  Debug  On     Debug Off " << std::endl
+		           << "|   " << std::endl  
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+		}
+
+ 
     }
     void Evolvix_Language_Definition_ANTLRParser::loadtoQuest(EPB::Quest* quest){
 		if(quest == NULL ) return;
@@ -286,6 +350,7 @@ c_QuestFile   // returns []
        	/// which repatedly assigns the text of MyMatchedElement element to the variable available.
        	/// While this is not very useful in itself, the same trick can send the info to more useful destinations.
        	 
+       	 
       	std::string Quest_Filename_Current 	; 
       	long 		Quest_Filename_ID		; 
       	
@@ -295,7 +360,7 @@ c_QuestFile   // returns []
       	long 		Current_Query_ID		; 
       	long 		Current_Task_ID		; 
       	long 		Current_Item_ID		; 
-      		
+
     	}
 	@init
 	{		
@@ -307,24 +372,239 @@ c_QuestFile   // returns []
 		$c_QuestFile::Current_Query_ID = 0;
 		$c_QuestFile::Current_Task_ID = 0;
 		$c_QuestFile::Current_Item_ID = 0;
-		
+			//DEBUG
+
 
 		// DEBUG: 
 		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_enum ) ) {
+		
 			std::cout << "\n--- Found beginning of:    Category   QuestFile \n";
 		}
 	}
+
+ 	@after{  	
+
+ 	       // Print List of all IdentifierNames that were encountered in this File:
+		// DEBUG: 
+		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__DebugStatement_NameList_Reporting_enum ) ) {
+		
+                       std::cout << "The sources of this Quest contain the following set of IdentifierNames: " << std::endl;
+                       for ( NameIterator=IdentifierNames_Unique_Set.begin() ; NameIterator != IdentifierNames_Unique_Set.end(); NameIterator++ ) {
+                               std::cout <<  *NameIterator << std::endl;
+                       }
+		
+		       std::cout << "Suppress this list by setting Debug Verbosity = 900 at the end of the file; "  << std::endl <<
+		       		    "Use   >> Debug On <<   to learn more. "   << std::endl; 
+					
+		}
+	}  
 	: 
 		ws* 
-		( 	  	c_Quest_Statement  		// ws*  
-				|    	c_Statement_Explicit  	// ws*  
+		( 	  			c_Quest_Statement  		// ws*  
+				|    		c_Statement_Explicit  	// ws*  
 				|  		c_Statement_Implicit  	// ws* 		
 				|		c_DebugStatement
+			///	|		b_Number_Negative_Parentheses
+			//	|		b_Number_Negative
+			//	|		b_Number_Unsigned
+
 				)*
-		END_OF_FILE
+		// END_OF_FILE
 		// EOF     2016-07-25 LL Outcommented, since EOF is not technically part of a file (and has a negative value)
 	;
 
+
+c_DebugStatement
+	:	    ( 	K_Debug		 w*   s_Debug_Unit_Address w*  )
+	;
+	
+s_Debug_Unit_Address 
+	scope {
+	
+			/// Variables defined in the Scope statement of a rule are visible to 
+			/// any rule called by this method or rule directly or indirectly.
+	       	/// There is also a stack of these variables, one slot for each nested
+	       	/// invocation of this method that is generated by this rule.  
+	       	/// If you have a method nested within another method then you have
+	       	/// these variables on the stack.  Referencing
+	       	/// 	 $parser_rule_name.variable_name    
+	       	/// always access the topmost variable, i.e. the one that was read last.  
+	       	/// Currently we do not have a way to access earlier elements on the stack.
+	       	/// If there is a sequence of elements and you need to access each one, then do this
+	       	///    ( MyMatchedElement { $MyContextRuleOfMyMatchedElement::MyVariableAsDefinedInScopeOfMyContextRule =  $MyMatchedElement.text ; } )*
+	       	/// which repatedly assigns the text of MyMatchedElement element to the variable available.
+	       	/// While this is not very useful in itself, the same trick can send the info to more useful destinations.
+       	 
+      	long 		Quest_Filename_ID		; 
+      	
+      	// remember the context of the current parsing activity to quote it back to the Interface.
+      	long 		Current_Namespace_ID		; 
+      	long 		Current_Model_ID		; 
+      	long 		Current_Query_ID		; 
+      	long 		Current_Task_ID		; 
+      	long 		Current_Item_ID		; 
+    	}
+	@init
+	{
+			
+	}
+	:
+
+		( 	(K_On | K_on) // Turn Debugger on in principle by setting Debug_Verbosity_Max to the highest possible value allowed here (long = 1e9)
+			{
+				Debug_Parser_Verbosity = Debug_Parser_Verbosity_Last_Used_in_File  ;
+				std::cout  << ""
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   
+		           << "|   " << std::endl  
+		           << "|   " <<  Parser_Welcome   << std::endl  
+		           << "|   " << std::endl  
+		           << "|   Debugging in general is switched     ON     !" << std::endl
+			   << "|   Debugging reports only if Detail Importance >= Current Verbosity of  "  << Debug_Parser_Verbosity  << std::endl
+		           << "|   Debugging reports most details at Maximal Verbosity  =  "  << Debug_Verbosity_Max << "     !" << std::endl
+		           << "|   Debugging and progress reports are maximally detailed at Debug_Verbosity_Max  =  "  << Debug_Verbosity_Max << "   "<< std::endl 
+		           << "|   " << std::endl  
+		           <<  Debug_DocuText   
+		           << "|   " << std::endl  
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+
+			}
+		)
+		|
+		( 	(K_Off | K_off) 
+			{
+				// Debug_Verbosity_Max = 0 ;
+				// old value survives in Debug_Parser_Verbosity_Last_Used_in_File = Debug_Parser_Verbosity ;
+				Debug_Parser_Verbosity = 999;   // Default
+				std::cout  << ""
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   
+		           << "|   " << std::endl  
+		           << "|   " << Parser_Welcome   << std::endl  
+		           << "|   " << std::endl  
+		           << "|   Debugging in general is switched     OFF     !" << std::endl
+			   << "|   Debugging reports only if Detail Importance >= Current Verbosity of  "  << Debug_Parser_Verbosity  << std::endl
+		           << "|   Debugging reports most details at Maximal Verbosity  =  "  << Debug_Verbosity_Max << "     !" << std::endl
+		           << "|   Debugging and progress reports are maximally detailed at Debug_Verbosity_Max  =  "  << Debug_Verbosity_Max << "   "<< std::endl 
+		           << "|   " << std::endl  
+		           <<  Debug_DocuText   
+		           << "|   " << std::endl  
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+
+			}
+		)
+		|
+		( 	(K_Verbosity | K_verbosity)  w*  
+			(
+			(	
+				(K_max | K_Max | K_Maximum | K_maximum ) w*   ( S_Equal  w* )?  verbosityMax=b_Integer_Unsigned 	w*
+				{
+					Debug_Verbosity_Max = std::atol ( ($verbosityMax.text).c_str() ) ;
+					if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { Debug_Parser_Verbosity = Debug_Verbosity_Max ; }
+					Debug_Parser_Verbosity_Last_Used_in_File = Debug_Parser_Verbosity ;
+					
+					std::cout  << ""
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   
+		           << "|   " << std::endl  
+		           << "|   " <<  Parser_Welcome   << std::endl  
+		           << "|   " << std::endl  
+			   << "|   Debugging reports only if Detail Importance >= Current Verbosity of  "  << Debug_Parser_Verbosity  << std::endl
+		           << "|   Debugging reports most details at Maximal Verbosity  =  "  << Debug_Verbosity_Max << "     !" << std::endl
+		           << "|   Debugging and progress reports are maximally detailed at Debug_Verbosity_Max  =  "  << Debug_Verbosity_Max << "   "<< std::endl 
+		           << "|   " << std::endl  
+		           <<  Debug_DocuText   
+		           << "|   " << std::endl  
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+ 				}
+			) 
+			|
+			(
+				( S_Equal  w* )?  verbosityGeneral=b_Integer_Unsigned 	w*
+				{	 
+					Debug_Parser_Verbosity = std::atol ( ($verbosityGeneral.text).c_str() ) ;
+					if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { 
+						Debug_Verbosity_Max = Debug_Parser_Verbosity ; 
+					}
+					Debug_Parser_Verbosity_Last_Used_in_File = Debug_Parser_Verbosity ;
+					
+					std::cout  << ""
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   
+		           << "|   " << std::endl  
+		           << "|   " <<  Parser_Welcome   << std::endl  
+		           << "|   " << std::endl  
+			   << "|   Debugging reports only if Detail Importance >= Current Verbosity of  "  << Debug_Parser_Verbosity  << std::endl
+		           << "|   Debugging reports most details at Maximal Verbosity  =  "  << Debug_Verbosity_Max << "     !" << std::endl
+		           << "|   Debugging and progress reports are maximally detailed at Debug_Verbosity_Max  =  "  << Debug_Verbosity_Max << "   "<< std::endl 
+		           << "|   " << std::endl  
+		           <<  Debug_DocuText   
+		           << "|   " << std::endl  
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+	
+				}
+			)
+			)
+		)
+		|
+		( 	(	K_Parser	 		w* 	
+				K_Verbosity			w*  	
+				S_Equal 			w* 
+				b_Integer_Unsigned 	w*
+			    ( K_Report w* | K_report w* )? 
+				message=b_String? w*
+				(	( K_To | K_to ) w*  
+					( ( K_Console 			{ std::cout  << "\nReporting to Target K_Console ... still needs to be implemented!"   << std::endl  ;} )
+					| ( K_File w* (filepath=b_String)? { std::cout  << "\nReporting to Target K_File "<< $filepath.text << "... still needs to be implemented!"   << std::endl  ; } )
+					| ( K_Local w* K_ErrorLog  	{ std::cout  << "\nReporting to Target K_Local K_ErrorLog ... still needs to be implemented!"   << std::endl  ; } )
+					| ( K_Remote w* K_ErrorLog  	{ std::cout  << "\nReporting to Target K_Remote K_ErrorLog ... still needs to be implemented!"  << std::endl   ; } )
+					) w*
+				)?
+
+ 			)
+			{
+				Debug_Parser_Verbosity = std::atol ( ($b_Integer_Unsigned.text).c_str() ) ;   
+				if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { Debug_Parser_Verbosity = Debug_Verbosity_Max ; }
+				Debug_Parser_Verbosity_Last_Used_in_File = Debug_Parser_Verbosity ;
+
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DebugStatement_NameList_Reporting_enum ) ) {				
+			//DEBUG
+			std::cout  << ""
+
+			   << "+-----------------------------------------------------------------------------------------------------" << std::endl
+			   << "|   Debugging Parser Problem generated the following message ====>>>     " << $message.text << std::endl
+			   << "|   by requesting stepwise progress reports up to Debug_Parser_Verbosity = "  << Debug_Parser_Verbosity ;
+			           
+			        if ( Debug_Verbosity_Max < 1000000 ) {   std::cout  <<  "  (max = "  << Debug_Verbosity_Max << ") " ; }
+			        std::cout << std::endl   
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   
+		           << "|   " << std::endl  
+		           << "|   " <<  Parser_Welcome   << std::endl  
+		           << "|   " << std::endl  
+			   << "|   Debugging reports only if Detail Importance >= Current Verbosity of  "  << Debug_Parser_Verbosity  << std::endl
+		           << "|   Debugging reports most details at Maximal Verbosity  =  "  << Debug_Verbosity_Max << "     !" << std::endl
+		           << "|   Debugging and progress reports are maximally detailed at Debug_Verbosity_Max  =  "  << Debug_Verbosity_Max << "   "<< std::endl 
+		           << "|   " << std::endl  
+		           <<  Debug_DocuText   
+		           << "|   " << std::endl  
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
+				}
+
+			}
+		)
+		|
+		( 	(K_Transformer)
+			{
+				std::cout  << "\Debugging for K_Transformer ... still needs to be implemented!"  << std::endl ;
+			}
+		)
+		|
+		( 	(K_Analyzer)
+			{
+				std::cout  << "\Debugging for K_Analyzer ... still needs to be implemented!"  << std::endl ;
+			}
+		)
+
+	;		
+		
+		
+ 
 
 c_Statement_Implicit 		
 @after{  	
@@ -347,7 +627,8 @@ c_Statement_Explicit
 	:	
 			c_Action_Statement
 	|		c_Rate_Statement
-	|		c_TimeSeries_Statement 
+	|		c_TimeSeries_QuerySyntax_MMv1_Statement 
+//  |		c_TimeSeries_QuerySyntax_MMv2_Statement 
 	;
 
 
@@ -383,7 +664,7 @@ c_Quest_Statement
 			std::cout << "\n--- Found beginning of:    Category   Quest_Statement \n";
 		}
 	}
-	:
+	:  (
 		'Evolvix' ws*   // TODO: add minimal requested Evolvix version info here??
 		KC_Quest ws* 
 	
@@ -435,6 +716,8 @@ c_Quest_Statement
 		ws*
     	S_Bracket_Round_Close
 		ws*
+		
+		)
 	
 	;	
 ///////////////////////////////// Quest Statement End //////////////////////////////////////////
@@ -503,7 +786,7 @@ c_Action_Statement
 				}
 			} 
 		
-		(
+	(
 		
 		// decide if dot notation OR curly bracket notation OR implicit notation
 		(  	// Dot notation
@@ -527,14 +810,15 @@ c_Action_Statement
 				 
 				|  // OR
 	
-			 	// Option 2: implicit notation, and not a key word...
+			 	// Option 2: implicit notation, and not a key word...*********************
+			 	//****************** Mostly active is THIS ***********
 				(							 
 					i_Action_Does_Transform_Parts  ws*										
 				)
 			) 
-	    	S_Bracket_Round_Close		ws*
-	    ) 
-		)
+	    		S_Bracket_Round_Close		ws*
+	    	) 
+	)
 	;	
 	
 s_Action_Is_Section  		:	's_Action_Is_Section' ;	
@@ -591,7 +875,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		}
 	}
 	:	
-		(     i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )? 
+		(          i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )? 
 		( '+'  ws* i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )*
 		(( '-' '-' ) ('-')+)  // min 3 dashes: ------------------------------------------------------ 
 		 	('['  ws* 
@@ -602,21 +886,33 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 					  ) 
 				)?
 		 		( ('+'  ws* )
-					(    i_Action_Does_Transform_Parts_x_Modifying_Interaction  ws*   )? 
+					(          i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws*   )? 
 					( '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
 					    ws*  // ------------------------------------------    
 				)?
 			)
 			']' (( '-' '-' ) ('-')+)
 			)? '>' ws* // ------------------------------------------------------ 
-		(   i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
-		(   '+'  ws*  i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
+			
+			(
+				(  	     i_Action_Does_Transform_Parts_x_Event_Producing_Part     ws* ) 
+			|	(    	     i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part       ws* ) 
+			|	( '+' 	 ws* i_Action_Does_Transform_Parts_x_Event_Producing_Part     ws* ) 
+			|	( '+'    ws* i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part       ws* ) 
+			)*
+	/*		
+		(   '+'  ws*    ( i_Action_Does_Transform_Parts_x_Event_Producing_Part |   i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part  )    ws* )*
+		(   '+'  ws*    ( i_Action_Does_Transform_Parts_x_Event_Producing_Part |   i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part  )    ws* )*
+		(  		( i_Action_Does_Transform_Parts_x_Event_Producing_Part |   i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part  )  ws* )? 
+		(   '+'  ws*    ( i_Action_Does_Transform_Parts_x_Event_Producing_Part |   i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part  )    ws* )*
+	 */
+	 
 	 		{
 				// DEBUG:
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
 							std::cout << "    Action Rate Summary"  
 								<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward
-								<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse
+								<< "   Reverse Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse
 								<< "   IsReversible = "  			<< $i_Action_Does_Transform_Parts::ActionIsReversible 
 								<< std::endl; 
 					}
@@ -652,7 +948,7 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? b_Identifier ws*
+		( b_Number_Unsigned   ws* )? b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  }  
 	 		{   $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $b_Identifier.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
@@ -675,6 +971,60 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	;
 
  	
+ 	 	
+i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part
+	scope {       	 
+      	Evolvix::Part_ID Current_Part_ID; 
+      	std::string Part_Name; 
+      	std::string Part_Change_Sign; 
+      	std::string Part_Amount_Change_Size; 		
+      	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
+      	std::string Part_Role; 
+      	std::string Part_Interaction_Type; 
+    }
+	@init
+	{		
+		$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Current_Part_ID = 0;
+		$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Name = "";
+		$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Change_Sign = "1";
+		$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Amount_Change_Size = "-1";
+		$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Amount_for_Propensity = "1";  // For Backward Actions, this should be same as Change_Size by default; just do not use for forward actions.
+		$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Role = "";
+		$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Interaction_Type = "Countdown";
+	    //  $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Interaction_Type = "Produced";   // may need to use this...
+		// DEBUG:   
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part \n";
+		}
+	}
+	:	
+		( ( '(' ws* b_Number_Negative ws*')' ws* )|('-') ) b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  } 
+	 		{   $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Name = $b_Identifier.text; 
+	 			if ($b_Number_Negative.text != "" ) {  // Only overrride the Amount change if the user set something
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Amount_Change_Size = $b_Number_Negative.text; 
+		 		 	
+		 		 	//TODO separate out if statement into independent check for whether propensity was set....
+		 		 	// not here!! $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+	 			}
+
+				interface_input.call({"addToRHS", 
+									$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Name, 
+									$i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Amount_Change_Size});
+				// DEBUG:
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << "    Event: Part"
+						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Name  
+						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Current_Part_ID 
+						  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Change_Sign  
+						  << "   Change = " << $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Amount_Change_Size  
+						  << "   Propensity = " << $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Amount_for_Propensity  
+						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Role  
+						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Resource_CountDown_NotPropensityAffecting_Part::Part_Interaction_Type  
+						  << std::endl; 
+				}
+			} 
+	;
+
 i_Action_Does_Transform_Parts_x_Event_Producing_Part
 	scope {       	 
       	Evolvix::Part_ID Current_Part_ID; 
@@ -700,7 +1050,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? b_Identifier ws*
+		( b_Number_Unsigned ws* )? b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  }ws*
 	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $b_Identifier.text; 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
@@ -752,26 +1102,26 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? b_Identifier ws*	 		
+		( b_Number_Unsigned   ws* )? b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  }ws*	 		
 	 		{   $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $b_Identifier.text; 
-	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
-		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text;  		 
-		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
-	 			}	 					
-	 			interface_input.call({"addToLHS", 
-									$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name, 
-									$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size});
+	 		    if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
+		 	    $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size 	= $b_Number_Unsigned.text;  		 
+		 	    $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity 	= $b_Number_Unsigned.text;  /// Why not propensity packaged???
+	 		    }	 					
+	 	  interface_input.call({"addToLHS", 
+			    $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name, 
+			    $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size});
 
 				// DEBUG:
         		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout << "    Event: Part"
-						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name  
-						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID 
-						  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign  
-						  << "   Change = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size  
-						  << "   Propensity = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity  
-						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role  
-						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type  
+				std::cout <<     "Event: Part"
+						  << "   Name = "  << 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name  
+						  << "   ID = "  << 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID 
+						  << "   Sign = " << 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Change_Sign  
+						  << "   Change = " << 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size  
+						  << "   Propensity = " << 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity  
+						  << "   Role = " << 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role  
+						  << "   Interact = " << 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type  
 						  << std::endl; 
 				}
 			} 
@@ -805,7 +1155,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 			} 
 	;
 
-d_ParameterRoleType_demanded_by_Rate :	b_Identifier ;
+d_ParameterRoleType_demanded_by_Rate :	b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  };
 d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // b_ String ;  /// b_ Number_Unsigned
 
 i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
@@ -1073,9 +1423,364 @@ b_Equation  				:	b_String		;
 	
 ///////////////////////////////// Rate Statement End //////////////////////////////////////////
 
-///////////////////////////////// TimeSeries Statement Start //////////////////////////////////////////
+
+
+
+
+
+
+/////////////////////////////////    TimeSeries_QuerySyntax_MMv2  Statement Start New //////////////////////////////////////////
 	
-c_TimeSeries_Statement
+	
+/*	
+c_TimeSeries_QuerySyntax_MMv2_Statement
+scope {       	 
+		std::string interpolator_type;
+		std::string include_limits;
+		std::string operation;
+		std::string report;
+		std::string queue_size;
+		std::string deriv_order;
+
+      	std::string UserName; 
+      	std::string UserIndex; 
+      	std::string Currently_Parsed_Observed_Item_Category_Source; 
+      	std::string Currently_Parsed_Observed_Item_Name_Source; 
+	    std::string timeseries_id;
+	    
+      		std::string Parts_Identifier_List_Observed ;
+      		std::string Parts_Identifier_List_Reported ;
+      		std::string DerivativeOrder ; 			/// more than bool  					RecordFlux   +  Amount + FluxChange + higher derivatives?;
+      		std::string CombinationType; 			/// more than bool  					PhaseDiagram + Separately + Adding up;
+      	std::string CombinationType_ListOfChangesBy_User_ForErrorMsgIfTooMany; 		// compare with  CombinationType to determine if there were too many changes.
+      	std::string Crossing_Times_List ;
+      	std::string Crossing_Value_List ;
+      					
+      	std::string Start_Time ;
+      	std::string Stop_Time ;
+      	std::string Lower_Limit ;
+      	std::string Upper_Limit ;
+      	std::string AccuracyMethod ;
+      	std::string Accuracy  ;
+      	std::string ReportingTime_Interval ;
+      	std::string Results_File_Name ;
+}
+@init {	
+
+ 
+
+
+
+			$c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type = "Continuous";
+			$c_TimeSeries_QuerySyntax_MMv2_Statement::include_limits = "1";
+			$c_TimeSeries_QuerySyntax_MMv2_Statement::operation = "addToOperation";
+			$c_TimeSeries_QuerySyntax_MMv2_Statement::queue_size = "10";
+			$c_TimeSeries_QuerySyntax_MMv2_Statement::deriv_order = "1";
+
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::UserName = ""; 
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::UserIndex = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Currently_Parsed_Observed_Item_Name_Source = "";
+		
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Start_Time = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Stop_Time = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Lower_Limit ="";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Upper_Limit ="";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::AccuracyMethod ="FirstOrderPredictor_Rel";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Accuracy  ="5";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::ReportingTime_Interval ="";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Results_File_Name ="";
+			
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Observed = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Crossing_Times_List = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::Crossing_Value_List = "";
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::DerivativeOrder = "Amount" ;  	// = false ;  // record amounts, not "Flux"
+		$c_TimeSeries_QuerySyntax_MMv2_Statement::CombinationType = "Separately" ; 	//= DEFAULT
+				// = Separately --- not sure why it said here "false" (maybe Iratxo knows)
+				// = not a PhaseDiagram = not "Simultaneously" and not "Adding"
+				// == not sure how to Adding works: TODO: find out...
+		// may be too flexible for this code here:    (maybe try later) 
+		//$c_TimeSeries_QuerySyntax_MMv2_Statement::CombinationType_ListOfChangesBy_User_ForErrorMsgIfTooMany = "" ; 	// 
+		 		// ="" Empty by default; Keep only adding (for each change, not for each identical...); at the end compare length
+
+		// DEBUG:
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+				std::cout << "\n--- Found beginning of:    Category   TimeSeries_Statement \n";
+		}
+}
+@after {
+
+
+
+		// switch back to default calling convention for parsed fragment packaging: "actions in model"
+		interface_input.setConvention("Model");
+}	
+
+:	
+	'TimeSeries_QuerySyntax_MMv2' ws+ 
+	(
+		( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
+			{
+				$c_TimeSeries_QuerySyntax_MMv2_Statement::UserIndex = $b_UserIndex_UIUN.text; 
+				$c_TimeSeries_QuerySyntax_MMv2_Statement::UserName = $b_UserName_UIUN.text; 
+				
+				// DEBUG:
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+							std::cout  << "    UserIndex = "  << $c_TimeSeries_QuerySyntax_MMv2_Statement::UserIndex  
+							<< "   UserName = "  << $c_TimeSeries_QuerySyntax_MMv2_Statement::UserName << std::endl   ;
+				}
+			}
+		)
+		|
+		(  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
+			{
+				$c_TimeSeries_QuerySyntax_MMv2_Statement::UserIndex = $b_UserIndex_UNUI.text; 
+				$c_TimeSeries_QuerySyntax_MMv2_Statement::UserName = $b_UserName_UNUI.text;
+				
+				
+
+				// DEBUG:
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+						std::cout  << "    UserName = "  << $c_TimeSeries_QuerySyntax_MMv2_Statement::UserName    
+						<< "   UserIndex = "  << $c_TimeSeries_QuerySyntax_MMv2_Statement::UserIndex << std::endl   ;
+				}
+			}
+		)   
+		|   
+		( 
+		 	{// Nothing is a valid option too.
+		 		$c_TimeSeries_QuerySyntax_MMv2_Statement::UserName = "unnamed";  // TODO: Timestamp or Count in sequence / quest... for unnamed TimeSeries
+		 		
+			}
+		)	  
+	)
+	
+	S_Bracket_Round_Open '{' // Outside variables can diffuse in, but inside defined ones cannot get out (at least that what LL thinks they should 2016-10-10)
+	ws* 
+	{ 	interface_input.setConvention("TimeSeries");
+        	interface_input.call({"defineTimeSeries",  $c_TimeSeries_QuerySyntax_MMv2_Statement::UserName});
+
+		// DEBUG:
+        	if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_QuerySyntax_MMv2_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_QuerySyntax_MMv2_Statement::UserName << std::endl;
+		}
+	} 
+	( // start of broadly ordered  sequence of sections (but in side of sections is more freedom....)
+	(
+		(   	'Observes' 			) ws*   // | 	'Obs' 	
+		(  	( 	( 'Simultaneously'   
+				{ $c_TimeSeries_QuerySyntax_MMv2_Statement::CombinationType = "Simultaneously" ; 
+				// = Separately -- not sure why it said here "false" (maybe Iratxo knows)
+				// = not a PhaseDiagram = not "Simultaneously" and not "Adding"
+				$c_TimeSeries_QuerySyntax_MMv2_Statement::CombinationType_ListOfChangesBy_User_ForErrorMsgIfTooMany.append ("Simultaneously") ; 	
+				}
+				) 
+			|   
+				( 'Separately'       
+				{ $c_TimeSeries_QuerySyntax_MMv2_Statement::CombinationType = "Separately" ; 
+				// = Separately -- not sure why it said here "false" (maybe Iratxo knows)
+				// = not a PhaseDiagram = not "Simultaneously" and not "Adding"
+				$c_TimeSeries_QuerySyntax_MMv2_Statement::CombinationType_ListOfChangesBy_User_ForErrorMsgIfTooMany.append ("Separately")  ; 	
+				}
+				)  
+			) ws* 
+		)?  // see above for Default CombinationType = "Separately"
+		(
+			( ('.' b_UserName ws*  )
+					{ 	string TempLocal_UserName = $b_UserName.text		;	// else use b_UserName_UIUN
+					  if ($c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Observed == "" ) then {
+						$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Observed. append (TempLocal_UserName ) ;
+					  } else {
+					 	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Observed. append ( " , " + TempLocal_UserName ) ;
+					  }
+					}  
+			)    
+			((',' ws*	
+				'.' b_Identifier ws* 
+			)
+					{	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Observed. append ( " , " + $b_Identifier.text ) ;
+					}  
+			)*
+		)
+	)
+	|	// end of Observes, Start of Reports
+	(
+		(   	'Reports' 		) ws*    // | 	'Repo' 		
+		(
+			( b_UserName ws*  
+					{ if ($c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported == "" ) then {
+						$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported. append ( $b_UserName.text ) ;
+					  } else {
+					 	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported. append ( " , " + $b_UserName.text ) ;
+					  }
+					}  
+			)    
+			((',' ws*	
+			b_Identifier ws* 
+					{	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported. append ( " , " + $b_Identifier.text ) ;
+					}  
+			))*
+		)
+
+		{
+	
+        		interface_input.call({"defineProcessType", $c_TimeSeries_QuerySyntax_MMv2_Statement::CombinationType});
+        
+       			 // Combine the Observed(direct) and Reports (calculated) Syntaxes here??
+        		interface_input.call({"addToReports",      	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Observed.append(
+        						"   ,   "	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported       )
+        		});
+        		
+        		// DEBUG:
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				std::cout 	<< "    PartsIdentifier_List Observed, Reported  = "  << 
+						$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Observed.append( "   ,   "	
+        					$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported       ) << std::endl;
+			}
+
+		}		
+	)	// end of Reports + Obs list ==> ship of to protobuff (to keep Iratxo's order (I think) )
+	)
+	// Start of Transforms
+	(
+		(   	'Transforms' 		) ws*    //  
+		(
+			( b_UserName ws*  
+					{ if ($c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported == "" ) then {
+						$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported. append ( $b_UserName.text ) ;
+					  } else {
+					 	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported. append ( " , " + $b_UserName.text ) ;
+					  }
+					}  
+			)    
+			((',' ws*	
+			b_Identifier ws* 
+					{	$c_TimeSeries_QuerySyntax_MMv2_Statement::Parts_Identifier_List_Reported. append ( " , " + $b_Identifier.text ) ;
+					}  
+			))*
+		)	 
+		
+	)+ // end of Transforms sectionslist of which at least one, but probably many more need to be parsed...
+	
+	
+	'}' S_Bracket_Round_Close 
+	
+	ws* 
+	
+{        if($c_TimeSeries_QuerySyntax_MMv2_Statement::AccuracyMethod == "Time"){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "DiscretizeTime",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Accuracy,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type
+            }
+            );
+        } else {
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "Exclude",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::AccuracyMethod,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Accuracy
+            }
+            );
+        }
+        
+        if($c_TimeSeries_QuerySyntax_MMv2_Statement::Start_Time != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "LimitTime", "Start",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Start_Time,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_QuerySyntax_MMv2_Statement::Stop_Time != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "LimitTime", "Stop",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Stop_Time,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type
+            }
+            );
+        }
+        if($c_TimeSeries_QuerySyntax_MMv2_Statement::DerivativeOrder == "Flux"){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "Derive",
+                "DeriveAll",
+                "DeriveAll",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::deriv_order,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::queue_size
+            }
+            );
+        }
+        
+        if($c_TimeSeries_QuerySyntax_MMv2_Statement::Upper_Limit != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "LimitValue", "Below",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Upper_Limit,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_QuerySyntax_MMv2_Statement::Lower_Limit != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "LimitValue", "Above",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Lower_Limit,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type
+            }
+            );
+        }
+        
+        if($c_TimeSeries_QuerySyntax_MMv2_Statement::Crossing_Value_List != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "LimitValue", "Fixed",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Crossing_Value_List,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type
+            }
+            );
+        }
+        if($c_TimeSeries_QuerySyntax_MMv2_Statement::Crossing_Times_List != ""){
+            interface_input.call(
+            {
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::operation,
+                "LimitTime", "Fixed",
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::Crossing_Times_List,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv2_Statement::interpolator_type
+            }
+            );
+        }
+	}
+;
+	
+
+///////////////////////////////// TimeSeries_QuerySyntax_MMv2 Statement End //////////////////////////////////////////
+
+*/
+
+///////////////////////////////// TimeSeries_QuerySyntax_MMv1 Statement Start New //////////////////////////////////////////
+	
+c_TimeSeries_QuerySyntax_MMv1_Statement
 	scope {       	 
 		std::string interpolator_type;
 		std::string include_limits;
@@ -1090,9 +1795,9 @@ c_TimeSeries_Statement
       	std::string Currently_Parsed_Observed_Item_Name_Source; 
 	    std::string timeseries_id;
 	    
-      	std::string Parts_Identifier_List ;
-      	std::string DerivativeOrder ; 			/// more than bool  					RecordFlux   +  Amount + FluxChange + higher derivatives?;
-      	std::string CombinationType; 			/// more than bool  					PhaseDiagram + Separately + Adding up;
+      		std::string Parts_Identifier_List ;
+      		std::string DerivativeOrder ; 			/// more than bool  					RecordFlux   +  Amount + FluxChange + higher derivatives?;
+      		std::string CombinationType; 			/// more than bool  					PhaseDiagram + Separately + Adding up;
       	std::string Crossing_Times_List ;
       	std::string Crossing_Value_List ;
       	
@@ -1106,31 +1811,31 @@ c_TimeSeries_Statement
       	std::string Results_File_Name ;
     }
 	@init {	
-		$c_TimeSeries_Statement::interpolator_type = "Continuous";
-		$c_TimeSeries_Statement::include_limits = "1";
-		$c_TimeSeries_Statement::operation = "addToOperation";
-		$c_TimeSeries_Statement::queue_size = "10";
-		$c_TimeSeries_Statement::deriv_order = "1";
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type = "Continuous";
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::include_limits = "1";
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::operation = "addToOperation";
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::queue_size = "10";
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::deriv_order = "1";
 
-		$c_TimeSeries_Statement::UserName = ""; 
-		$c_TimeSeries_Statement::UserIndex = "";
-		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
-		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::UserName = ""; 
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::UserIndex = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Currently_Parsed_Observed_Item_Category_Source = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Currently_Parsed_Observed_Item_Name_Source = "";
 		
-		$c_TimeSeries_Statement::Start_Time = "";
-		$c_TimeSeries_Statement::Stop_Time = "";
-		$c_TimeSeries_Statement::Lower_Limit ="";
-		$c_TimeSeries_Statement::Upper_Limit ="";
-		$c_TimeSeries_Statement::AccuracyMethod ="FirstOrderPredictor_Rel";
-		$c_TimeSeries_Statement::Accuracy  ="5";
-		$c_TimeSeries_Statement::ReportingTime_Interval ="";
-		$c_TimeSeries_Statement::Results_File_Name ="";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Start_Time = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Stop_Time = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Lower_Limit ="";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Upper_Limit ="";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::AccuracyMethod ="FirstOrderPredictor_Rel";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Accuracy  ="5";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::ReportingTime_Interval ="";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Results_File_Name ="";
 			
-		$c_TimeSeries_Statement::Parts_Identifier_List = "";
-		$c_TimeSeries_Statement::Crossing_Times_List = "";
-		$c_TimeSeries_Statement::Crossing_Value_List = "";
-		$c_TimeSeries_Statement::DerivativeOrder = "Amount" ;  	// = false ;  // record amounts, not "Flux"
-		$c_TimeSeries_Statement::CombinationType = "Separately" ; 	// = false;	 // = not a PhaseDiagram = not "Simultaneously" and not "Adding"
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Parts_Identifier_List = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Times_List = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Value_List = "";
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::DerivativeOrder = "Amount" ;  	// = false ;  // record amounts, not "Flux"
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::CombinationType = "Separately" ; 	// = false;	 // = not a PhaseDiagram = not "Simultaneously" and not "Adding"
 
 		// DEBUG:
 		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
@@ -1138,37 +1843,37 @@ c_TimeSeries_Statement
 		}
 	}
 :	
-	KC_TimeSeries ws+ 
+	'TimeSeries_QuerySyntax_MMv1' ws+ 
 	(
 		( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
 			{
-				$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UIUN.text; 
-				$c_TimeSeries_Statement::UserName = $b_UserName_UIUN.text; 
+				$c_TimeSeries_QuerySyntax_MMv1_Statement::UserIndex = $b_UserIndex_UIUN.text; 
+				$c_TimeSeries_QuerySyntax_MMv1_Statement::UserName = $b_UserName_UIUN.text; 
 				interface_input.setConvention("TimeSeries");
 
 				// DEBUG:
 				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-							std::cout  << "    UserIndex = "  << $c_TimeSeries_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl   ;
+							std::cout  << "    UserIndex = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << std::endl   ;
 				}
 			}
 		)
 		|
 		(  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
 			{
-				$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UNUI.text; 
-				$c_TimeSeries_Statement::UserName = $b_UserName_UNUI.text;
+				$c_TimeSeries_QuerySyntax_MMv1_Statement::UserIndex = $b_UserIndex_UNUI.text; 
+				$c_TimeSeries_QuerySyntax_MMv1_Statement::UserName = $b_UserName_UNUI.text;
 				interface_input.setConvention("TimeSeries");
 
 				// DEBUG:
 				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-						std::cout  << "    UserName = "  << $c_TimeSeries_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << std::endl   ;
+						std::cout  << "    UserName = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserIndex << std::endl   ;
 				}
 			}
 		)   
 		|   
 		( 
 		 	{// Nothing is a valid option too.
-		 		$c_TimeSeries_Statement::UserName = "unnamed";
+		 		$c_TimeSeries_QuerySyntax_MMv1_Statement::UserName = "unnamed";     // TODO: Timestamp or Count in sequence / quest... for unnamed TimeSeries
 				interface_input.setConvention("TimeSeries");
 			}
 		)	  
@@ -1176,7 +1881,7 @@ c_TimeSeries_Statement
 	S_Bracket_Round_Open ws* { 	
 		// DEBUG:
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl;
+			std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << std::endl;
 		}
 	} 
 	// Branch to the various sections in order for now:
@@ -1189,113 +1894,119 @@ c_TimeSeries_Statement
 		)
 	) // end of sections
 	S_Bracket_Round_Close ws* {
-        interface_input.call({"defineTimeSeries",  $c_TimeSeries_Statement::UserName});
-        interface_input.call({"defineProcessType", $c_TimeSeries_Statement::CombinationType});
-        interface_input.call({"addToReports",      $c_TimeSeries_Statement::Parts_Identifier_List});
+	
+	
+	/*
+	
+        interface_input.call({"defineTimeSeries",  $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName});
+        interface_input.call({"defineProcessType", $c_TimeSeries_QuerySyntax_MMv1_Statement::CombinationType});
+        interface_input.call({"addToReports",      $c_TimeSeries_QuerySyntax_MMv1_Statement::Parts_Identifier_List});
         
-        if($c_TimeSeries_Statement::AccuracyMethod == "Time"){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::AccuracyMethod == "Time"){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "DiscretizeTime",
-                $c_TimeSeries_Statement::Accuracy,
-                $c_TimeSeries_Statement::interpolator_type
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Accuracy,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type
             }
             );
         } else {
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "Exclude",
-                $c_TimeSeries_Statement::AccuracyMethod,
-                $c_TimeSeries_Statement::Accuracy
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::AccuracyMethod,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Accuracy
             }
             );
         }
         
-        if($c_TimeSeries_Statement::Start_Time != ""){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::Start_Time != ""){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "LimitTime", "Start",
-                $c_TimeSeries_Statement::Start_Time,
-                $c_TimeSeries_Statement::include_limits,
-                $c_TimeSeries_Statement::interpolator_type
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Start_Time,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type
             }
             );
         }
         
-        if($c_TimeSeries_Statement::Stop_Time != ""){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::Stop_Time != ""){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "LimitTime", "Stop",
-                $c_TimeSeries_Statement::Stop_Time,
-                $c_TimeSeries_Statement::include_limits,
-                $c_TimeSeries_Statement::interpolator_type
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Stop_Time,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type
             }
             );
         }
-        if($c_TimeSeries_Statement::DerivativeOrder == "Flux"){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::DerivativeOrder == "Flux"){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "Derive",
                 "DeriveAll",
                 "DeriveAll",
-                $c_TimeSeries_Statement::deriv_order,
-                $c_TimeSeries_Statement::queue_size
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::deriv_order,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::queue_size
             }
             );
         }
         
-        if($c_TimeSeries_Statement::Upper_Limit != ""){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::Upper_Limit != ""){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "LimitValue", "Below",
-                $c_TimeSeries_Statement::Upper_Limit,
-                $c_TimeSeries_Statement::include_limits,
-                $c_TimeSeries_Statement::interpolator_type
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Upper_Limit,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type
             }
             );
         }
         
-        if($c_TimeSeries_Statement::Lower_Limit != ""){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::Lower_Limit != ""){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "LimitValue", "Above",
-                $c_TimeSeries_Statement::Lower_Limit,
-                $c_TimeSeries_Statement::include_limits,
-                $c_TimeSeries_Statement::interpolator_type
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Lower_Limit,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type
             }
             );
         }
         
-        if($c_TimeSeries_Statement::Crossing_Value_List != ""){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Value_List != ""){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "LimitValue", "Fixed",
-                $c_TimeSeries_Statement::Crossing_Value_List,
-                $c_TimeSeries_Statement::include_limits,
-                $c_TimeSeries_Statement::interpolator_type
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Value_List,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type
             }
             );
         }
-        if($c_TimeSeries_Statement::Crossing_Times_List != ""){
+        if($c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Times_List != ""){
             interface_input.call(
             {
-                $c_TimeSeries_Statement::operation,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::operation,
                 "LimitTime", "Fixed",
-                $c_TimeSeries_Statement::Crossing_Times_List,
-                $c_TimeSeries_Statement::include_limits,
-                $c_TimeSeries_Statement::interpolator_type
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Times_List,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::include_limits,
+                $c_TimeSeries_QuerySyntax_MMv1_Statement::interpolator_type
             }
             );
         }
 	 	interface_input.setConvention("Model");
+	 	
+*/
 	}
 ;
 	
@@ -1315,10 +2026,10 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		( b_Units ws*)? 							// Timeseries demand that all reported values are in the SAME UNITS, which are specified HERE ONLY. DRY: Do not repeat yourself.
 		'of' ws+   
 		{    
-			$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text;
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text;
 			// DEBUG: 
 	        if ( Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout << " TimeSeries (ID = "<< $c_TimeSeries_Statement::UserName << " ) Does DerivativeOrder = " << $c_TimeSeries_Statement::DerivativeOrder << std::endl;
+					std::cout << " TimeSeries (ID = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does DerivativeOrder = " << $c_TimeSeries_QuerySyntax_MMv1_Statement::DerivativeOrder << std::endl;
 			}
 		}
 	)?
@@ -1326,7 +2037,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		(	
 			( 
 				'Part' ws+ {  
-					$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;    // later : Action or Group too...
+					$c_TimeSeries_QuerySyntax_MMv1_Statement::Currently_Parsed_Observed_Item_Category_Source = "Part" ;    // later : Action or Group too...
 				}  
 				( d_TimeSeries_Does_Observe_Parts_Identifier_List)?	   
 			) 
@@ -1345,10 +2056,10 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 			 	'times'  ws+  'change' ws+  'by' ws+ 
 	 		 	d_TimeSeries_Does_ReportingTime_Interval ws* (b_Units ws*)? {  // must set d_TimeSeries_Does_AccuracyMethod   to "Time"  
 	 		 		// and set both Accuracy and ReportingTime_Interval.
-	 		 		$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
+	 		 		$c_TimeSeries_QuerySyntax_MMv1_Statement::AccuracyMethod = "Time" ;
 	 		 		// DEBUG: 
 		        	if ( Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout 	<< " TimeSeries (ID = "<< $c_TimeSeries_Statement::UserName << " ) Does AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod << std::endl;
+						std::cout 	<< " TimeSeries (ID = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does AccuracyMethod = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::AccuracyMethod << std::endl;
 					}
 	 			}
 	 		)  	// end times change...
@@ -1375,44 +2086,44 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
         
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
-			<< "   UserName = "  << $c_TimeSeries_Statement::UserName
+			std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserIndex 
+			<< "   UserName = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName
 			<< std::endl; 
 		}
 	}  
 ;	
 s_TimeSeries_Is_CombinationType : b_Identifier
 	{    // "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)
-		$c_TimeSeries_Statement::CombinationType = $b_Identifier.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::CombinationType = $b_Identifier.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     CombinationType = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::CombinationType   << std::endl;
 		}
 	}
 ;
 s_TimeSeries_Is_DerivativeOrder     		
 		// "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, .....
-: (Keyword_Amount) | (Keyword_Flux) // b_Identifier  	
+: (Keyword_Amount) | (Keyword_Flux) // b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  } 	
 ;
 d_TimeSeries_Does_Observe_Parts_Identifier_List   			// list of parts with commas...
  	@after {     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
 		{    
-			$c_TimeSeries_Statement::Parts_Identifier_List = $text;
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::Parts_Identifier_List = $text;
 			// DEBUG: 
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_Statement::Parts_Identifier_List   << std::endl;
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Parts_Identifier_List   << std::endl;
 			}
 		}		
  	}  
-: b_UserName ws* (',' ws*	b_UserName ws* )*
+	: b_UserName ws* (',' ws*	b_UserName ws* )*
 ;
 d_TimeSeries_Does_Record_Time_When_Crossing_Value_List
  	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
 		{ 
-			$c_TimeSeries_Statement::Crossing_Value_List = $text ;
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Value_List = $text ;
 			// DEBUG:
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Crossing_Value_List = "  << $c_TimeSeries_Statement::Crossing_Value_List   << std::endl;
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Crossing_Value_List = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Value_List   << std::endl;
 			}
 		}		
  	}  
@@ -1421,10 +2132,10 @@ d_TimeSeries_Does_Record_Time_When_Crossing_Value_List
 d_TimeSeries_Does_Record_Value_When_Crossing_Times_List
  	@after{     // Maybe this an make the code crash in the b_UserName it the text variable is called twice (see top of file) 
 		{    
-			$c_TimeSeries_Statement::Crossing_Times_List = $text ;
+			$c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Times_List = $text ;
 			// DEBUG: 
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Crossing_Times_List = "  << $c_TimeSeries_Statement::Crossing_Times_List   << std::endl;
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Crossing_Times_List = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Crossing_Times_List   << std::endl;
 			}
 		}		
  	}  
@@ -1432,38 +2143,38 @@ d_TimeSeries_Does_Record_Value_When_Crossing_Times_List
 ;
 d_TimeSeries_Does_Start_Time : b_Number_Unsigned 
 	{   //  Record these items for observations and store in Protobuf structures
-		$c_TimeSeries_Statement::Start_Time = $b_Number_Unsigned.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Start_Time = $b_Number_Unsigned.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Start_Time = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Start_Time   << std::endl;
 		}
 	}  
 ;	
 d_TimeSeries_Does_Stop_Time : b_Number_Unsigned 
 	{
-		$c_TimeSeries_Statement::Stop_Time = $b_Number_Unsigned.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Stop_Time = $b_Number_Unsigned.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Stop_Time = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Stop_Time   << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_Lower_Limit : b_Number_Unsigned 
 	{ 
-		$c_TimeSeries_Statement::Lower_Limit = $b_Number_Unsigned.text;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Lower_Limit = $b_Number_Unsigned.text;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName
-							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
+				std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName
+							<< " ) Does     Lower_Limit = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Lower_Limit   << std::endl; 
 		}
 	}  
 ;
 d_TimeSeries_Does_Upper_Limit : b_Number_Unsigned 
 	{ 
-		$c_TimeSeries_Statement::Upper_Limit = $b_Number_Unsigned.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Upper_Limit = $b_Number_Unsigned.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Upper_Limit = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Upper_Limit   << std::endl;
 		}
 	}  
 ;
@@ -1478,65 +2189,70 @@ d_TimeSeries_Does_AccuracyMethod
 		// Not here: 													   Report whenever times change by ...      /// see below
 		// (option  = 3):       |  Time                                 |   1      [   "anytimeunit" ]
 		
-	('%')? ws* b_Identifier ws* ('WRMS')? ws* ('Difference')? 
+	('%')? ws* b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  }ws* ('WRMS')? ws* ('Difference')? 
 	{
-		$c_TimeSeries_Statement::AccuracyMethod = $b_Identifier.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::AccuracyMethod = $b_Identifier.text ;
 		// DEBUG: 
 	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     AccuracyMethod = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::AccuracyMethod   << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_Accuracy : b_Number_Unsigned 
 	{ 
-		$c_TimeSeries_Statement::Accuracy  = $b_Number_Unsigned.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Accuracy  = $b_Number_Unsigned.text ;
 
 		// DEBUG: 
 	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Accuracy  = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Accuracy    << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_Accuracy2 : b_Number_Unsigned 
 	{   
 	    if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Accuracy2  = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Accuracy << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_ReportingTime_Interval : b_Number_Unsigned 
 	{   
-		$c_TimeSeries_Statement::Accuracy   = $b_Number_Unsigned.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Accuracy   = $b_Number_Unsigned.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::ReportingTime_Interval   << std::endl;
 		}
 	}  
 ;
 d_TimeSeries_Does_Results_File_Name : b_String
 	{   //  Record these items for observations and store in Protobuf structures
-		$c_TimeSeries_Statement::Results_File_Name = $b_String.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Results_File_Name = $b_String.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_Statement::UserName << " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl;
+			std::cout 	<< "    TimeSeries (UserName = "<< $c_TimeSeries_QuerySyntax_MMv1_Statement::UserName << " ) Does     Results_File_Name = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Results_File_Name   << std::endl;
 		}
 	}
 ;
 b_Units : ':[' ws* b_String ws* ']';
 
-d_TimeSeries_Does_Observe_Part : b_Identifier 
+d_TimeSeries_Does_Observe_Part : b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  }
 	{
-		$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $b_Identifier.text ;
+		$c_TimeSeries_QuerySyntax_MMv1_Statement::Currently_Parsed_Observed_Item_Name_Source = $b_Identifier.text ;
 		// DEBUG: 
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
-			<< "   Observed_Item_Name = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source << "   timeseries_id = " 
-			<< $c_TimeSeries_Statement::timeseries_id  << std::endl; 
+			std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Currently_Parsed_Observed_Item_Category_Source
+			<< "   Observed_Item_Name = "  << $c_TimeSeries_QuerySyntax_MMv1_Statement::Currently_Parsed_Observed_Item_Name_Source << "   timeseries_id = " 
+			<< $c_TimeSeries_QuerySyntax_MMv1_Statement::timeseries_id  << std::endl; 
 		}
 	}  
 ;
 
-///////////////////////////////// TimeSeries Statement End //////////////////////////////////////////
+///////////////////////////////// TimeSeries_QuerySyntax_MMv1   Statement End //////////////////////////////////////////
+
+
+
+
+
 
 ///////////////////////////////// *** implicit *** Part_Initialize_Amount Statement Start //////////////////////////////////////////
 	
@@ -1574,7 +2290,7 @@ i_Part_Initialize_Amount
 		)
 	;
  
- b_Part_Initialize_Amount_Part_IdentifierName  	:	b_Identifier ;
+ b_Part_Initialize_Amount_Part_IdentifierName  	:	b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  };
  b_Part_Initialize_Amount_Amount  				:	b_Number_Unsigned ;
 		
 /////////////////////////////////  *** implicit *** Part_Initialize_Amount Statement End //////////////////////////////////////////
@@ -1717,7 +2433,7 @@ i_Simulate_Easy_Start
 	;
 		
 
- b_Simulator_Name  :		b_Identifier ;
+ b_Simulator_Name  :		b_Identifier   { IdentifierNames_Unique_Set.insert( $b_Identifier.text ) ;  };
  b_Simulation_Time_Start  :	b_Number_Unsigned ;
  b_Simulation_Time_Stop  :	b_Number_Unsigned ;
  b_Relative_Tolerance  :	b_Number_Unsigned ;
@@ -2243,8 +2959,136 @@ b_UserIndex
 					}
 			}	
 	;
+
+b_Number_SignedOrNot 
+ scope {
+	      	std::string FinalString; 
+		    long 		LineNumber; 
+		    long 		PositionInLine; 
+    }
+	@init
+	{		
+		$b_Number_SignedOrNot::FinalString 		= ""; 
+		$b_Number_SignedOrNot::LineNumber 		= 0; 
+		$b_Number_SignedOrNot::PositionInLine 	= 0; 
+		// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for    Number_SignedOrNot \n";
+					}
+	}
+	@after
+	{	// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     Number_SignedOrNot at Line "  << $b_Number_SignedOrNot::LineNumber 
+										    << " Position "  << $b_Number_SignedOrNot::PositionInLine << " ==  "<< $b_Number_SignedOrNot::FinalString << std::endl;
+					}
+	}	
+	:	( b_Number_Unsigned 
+			
+			{   $b_Number_SignedOrNot::FinalString 		= $b_Number_Unsigned.text  ; 
+				 
+			// DEBUG
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  			std::cout  << "    Number_Unsigned =   "  << $b_Number_Unsigned.text  << std::endl   ; 
+					}
+			}	
+			
+	
+		 | b_Number_Negative_Parentheses 
+		 
+		 	{   $b_Number_SignedOrNot::FinalString 		= $b_Number_Negative_Parentheses.text  ; 
+				 
+			// DEBUG
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  			std::cout  << "    Number_Negative_Parentheses =   "  << $b_Number_Negative_Parentheses.text  << std::endl   ; 
+					}
+			}	
+			
+		 
+		 
+		 ) 
+
+			
+				
+	;
+	
+
+b_Number_Negative_Parentheses
+  scope {
+	      	std::string FinalString; 
+		    long 		LineNumber; 
+		    long 		PositionInLine; 
+    }
+	@init
+	{		
+		$b_Number_Negative_Parentheses::FinalString 		= ""; 
+		$b_Number_Negative_Parentheses::LineNumber 		= 0; 
+		$b_Number_Negative_Parentheses::PositionInLine 	= 0; 
+		// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for     Number_Negative_Parentheses \n";
+					}
+	}
+	@after
+	{	// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     Number_Negative_Parentheses at Line "  << $b_Number_Negative_Parentheses::LineNumber 
+										    << " Position "  << $b_Number_Negative_Parentheses::PositionInLine << " ==  "<< $b_Number_Negative_Parentheses::FinalString << std::endl;
+					}
+	}	
+	:	'(' b_Number_Negative')'
+			{   $b_Number_Negative_Parentheses::FinalString 		= $b_Number_Negative.text  ; 
+				 
+			// DEBUG
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  			std::cout  << "    Number_Negative =   "  << $b_Number_Negative.text  << std::endl   ; 
+					}
+			}	
+			
+				
+	;
+	
+
+
+b_Number_Negative
+  scope {
+	      	std::string FinalString; 
+		    long 		LineNumber; 
+		    long 		PositionInLine; 
+    }
+	@init
+	{		
+		$b_Number_Negative::FinalString 		= ""; 
+		$b_Number_Negative::LineNumber 		= 0; 
+		$b_Number_Negative::PositionInLine 	= 0; 
+		// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for     Number_Negative \n";
+					}
+	}
+	@after
+	{	// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     Number_Negative at Line "  << $b_Number_Negative::LineNumber 
+										    << " Position "  << $b_Number_Negative::PositionInLine << " ==  "<< $b_Number_Negative::FinalString << std::endl;
+					}
+	}	
+	:	 '-' b_Number_Unsigned 
+			{   $b_Number_Negative::FinalString 		= $b_Number_Unsigned.text  ; 
+				 
+			// DEBUG
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  			std::cout  << "    b_Number_Unsigned =   "  << $b_Number_Unsigned.text  << std::endl   ; 
+					}
+			}	
+			
+				
+	;
+		
+	
 	
 b_Number_Unsigned
+
     scope {
 	      	std::string FinalString; 
 		    long 		LineNumber; 
@@ -2372,121 +3216,6 @@ ws		// whitespace with comments
 	;
 	
 	
-c_DebugStatement
-	:	     	K_Debug		 w*  
-				s_Debug_Unit_Address w*
-	;
-	
-s_Debug_Unit_Address:
-
-		( 	(K_On | K_on) // Turn Debugger on in principle by setting Debug_Verbosity_Max to the highest possible value allowed here (long = 1e9)
-			{
-				Debug_Verbosity_Max = 1000000000 ;
-				std::cout  << ""
-					  "+-----------------------------------------------------------------------------------------------------" << std::endl
-		           << "|   Debugging in general is switched     on     !" << std::endl
-		           << "|   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
-		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
-
-			}
-		)
-		|
-		( 	(K_Off | K_off) 
-			{
-				Debug_Verbosity_Max = 0 ;
-				Debug_Parser_Verbosity = 0; 
-				std::cout  << ""
-					  "******************************************************************************************************" << std::endl
-		           << "*   Debugging in general is switched     off    ! " << std::endl
-		           << "*   ( Keep as silent as possible; Debug_Verbosity_Max = "  << Debug_Verbosity_Max << ", where 999 reports parsing errors.) "<< std::endl   
-		           << "******************************************************************************************************" << std::endl   ;
-
-			}
-		)
-		|
-		( 	(K_Verbosity | K_verbosity)  w*  
-			(
-			(	
-				(K_max | K_Max | K_Maximum | K_maximum ) w*   ( S_Equal  w* )?  verbosityMax=b_Integer_Unsigned 	w*
-				{
-					Debug_Verbosity_Max = std::atol ( ($verbosityMax.text).c_str() ) ;
-					if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { Debug_Parser_Verbosity = Debug_Verbosity_Max ; }
-					std::cout  << ""
-						  "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl
-			           << "+   Debugging in general is limited to maximal Verbosity     "  << Debug_Verbosity_Max << "     !" << std::endl
-			           << "+   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
-			           << "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl   ;
-	
-				}
-			) 
-			|
-			(
-				( S_Equal  w* )?  verbosityGeneral=b_Integer_Unsigned 	w*
-				{
-					Debug_Parser_Verbosity = std::atol ( ($verbosityGeneral.text).c_str() ) ;
-					if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { 
-						Debug_Verbosity_Max = Debug_Parser_Verbosity ; 
-					}
-					std::cout  << ""
-						  "///////////////////////////////////////////////////////////////////////////////////////////////////////" << std::endl
-			           << "//   Debugging in general for all units is set to Verbosity     "  << Debug_Parser_Verbosity << "     !" << std::endl
-			           << "//   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
-			           << "///////////////////////////////////////////////////////////////////////////////////////////////////////" << std::endl   ;
-	
-				}
-			)
-			)
-		)
-		|
-		( 	(	K_Parser	 		w* 	
-				K_Verbosity			w*  	
-				S_Equal 			w* 
-				b_Integer_Unsigned 	w*
-			    ( K_Report w* | K_report w* )? 
-				message=b_String? w*
-				(	( K_To | K_to ) w*  
-					( ( K_Console 					{ std::cout  << "\nReporting to Target K_Console ... still needs to be implemented!"   << std::endl  ;} )
-					| ( K_File w* (filepath=b_String)? { std::cout  << "\nReporting to Target K_File "<< $filepath.text << "... still needs to be implemented!"   << std::endl  ; } )
-					| ( K_Local w* K_ErrorLog  		{ std::cout  << "\nReporting to Target K_Local K_ErrorLog ... still needs to be implemented!"   << std::endl  ; } )
-					| ( K_Remote w* K_ErrorLog  		{ std::cout  << "\nReporting to Target K_Remote K_ErrorLog ... still needs to be implemented!"  << std::endl   ; } )
-					) w*
-				)?
-
- 			)
-			{
-				Debug_Parser_Verbosity = std::atol ( ($b_Integer_Unsigned.text).c_str() ) ;   
-				if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { Debug_Parser_Verbosity = Debug_Verbosity_Max ; }
-				
-				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DebugStatement_Reporting_enum ) ) {				
-					//DEBUG
-					std::cout  << ""
-						  "+-----------------------------------------------------------------------------------------------------" << std::endl
-			           << "|   Debugging Parser Problems      " << $message.text << std::endl
-			           << "|   by requesting stepwise progress reports up to Debug_Parser_Verbosity = "  << Debug_Parser_Verbosity ;
-			        if ( Debug_Verbosity_Max < 1000000000 ) {   std::cout  <<  "  (max = "  << Debug_Verbosity_Max << ") " ; }
-			        std::cout << std::endl   
-			           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
-				}
-
-			}
-		)
-		|
-		( 	(K_Transformer)
-			{
-				std::cout  << "\Debugging for K_Transformer ... still needs to be implemented!"  << std::endl ;
-			}
-		)
-		|
-		( 	(K_Analyzer)
-			{
-				std::cout  << "\Debugging for K_Analyzer ... still needs to be implemented!"  << std::endl ;
-			}
-		)
-
-	;		
-		
-		
- 
 	 
 
 	/*
@@ -2545,10 +3274,12 @@ K_INFOTYPE_QUEST_DOCU
 	
 
 K_INFOTYPE	
-	:	'Definition' |'Evidence' |'Speculation' |'Unknown' 
-	 	| 'Tutorial' |'Introduction' |'ManualChapter' |'Help' |'FAQ' 
-	 	| 'Background' |'Comment' | 'Application' |'Discussion'
-	 	| 'Todo' |'ChangeLog' |'Error'  |'Bug' |'Warning' 
+	:	'Definition' |'Evidence' |'Speculation' |'Unknown' |'InfoBlock' |'Info' 
+	 	| 'Tutorial' |'Introduction' |'Intro' |'ManualChapter' |'Help' |'FAQ'  |'Review' 
+	 	| 'Background' |'Comment' | 'Application' |'Discussion' |'Design' |'Conclusion' 
+	 	|'Contradiction'
+	 	| 'Todo' | 'AdminTodo' | 'Aim' |'ChangeLog' 
+	 	|'Error'  |'Bug' |'Warning'  |'Problem' 
 	;
 	
 
@@ -2849,7 +3580,7 @@ STRING
        	 // |   '\'' (ESC|~('\\'|'\n'|'\''))* '\''
        	 
        	 // TODO: 
-       	 //  -  For now do not allow single quotes (reserve for chemical notations like 5 prime 2 diazo etc... = "5'2diazo.."
+       	 //  -  For now do not allow single quotes ()reserve for chemical notations like 5 prime 2 diazo etc... = "5'2diazo.."
        	 //  -  Evaluate Python's philosophy of r"..." raw strings without escaping and the "do not replace in '...' strings philosophy"
        	 //  -  Is it really not possible to bring back the line of arbitrary many quotes to help optical demarkation of Details text.
        	        	 

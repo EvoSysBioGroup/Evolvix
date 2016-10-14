@@ -83,6 +83,11 @@
 #include "Evolvix/Parser.hpp"
 #include "Evolvix_Headers/Logger.hpp"
 
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+
+
 ////////////////////////////////////////////////////////////////////////////////
 
 Evolvix::Coordinator::Coordinator(const BFS::path& application_file_path)
@@ -92,34 +97,83 @@ Evolvix::Coordinator::Coordinator(const BFS::path& application_file_path)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Evolvix::Coordinator::RunQuest(const BFS::path& questFilePath) {
+void Evolvix::Coordinator::RunQuest(const BFS::path& QuestFilePath) {
+    
+    std::cout << "Coordinator does RunQuest in QuestFilePath = " << QuestFilePath << std::endl;
+    
+    std::cout << "Parse the quest file and write it to disk ..."  << std::endl;
     
     // Parse the quest file and write it to disk
-    GenerateQuestFile(questFilePath);
+    std::string epbPath =  GenerateQuestFile(QuestFilePath).generic_string();
+    
+    std::cout << "... at: "  << epbPath << std::endl;
+    
+    std::cout << "Set up call to script RunCmd that does QuestRun: "  << std::endl;
     
     //Set up run command
-    std::string runCmd = getRunCmd(questFilePath, "");
+    std::string RunCmd = getRunCmd(QuestFilePath, "");
+    
+    std::cout << RunCmd << std::endl;
+    std::cout << "Now actually call this RunCmd script from C++ via std::system to do all the work " << std::endl;
     
     //   Execute simulator
-    std::system(runCmd.c_str());
+    std::system(RunCmd.c_str());  // but didnot report any visible output on quest progress
+    // std::system( RunCmd.c_str() " >LogOf_RunCmd_CalledBy_EvolvixCoordinator_RunQuest.txt");
+    
+    
+    std::cout << std::ifstream("LogOf_RunCmd_CalledBy_EvolvixCoordinator_RunQuest.txt)").rdbuf();
+    
+    std::cout << "Coordinator finished with RunQuest in QuestFilePath " << QuestFilePath << std::endl;
+    
+    
+ /*   analyses that can be done to the path returned by the BOOST FileSystem library:
+    
+    //  -----  decomposition  -----
+    
+    path  root_path() const;
+    path  root_name() const;         // returns 0 or 1 element path
+    // even on POSIX, root_name() is non-empty() for network paths
+    path  root_directory() const;    // returns 0 or 1 element path
+    path  relative_path() const;
+    path  parent_path() const;
+    path  filename() const;          // returns 0 or 1 element path
+    path  stem() const;              // returns 0 or 1 element path
+    path  extension() const;         // returns 0 or 1 element path
+    
+    //  -----  query  -----
+    
+    bool empty() const               { return m_pathname.empty(); } // name consistent with std containers
+    bool has_root_path() const       { return has_root_directory() || has_root_name(); }
+    bool has_root_name() const       { return !root_name().empty(); }
+    bool has_root_directory() const  { return !root_directory().empty(); }
+    bool has_relative_path() const   { return !relative_path().empty(); }
+    bool has_parent_path() const     { return !parent_path().empty(); }
+    bool has_filename() const        { return !m_pathname.empty(); }
+    bool has_stem() const            { return !stem().empty(); }
+    bool has_extension() const       { return !extension().empty(); }
+    bool is_absolute() const
+*/
+    
+    
+    
 }
 
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Evolvix::Coordinator::MockRunQuest(const BFS::path& questFilePath) {
+void Evolvix::Coordinator::MockRunQuest(const BFS::path& QuestFilePath) {
     
     // Parse the quest file and write it to disk
-    GenerateQuestFile(questFilePath);
+    GenerateQuestFile(QuestFilePath);
     
     // Set up run command with the mock option. This would be easier if Windows didn't
     // require the extra quotes so we could just append the flag to the run command
-    std::string runCmd = getRunCmd(questFilePath, "-m");
+    std::string RunCmd = getRunCmd(QuestFilePath, "-m");
     
-    std::cout << "Run command: " << runCmd << std::endl;
+    std::cout << "Run command: " << RunCmd << std::endl;
     
     //   Execute simulator
-    std::system(runCmd.c_str());
+    std::system(RunCmd.c_str());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -224,8 +278,13 @@ std::string Evolvix::Coordinator::getRunCmd(const BFS::path &epbFilePath, const 
     };
     
     for(auto& arg : args) {
-        runCmd << " \"" << arg << "\"";
+ //       runCmd << " \"" << arg <<  "\"";
+        
+        runCmd << " \"" << arg <<  "\"";
     }
+    
+    runCmd  <<   " > \"LogOf_RunCmd_CalledBy_EvolvixCoordinator_RunQuest.txt"  << "\"";
+
     
 #ifdef _WIN32
     runCmd << " \"";

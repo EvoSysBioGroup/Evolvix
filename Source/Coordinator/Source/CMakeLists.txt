@@ -71,8 +71,14 @@ add_library(Coordinator STATIC
 
 # Link the Coordinator to its various libraries (that link to other libraries...). 
 target_link_libraries (Coordinator
-    Evolvix_Parser_0_2_0
-    Evolvix_IntRep_0_2_0
+
+#   Last working version was 0_2_0  (as of 2016-10-11)
+#    Evolvix_Parser_0_2_0
+#    Evolvix_IntRep_0_2_0
+
+#   The latest parser (as of 2016-10-11)
+    Evolvix_Parser_0_6_0
+    Evolvix_IntRep_0_6_0
     Logger_Lib
     Lex_Cast_Lib
     BOOST_FILESYSTEM_LIB

@@ -29,5 +29,304 @@ import "Evolvix_Protobuf_EEMCC_Memory.proto";
 //////////////////////////  Protobuf defs of Quest and all Categories  /////////////////// 
 
 message Quest {  
-    repeated ExpressionListMemory_Message   ExpressionListMemory = 100;  // New protocol buffer internal representation. Placed here to facilitate transition.
+    repeated ExpressionListMemory_Message   ExpressionListMemory = 100;  
+        // New protocol buffer internal representation. Placed here to facilitate transition.
 }
+
+
+ /*
+
+enum Evolvix_Expression_Message_CallingConvention_ID_EnumMsg { // = EEMCC
+
+        
+    option allow_alias = true;  // Now several symbols can point to one number.
+        
+
+    //////// Specific Calling Conventions: Most frequently used at the top:  
+    EEMCC_Worker_Query              = 11; // Work of Iratxo, see     EDDDc512-EEMCC_Processor_TimeSeriesObserver
+    EEMCC_Worker_Model              = 12;
+    EEMCC_Worker_Simulator          = 13;
+    //EEMCC_Processor_ZeroMQ_Transaction      = 14   ; // Work of Kurt and Tanner EDDDc513-EEMCC_Processor_ZeroMQ_Transaction   
+    //////// Start from 0 ...
+
+    Invalid_CallingConvention = 0 ; // All map to the same ID...
+    Valid_CallingConvention   = 1 ; //  
+    
+    Type_is_KO      = 0 ; // Invalid == False == HasTooManyErrors...
+    Type_is_OK      = 1 ; // Valid   == Consistent   == True  == AllPerfect, No need to spell out; details are stored elsewhere ...
+    Type_is_OKO     = 2 ; // Between OK and KO; hard to decide; Inconsistent Conflicting Integrity Info.
+    
+    Type_is_Unknown = 3 ; // = Undefined = Could be AnyType, or known Type or Invalid
+    AnyType         = 4 ; // Known to be AnyType
+
+    DefaultType     = 5 ; 
+        // Important for later extensions, where older messages will be assumed to have this value.
+
+
+    EEMCC_CallingConvention_KO_Invalid                  = 0   ; // Whole message is invalid, no need to look further.
+    
+    EEMCC_CallingConvention_OK_DefinedElsewhere         = 1   ; // Message is valid; but Calling Convention is stored elsewhere, e.g. in the ExpressionList.
+    EEMCC_CallingConvention_OKO_BreaksExpectation       = 2   ; // Message is invalid, but still readable in part.
+
+    EEMCC_CallingConvention_Unknown                     = 3   ; // Message is valid, but calling convention is Unknown. 
+    EEMCC_CallingConvention_Accepts_AnyType             = 4   ; // Message is valid, and calling convention can be any type.
+    EEMCC_CallingConvention_Default_EvolvixExpression   = 5   ; // The Standard Evolvix Message can be used as default.
+
+    
+    
+                
+            // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
+    
+                    EEMCC_Processor_SetProcessor        = 14   ;  // EDDDc514-EEMCC_Processor_SetProcessor
+
+                    EEMCC_Coordinator           = 20   ; 
+                    EEMCC_Compiler              = 30   ; 
+                    EEMCC_VirtualMachine        = 40   ; 
+                    EEMCC_Worker_General        = 50   ; 
+                    
+                 
+}
+            // 2014-09-07 LL: please leave the following in place for later. Design under construction. 
+                   
+                enum Expression_Execution_Stage_ID_EnumMsg {
+                                                        Undefined   = 0   ; 
+                                                        Parsing     = 100 ;
+                                                        Compiling   = 200 ;
+                                                        Running     = 300 ;
+                                                        // .... to be spelled out ...
+                }
+
+
+
+
+
+
+
+
+
+
+
+
+
+// LLoewe 2016-10-11 
+// Given that Iratxo left out some things, and that I do not want to break
+// whatever was working, I decided to put in a parallel Internal Representation
+// that should be able to do everything the previous could and more, but without the mess.
+
+// see EEE below and in neighboring files in this folder
+message EvolvixExpressionElements_Containter_Msg {  
+
+    repeated EvolvixExpressionElements_SourceFileDescription_Msg
+             EvolvixExpressionElements_SourceFileDescription            = 300; 
+    
+    repeated EvolvixExpressionElements_List_ParsedFromFile_Msg
+             EvolvixExpressionElements_List_ParsedFromFile              = 310; 
+    
+    repeated EvolvixExpressionElements_List_CheckedAfterParsing_Msg
+             EvolvixExpressionElements_List_CheckedAfterParsing         = 320; 
+    
+}
+
+message EEE_MO_ConcurrentNetworkTraffic_Msg {  
+    
+    repeated EEE_Model_Part_Msg
+             EEE_Model_Part                                             = 200; 
+    
+    repeated EEE_Model_Action_Msg
+             EEE_Model_Action                                           = 210; 
+
+    repeated EEE_Model_InputValueVariant_Msg
+             EEE_Model_InputValueVariant                                = 220; 
+    
+    repeated EEE_Model_Output_TimeSeries_Msg
+             EEE_Model_Output_TimeSeries                                = 230; 
+    
+    repeated EEE_Query_TimeSeries_Msg
+             EEE_Query_TimeSeries                                       = 240; 
+    
+    repeated EEE_Task_Msg
+             EEE_Task                                                   = 250; 
+    
+    repeated EEE_ArithmeticExpression_Msg
+             EEE_ArithmeticExpression                                   = 260; 
+    
+    repeated EEE_LogicExpression_Msg
+             EEE_LogicExpression                                        = 270; 
+    
+    repeated EEE_Symbol_Msg        // Everything for the context of this model
+             EEE_Symbol                                                 = 280; 
+    
+    
+    
+    // New protocol buffer internal representation. Placed here to facilitate transition.
+}
+
+
+ 
+message EEE_Symbol_Msg {  
+
+    repeated  Symbol_Message                 
+    Symbol_ID               = 1 ; 
+                            // Potential Names, Types, Context or other Info
+                            // information for the List can be stored in the 
+                            // Symbol_ID_Message here with the Symbol_ID given 
+                            // here. (Use only the "Symbol" access class for
+                            // access; later we may store this Info in HDF5)
+                            // Alternatively, they can be more implicitly conveyed 
+                            // by the CallingConvention definition,
+                            // or be more explicitly stored as part of it.
+                            // ==> no need for extra fields.
+                            // The Symbol_ID here is important for all such 
+                            // MetaInfo.    
+                            
+    // additional content comes from various sources, including the following code...
+                        message Global_ID {
+                              // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
+    
+                                        /// please do not use this yet.  need to review and merge with Confluence bit...
+                                                                optional   
+                                                                string          
+                                         Type                   = 1 ;  // of the construct the ID points to.
+                                                                optional   
+                                                                string          
+                                         Name                   = 2 ;  // of the construct the ID points to.
+                                                                optional   
+                                                                string          
+                                         SemanticVersion        = 3 [default = "Local"] ; // TODO define EDDD  
+                                                                optional   
+                                                                string          
+                                         Context                = 4 [default = "Local"] ; //  
+                                                                optional   
+                                                                string          
+                                         Owner                  = 5 ;  // eg. some human...
+                                                                optional   
+                                                                string          
+                                         TimeZone               = 6 [default = "Local"] ; // TODO define EDDD on TimingType Details....
+                                                                optional   
+                                                                string          
+                                         TimeStamp              = 7 ;  // usually date of creation
+                        };                          // there will be more to say about this.
+
+                        message Memory_ID {
+                             // 2014-09-07 LL: please leave the following in place for later. Design under construction.    
+                    
+                                                                    optional   uint64          
+                                        CompactContentIdentifier    = 1 ;  
+                                                                    // CCID max 64 (-2 or so bit)  
+                            
+                                                                    optional    uint32          
+                                        CompactTypeIdentifier       = 2 ;  
+                                                                    // CTID max 32 bit (HDF5 limit) split between 
+                                                                    // HDF5 CompoundTypes and Protobuf Messages.
+                            
+                                                                    optional    uint32          
+                                        CompactMethodIdentifier     = 3 ;  
+                                                                    // CMID max 32 bit (to fit in 64 bit word with CTID);  
+                                                                    // Unlikely that a type needs more methods.
+     
+                        };                              // there will be more to say about this.                            
+                            
+                        //    enum ExpressionFragment_ContentType_ID_EnumMsg { // long List 
+                        
+                        
+        
+                                        option allow_alias = true;  // Now several symbols can point to one number.
+        
+                                                                    // Why so many Types in this Enum?
+                                                                    // 1. Save a Fragment that is much more costly
+                                                                    // 2. Allow for fine-grained control over various numeric types. 
+                                                                    // Most other info is stored elsewhere (Bytes, Texts etc).
+                                        Invalid_Fragment         = 0 ; // All map to the same ID...
+                                        Valid_Fragment           = 1 ; //  
+        
+                                        Type_is_KO_Fragment      = 0 ; // Invalid == False == HasTooManyErrors...
+                                        Type_is_OK_Fragment      = 1 ; // Valid   == Consistent   == True  == AllPerfect, No need to spell out; details are stored elsewhere ...
+                                        Type_is_OKO_Fragment     = 2 ; // Between OK and KO; hard to decide; Inconsistent Conflicting Integrity Info.
+        
+                                        Type_is_Unknown_Fragment = 3 ; // = Undefined = Could be AnyType, or known Type or Invalid
+                                        AnyType_Fragment         = 4 ; // Known to be AnyType
+
+                                        DefaultType_Fragment     = 5 ; 
+                                            // Important for later extensions, where older messages will be assumed to have this value.
+
+
+
+                                        // The following types are more frequently ased; add all others later below.
+
+                                                            Uint64_t                  = 10 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+                                                            Sint64_t                  = 11 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+                                                            Float64_t                 = 12 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+
+                                                            Uint64_List             = 13 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+                                                            Sint64_List             = 14 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+                                                            Float64_List            = 15 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+        
+                                                            ByteSequence            = 16 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+                                                            ByteSequence_List       = 17 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+
+                                                            Text                    = 20 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+                                                            Text_List               = 21 ;  //   == Designated FrequentlyUsed. Would otherwise be here: 
+        
+
+                                                            Text_PunctuationSequence            = 22 ;  //  
+                                                            Text_Characters_Upper_AtoZ_ASCII    = 23 ;  //   
+                                                            Text_Characters_Lower_atoz_ASCII    = 24 ;  //   
+                                                            Text_Digit_ASCII                    = 25 ;  //    
+        
+        
+                                                            Text_Identifier                     = 26 ;  //    
+                                                            Text_Identifier_List                = 27 ;  //    
+                                                            Text_Number                         = 28 ;  //   incl float; any conversion; but only 1 single number...  
+                                                            Text_Number_List                    = 29 ;  //    
+                                                            Text_UserIndex                      = 30 ;  //    
+                                                            Text_UserIndex_List                 = 31 ;  //   
+         
+                                                            Text_SemanticVersion                = 32 ;  //    
+                                                            Text_URL                            = 33 ;  //    
+                                                            Text_URI                            = 34 ;  //    
+        
+                                                            TimeStamp_Text                      = 40 ;  //    
+                                                            TimeStamp_NTPv4_128bit              = 41 ;  //   Raw time bits  
+
+
+                                                            Link_Global_ID_Text         = 50;   // For mapping textual representations in source code...
+                                                            Link_QuestWide_ID_Text      = 51;
+                                                            Link_Memory_ID_Text         = 52;
+                                                            Link_Symbol_ID_Text         = 53;
+                                                            Link_Local_ID_Text          = 54;
+        
+                                                            Link_Global_ID              = 55;   // binary most efficient link storage...
+                                                            Link_QuestWide_ID           = 56;
+                                                            Link_Memory_ID              = 57;
+                                                            Link_Symbol_ID              = 58;
+                                                            Link_Local_ID               = 59;
+                
+
+                                                            // ContentTypeIDs from there to 100 are reserved for future fields that are expected to be frequently used.
+                                                            // Once a number has been assigned here, it will stay.
+
+
+
+
+
+                                                            //////  Unique Single Integer Numbers of various Maximal Lengths
+                                                                    Bool_t          = 102 ;        
+                                                                    TriState        = 103 ;
+                                                                    FourState       = 104 ;
+                                                                    FiveState       = 105 ;
+                                                                    Uint3           = 106 ; 
+                                                                    Sint3           = 107 ; 
+                                // See LONG Files of Basic Types....
+                        }
+                  
+                            message ExpressionListMemory_Message 
+
+                            message ExpressionList_Message  
+
+                            message Expression_Message 
+
+                            message ExpressionFragment_Message 
+
+}
+
+*/
