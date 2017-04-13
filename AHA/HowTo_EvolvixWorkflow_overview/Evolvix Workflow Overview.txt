@@ -48,7 +48,7 @@ FROM the Evolvix Coordinator cpp file 2016-10-11 (LL)
 
 
 *****
-The Scripts that do most of the hard work are at:
+The Source code of the Scripts that do most of the hard work are at:
 
     Evolvix-working-folder/Source/Coordinator/Source/scripts
 
