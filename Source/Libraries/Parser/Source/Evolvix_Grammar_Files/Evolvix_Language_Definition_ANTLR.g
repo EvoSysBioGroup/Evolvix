@@ -30,7 +30,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
 
 options
 {
-    language = Cpp;
+    language = Cpp;		// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
     
     backtrack=true;  	// helps resolve ambiguities, especially during protoyping
     memoize=true;		// makes backtrack more efficient at the cost of memory
@@ -748,13 +748,14 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 					  ) 
 				)?
 				
-		 		( ('+'  ws* )
-					(    i_Action_Does_Transform_Parts_x_Modifying_Interaction  ws*   )? 
-					( '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
+		 		// ( ('+'  ws* )
+				//	(          i_Action_Does_Transform_Parts_x_Modifying_Interaction  ws*   )? 
+				
+				( '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
 								//					(          i_Action_Does_Transform_Parts_x_Modifying_Interaction   )? 
 								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
-					    ws*  // ------------------------------------------    
-				)?
+				//	    ws*  // ------------------------------------------    
+				// )?
 			
 			
 				
@@ -775,11 +776,25 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 			)? '>' ws* // ------------------------------------------------------ 
 //		(     i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
 //		( '+' i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
-		(   ( i_Action_Does_Transform_Parts_x_Event_Producing_Part | 
-		      i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart )  ws+ )? 
-		(   '+'  ws+  ( i_Action_Does_Transform_Parts_x_Event_Producing_Part | 
-		                i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart )   ws+ )*
+
+//	The following code ran into trouble complaining about an unexpected end of bracket when the action ended(2017-07 Lion) 
+//		(   ( i_Action_Does_Transform_Parts_x_Event_Producing_Part | 
+//		      i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart )  ws+ )? 
+//		(   '+'  ws+  ( i_Action_Does_Transform_Parts_x_Event_Producing_Part | 
+//		                i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart )   ws+ )*
 		
+		(  // Leader without a plus but with both options, i.e. 	A  or   2 A   or  (-1 A) 
+			(   i_Action_Does_Transform_Parts_x_Event_Producing_Part   		ws* )? 
+		    |	(   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart   	ws* )? 	
+		
+		)
+		(   '+'  ws*  
+		  ( 
+			(   i_Action_Does_Transform_Parts_x_Event_Producing_Part   		ws* )? 
+		    |	(   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart   	ws* )? 	
+		   )   
+		
+		)*
 
 
 	 		{   //  No more RateEquation Identifiers..... Later: We can have "RateFunction = or  LifeTimeFunction = or DoublingTimeFunction = ...."
@@ -844,7 +859,7 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = "";
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Change_Sign = "0";
-		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = "0";
+		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = "0";		// should be "required part" // as is it is dangerous  this is overwritten below!!! should be Exponent of propensity
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity = "1";  // should be same as Change_Size by default...
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role = "";
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Interaction_Type = "Modifying";
@@ -854,20 +869,35 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
+		( b_Number_Unsigned   ws+ )? IDENTIFIER ws*
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')// ?
 	 		
 	 		
-	 		{   $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $IDENTIFIER.text; 
-	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
-		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+	 		{  
+	 		   
+	 		   if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
+	 		
+	 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $IDENTIFIER->getText(); 
+			// DEBUG
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+				}
+	 		}
+	 		
+	 		   
+	 		   
+	 		   
+	 		   if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
+	 			
+	 				// Lion 2017 : do NOT override the amount change if the Parts were only modifying PROPENSITY (see below)
+		 		 	// $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text;  // should be "required part" // as is it is dangerous 
 		 		 	
 		 		 	
 		 		 	
 		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
 		 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
- 	 			}
+ 	 		    }
 //	 		 	$ i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role = $  b_String.text; 
 
 
@@ -948,27 +978,42 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 	{		
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Current_Part_ID = 0;
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = "";
-		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Change_Sign = "-1.0";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Change_Sign = "-1";
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size = "1";
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = "1";  // For Backward Actions, this should be same as Change_Size by default; just do not use for forward actions.
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role = "";
-		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type = "ProducedNegative";   /// Lion 2017-07  Was "Produced" and may have to revert back - ProducedNegative
-		// DEBUG:   
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type = "Produced";   /// Lion 2017-07  WARNING: 
+				/// Lion 2017-07  WARNING: Parser Call to C++ EIR function crashes if this is renamed to "ProducedNegative" ==> carefulll....
+				/// Currently the code crashes in IDAS when parts go negative (....)
+		
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart \n";
 		}
 	}
 	:	
-		'(' ws* '-' b_Number_Unsigned   ws*  IDENTIFIER ws* ')' ws*
+		( '(' ws* '-' b_Number_Unsigned   ws*  IDENTIFIER ws* ')' ws* )
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')') // ?
 	 		
 	 		
-	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = $IDENTIFIER.text; 
+	 		{  
+	 		
+	 		if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
+	 		
+	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = $IDENTIFIER->getText(); 
+			// DEBUG
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+				}
+	 		}
+	 		
+	 		
+	 			 
+
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
-		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+		 // 2017 switch off Lion: avoid bad Propensities!?!		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 	 			}
 //	 		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role = $ b_String.text; 
 
@@ -1066,14 +1111,22 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 	:	
 		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')') // ?
+					
+					
+	 		{  
+	 		if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
 	 		
-	 		
-	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $IDENTIFIER.text; 
+	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $IDENTIFIER->getText(); 
+			// DEBUG
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+				}
+	 		}
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
-		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+		  // 2017 switch off Lion: avoid bad Propensities!?!		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
 	 			}
 //	 		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role = $ b_String.text; 
 
@@ -1170,7 +1223,18 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')  ?
 	 		
 	 		
-	 		{   $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $IDENTIFIER.text; 
+	 		{  
+	 		
+	 		if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
+	 		
+	 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $IDENTIFIER->getText(); 
+			// DEBUG
+				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+				}
+	 		}
+	 		
+	 		 
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 			 		 	

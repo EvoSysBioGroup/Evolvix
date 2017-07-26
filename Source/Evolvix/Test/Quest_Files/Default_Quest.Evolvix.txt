@@ -1,9 +1,10 @@
 
 
 
-Evolvix Quest DoubleOscillation_Dynamics  (  
+Evolvix Quest DoubleOscillation_Dynamics__Illustrating_SyntaxCapabilitiesANDdebuggingOptions  (  
 
-        Question :   "What are the dynamics of two independent oscillators?" 
+    Question :   "What are the dynamics of two independent oscillators?" 
+    """
         
         !L Combine the following two models and 
         !L observe joint timeseries and phase diagrams, 
@@ -17,7 +18,12 @@ Evolvix Quest DoubleOscillation_Dynamics  (
         !L Model2:
         !L Some other oscillating populations ("Foxes, Rabbits").
 
-)
+    """
+) !L    ************************************************************************
+
+!L  Switch ON all Debug-Reporting  Max = 1000000000, Default = 1000
+Debug Verbosity = 1000000000
+
 
     
 !L  Simulate stochastically until 100
@@ -31,7 +37,11 @@ Initial Amount of Foxes         = 40
 Initial Amount of Rabbits       = 150
 
 
+Initial Amount of CountAll       = 1e9
  
+TimeSeries  ( 
+        Report Separately the Amount of Part         CountAll
+)
  
  
 TimeSeries  ( 
@@ -54,22 +64,22 @@ TimeSeries  (
  
 Action  1   Hares_Breeding    (   
 
-    Hares               -----[ Rate =  1.5        ]-----> 2  Hares
+    Hares               -----[ Rate =  1.5        ]-----> 2  Hares    + ( -1 CountAll ) 
 )
 
 Action  2   Lynx_Breeding      ( 
  
-    Hares   +   Lynx    -----[ Rate = 0.000045    ]-----> 2  Lynx
+    Hares   +   Lynx    -----[ Rate = 0.000045    ]-----> 2  Lynx 
 ) 
 
 Action  3   Lynx_Dying         ( 
  
-    Lynx                -----[ Rate = 0.225       ]-----> 0  Lynx
+    Lynx                -----[ Rate = 0.225       ]-----> 0  Lynx 
 )  
 
 Action  4   Foxes_Playing_With_Food ( 
  
-    Hares   +   Lynx    -----[ Rate = 0.000225    ]----->    Lynx
+    Hares   +   Lynx    -----[ Rate = 0.000225    ]----->    Lynx 
 )
     
     
@@ -78,21 +88,21 @@ Action  4   Foxes_Playing_With_Food (
     
 Action    Rabbits_Breeding          (  
  
-      Rabbits               ----[ Rate =  0.5   ]----> 2  Rabbits
+      Rabbits               ----[ Rate =  0.5   ]----> 2  Rabbits 
 )
  
 Action    Foxes_Breeding            (  
  
-      Foxes   +    Rabbits  ----[ Rate = 0.0002  ]----> 2  Foxes
+      Foxes   +    Rabbits  ----[ Rate = 0.0002  ]----> 2  Foxes 
 )
  
 Action    Foxes_Dying               (  
  
-      Foxes                 ----[ Rate = 0.1     ]----> 0  Foxes
+      Foxes                 ----[ Rate = 0.1     ]----> 0  Foxes 
 )
  
 Action    Foxes_Playing_With_Food   ( 
  
-      Rabbits    +   Foxes  ----[ Rate = 0.0098  ]---->    Foxes
+      Rabbits    +   Foxes  ----[ Rate = 0.0098  ]---->    Foxes 
 )
 
