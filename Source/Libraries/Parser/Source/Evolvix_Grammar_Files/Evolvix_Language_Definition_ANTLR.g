@@ -775,8 +775,10 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 			)? '>' ws* // ------------------------------------------------------ 
 //		(     i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
 //		( '+' i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
-		(   i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
-		(   '+'  ws*  i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
+		(   ( i_Action_Does_Transform_Parts_x_Event_Producing_Part | 
+		      i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart )  ws+ )? 
+		(   '+'  ws+  ( i_Action_Does_Transform_Parts_x_Event_Producing_Part | 
+		                i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart )   ws+ )*
 		
 
 
@@ -925,6 +927,112 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	;
 
  	
+ 	
+i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
+	scope {       	 
+      	Evolvix::Part_ID Current_Part_ID; 
+      	std::string Part_Name; 
+      	std::string Part_Change_Sign; 
+      	std::string Part_Amount_Change_Size; 		
+      	std::string Part_Amount_for_Propensity;  // see Protobuf_Special for a justification of this parameter
+      	std::string Part_Role; 
+      	std::string Part_Interaction_Type; 
+
+        // TODO Future expansions for dealing with delay:
+            // Event time                      // can be computed (but only for delayed production...computed at time of action for now...)
+            // Event probability               // can be computed at time of action
+            // Event pseudo_observations       // can be computed at time of action
+            // Event pseudo_nononservations    // can be computed at time of action
+    }
+	@init
+	{		
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Current_Part_ID = 0;
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = "";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Change_Sign = "-1.0";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size = "1";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = "1";  // For Backward Actions, this should be same as Change_Size by default; just do not use for forward actions.
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role = "";
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type = "ProducedNegative";   /// Lion 2017-07  Was "Produced" and may have to revert back - ProducedNegative
+		// DEBUG:   
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart \n";
+		}
+	}
+	:	
+		'(' ws* '-' b_Number_Unsigned   ws*  IDENTIFIER ws* ')' ws*
+//		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')') // ?
+	 		
+	 		
+	 		{   $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = $IDENTIFIER.text; 
+	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
+		 		 	
+		 		 	//TODO separate out if statement into independent check for whether propensity was set....
+		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+	 			}
+//	 		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role = $ b_String.text; 
+
+
+					
+					
+					
+					
+				// Transfer Rate information to Protobuf overview:
+				//	1. Get the Part_ID for the part in this event
+				//  2. Add all info to Protobuf, quoting all IDs. 
+					
+				//	1. Get the Part_ID for the part in this event from the Interface or create a new one if none already exists
+	        	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Current_Part_ID 
+	        		= static_cast <Evolvix::Part_ID> (
+		        		Quest_Input->Get_Part_ID(	static_cast <long> ( 	
+		        			$c_QuestFile::Current_Namespace_ID	),    // provide namespace context
+		                    $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name , 	// currently used name of the Part
+		                    "" , // UserIndex (of the Part); should remain empty, as this information is not available here.
+	                        "" , 		// SubCategory_Name   
+	                        0 )  		// SubCategory_ID
+	                ) ;
+					
+				//  2. Add all info to Protobuf, quoting all IDs. 
+				// TODO The following function should be called something like
+				// 				Action_Does_Transform___Add_Part_Transforming_Event
+				// and it should take all the other info that describes an event.
+        		Quest_Input->	Add_Part_Transformation (	
+        				static_cast <Evolvix::Item_ID>   ( 	$c_QuestFile::Current_Namespace_ID	),    				//  essential bigger namespace context
+        				static_cast <Evolvix::Action_ID> ( 	$c_Action_Statement::Currently_Parsed_Action_ID	),    	//  essential smaller actioncontext
+        				$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name ,							//  we could also give the Part_ID since we have it here...
+  						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Change_Sign  ,	// "1.0", 	  // TODO string								//  increase or decrease in amount by this action?
+						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size  ,	// 	"1.0", 	  // TODO string					//  change of Amount; TODO: resolve if this includes the sign or not?
+						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
+						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
+						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+				) ;	
+				
+				
+	 		
+
+
+
+
+				// DEBUG:
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				std::cout << "    Event: Part"
+						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name  
+						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Current_Part_ID 
+						  << "   Sign = " << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Change_Sign  
+						  << "   Change = " << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size  
+						  << "   Propensity = " << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity  
+						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role  
+						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type  
+						  << std::endl; 
+			}
+		} 
+	;
+
+ 	
+ 	
+ 	
+ 	
+ 	
 i_Action_Does_Transform_Parts_x_Event_Producing_Part
 	scope {       	 
       	Evolvix::Part_ID Current_Part_ID; 
@@ -1011,7 +1119,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 
 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name  
 						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Current_Part_ID 
@@ -1021,8 +1129,8 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 						  << "   Role = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role  
 						  << "   Interact = " << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type  
 						  << std::endl; 
-		}
-			} 
+			}
+		} 
 	;
 
 
@@ -3197,7 +3305,7 @@ b_Integer_Signed :	('+'|'-') DIGITS
     ;
 
 b_Number_Unsigned 
- 	:	 b_Float_Unsigned |  b_Integer // b_Integer_UnsignedÊ'.'? b_Integer_Unsigned? b_Exponent?
+ 	:	 b_Float_Unsigned |  b_Integer // b_Integer_Unsignedï¿½'.'? b_Integer_Unsigned? b_Exponent?
 ;
 b_Float_Signed
 	:	('+'|'-')? b_Float_Unsigned
@@ -3331,7 +3439,7 @@ b_Integer_Signed :	('+'|'-') DIGITS
     ;
 
 b_Number_Unsigned 
- 	:	 b_Float_Unsigned |  b_Integer // b_Integer_UnsignedÊ'.'? b_Integer_Unsigned? b_Exponent?
+ 	:	 b_Float_Unsigned |  b_Integer // b_Integer_Unsignedï¿½'.'? b_Integer_Unsigned? b_Exponent?
 ;
 b_Float_Signed
 	:	('+'|'-')? b_Float_Unsigned
@@ -3365,7 +3473,7 @@ b_Exponent
 //   /--  --/      ==  This is nice and easy on the eyes; reserve for something else, 
 //                     like drawing escapable pictures in Infoblocks: e.g. http://stackoverflow.com/questions/2542156/openssl-ssl-encryption
 //   // /{{  }}/   ==  This is very rare, see http://symbolhound.com/?q=%2F%7B%7B 
-//   // /¤  ¤/     ==  This is very rare, see http://symbolhound.com/?q=%2F¤+   BUT Hard to find on US keyboard  AND the parser has problems with this...
+//   // /ï¿½  ï¿½/     ==  This is very rare, see http://symbolhound.com/?q=%2Fï¿½+   BUT Hard to find on US keyboard  AND the parser has problems with this...
 //   // /!!  !!/   ==  This is very rare, see http://symbolhound.com/?q=%21%21%2F    WORKS!
 
 
@@ -3375,10 +3483,10 @@ b_Exponent
 // Current favorite:
 //    // for single line comment (to follow the c++ standard...); this is the recommended type of comments and hence easy
 //    
-//    /!!  to open and !!/ to close a multi line comment. This is very rare, see http://symbolhound.com/?q=%2F¤+
+//    /!!  to open and !!/ to close a multi line comment. This is very rare, see http://symbolhound.com/?q=%2Fï¿½+
 //    This is harder to find on the US keyboard. But Multi-line comments shouldn't be used a lot, just in emergencies, so making this harder to access is OK.
 											// This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
-											// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /¤ are to be ¤/ commented out.
+											// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /ï¿½ are to be ï¿½/ commented out.
 
     
 COMMENT_MULTI_LINE_NESTED_Unimportant   
