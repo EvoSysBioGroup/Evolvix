@@ -50,20 +50,47 @@ E::Worker::Worker()
 E::Worker::~Worker(){}
 
 int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
+
+    std::stringstream Detailed_Version_String;
+    Detailed_Version_String   
+            << "Worker Prototype DisplayVariant= "  << EVOLVIX_VERSION_DISPLAY
+            << "  , PublicReleaseMerge= "           << EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE
+            << "  , VersionMerge= "                 << EVOLVIX_VERSION_MERGE
+            << "  , Based on recent GitCommit= "    << EVOLVIX_GIT_SHA1_RECENT
+            << "  , from GitBranch= "               << EVOLVIX_GIT_BRANCH_RECENT
+            << "  , of GitDeveloper= "              << EVOLVIX_GIT_USER_NAME
+            ;
+            
+                                                    //     if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
+                                                    //         Detailed_Version_String << std::endl << std::endl;
+                                                    //         Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
+                                                    //         Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
+                                                    //         Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
+                                                    //     }
+
+     std::cout << "Test: Direct output from cout (not ELOG): " <<    Detailed_Version_String.str()  << std::endl << std::endl;
+        
+     ELOG(DEBUG)        << "DEBUG    Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+     ELOG(INFO)         << "INFO     Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+     ELOG(WARNING)      << "WARNING  Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+  //    ELOG(ERROR)        << "ERROR    Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+    ELOG(CRITICAL)     << "CRITICAL Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+
+
     try {
         Set_Opts(argc, argv);
         
         if(Help_Opt_Used()) {
-            std::stringstream Detailed_Version_String;
-            Detailed_Version_String << std::endl << "This is the Evolvix Worker version " << EVOLVIX_VERSION_DISPLAY;
-            if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
-                Detailed_Version_String << std::endl << std::endl;
-                Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
-                Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
-                Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
-            }
+                                                    //             std::stringstream Detailed_Version_String;
+                                                    //             Detailed_Version_String << std::endl << "This is the Evolvix Worker version " << EVOLVIX_VERSION_DISPLAY;
+                                                    //             if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {// 
+                                                    //                 Detailed_Version_String << std::endl << std::endl;
+                                                    //                 Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
+                                                    //                 Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
+                                                    //                 Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
+                                                    //             }
 
-            std::cout << Detailed_Version_String.str() << std::endl << std::endl;
+                                                    //           std::cout << Detailed_Version_String.str() << std::endl << std::endl;
             
             std::cout << "Usage:  Worker_Name [Quest_File] [options]"
                       << std::endl << std::endl
@@ -71,8 +98,11 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
             return 0;
         }
         
-        /// \todo add ELOG way to communicate with user
-        std::cout << "Evolvix Worker Version " << EVOLVIX_VERSION_DISPLAY << " is starting." << std::endl;
+        ELOG(INFO) << "INFO Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " << EVOLVIX_VERSION_DISPLAY << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+        
+        ///  todo add ELOG way to communicate with user
+        // std::cout << "Evolvix Worker Prototype Variant " << EVOLVIX_VERSION_DISPLAY << " is starting." << std::endl;
+        
         Load_Quest();
         Apply_Model_Changes();
         Run();
@@ -90,13 +120,13 @@ void E::Worker::Set_Opts(int argc, char* argv[]) {
     Define_Basic_Opts(argc, argv);
     Define_Extra_Opts(argc, argv);
     
-    if(BFS::exists("Evolvix_Config.txt")) {
-        std::ifstream Config_stream("Evolvix_Config.txt");
-        if(!Config_stream) {
-            throw Worker_Exception("Could not open Evolvix_Config.txt");
-        }
-        PO::store(PO::parse_config_file(Config_stream, Opts_Desc), Var_Map);
-    }
+            if(BFS::exists("Evolvix_Config.txt")) {
+                std::ifstream Config_stream("Evolvix_Config.txt");
+                if(!Config_stream) {
+                    throw Worker_Exception("Could not open Evolvix_Config.txt");
+                }
+                PO::store(PO::parse_config_file(Config_stream, Opts_Desc), Var_Map);
+            }
     
     PO::store(PO::command_line_parser(argc, argv)
               .options(Opts_Desc).positional(Pos_Opts_Desc).run(),

@@ -161,10 +161,11 @@ for (i in 1:NumFile) {
                          line=1.4, side=1, cex= LabelSize)
                 
                 # plot first dataset
-                lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, col=i)
+                lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, lwd=0.02, col=i)
+                lines(Data, type="l", col=i)
             }
             else
-            {lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, col=i, lwd=0.02)
+            {   lines(Data, type=Evolvix_TimeSeries_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, lwd=0.02, col=i)
                 lines(Data, type="l", col=i)
             }
         }
@@ -297,10 +298,11 @@ if( PhaseDiagram_Overview == TRUE){
 							 line=1.4, side=1, cex= LabelSize)
 				
 					# plot first dataset
+				    lines(Data, type=Evolvix_PhaseDiagram_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, col=i, lwd=0.02)
 					lines(Data, type="l", col=i)
 				}
 				else
-				{lines(Data, type=Evolvix_PhaseDiagram_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, col=i, lwd=0.02)
+				{   lines(Data, type=Evolvix_PhaseDiagram_Overview_Plot_Type, pch=Symbol, cex = SymbolSize, col=i, lwd=0.02)
 					lines(Data, type="l" , col=i)
 				}
 			}

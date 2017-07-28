@@ -47,12 +47,35 @@ std::ostream& E::operator<<(std::ostream& Stream_rpar,
                          const Severity& Sev_rpar) {
     static const char* Sev_Strings[] =
     {
-        "Debug",
-        "Info",
-        "Warning",
-        "Error"
+
+            "MaxAll",
+            
+            "DebugMax",
+            "Debug",
+            "DebugMin",
+            
+            "InfoMax",
+            "Info",
+            "InfoMin",
+            
+            "WarnMax",
+            "Warning",
+            "WarnMin",
+            
+            "ErrorTrivial",
+            "ErrorCompute",
+            "ErrorScience",
+            "CriticalBad",
+            "Catastrophe",
+            
+            "MinAll" 
+
     };
-    
+                                                             //         "Debug",
+                                                            //         "Info",
+                                                            //         "Warning",
+                                                            //         "Error"
+   
     assert(static_cast<std::size_t>(Sev_rpar) <
            sizeof(Sev_Strings) / sizeof(*Sev_Strings));
     
@@ -62,7 +85,7 @@ std::ostream& E::operator<<(std::ostream& Stream_rpar,
 
 boost::log::sources::severity_logger<E::Severity> E::Record::Sev_Logger;
 
-E::Record::Record() : Sev(Invalid_Sev) {}
+E::Record::Record() : Sev(InvalidSeverity) {}
 
 E::Record::~Record() {
     BOOST_LOG_SEV(Sev_Logger, Sev) << Msg_Stream.str();
@@ -70,3 +93,8 @@ E::Record::~Record() {
 
 E::Record::Record(const Severity& Sev_rpar) :
     Sev(Sev_rpar) {}
+    
+    
+    
+    
+    

@@ -45,7 +45,32 @@
 #define	WORKER_H
 
 #include <Evolvix_Headers/Internal_Rep.hpp>
+
+
 #include <Evolvix_Headers/Logger.hpp>
+////////////////////////////////////////////////////////////////////////////////
+//
+//  Logging in Evolvix Cpp Code requires 
+//
+//          #include <Evolvix_Headers/Logger.hpp>
+//
+//  as include file on top of any header file of Evolvix code using the 
+//  EvolvixBoostLogger (written by Kurt Ehlert 2015 using Boost). This file defines
+//  the macros we use. For sending a message to the Logger (stout + File),
+//  add this to your code, choosing an appropriate SeverityMacro:
+//              
+//      ELOG(Severity) << "Severity Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+//
+//  The macro does not evaluate the insertion operators unless
+//  the message will actually be recorded, so you do not have to
+//  worry about unrecorded messages slowing down the code.
+//  (List of SeverityMacros was expanded by Lion 2017-07-27)
+//
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+
 #include <Evolvix_Headers/Workers/Worker_Exception.hpp>
 #include <Evolvix_Headers/Workers/Model_Change.hpp>
 

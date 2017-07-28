@@ -59,11 +59,28 @@
 
 namespace Evolvix {
     enum Severity {
-        Debug,
-        Info,
-        Warning,
-        Critical,
-        Invalid_Sev
+            MaxAll,
+            
+            DebugMax,
+            Debug,
+            DebugMin,
+            
+            InfoMax,
+            Info,
+            InfoMin,
+            
+            WarnMax,
+            Warning,
+            WarnMin,
+            
+            ErrorTrivial,
+            ErrorCompute,
+            ErrorScience,
+            CriticalBad,
+            Catastrophe,
+            
+            MinAll,
+            InvalidSeverity
     };
     
     std::ostream& operator<<(std::ostream& Stream_rpar,

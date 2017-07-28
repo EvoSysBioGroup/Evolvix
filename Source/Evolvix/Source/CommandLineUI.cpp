@@ -41,7 +41,29 @@
 #include "Evolvix_Headers/Version.hpp"
 #include "Evolvix_Headers/CommandLineUI.hpp"
 #include "Evolvix_Headers/CommandLineUI/CLUI_Exception.hpp"
-#include "Evolvix_Headers/Logger.hpp"
+
+
+#include <Evolvix_Headers/Logger.hpp>
+////////////////////////////////////////////////////////////////////////////////
+//
+//  Logging in Evolvix Cpp Code requires 
+//
+//          #include <Evolvix_Headers/Logger.hpp>
+//
+//  as include file on top of any header file of Evolvix code using the 
+//  EvolvixBoostLogger (written by Kurt Ehlert 2015 using Boost). This file defines
+//  the macros we use. For sending a message to the Logger (stout + File),
+//  add this to your code, choosing an appropriate SeverityMacro:
+//              
+//      ELOG(Severity) << "Severity Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+//
+//  The macro does not evaluate the insertion operators unless
+//  the message will actually be recorded, so you do not have to
+//  worry about unrecorded messages slowing down the code.
+//  (List of SeverityMacros was expanded by Lion 2017-07-27)
+//
+////////////////////////////////////////////////////////////////////////////////
+
 
 
 namespace E = ::Evolvix;
@@ -86,9 +108,10 @@ E::CommandLineUI::CommandLineUI(int argc, char* argv[]) {
         
         /// \todo add ELOG way to communicate with user
         ELOG(INFO) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is starting.";
+        // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
         
     } catch(const std::exception& Ex_rpar) {
-        ELOG(CRITICAL) << Ex_rpar.what();
+        ELOG(CRITICALBAD) << Ex_rpar.what();
         std::stringstream exception_msg;
         exception_msg << "An Evolvix command line interface failed to initialize correctly." <<
         "The exception thrown was: " << Ex_rpar.what();
@@ -158,7 +181,7 @@ void E::CommandLineUI::Run() {
             exception_msg << std::endl << "The quest file: " << quest_file_path << " was not found." << std::endl;
             exception_msg << "Please check that the name is correct and that the file exists." << std::endl << std::endl;
         }
-        ELOG(CRITICAL) << exception_msg.str();
+        ELOG(CRITICALBAD) << exception_msg.str();
         
         exit(1);
         // - OR -

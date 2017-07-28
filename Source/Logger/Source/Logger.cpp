@@ -49,37 +49,43 @@ E::Logger::Logger() {
     Logging::add_common_attributes();
     Initialize_stdout_Sink();
     Initialize_File_Sink();
-    Set_To_Default_Logging();
+    
+    //  (Lion 2017-07)  currently better every error will also be recorded in case of crashes Matters less for production runs far away...
+    Set_To_Debug_Logging() ; /// WAS this ===>    Set_To_Default_Logging();    ////////<<<<< Reporting Level chosen here in constructor!
 }
 
 void E::Logger::Set_To_Default_Logging() {
     Logging::core::get()->set_filter
     (
-        Logging::expressions::attr<Severity>("Severity") >= Info
+        Logging::expressions::attr<Severity>("Severity") >= Info  // MaxAll was Debug  >= Info
     );
 
     Sink_stdout_ptr->set_filter
     (
-        Expr::attr<Severity>("Severity") >= Warning
+        Expr::attr<Severity>("Severity") >= Warning  // MaxAll was Debug >= Warning
     );
 
-    //when auto_flush is on, performance is degraded
-    Sink_File_ptr->locked_backend()->auto_flush(false);
+    // when auto_flush is on, performance is degraded   BUT every error will also be recorded in case of crashes Matters less for production runs far away...
+     Sink_File_ptr->locked_backend()->auto_flush(false);
+    
+    // currently mysterious errors are more costly than the slight performance reductions 
+    // Sink_File_ptr->locked_backend()->auto_flush(true);
 }
 
 void E::Logger::Set_To_Debug_Logging() {
     Logging::core::get()->set_filter
     (
-        Logging::expressions::attr<Severity>("Severity") >= Debug
+        Logging::expressions::attr<Severity>("Severity") >= MaxAll  // was Debug 
     );
 
     Sink_stdout_ptr->set_filter
     (
-        Expr::attr<Severity>("Severity") >= Debug
+        Expr::attr<Severity>("Severity") >= MaxAll  // was Debug 
     );
 
-    //when auto_flush is on, performance is degraded
-    Sink_File_ptr->locked_backend()->auto_flush(true);
+    // when auto_flush is on, performance is degraded
+    // currently mysterious errors are more costly than the slight performance reductions
+    Sink_File_ptr->locked_backend()->auto_flush(true);   
 }
 
 bool E::Logger::Accepting_Sink_Exists(const Severity& Sev_rpar) {
@@ -97,17 +103,17 @@ std::unique_ptr<E::Record> E::Logger::Create_Record(const Severity& Sev_rpar) {
     return std::unique_ptr<Record>(new Record(Sev_rpar));
 }
 
-void E::Logger::Log_With_Debug_Settings() {
-    Instance_ptr->Set_To_Debug_Logging();
-}
+            void E::Logger::Log_With_Debug_Settings() {
+                Instance_ptr->Set_To_Debug_Logging();
+            }
 
-void E::Logger::Log_With_Default_Settings() {
-    Instance_ptr->Set_To_Default_Logging();
-}
+            void E::Logger::Log_With_Default_Settings() {
+                Instance_ptr->Set_To_Default_Logging();
+            }
 
 void E::Logger::Initialize_stdout_Sink() {
     Logging::formatter Fmt = Expr::stream
-    << std::setw(8) << Expr::attr<Severity>("Severity") << "|\t"
+    << std::setw(8) << Expr::attr<Severity>("Severity") << " | "
     << Expr::smessage;
 
     boost::shared_ptr<Sinks::text_ostream_backend> Backend_ptr =
@@ -129,13 +135,38 @@ void E::Logger::Initialize_stdout_Sink() {
 
 void E::Logger::Initialize_File_Sink() {
     Sink_File_ptr = boost::make_shared<Sink_t>();
-    Sink_File_ptr->locked_backend()->add_stream(boost::make_shared<std::ofstream>("Evolvix_Log.txt"));
+    
+    // Bug 1 : opening the file in a way that overwrites existing logs (=> confusing picture of activity...)
+    //         See also https://stackoverflow.com/questions/34607462/how-to-set-open-mode-for-a-boost-sink-non-global-to-append
+    //
+    // ====>   MUST APPEND Error Logs in Evolvix,  need this sink for output to file :
+    // 
+    //          sink->locked_backend()->add_stream(boost::make_shared<std::ofstream>(
+    //                  mLoggerConfig.getFileName().c_str(), std::ios::out | std::ios::app));    
+    //                      was previously (BUG!): Sink_File_ptr->locked_backend()->add_stream(
+    //                      boost::make_shared<std::ofstream>("../Log/Evolvix_BoostLogger.txt"));
+    // 
+    // Bug 2:   There was no folder in place ==> nothing gets recorded! ===> auto-create folder, but only if necessary
+    //          https://stackoverflow.com/questions/45196838/how-to-create-a-new-folder-using-boost-when-a-folder-with-the-same-name-already
+    //
+    
+    
+    boost::filesystem::create_directory("./Log/");
+    
+     Sink_File_ptr->locked_backend()->add_stream(boost::make_shared<std::ofstream>(
+         "./Log/Evolvix_BoostLogger.txt", std::ios::out | std::ios::app ));
+    
+    
     Sink_File_ptr->set_formatter
     (
-         Expr::stream << std::setw(6) << Expr::attr<uint32>("LineID") << " "
-            << "|" << std::setw(8) << Expr::attr<Severity>("Severity") << "|\t"
-            << Expr::attr<boost::posix_time::ptime>("TimeStamp") << "  |\t"
+         Expr::stream 
+            << std::setw(4) << Expr::attr<uint32>("LineID") << " | "    // \t
+            << std::setw(8) << Expr::attr<Severity>("Severity") << " | "
+            << Expr::attr<boost::posix_time::ptime>("TimeStamp") << " |>>  "
             << Expr::smessage
     );
     Logging::core::get()->add_sink(Sink_File_ptr);
 }
+
+
+

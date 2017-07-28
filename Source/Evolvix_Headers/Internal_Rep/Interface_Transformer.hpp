@@ -45,6 +45,25 @@
 #include "Evolvix_Headers/Internal_Rep.hpp"
 #include "Evolvix_Headers/Workers/Worker_Exception.hpp"
 
+
+#include <Evolvix_Headers/Logger.hpp>
+//////////////////////////////////////////////////
+//
+//  How to do Logging in Evolvix Workers
+//
+//  Add this on top of any header of Evolvix code using the Logger:
+//      #include <Evolvix_Headers/Logger.hpp>
+//  Use Logger as:             
+//      ELOG(Severity) << "Severity Log Call_from_FunctionNameID: Logged_Message_saying"; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+//  with these Severity level-macro's for messages: 
+//      DEBUG or INFO or WARNING or ERROR or CRITICAL 
+//
+///             The macro does not evaluate the insertion operators unless
+///             the message will actually be recorded, so you do not have to
+///             worry about unrecorded messages slowing down the code.
+
+
+
 #include <sstream>
 
 namespace Evolvix {

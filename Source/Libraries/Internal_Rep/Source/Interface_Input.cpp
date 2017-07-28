@@ -205,8 +205,19 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
                                                    const std::string& Amount_For_Propensity_vpar,
                                                    const std::string& Interaction_rpar)
 {
-    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) throw "Attemped to add invalid part to an action's events.";
+    if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) {
+        
+            ELOG(CRITICALBAD) << "CRITICALBAD Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid Part:   " << Part_Name_rpar; 
+            // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL
+        throw "Attemped to add invalid part to an action's events.";
     
+    }
+            ELOG(DEBUG) << "DEBUG Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; //    
+            // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+
+           std::cout << "DEBUG Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; 
+           // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL
+     
     
     EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
         =  
@@ -236,8 +247,18 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         Part_Modifying_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
     }
     else {
-       throw "Added an invalid type of part transformation"; 
+    
+        ELOG(CRITICALBAD) << "CRITICALBAD Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid type of Part transformation:   " << Interaction_rpar; 
+        // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+        throw "Attempted to add to the events of an Action the invalid type of Part transformation"; 
     }
+    
+    ELOG(DEBUG)  << " ... done! " ; //  
+    // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+
+    std::cout  << " ... done! " ;  
+    
+    
     
     
     EPB::Field_Part_Population* Part_Action_ptr
@@ -255,8 +276,10 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         }
     }
     if(!repeated){
-        EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action* Change_Action_ptr;
-        Change_Action_ptr = Part_Action_ptr->add_amount_change_rate_causedby_action_compiled();
+        EPB::Field_Part_Population::Part_Amount_Change_Rate_CausedBy_Action*    Change_Action_ptr;
+        
+        Change_Action_ptr   =   Part_Action_ptr->add_amount_change_rate_causedby_action_compiled();
+        
         Change_Action_ptr->mutable_action_causing_change()->set_current_id(Action_ID_vpar);
     }
     

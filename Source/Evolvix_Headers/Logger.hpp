@@ -56,9 +56,37 @@
 #include "boost/log/utility/empty_deleter.hpp"
 #include "boost/log/attributes.hpp"
 #include "boost/date_time/posix_time/posix_time.hpp"
+#include "boost/filesystem.hpp"
+
+
+
+
 
 #include "Evolvix_Headers/Types.hpp"
 #include "Evolvix_Headers/Record.hpp"
+
+
+////////////////////////////////////////////////////////////////////////////////
+//
+//  Logging in Evolvix Cpp Code requires 
+//
+//          #include <Evolvix_Headers/Logger.hpp>
+//
+//  as include file on top of any header file of Evolvix code using the 
+//  EvolvixBoostLogger (written by Kurt Ehlert 2015 using Boost). This file defines
+//  the macros we use. For sending a message to the Logger (stout + File),
+//  add this to your code, choosing an appropriate SeverityMacro:
+//              
+//      ELOG(Severity) << "Severity Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+//
+//  The macro does not evaluate the insertion operators unless
+//  the message will actually be recorded, so you do not have to
+//  worry about unrecorded messages slowing down the code.
+//  (List of SeverityMacros was expanded by Lion 2017-07-27)
+//
+////////////////////////////////////////////////////////////////////////////////
+
+
 
 ///  @brief     Use this macro for logging.
 ///  @details   Use it like this: ELOG(Severity) << "My message"
@@ -70,11 +98,28 @@
 
 
 ///  @brief     Use these macros for reporting the severity level of messages.
-#define CRITICAL   Evolvix::Severity::Critical
-#define WARNING Evolvix::Severity::Warning
-#define INFO    Evolvix::Severity::Info
-#define DEBUG   Evolvix::Severity::Debug
+#define MAXALL              Evolvix::Severity::MaxAll
+#define DEBUGMAX            Evolvix::Severity::DebugMax
+#define DEBUG               Evolvix::Severity::Debug
+#define DEBUGMIN            Evolvix::Severity::DebugMin
+#define INFOMAX             Evolvix::Severity::InfoMax
+#define INFO                Evolvix::Severity::Info
+#define INFOMIN             Evolvix::Severity::InfoMin
+#define WARNMAX             Evolvix::Severity::WarnMax
+#define WARNING             Evolvix::Severity::Warning
+#define WARNMIN             Evolvix::Severity::WarnMin
+#define ERRORTRIVIAL        Evolvix::Severity::ErrorTrivial
+#define ERRORCOMPUTE        Evolvix::Severity::ErrorCompute
+#define ERRORSCIENCE        Evolvix::Severity::ErrorScience
+#define CRITICALBAD         Evolvix::Severity::CriticalBad      // ErrorCritical
+#define CRITICAL            Evolvix::Severity::CriticalBad      // Hack to be removed once list is consolidated; to meet older code using only critical...
+#define CATASTROPHE         Evolvix::Severity::Catastrophe      // CatastropheBad
+#define MINALL              Evolvix::Severity::MinAll
 
+// Lion, 2017-07-27 + 2:42am : All my bugs are my enemies. Let's kill them all!
+
+
+// namespace defs for logging library:
 namespace Sinks    = boost::log::sinks;
 namespace Logging  = boost::log;
 namespace Expr     = boost::log::expressions;
