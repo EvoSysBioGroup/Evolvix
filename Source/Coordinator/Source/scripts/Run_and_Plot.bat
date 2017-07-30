@@ -1,6 +1,9 @@
 
 @ECHO OFF
 
+    ECHO "This script on the Mac was developed further by Lion and the Windows version needs to catch up to 2017."
+
+
 REM *******************************************************************************************************
 REM *******************************************************************************************************
 REM ***                             User Defined Variables Area                                         ***

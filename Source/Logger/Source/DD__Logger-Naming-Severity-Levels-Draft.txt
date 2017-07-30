@@ -1,0 +1,230 @@
+
+
+ Definition of Severity scale for messaging to User to help debugging.
+ ----------------------------------------------------------------------
+ 
+ Lion 2017-07-29 (with input from Cecilia)
+ 
+ Decision: lets go with "Severity" over Verbosity for now, 
+ as we focus on problems vs mere updates.
+ 
+
+///  @brief     Use these macros for reporting the severity level of messages 
+///             about potential problems. They come in the following triples:
+///              - All      will report all messages in this severity type
+///              - Mid      will report a "reasonable" mid/median compromise
+///              - Key      will only report key messages of this severity type
+///              - None     will report NO problems of this severity type
+///             
+///             
+///             The progression of severity types ranges in increasing order:
+///              - State    any information on state or state change of potential interest
+///              - Debug    any debug condition checked ... of potential interest
+///              - Miles    any progress milestone that users would usually want reported (default)
+///              - Warn     any warning of possibly getting away from smooth operations
+///              - Error    any problems in increasing difficulty and seriousness
+///             
+///             The list below is sorted in order of 
+///                 increasing severity   (= more important messages)
+///                 decreasing verbosity  (= less messages)
+///             
+#define SEVERITY_ALL            Evolvix::Severity::SeverityAll
+#define STATE_ALL               Evolvix::Severity::StateAll
+#define STATE_MID               Evolvix::Severity::StateMid
+#define STATE_KEY               Evolvix::Severity::StateKey
+#define DEBUG_ALL               Evolvix::Severity::DebugAll
+#define DEBUG_MID               Evolvix::Severity::DebugMid
+#define DEBUG_KEY               Evolvix::Severity::DebugKey
+#define MILESTONE_ALL           Evolvix::Severity::MilesAll
+#define MILESTONE_MID           Evolvix::Severity::MilesMid
+#define MILESTONE_KEY           Evolvix::Severity::MilesKey
+#define WARNING_ALL             Evolvix::Severity::WarnAll   
+#define WARNING_MID             Evolvix::Severity::WarnMid   
+#define WARNING_KEY             Evolvix::Severity::WarnKey
+#define ERROR_EASY              Evolvix::Severity::ErrorEasy
+#define ERROR_BY_USER           Evolvix::Severity::ErrorByUser 
+#define ERROR_BY_CODER          Evolvix::Severity::ErrorByCoder 
+#define ERROR_JAMMEDJOB         Evolvix::Severity::ErrorJammedJob
+#define ERROR_IN_SCIENCE        Evolvix::Severity::ErrorInScience
+#define ERROR_CATASTROPHE       Evolvix::Severity::ErrorCatastrophe 
+#define SEVERITY_NONE           Evolvix::Severity::SeverityNone
+
+
+
+
+
+// Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+
+
+
+
+
+------- ------- ------- ------- ------- ------- ------- ------- ------- ------- -------
+------- ------- ------- ------- ------- ------- ------- ------- ------- ------- -------
+  HistoryHeap below (2017-07-29)
+------- ------- ------- ------- ------- ------- ------- ------- ------- ------- -------
+------- ------- ------- ------- ------- ------- ------- ------- ------- ------- -------
+  
+// Lion, 2017-07-27 + 2:42am :  All my bugs are my enemies. Let's kill them all!
+
+  
+ ---------Draft notes from discussion-== below, above is reorganized bit by Lion alone later----------------
+
+
+#define SEVERITY_ALL            Evolvix::Severity::SeverityAll
+#define STATE_ALL               Evolvix::Severity::StateAll
+#define STATE_MID               Evolvix::Severity::StateMid
+#define STATE_KEY               Evolvix::Severity::StateKey
+#define DEBUG_ALL               Evolvix::Severity::DebugAll
+#define DEBUG_MID               Evolvix::Severity::DebugMid
+            #define DEBUG                               Evolvix::Severity::Debug
+#define DEBUG_KEY               Evolvix::Severity::DebugKey
+#define MILESTONE_ALL           Evolvix::Severity::MilesAll
+#define MILESTONE_MID           Evolvix::Severity::MilesMid
+            #define INFO                                Evolvix::Severity::Info
+#define MILESTONE_KEY           Evolvix::Severity::MilesKey
+#define WARNING_ALL             Evolvix::Severity::WarnAll   
+#define WARNING_MID             Evolvix::Severity::WarnMid   
+            #define WARNING                             Evolvix::Severity::Warning
+#define WARNING_KEY             Evolvix::Severity::WarnKey
+#define ERROR_TRIVIAL           Evolvix::Severity::ErrorTrivial
+            #define ERROR                               Evolvix::Severity::Error 
+#define ERROR_JAMMEDJOB         Evolvix::Severity::ErrorJammedJob
+#define ERROR_SCIENTIFIC        Evolvix::Severity::ErrorScientific
+#define ERROR_CATASTROPHE       Evolvix::Severity::ErrorCatastrophe 
+#define SEVERITY_NONE           Evolvix::Severity::SeverityNone
+
+
+// Above inserted are the old Messages from Kurt's code 
+// (Keep for now to avoid having to re-write everything; see also file "Record.hpp"):
+// Hack to be removed once list is consolidated; to meet older code using only these codes:
+//             #define DEBUG               Evolvix::Severity::Debug
+//             #define INFO                Evolvix::Severity::Info
+//             #define WARNING             Evolvix::Severity::Warning
+//             #define ERROR               Evolvix::Severity::Error 
+//             #define CRITICAL            Evolvix::Severity::CriticalBad     
+            
+
+
+
+For Cecilia to comment on (2017-07-27 night): ==> Commented 2017-07-28 discussed with Lion during the day:
+Cecilia: 
+ - 1. Info sounds the least sever, so why is it in the middle?
+ - 2. Milestone might be an OK replacement
+ - 3. StateInfo == clearer for Everything
+ 
+ Not clear if Severity or Verbosity of messages/messaging is the best way to think about it. 
+ 
+ 
+ 
+ 
+
+///  @brief     Use these macros for reporting the severity level of messages.
+#define SeverMAX_ALL              Evolvix::Severity::MaxAll
+
+                #define INFOMAX             Evolvix::Severity::InfoMax      InfoSoft Extra More       StateInfo
+                #define INFO                Evolvix::Severity::Info              State Info == Everything (Cece)       
+                #define INFOMIN             Evolvix::Severity::InfoMin
+#define DEBUGMAX            Evolvix::Severity::DebugMax
+#define DEBUG               Evolvix::Severity::Debug
+#define DEBUGMIN            Evolvix::Severity::DebugMin
+                #define INFOMAX             Evolvix::Severity::MilestoneMax
+                #define INFO                Evolvix::Severity::Milestone             Milestone            
+                #define INFOMIN             Evolvix::Severity::MilestoneMin
+#define WARN_MORE             Evolvix::Severity::WarnMore            WarnSoft            WarnInfo
+#define WARNING             Evolvix::Severity::Warning                                  Warning
+#define WARN_LESS            Evolvix::Severity::WarnLess             WarnHard            WarnKey
+#define ERROR_TRIVIAL        Evolvix::Severity::ErrorTrivial
+#define ERROR_COMPUTE        Evolvix::Severity::ErrorCompute
+#define ERROR_SCIENCE        Evolvix::Severity::ErrorScience
+#define ERROR_CRITICAL       Evolvix::Severity::ErrorCritical      // ErrorCritical
+#define CATASTROPHE_BAD      Evolvix::Severity::CatastropheBad      // CatastropheBad
+
+
+
+#define MIN_NONE             Evolvix::Severity::MinNone
+
+
+ 
+ 
+ Max    Min
+ More   Less
+ All    Few
+ Soft   Hard
+ Info   Key
+ 
+ LessImportant -  MoreImportant
+ MoreMessages  -  LessMessages
+ 
+ ==> All    - Key (few but important)  - None  == no reporting
+ 
+ ==> shorten the names for C++ code AND the log:
+
+#define SEVERITY_ALL              Evolvix::Severity::SeverityAll
+#define STATE_ALL              Evolvix::Severity::State_All
+#define STATEINFO              Evolvix::Severity::StateInfo 
+#define STATE_KEY              Evolvix::Severity::State_Key
+#define DEBUG_ALL              Evolvix::Severity::DebugCheckAll
+#define DEBUGCHECK               Evolvix::Severity::DebugCheck 
+#define DEBUGCHECK_KEY              Evolvix::Severity::DebugCheckKey
+#define PROGRESS_ALL              Evolvix::Severity::ProgressAll
+#define PROGRESS               Evolvix::Severity::Progress 
+#define PROGRESS_KEY              Evolvix::Severity::ProgressKey
+
+ 
+ ---------Draft notes from discussion-== below, above is reorganized bit by Lion alone later----------------
+
+
+
+///  @brief     Use these macros for reporting the severity level of messages.
+#define MAXALL              Evolvix::Severity::MaxAll
+                #define INFOMAX             Evolvix::Severity::InfoMax
+                #define INFO                Evolvix::Severity::Info              State Info == Everything (Cece)       
+                #define INFOMIN             Evolvix::Severity::InfoMin
+#define DEBUGMAX            Evolvix::Severity::DebugMax
+#define DEBUG               Evolvix::Severity::Debug
+#define DEBUGMIN            Evolvix::Severity::DebugMin
+                #define INFOMAX             Evolvix::Severity::InfoMax
+                #define INFO                Evolvix::Severity::Info             Milestone            
+                #define INFOMIN             Evolvix::Severity::InfoMin
+#define WARNMAX             Evolvix::Severity::WarnMax
+#define WARNING             Evolvix::Severity::Warning
+#define WARNMIN             Evolvix::Severity::WarnMin
+#define ERRORTRIVIAL        Evolvix::Severity::ErrorTrivial
+#define ERRORCOMPUTE        Evolvix::Severity::ErrorCompute
+#define ERRORSCIENCE        Evolvix::Severity::ErrorScience
+#define CRITICALBAD         Evolvix::Severity::CriticalBad      // ErrorCritical
+#define CATASTROPHE         Evolvix::Severity::Catastrophe      // CatastropheBad
+#define MINALL              Evolvix::Severity::MinAll
+
+
+            Severity     (INFO messes up severity...)
+            
+            or Verbosity
+            
+            Messages
+
+
+
+#include "Evolvix_Headers/Logger.hpp"
+#include <Evolvix_Headers/Logger.hpp>
+////////////////////////////////////////////////////////////////////////////////
+//
+//  Logging in Evolvix Cpp Code requires 
+//
+//          #include <Evolvix_Headers/Logger.hpp>
+//
+//  as include file on top of any header file of Evolvix code using the 
+//  EvolvixBoostLogger (written by Kurt Ehlert 2015 using Boost). This file defines
+//  the macros we use. For sending a message to the Logger (stout + File),
+//  add this to your code, choosing an appropriate SeverityMacro:
+//              
+//      ELOG(Severity) << "Severity Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+//
+//  The macro does not evaluate the insertion operators unless
+//  the message will actually be recorded, so you do not have to
+//  worry about unrecorded messages slowing down the code.
+//  (List of SeverityMacros was expanded by Lion 2017-07-27)
+//
+////////////////////////////////////////////////////////////////////////////////

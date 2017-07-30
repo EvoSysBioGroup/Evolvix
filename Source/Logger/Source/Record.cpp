@@ -48,33 +48,38 @@ std::ostream& E::operator<<(std::ostream& Stream_rpar,
     static const char* Sev_Strings[] =
     {
 
-            "MaxAll",
+ 
+            "SeverityAll",
             
-            "DebugMax",
-            "Debug",
-            "DebugMin",
+                "StateAll",
+                "StateMid",
+                "StateKey",
+                "DebugAll",
+                "DebugMid",
+                            "Debug",
+                "DebugKey",
+                "MilesAll",
+                "MilesMid",
+                            "Info",
+                "MilesKey",
+                "WarnAll",
+                "WarnMid",
+                            "Warning",
+                "WarnKey",
+                "ErrorEasy",
+                "ErrorByUser",
+                            "Critical" ,
+                            "CriticalBad", 
+                "ErrorByCoder",
+                "ErrorJammedJob", 
+                "ErrorInScience",
+                "ErrorCatastrophe",
+                "SeverityNone",
+
+            "InvalidSeverity"
             
-            "InfoMax",
-            "Info",
-            "InfoMin",
-            
-            "WarnMax",
-            "Warning",
-            "WarnMin",
-            
-            "ErrorTrivial",
-            "ErrorCompute",
-            "ErrorScience",
-            "CriticalBad",
-            "Catastrophe",
-            
-            "MinAll" 
 
     };
-                                                             //         "Debug",
-                                                            //         "Info",
-                                                            //         "Warning",
-                                                            //         "Error"
    
     assert(static_cast<std::size_t>(Sev_rpar) <
            sizeof(Sev_Strings) / sizeof(*Sev_Strings));

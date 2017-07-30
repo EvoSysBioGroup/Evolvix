@@ -58,28 +58,33 @@
 #include <boost/date_time/posix_time/posix_time.hpp>
 
 namespace Evolvix {
-    enum Severity {
-            MaxAll,
-            
-            DebugMax,
-            Debug,
-            DebugMin,
-            
-            InfoMax,
-            Info,
-            InfoMin,
-            
-            WarnMax,
-            Warning,
-            WarnMin,
-            
-            ErrorTrivial,
-            ErrorCompute,
-            ErrorScience,
-            CriticalBad,
-            Catastrophe,
-            
-            MinAll,
+    enum Severity {            
+                SeverityAll,
+                StateAll,
+                StateMid,
+                StateKey,
+                DebugAll,
+                DebugMid,
+                            Debug,
+                DebugKey,
+                MilesAll,
+                MilesMid,
+                            Info,
+                MilesKey,
+                WarnAll,
+                WarnMid,
+                            Warning,
+                WarnKey,
+                ErrorEasy,
+                ErrorByUser,
+                            Critical ,
+                            CriticalBad, 
+                ErrorByCoder,
+                ErrorJammedJob, 
+                ErrorInScience,
+                ErrorCatastrophe,
+                SeverityNone,
+
             InvalidSeverity
     };
     

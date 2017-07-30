@@ -187,11 +187,11 @@ Evolvix::Action_ID EIR::Interface_Input::Get_Action_ID(Evolvix::Item_ID Namespac
     Internal_Rep_ptr->add_action();
     
     Internal_Rep_ptr->
-    mutable_action((int)ID)->
-    mutable_general()->
-    mutable_is()->
-    mutable_identity()->
-    mutable_item_id()->
+        mutable_action((int)ID)->
+        mutable_general()->
+        mutable_is()->
+        mutable_identity()->
+        mutable_item_id()->
     set_current_id(ID);
     
     return ID;
@@ -207,17 +207,16 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 {
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) {
         
-            ELOG(CRITICALBAD) << "CRITICALBAD Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid Part:   " << Part_Name_rpar; 
-            // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL
+            ELOG(ERROR_JAMMEDJOB) << "Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid Part:   " << Part_Name_rpar; 
+             //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
         throw "Attemped to add invalid part to an action's events.";
     
     }
-            ELOG(DEBUG) << "DEBUG Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; //    
-            // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
-
-           std::cout << "DEBUG Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; 
-           // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL
-     
+            ELOG(DEBUG_ALL) << "Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; //    
+             //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+             
+           std::cout << "Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; 
+           //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE     
     
     EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
         =  
@@ -248,14 +247,12 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
     }
     else {
     
-        ELOG(CRITICALBAD) << "CRITICALBAD Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid type of Part transformation:   " << Interaction_rpar; 
-        // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+        ELOG(ERROR_BY_CODER) << "Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid type of Part transformation:   " << Interaction_rpar; 
+        // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
         throw "Attempted to add to the events of an Action the invalid type of Part transformation"; 
     }
     
-    ELOG(DEBUG)  << " ... done! " ; //  
-    // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
-
+    ELOG(DEBUG_ALL)  << " ... done! " ; //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
     std::cout  << " ... done! " ;  
     
     

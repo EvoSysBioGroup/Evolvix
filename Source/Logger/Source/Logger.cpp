@@ -75,12 +75,12 @@ void E::Logger::Set_To_Default_Logging() {
 void E::Logger::Set_To_Debug_Logging() {
     Logging::core::get()->set_filter
     (
-        Logging::expressions::attr<Severity>("Severity") >= MaxAll  // was Debug 
+        Logging::expressions::attr<Severity>("Severity") >= SeverityAll  // was Debug 
     );
 
     Sink_stdout_ptr->set_filter
     (
-        Expr::attr<Severity>("Severity") >= MaxAll  // was Debug 
+        Expr::attr<Severity>("Severity") >= SeverityAll  // was Debug 
     );
 
     // when auto_flush is on, performance is degraded
@@ -150,19 +150,28 @@ void E::Logger::Initialize_File_Sink() {
     //          https://stackoverflow.com/questions/45196838/how-to-create-a-new-folder-using-boost-when-a-folder-with-the-same-name-already
     //
     
+    std::cout << "BoostLogger expects to write/append to ../Log/Evolvix_BoostLogger.txt as reached from current_path:  " << boost::filesystem::current_path().string() << "" << std::endl;
     
-    boost::filesystem::create_directory("./Log/");
+    // creates only one folder ==> error if the others do not exist 
+    // boost::filesystem::create_directory("./Results/Most_Recent/Log/");
+    
+    // creates  several folders
+    // boost::filesystem::create_directories("./Results/Most_Recent/Log/");
+    // This next call goes with the previous location (but this is in Raw_Time_Series folder... ==> see change below by Lion 2017-07
+    // Sink_File_ptr->locked_backend()->add_stream(boost::make_shared<std::ofstream>(
+    //     "./Results/Most_Recent/Log/Evolvix_BoostLogger.txt", std::ios::out | std::ios::app ));
+
     
      Sink_File_ptr->locked_backend()->add_stream(boost::make_shared<std::ofstream>(
-         "./Log/Evolvix_BoostLogger.txt", std::ios::out | std::ios::app ));
+         "../Log/Evolvix_BoostLogger.txt", std::ios::out | std::ios::app ));
     
     
     Sink_File_ptr->set_formatter
     (
          Expr::stream 
-            << std::setw(4) << Expr::attr<uint32>("LineID") << " | "    // \t
+            << std::setw(4) << Expr::attr<uint32>("LineID") << " | "    
             << std::setw(8) << Expr::attr<Severity>("Severity") << " | "
-            << Expr::attr<boost::posix_time::ptime>("TimeStamp") << " |>>  "
+            << Expr::attr<boost::posix_time::ptime>("TimeStamp") << " |>  "
             << Expr::smessage
     );
     Logging::core::get()->add_sink(Sink_File_ptr);

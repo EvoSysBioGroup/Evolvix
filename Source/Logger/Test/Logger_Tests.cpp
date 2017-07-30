@@ -44,28 +44,115 @@
 namespace E = Evolvix;
 
 TEST(Logger, Switch_Between_Debug_Normal) {
-    ELOG(DEBUG) << "1st debug  message";
-    ELOG(INFO) << "1st info  message";
-    ELOG(WARNING) << "1st warning message";
-    ELOG(CRITICAL) << "1st error message";
+            ELOG(DEBUG) << "1st debug  message";
+            ELOG(INFO) << "1st info  message";
+            ELOG(WARNING) << "1st warning message";
+            ELOG(CRITICAL) << "1st error message";
+    
+            ELOG(SEVERITY_ALL) << "SEVERITY_ALL Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(STATE_ALL) << "STATE_ALL Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(STATE_MID) << "STATE_MID Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(STATE_KEY) << "STATE_KEY Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(DEBUG_ALL) << "DEBUG_ALL Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(DEBUG_MID) << "DEBUG_MID Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+                    ELOG(DEBUG) << "DEBUG Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(DEBUG_KEY) << "DEBUG_KEY Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(MILESTONE_ALL) << "MILESTONE_ALL Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(MILESTONE_MID) << "MILESTONE_MID Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+                    ELOG(INFO) << "INFO Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(MILESTONE_KEY) << "MILESTONE_KEY Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(WARNING_ALL) << "WARNING_ALL Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(WARNING_MID) << "WARNING_MID Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+                    ELOG(WARNING) << "WARNING Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(WARNING_KEY) << "WARNING_KEY Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(ERROR_EASY) << "ERROR_EASY Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(ERROR_BY_USER) << "ERROR_BY_USER Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+                    ELOG(CRITICAL) << "CRITICAL Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+                    ELOG(CRITICALBAD) << "CRITICALBAD Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(ERROR_BY_CODER) << "ERROR_BY_CODER Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(ERROR_JAMMEDJOB) << "ERROR_JAMMEDJOB Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(ERROR_IN_SCIENCE) << "ERROR_IN_SCIENCE Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(ERROR_CATASTROPHE) << "ERROR_CATASTROPHE Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+            ELOG(SEVERITY_NONE) << "SEVERITY_NONE Log Severity Message from EvolvixBoostLogger of 1_Switch_Between_Debug_Normal";
+    
+    
 
     E::Logger::Log_With_Debug_Settings();
 
-    ELOG(DEBUG) << "2nd debug  message";
-    ELOG(INFO) << "2nd info  message";
-    ELOG(WARNING) << "2nd warning message";
-    ELOG(CRITICAL) << "2nd error message";
+            ELOG(DEBUG) << "2nd debug  message";
+            ELOG(INFO) << "2nd info  message";
+            ELOG(WARNING) << "2nd warning message";
+            ELOG(CRITICAL) << "2nd error message";
+            
+            ELOG(SEVERITY_ALL) << "SEVERITY_ALL Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(STATE_ALL) << "STATE_ALL Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(STATE_MID) << "STATE_MID Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(STATE_KEY) << "STATE_KEY Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(DEBUG_ALL) << "DEBUG_ALL Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(DEBUG_MID) << "DEBUG_MID Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+                    ELOG(DEBUG) << "DEBUG Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(DEBUG_KEY) << "DEBUG_KEY Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(MILESTONE_ALL) << "MILESTONE_ALL Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(MILESTONE_MID) << "MILESTONE_MID Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+                    ELOG(INFO) << "INFO Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(MILESTONE_KEY) << "MILESTONE_KEY Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(WARNING_ALL) << "WARNING_ALL Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(WARNING_MID) << "WARNING_MID Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+                    ELOG(WARNING) << "WARNING Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(WARNING_KEY) << "WARNING_KEY Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(ERROR_EASY) << "ERROR_EASY Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(ERROR_BY_USER) << "ERROR_BY_USER Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+                    ELOG(CRITICAL) << "CRITICAL Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+                    ELOG(CRITICALBAD) << "CRITICALBAD Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(ERROR_BY_CODER) << "ERROR_BY_CODER Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(ERROR_JAMMEDJOB) << "ERROR_JAMMEDJOB Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(ERROR_IN_SCIENCE) << "ERROR_IN_SCIENCE Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(ERROR_CATASTROPHE) << "ERROR_CATASTROPHE Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+            ELOG(SEVERITY_NONE) << "SEVERITY_NONE Log Severity Message from EvolvixBoostLogger of 2_Log_With_Debug_Settings";
+    
 
     E::Logger::Log_With_Default_Settings();
 
-    ELOG(DEBUG) << "3rd debug  message";
-    ELOG(INFO) << "3rd info  message";
-    ELOG(WARNING) << "3rd warning message";
-    ELOG(CRITICAL) << "3rd error message";
+            ELOG(DEBUG) << "3rd debug  message";
+            ELOG(INFO) << "3rd info  message";
+            ELOG(WARNING) << "3rd warning message";
+            ELOG(CRITICAL) << "3rd error message";
+            
+            
+    
+            ELOG(SEVERITY_ALL) << "SEVERITY_ALL Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(STATE_ALL) << "STATE_ALL Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(STATE_MID) << "STATE_MID Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(STATE_KEY) << "STATE_KEY Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(DEBUG_ALL) << "DEBUG_ALL Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(DEBUG_MID) << "DEBUG_MID Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+                    ELOG(DEBUG) << "DEBUG Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(DEBUG_KEY) << "DEBUG_KEY Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(MILESTONE_ALL) << "MILESTONE_ALL Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(MILESTONE_MID) << "MILESTONE_MID Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+                    ELOG(INFO) << "INFO Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(MILESTONE_KEY) << "MILESTONE_KEY Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(WARNING_ALL) << "WARNING_ALL Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(WARNING_MID) << "WARNING_MID Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+                    ELOG(WARNING) << "WARNING Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(WARNING_KEY) << "WARNING_KEY Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(ERROR_EASY) << "ERROR_EASY Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(ERROR_BY_USER) << "ERROR_BY_USER Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+                    ELOG(CRITICAL) << "CRITICAL Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+                    ELOG(CRITICALBAD) << "CRITICALBAD Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(ERROR_BY_CODER) << "ERROR_BY_CODER Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(ERROR_JAMMEDJOB) << "ERROR_JAMMEDJOB Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(ERROR_IN_SCIENCE) << "ERROR_IN_SCIENCE Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(ERROR_CATASTROPHE) << "ERROR_CATASTROPHE Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+            ELOG(SEVERITY_NONE) << "SEVERITY_NONE Log Severity Message from EvolvixBoostLogger of 3_Log_With_Default_Settings";
+    
+    
+            
+            
 }
 
 TEST(Logger, Fast_Logging) {
     int a = 42;
     int b = 55;
-    ELOG(WARNING) << "first msg" << "second msg: " << a << b;
+    ELOG(WARNING_KEY) << "first msg" << "second msg: " << a << b;
 }
