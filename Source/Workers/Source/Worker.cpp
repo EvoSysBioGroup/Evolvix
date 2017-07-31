@@ -41,6 +41,9 @@
 #include <Evolvix_Headers/Workers/Worker.hpp>
 #include "Evolvix_Headers/Version.hpp"
 
+//      Logger is enabled. Use as: 
+//      ELOG( SEVERITY ) << "Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
 namespace E = ::Evolvix;
 namespace BFS = ::boost::filesystem;
 
@@ -67,49 +70,46 @@ int E::Worker::Initialize_And_Run(int argc, char* argv[]) {
                                                     //         Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
                                                     //         Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
                                                     //     }
-
-     std::cout << "Test: Direct output from cout (not ELOG): " <<    Detailed_Version_String.str()  << std::endl << std::endl;
+                                                    // std::cout << "Test: Direct output from cout (not ELOG): " <<    Detailed_Version_String.str()  << std::endl << std::endl;
         
-     ELOG(DEBUG)        << "DEBUG    Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
-     ELOG(INFO)         << "INFO     Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
-     ELOG(WARNING)      << "WARNING  Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
-  //    ELOG(ERROR)        << "ERROR    Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
-    ELOG(CRITICAL)     << "CRITICAL Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " <<  Detailed_Version_String.str() << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
+
+        ELOG(MILESTONE_ALL) << "Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " << EVOLVIX_VERSION_DISPLAY << " is starting ... " ; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+        ELOG(DEBUG_KEY)     << "Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant Details of Compiled Executable: " <<  Detailed_Version_String.str() << "  " ; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
 
 
-    try {
-        Set_Opts(argc, argv);
-        
-        if(Help_Opt_Used()) {
-                                                    //             std::stringstream Detailed_Version_String;
-                                                    //             Detailed_Version_String << std::endl << "This is the Evolvix Worker version " << EVOLVIX_VERSION_DISPLAY;
-                                                    //             if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {// 
-                                                    //                 Detailed_Version_String << std::endl << std::endl;
-                                                    //                 Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
-                                                    //                 Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
-                                                    //                 Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
-                                                    //             }
 
-                                                    //           std::cout << Detailed_Version_String.str() << std::endl << std::endl;
-            
-            std::cout << "Usage:  Worker_Name [Quest_File] [options]"
-                      << std::endl << std::endl
-                      << Opts_Desc << std::endl;
-            return 0;
-        }
-        
-        ELOG(INFO) << "INFO Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " << EVOLVIX_VERSION_DISPLAY << " is starting ... " ; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
-        
-        ///  todo add ELOG way to communicate with user
-        // std::cout << "Evolvix Worker Prototype Variant " << EVOLVIX_VERSION_DISPLAY << " is starting." << std::endl;
-        
-        Load_Quest();
-        Apply_Model_Changes();
-        Run();
-    } catch(const std::exception& Ex_rpar) {
-        ELOG(CRITICAL) << Ex_rpar.what();
+    Set_Opts(argc, argv);
+    if( Help_Opt_Used() ) {
+        std::cout << "Usage:  Worker_Name [Quest_File] [options]"
+                  << std::endl << Opts_Desc << std::endl;  return 0;
+    }
+
+    try {   Load_Quest();    } catch(const std::exception& Ex_rpar) {
+        ELOG(ERROR_JAMMEDJOB) 
+            <<  "Log Worker::Initialize_And_Run:  Load_Quest() caught Error: " 
+            <<  Ex_rpar.what();   
+        std::cout << "E::Worker::Initialize_And_Run --- Load_Quest() had problems. Exiting with return 1;" << std::endl;  
         return 1;
     }
+
+    try {   Apply_Model_Changes();    } catch(const std::exception& Ex_rpar) {
+        ELOG(ERROR_JAMMEDJOB) 
+            <<  "Log Worker::Initialize_And_Run:  Apply_Model_Changes() caught Error: " 
+            <<  Ex_rpar.what();   
+        std::cout << "E::Worker::Initialize_And_Run --- Apply_Model_Changes() had problems. Exiting with return 1;" << std::endl;  
+        return 1;
+    }
+
+    try {   Run();    } catch(const std::exception& Ex_rpar) {
+        ELOG(ERROR_JAMMEDJOB) 
+            <<  "Log Worker::Initialize_And_Run:  Evolvix Worker Task = Simulation of Model in Run() caught Error: " 
+            <<  Ex_rpar.what();   
+        std::cout << "E::Worker::Initialize_And_Run --- Run() had problems. Exiting with return 1;" << std::endl;  
+        return 1;
+    }
+
+    ELOG(MILESTONE_ALL) << "Log Worker::Initialize_And_Run:  Evolvix Worker Task has ended. " ; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
     return 0;
 }
 
@@ -140,7 +140,8 @@ void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
     ("Help,h", "Produce help message.")
     ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
     ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
-        "Change a field in the model. This overwrites data in the Quest file.");
+        "Change a field in the model. This overwrites data in the Quest file.\n"
+        "Change initial amount of Part or Rate by specifying:  Name1=Value1  Name2=Value2 ... ");
     
     Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
 }
@@ -163,7 +164,7 @@ void E::Worker::Load_Quest() {
         throw Worker_Exception("Failed to parse Quest file in the Worker.");
     }
     
-    ELOG(INFO) << "Using Quest file at " << Quest_Path;
+    ELOG(MILESTONE_ALL) << "Log Worker::Load_Quest:  Using Evolvix Quest file at " << Quest_Path; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
     
     EIR::Interface_Transformer Quest_Transform(Internal_Rep_ptr);
     Int_Rep = EIR::Interface_Output(Internal_Rep_ptr);
@@ -216,7 +217,7 @@ void E::Worker::Apply_Model_Changes() {
 
         if(!Success) {
             std::stringstream ss;
-            ss << "Could not change model. Invalid option. "
+            ss << "Could not change model due to invalid option. "  << "\t"
             << "Field: " << Change.Get_Field() << "\t"
             << "Value: " << Change.Get_Value();
             throw Worker_Exception(ss.str());
@@ -238,7 +239,9 @@ void E::Worker::Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar
             std::stringstream ss;
             ss << "Duplicated --Change_Model option. "
                << "Field: " << it->second.Get_Field();
-            ELOG(WARNING) << ss.str();
+            
+            ELOG( WARNING_ALL ) << "Log Worker::Warn_If_Duplicates: Duplicated option in Changed_Model: " << ss.str();   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
         }
         it = Changes_Set.upper_bound(it->first);
     }

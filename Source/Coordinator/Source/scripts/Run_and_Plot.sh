@@ -201,6 +201,7 @@ echo -e "The Raw Time Series data and new PDFs were generated in Results/Most_Re
 echo -e "\nA copy of all files will soon be transferred to Results/Temporary/eData_${DATE_AND_TIME}\n\n\n" | tee -a "${FIXED_LOG_PATH}"
 echo -e "\nAfter copying the Overview PDF will be opened from Results/Temporary/eData_${DATE_AND_TIME} " | tee -a "${FIXED_LOG_PATH}"
 echo -e "\nThis Evolvix Prototype Run_and_Plot.sh script will exit after calling your PDF viewer. \n" | tee -a "${FIXED_LOG_PATH}"
+echo -e "\n--==CompletionSign_of_EvolvixBatchRun==--\n\n" | tee -a "${FIXED_LOG_PATH}"
 
 
 ###  add a "v" to get "cp -rv"   to get a full log of all files copied:
@@ -238,3 +239,5 @@ $open_pdf_cmd "Results/Temporary/eData_${DATE_AND_TIME}/PDFs/TS_Overview.pdf"   
 # cp -r "${FIXED_LOG_PATH}" "Results/Temporary/eData_${DATE_AND_TIME}/"
 # mv "Results/Temporary/Most_Recent/Log/" "Results/Temporary/eData_${DATE_AND_TIME}" | tee -a "${FIXED_LOG_PATH}"
 
+
+exit 0

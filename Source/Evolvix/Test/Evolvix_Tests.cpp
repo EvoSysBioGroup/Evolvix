@@ -75,7 +75,7 @@ int main(int argc, char **argv) {
 class Prog_Opts_Tests : public ::testing::Test {
 protected:
     virtual void SetUp() {
-        Run_Regex = boost::regex("completed.  Exiting.");
+        EvolvixBatchRunCompleted_Regex = boost::regex("--==CompletionSign_of_EvolvixBatchRun==--");
 
         BFS::current_path(Build_Dir);
     }
@@ -117,7 +117,7 @@ protected:
         return false;
     }
 
-    boost::regex Run_Regex;
+    boost::regex EvolvixBatchRunCompleted_Regex;
 };
 
 TEST_F(Prog_Opts_Tests, Help) {
@@ -153,7 +153,7 @@ TEST_F(Prog_Opts_Tests, Default_Quest_Is_There) {
 
     //check that the worker ran successfully
     EXPECT_EQ(0, Run_Info.first); //ret code should be 0
-    EXPECT_TRUE(Regex_Found(Run_Info.second, Run_Regex));
+    EXPECT_TRUE(Regex_Found(Run_Info.second, EvolvixBatchRunCompleted_Regex));
 }
 
 TEST_F(Prog_Opts_Tests, Bad_Quest_Path) {
@@ -179,8 +179,8 @@ TEST_F(Prog_Opts_Tests, Non_Default_Quest) {
     //check that the worker ran
     EXPECT_EQ(0, Info_Positional.first);
     EXPECT_EQ(0, Info_Explicit.first);
-    EXPECT_TRUE(Regex_Found(Info_Positional.second, Run_Regex));
-    EXPECT_TRUE(Regex_Found(Info_Explicit.second,   Run_Regex));
+    EXPECT_TRUE(Regex_Found(Info_Positional.second, EvolvixBatchRunCompleted_Regex));
+    EXPECT_TRUE(Regex_Found(Info_Explicit.second,   EvolvixBatchRunCompleted_Regex));
 }
 
 TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
@@ -193,7 +193,7 @@ TEST_F(Prog_Opts_Tests, Help_Does_Not_Run_Quest) {
     EXPECT_TRUE(Regex_Found(Run_Info.second, boost::regex("options")));
     
     //check that the worker did not run
-    EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
+    EXPECT_FALSE(Regex_Found(Run_Info.second, EvolvixBatchRunCompleted_Regex));
     
 }
 
@@ -209,7 +209,7 @@ TEST_F(Prog_Opts_Tests, Parse_Quest_Only) {
     BFS::remove("Default_Quest.Evolvix.txt");
     
     //check that the worker did not run
-    EXPECT_FALSE(Regex_Found(Run_Info.second, Run_Regex));
+    EXPECT_FALSE(Regex_Found(Run_Info.second, EvolvixBatchRunCompleted_Regex));
     
 }
 
