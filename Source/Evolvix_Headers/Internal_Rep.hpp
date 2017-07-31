@@ -48,7 +48,26 @@
 #include "Internal_Rep/Interface_Output.hpp"
 #include "Internal_Rep/Interface_Transformer.hpp"
 
-
+#include <Evolvix_Headers/Logger.hpp>
+////////////////////////////////////////////////////////////////////////////////
+//
+//  Logging in Evolvix Cpp Code requires 
+//
+//          #include <Evolvix_Headers/Logger.hpp>
+//
+//  as include file on top of any header file of Evolvix code using the 
+//  EvolvixBoostLogger (written by Kurt Ehlert 2015 using Boost). This file defines
+//  the macros we use. For sending a message to the Logger (stout + File),
+//  add this to your code, choosing an appropriate SeverityMacro:
+//              
+//      ELOG( SEVERITY ) << "Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+//
+//  The macro does not evaluate the insertion operators unless
+//  the message will actually be recorded, so you do not have to
+//  worry about unrecorded messages slowing down the code.
+//  (List of SeverityMacros was expanded by Lion 2017-07-27)
+//
+////////////////////////////////////////////////////////////////////////////////
 
 
 ////////////////////////////////////////////////////////////////////////////////

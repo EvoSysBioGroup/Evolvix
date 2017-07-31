@@ -63,5 +63,31 @@ void E::Worker_DAE_IDAS_Dense::Run() {
     TSM.Initialize(Int_Rep);
     
     std::cout << "Starting the DAE_IDAS_Dense Worker" << std::endl << std::endl;
+    
+    
+    
+                ////
+                //   Print raw parsed debug file if necessary
+                ////
+    
+                if (1 == 1) {
+
+                    std::stringstream Debug_Protobuf_Filename;
+                    Debug_Protobuf_Filename << "Formatted_Protobuf_Base_Filename.str()" << ".2-debug-beforeSimulation.txt";
+        
+                    // std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+                    // output << Int_Rep.Internal_Rep_ptr->DebugString();          
+                    
+                        ELOG(STATE_ALL) << "Full detailed quest data from EIR before starting and after initializing simulation: \n\n" 
+                         << Int_Rep.Internal_Rep_ptr->DebugString();          
+                            // Int_Rep      is      Evolvix::Internal_Rep::Interface_Output 
+                            // and has a public     Protobuf::Quest* Internal_Rep_ptr   
+                            // that can give a ->DebugString()
+
+                    // output.close();
+                }
+    
+    
+    
     DAE_Solver.Start(TSM);
 }

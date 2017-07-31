@@ -53,10 +53,7 @@
 //  Add this on top of any header of Evolvix code using the Logger:
 //      #include <Evolvix_Headers/Logger.hpp>
 //  Use Logger as:             
-//      ELOG(Severity) << "Severity Log Call_from_FunctionNameID: Logged_Message_saying"; // Severity::=  DEBUG or INFO or WARNING or ERROR or CRITICAL 
-//  with these Severity level-macro's for messages: 
-//      DEBUG or INFO or WARNING or ERROR or CRITICAL 
-//
+//      ELOG( SEVERITY ) << "Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
 ///             The macro does not evaluate the insertion operators unless
 ///             the message will actually be recorded, so you do not have to
 ///             worry about unrecorded messages slowing down the code.

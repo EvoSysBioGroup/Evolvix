@@ -95,21 +95,30 @@ EPB::Quest* Evolvix::Parser::Parse_Quest_File(const std::string Quest_File_Path)
     //    [----------] Global test environment set-up.
     //    [ RUN      ] SampleParserTests.firstTest
     //                 ========== Parse Start ==========
-    std::cout << "             ========== Parse Start =========="  << std::endl;  //"<<=== Parse Start"
+    //"<<=== Parse Start"
+    ELOG( MILESTONE_ALL ) << "Log Evolvix::Parser::Parse_Quest_File: ========== Parsing Started ===========";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+    std::cout <<             "                                       ========== Parsing Started ==========="  << std::endl; 
     eParser.c_QuestFile();
-    std::cout << "             ========== Parse End   =========="  << std::endl;  //"<<=== Parse End"
-    //std::cout << Internal_Rep_ptr->DebugString();
+    std::cout <<             "                                       ========== Parsing Finished =========="  << std::endl; 
+    ELOG( MILESTONE_ALL ) << "Log Evolvix::Parser::Parse_Quest_File: ========== Parsing Finished ==========";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+
+    // std::cout << myNewQuest->DebugString();  // myNewQuest is an  Internal_Rep_ptr
     
     int totalErrors = 0;
     if (eParser.getNumberOfSyntaxErrors()){
         totalErrors = (int)eParser.getNumberOfSyntaxErrors();
-        ELOG(CRITICAL) << "The parser threw " << eParser.getNumberOfSyntaxErrors() << " errors while parsing.\n\n";
+        ELOG(ERROR_JAMMEDJOB) << "Log Evolvix::Parser::Parse_Quest_File: The parser threw " 
+        << eParser.getNumberOfSyntaxErrors() << " errors while parsing.\n";
     }
     if (eLexer.getNumberOfSyntaxErrors()){
         totalErrors += (int)eLexer.getNumberOfSyntaxErrors();
-        ELOG(CRITICAL) << "The lexer threw " << eLexer.getNumberOfSyntaxErrors() << " errors while lexing.\n\n";
+        ELOG(ERROR_JAMMEDJOB) << "Log Evolvix::Parser::Parse_Quest_File: The lexer threw " 
+        << eLexer.getNumberOfSyntaxErrors() << " errors while lexing.\n";
     }
     if (totalErrors){
+        ELOG(ERROR_JAMMEDJOB) << "Log Evolvix::Parser::Parse_Quest_File: There were "
+        << totalErrors << " errors thrown while processing the Quest file.\n";
         throw ::Evolvix::Parser_Exception("There were errors thrown while processing the Quest file.");
     }
     

@@ -133,7 +133,7 @@ void E::Coordinator::Write_EPB_To_File(EPB::Quest* quest_ptr, BFS::path output_f
         std::stringstream exception_msg;
         exception_msg << "Error in the coordinator: Failed to write protobuf file: \"" <<
         output_file_path << "\" to disk";
-        ELOG(CRITICAL) << exception_msg.str();
+        ELOG(ERROR_JAMMEDJOB) << exception_msg.str();
         throw E::Coordinator_Exception(exception_msg.str());
     }
     output.close();
@@ -145,12 +145,12 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
     try {
         Internal_Rep_ptr = Parse_Quest(quest_file_path);
     } catch (::Evolvix::Parser_Exception parser_excp) {
-        ELOG(CRITICAL) << parser_excp.what();
+        ELOG(ERROR_JAMMEDJOB) << parser_excp.what();
         exit(1);
     }
 
     ////
-    //   Dump Evolvix protobuf to disk
+    //   Dump raw parsed Evolvix protobuf to disk
     ////
     
     time_t Right_Now;
@@ -169,13 +169,13 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
     Write_EPB_To_File(Internal_Rep_ptr, BFS::path(Formatted_Protobuf_Filename.str()));
     
     ////
-    //   Print debug file if necessary
+    //   Print raw parsed debug file if necessary
     ////
     
     if (1 == 1) {
 
         std::stringstream Debug_Protobuf_Filename;
-        Debug_Protobuf_Filename << Formatted_Protobuf_Base_Filename.str() << ".debug.txt";
+        Debug_Protobuf_Filename << Formatted_Protobuf_Base_Filename.str() << ".1-debug-parsed.txt";
         
         std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
         output << Internal_Rep_ptr->DebugString();
@@ -198,7 +198,12 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
     
      run_cmd << quest_file_path.string() << "\" \"" << Formatted_Protobuf_Base_Filename.str() << "\" ";
      
-     //std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
+     
+     ///////// Lion 2017 this is where multiple runs will go in...
+     
+     
+     
+     std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
      
      EIR::Interface_Output Quest_Read(Internal_Rep_ptr);
      Evolvix::uint64 Simulation_Count = 0;
@@ -206,9 +211,14 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
      for (Evolvix::Task_ID Current_Task_ID = 0; Current_Task_ID < Quest_Read.Get_EIR__Task__ID_Maximal(); Current_Task_ID++)
      {
          if ( !Quest_Read.Get_EIR__Task__Exists( Current_Task_ID )){}//{throw exception}
-         for (Evolvix::Simulation_ID Current_Simulation_ID = 0; Current_Simulation_ID < Quest_Read.Get_EIR__Simulation__ID_Maximal(); Current_Simulation_ID++)
+         
+         for (  Evolvix::Simulation_ID Current_Simulation_ID = 0; 
+                Current_Simulation_ID < Quest_Read.Get_EIR__Simulation__ID_Maximal(); 
+                Current_Simulation_ID++
+         )
          {
          Quest_Read.Set_EIR__Task__Task_ID(Current_Task_ID); // This currently does nothing, maybe some day it will...
+         
          switch(Quest_Read.Get_EIR__Simulation__Type(Current_Simulation_ID)){
          
          case 0:
@@ -219,6 +229,7 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
          run_cmd << "stochastic";
          Simulation_Count++; // = Simulation_Count + num_sims_run
          break;
+         
          case 1:
          if(!Quest_Read.Get_EIR__SSA_SDM_Task__Exists(Current_Task_ID)){}//{throw exception}
          run_cmd << "deterministic";
@@ -229,7 +240,7 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
          run_cmd << "\"";
          #endif
          
-         //std::cout << run_cmd.str().c_str() << std::endl;
+         std::cout << run_cmd.str().c_str() << std::endl;
          std::system(run_cmd.str().c_str());
          }
      }

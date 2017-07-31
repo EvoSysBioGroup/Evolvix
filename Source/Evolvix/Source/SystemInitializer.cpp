@@ -72,16 +72,16 @@ Opts_Desc("Allowed options")
         Initialize_Options(argc, argv);
         
         if(Help_Opt_Used()) {
-            std::stringstream Detailed_Version_String;
-            Detailed_Version_String << std::endl << "This is Evolvix version " << EVOLVIX_VERSION_DISPLAY;
-            if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
-                Detailed_Version_String << std::endl << std::endl;
-                Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
-                Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
-                Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
-            }
-
-            std::cout << Detailed_Version_String.str() << std::endl << std::endl;
+                                        //             std::stringstream Detailed_Version_String;
+                                        //             Detailed_Version_String << std::endl << "This is Evolvix version " << EVOLVIX_VERSION_DISPLAY;
+                                        //             if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
+                                        //                 Detailed_Version_String << std::endl << std::endl;
+                                        //                 Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
+                                        //                 Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
+                                        //                 Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
+                                        //             }
+                                        // 
+                                        //             std::cout << Detailed_Version_String.str() << std::endl << std::endl;
             
             std::cout << "Usage:  Evolvix [options] [[-Q] Quest_File]"
                       << std::endl << std::endl
@@ -91,6 +91,24 @@ Opts_Desc("Allowed options")
         }
         
         ELOG(INFO) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is ready.";
+        
+        std::stringstream Detailed_Version_String;
+        Detailed_Version_String   
+                << "Worker Prototype DisplayVariant= "  << EVOLVIX_VERSION_DISPLAY
+                << "  , PublicReleaseMerge= "           << EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE
+                << "  , VersionMerge= "                 << EVOLVIX_VERSION_MERGE
+                << "  , Based on recent GitCommit= "    << EVOLVIX_GIT_SHA1_RECENT
+                << "  , from GitBranch= "               << EVOLVIX_GIT_BRANCH_RECENT
+                << "  , of GitDeveloper= "              << EVOLVIX_GIT_USER_NAME
+                ;
+
+            ELOG(MILESTONE_ALL) << "Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant " << EVOLVIX_VERSION_DISPLAY << " is starting ... " ; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+            ELOG(DEBUG_KEY)     << "Log Worker::Initialize_And_Run:  Evolvix Worker Prototype Variant Details of Compiled Executable: " <<  Detailed_Version_String.str() << "  " ; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+        
+        
+        
+        
         
 #ifdef _WIN32
         char *pathbuff = new char[_MAX_PATH];
@@ -105,7 +123,7 @@ Opts_Desc("Allowed options")
         Application_File_Path.remove_filename();
 
     } catch(const std::exception& Ex_rpar) {
-        ELOG(CRITICAL) << Ex_rpar.what();
+        ELOG(ERROR_JAMMEDJOB) << Ex_rpar.what();
         std::stringstream exception_msg;
         exception_msg << "The Evolvix initializer failed to initialize correctly." <<
         "The exception thrown was: " << Ex_rpar.what();
@@ -156,7 +174,7 @@ bool E::SystemInitializer::Help_Opt_Used() const {
 void E::SystemInitializer::Execute_And_Monitor() {
 // Figure out what to run, run it, then keep an eye on it to make sure it's working.
     
-    ELOG(INFO) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is ready.";
+    ELOG(MILESTONE_ALL) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is ready.";
 
     
     Evolvix::CommandLineUI cmd_line(Opts_Desc, Pos_Opts_Desc, Var_Map, Application_File_Path);

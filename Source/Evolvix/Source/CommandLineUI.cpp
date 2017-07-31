@@ -87,34 +87,55 @@ Application_File_Path(application_file_path)
 
 E::CommandLineUI::CommandLineUI(int argc, char* argv[]) {
     try {
+    
+
+    std::stringstream Detailed_Version_String;
+    Detailed_Version_String   
+            << "CommandLineUI Prototype DisplayVariant= "  << EVOLVIX_VERSION_DISPLAY
+            << "  , PublicReleaseMerge= "           << EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE
+            << "  , VersionMerge= "                 << EVOLVIX_VERSION_MERGE
+            << "  , Based on recent GitCommit= "    << EVOLVIX_GIT_SHA1_RECENT
+            << "  , from GitBranch= "               << EVOLVIX_GIT_BRANCH_RECENT
+            << "  , of GitDeveloper= "              << EVOLVIX_GIT_USER_NAME
+            ;
+        
+
+        ELOG(MILESTONE_ALL) << "Log E::CommandLineUI::CommandLineUI Prototype Variant " << EVOLVIX_VERSION_DISPLAY << " is starting ... " ; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+        ELOG(DEBUG_KEY)     << "Log E::CommandLineUI::CommandLineUI Prototype Variant Details of Compiled Executable: " <<  Detailed_Version_String.str() << "  " ; // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+    
+    
+    
+    
+    
         Set_Opts(argc, argv);
         
         if(Help_Opt_Used()) {
-            std::stringstream Detailed_Version_String;
-            Detailed_Version_String << std::endl << "This is the Evolvix command line interface version " << EVOLVIX_VERSION_DISPLAY;
-            if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
-                Detailed_Version_String << std::endl << std::endl;
-                Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
-                Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
-                Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
-            }
+                                                    // std::stringstream Detailed_Version_String;
+                                                    // Detailed_Version_String << std::endl << "This is the Evolvix command line interface version " << EVOLVIX_VERSION_DISPLAY;
+            
+                                                    //     if (EVOLVIX_VERSION_MERGE != EVOLVIX_PUBLIC_RELEASE_MERGE_VALUE) {
+                                                    //         Detailed_Version_String << std::endl << std::endl;
+                                                    //         Detailed_Version_String << "  Based most recently on commit: " << EVOLVIX_GIT_SHA1_RECENT << std::endl;
+                                                    //         Detailed_Version_String << "  While working on branch:       " << EVOLVIX_GIT_BRANCH_RECENT << std::endl;
+                                                    //         Detailed_Version_String << "  This binary was compiled by:   " << EVOLVIX_GIT_USER_NAME;
+                                                    //     }
+                                                    // std::cout << "Test: Direct output from cout (not ELOG): " <<    Detailed_Version_String.str()  << std::endl << std::endl;
 
-            std::cout << Detailed_Version_String.str() << std::endl << std::endl;
             
             std::cout << "Usage:  Evolvix [options] [[-Q] Quest_File]"
                       << std::endl << std::endl
                       << Opts_Desc << std::endl;
         }
         
-        /// \todo add ELOG way to communicate with user
-        ELOG(INFO) << "Evolvix Version " << EVOLVIX_VERSION_DISPLAY << " is starting.";
-        // Severity:=  one of MAXALL, DEBUGMAX, DEBUG, DEBUGMIN, INFOMAX, INFO, INFOMIN, WARNMAX, WARNING, WARNMIN, ERRORTRIVIAL, ERRORCOMPUTE, ERRORSCIENCE, CRITICALBAD, CATASTROPHE, MINALL 
+ 
         
     } catch(const std::exception& Ex_rpar) {
-        ELOG(CRITICALBAD) << Ex_rpar.what();
+        ELOG(ERROR_JAMMEDJOB) << Ex_rpar.what();
         std::stringstream exception_msg;
         exception_msg << "An Evolvix command line interface failed to initialize correctly." <<
         "The exception thrown was: " << Ex_rpar.what();
+        
         exit(1);
         // - OR -
         //throw CLUI_Exception(exception_msg.str());
@@ -181,14 +202,15 @@ void E::CommandLineUI::Run() {
             exception_msg << std::endl << "The quest file: " << quest_file_path << " was not found." << std::endl;
             exception_msg << "Please check that the name is correct and that the file exists." << std::endl << std::endl;
         }
-        ELOG(CRITICALBAD) << exception_msg.str();
+        ELOG(ERROR_JAMMEDJOB) << exception_msg.str();
         
         exit(1);
         // - OR -
         //throw CLUI_Exception(exception_msg.str());
     }
 
-    std::cout << "Processing quest file: " << quest_file_path << std::endl << std::endl;
+    ELOG( MILESTONE_ALL ) << "Log E::CommandLineUI::Run: Processing quest file: " << quest_file_path ;   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
 
     Evolvix::Coordinator local_coord(Application_File_Path);
 
