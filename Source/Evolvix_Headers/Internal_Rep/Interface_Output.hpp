@@ -200,9 +200,9 @@ namespace Evolvix {
             virtual std::string               Get_EIR__Action__PropensityFunction_MuParserString( Evolvix::Item_ID ) const; 
             virtual std::vector<Item_ID>      Get_EIR__Action__AffectedBy_Part__ID( Evolvix::Action_ID) const;
             virtual bool                      Get_EIR__Action__AffectedBy_Part__Exists( Evolvix::Action_ID) const;
-            std::string               Get_EIR__Action__AffectedBy_Part__Memo_ID( Evolvix::Action_ID, Evolvix::Part_ID) const;
+            std::string                       Get_EIR__Action__AffectedBy_Part__Memo_ID( Evolvix::Action_ID, Evolvix::Part_ID) const;
             virtual std::vector<std::string>  Get_EIR__Part_Memo_IDs() const;
-            virtual Evolvix::Item_ID                   Get_EIR__Action__Affects_Part__ID_Maximal(Evolvix::Action_ID) const;
+            virtual Evolvix::Item_ID          Get_EIR__Action__Affects_Part__ID_Maximal(Evolvix::Action_ID) const;
             virtual bool                      Get_EIR__Action__Affects_Part__Exists(Evolvix::Action_ID) const;
             Evolvix::Item_ID                  Get_EIR__Action__Affects_Part__ID( Evolvix::Action_ID, Evolvix::Part_ID ) const;
             virtual double                    Get_EIR__Action__Affects_Part__NetChange_in_PartAmount_AfterAction( Evolvix::Action_ID, Evolvix::Part_ID ) const;

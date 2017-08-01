@@ -91,7 +91,23 @@ void E::Worker_CFD::Define_Extra_Opts(int argc, char* argv[]) {
 }
 
 void E::Worker_CFD::Run() {
-    ELOG(INFO) << "Starting the CFD Worker.";
+    ELOG(MILESTONE_ALL) << "Starting the CFD Worker.";
+
+        // Record raw protobuff debug file if necessary
+        //      std::stringstream Debug_Protobuf_Filename;
+        //      Debug_Protobuf_Filename  << "Formatted_Protobuf_Base_Filename.str()" << ".2-SSA_SDM_Worker-beforeSimulation.txt";
+        //      std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+        //      output << Int_Rep.Internal_Rep_ptr->DebugString();      
+        //      output.close();
+
+    
+        ELOG(STATE_ALL) << "Log E::Worker_CFD::Run:  Full detailed EIR Quest data with rate equations in EIR from Interface_Transformer.cpp after initializing and before starting the Worker_CFD simulation: \n\n" 
+         << Int_Rep.Internal_Rep_ptr->DebugString();          
+            // Item     Int_Rep      is      of Type Evolvix::Internal_Rep::Interface_Output 
+            // and has a public     Item    Internal_Rep_ptr   of Type   Protobuf::Quest*    which can give a ->DebugString()
+
+    
+    
     Check_Prog_Opts();
     Load_Info_For_CFD();
     //Load_Experimental_Data(Int_Rep.Get_EIR__Part__ID_Maximal());
@@ -122,7 +138,7 @@ void E::Worker_CFD::Run() {
         assert(false); //should never reach this
     }
     
-    ELOG(INFO) << "CFD Worker finished.";
+    ELOG(MILESTONE_ALL) << "CFD Worker finished.";
 }
 
 void E::Worker_CFD::Check_Prog_Opts() const {

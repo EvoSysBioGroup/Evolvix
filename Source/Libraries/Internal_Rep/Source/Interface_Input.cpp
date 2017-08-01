@@ -211,7 +211,7 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
 {
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) {
         
-            ELOG(ERROR_JAMMEDJOB) << "Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid Part:   " << Part_Name_rpar; 
+            ELOG(ERROR_JAMMEDJOB) << "Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid Part:  >>> " << Part_Name_rpar; 
              //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
         throw "Attemped to add invalid part to an action's events.";
     
@@ -249,6 +249,20 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         Part_Modifying_ptr = Transformation_ptr->add_part_ratemodifying();
         Part_Modifying_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
     }
+            else if(Interaction_rpar == "ProducedNegative") {
+                EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
+                Part_Affected_ptr = Transformation_ptr->add_part_produced();
+                Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+                Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+                Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
+            }
+            else if(Interaction_rpar == "CalculatedNotConsumedFactor") {
+                EPB::Field_Action_PartTransformation_ExponentialWaitingTime_Action_Event_Part_Affected* Part_Affected_ptr;
+                Part_Affected_ptr = Transformation_ptr->add_part_produced();
+                Part_Affected_ptr->mutable_part_id()->set_current_id(Part_Name_To_ID_Map[Part_Name_rpar]);
+                Part_Affected_ptr->set_part_amount_change_size_static(to_double(Amount_vpar));
+                Part_Affected_ptr->set_change_sign(to_double(Sign_vpar));
+            }    
     else {
     
         ELOG(ERROR_BY_CODER) << "Log EIR::Interface_Input::Add_Part_Transformation: Attempted to add to the events of an Action the invalid type of Part transformation:   " << Interaction_rpar; 
@@ -406,7 +420,9 @@ void EIR::Interface_Input::Set_EIR__Simulation__SSA_SDM_Details(const Evolvix::S
 
 void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
                                                          const Evolvix::Part_ID PT_ID,
-                                                         const std::string& Init_Value)
+                                                         const std::string& Init_Value ,
+                                                         const std::string& EvolvixCalc_InitialAmount
+)
 {
     
     Internal_Rep_ptr->mutable_part((int)PT_ID)->

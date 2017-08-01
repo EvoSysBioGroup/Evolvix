@@ -57,37 +57,33 @@ void E::Worker_DAE_IDAS_Dense::Run() {
 
 
     std::cout << "Initializing the DAE_IDAS_Dense Worker" << std::endl << std::endl;
+    ELOG(MILESTONE_ALL) << "Initializing the DAE_IDAS_Dense Worker.";
     DAE_Solver.Initialize(Int_Rep);
     
     E::Query::TimeSeries_Amounts_Manager TSM;
     TSM.Initialize(Int_Rep);
     
     std::cout << "Starting the DAE_IDAS_Dense Worker" << std::endl << std::endl;
-    
-    
-    
-                ////
-                //   Print raw parsed debug file if necessary
-                ////
-    
-                if (1 == 1) {
+    ELOG(MILESTONE_ALL) << "Starting the DAE_IDAS_Dense Worker.";
 
-                    std::stringstream Debug_Protobuf_Filename;
-                    Debug_Protobuf_Filename << "Formatted_Protobuf_Base_Filename.str()" << ".2-debug-beforeSimulation.txt";
-        
-                    // std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
-                    // output << Int_Rep.Internal_Rep_ptr->DebugString();          
-                    
-                        ELOG(STATE_ALL) << "Full detailed quest data from EIR before starting and after initializing simulation: \n\n" 
-                         << Int_Rep.Internal_Rep_ptr->DebugString();          
-                            // Int_Rep      is      Evolvix::Internal_Rep::Interface_Output 
-                            // and has a public     Protobuf::Quest* Internal_Rep_ptr   
-                            // that can give a ->DebugString()
 
-                    // output.close();
-                }
+        // Record raw protobuff debug file if necessary
+        //      std::stringstream Debug_Protobuf_Filename;
+        //      Debug_Protobuf_Filename  << "Formatted_Protobuf_Base_Filename.str()" << ".2-DAE_IDAS_Dense-beforeSimulation.txt";
+        //      std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+        //      output << Int_Rep.Internal_Rep_ptr->DebugString();      
+        //      output.close();
+
+    
+        ELOG(STATE_ALL) << "Log E::Worker_DAE_IDAS_Dense::Run:  Full detailed EIR Quest data with rate equations in EIR from Interface_Transformer.cpp after initializing and before starting the DAE_IDAS_Dense simulation: \n\n" 
+         << Int_Rep.Internal_Rep_ptr->DebugString();          
+            // Item     Int_Rep      is      of Type Evolvix::Internal_Rep::Interface_Output 
+            // and has a public     Item    Internal_Rep_ptr   of Type   Protobuf::Quest*    which can give a ->DebugString()
+
     
     
     
     DAE_Solver.Start(TSM);
+    ELOG(MILESTONE_ALL) << "DAE_IDAS_Dense finished.";
+    
 }

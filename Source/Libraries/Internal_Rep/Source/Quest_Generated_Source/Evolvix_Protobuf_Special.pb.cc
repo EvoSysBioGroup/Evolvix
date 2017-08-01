@@ -155,7 +155,12 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Model_Sections));
   MassActionAlgebra_Model_descriptor_ = file->message_type(1);
-  static const int MassActionAlgebra_Model_offsets_[4] = {
+  static const int MassActionAlgebra_Model_offsets_[9] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, name_brief_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, name_explicit_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, name_summarizing_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, name_technical_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, name_synonyms_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, model_infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, model_errors_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Model, time_current_simulated_),
@@ -173,16 +178,35 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(MassActionAlgebra_Model));
   MassActionAlgebra_Compartment_descriptor_ = file->message_type(2);
-  static const int MassActionAlgebra_Compartment_offsets_[9] = {
+  static const int MassActionAlgebra_Compartment_offsets_[28] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, name_brief_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, name_explicit_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, name_summarizing_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, name_technical_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, name_synonyms_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, dimension_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_size_core_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_size_boundary_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_sizeinactive_core_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_sizeinactive_boundary_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_temperature_core_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, relative_temperature_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placeseach_size_of_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placeseach_size_of_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesshut_size_of_inactive_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesshut_size_of_inactive_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesopen_size_of_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesopen_size_of_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesfree_size_of_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesfree_size_of_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesused_size_of_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placesused_size_of_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placerdice_size_of_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, placerdice_size_of_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, temperature_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, temperature_boundary_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, speed_meanof_allparticlesin_core_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, speed_meanof_allparticlesin_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, pressure_in_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, pressure_in_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, pressure_on_insideboundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, pressure_on_outsideboundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, particledensity_per_sizeofcore_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Compartment, particledensity_per_sizeofboundary_),
   };
   MassActionAlgebra_Compartment_reflection_ =
     new ::google::protobuf::internal::GeneratedMessageReflection(
@@ -196,14 +220,33 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(MassActionAlgebra_Compartment));
   MassActionAlgebra_Part_descriptor_ = file->message_type(3);
-  static const int MassActionAlgebra_Part_offsets_[7] = {
+  static const int MassActionAlgebra_Part_offsets_[26] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, name_brief_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, name_explicit_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, name_summarizing_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, name_technical_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, name_synonyms_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, dimension_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_core_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_boundary_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_inactive_core_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_size_inactive_boundary_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_temperature_core_),
-    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, relative_temperature_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, outside_placesused_in_size_of_outercompartmentcore_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, outside_placesused_in_size_of_outercompartmentboundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, inside_boundary_placeseach_size_of_boundary_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, inside_boundary_placeseach_size_of_boundary_outerdeepboundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, deepinside_compartment_placeseach_size_of_deepinnercore_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, deepinside_compartment_placeseach_size_of_deepinnerboundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, inside_boundary_of_boundary_core_spacename_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, inside_boundary_of_boundary_outerdeepboundary_spacename_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, deepinside_compartment_of_deepinnercore_spacename_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, deepinside_compartment_of_deepinnerboundary_spacename_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, temperatureof_particlesin_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, temperatureof_particlesin_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, speed_meanof_particlesin_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, speed_meanof_particlesin_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, speed_meanof_particles_hitting_boundary_to_outside_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, speed_meanof_particles_hitting_boundary_to_inside_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, pressure_in_core_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, pressure_in_boundary_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, pressure_on_boundary_to_outside_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(MassActionAlgebra_Part, pressure_on_boundary_to_inside_),
   };
   MassActionAlgebra_Part_reflection_ =
     new ::google::protobuf::internal::GeneratedMessageReflection(
@@ -497,7 +540,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Simulation_Does_Section_Fields));
   Field_Part_Population_descriptor_ = file->message_type(21);
-  static const int Field_Part_Population_offsets_[22] = {
+  static const int Field_Part_Population_offsets_[24] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, populationtype_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, populationtype_category_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, amount_initial_population_source_),
@@ -513,6 +556,8 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, part_amount_change_rate_total_compiled_latexspeaking_dae_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, part_amount_change_rate_total_compiled_latexshort_ode_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, part_amount_change_rate_total_compiled_latexshort_dae_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, part_amount_change_rate_total_compiled_vfgen_short_ode_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, part_amount_change_rate_total_compiled_vfgen_short_dae_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, part_amount_change_microoverview_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, affected_action_consuming_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Field_Part_Population, affected_action_modifying_),
@@ -985,331 +1030,379 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto() {
     "x.Internal_Rep.Protobuf\032\034Evolvix_Protobu"
     "f_Basic.proto\032\036Evolvix_Protobuf_General."
     "proto\"D\n\016Model_Sections\022\022\n\nModel_Type\030\001 "
-    "\001(\t\022\036\n\026Model_Definition_Error\030\002 \001(\t\"\276\001\n\027"
-    "MassActionAlgebra_Model\022\027\n\017Model_InfoBlo"
-    "ck\030\001 \001(\t\022\024\n\014Model_Errors\030\002 \001(\t\022!\n\026Time_C"
-    "urrent_Simulated\030\003 \001(\001:\0010\022Q\n\013Compartment"
-    "\030\004 \003(\0132<.Evolvix.Internal_Rep.Protobuf.M"
-    "assActionAlgebra_Compartment\"\367\002\n\035MassAct"
-    "ionAlgebra_Compartment\022\024\n\tDimension\030\001 \001("
-    "\001:\0010\022\035\n\022Relative_Size_Core\030\002 \001(\001:\0011\022!\n\026R"
-    "elative_Size_Boundary\030\003 \001(\001:\0011\022%\n\032Relati"
-    "ve_SizeInactive_Core\030\004 \001(\001:\0010\022)\n\036Relativ"
-    "e_SizeInactive_Boundary\030\005 \001(\001:\0010\022$\n\031Rela"
-    "tive_Temperature_Core\030\006 \001(\001:\0011\022(\n\035Relati"
-    "ve_Temperature_Boundary\030\007 \001(\001:\0011\022+\n Spee"
-    "d_MeanOf_AllParticlesIn_Core\030\010 \001(\001:\0011\022/\n"
-    "$Speed_MeanOf_AllParticlesIn_Boundary\030\t "
-    "\001(\001:\0011\"\224\002\n\026MassActionAlgebra_Part\022\024\n\tDim"
-    "ension\030\001 \001(\001:\0010\022\035\n\022Relative_Size_Core\030\002 "
-    "\001(\001:\0011\022!\n\026Relative_Size_Boundary\030\003 \001(\001:\001"
-    "1\022&\n\033Relative_Size_Inactive_Core\030\004 \001(\001:\001"
-    "0\022*\n\037Relative_Size_Inactive_Boundary\030\005 \001"
-    "(\001:\0010\022$\n\031Relative_Temperature_Core\030\006 \001(\001"
-    ":\0011\022(\n\035Relative_Temperature_Boundary\030\007 \001"
-    "(\001:\0011\"D\n\016Query_Sections\022\022\n\nQuery_Type\030\001 "
-    "\001(\t\022\036\n\026Query_Definition_Error\030\002 \001(\t\"A\n\rT"
-    "ask_Sections\022\021\n\tTask_Type\030\001 \001(\t\022\035\n\025Task_"
-    "Definition_Error\030\002 \001(\t\"\231\001\n\rPart_Sections"
-    "\022A\n\002Is\030\001 \001(\01325.Evolvix.Internal_Rep.Prot"
-    "obuf.Part_Is_Section_Fields\022E\n\004Does\030\003 \001("
-    "\01327.Evolvix.Internal_Rep.Protobuf.Part_D"
-    "oes_Section_Fields\"J\n\026Part_Is_Section_Fi"
-    "elds\022\021\n\tPart_Type\030\001 \001(\t\022\035\n\025Part_Definiti"
-    "on_Error\030\002 \001(\t\"d\n\030Part_Does_Section_Fiel"
-    "ds\022H\n\nPopulation\030\001 \001(\01324.Evolvix.Interna"
-    "l_Rep.Protobuf.Field_Part_Population\"\237\001\n"
-    "\017Action_Sections\022C\n\002Is\030\001 \001(\01327.Evolvix.I"
-    "nternal_Rep.Protobuf.Action_Is_Section_F"
-    "ields\022G\n\004Does\030\003 \001(\01329.Evolvix.Internal_R"
-    "ep.Protobuf.Action_Does_Section_Fields\"8"
-    "\n\030Action_Is_Section_Fields\022\034\n\024Action_Is_"
-    "Reversible\030\001 \001(\010\"\303\002\n\032Action_Does_Section"
-    "_Fields\022\220\001\n1PartTransformation_Exponenti"
-    "alWaitingTime_Forward\030\001 \001(\0132U.Evolvix.In"
-    "ternal_Rep.Protobuf.Field_Action_PartTra"
-    "nsformation_ExponentialWaitingTime\022\221\001\n2P"
-    "artTransformation_ExponentialWaitingTime"
-    "_Backward\030\002 \001(\0132U.Evolvix.Internal_Rep.P"
-    "rotobuf.Field_Action_PartTransformation_"
-    "ExponentialWaitingTime\"\231\001\n\rRate_Sections"
-    "\022A\n\002Is\030\001 \001(\01325.Evolvix.Internal_Rep.Prot"
-    "obuf.Rate_Is_Section_Fields\022E\n\004Does\030\003 \001("
-    "\01327.Evolvix.Internal_Rep.Protobuf.Rate_D"
-    "oes_Section_Fields\"J\n\026Rate_Is_Section_Fi"
-    "elds\022\021\n\tRate_Type\030\001 \001(\t\022\035\n\025Rate_Definiti"
-    "on_Error\030\002 \001(\t\"\216\001\n\030Rate_Does_Section_Fie"
-    "lds\022r\n\037Equation_ExponentialWaitingTime\030\001"
-    " \001(\0132I.Evolvix.Internal_Rep.Protobuf.Fie"
-    "ld_Rate_Equation_ExponentialWaitingTime\""
-    "\253\001\n\023TimeSeries_Sections\022G\n\002Is\030\001 \001(\0132;.Ev"
-    "olvix.Internal_Rep.Protobuf.TimeSeries_I"
-    "s_Section_Fields\022K\n\004Does\030\003 \001(\0132=.Evolvix"
-    ".Internal_Rep.Protobuf.TimeSeries_Does_S"
-    "ection_Fields\"\\\n\034TimeSeries_Is_Section_F"
-    "ields\022\027\n\017TimeSeries_Type\030\001 \001(\t\022#\n\033TimeSe"
-    "ries_Definition_Error\030\002 \001(\t\"x\n\036TimeSerie"
-    "s_Does_Section_Fields\022V\n\016Amount_Details\030"
-    "\001 \001(\0132>.Evolvix.Internal_Rep.Protobuf.Fi"
-    "eld_TimeSeries_Amount_Details\"\253\001\n\023Simula"
-    "tion_Sections\022G\n\002Is\030\001 \001(\0132;.Evolvix.Inte"
-    "rnal_Rep.Protobuf.Simulation_Is_Section_"
-    "Fields\022K\n\004Does\030\003 \001(\0132=.Evolvix.Internal_"
-    "Rep.Protobuf.Simulation_Does_Section_Fie"
-    "lds\"\236\002\n\034Simulation_Is_Section_Fields\022\027\n\017"
-    "Simulation_Type\030\001 \001(\t\022#\n\033Simulation_Defi"
-    "nition_Error\030\002 \001(\t\022X\n\017Details_SSA_SDM\030\003 "
-    "\001(\0132\?.Evolvix.Internal_Rep.Protobuf.Fiel"
-    "d_Simulation_Details_SSA_SDM\022f\n\026Details_"
-    "DAE_IDAS_dense\030\004 \001(\0132F.Evolvix.Internal_"
-    "Rep.Protobuf.Field_Simulation_Details_DA"
-    "E_IDAS_dense\"\267\004\n\036Simulation_Does_Section"
-    "_Fields\022Q\n\033Time_Duration_Maxmum_Source\030\001"
-    " \001(\0132,.Evolvix.Internal_Rep.Protobuf.Num"
-    "ber_Source\022\034\n\024Time_Duration_Maxmum\030\002 \001(\001"
-    "\022G\n\021Time_Start_Source\030\003 \001(\0132,.Evolvix.In"
-    "ternal_Rep.Protobuf.Number_Source\022\022\n\nTim"
-    "e_Start\030\004 \001(\001\022F\n\020Time_Stop_Source\030\005 \001(\0132"
-    ",.Evolvix.Internal_Rep.Protobuf.Number_S"
-    "ource\022\021\n\tTime_Stop\030\006 \001(\001\022\026\n\016Number_Of_Ru"
-    "ns\030\007 \001(\003\022\034\n\024Method_of_Simulation\030\010 \001(\t\0220"
-    "\n(Simulation_Type_Stochastic_Determinist"
-    "ic\030\t \001(\t\022-\n%Simulation_Type_Precise_Appr"
-    "oximation\030\n \001(\t\022/\n\'Computing_Time_Maxmum"
-    "_Expression_in_Sec\030\013 \001(\t\022$\n\034Computing_Ti"
-    "me_Maxmum_in_Sec\030\014 \001(\001\"\320\026\n\025Field_Part_Po"
-    "pulation\022D\n\016PopulationType\030\001 \001(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.String_Source\022n"
-    "\n\027PopulationType_Category\030\002 \001(\0162H.Evolvi"
-    "x.Internal_Rep.Protobuf.Field_Part_Popul"
-    "ation.PopulationType_Enum:\003DNE\022V\n Amount"
-    "_Initial_Population_Source\030\003 \001(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.Number_Source\022!"
-    "\n\031Amount_Initial_Population\030\004 \001(\001\022Z\n\034Amo"
-    "unt_ErrorTolerance_Source\030\005 \001(\01324.Evolvi"
-    "x.Internal_Rep.Protobuf.ErrorTolerance_S"
-    "ource\022L\n\025Amount_ErrorTolerance\030\006 \001(\0132-.E"
-    "volvix.Internal_Rep.Protobuf.ErrorTolera"
-    "nce\022^\n LazyUpdate_ErrorTolerance_Source\030"
-    "\007 \001(\01324.Evolvix.Internal_Rep.Protobuf.Er"
-    "rorTolerance_Source\022P\n\031LazyUpdate_ErrorT"
-    "olerance\030\010 \001(\0132-.Evolvix.Internal_Rep.Pr"
-    "otobuf.ErrorTolerance\022\221\001\n+Amount_Change_"
-    "Rate_CausedBy_Action_Compiled\030\t \003(\0132\\.Ev"
-    "olvix.Internal_Rep.Protobuf.Field_Part_P"
-    "opulation.Part_Amount_Change_Rate_Caused"
-    "By_Action\022;\n3Part_Amount_Change_Rate_Tot"
-    "al_Compiled_MuParser_ODE\030\014 \001(\t\022;\n3Part_A"
-    "mount_Change_Rate_Total_Compiled_MuParse"
-    "r_DAE\030\r \001(\t\022@\n8Part_Amount_Change_Rate_T"
-    "otal_Compiled_LatexSpeaking_ODE\030\016 \001(\t\022@\n"
-    "8Part_Amount_Change_Rate_Total_Compiled_"
-    "LatexSpeaking_DAE\030\017 \001(\t\022=\n5Part_Amount_C"
-    "hange_Rate_Total_Compiled_LatexShort_ODE"
-    "\030\020 \001(\t\022=\n5Part_Amount_Change_Rate_Total_"
-    "Compiled_LatexShort_DAE\030\021 \001(\t\022(\n Part_Am"
-    "ount_Change_MicroOverview\030\022 \001(\t\022s\n\031Affec"
-    "ted_Action_Consuming\030\023 \003(\0132P.Evolvix.Int"
-    "ernal_Rep.Protobuf.Field_Part_Population"
-    ".Part_Affects_Rate_Of_Action\022s\n\031Affected"
-    "_Action_Modifying\030\024 \003(\0132P.Evolvix.Intern"
-    "al_Rep.Protobuf.Field_Part_Population.Pa"
-    "rt_Affects_Rate_Of_Action\022t\n\032Affected_Ac"
-    "tion_Inhibiting\030\025 \003(\0132P.Evolvix.Internal"
-    "_Rep.Protobuf.Field_Part_Population.Part"
-    "_Affects_Rate_Of_Action\022u\n\033Affected_Acti"
-    "on_Stimulating\030\026 \003(\0132P.Evolvix.Internal_"
-    "Rep.Protobuf.Field_Part_Population.Part_"
-    "Affects_Rate_Of_Action\022g\n\020Action_Produci"
-    "ng\030\027 \003(\0132M.Evolvix.Internal_Rep.Protobuf"
-    ".Field_Part_Population.Part_IsAffectedBy"
-    "_Action\022K\n\025PopulationType_Source\030\030 \001(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.String_So"
-    "urce\032\302\004\n\'Part_Amount_Change_Rate_CausedB"
-    "y_Action\022J\n\025Action_Causing_Change\030\001 \001(\0132"
-    "+.Evolvix.Internal_Rep.Protobuf.Item_ID_"
-    "Core\022V\n!Rate_Equation_Type_Causing_Chang"
-    "e\030\002 \001(\0132+.Evolvix.Internal_Rep.Protobuf."
-    "Item_ID_Core\022\022\n\nNet_Change\030\003 \001(\001\022\023\n\013Chan"
-    "ge_Rate\030\004 \001(\t\0226\n.Change_Action_Rate_Equa"
-    "tion_Fragement_MuParser\030\007 \001(\t\022;\n3Change_"
-    "Action_Rate_Equation_Fragement_LatexSpea"
-    "king\030\010 \001(\t\0228\n0Change_Action_Rate_Equatio"
-    "n_Fragement_LatexShort\030\t \001(\t\0220\n(Change_T"
-    "otal_Equation_Fragement_MuParser\030\n \001(\t\0225"
-    "\n-Change_Total_Equation_Fragement_LatexS"
-    "peaking\030\013 \001(\t\0222\n*Change_Total_Equation_F"
-    "ragement_LatexShort\030\014 \001(\t\032V\n\033Part_Affect"
-    "s_Rate_Of_Action\0227\n\002ID\030\001 \001(\0132+.Evolvix.I"
-    "nternal_Rep.Protobuf.Item_ID_Core\032S\n\030Par"
-    "t_IsAffectedBy_Action\0227\n\002ID\030\001 \001(\0132+.Evol"
-    "vix.Internal_Rep.Protobuf.Item_ID_Core\"\360"
-    "\001\n\023PopulationType_Enum\022\007\n\003DNE\020\000\022\013\n\007Inval"
-    "id\020\001\022\013\n\007Unknown\020\002\022\020\n\014NoPopulation\020\003\022\032\n\026P"
-    "opulation_Unspecified\020\004\022\023\n\017Macro_AmountO"
-    "DE\020\005\022\023\n\017Meso_AmountFlex\020\006\022\025\n\021Meso_Amount"
-    "Normal\020\007\022\026\n\022Meso_AmountPoisson\020\010\022\024\n\020Meso"
-    "_AmountExact\020\t\022\031\n\025Micro_IndividualBased\020"
-    "\n\"\370\020\n6Field_Action_PartTransformation_Ex"
-    "ponentialWaitingTime\022O\n\031Rate_Equation_Na"
-    "me_Source\030\001 \001(\0132,.Evolvix.Internal_Rep.P"
-    "rotobuf.String_Source\022E\n\020Rate_Equation_I"
-    "D\030\002 \001(\0132+.Evolvix.Internal_Rep.Protobuf."
-    "Item_ID_Core\022\215\001\n\023Rate_Equation_Input\030\005 \003"
-    "(\0132p.Evolvix.Internal_Rep.Protobuf.Field"
-    "_Action_PartTransformation_ExponentialWa"
-    "itingTime.Action_Rate_Equation_Input\022;\n3"
-    "Action_Specific_Rate_Equation_Instantiat"
-    "ed_MuParser\030\006 \001(\t\022@\n8Action_Specific_Rat"
-    "e_Equation_Instantiated_LatexSpeaking\030\007 "
-    "\001(\t\022=\n5Action_Specific_Rate_Equation_Ins"
-    "tantiated_LatexShort\030\010 \001(\t\022\207\001\n\rPart_Cons"
-    "umed\030\t \003(\0132p.Evolvix.Internal_Rep.Protob"
-    "uf.Field_Action_PartTransformation_Expon"
-    "entialWaitingTime.Action_Event_Part_Affe"
-    "cted\022\207\001\n\rPart_Produced\030\n \003(\0132p.Evolvix.I"
+    "\001(\t\022\036\n\026Model_Definition_Error\030\002 \001(\t\"\262\002\n\027"
+    "MassActionAlgebra_Model\022\022\n\nName_Brief\030\037 "
+    "\001(\t\022\025\n\rName_Explicit\030  \001(\t\022\030\n\020Name_Summa"
+    "rizing\030! \001(\t\022\026\n\016Name_Technical\030\" \001(\t\022\025\n\r"
+    "Name_Synonyms\030# \003(\t\022\027\n\017Model_InfoBlock\030\001"
+    " \001(\t\022\024\n\014Model_Errors\030\002 \001(\t\022!\n\026Time_Curre"
+    "nt_Simulated\030\003 \001(\001:\0010\022Q\n\013Compartment\030\004 \003"
+    "(\0132<.Evolvix.Internal_Rep.Protobuf.MassA"
+    "ctionAlgebra_Compartment\"\206\010\n\035MassActionA"
+    "lgebra_Compartment\022\022\n\nName_Brief\030\037 \001(\t\022\025"
+    "\n\rName_Explicit\030  \001(\t\022\030\n\020Name_Summarizin"
+    "g\030! \001(\t\022\026\n\016Name_Technical\030\" \001(\t\022\025\n\rName_"
+    "Synonyms\030# \003(\t\022\024\n\tDimension\030\001 \001(\001:\0010\022\"\n\027"
+    "PlacesEach_Size_of_Core\030\002 \001(\001:\0011\022&\n\033Plac"
+    "esEach_Size_of_Boundary\030\003 \001(\001:\0011\022+\n Plac"
+    "esShut_Size_of_Inactive_Core\030\004 \001(\001:\0010\022/\n"
+    "$PlacesShut_Size_of_Inactive_Boundary\030\005 "
+    "\001(\001:\0010\022\"\n\027PlacesOpen_Size_of_Core\030\006 \001(\001:"
+    "\0011\022&\n\033PlacesOpen_Size_of_Boundary\030\007 \001(\001:"
+    "\0011\022\"\n\027PlacesFree_Size_of_Core\030\010 \001(\001:\0011\022&"
+    "\n\033PlacesFree_Size_of_Boundary\030\t \001(\001:\0011\022\""
+    "\n\027PlacesUsed_Size_of_Core\030\n \001(\001:\0011\022&\n\033Pl"
+    "acesUsed_Size_of_Boundary\030\013 \001(\001:\0011\022\"\n\027Pl"
+    "acerDice_Size_of_Core\030\014 \001(\001:\0011\022&\n\033Placer"
+    "Dice_Size_of_Boundary\030\r \001(\001:\0011\022\033\n\020Temper"
+    "ature_Core\030\016 \001(\001:\0011\022\037\n\024Temperature_Bound"
+    "ary\030\017 \001(\001:\0011\022+\n Speed_MeanOf_AllParticle"
+    "sIn_Core\030\020 \001(\001:\0011\022/\n$Speed_MeanOf_AllPar"
+    "ticlesIn_Boundary\030\021 \001(\001:\0011\022\033\n\020Pressure_i"
+    "n_Core\030\022 \001(\001:\0011\022\037\n\024Pressure_in_Boundary\030"
+    "\023 \001(\001:\0011\022%\n\032Pressure_on_InsideBoundary\030\024"
+    " \001(\001:\0011\022&\n\033Pressure_on_OutsideBoundary\030\025"
+    " \001(\001:\0011\022)\n\036ParticleDensity_per_SizeOfCor"
+    "e\030\026 \001(\001:\0011\022-\n\"ParticleDensity_per_SizeOf"
+    "Boundary\030\027 \001(\001:\0011\"\362\t\n\026MassActionAlgebra_"
+    "Part\022\022\n\nName_Brief\030\037 \001(\t\022\025\n\rName_Explici"
+    "t\030  \001(\t\022\030\n\020Name_Summarizing\030! \001(\t\022\026\n\016Nam"
+    "e_Technical\030\" \001(\t\022\025\n\rName_Synonyms\030# \003(\t"
+    "\022\024\n\tDimension\030\001 \001(\001:\0010\022=\n2Outside_Places"
+    "Used_in_Size_of_OuterCompartmentCore\030\002 \001"
+    "(\001:\0011\022A\n6Outside_PlacesUsed_in_Size_of_O"
+    "uterCompartmentBoundary\030\003 \001(\001:\0011\022;\n0Insi"
+    "de_Boundary_PlacesEach_Size_of_Boundary_"
+    "Core\030\006 \001(\001:\0011\022H\n=Inside_Boundary_PlacesE"
+    "ach_Size_of_Boundary_OuterDeepBoundary\030\007"
+    " \001(\001:\0011\022B\n7DeepInside_Compartment_Places"
+    "Each_Size_of_DeepInnerCore\030\004 \001(\001:\0011\022F\n;D"
+    "eepInside_Compartment_PlacesEach_Size_of"
+    "_DeepInnerBoundary\030\005 \001(\001:\0011\0224\n*Inside_Bo"
+    "undary_of_Boundary_Core_SpaceName\030\010 \001(\t:"
+    "\000\022A\n7Inside_Boundary_of_Boundary_OuterDe"
+    "epBoundary_SpaceName\030\t \001(\t:\000\022;\n1DeepInsi"
+    "de_Compartment_of_DeepInnerCore_SpaceNam"
+    "e\030\n \001(\t:\000\022\?\n5DeepInside_Compartment_of_D"
+    "eepInnerBoundary_SpaceName\030\013 \001(\t:\000\022)\n\036Te"
+    "mperatureOf_ParticlesIn_Core\030\014 \001(\001:\0011\022-\n"
+    "\"TemperatureOf_ParticlesIn_Boundary\030\r \001("
+    "\001:\0011\022(\n\035Speed_MeanOf_ParticlesIn_Core\030\016 "
+    "\001(\001:\0010\022,\n!Speed_MeanOf_ParticlesIn_Bound"
+    "ary\030\017 \001(\001:\0010\022=\n2Speed_MeanOf_Particles_H"
+    "itting_Boundary_to_Outside\030\020 \001(\001:\0010\022<\n1S"
+    "peed_MeanOf_Particles_Hitting_Boundary_t"
+    "o_Inside\030\021 \001(\001:\0010\022\033\n\020Pressure_in_Core\030\022 "
+    "\001(\001:\0011\022\037\n\024Pressure_in_Boundary\030\023 \001(\001:\0011\022"
+    "*\n\037Pressure_on_Boundary_to_Outside\030\024 \001(\001"
+    ":\0011\022)\n\036Pressure_on_Boundary_to_Inside\030\025 "
+    "\001(\001:\0011\"D\n\016Query_Sections\022\022\n\nQuery_Type\030\001"
+    " \001(\t\022\036\n\026Query_Definition_Error\030\002 \001(\t\"A\n\r"
+    "Task_Sections\022\021\n\tTask_Type\030\001 \001(\t\022\035\n\025Task"
+    "_Definition_Error\030\002 \001(\t\"\231\001\n\rPart_Section"
+    "s\022A\n\002Is\030\001 \001(\01325.Evolvix.Internal_Rep.Pro"
+    "tobuf.Part_Is_Section_Fields\022E\n\004Does\030\003 \001"
+    "(\01327.Evolvix.Internal_Rep.Protobuf.Part_"
+    "Does_Section_Fields\"J\n\026Part_Is_Section_F"
+    "ields\022\021\n\tPart_Type\030\001 \001(\t\022\035\n\025Part_Definit"
+    "ion_Error\030\002 \001(\t\"d\n\030Part_Does_Section_Fie"
+    "lds\022H\n\nPopulation\030\001 \001(\01324.Evolvix.Intern"
+    "al_Rep.Protobuf.Field_Part_Population\"\237\001"
+    "\n\017Action_Sections\022C\n\002Is\030\001 \001(\01327.Evolvix."
+    "Internal_Rep.Protobuf.Action_Is_Section_"
+    "Fields\022G\n\004Does\030\003 \001(\01329.Evolvix.Internal_"
+    "Rep.Protobuf.Action_Does_Section_Fields\""
+    "8\n\030Action_Is_Section_Fields\022\034\n\024Action_Is"
+    "_Reversible\030\001 \001(\010\"\303\002\n\032Action_Does_Sectio"
+    "n_Fields\022\220\001\n1PartTransformation_Exponent"
+    "ialWaitingTime_Forward\030\001 \001(\0132U.Evolvix.I"
     "nternal_Rep.Protobuf.Field_Action_PartTr"
-    "ansformation_ExponentialWaitingTime.Acti"
-    "on_Event_Part_Affected\022\207\001\n\022Part_RateModi"
-    "fying\030\013 \003(\0132k.Evolvix.Internal_Rep.Proto"
-    "buf.Field_Action_PartTransformation_Expo"
-    "nentialWaitingTime.Action_Part_Modifying"
-    "\022\210\001\n\023Part_RateIncreasing\030\014 \003(\0132k.Evolvix"
-    ".Internal_Rep.Protobuf.Field_Action_Part"
-    "Transformation_ExponentialWaitingTime.Ac"
-    "tion_Part_Modifying\022\210\001\n\023Part_RateDecreas"
-    "ing\030\r \003(\0132k.Evolvix.Internal_Rep.Protobu"
-    "f.Field_Action_PartTransformation_Expone"
-    "ntialWaitingTime.Action_Part_Modifying\022\034"
-    "\n\024Action_MicroOverview\030\016 \001(\t\032\245\001\n\032Action_"
-    "Rate_Equation_Input\022A\n\013Type_Source\030\001 \001(\013"
-    "2,.Evolvix.Internal_Rep.Protobuf.String_"
-    "Source\022D\n\016Content_Source\030\002 \001(\0132,.Evolvix"
-    ".Internal_Rep.Protobuf.String_Source\032\241\002\n"
-    "\025Action_Part_Modifying\022F\n\020Part_Name_Sour"
-    "ce\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf"
-    ".String_Source\022<\n\007Part_ID\030\002 \001(\0132+.Evolvi"
-    "x.Internal_Rep.Protobuf.Item_ID_Core\022W\n!"
-    "Part_Amount_for_Propensity_Source\030\005 \001(\0132"
-    ",.Evolvix.Internal_Rep.Protobuf.String_S"
-    "ource\022)\n!Part_Amount_for_Propensity_Stat"
-    "ic\030\006 \001(\001\032\271\003\n\032Action_Event_Part_Affected\022"
-    "F\n\020Part_Name_Source\030\001 \001(\0132,.Evolvix.Inte"
-    "rnal_Rep.Protobuf.String_Source\022<\n\007Part_"
-    "ID\030\002 \001(\0132+.Evolvix.Internal_Rep.Protobuf"
-    ".Item_ID_Core\022\023\n\013Change_Sign\030\005 \001(\001\022T\n\036Pa"
-    "rt_Amount_Change_Size_Source\030\006 \001(\0132,.Evo"
-    "lvix.Internal_Rep.Protobuf.String_Source"
-    "\022&\n\036Part_Amount_Change_Size_Static\030\007 \001(\001"
-    "\022W\n!Part_Amount_for_Propensity_Source\030\010 "
-    "\001(\0132,.Evolvix.Internal_Rep.Protobuf.Stri"
-    "ng_Source\022)\n!Part_Amount_for_Propensity_"
-    "Static\030\t \001(\001\"\237\014\n*Field_Rate_Equation_Exp"
-    "onentialWaitingTime\022\177\n\024Input_Part_Modify"
-    "ing\030\001 \003(\0132a.Evolvix.Internal_Rep.Protobu"
-    "f.Field_Rate_Equation_ExponentialWaiting"
-    "Time.Rate_Equation_Parameter\022\200\001\n\025Input_P"
-    "art_Inhibiting\030\002 \003(\0132a.Evolvix.Internal_"
-    "Rep.Protobuf.Field_Rate_Equation_Exponen"
-    "tialWaitingTime.Rate_Equation_Parameter\022"
-    "\201\001\n\026Input_Part_Stimulating\030\003 \003(\0132a.Evolv"
-    "ix.Internal_Rep.Protobuf.Field_Rate_Equa"
-    "tion_ExponentialWaitingTime.Rate_Equatio"
-    "n_Parameter\022z\n\017Input_Parameter\030\004 \003(\0132a.E"
-    "volvix.Internal_Rep.Protobuf.Field_Rate_"
-    "Equation_ExponentialWaitingTime.Rate_Equ"
-    "ation_Parameter\022v\n\013Output_Rate\030\005 \003(\0132a.E"
-    "volvix.Internal_Rep.Protobuf.Field_Rate_"
-    "Equation_ExponentialWaitingTime.Rate_Equ"
-    "ation_Parameter\022T\n\036Computation_SubEquati"
-    "on_Source\030\n \003(\0132,.Evolvix.Internal_Rep.P"
-    "rotobuf.String_Source\022\"\n\032Equation_Templa"
-    "te_MuParser\030\013 \001(\t\022R\n\034Equation_Template_L"
-    "atexShort\030\014 \001(\0132,.Evolvix.Internal_Rep.P"
-    "rotobuf.String_Source\022U\n\037Equation_Templa"
-    "te_LatexSpeaking\030\r \001(\0132,.Evolvix.Interna"
-    "l_Rep.Protobuf.String_Source\032\317\004\n\027Rate_Eq"
-    "uation_Parameter\022G\n\rName_Speaking\030\001 \001(\0132"
-    "0.Evolvix.Internal_Rep.Protobuf.Identifi"
-    "er_Source\022D\n\nName_Short\030\002 \001(\01320.Evolvix."
-    "Internal_Rep.Protobuf.Identifier_Source\022"
-    "H\n\022Limit_Upper_Source\030\003 \001(\0132,.Evolvix.In"
-    "ternal_Rep.Protobuf.Number_Source\022\033\n\013Lim"
-    "it_Upper\030\004 \001(\001:\0061e+300\022H\n\022Limit_Lower_So"
-    "urce\030\005 \001(\0132,.Evolvix.Internal_Rep.Protob"
-    "uf.Number_Source\022\034\n\013Limit_Lower\030\006 \001(\001:\007-"
-    "1e+300\022J\n\024Value_Missing_Source\030\007 \001(\0132,.E"
-    "volvix.Internal_Rep.Protobuf.Number_Sour"
-    "ce\022\036\n\rValue_Missing\030\010 \001(\001:\007-1e+301\022J\n\024Va"
-    "lue_Invalid_Source\030\t \001(\0132,.Evolvix.Inter"
-    "nal_Rep.Protobuf.Number_Source\022\036\n\rValue_"
-    "Invalid\030\n \001(\001:\007-1e+302\"\234\020\n\037Field_TimeSer"
-    "ies_Amount_Details\0221\n\"TimeSeries_Is_Flux"
-    "_Through_Actions\030\001 \001(\010:\005false\022*\n\"TimeSer"
-    "ies_Is_PhaseDiagram_Not_Sum\030\002 \001(\010\022c\n\rObs"
-    "erved_Part\030\003 \003(\0132L.Evolvix.Internal_Rep."
-    "Protobuf.Field_TimeSeries_Amount_Details"
-    ".Observed_Item\022d\n\016Observed_Group\030\004 \001(\0132L"
-    ".Evolvix.Internal_Rep.Protobuf.Field_Tim"
-    "eSeries_Amount_Details.Observed_Item\022e\n\017"
-    "Observed_Action\030\005 \001(\0132L.Evolvix.Internal"
-    "_Rep.Protobuf.Field_TimeSeries_Amount_De"
-    "tails.Observed_Item\022r\n\034Observed_UnknownC"
-    "ategoryItem\030\006 \001(\0132L.Evolvix.Internal_Rep"
-    ".Protobuf.Field_TimeSeries_Amount_Detail"
-    "s.Observed_Item\022F\n\020StartTime_Source\030\007 \003("
-    "\0132,.Evolvix.Internal_Rep.Protobuf.Number"
-    "_Source\022\021\n\tStartTime\030\010 \001(\001\022E\n\017StopTime_S"
-    "ource\030\t \003(\0132,.Evolvix.Internal_Rep.Proto"
-    "buf.Number_Source\022\020\n\010StopTime\030\n \001(\001\022F\n\020U"
-    "nit_Time_Source\030\013 \001(\0132,.Evolvix.Internal"
-    "_Rep.Protobuf.String_Source\022K\n\025StartCond"
-    "ition_Source\030\014 \003(\0132,.Evolvix.Internal_Re"
-    "p.Protobuf.String_Source\022(\n StartConditi"
-    "on_Equation_MuParser\030\r \001(\t\022J\n\024StopCondit"
-    "ion_Source\030\016 \003(\0132,.Evolvix.Internal_Rep."
-    "Protobuf.String_Source\022\'\n\037StopCondition_"
-    "Equation_MuParser\030\017 \001(\t\022G\n\021LowerLimit_So"
-    "urce\030\020 \003(\0132,.Evolvix.Internal_Rep.Protob"
-    "uf.Number_Source\022\032\n\nLowerLimit\030\021 \001(\001:\0060."
-    "1234\022G\n\021UpperLimit_Source\030\022 \003(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.Number_Source\022\032\n"
-    "\nUpperLimit\030\023 \001(\001:\0060.1234\022K\n\025Unit_of_Lim"
-    "its_Source\030\024 \001(\0132,.Evolvix.Internal_Rep."
-    "Protobuf.String_Source\022d\n.ContinuouslyMo"
-    "nitored_ExclusionCriteria_Source\030\025 \003(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.String_So"
-    "urce\022A\n9ContinuouslyMonitored_ExclusionC"
-    "riteria_Equation_MuParser\030\026 \001(\t\022M\n\017Accur"
-    "acy_Source\030\027 \001(\01324.Evolvix.Internal_Rep."
-    "Protobuf.ErrorTolerance_Source\022\031\n\016Accura"
-    "cyMethod\030\030 \001(\005:\0010\022\023\n\010Accuracy\030\031 \001(\001:\0010\022\025"
-    "\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n\026ReportingTime_I"
-    "nterval\030\033 \001(\001:\0010\022(\n Record_Value_When_Cr"
-    "ossing_Times\030\034 \003(\001\022)\n!Record_Time_When_C"
-    "rossing_Amounts\030\035 \003(\001\022\021\n\tFile_Name\030\036 \001(\t"
-    "\032\252\002\n\rObserved_Item\022F\n\020Item_Name_Source\030\001"
-    " \001(\0132,.Evolvix.Internal_Rep.Protobuf.Str"
-    "ing_Source\022<\n\007Item_ID\030\002 \001(\0132+.Evolvix.In"
-    "ternal_Rep.Protobuf.Item_ID_Core\022J\n\024Item"
-    "_Category_Source\030\003 \001(\0132,.Evolvix.Interna"
-    "l_Rep.Protobuf.String_Source\022G\n\rItem_Cat"
-    "egory\030\004 \001(\01620.Evolvix.Internal_Rep.Proto"
-    "buf.ItemCategory_Enum\"\264\001\n Field_Simulati"
-    "on_Details_SSA_SDM\022O\n\021LazyUpdate_Source\030"
-    "\001 \001(\01324.Evolvix.Internal_Rep.Protobuf.Er"
-    "rorTolerance_Source\022\?\n\010Accuracy\030\002 \001(\0132-."
-    "Evolvix.Internal_Rep.Protobuf.ErrorToler"
-    "ance\"\202\003\n\'Field_Simulation_Details_DAE_ID"
-    "AS_dense\022L\n\026InitialStepsize_Source\030\001 \001(\013"
+    "ansformation_ExponentialWaitingTime\022\221\001\n2"
+    "PartTransformation_ExponentialWaitingTim"
+    "e_Backward\030\002 \001(\0132U.Evolvix.Internal_Rep."
+    "Protobuf.Field_Action_PartTransformation"
+    "_ExponentialWaitingTime\"\231\001\n\rRate_Section"
+    "s\022A\n\002Is\030\001 \001(\01325.Evolvix.Internal_Rep.Pro"
+    "tobuf.Rate_Is_Section_Fields\022E\n\004Does\030\003 \001"
+    "(\01327.Evolvix.Internal_Rep.Protobuf.Rate_"
+    "Does_Section_Fields\"J\n\026Rate_Is_Section_F"
+    "ields\022\021\n\tRate_Type\030\001 \001(\t\022\035\n\025Rate_Definit"
+    "ion_Error\030\002 \001(\t\"\216\001\n\030Rate_Does_Section_Fi"
+    "elds\022r\n\037Equation_ExponentialWaitingTime\030"
+    "\001 \001(\0132I.Evolvix.Internal_Rep.Protobuf.Fi"
+    "eld_Rate_Equation_ExponentialWaitingTime"
+    "\"\253\001\n\023TimeSeries_Sections\022G\n\002Is\030\001 \001(\0132;.E"
+    "volvix.Internal_Rep.Protobuf.TimeSeries_"
+    "Is_Section_Fields\022K\n\004Does\030\003 \001(\0132=.Evolvi"
+    "x.Internal_Rep.Protobuf.TimeSeries_Does_"
+    "Section_Fields\"\\\n\034TimeSeries_Is_Section_"
+    "Fields\022\027\n\017TimeSeries_Type\030\001 \001(\t\022#\n\033TimeS"
+    "eries_Definition_Error\030\002 \001(\t\"x\n\036TimeSeri"
+    "es_Does_Section_Fields\022V\n\016Amount_Details"
+    "\030\001 \001(\0132>.Evolvix.Internal_Rep.Protobuf.F"
+    "ield_TimeSeries_Amount_Details\"\253\001\n\023Simul"
+    "ation_Sections\022G\n\002Is\030\001 \001(\0132;.Evolvix.Int"
+    "ernal_Rep.Protobuf.Simulation_Is_Section"
+    "_Fields\022K\n\004Does\030\003 \001(\0132=.Evolvix.Internal"
+    "_Rep.Protobuf.Simulation_Does_Section_Fi"
+    "elds\"\236\002\n\034Simulation_Is_Section_Fields\022\027\n"
+    "\017Simulation_Type\030\001 \001(\t\022#\n\033Simulation_Def"
+    "inition_Error\030\002 \001(\t\022X\n\017Details_SSA_SDM\030\003"
+    " \001(\0132\?.Evolvix.Internal_Rep.Protobuf.Fie"
+    "ld_Simulation_Details_SSA_SDM\022f\n\026Details"
+    "_DAE_IDAS_dense\030\004 \001(\0132F.Evolvix.Internal"
+    "_Rep.Protobuf.Field_Simulation_Details_D"
+    "AE_IDAS_dense\"\267\004\n\036Simulation_Does_Sectio"
+    "n_Fields\022Q\n\033Time_Duration_Maxmum_Source\030"
+    "\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf.Nu"
+    "mber_Source\022\034\n\024Time_Duration_Maxmum\030\002 \001("
+    "\001\022G\n\021Time_Start_Source\030\003 \001(\0132,.Evolvix.I"
+    "nternal_Rep.Protobuf.Number_Source\022\022\n\nTi"
+    "me_Start\030\004 \001(\001\022F\n\020Time_Stop_Source\030\005 \001(\013"
     "2,.Evolvix.Internal_Rep.Protobuf.Number_"
-    "Source\022\027\n\017InitialStepsize\030\002 \001(\001\022N\n\030Relat"
-    "iveTolerance_Source\030\003 \001(\0132,.Evolvix.Inte"
-    "rnal_Rep.Protobuf.Number_Source\022!\n\021Relat"
-    "iveTolerance\030\005 \001(\001:\0061e-010\022X\n\"DAE_Equati"
-    "on_MuParserString_Source\030\010 \003(\0132,.Evolvix"
-    ".Internal_Rep.Protobuf.String_Source\022#\n\033"
-    "DAE_Equation_MuParserString\030\t \003(\t", 13153);
+    "Source\022\021\n\tTime_Stop\030\006 \001(\001\022\026\n\016Number_Of_R"
+    "uns\030\007 \001(\003\022\034\n\024Method_of_Simulation\030\010 \001(\t\022"
+    "0\n(Simulation_Type_Stochastic_Determinis"
+    "tic\030\t \001(\t\022-\n%Simulation_Type_Precise_App"
+    "roximation\030\n \001(\t\022/\n\'Computing_Time_Maxmu"
+    "m_Expression_in_Sec\030\013 \001(\t\022$\n\034Computing_T"
+    "ime_Maxmum_in_Sec\030\014 \001(\001\"\320\027\n\025Field_Part_P"
+    "opulation\022D\n\016PopulationType\030\001 \001(\0132,.Evol"
+    "vix.Internal_Rep.Protobuf.String_Source\022"
+    "n\n\027PopulationType_Category\030\002 \001(\0162H.Evolv"
+    "ix.Internal_Rep.Protobuf.Field_Part_Popu"
+    "lation.PopulationType_Enum:\003DNE\022V\n Amoun"
+    "t_Initial_Population_Source\030\003 \001(\0132,.Evol"
+    "vix.Internal_Rep.Protobuf.Number_Source\022"
+    "!\n\031Amount_Initial_Population\030\004 \001(\001\022Z\n\034Am"
+    "ount_ErrorTolerance_Source\030\005 \001(\01324.Evolv"
+    "ix.Internal_Rep.Protobuf.ErrorTolerance_"
+    "Source\022L\n\025Amount_ErrorTolerance\030\006 \001(\0132-."
+    "Evolvix.Internal_Rep.Protobuf.ErrorToler"
+    "ance\022^\n LazyUpdate_ErrorTolerance_Source"
+    "\030\007 \001(\01324.Evolvix.Internal_Rep.Protobuf.E"
+    "rrorTolerance_Source\022P\n\031LazyUpdate_Error"
+    "Tolerance\030\010 \001(\0132-.Evolvix.Internal_Rep.P"
+    "rotobuf.ErrorTolerance\022\221\001\n+Amount_Change"
+    "_Rate_CausedBy_Action_Compiled\030\t \003(\0132\\.E"
+    "volvix.Internal_Rep.Protobuf.Field_Part_"
+    "Population.Part_Amount_Change_Rate_Cause"
+    "dBy_Action\022;\n3Part_Amount_Change_Rate_To"
+    "tal_Compiled_MuParser_ODE\030\014 \001(\t\022;\n3Part_"
+    "Amount_Change_Rate_Total_Compiled_MuPars"
+    "er_DAE\030\r \001(\t\022@\n8Part_Amount_Change_Rate_"
+    "Total_Compiled_LatexSpeaking_ODE\030\016 \001(\t\022@"
+    "\n8Part_Amount_Change_Rate_Total_Compiled"
+    "_LatexSpeaking_DAE\030\017 \001(\t\022=\n5Part_Amount_"
+    "Change_Rate_Total_Compiled_LatexShort_OD"
+    "E\030\020 \001(\t\022=\n5Part_Amount_Change_Rate_Total"
+    "_Compiled_LatexShort_DAE\030\021 \001(\t\022>\n6Part_A"
+    "mount_Change_Rate_Total_Compiled_vfgen_S"
+    "hort_ODE\030\032 \001(\t\022>\n6Part_Amount_Change_Rat"
+    "e_Total_Compiled_vfgen_Short_DAE\030\033 \001(\t\022("
+    "\n Part_Amount_Change_MicroOverview\030\022 \001(\t"
+    "\022s\n\031Affected_Action_Consuming\030\023 \003(\0132P.Ev"
+    "olvix.Internal_Rep.Protobuf.Field_Part_P"
+    "opulation.Part_Affects_Rate_Of_Action\022s\n"
+    "\031Affected_Action_Modifying\030\024 \003(\0132P.Evolv"
+    "ix.Internal_Rep.Protobuf.Field_Part_Popu"
+    "lation.Part_Affects_Rate_Of_Action\022t\n\032Af"
+    "fected_Action_Inhibiting\030\025 \003(\0132P.Evolvix"
+    ".Internal_Rep.Protobuf.Field_Part_Popula"
+    "tion.Part_Affects_Rate_Of_Action\022u\n\033Affe"
+    "cted_Action_Stimulating\030\026 \003(\0132P.Evolvix."
+    "Internal_Rep.Protobuf.Field_Part_Populat"
+    "ion.Part_Affects_Rate_Of_Action\022g\n\020Actio"
+    "n_Producing\030\027 \003(\0132M.Evolvix.Internal_Rep"
+    ".Protobuf.Field_Part_Population.Part_IsA"
+    "ffectedBy_Action\022K\n\025PopulationType_Sourc"
+    "e\030\030 \001(\0132,.Evolvix.Internal_Rep.Protobuf."
+    "String_Source\032\302\004\n\'Part_Amount_Change_Rat"
+    "e_CausedBy_Action\022J\n\025Action_Causing_Chan"
+    "ge\030\001 \001(\0132+.Evolvix.Internal_Rep.Protobuf"
+    ".Item_ID_Core\022V\n!Rate_Equation_Type_Caus"
+    "ing_Change\030\002 \001(\0132+.Evolvix.Internal_Rep."
+    "Protobuf.Item_ID_Core\022\022\n\nNet_Change\030\003 \001("
+    "\001\022\023\n\013Change_Rate\030\004 \001(\t\0226\n.Change_Action_"
+    "Rate_Equation_Fragement_MuParser\030\007 \001(\t\022;"
+    "\n3Change_Action_Rate_Equation_Fragement_"
+    "LatexSpeaking\030\010 \001(\t\0228\n0Change_Action_Rat"
+    "e_Equation_Fragement_LatexShort\030\t \001(\t\0220\n"
+    "(Change_Total_Equation_Fragement_MuParse"
+    "r\030\n \001(\t\0225\n-Change_Total_Equation_Frageme"
+    "nt_LatexSpeaking\030\013 \001(\t\0222\n*Change_Total_E"
+    "quation_Fragement_LatexShort\030\014 \001(\t\032V\n\033Pa"
+    "rt_Affects_Rate_Of_Action\0227\n\002ID\030\001 \001(\0132+."
+    "Evolvix.Internal_Rep.Protobuf.Item_ID_Co"
+    "re\032S\n\030Part_IsAffectedBy_Action\0227\n\002ID\030\001 \001"
+    "(\0132+.Evolvix.Internal_Rep.Protobuf.Item_"
+    "ID_Core\"\360\001\n\023PopulationType_Enum\022\007\n\003DNE\020\000"
+    "\022\013\n\007Invalid\020\001\022\013\n\007Unknown\020\002\022\020\n\014NoPopulati"
+    "on\020\003\022\032\n\026Population_Unspecified\020\004\022\023\n\017Macr"
+    "o_AmountODE\020\005\022\023\n\017Meso_AmountFlex\020\006\022\025\n\021Me"
+    "so_AmountNormal\020\007\022\026\n\022Meso_AmountPoisson\020"
+    "\010\022\024\n\020Meso_AmountExact\020\t\022\031\n\025Micro_Individ"
+    "ualBased\020\n\"\370\020\n6Field_Action_PartTransfor"
+    "mation_ExponentialWaitingTime\022O\n\031Rate_Eq"
+    "uation_Name_Source\030\001 \001(\0132,.Evolvix.Inter"
+    "nal_Rep.Protobuf.String_Source\022E\n\020Rate_E"
+    "quation_ID\030\002 \001(\0132+.Evolvix.Internal_Rep."
+    "Protobuf.Item_ID_Core\022\215\001\n\023Rate_Equation_"
+    "Input\030\005 \003(\0132p.Evolvix.Internal_Rep.Proto"
+    "buf.Field_Action_PartTransformation_Expo"
+    "nentialWaitingTime.Action_Rate_Equation_"
+    "Input\022;\n3Action_Specific_Rate_Equation_I"
+    "nstantiated_MuParser\030\006 \001(\t\022@\n8Action_Spe"
+    "cific_Rate_Equation_Instantiated_LatexSp"
+    "eaking\030\007 \001(\t\022=\n5Action_Specific_Rate_Equ"
+    "ation_Instantiated_LatexShort\030\010 \001(\t\022\207\001\n\r"
+    "Part_Consumed\030\t \003(\0132p.Evolvix.Internal_R"
+    "ep.Protobuf.Field_Action_PartTransformat"
+    "ion_ExponentialWaitingTime.Action_Event_"
+    "Part_Affected\022\207\001\n\rPart_Produced\030\n \003(\0132p."
+    "Evolvix.Internal_Rep.Protobuf.Field_Acti"
+    "on_PartTransformation_ExponentialWaiting"
+    "Time.Action_Event_Part_Affected\022\207\001\n\022Part"
+    "_RateModifying\030\013 \003(\0132k.Evolvix.Internal_"
+    "Rep.Protobuf.Field_Action_PartTransforma"
+    "tion_ExponentialWaitingTime.Action_Part_"
+    "Modifying\022\210\001\n\023Part_RateIncreasing\030\014 \003(\0132"
+    "k.Evolvix.Internal_Rep.Protobuf.Field_Ac"
+    "tion_PartTransformation_ExponentialWaiti"
+    "ngTime.Action_Part_Modifying\022\210\001\n\023Part_Ra"
+    "teDecreasing\030\r \003(\0132k.Evolvix.Internal_Re"
+    "p.Protobuf.Field_Action_PartTransformati"
+    "on_ExponentialWaitingTime.Action_Part_Mo"
+    "difying\022\034\n\024Action_MicroOverview\030\016 \001(\t\032\245\001"
+    "\n\032Action_Rate_Equation_Input\022A\n\013Type_Sou"
+    "rce\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobu"
+    "f.String_Source\022D\n\016Content_Source\030\002 \001(\0132"
+    ",.Evolvix.Internal_Rep.Protobuf.String_S"
+    "ource\032\241\002\n\025Action_Part_Modifying\022F\n\020Part_"
+    "Name_Source\030\001 \001(\0132,.Evolvix.Internal_Rep"
+    ".Protobuf.String_Source\022<\n\007Part_ID\030\002 \001(\013"
+    "2+.Evolvix.Internal_Rep.Protobuf.Item_ID"
+    "_Core\022W\n!Part_Amount_for_Propensity_Sour"
+    "ce\030\005 \001(\0132,.Evolvix.Internal_Rep.Protobuf"
+    ".String_Source\022)\n!Part_Amount_for_Propen"
+    "sity_Static\030\006 \001(\001\032\271\003\n\032Action_Event_Part_"
+    "Affected\022F\n\020Part_Name_Source\030\001 \001(\0132,.Evo"
+    "lvix.Internal_Rep.Protobuf.String_Source"
+    "\022<\n\007Part_ID\030\002 \001(\0132+.Evolvix.Internal_Rep"
+    ".Protobuf.Item_ID_Core\022\023\n\013Change_Sign\030\005 "
+    "\001(\001\022T\n\036Part_Amount_Change_Size_Source\030\006 "
+    "\001(\0132,.Evolvix.Internal_Rep.Protobuf.Stri"
+    "ng_Source\022&\n\036Part_Amount_Change_Size_Sta"
+    "tic\030\007 \001(\001\022W\n!Part_Amount_for_Propensity_"
+    "Source\030\010 \001(\0132,.Evolvix.Internal_Rep.Prot"
+    "obuf.String_Source\022)\n!Part_Amount_for_Pr"
+    "opensity_Static\030\t \001(\001\"\237\014\n*Field_Rate_Equ"
+    "ation_ExponentialWaitingTime\022\177\n\024Input_Pa"
+    "rt_Modifying\030\001 \003(\0132a.Evolvix.Internal_Re"
+    "p.Protobuf.Field_Rate_Equation_Exponenti"
+    "alWaitingTime.Rate_Equation_Parameter\022\200\001"
+    "\n\025Input_Part_Inhibiting\030\002 \003(\0132a.Evolvix."
+    "Internal_Rep.Protobuf.Field_Rate_Equatio"
+    "n_ExponentialWaitingTime.Rate_Equation_P"
+    "arameter\022\201\001\n\026Input_Part_Stimulating\030\003 \003("
+    "\0132a.Evolvix.Internal_Rep.Protobuf.Field_"
+    "Rate_Equation_ExponentialWaitingTime.Rat"
+    "e_Equation_Parameter\022z\n\017Input_Parameter\030"
+    "\004 \003(\0132a.Evolvix.Internal_Rep.Protobuf.Fi"
+    "eld_Rate_Equation_ExponentialWaitingTime"
+    ".Rate_Equation_Parameter\022v\n\013Output_Rate\030"
+    "\005 \003(\0132a.Evolvix.Internal_Rep.Protobuf.Fi"
+    "eld_Rate_Equation_ExponentialWaitingTime"
+    ".Rate_Equation_Parameter\022T\n\036Computation_"
+    "SubEquation_Source\030\n \003(\0132,.Evolvix.Inter"
+    "nal_Rep.Protobuf.String_Source\022\"\n\032Equati"
+    "on_Template_MuParser\030\013 \001(\t\022R\n\034Equation_T"
+    "emplate_LatexShort\030\014 \001(\0132,.Evolvix.Inter"
+    "nal_Rep.Protobuf.String_Source\022U\n\037Equati"
+    "on_Template_LatexSpeaking\030\r \001(\0132,.Evolvi"
+    "x.Internal_Rep.Protobuf.String_Source\032\317\004"
+    "\n\027Rate_Equation_Parameter\022G\n\rName_Speaki"
+    "ng\030\001 \001(\01320.Evolvix.Internal_Rep.Protobuf"
+    ".Identifier_Source\022D\n\nName_Short\030\002 \001(\01320"
+    ".Evolvix.Internal_Rep.Protobuf.Identifie"
+    "r_Source\022H\n\022Limit_Upper_Source\030\003 \001(\0132,.E"
+    "volvix.Internal_Rep.Protobuf.Number_Sour"
+    "ce\022\033\n\013Limit_Upper\030\004 \001(\001:\0061e+300\022H\n\022Limit"
+    "_Lower_Source\030\005 \001(\0132,.Evolvix.Internal_R"
+    "ep.Protobuf.Number_Source\022\034\n\013Limit_Lower"
+    "\030\006 \001(\001:\007-1e+300\022J\n\024Value_Missing_Source\030"
+    "\007 \001(\0132,.Evolvix.Internal_Rep.Protobuf.Nu"
+    "mber_Source\022\036\n\rValue_Missing\030\010 \001(\001:\007-1e+"
+    "301\022J\n\024Value_Invalid_Source\030\t \001(\0132,.Evol"
+    "vix.Internal_Rep.Protobuf.Number_Source\022"
+    "\036\n\rValue_Invalid\030\n \001(\001:\007-1e+302\"\234\020\n\037Fiel"
+    "d_TimeSeries_Amount_Details\0221\n\"TimeSerie"
+    "s_Is_Flux_Through_Actions\030\001 \001(\010:\005false\022*"
+    "\n\"TimeSeries_Is_PhaseDiagram_Not_Sum\030\002 \001"
+    "(\010\022c\n\rObserved_Part\030\003 \003(\0132L.Evolvix.Inte"
+    "rnal_Rep.Protobuf.Field_TimeSeries_Amoun"
+    "t_Details.Observed_Item\022d\n\016Observed_Grou"
+    "p\030\004 \001(\0132L.Evolvix.Internal_Rep.Protobuf."
+    "Field_TimeSeries_Amount_Details.Observed"
+    "_Item\022e\n\017Observed_Action\030\005 \001(\0132L.Evolvix"
+    ".Internal_Rep.Protobuf.Field_TimeSeries_"
+    "Amount_Details.Observed_Item\022r\n\034Observed"
+    "_UnknownCategoryItem\030\006 \001(\0132L.Evolvix.Int"
+    "ernal_Rep.Protobuf.Field_TimeSeries_Amou"
+    "nt_Details.Observed_Item\022F\n\020StartTime_So"
+    "urce\030\007 \003(\0132,.Evolvix.Internal_Rep.Protob"
+    "uf.Number_Source\022\021\n\tStartTime\030\010 \001(\001\022E\n\017S"
+    "topTime_Source\030\t \003(\0132,.Evolvix.Internal_"
+    "Rep.Protobuf.Number_Source\022\020\n\010StopTime\030\n"
+    " \001(\001\022F\n\020Unit_Time_Source\030\013 \001(\0132,.Evolvix"
+    ".Internal_Rep.Protobuf.String_Source\022K\n\025"
+    "StartCondition_Source\030\014 \003(\0132,.Evolvix.In"
+    "ternal_Rep.Protobuf.String_Source\022(\n Sta"
+    "rtCondition_Equation_MuParser\030\r \001(\t\022J\n\024S"
+    "topCondition_Source\030\016 \003(\0132,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.String_Source\022\'\n\037StopC"
+    "ondition_Equation_MuParser\030\017 \001(\t\022G\n\021Lowe"
+    "rLimit_Source\030\020 \003(\0132,.Evolvix.Internal_R"
+    "ep.Protobuf.Number_Source\022\032\n\nLowerLimit\030"
+    "\021 \001(\001:\0060.1234\022G\n\021UpperLimit_Source\030\022 \003(\013"
+    "2,.Evolvix.Internal_Rep.Protobuf.Number_"
+    "Source\022\032\n\nUpperLimit\030\023 \001(\001:\0060.1234\022K\n\025Un"
+    "it_of_Limits_Source\030\024 \001(\0132,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.String_Source\022d\n.Conti"
+    "nuouslyMonitored_ExclusionCriteria_Sourc"
+    "e\030\025 \003(\0132,.Evolvix.Internal_Rep.Protobuf."
+    "String_Source\022A\n9ContinuouslyMonitored_E"
+    "xclusionCriteria_Equation_MuParser\030\026 \001(\t"
+    "\022M\n\017Accuracy_Source\030\027 \001(\01324.Evolvix.Inte"
+    "rnal_Rep.Protobuf.ErrorTolerance_Source\022"
+    "\031\n\016AccuracyMethod\030\030 \001(\005:\0010\022\023\n\010Accuracy\030\031"
+    " \001(\001:\0010\022\025\n\nAccuracy_2\030\032 \001(\001:\0010\022!\n\026Report"
+    "ingTime_Interval\030\033 \001(\001:\0010\022(\n Record_Valu"
+    "e_When_Crossing_Times\030\034 \003(\001\022)\n!Record_Ti"
+    "me_When_Crossing_Amounts\030\035 \003(\001\022\021\n\tFile_N"
+    "ame\030\036 \001(\t\032\252\002\n\rObserved_Item\022F\n\020Item_Name"
+    "_Source\030\001 \001(\0132,.Evolvix.Internal_Rep.Pro"
+    "tobuf.String_Source\022<\n\007Item_ID\030\002 \001(\0132+.E"
+    "volvix.Internal_Rep.Protobuf.Item_ID_Cor"
+    "e\022J\n\024Item_Category_Source\030\003 \001(\0132,.Evolvi"
+    "x.Internal_Rep.Protobuf.String_Source\022G\n"
+    "\rItem_Category\030\004 \001(\01620.Evolvix.Internal_"
+    "Rep.Protobuf.ItemCategory_Enum\"\264\001\n Field"
+    "_Simulation_Details_SSA_SDM\022O\n\021LazyUpdat"
+    "e_Source\030\001 \001(\01324.Evolvix.Internal_Rep.Pr"
+    "otobuf.ErrorTolerance_Source\022\?\n\010Accuracy"
+    "\030\002 \001(\0132-.Evolvix.Internal_Rep.Protobuf.E"
+    "rrorTolerance\"\201\003\n\'Field_Simulation_Detai"
+    "ls_DAE_IDAS_dense\022L\n\026InitialStepsize_Sou"
+    "rce\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobu"
+    "f.Number_Source\022\027\n\017InitialStepsize\030\002 \001(\001"
+    "\022N\n\030RelativeTolerance_Source\030\003 \001(\0132,.Evo"
+    "lvix.Internal_Rep.Protobuf.Number_Source"
+    "\022 \n\021RelativeTolerance\030\005 \001(\001:\0051e-10\022X\n\"DA"
+    "E_Equation_MuParserString_Source\030\010 \003(\0132,"
+    ".Evolvix.Internal_Rep.Protobuf.String_So"
+    "urce\022#\n\033DAE_Equation_MuParserString\030\t \003("
+    "\t", 15041);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Special.proto", &protobuf_RegisterTypes);
   Model_Sections::default_instance_ = new Model_Sections();
@@ -1699,6 +1792,11 @@ void Model_Sections::Swap(Model_Sections* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int MassActionAlgebra_Model::kNameBriefFieldNumber;
+const int MassActionAlgebra_Model::kNameExplicitFieldNumber;
+const int MassActionAlgebra_Model::kNameSummarizingFieldNumber;
+const int MassActionAlgebra_Model::kNameTechnicalFieldNumber;
+const int MassActionAlgebra_Model::kNameSynonymsFieldNumber;
 const int MassActionAlgebra_Model::kModelInfoBlockFieldNumber;
 const int MassActionAlgebra_Model::kModelErrorsFieldNumber;
 const int MassActionAlgebra_Model::kTimeCurrentSimulatedFieldNumber;
@@ -1724,6 +1822,10 @@ MassActionAlgebra_Model::MassActionAlgebra_Model(const MassActionAlgebra_Model& 
 void MassActionAlgebra_Model::SharedCtor() {
   ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
+  name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   model_infoblock_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   model_errors_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   time_current_simulated_ = 0;
@@ -1736,6 +1838,18 @@ MassActionAlgebra_Model::~MassActionAlgebra_Model() {
 }
 
 void MassActionAlgebra_Model::SharedDtor() {
+  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_brief_;
+  }
+  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_explicit_;
+  }
+  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_summarizing_;
+  }
+  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_technical_;
+  }
   if (model_infoblock_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete model_infoblock_;
   }
@@ -1768,7 +1882,27 @@ MassActionAlgebra_Model* MassActionAlgebra_Model::New() const {
 }
 
 void MassActionAlgebra_Model::Clear() {
-  if (_has_bits_[0 / 32] & 7) {
+  if (_has_bits_[0 / 32] & 239) {
+    if (has_name_brief()) {
+      if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_brief_->clear();
+      }
+    }
+    if (has_name_explicit()) {
+      if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_explicit_->clear();
+      }
+    }
+    if (has_name_summarizing()) {
+      if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_summarizing_->clear();
+      }
+    }
+    if (has_name_technical()) {
+      if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_technical_->clear();
+      }
+    }
     if (has_model_infoblock()) {
       if (model_infoblock_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         model_infoblock_->clear();
@@ -1781,6 +1915,7 @@ void MassActionAlgebra_Model::Clear() {
     }
     time_current_simulated_ = 0;
   }
+  name_synonyms_.Clear();
   compartment_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
@@ -1792,7 +1927,7 @@ bool MassActionAlgebra_Model::MergePartialFromCodedStream(
   ::google::protobuf::uint32 tag;
   // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model)
   for (;;) {
-    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
@@ -1854,6 +1989,93 @@ bool MassActionAlgebra_Model::MergePartialFromCodedStream(
           goto handle_unusual;
         }
         if (input->ExpectTag(34)) goto parse_Compartment;
+        if (input->ExpectTag(250)) goto parse_Name_Brief;
+        break;
+      }
+
+      // optional string Name_Brief = 31;
+      case 31: {
+        if (tag == 250) {
+         parse_Name_Brief:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_brief()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_brief().data(), this->name_brief().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_brief");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(258)) goto parse_Name_Explicit;
+        break;
+      }
+
+      // optional string Name_Explicit = 32;
+      case 32: {
+        if (tag == 258) {
+         parse_Name_Explicit:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_explicit()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_explicit().data(), this->name_explicit().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_explicit");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(266)) goto parse_Name_Summarizing;
+        break;
+      }
+
+      // optional string Name_Summarizing = 33;
+      case 33: {
+        if (tag == 266) {
+         parse_Name_Summarizing:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_summarizing()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_summarizing().data(), this->name_summarizing().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_summarizing");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(274)) goto parse_Name_Technical;
+        break;
+      }
+
+      // optional string Name_Technical = 34;
+      case 34: {
+        if (tag == 274) {
+         parse_Name_Technical:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_technical()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_technical().data(), this->name_technical().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_technical");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(282)) goto parse_Name_Synonyms;
+        break;
+      }
+
+      // repeated string Name_Synonyms = 35;
+      case 35: {
+        if (tag == 282) {
+         parse_Name_Synonyms:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_name_synonyms()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_synonyms(this->name_synonyms_size() - 1).data(),
+            this->name_synonyms(this->name_synonyms_size() - 1).length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_synonyms");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(282)) goto parse_Name_Synonyms;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -1914,6 +2136,56 @@ void MassActionAlgebra_Model::SerializeWithCachedSizes(
       4, this->compartment(i), output);
   }
 
+  // optional string Name_Brief = 31;
+  if (has_name_brief()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_brief().data(), this->name_brief().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_brief");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      31, this->name_brief(), output);
+  }
+
+  // optional string Name_Explicit = 32;
+  if (has_name_explicit()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_explicit().data(), this->name_explicit().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_explicit");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      32, this->name_explicit(), output);
+  }
+
+  // optional string Name_Summarizing = 33;
+  if (has_name_summarizing()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_summarizing().data(), this->name_summarizing().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_summarizing");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      33, this->name_summarizing(), output);
+  }
+
+  // optional string Name_Technical = 34;
+  if (has_name_technical()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_technical().data(), this->name_technical().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_technical");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      34, this->name_technical(), output);
+  }
+
+  // repeated string Name_Synonyms = 35;
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+    this->name_synonyms(i).data(), this->name_synonyms(i).length(),
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "name_synonyms");
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      35, this->name_synonyms(i), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -1958,6 +2230,60 @@ void MassActionAlgebra_Model::SerializeWithCachedSizes(
         4, this->compartment(i), target);
   }
 
+  // optional string Name_Brief = 31;
+  if (has_name_brief()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_brief().data(), this->name_brief().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_brief");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        31, this->name_brief(), target);
+  }
+
+  // optional string Name_Explicit = 32;
+  if (has_name_explicit()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_explicit().data(), this->name_explicit().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_explicit");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        32, this->name_explicit(), target);
+  }
+
+  // optional string Name_Summarizing = 33;
+  if (has_name_summarizing()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_summarizing().data(), this->name_summarizing().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_summarizing");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        33, this->name_summarizing(), target);
+  }
+
+  // optional string Name_Technical = 34;
+  if (has_name_technical()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_technical().data(), this->name_technical().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_technical");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        34, this->name_technical(), target);
+  }
+
+  // repeated string Name_Synonyms = 35;
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_synonyms(i).data(), this->name_synonyms(i).length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_synonyms");
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteStringToArray(35, this->name_synonyms(i), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -1970,6 +2296,34 @@ int MassActionAlgebra_Model::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string Name_Brief = 31;
+    if (has_name_brief()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_brief());
+    }
+
+    // optional string Name_Explicit = 32;
+    if (has_name_explicit()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_explicit());
+    }
+
+    // optional string Name_Summarizing = 33;
+    if (has_name_summarizing()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_summarizing());
+    }
+
+    // optional string Name_Technical = 34;
+    if (has_name_technical()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_technical());
+    }
+
     // optional string Model_InfoBlock = 1;
     if (has_model_infoblock()) {
       total_size += 1 +
@@ -1990,6 +2344,13 @@ int MassActionAlgebra_Model::ByteSize() const {
     }
 
   }
+  // repeated string Name_Synonyms = 35;
+  total_size += 2 * this->name_synonyms_size();
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->name_synonyms(i));
+  }
+
   // repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 4;
   total_size += 1 * this->compartment_size();
   for (int i = 0; i < this->compartment_size(); i++) {
@@ -2023,8 +2384,21 @@ void MassActionAlgebra_Model::MergeFrom(const ::google::protobuf::Message& from)
 
 void MassActionAlgebra_Model::MergeFrom(const MassActionAlgebra_Model& from) {
   GOOGLE_CHECK_NE(&from, this);
+  name_synonyms_.MergeFrom(from.name_synonyms_);
   compartment_.MergeFrom(from.compartment_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_name_brief()) {
+      set_name_brief(from.name_brief());
+    }
+    if (from.has_name_explicit()) {
+      set_name_explicit(from.name_explicit());
+    }
+    if (from.has_name_summarizing()) {
+      set_name_summarizing(from.name_summarizing());
+    }
+    if (from.has_name_technical()) {
+      set_name_technical(from.name_technical());
+    }
     if (from.has_model_infoblock()) {
       set_model_infoblock(from.model_infoblock());
     }
@@ -2057,6 +2431,11 @@ bool MassActionAlgebra_Model::IsInitialized() const {
 
 void MassActionAlgebra_Model::Swap(MassActionAlgebra_Model* other) {
   if (other != this) {
+    std::swap(name_brief_, other->name_brief_);
+    std::swap(name_explicit_, other->name_explicit_);
+    std::swap(name_summarizing_, other->name_summarizing_);
+    std::swap(name_technical_, other->name_technical_);
+    name_synonyms_.Swap(&other->name_synonyms_);
     std::swap(model_infoblock_, other->model_infoblock_);
     std::swap(model_errors_, other->model_errors_);
     std::swap(time_current_simulated_, other->time_current_simulated_);
@@ -2079,15 +2458,34 @@ void MassActionAlgebra_Model::Swap(MassActionAlgebra_Model* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int MassActionAlgebra_Compartment::kNameBriefFieldNumber;
+const int MassActionAlgebra_Compartment::kNameExplicitFieldNumber;
+const int MassActionAlgebra_Compartment::kNameSummarizingFieldNumber;
+const int MassActionAlgebra_Compartment::kNameTechnicalFieldNumber;
+const int MassActionAlgebra_Compartment::kNameSynonymsFieldNumber;
 const int MassActionAlgebra_Compartment::kDimensionFieldNumber;
-const int MassActionAlgebra_Compartment::kRelativeSizeCoreFieldNumber;
-const int MassActionAlgebra_Compartment::kRelativeSizeBoundaryFieldNumber;
-const int MassActionAlgebra_Compartment::kRelativeSizeInactiveCoreFieldNumber;
-const int MassActionAlgebra_Compartment::kRelativeSizeInactiveBoundaryFieldNumber;
-const int MassActionAlgebra_Compartment::kRelativeTemperatureCoreFieldNumber;
-const int MassActionAlgebra_Compartment::kRelativeTemperatureBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesEachSizeOfCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesEachSizeOfBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesShutSizeOfInactiveCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesShutSizeOfInactiveBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesOpenSizeOfCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesOpenSizeOfBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesFreeSizeOfCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesFreeSizeOfBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesUsedSizeOfCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacesUsedSizeOfBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacerDiceSizeOfCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kPlacerDiceSizeOfBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kTemperatureCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kTemperatureBoundaryFieldNumber;
 const int MassActionAlgebra_Compartment::kSpeedMeanOfAllParticlesInCoreFieldNumber;
 const int MassActionAlgebra_Compartment::kSpeedMeanOfAllParticlesInBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPressureInCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kPressureInBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPressureOnInsideBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kPressureOnOutsideBoundaryFieldNumber;
+const int MassActionAlgebra_Compartment::kParticleDensityPerSizeOfCoreFieldNumber;
+const int MassActionAlgebra_Compartment::kParticleDensityPerSizeOfBoundaryFieldNumber;
 #endif  // !_MSC_VER
 
 MassActionAlgebra_Compartment::MassActionAlgebra_Compartment()
@@ -2107,16 +2505,35 @@ MassActionAlgebra_Compartment::MassActionAlgebra_Compartment(const MassActionAlg
 }
 
 void MassActionAlgebra_Compartment::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
+  name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   dimension_ = 0;
-  relative_size_core_ = 1;
-  relative_size_boundary_ = 1;
-  relative_sizeinactive_core_ = 0;
-  relative_sizeinactive_boundary_ = 0;
-  relative_temperature_core_ = 1;
-  relative_temperature_boundary_ = 1;
+  placeseach_size_of_core_ = 1;
+  placeseach_size_of_boundary_ = 1;
+  placesshut_size_of_inactive_core_ = 0;
+  placesshut_size_of_inactive_boundary_ = 0;
+  placesopen_size_of_core_ = 1;
+  placesopen_size_of_boundary_ = 1;
+  placesfree_size_of_core_ = 1;
+  placesfree_size_of_boundary_ = 1;
+  placesused_size_of_core_ = 1;
+  placesused_size_of_boundary_ = 1;
+  placerdice_size_of_core_ = 1;
+  placerdice_size_of_boundary_ = 1;
+  temperature_core_ = 1;
+  temperature_boundary_ = 1;
   speed_meanof_allparticlesin_core_ = 1;
   speed_meanof_allparticlesin_boundary_ = 1;
+  pressure_in_core_ = 1;
+  pressure_in_boundary_ = 1;
+  pressure_on_insideboundary_ = 1;
+  pressure_on_outsideboundary_ = 1;
+  particledensity_per_sizeofcore_ = 1;
+  particledensity_per_sizeofboundary_ = 1;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -2126,6 +2543,18 @@ MassActionAlgebra_Compartment::~MassActionAlgebra_Compartment() {
 }
 
 void MassActionAlgebra_Compartment::SharedDtor() {
+  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_brief_;
+  }
+  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_explicit_;
+  }
+  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_summarizing_;
+  }
+  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_technical_;
+  }
   if (this != default_instance_) {
   }
 }
@@ -2162,20 +2591,61 @@ void MassActionAlgebra_Compartment::Clear() {
     ::memset(&first, 0, n);                                \
   } while (0)
 
-  if (_has_bits_[0 / 32] & 255) {
-    ZR_(relative_sizeinactive_core_, relative_sizeinactive_boundary_);
+  if (_has_bits_[0 / 32] & 239) {
+    if (has_name_brief()) {
+      if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_brief_->clear();
+      }
+    }
+    if (has_name_explicit()) {
+      if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_explicit_->clear();
+      }
+    }
+    if (has_name_summarizing()) {
+      if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_summarizing_->clear();
+      }
+    }
+    if (has_name_technical()) {
+      if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_technical_->clear();
+      }
+    }
     dimension_ = 0;
-    relative_size_core_ = 1;
-    relative_size_boundary_ = 1;
-    relative_temperature_core_ = 1;
-    relative_temperature_boundary_ = 1;
-    speed_meanof_allparticlesin_core_ = 1;
+    placeseach_size_of_core_ = 1;
+    placeseach_size_of_boundary_ = 1;
   }
-  speed_meanof_allparticlesin_boundary_ = 1;
+  if (_has_bits_[8 / 32] & 65280) {
+    ZR_(placesshut_size_of_inactive_core_, placesshut_size_of_inactive_boundary_);
+    placesopen_size_of_core_ = 1;
+    placesopen_size_of_boundary_ = 1;
+    placesfree_size_of_core_ = 1;
+    placesfree_size_of_boundary_ = 1;
+    placesused_size_of_core_ = 1;
+    placesused_size_of_boundary_ = 1;
+  }
+  if (_has_bits_[16 / 32] & 16711680) {
+    placerdice_size_of_core_ = 1;
+    placerdice_size_of_boundary_ = 1;
+    temperature_core_ = 1;
+    temperature_boundary_ = 1;
+    speed_meanof_allparticlesin_core_ = 1;
+    speed_meanof_allparticlesin_boundary_ = 1;
+    pressure_in_core_ = 1;
+    pressure_in_boundary_ = 1;
+  }
+  if (_has_bits_[24 / 32] & 251658240) {
+    pressure_on_insideboundary_ = 1;
+    pressure_on_outsideboundary_ = 1;
+    particledensity_per_sizeofcore_ = 1;
+    particledensity_per_sizeofboundary_ = 1;
+  }
 
 #undef OFFSET_OF_FIELD_
 #undef ZR_
 
+  name_synonyms_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -2186,7 +2656,7 @@ bool MassActionAlgebra_Compartment::MergePartialFromCodedStream(
   ::google::protobuf::uint32 tag;
   // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment)
   for (;;) {
-    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
@@ -2200,103 +2670,223 @@ bool MassActionAlgebra_Compartment::MergePartialFromCodedStream(
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(17)) goto parse_Relative_Size_Core;
+        if (input->ExpectTag(17)) goto parse_PlacesEach_Size_of_Core;
         break;
       }
 
-      // optional double Relative_Size_Core = 2 [default = 1];
+      // optional double PlacesEach_Size_of_Core = 2 [default = 1];
       case 2: {
         if (tag == 17) {
-         parse_Relative_Size_Core:
+         parse_PlacesEach_Size_of_Core:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_size_core_)));
-          set_has_relative_size_core();
+                 input, &placeseach_size_of_core_)));
+          set_has_placeseach_size_of_core();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(25)) goto parse_Relative_Size_Boundary;
+        if (input->ExpectTag(25)) goto parse_PlacesEach_Size_of_Boundary;
         break;
       }
 
-      // optional double Relative_Size_Boundary = 3 [default = 1];
+      // optional double PlacesEach_Size_of_Boundary = 3 [default = 1];
       case 3: {
         if (tag == 25) {
-         parse_Relative_Size_Boundary:
+         parse_PlacesEach_Size_of_Boundary:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_size_boundary_)));
-          set_has_relative_size_boundary();
+                 input, &placeseach_size_of_boundary_)));
+          set_has_placeseach_size_of_boundary();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(33)) goto parse_Relative_SizeInactive_Core;
+        if (input->ExpectTag(33)) goto parse_PlacesShut_Size_of_Inactive_Core;
         break;
       }
 
-      // optional double Relative_SizeInactive_Core = 4 [default = 0];
+      // optional double PlacesShut_Size_of_Inactive_Core = 4 [default = 0];
       case 4: {
         if (tag == 33) {
-         parse_Relative_SizeInactive_Core:
+         parse_PlacesShut_Size_of_Inactive_Core:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_sizeinactive_core_)));
-          set_has_relative_sizeinactive_core();
+                 input, &placesshut_size_of_inactive_core_)));
+          set_has_placesshut_size_of_inactive_core();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(41)) goto parse_Relative_SizeInactive_Boundary;
+        if (input->ExpectTag(41)) goto parse_PlacesShut_Size_of_Inactive_Boundary;
         break;
       }
 
-      // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
+      // optional double PlacesShut_Size_of_Inactive_Boundary = 5 [default = 0];
       case 5: {
         if (tag == 41) {
-         parse_Relative_SizeInactive_Boundary:
+         parse_PlacesShut_Size_of_Inactive_Boundary:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_sizeinactive_boundary_)));
-          set_has_relative_sizeinactive_boundary();
+                 input, &placesshut_size_of_inactive_boundary_)));
+          set_has_placesshut_size_of_inactive_boundary();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(49)) goto parse_Relative_Temperature_Core;
+        if (input->ExpectTag(49)) goto parse_PlacesOpen_Size_of_Core;
         break;
       }
 
-      // optional double Relative_Temperature_Core = 6 [default = 1];
+      // optional double PlacesOpen_Size_of_Core = 6 [default = 1];
       case 6: {
         if (tag == 49) {
-         parse_Relative_Temperature_Core:
+         parse_PlacesOpen_Size_of_Core:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_temperature_core_)));
-          set_has_relative_temperature_core();
+                 input, &placesopen_size_of_core_)));
+          set_has_placesopen_size_of_core();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(57)) goto parse_Relative_Temperature_Boundary;
+        if (input->ExpectTag(57)) goto parse_PlacesOpen_Size_of_Boundary;
         break;
       }
 
-      // optional double Relative_Temperature_Boundary = 7 [default = 1];
+      // optional double PlacesOpen_Size_of_Boundary = 7 [default = 1];
       case 7: {
         if (tag == 57) {
-         parse_Relative_Temperature_Boundary:
+         parse_PlacesOpen_Size_of_Boundary:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_temperature_boundary_)));
-          set_has_relative_temperature_boundary();
+                 input, &placesopen_size_of_boundary_)));
+          set_has_placesopen_size_of_boundary();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(65)) goto parse_Speed_MeanOf_AllParticlesIn_Core;
+        if (input->ExpectTag(65)) goto parse_PlacesFree_Size_of_Core;
         break;
       }
 
-      // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
+      // optional double PlacesFree_Size_of_Core = 8 [default = 1];
       case 8: {
         if (tag == 65) {
+         parse_PlacesFree_Size_of_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &placesfree_size_of_core_)));
+          set_has_placesfree_size_of_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(73)) goto parse_PlacesFree_Size_of_Boundary;
+        break;
+      }
+
+      // optional double PlacesFree_Size_of_Boundary = 9 [default = 1];
+      case 9: {
+        if (tag == 73) {
+         parse_PlacesFree_Size_of_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &placesfree_size_of_boundary_)));
+          set_has_placesfree_size_of_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(81)) goto parse_PlacesUsed_Size_of_Core;
+        break;
+      }
+
+      // optional double PlacesUsed_Size_of_Core = 10 [default = 1];
+      case 10: {
+        if (tag == 81) {
+         parse_PlacesUsed_Size_of_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &placesused_size_of_core_)));
+          set_has_placesused_size_of_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(89)) goto parse_PlacesUsed_Size_of_Boundary;
+        break;
+      }
+
+      // optional double PlacesUsed_Size_of_Boundary = 11 [default = 1];
+      case 11: {
+        if (tag == 89) {
+         parse_PlacesUsed_Size_of_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &placesused_size_of_boundary_)));
+          set_has_placesused_size_of_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(97)) goto parse_PlacerDice_Size_of_Core;
+        break;
+      }
+
+      // optional double PlacerDice_Size_of_Core = 12 [default = 1];
+      case 12: {
+        if (tag == 97) {
+         parse_PlacerDice_Size_of_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &placerdice_size_of_core_)));
+          set_has_placerdice_size_of_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(105)) goto parse_PlacerDice_Size_of_Boundary;
+        break;
+      }
+
+      // optional double PlacerDice_Size_of_Boundary = 13 [default = 1];
+      case 13: {
+        if (tag == 105) {
+         parse_PlacerDice_Size_of_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &placerdice_size_of_boundary_)));
+          set_has_placerdice_size_of_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(113)) goto parse_Temperature_Core;
+        break;
+      }
+
+      // optional double Temperature_Core = 14 [default = 1];
+      case 14: {
+        if (tag == 113) {
+         parse_Temperature_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &temperature_core_)));
+          set_has_temperature_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(121)) goto parse_Temperature_Boundary;
+        break;
+      }
+
+      // optional double Temperature_Boundary = 15 [default = 1];
+      case 15: {
+        if (tag == 121) {
+         parse_Temperature_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &temperature_boundary_)));
+          set_has_temperature_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(129)) goto parse_Speed_MeanOf_AllParticlesIn_Core;
+        break;
+      }
+
+      // optional double Speed_MeanOf_AllParticlesIn_Core = 16 [default = 1];
+      case 16: {
+        if (tag == 129) {
          parse_Speed_MeanOf_AllParticlesIn_Core:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
@@ -2305,13 +2895,13 @@ bool MassActionAlgebra_Compartment::MergePartialFromCodedStream(
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(73)) goto parse_Speed_MeanOf_AllParticlesIn_Boundary;
+        if (input->ExpectTag(137)) goto parse_Speed_MeanOf_AllParticlesIn_Boundary;
         break;
       }
 
-      // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
-      case 9: {
-        if (tag == 73) {
+      // optional double Speed_MeanOf_AllParticlesIn_Boundary = 17 [default = 1];
+      case 17: {
+        if (tag == 137) {
          parse_Speed_MeanOf_AllParticlesIn_Boundary:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
@@ -2320,6 +2910,183 @@ bool MassActionAlgebra_Compartment::MergePartialFromCodedStream(
         } else {
           goto handle_unusual;
         }
+        if (input->ExpectTag(145)) goto parse_Pressure_in_Core;
+        break;
+      }
+
+      // optional double Pressure_in_Core = 18 [default = 1];
+      case 18: {
+        if (tag == 145) {
+         parse_Pressure_in_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_in_core_)));
+          set_has_pressure_in_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(153)) goto parse_Pressure_in_Boundary;
+        break;
+      }
+
+      // optional double Pressure_in_Boundary = 19 [default = 1];
+      case 19: {
+        if (tag == 153) {
+         parse_Pressure_in_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_in_boundary_)));
+          set_has_pressure_in_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(161)) goto parse_Pressure_on_InsideBoundary;
+        break;
+      }
+
+      // optional double Pressure_on_InsideBoundary = 20 [default = 1];
+      case 20: {
+        if (tag == 161) {
+         parse_Pressure_on_InsideBoundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_on_insideboundary_)));
+          set_has_pressure_on_insideboundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(169)) goto parse_Pressure_on_OutsideBoundary;
+        break;
+      }
+
+      // optional double Pressure_on_OutsideBoundary = 21 [default = 1];
+      case 21: {
+        if (tag == 169) {
+         parse_Pressure_on_OutsideBoundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_on_outsideboundary_)));
+          set_has_pressure_on_outsideboundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(177)) goto parse_ParticleDensity_per_SizeOfCore;
+        break;
+      }
+
+      // optional double ParticleDensity_per_SizeOfCore = 22 [default = 1];
+      case 22: {
+        if (tag == 177) {
+         parse_ParticleDensity_per_SizeOfCore:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &particledensity_per_sizeofcore_)));
+          set_has_particledensity_per_sizeofcore();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(185)) goto parse_ParticleDensity_per_SizeOfBoundary;
+        break;
+      }
+
+      // optional double ParticleDensity_per_SizeOfBoundary = 23 [default = 1];
+      case 23: {
+        if (tag == 185) {
+         parse_ParticleDensity_per_SizeOfBoundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &particledensity_per_sizeofboundary_)));
+          set_has_particledensity_per_sizeofboundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(250)) goto parse_Name_Brief;
+        break;
+      }
+
+      // optional string Name_Brief = 31;
+      case 31: {
+        if (tag == 250) {
+         parse_Name_Brief:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_brief()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_brief().data(), this->name_brief().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_brief");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(258)) goto parse_Name_Explicit;
+        break;
+      }
+
+      // optional string Name_Explicit = 32;
+      case 32: {
+        if (tag == 258) {
+         parse_Name_Explicit:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_explicit()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_explicit().data(), this->name_explicit().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_explicit");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(266)) goto parse_Name_Summarizing;
+        break;
+      }
+
+      // optional string Name_Summarizing = 33;
+      case 33: {
+        if (tag == 266) {
+         parse_Name_Summarizing:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_summarizing()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_summarizing().data(), this->name_summarizing().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_summarizing");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(274)) goto parse_Name_Technical;
+        break;
+      }
+
+      // optional string Name_Technical = 34;
+      case 34: {
+        if (tag == 274) {
+         parse_Name_Technical:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_technical()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_technical().data(), this->name_technical().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_technical");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(282)) goto parse_Name_Synonyms;
+        break;
+      }
+
+      // repeated string Name_Synonyms = 35;
+      case 35: {
+        if (tag == 282) {
+         parse_Name_Synonyms:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_name_synonyms()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_synonyms(this->name_synonyms_size() - 1).data(),
+            this->name_synonyms(this->name_synonyms_size() - 1).length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_synonyms");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(282)) goto parse_Name_Synonyms;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -2354,44 +3121,164 @@ void MassActionAlgebra_Compartment::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormatLite::WriteDouble(1, this->dimension(), output);
   }
 
-  // optional double Relative_Size_Core = 2 [default = 1];
-  if (has_relative_size_core()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(2, this->relative_size_core(), output);
+  // optional double PlacesEach_Size_of_Core = 2 [default = 1];
+  if (has_placeseach_size_of_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(2, this->placeseach_size_of_core(), output);
   }
 
-  // optional double Relative_Size_Boundary = 3 [default = 1];
-  if (has_relative_size_boundary()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(3, this->relative_size_boundary(), output);
+  // optional double PlacesEach_Size_of_Boundary = 3 [default = 1];
+  if (has_placeseach_size_of_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(3, this->placeseach_size_of_boundary(), output);
   }
 
-  // optional double Relative_SizeInactive_Core = 4 [default = 0];
-  if (has_relative_sizeinactive_core()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(4, this->relative_sizeinactive_core(), output);
+  // optional double PlacesShut_Size_of_Inactive_Core = 4 [default = 0];
+  if (has_placesshut_size_of_inactive_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(4, this->placesshut_size_of_inactive_core(), output);
   }
 
-  // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
-  if (has_relative_sizeinactive_boundary()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relative_sizeinactive_boundary(), output);
+  // optional double PlacesShut_Size_of_Inactive_Boundary = 5 [default = 0];
+  if (has_placesshut_size_of_inactive_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->placesshut_size_of_inactive_boundary(), output);
   }
 
-  // optional double Relative_Temperature_Core = 6 [default = 1];
-  if (has_relative_temperature_core()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(6, this->relative_temperature_core(), output);
+  // optional double PlacesOpen_Size_of_Core = 6 [default = 1];
+  if (has_placesopen_size_of_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(6, this->placesopen_size_of_core(), output);
   }
 
-  // optional double Relative_Temperature_Boundary = 7 [default = 1];
-  if (has_relative_temperature_boundary()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(7, this->relative_temperature_boundary(), output);
+  // optional double PlacesOpen_Size_of_Boundary = 7 [default = 1];
+  if (has_placesopen_size_of_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(7, this->placesopen_size_of_boundary(), output);
   }
 
-  // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
+  // optional double PlacesFree_Size_of_Core = 8 [default = 1];
+  if (has_placesfree_size_of_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(8, this->placesfree_size_of_core(), output);
+  }
+
+  // optional double PlacesFree_Size_of_Boundary = 9 [default = 1];
+  if (has_placesfree_size_of_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(9, this->placesfree_size_of_boundary(), output);
+  }
+
+  // optional double PlacesUsed_Size_of_Core = 10 [default = 1];
+  if (has_placesused_size_of_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(10, this->placesused_size_of_core(), output);
+  }
+
+  // optional double PlacesUsed_Size_of_Boundary = 11 [default = 1];
+  if (has_placesused_size_of_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(11, this->placesused_size_of_boundary(), output);
+  }
+
+  // optional double PlacerDice_Size_of_Core = 12 [default = 1];
+  if (has_placerdice_size_of_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(12, this->placerdice_size_of_core(), output);
+  }
+
+  // optional double PlacerDice_Size_of_Boundary = 13 [default = 1];
+  if (has_placerdice_size_of_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(13, this->placerdice_size_of_boundary(), output);
+  }
+
+  // optional double Temperature_Core = 14 [default = 1];
+  if (has_temperature_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(14, this->temperature_core(), output);
+  }
+
+  // optional double Temperature_Boundary = 15 [default = 1];
+  if (has_temperature_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(15, this->temperature_boundary(), output);
+  }
+
+  // optional double Speed_MeanOf_AllParticlesIn_Core = 16 [default = 1];
   if (has_speed_meanof_allparticlesin_core()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(8, this->speed_meanof_allparticlesin_core(), output);
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(16, this->speed_meanof_allparticlesin_core(), output);
   }
 
-  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
+  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 17 [default = 1];
   if (has_speed_meanof_allparticlesin_boundary()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(9, this->speed_meanof_allparticlesin_boundary(), output);
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(17, this->speed_meanof_allparticlesin_boundary(), output);
+  }
+
+  // optional double Pressure_in_Core = 18 [default = 1];
+  if (has_pressure_in_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(18, this->pressure_in_core(), output);
+  }
+
+  // optional double Pressure_in_Boundary = 19 [default = 1];
+  if (has_pressure_in_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(19, this->pressure_in_boundary(), output);
+  }
+
+  // optional double Pressure_on_InsideBoundary = 20 [default = 1];
+  if (has_pressure_on_insideboundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(20, this->pressure_on_insideboundary(), output);
+  }
+
+  // optional double Pressure_on_OutsideBoundary = 21 [default = 1];
+  if (has_pressure_on_outsideboundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(21, this->pressure_on_outsideboundary(), output);
+  }
+
+  // optional double ParticleDensity_per_SizeOfCore = 22 [default = 1];
+  if (has_particledensity_per_sizeofcore()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(22, this->particledensity_per_sizeofcore(), output);
+  }
+
+  // optional double ParticleDensity_per_SizeOfBoundary = 23 [default = 1];
+  if (has_particledensity_per_sizeofboundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(23, this->particledensity_per_sizeofboundary(), output);
+  }
+
+  // optional string Name_Brief = 31;
+  if (has_name_brief()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_brief().data(), this->name_brief().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_brief");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      31, this->name_brief(), output);
+  }
+
+  // optional string Name_Explicit = 32;
+  if (has_name_explicit()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_explicit().data(), this->name_explicit().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_explicit");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      32, this->name_explicit(), output);
+  }
+
+  // optional string Name_Summarizing = 33;
+  if (has_name_summarizing()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_summarizing().data(), this->name_summarizing().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_summarizing");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      33, this->name_summarizing(), output);
+  }
+
+  // optional string Name_Technical = 34;
+  if (has_name_technical()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_technical().data(), this->name_technical().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_technical");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      34, this->name_technical(), output);
+  }
+
+  // repeated string Name_Synonyms = 35;
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+    this->name_synonyms(i).data(), this->name_synonyms(i).length(),
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "name_synonyms");
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      35, this->name_synonyms(i), output);
   }
 
   if (!unknown_fields().empty()) {
@@ -2409,44 +3296,168 @@ void MassActionAlgebra_Compartment::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(1, this->dimension(), target);
   }
 
-  // optional double Relative_Size_Core = 2 [default = 1];
-  if (has_relative_size_core()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(2, this->relative_size_core(), target);
+  // optional double PlacesEach_Size_of_Core = 2 [default = 1];
+  if (has_placeseach_size_of_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(2, this->placeseach_size_of_core(), target);
   }
 
-  // optional double Relative_Size_Boundary = 3 [default = 1];
-  if (has_relative_size_boundary()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->relative_size_boundary(), target);
+  // optional double PlacesEach_Size_of_Boundary = 3 [default = 1];
+  if (has_placeseach_size_of_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->placeseach_size_of_boundary(), target);
   }
 
-  // optional double Relative_SizeInactive_Core = 4 [default = 0];
-  if (has_relative_sizeinactive_core()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(4, this->relative_sizeinactive_core(), target);
+  // optional double PlacesShut_Size_of_Inactive_Core = 4 [default = 0];
+  if (has_placesshut_size_of_inactive_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(4, this->placesshut_size_of_inactive_core(), target);
   }
 
-  // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
-  if (has_relative_sizeinactive_boundary()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relative_sizeinactive_boundary(), target);
+  // optional double PlacesShut_Size_of_Inactive_Boundary = 5 [default = 0];
+  if (has_placesshut_size_of_inactive_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->placesshut_size_of_inactive_boundary(), target);
   }
 
-  // optional double Relative_Temperature_Core = 6 [default = 1];
-  if (has_relative_temperature_core()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(6, this->relative_temperature_core(), target);
+  // optional double PlacesOpen_Size_of_Core = 6 [default = 1];
+  if (has_placesopen_size_of_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(6, this->placesopen_size_of_core(), target);
   }
 
-  // optional double Relative_Temperature_Boundary = 7 [default = 1];
-  if (has_relative_temperature_boundary()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(7, this->relative_temperature_boundary(), target);
+  // optional double PlacesOpen_Size_of_Boundary = 7 [default = 1];
+  if (has_placesopen_size_of_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(7, this->placesopen_size_of_boundary(), target);
   }
 
-  // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
+  // optional double PlacesFree_Size_of_Core = 8 [default = 1];
+  if (has_placesfree_size_of_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(8, this->placesfree_size_of_core(), target);
+  }
+
+  // optional double PlacesFree_Size_of_Boundary = 9 [default = 1];
+  if (has_placesfree_size_of_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(9, this->placesfree_size_of_boundary(), target);
+  }
+
+  // optional double PlacesUsed_Size_of_Core = 10 [default = 1];
+  if (has_placesused_size_of_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(10, this->placesused_size_of_core(), target);
+  }
+
+  // optional double PlacesUsed_Size_of_Boundary = 11 [default = 1];
+  if (has_placesused_size_of_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(11, this->placesused_size_of_boundary(), target);
+  }
+
+  // optional double PlacerDice_Size_of_Core = 12 [default = 1];
+  if (has_placerdice_size_of_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(12, this->placerdice_size_of_core(), target);
+  }
+
+  // optional double PlacerDice_Size_of_Boundary = 13 [default = 1];
+  if (has_placerdice_size_of_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(13, this->placerdice_size_of_boundary(), target);
+  }
+
+  // optional double Temperature_Core = 14 [default = 1];
+  if (has_temperature_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(14, this->temperature_core(), target);
+  }
+
+  // optional double Temperature_Boundary = 15 [default = 1];
+  if (has_temperature_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(15, this->temperature_boundary(), target);
+  }
+
+  // optional double Speed_MeanOf_AllParticlesIn_Core = 16 [default = 1];
   if (has_speed_meanof_allparticlesin_core()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(8, this->speed_meanof_allparticlesin_core(), target);
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(16, this->speed_meanof_allparticlesin_core(), target);
   }
 
-  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
+  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 17 [default = 1];
   if (has_speed_meanof_allparticlesin_boundary()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(9, this->speed_meanof_allparticlesin_boundary(), target);
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(17, this->speed_meanof_allparticlesin_boundary(), target);
+  }
+
+  // optional double Pressure_in_Core = 18 [default = 1];
+  if (has_pressure_in_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(18, this->pressure_in_core(), target);
+  }
+
+  // optional double Pressure_in_Boundary = 19 [default = 1];
+  if (has_pressure_in_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(19, this->pressure_in_boundary(), target);
+  }
+
+  // optional double Pressure_on_InsideBoundary = 20 [default = 1];
+  if (has_pressure_on_insideboundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(20, this->pressure_on_insideboundary(), target);
+  }
+
+  // optional double Pressure_on_OutsideBoundary = 21 [default = 1];
+  if (has_pressure_on_outsideboundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(21, this->pressure_on_outsideboundary(), target);
+  }
+
+  // optional double ParticleDensity_per_SizeOfCore = 22 [default = 1];
+  if (has_particledensity_per_sizeofcore()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(22, this->particledensity_per_sizeofcore(), target);
+  }
+
+  // optional double ParticleDensity_per_SizeOfBoundary = 23 [default = 1];
+  if (has_particledensity_per_sizeofboundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(23, this->particledensity_per_sizeofboundary(), target);
+  }
+
+  // optional string Name_Brief = 31;
+  if (has_name_brief()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_brief().data(), this->name_brief().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_brief");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        31, this->name_brief(), target);
+  }
+
+  // optional string Name_Explicit = 32;
+  if (has_name_explicit()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_explicit().data(), this->name_explicit().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_explicit");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        32, this->name_explicit(), target);
+  }
+
+  // optional string Name_Summarizing = 33;
+  if (has_name_summarizing()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_summarizing().data(), this->name_summarizing().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_summarizing");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        33, this->name_summarizing(), target);
+  }
+
+  // optional string Name_Technical = 34;
+  if (has_name_technical()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_technical().data(), this->name_technical().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_technical");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        34, this->name_technical(), target);
+  }
+
+  // repeated string Name_Synonyms = 35;
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_synonyms(i).data(), this->name_synonyms(i).length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_synonyms");
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteStringToArray(35, this->name_synonyms(i), target);
   }
 
   if (!unknown_fields().empty()) {
@@ -2461,54 +3472,163 @@ int MassActionAlgebra_Compartment::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string Name_Brief = 31;
+    if (has_name_brief()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_brief());
+    }
+
+    // optional string Name_Explicit = 32;
+    if (has_name_explicit()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_explicit());
+    }
+
+    // optional string Name_Summarizing = 33;
+    if (has_name_summarizing()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_summarizing());
+    }
+
+    // optional string Name_Technical = 34;
+    if (has_name_technical()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_technical());
+    }
+
     // optional double Dimension = 1 [default = 0];
     if (has_dimension()) {
       total_size += 1 + 8;
     }
 
-    // optional double Relative_Size_Core = 2 [default = 1];
-    if (has_relative_size_core()) {
+    // optional double PlacesEach_Size_of_Core = 2 [default = 1];
+    if (has_placeseach_size_of_core()) {
       total_size += 1 + 8;
     }
 
-    // optional double Relative_Size_Boundary = 3 [default = 1];
-    if (has_relative_size_boundary()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_SizeInactive_Core = 4 [default = 0];
-    if (has_relative_sizeinactive_core()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_SizeInactive_Boundary = 5 [default = 0];
-    if (has_relative_sizeinactive_boundary()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_Temperature_Core = 6 [default = 1];
-    if (has_relative_temperature_core()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_Temperature_Boundary = 7 [default = 1];
-    if (has_relative_temperature_boundary()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Speed_MeanOf_AllParticlesIn_Core = 8 [default = 1];
-    if (has_speed_meanof_allparticlesin_core()) {
+    // optional double PlacesEach_Size_of_Boundary = 3 [default = 1];
+    if (has_placeseach_size_of_boundary()) {
       total_size += 1 + 8;
     }
 
   }
   if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
-    // optional double Speed_MeanOf_AllParticlesIn_Boundary = 9 [default = 1];
-    if (has_speed_meanof_allparticlesin_boundary()) {
+    // optional double PlacesShut_Size_of_Inactive_Core = 4 [default = 0];
+    if (has_placesshut_size_of_inactive_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacesShut_Size_of_Inactive_Boundary = 5 [default = 0];
+    if (has_placesshut_size_of_inactive_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacesOpen_Size_of_Core = 6 [default = 1];
+    if (has_placesopen_size_of_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacesOpen_Size_of_Boundary = 7 [default = 1];
+    if (has_placesopen_size_of_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacesFree_Size_of_Core = 8 [default = 1];
+    if (has_placesfree_size_of_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacesFree_Size_of_Boundary = 9 [default = 1];
+    if (has_placesfree_size_of_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacesUsed_Size_of_Core = 10 [default = 1];
+    if (has_placesused_size_of_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacesUsed_Size_of_Boundary = 11 [default = 1];
+    if (has_placesused_size_of_boundary()) {
       total_size += 1 + 8;
     }
 
   }
+  if (_has_bits_[16 / 32] & (0xffu << (16 % 32))) {
+    // optional double PlacerDice_Size_of_Core = 12 [default = 1];
+    if (has_placerdice_size_of_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double PlacerDice_Size_of_Boundary = 13 [default = 1];
+    if (has_placerdice_size_of_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Temperature_Core = 14 [default = 1];
+    if (has_temperature_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Temperature_Boundary = 15 [default = 1];
+    if (has_temperature_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Speed_MeanOf_AllParticlesIn_Core = 16 [default = 1];
+    if (has_speed_meanof_allparticlesin_core()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Speed_MeanOf_AllParticlesIn_Boundary = 17 [default = 1];
+    if (has_speed_meanof_allparticlesin_boundary()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Pressure_in_Core = 18 [default = 1];
+    if (has_pressure_in_core()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Pressure_in_Boundary = 19 [default = 1];
+    if (has_pressure_in_boundary()) {
+      total_size += 2 + 8;
+    }
+
+  }
+  if (_has_bits_[24 / 32] & (0xffu << (24 % 32))) {
+    // optional double Pressure_on_InsideBoundary = 20 [default = 1];
+    if (has_pressure_on_insideboundary()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Pressure_on_OutsideBoundary = 21 [default = 1];
+    if (has_pressure_on_outsideboundary()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double ParticleDensity_per_SizeOfCore = 22 [default = 1];
+    if (has_particledensity_per_sizeofcore()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double ParticleDensity_per_SizeOfBoundary = 23 [default = 1];
+    if (has_particledensity_per_sizeofboundary()) {
+      total_size += 2 + 8;
+    }
+
+  }
+  // repeated string Name_Synonyms = 35;
+  total_size += 2 * this->name_synonyms_size();
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->name_synonyms(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -2534,35 +3654,94 @@ void MassActionAlgebra_Compartment::MergeFrom(const ::google::protobuf::Message&
 
 void MassActionAlgebra_Compartment::MergeFrom(const MassActionAlgebra_Compartment& from) {
   GOOGLE_CHECK_NE(&from, this);
+  name_synonyms_.MergeFrom(from.name_synonyms_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_name_brief()) {
+      set_name_brief(from.name_brief());
+    }
+    if (from.has_name_explicit()) {
+      set_name_explicit(from.name_explicit());
+    }
+    if (from.has_name_summarizing()) {
+      set_name_summarizing(from.name_summarizing());
+    }
+    if (from.has_name_technical()) {
+      set_name_technical(from.name_technical());
+    }
     if (from.has_dimension()) {
       set_dimension(from.dimension());
     }
-    if (from.has_relative_size_core()) {
-      set_relative_size_core(from.relative_size_core());
+    if (from.has_placeseach_size_of_core()) {
+      set_placeseach_size_of_core(from.placeseach_size_of_core());
     }
-    if (from.has_relative_size_boundary()) {
-      set_relative_size_boundary(from.relative_size_boundary());
+    if (from.has_placeseach_size_of_boundary()) {
+      set_placeseach_size_of_boundary(from.placeseach_size_of_boundary());
     }
-    if (from.has_relative_sizeinactive_core()) {
-      set_relative_sizeinactive_core(from.relative_sizeinactive_core());
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_placesshut_size_of_inactive_core()) {
+      set_placesshut_size_of_inactive_core(from.placesshut_size_of_inactive_core());
     }
-    if (from.has_relative_sizeinactive_boundary()) {
-      set_relative_sizeinactive_boundary(from.relative_sizeinactive_boundary());
+    if (from.has_placesshut_size_of_inactive_boundary()) {
+      set_placesshut_size_of_inactive_boundary(from.placesshut_size_of_inactive_boundary());
     }
-    if (from.has_relative_temperature_core()) {
-      set_relative_temperature_core(from.relative_temperature_core());
+    if (from.has_placesopen_size_of_core()) {
+      set_placesopen_size_of_core(from.placesopen_size_of_core());
     }
-    if (from.has_relative_temperature_boundary()) {
-      set_relative_temperature_boundary(from.relative_temperature_boundary());
+    if (from.has_placesopen_size_of_boundary()) {
+      set_placesopen_size_of_boundary(from.placesopen_size_of_boundary());
+    }
+    if (from.has_placesfree_size_of_core()) {
+      set_placesfree_size_of_core(from.placesfree_size_of_core());
+    }
+    if (from.has_placesfree_size_of_boundary()) {
+      set_placesfree_size_of_boundary(from.placesfree_size_of_boundary());
+    }
+    if (from.has_placesused_size_of_core()) {
+      set_placesused_size_of_core(from.placesused_size_of_core());
+    }
+    if (from.has_placesused_size_of_boundary()) {
+      set_placesused_size_of_boundary(from.placesused_size_of_boundary());
+    }
+  }
+  if (from._has_bits_[16 / 32] & (0xffu << (16 % 32))) {
+    if (from.has_placerdice_size_of_core()) {
+      set_placerdice_size_of_core(from.placerdice_size_of_core());
+    }
+    if (from.has_placerdice_size_of_boundary()) {
+      set_placerdice_size_of_boundary(from.placerdice_size_of_boundary());
+    }
+    if (from.has_temperature_core()) {
+      set_temperature_core(from.temperature_core());
+    }
+    if (from.has_temperature_boundary()) {
+      set_temperature_boundary(from.temperature_boundary());
     }
     if (from.has_speed_meanof_allparticlesin_core()) {
       set_speed_meanof_allparticlesin_core(from.speed_meanof_allparticlesin_core());
     }
-  }
-  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
     if (from.has_speed_meanof_allparticlesin_boundary()) {
       set_speed_meanof_allparticlesin_boundary(from.speed_meanof_allparticlesin_boundary());
+    }
+    if (from.has_pressure_in_core()) {
+      set_pressure_in_core(from.pressure_in_core());
+    }
+    if (from.has_pressure_in_boundary()) {
+      set_pressure_in_boundary(from.pressure_in_boundary());
+    }
+  }
+  if (from._has_bits_[24 / 32] & (0xffu << (24 % 32))) {
+    if (from.has_pressure_on_insideboundary()) {
+      set_pressure_on_insideboundary(from.pressure_on_insideboundary());
+    }
+    if (from.has_pressure_on_outsideboundary()) {
+      set_pressure_on_outsideboundary(from.pressure_on_outsideboundary());
+    }
+    if (from.has_particledensity_per_sizeofcore()) {
+      set_particledensity_per_sizeofcore(from.particledensity_per_sizeofcore());
+    }
+    if (from.has_particledensity_per_sizeofboundary()) {
+      set_particledensity_per_sizeofboundary(from.particledensity_per_sizeofboundary());
     }
   }
   mutable_unknown_fields()->MergeFrom(from.unknown_fields());
@@ -2587,15 +3766,34 @@ bool MassActionAlgebra_Compartment::IsInitialized() const {
 
 void MassActionAlgebra_Compartment::Swap(MassActionAlgebra_Compartment* other) {
   if (other != this) {
+    std::swap(name_brief_, other->name_brief_);
+    std::swap(name_explicit_, other->name_explicit_);
+    std::swap(name_summarizing_, other->name_summarizing_);
+    std::swap(name_technical_, other->name_technical_);
+    name_synonyms_.Swap(&other->name_synonyms_);
     std::swap(dimension_, other->dimension_);
-    std::swap(relative_size_core_, other->relative_size_core_);
-    std::swap(relative_size_boundary_, other->relative_size_boundary_);
-    std::swap(relative_sizeinactive_core_, other->relative_sizeinactive_core_);
-    std::swap(relative_sizeinactive_boundary_, other->relative_sizeinactive_boundary_);
-    std::swap(relative_temperature_core_, other->relative_temperature_core_);
-    std::swap(relative_temperature_boundary_, other->relative_temperature_boundary_);
+    std::swap(placeseach_size_of_core_, other->placeseach_size_of_core_);
+    std::swap(placeseach_size_of_boundary_, other->placeseach_size_of_boundary_);
+    std::swap(placesshut_size_of_inactive_core_, other->placesshut_size_of_inactive_core_);
+    std::swap(placesshut_size_of_inactive_boundary_, other->placesshut_size_of_inactive_boundary_);
+    std::swap(placesopen_size_of_core_, other->placesopen_size_of_core_);
+    std::swap(placesopen_size_of_boundary_, other->placesopen_size_of_boundary_);
+    std::swap(placesfree_size_of_core_, other->placesfree_size_of_core_);
+    std::swap(placesfree_size_of_boundary_, other->placesfree_size_of_boundary_);
+    std::swap(placesused_size_of_core_, other->placesused_size_of_core_);
+    std::swap(placesused_size_of_boundary_, other->placesused_size_of_boundary_);
+    std::swap(placerdice_size_of_core_, other->placerdice_size_of_core_);
+    std::swap(placerdice_size_of_boundary_, other->placerdice_size_of_boundary_);
+    std::swap(temperature_core_, other->temperature_core_);
+    std::swap(temperature_boundary_, other->temperature_boundary_);
     std::swap(speed_meanof_allparticlesin_core_, other->speed_meanof_allparticlesin_core_);
     std::swap(speed_meanof_allparticlesin_boundary_, other->speed_meanof_allparticlesin_boundary_);
+    std::swap(pressure_in_core_, other->pressure_in_core_);
+    std::swap(pressure_in_boundary_, other->pressure_in_boundary_);
+    std::swap(pressure_on_insideboundary_, other->pressure_on_insideboundary_);
+    std::swap(pressure_on_outsideboundary_, other->pressure_on_outsideboundary_);
+    std::swap(particledensity_per_sizeofcore_, other->particledensity_per_sizeofcore_);
+    std::swap(particledensity_per_sizeofboundary_, other->particledensity_per_sizeofboundary_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
     _unknown_fields_.Swap(&other->_unknown_fields_);
     std::swap(_cached_size_, other->_cached_size_);
@@ -2614,13 +3812,32 @@ void MassActionAlgebra_Compartment::Swap(MassActionAlgebra_Compartment* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int MassActionAlgebra_Part::kNameBriefFieldNumber;
+const int MassActionAlgebra_Part::kNameExplicitFieldNumber;
+const int MassActionAlgebra_Part::kNameSummarizingFieldNumber;
+const int MassActionAlgebra_Part::kNameTechnicalFieldNumber;
+const int MassActionAlgebra_Part::kNameSynonymsFieldNumber;
 const int MassActionAlgebra_Part::kDimensionFieldNumber;
-const int MassActionAlgebra_Part::kRelativeSizeCoreFieldNumber;
-const int MassActionAlgebra_Part::kRelativeSizeBoundaryFieldNumber;
-const int MassActionAlgebra_Part::kRelativeSizeInactiveCoreFieldNumber;
-const int MassActionAlgebra_Part::kRelativeSizeInactiveBoundaryFieldNumber;
-const int MassActionAlgebra_Part::kRelativeTemperatureCoreFieldNumber;
-const int MassActionAlgebra_Part::kRelativeTemperatureBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kOutsidePlacesUsedInSizeOfOuterCompartmentCoreFieldNumber;
+const int MassActionAlgebra_Part::kOutsidePlacesUsedInSizeOfOuterCompartmentBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kInsideBoundaryPlacesEachSizeOfBoundaryCoreFieldNumber;
+const int MassActionAlgebra_Part::kInsideBoundaryPlacesEachSizeOfBoundaryOuterDeepBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kDeepInsideCompartmentPlacesEachSizeOfDeepInnerCoreFieldNumber;
+const int MassActionAlgebra_Part::kDeepInsideCompartmentPlacesEachSizeOfDeepInnerBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kInsideBoundaryOfBoundaryCoreSpaceNameFieldNumber;
+const int MassActionAlgebra_Part::kInsideBoundaryOfBoundaryOuterDeepBoundarySpaceNameFieldNumber;
+const int MassActionAlgebra_Part::kDeepInsideCompartmentOfDeepInnerCoreSpaceNameFieldNumber;
+const int MassActionAlgebra_Part::kDeepInsideCompartmentOfDeepInnerBoundarySpaceNameFieldNumber;
+const int MassActionAlgebra_Part::kTemperatureOfParticlesInCoreFieldNumber;
+const int MassActionAlgebra_Part::kTemperatureOfParticlesInBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kSpeedMeanOfParticlesInCoreFieldNumber;
+const int MassActionAlgebra_Part::kSpeedMeanOfParticlesInBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kSpeedMeanOfParticlesHittingBoundaryToOutsideFieldNumber;
+const int MassActionAlgebra_Part::kSpeedMeanOfParticlesHittingBoundaryToInsideFieldNumber;
+const int MassActionAlgebra_Part::kPressureInCoreFieldNumber;
+const int MassActionAlgebra_Part::kPressureInBoundaryFieldNumber;
+const int MassActionAlgebra_Part::kPressureOnBoundaryToOutsideFieldNumber;
+const int MassActionAlgebra_Part::kPressureOnBoundaryToInsideFieldNumber;
 #endif  // !_MSC_VER
 
 MassActionAlgebra_Part::MassActionAlgebra_Part()
@@ -2640,14 +3857,33 @@ MassActionAlgebra_Part::MassActionAlgebra_Part(const MassActionAlgebra_Part& fro
 }
 
 void MassActionAlgebra_Part::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
+  name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   dimension_ = 0;
-  relative_size_core_ = 1;
-  relative_size_boundary_ = 1;
-  relative_size_inactive_core_ = 0;
-  relative_size_inactive_boundary_ = 0;
-  relative_temperature_core_ = 1;
-  relative_temperature_boundary_ = 1;
+  outside_placesused_in_size_of_outercompartmentcore_ = 1;
+  outside_placesused_in_size_of_outercompartmentboundary_ = 1;
+  inside_boundary_placeseach_size_of_boundary_core_ = 1;
+  inside_boundary_placeseach_size_of_boundary_outerdeepboundary_ = 1;
+  deepinside_compartment_placeseach_size_of_deepinnercore_ = 1;
+  deepinside_compartment_placeseach_size_of_deepinnerboundary_ = 1;
+  inside_boundary_of_boundary_core_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  inside_boundary_of_boundary_outerdeepboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  deepinside_compartment_of_deepinnercore_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  deepinside_compartment_of_deepinnerboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  temperatureof_particlesin_core_ = 1;
+  temperatureof_particlesin_boundary_ = 1;
+  speed_meanof_particlesin_core_ = 0;
+  speed_meanof_particlesin_boundary_ = 0;
+  speed_meanof_particles_hitting_boundary_to_outside_ = 0;
+  speed_meanof_particles_hitting_boundary_to_inside_ = 0;
+  pressure_in_core_ = 1;
+  pressure_in_boundary_ = 1;
+  pressure_on_boundary_to_outside_ = 1;
+  pressure_on_boundary_to_inside_ = 1;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -2657,6 +3893,30 @@ MassActionAlgebra_Part::~MassActionAlgebra_Part() {
 }
 
 void MassActionAlgebra_Part::SharedDtor() {
+  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_brief_;
+  }
+  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_explicit_;
+  }
+  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_summarizing_;
+  }
+  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_technical_;
+  }
+  if (inside_boundary_of_boundary_core_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete inside_boundary_of_boundary_core_spacename_;
+  }
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete inside_boundary_of_boundary_outerdeepboundary_spacename_;
+  }
+  if (deepinside_compartment_of_deepinnercore_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete deepinside_compartment_of_deepinnercore_spacename_;
+  }
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete deepinside_compartment_of_deepinnerboundary_spacename_;
+  }
   if (this != default_instance_) {
   }
 }
@@ -2693,18 +3953,73 @@ void MassActionAlgebra_Part::Clear() {
     ::memset(&first, 0, n);                                \
   } while (0)
 
-  if (_has_bits_[0 / 32] & 127) {
-    ZR_(relative_size_inactive_core_, relative_size_inactive_boundary_);
+  if (_has_bits_[0 / 32] & 239) {
+    if (has_name_brief()) {
+      if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_brief_->clear();
+      }
+    }
+    if (has_name_explicit()) {
+      if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_explicit_->clear();
+      }
+    }
+    if (has_name_summarizing()) {
+      if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_summarizing_->clear();
+      }
+    }
+    if (has_name_technical()) {
+      if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_technical_->clear();
+      }
+    }
     dimension_ = 0;
-    relative_size_core_ = 1;
-    relative_size_boundary_ = 1;
-    relative_temperature_core_ = 1;
-    relative_temperature_boundary_ = 1;
+    outside_placesused_in_size_of_outercompartmentcore_ = 1;
+    outside_placesused_in_size_of_outercompartmentboundary_ = 1;
+  }
+  if (_has_bits_[8 / 32] & 65280) {
+    inside_boundary_placeseach_size_of_boundary_core_ = 1;
+    inside_boundary_placeseach_size_of_boundary_outerdeepboundary_ = 1;
+    deepinside_compartment_placeseach_size_of_deepinnercore_ = 1;
+    deepinside_compartment_placeseach_size_of_deepinnerboundary_ = 1;
+    if (has_inside_boundary_of_boundary_core_spacename()) {
+      if (inside_boundary_of_boundary_core_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        inside_boundary_of_boundary_core_spacename_->clear();
+      }
+    }
+    if (has_inside_boundary_of_boundary_outerdeepboundary_spacename()) {
+      if (inside_boundary_of_boundary_outerdeepboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        inside_boundary_of_boundary_outerdeepboundary_spacename_->clear();
+      }
+    }
+    if (has_deepinside_compartment_of_deepinnercore_spacename()) {
+      if (deepinside_compartment_of_deepinnercore_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        deepinside_compartment_of_deepinnercore_spacename_->clear();
+      }
+    }
+    if (has_deepinside_compartment_of_deepinnerboundary_spacename()) {
+      if (deepinside_compartment_of_deepinnerboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        deepinside_compartment_of_deepinnerboundary_spacename_->clear();
+      }
+    }
+  }
+  if (_has_bits_[16 / 32] & 16711680) {
+    ZR_(speed_meanof_particlesin_core_, speed_meanof_particles_hitting_boundary_to_inside_);
+    temperatureof_particlesin_core_ = 1;
+    temperatureof_particlesin_boundary_ = 1;
+    pressure_in_core_ = 1;
+    pressure_in_boundary_ = 1;
+  }
+  if (_has_bits_[24 / 32] & 50331648) {
+    pressure_on_boundary_to_outside_ = 1;
+    pressure_on_boundary_to_inside_ = 1;
   }
 
 #undef OFFSET_OF_FIELD_
 #undef ZR_
 
+  name_synonyms_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -2715,7 +4030,7 @@ bool MassActionAlgebra_Part::MergePartialFromCodedStream(
   ::google::protobuf::uint32 tag;
   // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part)
   for (;;) {
-    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
@@ -2729,96 +4044,401 @@ bool MassActionAlgebra_Part::MergePartialFromCodedStream(
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(17)) goto parse_Relative_Size_Core;
+        if (input->ExpectTag(17)) goto parse_Outside_PlacesUsed_in_Size_of_OuterCompartmentCore;
         break;
       }
 
-      // optional double Relative_Size_Core = 2 [default = 1];
+      // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2 [default = 1];
       case 2: {
         if (tag == 17) {
-         parse_Relative_Size_Core:
+         parse_Outside_PlacesUsed_in_Size_of_OuterCompartmentCore:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_size_core_)));
-          set_has_relative_size_core();
+                 input, &outside_placesused_in_size_of_outercompartmentcore_)));
+          set_has_outside_placesused_in_size_of_outercompartmentcore();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(25)) goto parse_Relative_Size_Boundary;
+        if (input->ExpectTag(25)) goto parse_Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary;
         break;
       }
 
-      // optional double Relative_Size_Boundary = 3 [default = 1];
+      // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3 [default = 1];
       case 3: {
         if (tag == 25) {
-         parse_Relative_Size_Boundary:
+         parse_Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_size_boundary_)));
-          set_has_relative_size_boundary();
+                 input, &outside_placesused_in_size_of_outercompartmentboundary_)));
+          set_has_outside_placesused_in_size_of_outercompartmentboundary();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(33)) goto parse_Relative_Size_Inactive_Core;
+        if (input->ExpectTag(33)) goto parse_DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore;
         break;
       }
 
-      // optional double Relative_Size_Inactive_Core = 4 [default = 0];
+      // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4 [default = 1];
       case 4: {
         if (tag == 33) {
-         parse_Relative_Size_Inactive_Core:
+         parse_DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_size_inactive_core_)));
-          set_has_relative_size_inactive_core();
+                 input, &deepinside_compartment_placeseach_size_of_deepinnercore_)));
+          set_has_deepinside_compartment_placeseach_size_of_deepinnercore();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(41)) goto parse_Relative_Size_Inactive_Boundary;
+        if (input->ExpectTag(41)) goto parse_DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary;
         break;
       }
 
-      // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
+      // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5 [default = 1];
       case 5: {
         if (tag == 41) {
-         parse_Relative_Size_Inactive_Boundary:
+         parse_DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_size_inactive_boundary_)));
-          set_has_relative_size_inactive_boundary();
+                 input, &deepinside_compartment_placeseach_size_of_deepinnerboundary_)));
+          set_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(49)) goto parse_Relative_Temperature_Core;
+        if (input->ExpectTag(49)) goto parse_Inside_Boundary_PlacesEach_Size_of_Boundary_Core;
         break;
       }
 
-      // optional double Relative_Temperature_Core = 6 [default = 1];
+      // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6 [default = 1];
       case 6: {
         if (tag == 49) {
-         parse_Relative_Temperature_Core:
+         parse_Inside_Boundary_PlacesEach_Size_of_Boundary_Core:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_temperature_core_)));
-          set_has_relative_temperature_core();
+                 input, &inside_boundary_placeseach_size_of_boundary_core_)));
+          set_has_inside_boundary_placeseach_size_of_boundary_core();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(57)) goto parse_Relative_Temperature_Boundary;
+        if (input->ExpectTag(57)) goto parse_Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary;
         break;
       }
 
-      // optional double Relative_Temperature_Boundary = 7 [default = 1];
+      // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7 [default = 1];
       case 7: {
         if (tag == 57) {
-         parse_Relative_Temperature_Boundary:
+         parse_Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
-                 input, &relative_temperature_boundary_)));
-          set_has_relative_temperature_boundary();
+                 input, &inside_boundary_placeseach_size_of_boundary_outerdeepboundary_)));
+          set_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
         } else {
           goto handle_unusual;
         }
+        if (input->ExpectTag(66)) goto parse_Inside_Boundary_of_Boundary_Core_SpaceName;
+        break;
+      }
+
+      // optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8 [default = ""];
+      case 8: {
+        if (tag == 66) {
+         parse_Inside_Boundary_of_Boundary_Core_SpaceName:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_inside_boundary_of_boundary_core_spacename()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->inside_boundary_of_boundary_core_spacename().data(), this->inside_boundary_of_boundary_core_spacename().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "inside_boundary_of_boundary_core_spacename");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName;
+        break;
+      }
+
+      // optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9 [default = ""];
+      case 9: {
+        if (tag == 74) {
+         parse_Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_inside_boundary_of_boundary_outerdeepboundary_spacename()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->inside_boundary_of_boundary_outerdeepboundary_spacename().data(), this->inside_boundary_of_boundary_outerdeepboundary_spacename().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "inside_boundary_of_boundary_outerdeepboundary_spacename");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(82)) goto parse_DeepInside_Compartment_of_DeepInnerCore_SpaceName;
+        break;
+      }
+
+      // optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10 [default = ""];
+      case 10: {
+        if (tag == 82) {
+         parse_DeepInside_Compartment_of_DeepInnerCore_SpaceName:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_deepinside_compartment_of_deepinnercore_spacename()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->deepinside_compartment_of_deepinnercore_spacename().data(), this->deepinside_compartment_of_deepinnercore_spacename().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "deepinside_compartment_of_deepinnercore_spacename");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(90)) goto parse_DeepInside_Compartment_of_DeepInnerBoundary_SpaceName;
+        break;
+      }
+
+      // optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11 [default = ""];
+      case 11: {
+        if (tag == 90) {
+         parse_DeepInside_Compartment_of_DeepInnerBoundary_SpaceName:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_deepinside_compartment_of_deepinnerboundary_spacename()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->deepinside_compartment_of_deepinnerboundary_spacename().data(), this->deepinside_compartment_of_deepinnerboundary_spacename().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "deepinside_compartment_of_deepinnerboundary_spacename");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(97)) goto parse_TemperatureOf_ParticlesIn_Core;
+        break;
+      }
+
+      // optional double TemperatureOf_ParticlesIn_Core = 12 [default = 1];
+      case 12: {
+        if (tag == 97) {
+         parse_TemperatureOf_ParticlesIn_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &temperatureof_particlesin_core_)));
+          set_has_temperatureof_particlesin_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(105)) goto parse_TemperatureOf_ParticlesIn_Boundary;
+        break;
+      }
+
+      // optional double TemperatureOf_ParticlesIn_Boundary = 13 [default = 1];
+      case 13: {
+        if (tag == 105) {
+         parse_TemperatureOf_ParticlesIn_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &temperatureof_particlesin_boundary_)));
+          set_has_temperatureof_particlesin_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(113)) goto parse_Speed_MeanOf_ParticlesIn_Core;
+        break;
+      }
+
+      // optional double Speed_MeanOf_ParticlesIn_Core = 14 [default = 0];
+      case 14: {
+        if (tag == 113) {
+         parse_Speed_MeanOf_ParticlesIn_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &speed_meanof_particlesin_core_)));
+          set_has_speed_meanof_particlesin_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(121)) goto parse_Speed_MeanOf_ParticlesIn_Boundary;
+        break;
+      }
+
+      // optional double Speed_MeanOf_ParticlesIn_Boundary = 15 [default = 0];
+      case 15: {
+        if (tag == 121) {
+         parse_Speed_MeanOf_ParticlesIn_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &speed_meanof_particlesin_boundary_)));
+          set_has_speed_meanof_particlesin_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(129)) goto parse_Speed_MeanOf_Particles_Hitting_Boundary_to_Outside;
+        break;
+      }
+
+      // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16 [default = 0];
+      case 16: {
+        if (tag == 129) {
+         parse_Speed_MeanOf_Particles_Hitting_Boundary_to_Outside:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &speed_meanof_particles_hitting_boundary_to_outside_)));
+          set_has_speed_meanof_particles_hitting_boundary_to_outside();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(137)) goto parse_Speed_MeanOf_Particles_Hitting_Boundary_to_Inside;
+        break;
+      }
+
+      // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17 [default = 0];
+      case 17: {
+        if (tag == 137) {
+         parse_Speed_MeanOf_Particles_Hitting_Boundary_to_Inside:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &speed_meanof_particles_hitting_boundary_to_inside_)));
+          set_has_speed_meanof_particles_hitting_boundary_to_inside();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(145)) goto parse_Pressure_in_Core;
+        break;
+      }
+
+      // optional double Pressure_in_Core = 18 [default = 1];
+      case 18: {
+        if (tag == 145) {
+         parse_Pressure_in_Core:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_in_core_)));
+          set_has_pressure_in_core();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(153)) goto parse_Pressure_in_Boundary;
+        break;
+      }
+
+      // optional double Pressure_in_Boundary = 19 [default = 1];
+      case 19: {
+        if (tag == 153) {
+         parse_Pressure_in_Boundary:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_in_boundary_)));
+          set_has_pressure_in_boundary();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(161)) goto parse_Pressure_on_Boundary_to_Outside;
+        break;
+      }
+
+      // optional double Pressure_on_Boundary_to_Outside = 20 [default = 1];
+      case 20: {
+        if (tag == 161) {
+         parse_Pressure_on_Boundary_to_Outside:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_on_boundary_to_outside_)));
+          set_has_pressure_on_boundary_to_outside();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(169)) goto parse_Pressure_on_Boundary_to_Inside;
+        break;
+      }
+
+      // optional double Pressure_on_Boundary_to_Inside = 21 [default = 1];
+      case 21: {
+        if (tag == 169) {
+         parse_Pressure_on_Boundary_to_Inside:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &pressure_on_boundary_to_inside_)));
+          set_has_pressure_on_boundary_to_inside();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(250)) goto parse_Name_Brief;
+        break;
+      }
+
+      // optional string Name_Brief = 31;
+      case 31: {
+        if (tag == 250) {
+         parse_Name_Brief:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_brief()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_brief().data(), this->name_brief().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_brief");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(258)) goto parse_Name_Explicit;
+        break;
+      }
+
+      // optional string Name_Explicit = 32;
+      case 32: {
+        if (tag == 258) {
+         parse_Name_Explicit:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_explicit()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_explicit().data(), this->name_explicit().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_explicit");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(266)) goto parse_Name_Summarizing;
+        break;
+      }
+
+      // optional string Name_Summarizing = 33;
+      case 33: {
+        if (tag == 266) {
+         parse_Name_Summarizing:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_summarizing()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_summarizing().data(), this->name_summarizing().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_summarizing");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(274)) goto parse_Name_Technical;
+        break;
+      }
+
+      // optional string Name_Technical = 34;
+      case 34: {
+        if (tag == 274) {
+         parse_Name_Technical:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_name_technical()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_technical().data(), this->name_technical().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_technical");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(282)) goto parse_Name_Synonyms;
+        break;
+      }
+
+      // repeated string Name_Synonyms = 35;
+      case 35: {
+        if (tag == 282) {
+         parse_Name_Synonyms:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_name_synonyms()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->name_synonyms(this->name_synonyms_size() - 1).data(),
+            this->name_synonyms(this->name_synonyms_size() - 1).length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "name_synonyms");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(282)) goto parse_Name_Synonyms;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -2853,34 +4473,174 @@ void MassActionAlgebra_Part::SerializeWithCachedSizes(
     ::google::protobuf::internal::WireFormatLite::WriteDouble(1, this->dimension(), output);
   }
 
-  // optional double Relative_Size_Core = 2 [default = 1];
-  if (has_relative_size_core()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(2, this->relative_size_core(), output);
+  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2 [default = 1];
+  if (has_outside_placesused_in_size_of_outercompartmentcore()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(2, this->outside_placesused_in_size_of_outercompartmentcore(), output);
   }
 
-  // optional double Relative_Size_Boundary = 3 [default = 1];
-  if (has_relative_size_boundary()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(3, this->relative_size_boundary(), output);
+  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3 [default = 1];
+  if (has_outside_placesused_in_size_of_outercompartmentboundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(3, this->outside_placesused_in_size_of_outercompartmentboundary(), output);
   }
 
-  // optional double Relative_Size_Inactive_Core = 4 [default = 0];
-  if (has_relative_size_inactive_core()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(4, this->relative_size_inactive_core(), output);
+  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4 [default = 1];
+  if (has_deepinside_compartment_placeseach_size_of_deepinnercore()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(4, this->deepinside_compartment_placeseach_size_of_deepinnercore(), output);
   }
 
-  // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
-  if (has_relative_size_inactive_boundary()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relative_size_inactive_boundary(), output);
+  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5 [default = 1];
+  if (has_deepinside_compartment_placeseach_size_of_deepinnerboundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->deepinside_compartment_placeseach_size_of_deepinnerboundary(), output);
   }
 
-  // optional double Relative_Temperature_Core = 6 [default = 1];
-  if (has_relative_temperature_core()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(6, this->relative_temperature_core(), output);
+  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6 [default = 1];
+  if (has_inside_boundary_placeseach_size_of_boundary_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(6, this->inside_boundary_placeseach_size_of_boundary_core(), output);
   }
 
-  // optional double Relative_Temperature_Boundary = 7 [default = 1];
-  if (has_relative_temperature_boundary()) {
-    ::google::protobuf::internal::WireFormatLite::WriteDouble(7, this->relative_temperature_boundary(), output);
+  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7 [default = 1];
+  if (has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(7, this->inside_boundary_placeseach_size_of_boundary_outerdeepboundary(), output);
+  }
+
+  // optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8 [default = ""];
+  if (has_inside_boundary_of_boundary_core_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->inside_boundary_of_boundary_core_spacename().data(), this->inside_boundary_of_boundary_core_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "inside_boundary_of_boundary_core_spacename");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      8, this->inside_boundary_of_boundary_core_spacename(), output);
+  }
+
+  // optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9 [default = ""];
+  if (has_inside_boundary_of_boundary_outerdeepboundary_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->inside_boundary_of_boundary_outerdeepboundary_spacename().data(), this->inside_boundary_of_boundary_outerdeepboundary_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "inside_boundary_of_boundary_outerdeepboundary_spacename");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      9, this->inside_boundary_of_boundary_outerdeepboundary_spacename(), output);
+  }
+
+  // optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10 [default = ""];
+  if (has_deepinside_compartment_of_deepinnercore_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->deepinside_compartment_of_deepinnercore_spacename().data(), this->deepinside_compartment_of_deepinnercore_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "deepinside_compartment_of_deepinnercore_spacename");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      10, this->deepinside_compartment_of_deepinnercore_spacename(), output);
+  }
+
+  // optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11 [default = ""];
+  if (has_deepinside_compartment_of_deepinnerboundary_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->deepinside_compartment_of_deepinnerboundary_spacename().data(), this->deepinside_compartment_of_deepinnerboundary_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "deepinside_compartment_of_deepinnerboundary_spacename");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      11, this->deepinside_compartment_of_deepinnerboundary_spacename(), output);
+  }
+
+  // optional double TemperatureOf_ParticlesIn_Core = 12 [default = 1];
+  if (has_temperatureof_particlesin_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(12, this->temperatureof_particlesin_core(), output);
+  }
+
+  // optional double TemperatureOf_ParticlesIn_Boundary = 13 [default = 1];
+  if (has_temperatureof_particlesin_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(13, this->temperatureof_particlesin_boundary(), output);
+  }
+
+  // optional double Speed_MeanOf_ParticlesIn_Core = 14 [default = 0];
+  if (has_speed_meanof_particlesin_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(14, this->speed_meanof_particlesin_core(), output);
+  }
+
+  // optional double Speed_MeanOf_ParticlesIn_Boundary = 15 [default = 0];
+  if (has_speed_meanof_particlesin_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(15, this->speed_meanof_particlesin_boundary(), output);
+  }
+
+  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16 [default = 0];
+  if (has_speed_meanof_particles_hitting_boundary_to_outside()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(16, this->speed_meanof_particles_hitting_boundary_to_outside(), output);
+  }
+
+  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17 [default = 0];
+  if (has_speed_meanof_particles_hitting_boundary_to_inside()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(17, this->speed_meanof_particles_hitting_boundary_to_inside(), output);
+  }
+
+  // optional double Pressure_in_Core = 18 [default = 1];
+  if (has_pressure_in_core()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(18, this->pressure_in_core(), output);
+  }
+
+  // optional double Pressure_in_Boundary = 19 [default = 1];
+  if (has_pressure_in_boundary()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(19, this->pressure_in_boundary(), output);
+  }
+
+  // optional double Pressure_on_Boundary_to_Outside = 20 [default = 1];
+  if (has_pressure_on_boundary_to_outside()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(20, this->pressure_on_boundary_to_outside(), output);
+  }
+
+  // optional double Pressure_on_Boundary_to_Inside = 21 [default = 1];
+  if (has_pressure_on_boundary_to_inside()) {
+    ::google::protobuf::internal::WireFormatLite::WriteDouble(21, this->pressure_on_boundary_to_inside(), output);
+  }
+
+  // optional string Name_Brief = 31;
+  if (has_name_brief()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_brief().data(), this->name_brief().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_brief");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      31, this->name_brief(), output);
+  }
+
+  // optional string Name_Explicit = 32;
+  if (has_name_explicit()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_explicit().data(), this->name_explicit().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_explicit");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      32, this->name_explicit(), output);
+  }
+
+  // optional string Name_Summarizing = 33;
+  if (has_name_summarizing()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_summarizing().data(), this->name_summarizing().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_summarizing");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      33, this->name_summarizing(), output);
+  }
+
+  // optional string Name_Technical = 34;
+  if (has_name_technical()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_technical().data(), this->name_technical().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_technical");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      34, this->name_technical(), output);
+  }
+
+  // repeated string Name_Synonyms = 35;
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+    this->name_synonyms(i).data(), this->name_synonyms(i).length(),
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "name_synonyms");
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      35, this->name_synonyms(i), output);
   }
 
   if (!unknown_fields().empty()) {
@@ -2898,34 +4658,182 @@ void MassActionAlgebra_Part::SerializeWithCachedSizes(
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(1, this->dimension(), target);
   }
 
-  // optional double Relative_Size_Core = 2 [default = 1];
-  if (has_relative_size_core()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(2, this->relative_size_core(), target);
+  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2 [default = 1];
+  if (has_outside_placesused_in_size_of_outercompartmentcore()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(2, this->outside_placesused_in_size_of_outercompartmentcore(), target);
   }
 
-  // optional double Relative_Size_Boundary = 3 [default = 1];
-  if (has_relative_size_boundary()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->relative_size_boundary(), target);
+  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3 [default = 1];
+  if (has_outside_placesused_in_size_of_outercompartmentboundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->outside_placesused_in_size_of_outercompartmentboundary(), target);
   }
 
-  // optional double Relative_Size_Inactive_Core = 4 [default = 0];
-  if (has_relative_size_inactive_core()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(4, this->relative_size_inactive_core(), target);
+  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4 [default = 1];
+  if (has_deepinside_compartment_placeseach_size_of_deepinnercore()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(4, this->deepinside_compartment_placeseach_size_of_deepinnercore(), target);
   }
 
-  // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
-  if (has_relative_size_inactive_boundary()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relative_size_inactive_boundary(), target);
+  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5 [default = 1];
+  if (has_deepinside_compartment_placeseach_size_of_deepinnerboundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->deepinside_compartment_placeseach_size_of_deepinnerboundary(), target);
   }
 
-  // optional double Relative_Temperature_Core = 6 [default = 1];
-  if (has_relative_temperature_core()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(6, this->relative_temperature_core(), target);
+  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6 [default = 1];
+  if (has_inside_boundary_placeseach_size_of_boundary_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(6, this->inside_boundary_placeseach_size_of_boundary_core(), target);
   }
 
-  // optional double Relative_Temperature_Boundary = 7 [default = 1];
-  if (has_relative_temperature_boundary()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(7, this->relative_temperature_boundary(), target);
+  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7 [default = 1];
+  if (has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(7, this->inside_boundary_placeseach_size_of_boundary_outerdeepboundary(), target);
+  }
+
+  // optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8 [default = ""];
+  if (has_inside_boundary_of_boundary_core_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->inside_boundary_of_boundary_core_spacename().data(), this->inside_boundary_of_boundary_core_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "inside_boundary_of_boundary_core_spacename");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        8, this->inside_boundary_of_boundary_core_spacename(), target);
+  }
+
+  // optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9 [default = ""];
+  if (has_inside_boundary_of_boundary_outerdeepboundary_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->inside_boundary_of_boundary_outerdeepboundary_spacename().data(), this->inside_boundary_of_boundary_outerdeepboundary_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "inside_boundary_of_boundary_outerdeepboundary_spacename");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        9, this->inside_boundary_of_boundary_outerdeepboundary_spacename(), target);
+  }
+
+  // optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10 [default = ""];
+  if (has_deepinside_compartment_of_deepinnercore_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->deepinside_compartment_of_deepinnercore_spacename().data(), this->deepinside_compartment_of_deepinnercore_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "deepinside_compartment_of_deepinnercore_spacename");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        10, this->deepinside_compartment_of_deepinnercore_spacename(), target);
+  }
+
+  // optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11 [default = ""];
+  if (has_deepinside_compartment_of_deepinnerboundary_spacename()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->deepinside_compartment_of_deepinnerboundary_spacename().data(), this->deepinside_compartment_of_deepinnerboundary_spacename().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "deepinside_compartment_of_deepinnerboundary_spacename");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        11, this->deepinside_compartment_of_deepinnerboundary_spacename(), target);
+  }
+
+  // optional double TemperatureOf_ParticlesIn_Core = 12 [default = 1];
+  if (has_temperatureof_particlesin_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(12, this->temperatureof_particlesin_core(), target);
+  }
+
+  // optional double TemperatureOf_ParticlesIn_Boundary = 13 [default = 1];
+  if (has_temperatureof_particlesin_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(13, this->temperatureof_particlesin_boundary(), target);
+  }
+
+  // optional double Speed_MeanOf_ParticlesIn_Core = 14 [default = 0];
+  if (has_speed_meanof_particlesin_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(14, this->speed_meanof_particlesin_core(), target);
+  }
+
+  // optional double Speed_MeanOf_ParticlesIn_Boundary = 15 [default = 0];
+  if (has_speed_meanof_particlesin_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(15, this->speed_meanof_particlesin_boundary(), target);
+  }
+
+  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16 [default = 0];
+  if (has_speed_meanof_particles_hitting_boundary_to_outside()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(16, this->speed_meanof_particles_hitting_boundary_to_outside(), target);
+  }
+
+  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17 [default = 0];
+  if (has_speed_meanof_particles_hitting_boundary_to_inside()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(17, this->speed_meanof_particles_hitting_boundary_to_inside(), target);
+  }
+
+  // optional double Pressure_in_Core = 18 [default = 1];
+  if (has_pressure_in_core()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(18, this->pressure_in_core(), target);
+  }
+
+  // optional double Pressure_in_Boundary = 19 [default = 1];
+  if (has_pressure_in_boundary()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(19, this->pressure_in_boundary(), target);
+  }
+
+  // optional double Pressure_on_Boundary_to_Outside = 20 [default = 1];
+  if (has_pressure_on_boundary_to_outside()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(20, this->pressure_on_boundary_to_outside(), target);
+  }
+
+  // optional double Pressure_on_Boundary_to_Inside = 21 [default = 1];
+  if (has_pressure_on_boundary_to_inside()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(21, this->pressure_on_boundary_to_inside(), target);
+  }
+
+  // optional string Name_Brief = 31;
+  if (has_name_brief()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_brief().data(), this->name_brief().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_brief");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        31, this->name_brief(), target);
+  }
+
+  // optional string Name_Explicit = 32;
+  if (has_name_explicit()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_explicit().data(), this->name_explicit().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_explicit");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        32, this->name_explicit(), target);
+  }
+
+  // optional string Name_Summarizing = 33;
+  if (has_name_summarizing()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_summarizing().data(), this->name_summarizing().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_summarizing");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        33, this->name_summarizing(), target);
+  }
+
+  // optional string Name_Technical = 34;
+  if (has_name_technical()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_technical().data(), this->name_technical().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_technical");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        34, this->name_technical(), target);
+  }
+
+  // repeated string Name_Synonyms = 35;
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->name_synonyms(i).data(), this->name_synonyms(i).length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "name_synonyms");
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteStringToArray(35, this->name_synonyms(i), target);
   }
 
   if (!unknown_fields().empty()) {
@@ -2940,42 +4848,161 @@ int MassActionAlgebra_Part::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string Name_Brief = 31;
+    if (has_name_brief()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_brief());
+    }
+
+    // optional string Name_Explicit = 32;
+    if (has_name_explicit()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_explicit());
+    }
+
+    // optional string Name_Summarizing = 33;
+    if (has_name_summarizing()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_summarizing());
+    }
+
+    // optional string Name_Technical = 34;
+    if (has_name_technical()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->name_technical());
+    }
+
     // optional double Dimension = 1 [default = 0];
     if (has_dimension()) {
       total_size += 1 + 8;
     }
 
-    // optional double Relative_Size_Core = 2 [default = 1];
-    if (has_relative_size_core()) {
+    // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2 [default = 1];
+    if (has_outside_placesused_in_size_of_outercompartmentcore()) {
       total_size += 1 + 8;
     }
 
-    // optional double Relative_Size_Boundary = 3 [default = 1];
-    if (has_relative_size_boundary()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_Size_Inactive_Core = 4 [default = 0];
-    if (has_relative_size_inactive_core()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_Size_Inactive_Boundary = 5 [default = 0];
-    if (has_relative_size_inactive_boundary()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_Temperature_Core = 6 [default = 1];
-    if (has_relative_temperature_core()) {
-      total_size += 1 + 8;
-    }
-
-    // optional double Relative_Temperature_Boundary = 7 [default = 1];
-    if (has_relative_temperature_boundary()) {
+    // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3 [default = 1];
+    if (has_outside_placesused_in_size_of_outercompartmentboundary()) {
       total_size += 1 + 8;
     }
 
   }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6 [default = 1];
+    if (has_inside_boundary_placeseach_size_of_boundary_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7 [default = 1];
+    if (has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4 [default = 1];
+    if (has_deepinside_compartment_placeseach_size_of_deepinnercore()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5 [default = 1];
+    if (has_deepinside_compartment_placeseach_size_of_deepinnerboundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8 [default = ""];
+    if (has_inside_boundary_of_boundary_core_spacename()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->inside_boundary_of_boundary_core_spacename());
+    }
+
+    // optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9 [default = ""];
+    if (has_inside_boundary_of_boundary_outerdeepboundary_spacename()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->inside_boundary_of_boundary_outerdeepboundary_spacename());
+    }
+
+    // optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10 [default = ""];
+    if (has_deepinside_compartment_of_deepinnercore_spacename()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->deepinside_compartment_of_deepinnercore_spacename());
+    }
+
+    // optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11 [default = ""];
+    if (has_deepinside_compartment_of_deepinnerboundary_spacename()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->deepinside_compartment_of_deepinnerboundary_spacename());
+    }
+
+  }
+  if (_has_bits_[16 / 32] & (0xffu << (16 % 32))) {
+    // optional double TemperatureOf_ParticlesIn_Core = 12 [default = 1];
+    if (has_temperatureof_particlesin_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double TemperatureOf_ParticlesIn_Boundary = 13 [default = 1];
+    if (has_temperatureof_particlesin_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Speed_MeanOf_ParticlesIn_Core = 14 [default = 0];
+    if (has_speed_meanof_particlesin_core()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Speed_MeanOf_ParticlesIn_Boundary = 15 [default = 0];
+    if (has_speed_meanof_particlesin_boundary()) {
+      total_size += 1 + 8;
+    }
+
+    // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16 [default = 0];
+    if (has_speed_meanof_particles_hitting_boundary_to_outside()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17 [default = 0];
+    if (has_speed_meanof_particles_hitting_boundary_to_inside()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Pressure_in_Core = 18 [default = 1];
+    if (has_pressure_in_core()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Pressure_in_Boundary = 19 [default = 1];
+    if (has_pressure_in_boundary()) {
+      total_size += 2 + 8;
+    }
+
+  }
+  if (_has_bits_[24 / 32] & (0xffu << (24 % 32))) {
+    // optional double Pressure_on_Boundary_to_Outside = 20 [default = 1];
+    if (has_pressure_on_boundary_to_outside()) {
+      total_size += 2 + 8;
+    }
+
+    // optional double Pressure_on_Boundary_to_Inside = 21 [default = 1];
+    if (has_pressure_on_boundary_to_inside()) {
+      total_size += 2 + 8;
+    }
+
+  }
+  // repeated string Name_Synonyms = 35;
+  total_size += 2 * this->name_synonyms_size();
+  for (int i = 0; i < this->name_synonyms_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->name_synonyms(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -3001,27 +5028,88 @@ void MassActionAlgebra_Part::MergeFrom(const ::google::protobuf::Message& from) 
 
 void MassActionAlgebra_Part::MergeFrom(const MassActionAlgebra_Part& from) {
   GOOGLE_CHECK_NE(&from, this);
+  name_synonyms_.MergeFrom(from.name_synonyms_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_name_brief()) {
+      set_name_brief(from.name_brief());
+    }
+    if (from.has_name_explicit()) {
+      set_name_explicit(from.name_explicit());
+    }
+    if (from.has_name_summarizing()) {
+      set_name_summarizing(from.name_summarizing());
+    }
+    if (from.has_name_technical()) {
+      set_name_technical(from.name_technical());
+    }
     if (from.has_dimension()) {
       set_dimension(from.dimension());
     }
-    if (from.has_relative_size_core()) {
-      set_relative_size_core(from.relative_size_core());
+    if (from.has_outside_placesused_in_size_of_outercompartmentcore()) {
+      set_outside_placesused_in_size_of_outercompartmentcore(from.outside_placesused_in_size_of_outercompartmentcore());
     }
-    if (from.has_relative_size_boundary()) {
-      set_relative_size_boundary(from.relative_size_boundary());
+    if (from.has_outside_placesused_in_size_of_outercompartmentboundary()) {
+      set_outside_placesused_in_size_of_outercompartmentboundary(from.outside_placesused_in_size_of_outercompartmentboundary());
     }
-    if (from.has_relative_size_inactive_core()) {
-      set_relative_size_inactive_core(from.relative_size_inactive_core());
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_inside_boundary_placeseach_size_of_boundary_core()) {
+      set_inside_boundary_placeseach_size_of_boundary_core(from.inside_boundary_placeseach_size_of_boundary_core());
     }
-    if (from.has_relative_size_inactive_boundary()) {
-      set_relative_size_inactive_boundary(from.relative_size_inactive_boundary());
+    if (from.has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary()) {
+      set_inside_boundary_placeseach_size_of_boundary_outerdeepboundary(from.inside_boundary_placeseach_size_of_boundary_outerdeepboundary());
     }
-    if (from.has_relative_temperature_core()) {
-      set_relative_temperature_core(from.relative_temperature_core());
+    if (from.has_deepinside_compartment_placeseach_size_of_deepinnercore()) {
+      set_deepinside_compartment_placeseach_size_of_deepinnercore(from.deepinside_compartment_placeseach_size_of_deepinnercore());
     }
-    if (from.has_relative_temperature_boundary()) {
-      set_relative_temperature_boundary(from.relative_temperature_boundary());
+    if (from.has_deepinside_compartment_placeseach_size_of_deepinnerboundary()) {
+      set_deepinside_compartment_placeseach_size_of_deepinnerboundary(from.deepinside_compartment_placeseach_size_of_deepinnerboundary());
+    }
+    if (from.has_inside_boundary_of_boundary_core_spacename()) {
+      set_inside_boundary_of_boundary_core_spacename(from.inside_boundary_of_boundary_core_spacename());
+    }
+    if (from.has_inside_boundary_of_boundary_outerdeepboundary_spacename()) {
+      set_inside_boundary_of_boundary_outerdeepboundary_spacename(from.inside_boundary_of_boundary_outerdeepboundary_spacename());
+    }
+    if (from.has_deepinside_compartment_of_deepinnercore_spacename()) {
+      set_deepinside_compartment_of_deepinnercore_spacename(from.deepinside_compartment_of_deepinnercore_spacename());
+    }
+    if (from.has_deepinside_compartment_of_deepinnerboundary_spacename()) {
+      set_deepinside_compartment_of_deepinnerboundary_spacename(from.deepinside_compartment_of_deepinnerboundary_spacename());
+    }
+  }
+  if (from._has_bits_[16 / 32] & (0xffu << (16 % 32))) {
+    if (from.has_temperatureof_particlesin_core()) {
+      set_temperatureof_particlesin_core(from.temperatureof_particlesin_core());
+    }
+    if (from.has_temperatureof_particlesin_boundary()) {
+      set_temperatureof_particlesin_boundary(from.temperatureof_particlesin_boundary());
+    }
+    if (from.has_speed_meanof_particlesin_core()) {
+      set_speed_meanof_particlesin_core(from.speed_meanof_particlesin_core());
+    }
+    if (from.has_speed_meanof_particlesin_boundary()) {
+      set_speed_meanof_particlesin_boundary(from.speed_meanof_particlesin_boundary());
+    }
+    if (from.has_speed_meanof_particles_hitting_boundary_to_outside()) {
+      set_speed_meanof_particles_hitting_boundary_to_outside(from.speed_meanof_particles_hitting_boundary_to_outside());
+    }
+    if (from.has_speed_meanof_particles_hitting_boundary_to_inside()) {
+      set_speed_meanof_particles_hitting_boundary_to_inside(from.speed_meanof_particles_hitting_boundary_to_inside());
+    }
+    if (from.has_pressure_in_core()) {
+      set_pressure_in_core(from.pressure_in_core());
+    }
+    if (from.has_pressure_in_boundary()) {
+      set_pressure_in_boundary(from.pressure_in_boundary());
+    }
+  }
+  if (from._has_bits_[24 / 32] & (0xffu << (24 % 32))) {
+    if (from.has_pressure_on_boundary_to_outside()) {
+      set_pressure_on_boundary_to_outside(from.pressure_on_boundary_to_outside());
+    }
+    if (from.has_pressure_on_boundary_to_inside()) {
+      set_pressure_on_boundary_to_inside(from.pressure_on_boundary_to_inside());
     }
   }
   mutable_unknown_fields()->MergeFrom(from.unknown_fields());
@@ -3046,13 +5134,32 @@ bool MassActionAlgebra_Part::IsInitialized() const {
 
 void MassActionAlgebra_Part::Swap(MassActionAlgebra_Part* other) {
   if (other != this) {
+    std::swap(name_brief_, other->name_brief_);
+    std::swap(name_explicit_, other->name_explicit_);
+    std::swap(name_summarizing_, other->name_summarizing_);
+    std::swap(name_technical_, other->name_technical_);
+    name_synonyms_.Swap(&other->name_synonyms_);
     std::swap(dimension_, other->dimension_);
-    std::swap(relative_size_core_, other->relative_size_core_);
-    std::swap(relative_size_boundary_, other->relative_size_boundary_);
-    std::swap(relative_size_inactive_core_, other->relative_size_inactive_core_);
-    std::swap(relative_size_inactive_boundary_, other->relative_size_inactive_boundary_);
-    std::swap(relative_temperature_core_, other->relative_temperature_core_);
-    std::swap(relative_temperature_boundary_, other->relative_temperature_boundary_);
+    std::swap(outside_placesused_in_size_of_outercompartmentcore_, other->outside_placesused_in_size_of_outercompartmentcore_);
+    std::swap(outside_placesused_in_size_of_outercompartmentboundary_, other->outside_placesused_in_size_of_outercompartmentboundary_);
+    std::swap(inside_boundary_placeseach_size_of_boundary_core_, other->inside_boundary_placeseach_size_of_boundary_core_);
+    std::swap(inside_boundary_placeseach_size_of_boundary_outerdeepboundary_, other->inside_boundary_placeseach_size_of_boundary_outerdeepboundary_);
+    std::swap(deepinside_compartment_placeseach_size_of_deepinnercore_, other->deepinside_compartment_placeseach_size_of_deepinnercore_);
+    std::swap(deepinside_compartment_placeseach_size_of_deepinnerboundary_, other->deepinside_compartment_placeseach_size_of_deepinnerboundary_);
+    std::swap(inside_boundary_of_boundary_core_spacename_, other->inside_boundary_of_boundary_core_spacename_);
+    std::swap(inside_boundary_of_boundary_outerdeepboundary_spacename_, other->inside_boundary_of_boundary_outerdeepboundary_spacename_);
+    std::swap(deepinside_compartment_of_deepinnercore_spacename_, other->deepinside_compartment_of_deepinnercore_spacename_);
+    std::swap(deepinside_compartment_of_deepinnerboundary_spacename_, other->deepinside_compartment_of_deepinnerboundary_spacename_);
+    std::swap(temperatureof_particlesin_core_, other->temperatureof_particlesin_core_);
+    std::swap(temperatureof_particlesin_boundary_, other->temperatureof_particlesin_boundary_);
+    std::swap(speed_meanof_particlesin_core_, other->speed_meanof_particlesin_core_);
+    std::swap(speed_meanof_particlesin_boundary_, other->speed_meanof_particlesin_boundary_);
+    std::swap(speed_meanof_particles_hitting_boundary_to_outside_, other->speed_meanof_particles_hitting_boundary_to_outside_);
+    std::swap(speed_meanof_particles_hitting_boundary_to_inside_, other->speed_meanof_particles_hitting_boundary_to_inside_);
+    std::swap(pressure_in_core_, other->pressure_in_core_);
+    std::swap(pressure_in_boundary_, other->pressure_in_boundary_);
+    std::swap(pressure_on_boundary_to_outside_, other->pressure_on_boundary_to_outside_);
+    std::swap(pressure_on_boundary_to_inside_, other->pressure_on_boundary_to_inside_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
     _unknown_fields_.Swap(&other->_unknown_fields_);
     std::swap(_cached_size_, other->_cached_size_);
@@ -9520,6 +11627,8 @@ const int Field_Part_Population::kPartAmountChangeRateTotalCompiledLatexSpeaking
 const int Field_Part_Population::kPartAmountChangeRateTotalCompiledLatexSpeakingDAEFieldNumber;
 const int Field_Part_Population::kPartAmountChangeRateTotalCompiledLatexShortODEFieldNumber;
 const int Field_Part_Population::kPartAmountChangeRateTotalCompiledLatexShortDAEFieldNumber;
+const int Field_Part_Population::kPartAmountChangeRateTotalCompiledVfgenShortODEFieldNumber;
+const int Field_Part_Population::kPartAmountChangeRateTotalCompiledVfgenShortDAEFieldNumber;
 const int Field_Part_Population::kPartAmountChangeMicroOverviewFieldNumber;
 const int Field_Part_Population::kAffectedActionConsumingFieldNumber;
 const int Field_Part_Population::kAffectedActionModifyingFieldNumber;
@@ -9569,6 +11678,8 @@ void Field_Part_Population::SharedCtor() {
   part_amount_change_rate_total_compiled_latexspeaking_dae_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   part_amount_change_rate_total_compiled_latexshort_ode_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   part_amount_change_rate_total_compiled_latexshort_dae_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  part_amount_change_rate_total_compiled_vfgen_short_ode_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  part_amount_change_rate_total_compiled_vfgen_short_dae_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   part_amount_change_microoverview_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   populationtype_source_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -9597,6 +11708,12 @@ void Field_Part_Population::SharedDtor() {
   }
   if (part_amount_change_rate_total_compiled_latexshort_dae_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete part_amount_change_rate_total_compiled_latexshort_dae_;
+  }
+  if (part_amount_change_rate_total_compiled_vfgen_short_ode_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete part_amount_change_rate_total_compiled_vfgen_short_ode_;
+  }
+  if (part_amount_change_rate_total_compiled_vfgen_short_dae_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete part_amount_change_rate_total_compiled_vfgen_short_dae_;
   }
   if (part_amount_change_microoverview_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     delete part_amount_change_microoverview_;
@@ -9687,14 +11804,26 @@ void Field_Part_Population::Clear() {
         part_amount_change_rate_total_compiled_latexshort_dae_->clear();
       }
     }
+    if (has_part_amount_change_rate_total_compiled_vfgen_short_ode()) {
+      if (part_amount_change_rate_total_compiled_vfgen_short_ode_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        part_amount_change_rate_total_compiled_vfgen_short_ode_->clear();
+      }
+    }
+  }
+  if (_has_bits_[16 / 32] & 8585216) {
+    if (has_part_amount_change_rate_total_compiled_vfgen_short_dae()) {
+      if (part_amount_change_rate_total_compiled_vfgen_short_dae_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        part_amount_change_rate_total_compiled_vfgen_short_dae_->clear();
+      }
+    }
     if (has_part_amount_change_microoverview()) {
       if (part_amount_change_microoverview_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         part_amount_change_microoverview_->clear();
       }
     }
-  }
-  if (has_populationtype_source()) {
-    if (populationtype_source_ != NULL) populationtype_source_->::Evolvix::Internal_Rep::Protobuf::String_Source::Clear();
+    if (has_populationtype_source()) {
+      if (populationtype_source_ != NULL) populationtype_source_->::Evolvix::Internal_Rep::Protobuf::String_Source::Clear();
+    }
   }
   amount_change_rate_causedby_action_compiled_.Clear();
   affected_action_consuming_.Clear();
@@ -10040,6 +12169,40 @@ bool Field_Part_Population::MergePartialFromCodedStream(
         } else {
           goto handle_unusual;
         }
+        if (input->ExpectTag(210)) goto parse_Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_ODE;
+        break;
+      }
+
+      // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_ODE = 26;
+      case 26: {
+        if (tag == 210) {
+         parse_Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_ODE:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_part_amount_change_rate_total_compiled_vfgen_short_ode()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->part_amount_change_rate_total_compiled_vfgen_short_ode().data(), this->part_amount_change_rate_total_compiled_vfgen_short_ode().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "part_amount_change_rate_total_compiled_vfgen_short_ode");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(218)) goto parse_Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_DAE;
+        break;
+      }
+
+      // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_DAE = 27;
+      case 27: {
+        if (tag == 218) {
+         parse_Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_DAE:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_part_amount_change_rate_total_compiled_vfgen_short_dae()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->part_amount_change_rate_total_compiled_vfgen_short_dae().data(), this->part_amount_change_rate_total_compiled_vfgen_short_dae().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "part_amount_change_rate_total_compiled_vfgen_short_dae");
+        } else {
+          goto handle_unusual;
+        }
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -10226,6 +12389,26 @@ void Field_Part_Population::SerializeWithCachedSizes(
   if (has_populationtype_source()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
       24, this->populationtype_source(), output);
+  }
+
+  // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_ODE = 26;
+  if (has_part_amount_change_rate_total_compiled_vfgen_short_ode()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->part_amount_change_rate_total_compiled_vfgen_short_ode().data(), this->part_amount_change_rate_total_compiled_vfgen_short_ode().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "part_amount_change_rate_total_compiled_vfgen_short_ode");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      26, this->part_amount_change_rate_total_compiled_vfgen_short_ode(), output);
+  }
+
+  // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_DAE = 27;
+  if (has_part_amount_change_rate_total_compiled_vfgen_short_dae()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->part_amount_change_rate_total_compiled_vfgen_short_dae().data(), this->part_amount_change_rate_total_compiled_vfgen_short_dae().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "part_amount_change_rate_total_compiled_vfgen_short_dae");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      27, this->part_amount_change_rate_total_compiled_vfgen_short_dae(), output);
   }
 
   if (!unknown_fields().empty()) {
@@ -10417,6 +12600,28 @@ void Field_Part_Population::SerializeWithCachedSizes(
         24, this->populationtype_source(), target);
   }
 
+  // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_ODE = 26;
+  if (has_part_amount_change_rate_total_compiled_vfgen_short_ode()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->part_amount_change_rate_total_compiled_vfgen_short_ode().data(), this->part_amount_change_rate_total_compiled_vfgen_short_ode().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "part_amount_change_rate_total_compiled_vfgen_short_ode");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        26, this->part_amount_change_rate_total_compiled_vfgen_short_ode(), target);
+  }
+
+  // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_DAE = 27;
+  if (has_part_amount_change_rate_total_compiled_vfgen_short_dae()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->part_amount_change_rate_total_compiled_vfgen_short_dae().data(), this->part_amount_change_rate_total_compiled_vfgen_short_dae().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "part_amount_change_rate_total_compiled_vfgen_short_dae");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        27, this->part_amount_change_rate_total_compiled_vfgen_short_dae(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -10526,6 +12731,22 @@ int Field_Part_Population::ByteSize() const {
           this->part_amount_change_rate_total_compiled_latexshort_dae());
     }
 
+    // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_ODE = 26;
+    if (has_part_amount_change_rate_total_compiled_vfgen_short_ode()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->part_amount_change_rate_total_compiled_vfgen_short_ode());
+    }
+
+  }
+  if (_has_bits_[16 / 32] & (0xffu << (16 % 32))) {
+    // optional string Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_DAE = 27;
+    if (has_part_amount_change_rate_total_compiled_vfgen_short_dae()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->part_amount_change_rate_total_compiled_vfgen_short_dae());
+    }
+
     // optional string Part_Amount_Change_MicroOverview = 18;
     if (has_part_amount_change_microoverview()) {
       total_size += 2 +
@@ -10533,8 +12754,6 @@ int Field_Part_Population::ByteSize() const {
           this->part_amount_change_microoverview());
     }
 
-  }
-  if (_has_bits_[21 / 32] & (0xffu << (21 % 32))) {
     // optional .Evolvix.Internal_Rep.Protobuf.String_Source PopulationType_Source = 24;
     if (has_populationtype_source()) {
       total_size += 2 +
@@ -10667,11 +12886,17 @@ void Field_Part_Population::MergeFrom(const Field_Part_Population& from) {
     if (from.has_part_amount_change_rate_total_compiled_latexshort_dae()) {
       set_part_amount_change_rate_total_compiled_latexshort_dae(from.part_amount_change_rate_total_compiled_latexshort_dae());
     }
+    if (from.has_part_amount_change_rate_total_compiled_vfgen_short_ode()) {
+      set_part_amount_change_rate_total_compiled_vfgen_short_ode(from.part_amount_change_rate_total_compiled_vfgen_short_ode());
+    }
+  }
+  if (from._has_bits_[16 / 32] & (0xffu << (16 % 32))) {
+    if (from.has_part_amount_change_rate_total_compiled_vfgen_short_dae()) {
+      set_part_amount_change_rate_total_compiled_vfgen_short_dae(from.part_amount_change_rate_total_compiled_vfgen_short_dae());
+    }
     if (from.has_part_amount_change_microoverview()) {
       set_part_amount_change_microoverview(from.part_amount_change_microoverview());
     }
-  }
-  if (from._has_bits_[21 / 32] & (0xffu << (21 % 32))) {
     if (from.has_populationtype_source()) {
       mutable_populationtype_source()->::Evolvix::Internal_Rep::Protobuf::String_Source::MergeFrom(from.populationtype_source());
     }
@@ -10713,6 +12938,8 @@ void Field_Part_Population::Swap(Field_Part_Population* other) {
     std::swap(part_amount_change_rate_total_compiled_latexspeaking_dae_, other->part_amount_change_rate_total_compiled_latexspeaking_dae_);
     std::swap(part_amount_change_rate_total_compiled_latexshort_ode_, other->part_amount_change_rate_total_compiled_latexshort_ode_);
     std::swap(part_amount_change_rate_total_compiled_latexshort_dae_, other->part_amount_change_rate_total_compiled_latexshort_dae_);
+    std::swap(part_amount_change_rate_total_compiled_vfgen_short_ode_, other->part_amount_change_rate_total_compiled_vfgen_short_ode_);
+    std::swap(part_amount_change_rate_total_compiled_vfgen_short_dae_, other->part_amount_change_rate_total_compiled_vfgen_short_dae_);
     std::swap(part_amount_change_microoverview_, other->part_amount_change_microoverview_);
     affected_action_consuming_.Swap(&other->affected_action_consuming_);
     affected_action_modifying_.Swap(&other->affected_action_modifying_);
@@ -15910,7 +18137,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SharedCtor() {
   initialstepsize_source_ = NULL;
   initialstepsize_ = 0;
   relativetolerance_source_ = NULL;
-  relativetolerance_ = 1e-010;
+  relativetolerance_ = 1e-10;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -15956,7 +18183,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::Clear() {
     if (has_relativetolerance_source()) {
       if (relativetolerance_source_ != NULL) relativetolerance_source_->::Evolvix::Internal_Rep::Protobuf::Number_Source::Clear();
     }
-    relativetolerance_ = 1e-010;
+    relativetolerance_ = 1e-10;
   }
   dae_equation_muparserstring_source_.Clear();
   dae_equation_muparserstring_.Clear();
@@ -16014,7 +18241,7 @@ bool Field_Simulation_Details_DAE_IDAS_dense::MergePartialFromCodedStream(
         break;
       }
 
-      // optional double RelativeTolerance = 5 [default = 1e-010];
+      // optional double RelativeTolerance = 5 [default = 1e-10];
       case 5: {
         if (tag == 41) {
          parse_RelativeTolerance:
@@ -16104,7 +18331,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
       3, this->relativetolerance_source(), output);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     ::google::protobuf::internal::WireFormatLite::WriteDouble(5, this->relativetolerance(), output);
   }
@@ -16154,7 +18381,7 @@ void Field_Simulation_Details_DAE_IDAS_dense::SerializeWithCachedSizes(
         3, this->relativetolerance_source(), target);
   }
 
-  // optional double RelativeTolerance = 5 [default = 1e-010];
+  // optional double RelativeTolerance = 5 [default = 1e-10];
   if (has_relativetolerance()) {
     target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(5, this->relativetolerance(), target);
   }
@@ -16207,7 +18434,7 @@ int Field_Simulation_Details_DAE_IDAS_dense::ByteSize() const {
           this->relativetolerance_source());
     }
 
-    // optional double RelativeTolerance = 5 [default = 1e-010];
+    // optional double RelativeTolerance = 5 [default = 1e-10];
     if (has_relativetolerance()) {
       total_size += 1 + 8;
     }

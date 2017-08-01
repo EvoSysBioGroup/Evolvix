@@ -201,7 +201,7 @@ void E::Coordinator::Run_Quest(BFS::path quest_file_path) {
      
      ///////// Lion 2017 this is where multiple runs will go in...
      
-     
+     ELOG( ERROR_BY_CODER ) << "Log E::Coordinator::Run_Quest: Code here could schedule multiple runs ...";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
      
      std::cout << "Script text: " << run_cmd.str() << std::endl << std::endl;
      

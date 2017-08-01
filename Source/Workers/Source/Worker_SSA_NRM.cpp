@@ -58,14 +58,31 @@ void E::Worker_SSA_NRM::Run() {
     E::Model_Analyzer::SSA_NRM NRM_Simulator;
     
     std::cout << "Initializing the SSA_NRM Worker." << std::endl << std::endl;
-    ELOG(INFO) << "Initializing the SSA_NRM_Worker.";
+    ELOG(MILESTONE_ALL) << "Initializing the SSA_NRM_Worker.";
     NRM_Simulator.Initialize(Int_Rep);
     
     E::Query::TimeSeries_Amounts_Manager TSM;
     TSM.Initialize(Int_Rep);
     
     std::cout << "Starting the SSA_NRM Worker." << std::endl << std::endl;
-    ELOG(INFO) << "Starting the SSA_NRM_Worker.";
+    ELOG(MILESTONE_ALL) << "Starting the SSA_NRM_Worker.";
+    
+
+        // Record raw protobuff debug file if necessary
+        //      std::stringstream Debug_Protobuf_Filename;
+        //      Debug_Protobuf_Filename  << "Formatted_Protobuf_Base_Filename.str()" << ".2-DAE_IDAS_Dense-beforeSimulation.txt";
+        //      std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+        //      output << Int_Rep.Internal_Rep_ptr->DebugString();      
+        //      output.close();
+
+        ELOG(STATE_ALL) << "Log E::Worker_SSA_NRM::Run:  Full detailed EIR Quest data with rate equations in EIR from Interface_Transformer.cpp after initializing and before starting the Worker_SSA_NRM simulation: \n\n" 
+         << Int_Rep.Internal_Rep_ptr->DebugString();          
+            // Item     Int_Rep      is      of Type Evolvix::Internal_Rep::Interface_Output 
+            // and has a public     Item    Internal_Rep_ptr   of Type   Protobuf::Quest*    which can give a ->DebugString()
+
+    
+    
+    
     NRM_Simulator.Start(TSM);
-    ELOG(INFO) << "SSA_NRM_Worker finished.";
+    ELOG(MILESTONE_ALL) << "SSA_NRM_Worker finished.";
 }

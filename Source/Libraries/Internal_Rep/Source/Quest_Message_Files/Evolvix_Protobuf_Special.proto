@@ -44,6 +44,15 @@ message MassActionAlgebra_Model {
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     // redesign these later
+    
+    
+    optional string                 Name_Brief = 31;
+    optional string                 Name_Explicit = 32;
+    optional string                 Name_Summarizing = 33;
+    optional string                 Name_Technical = 34;
+    repeated string                 Name_Synonyms = 35;
+    
+    
     optional string                 Model_InfoBlock                     = 1;    //  
     optional string                 Model_Errors                        = 2;    //  
 
@@ -55,37 +64,99 @@ message MassActionAlgebra_Model {
 
 }
 
-message MassActionAlgebra_Compartment {
-
+message MassActionAlgebra_Compartment {                 
+    // 0 Dimensional = Compact 0 Dim        TODO: Resolve question if 0Dim compartments are compact or can have a deep inside...
+    // TODO: be consistent in giving all compartments an inside deep and outside beyond
+    
+    optional string                 Name_Brief = 31;
+    optional string                 Name_Explicit = 32;
+    optional string                 Name_Summarizing = 33;
+    optional string                 Name_Technical = 34;
+    repeated string                 Name_Synonyms = 35;
+    
+    
     optional double                 Dimension                       = 1  [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
 
-    optional double                 Relative_Size_Core              = 2  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 Relative_Size_Boundary          = 3  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    optional double                 PlacesEach_Size_of_Core              = 2  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesEach_Size_of_Boundary          = 3  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+    optional double                 PlacesShut_Size_of_Inactive_Core     = 4  [default = 0 ];  // subtract from Size before using!
+    optional double                 PlacesShut_Size_of_Inactive_Boundary = 5     [default = 0 ];  // subtract from Size before using! 
     
-    optional double                 Relative_SizeInactive_Core     = 4  [default = 0 ];  // subtract from Size before using!
-    optional double                 Relative_SizeInactive_Boundary = 5     [default = 0 ];  // subtract from Size before using! 
     
-    optional double                 Relative_Temperature_Core       = 6  [default = 1 ]; // Relative Speed of movement in core
-    optional double                 Relative_Temperature_Boundary   = 7  [default = 1 ]; // Relative Speed of movement in boundary
+    optional double                 PlacesOpen_Size_of_Core              = 6  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesOpen_Size_of_Boundary          = 7  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 PlacesFree_Size_of_Core              = 8  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesFree_Size_of_Boundary          = 9  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 PlacesUsed_Size_of_Core              = 10  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesUsed_Size_of_Boundary          = 11  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 PlacerDice_Size_of_Core              = 12  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacerDice_Size_of_Boundary          = 13  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    
+    optional double                 Temperature_Core       = 14  [default = 1 ]; // measure of distribution of Speed of movement in core
+    optional double                 Temperature_Boundary   = 15  [default = 1 ]; // measure of distribution of Speed of movement in boundary
      
-    optional double                 Speed_MeanOf_AllParticlesIn_Core       = 8  [default = 1 ]; // averaged over all types of parts... same units of time and Size / adjusted for dimensionality 
-    optional double                 Speed_MeanOf_AllParticlesIn_Boundary   = 9  [default = 1 ]; // same units of time and Size / adjusted for dimensionality 
+    optional double                 Speed_MeanOf_AllParticlesIn_Core       = 16  [default = 1 ]; // averaged over all types of parts... same units of time and Size / adjusted for dimensionality 
+    optional double                 Speed_MeanOf_AllParticlesIn_Boundary   = 17  [default = 1 ]; // same units of time and Size / adjusted for dimensionality 
      
-    
+    optional double                 Pressure_in_Core               = 18  [default = 1 ]; // measure of distribution of compression of particles in core
+    optional double                 Pressure_in_Boundary           = 19  [default = 1 ]; // measure of distribution of compression of particles in boundary
+    optional double                 Pressure_on_InsideBoundary     = 20  [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
+    optional double                 Pressure_on_OutsideBoundary    = 21  [default = 1 ]; // measure of distribution of pressure of  on   boundary from outside (balancing pressure from inside)
+     
+    optional double                 ParticleDensity_per_SizeOfCore       = 22  [default = 1 ]; // measure of distribution of compression of particles in core
+    optional double                 ParticleDensity_per_SizeOfBoundary   = 23  [default = 1 ]; // measure of distribution of pressure of core on   boundary
+     
 }
 
 
 message    MassActionAlgebra_Part {
 
+    
+    optional string                 Name_Brief = 31;
+    optional string                 Name_Explicit = 32;
+    optional string                 Name_Summarizing = 33;
+    optional string                 Name_Technical = 34;
+    repeated string                 Name_Synonyms = 35;
+    
+
     optional double                 Dimension                       = 1  [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
-    optional double                 Relative_Size_Core              = 2  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 Relative_Size_Boundary          = 3  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
     
-    optional double                 Relative_Size_Inactive_Core     = 4  [default = 0 ];  // subtract from Size before using!
-    optional double                 Relative_Size_Inactive_Boundary = 5     [default = 0 ];  // subtract from Size before using! 
+    optional double                 Outside_PlacesUsed_in_Size_of_OuterCompartmentCore               = 2  [default = 1 ]; // measured in the places units of the compartment core
+    optional double                 Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary          = 3  [default = 1 ]; // measured in the places units of the boundary
+                                    // for membrane bound parts, vs cytosolic either of these can be zero...
+
+// PlacesEach inside
+    optional double                 Inside_Boundary_PlacesEach_Size_of_Boundary_Core                        = 6  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary           = 7  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+    optional double                 DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore              = 4  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary          = 5  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+// SpaceNames
+    optional string                 Inside_Boundary_of_Boundary_Core_SpaceName                        = 8  [default = "" ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional string                 Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName             = 9  [default = "" ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+    optional string                 DeepInside_Compartment_of_DeepInnerCore_SpaceName                  = 10  [default = "" ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional string                 DeepInside_Compartment_of_DeepInnerBoundary_SpaceName            = 11  [default = "" ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
     
-    optional double                 Relative_Temperature_Core       = 6  [default = 1 ]; // Relative Speed of movement in core
-    optional double                 Relative_Temperature_Boundary   = 7  [default = 1 ]; // Relative Speed of movement in boundary
+    optional double                 TemperatureOf_ParticlesIn_Core       = 12  [default = 1 ]; // measure of distribution of Speed of movement of movement in core
+    optional double                 TemperatureOf_ParticlesIn_Boundary   = 13  [default = 1 ]; // measure of distribution of Speed of movement of movement in boundary
+    
+    optional double                 Speed_MeanOf_ParticlesIn_Core       = 14  [default = 0 ];  // subtract from Size before using!
+    optional double                 Speed_MeanOf_ParticlesIn_Boundary = 15     [default = 0 ];  // subtract from Size before using! 
+    optional double                 Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16     [default = 0 ];  // subtract from Size before using! 
+    optional double                 Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17     [default = 0 ];  // subtract from Size before using! 
+
+    optional double                 Pressure_in_Core               = 18  [default = 1 ]; // measure of distribution of compression of particles in core
+    optional double                 Pressure_in_Boundary           = 19  [default = 1 ]; // measure of distribution of compression of particles in boundary
+    optional double                 Pressure_on_Boundary_to_Outside     = 20  [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
+    optional double                 Pressure_on_Boundary_to_Inside     = 21  [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
 
 
 } 
@@ -240,7 +311,7 @@ message Field_Part_Population {
     optional PopulationType_Enum         PopulationType_Category             = 2 [ default = DNE ];
 
     optional Number_Source               Amount_Initial_Population_Source    = 3;
-    optional double                      Amount_Initial_Population           = 4; // This has the initial Amount for the varible; use this to compute the initial derivative in DAE 1)zers
+    optional double                      Amount_Initial_Population           = 4; // This has the initial Amount for the varible; use this to compute the initial derivative in DAE model analyzers
     optional ErrorTolerance_Source       Amount_ErrorTolerance_Source        = 5;
     optional ErrorTolerance              Amount_ErrorTolerance               = 6;
 
@@ -280,6 +351,10 @@ message Field_Part_Population {
     optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_ODE        = 16 ;    // produced by a Transformer that compiles instantiated Rate equations
     optional string     Part_Amount_Change_Rate_Total_Compiled_LatexShort_DAE        = 17 ;    // produced by a Transformer that compiles instantiated Rate equations
 
+    optional string     Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_ODE        = 26 ;    // produced by a Transformer that compiles instantiated Rate equations
+    optional string     Part_Amount_Change_Rate_Total_Compiled_vfgen_Short_DAE        = 27 ;    // produced by a Transformer that compiles instantiated Rate equations
+
+     
 
     // TODO: Define a format for that in the most compact Evolvix style reflecting BioPEPA conciseness:
     // e.g.: Part X is dec by Act1, inc by Act2, mod by Act3, stim by Act 4, inhib by Act5
@@ -292,10 +367,10 @@ message Field_Part_Population {
 
 
     message Part_Affects_Rate_Of_Action {
-    optional Item_ID_Core     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
+    optional Item_ID_Core     ID = 1;   // Maybe we will store more here at some later point;  Categorization of how much affected ? 
     } 
     message Part_IsAffectedBy_Action {
-    optional Item_ID_Core     ID = 1;   // Maybe we will store more here at some later point; ?Categorization of how much affected ???
+    optional Item_ID_Core     ID = 1;   // Maybe we will store more here at some later point;  Categorization of how much affected ? 
     } 
 
     // Actions depending on this part...  lists computed by a Transformer 
@@ -310,10 +385,10 @@ message Field_Part_Population {
     
     enum PopulationType_Enum {                      // Hardcoded complete list of all types of populations
             DNE                         =   0 ;       // This is the default condition
-            Invalid                     =   1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+            Invalid                     =   1 ;       // A value has been produced that is not valid for this enum  - may indicate version incompatibility
             Unknown                     =   2 ;       // Some ambiguity is present about the type
             NoPopulation                =   3 ;
-            Population_Unspecified      =   4 ;	    // can be applied to anything without warning (i.e.
+            Population_Unspecified      =   4 ;	    // can be applied to anything without warning  
             Macro_AmountODE             =   5 ;
             Meso_AmountFlex             =   6 ;
             Meso_AmountNormal           =   7 ;
@@ -531,9 +606,9 @@ message Field_Rate_Equation_ExponentialWaitingTime {
         // TODO: for the default limits pick better numbers...  Default strings are all empty (i.e. user specified nothing); Thus (almost) the maximal range is used. 
         // TODO: implement these checks on static (and possibly later also on dynamic) values for these parameters...
         optional Number_Source          Limit_Upper_Source      = 3 ;
-        optional double                 Limit_Upper             = 4  [ default = 1e300  ];  // TODO: Pick better representation for  infinity (make independent from bits in float.
+        optional double                 Limit_Upper             = 4  [ default = 1e300  ];  // TODO: Pick better representation for  infinity ; make independent from bits in float.
         optional Number_Source          Limit_Lower_Source      = 5 ; 
-        optional double                 Limit_Lower             = 6  [ default = -1e300  ];   // TODO: Pick better representation for -infinity (make independent from bits in float.
+        optional double                 Limit_Lower             = 6  [ default = -1e300  ];   // TODO: Pick better representation for -infinity ; make independent from bits in float.
         optional Number_Source          Value_Missing_Source    = 7 ; 
         optional double                 Value_Missing           = 8  [ default = -1e301  ];   // TODO: Pick better representation, see standard.
         optional Number_Source          Value_Invalid_Source    = 9 ; 

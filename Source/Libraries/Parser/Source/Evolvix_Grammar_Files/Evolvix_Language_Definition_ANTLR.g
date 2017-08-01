@@ -982,9 +982,9 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size = "1";
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = "1";  // For Backward Actions, this should be same as Change_Size by default; just do not use for forward actions.
 		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role = "";
-		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type = "Produced";   /// Lion 2017-07  WARNING: 
+		$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type = "ProducedNegative";   /// Lion 2017-07  WARNING: 
 				/// Lion 2017-07  WARNING: Parser Call to C++ EIR function crashes if this is renamed to "ProducedNegative" ==> carefulll....
-				/// Currently the code crashes in IDAS when parts go negative (....)
+				/// Currently the code crashes as EIR + solvers are not prepared for negative (....)
 		
         if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart \n";
@@ -1049,7 +1049,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size  ,	// 	"1.0", 	  // TODO string					//  change of Amount; TODO: resolve if this includes the sign or not?
 						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
-						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type    			// Which is it? ProducedNegative  here, not Consuming, Producing, Modifying, Inhibiting, Stimulating?
 				) ;	
 				
 				
@@ -1520,6 +1520,119 @@ s_Rate_Has_Section  		:	's_Rate_Has_Section' ;
 s_Rate_Does_Section   		:	i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime  | f_Fields_General ;
 
 f_Fields_General	:	 'f_Fields_General not yet implemented for Rate...' ;
+
+
+
+c_Calc_Evolvix_ElementaryArithmeticExpression  // elementary Calculation is already in brackets outside of here! 
+// consuming all white space up to here. 
+// in brackets, do not search for parts here; 
+// must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
+	:	  ( '(' ws+ c_Calc_Evolvix_Sum                                ')' ws+ )   
+		| ( '(' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression     ')' ws+ )
+	;
+
+c_Calc_Evolvix_Sum
+	:	c_Calc_Evolvix_AdditionToSum  ( '+' ws+  c_Calc_Evolvix_AdditionToSum  )*  
+	;
+
+c_Calc_Evolvix_AdditionToSum 
+	:	
+	
+	 	( '(' ws+  '-' ws+ c_Calc_Evolvix_AdditionToSum    ')' ws+ )
+	|	( '(' ws+  '+' ws* c_Calc_Evolvix_AdditionToSum    ')' ws+ )
+		
+	|	(                  c_Calc_Evolvix_Product        )
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Product    ')' ws+  )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Product    ')' ws+ )
+	
+	|	(                  c_Calc_Evolvix_ElementaryArithmeticExpression       )
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression  ')' ws+ )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression  ')' ws+ )
+	
+	;
+	
+c_Calc_Evolvix_Product
+	:	c_Calc_Evolvix_FactorInProduct  ( '*' ws+  c_Calc_Evolvix_FactorInProduct   )*
+	;
+c_Calc_Evolvix_FactorInProduct 
+	:	
+	                      (           c_Calc_Evolvix_Number_Unsigned          ws+ )
+	|	( '(' ws*         '-' ws* c_Calc_Evolvix_Number_Unsigned  ws* ')' ws+ )
+//	|	( '(' ws* '1' ws* '/' ws* c_Calc_Evolvix_Number_Unsigned  ws* ')' ws+ )
+	|	( '(' ws*         '+' ws* c_Calc_Evolvix_Number_Unsigned  ws* ')' ws+ )
+
+	|	(                          c_Calc_Evolvix_IdentifierName          ws+ )
+	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_IdentifierName  ws+ ')' ws+ )
+//	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_IdentifierName  ws+ ')' ws+ )
+	|	( '(' ws+  	   '+' ws+ c_Calc_Evolvix_IdentifierName  ws+ ')' ws+ )
+
+	
+	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_Product   	   ')' ws+ )
+	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_Product   	   ')' ws+ )
+	|	( '(' ws+          '+' ws+ c_Calc_Evolvix_Product   	   ')' ws+ )
+	
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Sum		           ')' ws+ )
+	|	( '(' ws+          c_Calc_Evolvix_Sum		 	   ')' ws+ )
+	
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs  ')' ws+  )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_Factor_PowersRootsLogs  ')' ws+  )
+	;
+	
+c_Calc_Evolvix_Factor_PowersRootsLogs :
+
+		( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )	// Power
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct ws+ '^' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
+
+
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )	// Roots
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
+
+
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )	// Logs
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
+
+
+	|	(  'Exp' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'Exp' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'Exp' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	
+//	|	(  'Log10' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'Log10' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'Log10' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	
+//	|	(  'Log2' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'Log2' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'Log2' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	
+
+//	|	(  'LogE' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'LogE' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'LogE' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	
+
+//	|	(  'Log' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	(  'Log' ws* '(' ws+  '..Fill:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct   '..Base:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct ')' ws+  )
+	
+
+
+
+	;
+	
+
+
+c_Calc_Evolvix_IdentifierName  			:	 IDENTIFIER ;
+c_Calc_Evolvix_Number_Unsigned 			:	b_Number_Unsigned ;
+
+
+
+
+
+
+
 
 i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 	@init
@@ -2260,16 +2373,26 @@ d_TimeSeries_Does_Observe_Part
 
 ///////////////////////////////// *** implicit *** Part_Initialize_Amount Statement Start //////////////////////////////////////////
 	
+	
+	
+	
+	
 i_Part_Initialize_Amount
 	scope {
       	std::string 		Part_Initialize_Amount_Part_IdentifierName ; 
       	std::string 		Part_Initialize_Amount_Amount ; 
+      	
+      	std::string 		Part_Initialize_Amount_EvolvixCalc_InitialAmount ;
+      	
+      	
       	Evolvix::Part_ID 	Part_Initialize_Amount_Part_ID; 
     	}
 	@init
 	{		
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName = ""; 
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "";
+		$i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount = "";
+
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = -1;  // -1 indicates a deliberately invalid value
 		
 		// DEBUG:  
@@ -2278,8 +2401,18 @@ i_Part_Initialize_Amount
 		}
  	}
 	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
-			'of' ws+ b_Part_Initialize_Amount_Part_IdentifierName ws* 	  	{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
-			 '=' ws* b_Part_Initialize_Amount_Amount  (ws* b_Units )? 		{   $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount 				= $b_Part_Initialize_Amount_Amount.text;   }
+			('of' ws+)? b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   
+				$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
+				
+			 ('=' | 'is') ws+ 
+			 ( 	
+			 	( b_Part_Initialize_Amount_Amount  {   
+			 		 $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  = $b_Part_Initialize_Amount_Amount.text;   
+			 		} ) 
+			 | 	(  c_Calc_Evolvix_ElementaryArithmeticExpression {   
+			 	      $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  = $c_Calc_Evolvix_ElementaryArithmeticExpression.text;   
+			 		}  ) 
+			 ) (ws* b_Units )? 		
 			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
  			
@@ -2306,7 +2439,9 @@ i_Part_Initialize_Amount
 		        Quest_Input->Set_EIR__Part__Amount_Initial (	
 		        			
 		        			$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID ,  	// currently used name of the Part
-		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount   		// Inititial Amount for simulation
+		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  , 		// Inititial Amount for simulation
+		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount
+
 	                        
 	            ) ; 	 
  			
@@ -2315,7 +2450,9 @@ i_Part_Initialize_Amount
  			// DEBUG:
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 					std::cout 	<< "    Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
-								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  << std::endl; 
+								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  << std::endl
+								<< "   EvolvixCalc = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  << std::endl
+								; 
 			}
 			} 
 		)
@@ -3154,11 +3291,12 @@ b_String
     ;    
     
 b_Identifier
-	:	IDENTIFIER  
+	:	IDENTIFIER     //  TODO '.' leading dot here....
 	   	{
 			// DEBUG:
 					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-					 		std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
+				std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  
+				<<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
 							//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 					}
 		}

@@ -66,27 +66,20 @@ void E::Worker_SSA_SDM::Run() {
     
     std::cout << "Starting the SSA_SDM Worker." << std::endl << std::endl;
     ELOG(MILESTONE_ALL) << "Starting the SSA_SDM_Worker.";
-    
-                ////
-                //   Print raw parsed debug file if necessary
-                ////
-    
-                if (1 == 1) {
 
-                    std::stringstream Debug_Protobuf_Filename;
-                    Debug_Protobuf_Filename << "Formatted_Protobuf_Base_Filename.str()" << ".2-debug-beforeSimulation.txt";
-        
-                    // std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
-                    // output << Int_Rep.Internal_Rep_ptr->DebugString();          
-                    
-                        ELOG(STATE_ALL) << "Full detailed quest data from EIR before starting and after initializing simulation: \n\n" 
-                         << Int_Rep.Internal_Rep_ptr->DebugString();          
-                            // Int_Rep      is      Evolvix::Internal_Rep::Interface_Output 
-                            // and has a public     Protobuf::Quest* Internal_Rep_ptr   
-                            // that can give a ->DebugString()
+        // Record raw protobuff debug file if necessary
+        //      std::stringstream Debug_Protobuf_Filename;
+        //      Debug_Protobuf_Filename  << "Formatted_Protobuf_Base_Filename.str()" << ".2-SSA_SDM_Worker-beforeSimulation.txt";
+        //      std::fstream output(Debug_Protobuf_Filename.str().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+        //      output << Int_Rep.Internal_Rep_ptr->DebugString();      
+        //      output.close();
 
-                    // output.close();
-                }
+    
+        ELOG(STATE_ALL) << "Log E::Worker_SSA_SDM::Run:  Full detailed EIR Quest data with rate equations in EIR from Interface_Transformer.cpp after initializing and before starting the SSA_SDM_Worker simulation: \n\n" 
+         << Int_Rep.Internal_Rep_ptr->DebugString();          
+            // Item     Int_Rep      is      of Type Evolvix::Internal_Rep::Interface_Output 
+            // and has a public     Item    Internal_Rep_ptr   of Type   Protobuf::Quest*    which can give a ->DebugString()
+
     
     SDM_Simulator.Start(TSM);
     ELOG(MILESTONE_ALL) << "SSA_SDM_Worker finished.";

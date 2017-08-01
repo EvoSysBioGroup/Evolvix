@@ -186,7 +186,10 @@ namespace Internal_Rep {
         
         void Set_EIR__Part__Amount_Initial(
              const Evolvix::Part_ID PT_ID,
-             const std::string& Init_Value);
+             const std::string& Init_Value,
+             const std::string& EvolvixCalc_InitialAmount
+             
+             );
         
         bool            to_bool         (const std::string& str){ return boost::lexical_cast<bool>(str);}
         double          to_double       (const std::string& str){ return boost::lexical_cast<double>(str);}
