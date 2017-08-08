@@ -1,0 +1,60 @@
+
+Workflow coordination  
+
+(and how to change it... 2016-10-11)
+
+
+
+FROM the Evolvix Coordinator cpp file 2016-10-11 (LL)
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+// Prototype Workflow steps:
+
+// Evolvix
+//  +   Executable initialization
+//  +   Determine which file to parse from command line or default, and verify it's existence.
+//  -   Tell the Coordinator to run the quest
+
+// Coordinator
+//
+//  +   Create an protobuf message instance object and pass that to the parser with the file name
+
+// Parser
+//
+//  +   Test file existence/access
+//  +   Create quest message object
+//  /   Determine if the file is a pb message stored to disk or ascii text Quest file
+//  +   Parse the file by calling the Evolvix_Parser library
+//  +   After parsing everything should be stored in the internal representation.
+
+// Coordinator
+//
+//  +   Tell interface to convert to full (either in one func or in several steps)
+
+// Interface
+//
+//  +   Perform Transformations
+
+// Coordinator
+//
+//  +   Tell interface to dump to disk
+//
+//  +   Tell interface to print debug_string
+//  -   Get summaries from Interface (Item counts, etc.)
+//  +   Prep folder structure (Run folder, job folders, etc.)
+//  +   Create worker threads and exec() to the worker or dump in condor
+//
+
+
+*****
+The Source code of the Scripts that do most of the hard work are at:
+
+    Evolvix-working-folder/Source/Coordinator/Source/scripts
+
+and are copied from here to where they are needed!!!
+
+===> change here for debugging and improvements...
+
+
+

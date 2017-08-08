@@ -1,0 +1,2440 @@
+Last login: Thu Dec 24 15:41:49 on ttys000
+LLMac2010-OSX10:~ LL$ cd /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport; clear; pwd
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport
+LLMac2010-OSX10:Evolvix-working---2015-Latest-Vaibhav-LibImport LL$ ls
+CMake		DesignDocs	Documentation	Examples	LICENSE.txt	Packages	Scripts		Source		_ReadMe.html
+LLMac2010-OSX10:Evolvix-working---2015-Latest-Vaibhav-LibImport LL$ cd Sc
+-bash: cd: Sc: No such file or directory
+LLMac2010-OSX10:Evolvix-working---2015-Latest-Vaibhav-LibImport LL$ cd Scripts/
+LLMac2010-OSX10:Scripts LL$ ls
+BaTLab				Command_Line_Examples.txt	EvolvixDevelopmentAutomation.py	Python
+LLMac2010-OSX10:Scripts LL$ ./EvolvixDevelopmentAutomation.py 
+
+Found OS X operating system.
+
+Calling CMake to meta-build the project.
+Command: cmake -DCMAKE_BUILD_TYPE=Debug /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/CMake
+
+
+-- The C compiler identification is AppleClang 6.1.0.6020053
+-- The CXX compiler identification is AppleClang 6.1.0.6020053
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++
+-- Check for working CXX compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test HAS_DISABLE_ALL_WARNINGS
+-- Performing Test HAS_DISABLE_ALL_WARNINGS - Success
+-- Performing Test HAS_MULTIPROCESSOR_COMPILATION
+-- Performing Test HAS_MULTIPROCESSOR_COMPILATION - Failed
+-- Performing Test HAS_NO_SHORTEN_64_TO_32_FLAGS
+-- Performing Test HAS_NO_SHORTEN_64_TO_32_FLAGS - Success
+-- Performing Test HAS_NO_UNDEF
+-- Performing Test HAS_NO_UNDEF - Success
+-- Performing Test HAS_NO_IMPLICIT_FUNCTION_DECLARATION
+-- Performing Test HAS_NO_IMPLICIT_FUNCTION_DECLARATION - Success
+-- Performing Test HAS_NO_SIGN_CONVERSION
+-- Performing Test HAS_NO_SIGN_CONVERSION - Success
+-- Performing Test HAS_NO_BAD_FUNCTION_CAST
+-- Performing Test HAS_NO_BAD_FUNCTION_CAST - Success
+-- Performing Test HAS_NO_CAST_ALIGN
+-- Performing Test HAS_NO_CAST_ALIGN - Success
+-- Performing Test HAS_NO_BITWISE_OP_PARENTHESES
+-- Performing Test HAS_NO_BITWISE_OP_PARENTHESES - Success
+-- Performing Test HAS_NO_EXTERN_INITIALIZER
+-- Performing Test HAS_NO_EXTERN_INITIALIZER - Success
+-- Performing Test HAS_NO_CONVERSION
+-- Performing Test HAS_NO_CONVERSION - Success
+-- Performing Test HAS_NO_INCOMPATIBLE_POINTER_TYPES_DISCARDS_QUALIFIERS
+-- Performing Test HAS_NO_INCOMPATIBLE_POINTER_TYPES_DISCARDS_QUALIFIERS - Success
+-- Performing Test HAS_NO_UNUSED_PARAMETER
+-- Performing Test HAS_NO_UNUSED_PARAMETER - Success
+-- Performing Test HAS_NO_UNUSED_FUNCTION
+-- Performing Test HAS_NO_UNUSED_FUNCTION - Success
+-- Performing Test HAS_NO_SWITCH
+-- Performing Test HAS_NO_SWITCH - Success
+-- Performing Test HAS_NO_TAUTOLOGICAL_CONSTANT_OUT_OF_RANGE_COMPARE
+-- Performing Test HAS_NO_TAUTOLOGICAL_CONSTANT_OUT_OF_RANGE_COMPARE - Success
+-- Performing Test HAS_NO_PARENTHESES_EQUALITY
+-- Performing Test HAS_NO_PARENTHESES_EQUALITY - Success
+-- Found Git: /usr/bin/git (found version "2.3.2 (Apple Git-55)") 
+-- The C compiler identification is AppleClang 6.1.0.6020053
+-- The CXX compiler identification is AppleClang 6.1.0.6020053
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++
+-- Check for working CXX compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for dirent.h
+-- Looking for dirent.h - found
+-- Looking for dlfcn.h
+-- Looking for dlfcn.h - found
+-- Looking for errno.h
+-- Looking for errno.h - found
+-- Looking for execinfo.h
+-- Looking for execinfo.h - found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for limits.h
+-- Looking for limits.h - found
+-- Looking for link.h
+-- Looking for link.h - not found
+-- Looking for malloc.h
+-- Looking for malloc.h - not found
+-- Looking for malloc/malloc.h
+-- Looking for malloc/malloc.h - found
+-- Looking for ndir.h
+-- Looking for ndir.h - not found
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Looking for signal.h
+-- Looking for signal.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for sys/dir.h
+-- Looking for sys/dir.h - found
+-- Looking for sys/ioctl.h
+-- Looking for sys/ioctl.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/ndir.h
+-- Looking for sys/ndir.h - not found
+-- Looking for sys/param.h
+-- Looking for sys/param.h - found
+-- Looking for sys/resource.h
+-- Looking for sys/resource.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for sys/time.h
+-- Looking for sys/time.h - found
+-- Looking for sys/uio.h
+-- Looking for sys/uio.h - found
+-- Looking for sys/wait.h
+-- Looking for sys/wait.h - found
+-- Looking for termios.h
+-- Looking for termios.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for utime.h
+-- Looking for utime.h - found
+-- Looking for valgrind/valgrind.h
+-- Looking for valgrind/valgrind.h - not found
+-- Looking for zlib.h
+-- Looking for zlib.h - found
+-- Looking for fenv.h
+-- Looking for fenv.h - found
+-- Looking for FE_ALL_EXCEPT
+-- Looking for FE_ALL_EXCEPT - found
+-- Looking for FE_INEXACT
+-- Looking for FE_INEXACT - found
+-- Looking for mach/mach.h
+-- Looking for mach/mach.h - found
+-- Looking for mach-o/dyld.h
+-- Looking for mach-o/dyld.h - found
+-- Performing Test HAVE_CXXABI_H
+-- Performing Test HAVE_CXXABI_H - Success
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Looking for pthread_getspecific in pthread
+-- Looking for pthread_getspecific in pthread - found
+-- Looking for pthread_rwlock_init in pthread
+-- Looking for pthread_rwlock_init in pthread - found
+-- Looking for pthread_mutex_lock in pthread
+-- Looking for pthread_mutex_lock in pthread - found
+-- Looking for dlopen in dl
+-- Looking for dlopen in dl - found
+-- Looking for clock_gettime in rt
+-- Looking for clock_gettime in rt - not found
+-- Looking for compress2 in z
+-- Looking for compress2 in z - found
+-- Looking for el_init in edit
+-- Looking for el_init in edit - found
+-- Looking for setupterm in tinfo
+-- Looking for setupterm in tinfo - not found
+-- Looking for setupterm in terminfo
+-- Looking for setupterm in terminfo - not found
+-- Looking for setupterm in curses
+-- Looking for setupterm in curses - found
+-- Looking for arc4random
+-- Looking for arc4random - found
+-- Looking for backtrace
+-- Looking for backtrace - found
+-- Looking for getpagesize
+-- Looking for getpagesize - found
+-- Looking for getrusage
+-- Looking for getrusage - found
+-- Looking for setrlimit
+-- Looking for setrlimit - found
+-- Looking for isatty
+-- Looking for isatty - found
+-- Looking for isinf
+-- Looking for isinf - not found
+-- Looking for isinf
+-- Looking for isinf - found
+-- Looking for finite
+-- Looking for finite - not found
+-- Looking for isnan
+-- Looking for isnan - not found
+-- Looking for isnan
+-- Looking for isnan - found
+-- Looking for ceilf
+-- Looking for ceilf - found
+-- Looking for floorf
+-- Looking for floorf - found
+-- Looking for fmodf
+-- Looking for fmodf - found
+-- Looking for log
+-- Looking for log - found
+-- Looking for log2
+-- Looking for log2 - found
+-- Looking for log10
+-- Looking for log10 - found
+-- Looking for exp
+-- Looking for exp - found
+-- Looking for exp2
+-- Looking for exp2 - found
+-- Looking for exp10
+-- Looking for exp10 - not found
+-- Looking for futimens
+-- Looking for futimens - not found
+-- Looking for futimes
+-- Looking for futimes - found
+-- Looking for writev
+-- Looking for writev - found
+-- Looking for nearbyintf
+-- Looking for nearbyintf - found
+-- Looking for mallinfo
+-- Looking for mallinfo - not found
+-- Looking for malloc_zone_statistics
+-- Looking for malloc_zone_statistics - found
+-- Looking for mkdtemp
+-- Looking for mkdtemp - found
+-- Looking for mkstemp
+-- Looking for mkstemp - found
+-- Looking for mktemp
+-- Looking for mktemp - found
+-- Looking for closedir
+-- Looking for closedir - found
+-- Looking for opendir
+-- Looking for opendir - found
+-- Looking for readdir
+-- Looking for readdir - found
+-- Looking for getcwd
+-- Looking for getcwd - found
+-- Looking for gettimeofday
+-- Looking for gettimeofday - found
+-- Looking for getrlimit
+-- Looking for getrlimit - found
+-- Looking for posix_spawn
+-- Looking for posix_spawn - found
+-- Looking for pread
+-- Looking for pread - found
+-- Looking for realpath
+-- Looking for realpath - found
+-- Looking for sbrk
+-- Looking for sbrk - found
+-- Looking for srand48
+-- Looking for srand48 - found
+-- Looking for lrand48
+-- Looking for lrand48 - found
+-- Looking for drand48
+-- Looking for drand48 - found
+-- Looking for strtoll
+-- Looking for strtoll - found
+-- Looking for strtoq
+-- Looking for strtoq - found
+-- Looking for strerror
+-- Looking for strerror - found
+-- Looking for strerror_r
+-- Looking for strerror_r - found
+-- Looking for strerror_s
+-- Looking for strerror_s - not found
+-- Looking for setenv
+-- Looking for setenv - found
+-- Looking for dlerror
+-- Looking for dlerror - found
+-- Looking for dlopen
+-- Looking for dlopen - found
+-- Looking for __GLIBC__
+-- Looking for __GLIBC__ - not found
+-- Performing Test HAVE_INT64_T
+-- Performing Test HAVE_INT64_T - Success
+-- Performing Test HAVE_UINT64_T
+-- Performing Test HAVE_UINT64_T - Success
+-- Performing Test HAVE_U_INT64_T
+-- Performing Test HAVE_U_INT64_T - Success
+-- Looking for __atomic_fetch_add_4 in atomic
+-- Looking for __atomic_fetch_add_4 in atomic - not found
+-- Performing Test LLVM_HAS_ATOMICS
+-- Performing Test LLVM_HAS_ATOMICS - Success
+-- Performing Test SUPPORTS_NO_VARIADIC_MACROS_FLAG
+-- Performing Test SUPPORTS_NO_VARIADIC_MACROS_FLAG - Success
+-- Target triple: x86_64-apple-darwin14.5.0
+-- Native target architecture is X86
+-- Threads enabled.
+-- Doxygen disabled.
+-- Sphinx disabled.
+-- Go bindings disabled.
+-- Could NOT find OCaml (missing:  OCAMLFIND OCAML_VERSION OCAML_STDLIB_PATH) 
+-- Could NOT find OCaml (missing:  OCAMLFIND OCAML_VERSION OCAML_STDLIB_PATH) 
+-- OCaml bindings disabled.
+-- Performing Test LLVM_NO_OLD_LIBSTDCXX
+-- Performing Test LLVM_NO_OLD_LIBSTDCXX - Success
+-- Performing Test C_SUPPORTS_FPIC
+-- Performing Test C_SUPPORTS_FPIC - Success
+-- Performing Test CXX_SUPPORTS_FPIC
+-- Performing Test CXX_SUPPORTS_FPIC - Success
+-- Building with -fPIC
+-- Performing Test SUPPORTS_FVISIBILITY_INLINES_HIDDEN_FLAG
+-- Performing Test SUPPORTS_FVISIBILITY_INLINES_HIDDEN_FLAG - Success
+-- Performing Test CXX_SUPPORTS_MISSING_FIELD_INITIALIZERS_FLAG
+-- Performing Test CXX_SUPPORTS_MISSING_FIELD_INITIALIZERS_FLAG - Success
+-- Performing Test C_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG
+-- Performing Test C_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG - Success
+-- Performing Test CXX_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG
+-- Performing Test CXX_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG - Success
+-- Performing Test CXX_WONT_WARN_ON_FINAL_NONVIRTUALDTOR
+-- Performing Test CXX_WONT_WARN_ON_FINAL_NONVIRTUALDTOR - Success
+-- Performing Test C_WCOMMENT_ALLOWS_LINE_WRAP
+-- Performing Test C_WCOMMENT_ALLOWS_LINE_WRAP - Success
+-- Performing Test CXX_SUPPORTS_CXX11
+-- Performing Test CXX_SUPPORTS_CXX11 - Success
+-- Found PythonInterp: /usr/bin/python2.7 (found version "2.7.10") 
+-- Constructing LLVMBuild project information
+-- Targeting X86
+-- Looking for unwind.h
+-- Looking for unwind.h - found
+-- Performing Test COMPILER_RT_HAS_FPIC_FLAG
+-- Performing Test COMPILER_RT_HAS_FPIC_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FPIE_FLAG
+-- Performing Test COMPILER_RT_HAS_FPIE_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_BUILTIN_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_BUILTIN_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_EXCEPTIONS_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_EXCEPTIONS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FOMIT_FRAME_POINTER_FLAG
+-- Performing Test COMPILER_RT_HAS_FOMIT_FRAME_POINTER_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FUNWIND_TABLES_FLAG
+-- Performing Test COMPILER_RT_HAS_FUNWIND_TABLES_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_STACK_PROTECTOR_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_STACK_PROTECTOR_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FVISIBILITY_HIDDEN_FLAG
+-- Performing Test COMPILER_RT_HAS_FVISIBILITY_HIDDEN_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_RTTI_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_RTTI_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FFREESTANDING_FLAG
+-- Performing Test COMPILER_RT_HAS_FFREESTANDING_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_FNO_FUNCTION_SECTIONS_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_FUNCTION_SECTIONS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_STD_CXX11_FLAG
+-- Performing Test COMPILER_RT_HAS_STD_CXX11_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FTLS_MODEL_INITIAL_EXEC
+-- Performing Test COMPILER_RT_HAS_FTLS_MODEL_INITIAL_EXEC - Success
+-- Performing Test COMPILER_RT_HAS_FNO_LTO_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_LTO_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_GR_FLAG
+-- Performing Test COMPILER_RT_HAS_GR_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_GS_FLAG
+-- Performing Test COMPILER_RT_HAS_GS_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_MT_FLAG
+-- Performing Test COMPILER_RT_HAS_MT_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_Oy_FLAG
+-- Performing Test COMPILER_RT_HAS_Oy_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_GLINE_TABLES_ONLY_FLAG
+-- Performing Test COMPILER_RT_HAS_GLINE_TABLES_ONLY_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_G_FLAG
+-- Performing Test COMPILER_RT_HAS_G_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_Zi_FLAG
+-- Performing Test COMPILER_RT_HAS_Zi_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WALL_FLAG
+-- Performing Test COMPILER_RT_HAS_WALL_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WERROR_FLAG
+-- Performing Test COMPILER_RT_HAS_WERROR_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WFRAME_LARGER_THAN_FLAG
+-- Performing Test COMPILER_RT_HAS_WFRAME_LARGER_THAN_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WGLOBAL_CONSTRUCTORS_FLAG
+-- Performing Test COMPILER_RT_HAS_WGLOBAL_CONSTRUCTORS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WC99_EXTENSIONS_FLAG
+-- Performing Test COMPILER_RT_HAS_WC99_EXTENSIONS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WGNU_FLAG
+-- Performing Test COMPILER_RT_HAS_WGNU_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WNON_VIRTUAL_DTOR_FLAG
+-- Performing Test COMPILER_RT_HAS_WNON_VIRTUAL_DTOR_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WVARIADIC_MACROS_FLAG
+-- Performing Test COMPILER_RT_HAS_WVARIADIC_MACROS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_W3_FLAG
+-- Performing Test COMPILER_RT_HAS_W3_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WX_FLAG
+-- Performing Test COMPILER_RT_HAS_WX_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4146_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4146_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4291_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4291_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4391_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4391_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4722_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4722_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4800_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4800_FLAG - Failed
+-- Looking for __func__
+-- Looking for __func__ - found
+-- Looking for printf in c
+-- Looking for printf in c - found
+-- Looking for dlopen in dl
+-- Looking for dlopen in dl - found
+-- Looking for pow in m
+-- Looking for pow in m - found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Looking for __cxa_throw in stdc++
+-- Looking for __cxa_throw in stdc++ - found
+-- Compiler-RT supported architectures: x86_64;i386
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/Dependencies/Build/llvm/Debug
+Scanning dependencies of target LLVMSupport
+[  0%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/APFloat.cpp.o
+[  0%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/APSInt.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/APInt.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ARMBuildAttrs.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ARMWinEH.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Allocator.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/BlockFrequency.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/BranchProbability.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/circular_raw_ostream.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/CommandLine.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Compression.cpp.o
+[ 16%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/ConvertUTF.c.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ConvertUTFWrapper.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/CrashRecoveryContext.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DataExtractor.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DataStream.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Debug.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DeltaAlgorithm.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DAGDeltaAlgorithm.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Dwarf.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ErrorHandling.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FileUtilities.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FileOutputBuffer.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FoldingSet.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FormattedStream.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/GraphWriter.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Hashing.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IntEqClasses.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IntervalMap.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IntrusiveRefCntPtr.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IsInf.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IsNAN.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/LEB128.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/LineIterator.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Locale.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/LockFileManager.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ManagedStatic.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MathExtras.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MemoryBuffer.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MemoryObject.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MD5.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Options.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/PluginLoader.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/PrettyStackTrace.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/RandomNumberGenerator.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Regex.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ScaledNumber.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SmallPtrSet.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SmallVector.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SourceMgr.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SpecialCaseList.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Statistic.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StreamingMemoryObject.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringExtras.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringMap.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringPool.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringRef.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SystemUtils.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Timer.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ToolOutputFile.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Triple.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Twine.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Unicode.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/YAMLParser.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/YAMLTraits.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/raw_os_ostream.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/raw_ostream.cpp.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regcomp.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regerror.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regexec.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regfree.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regstrlcpy.c.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Atomic.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DynamicLibrary.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Errno.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Host.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Memory.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Mutex.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Path.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Process.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Program.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/RWMutex.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SearchForAddressOfSpecialSymbol.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Signals.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/TargetRegistry.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ThreadLocal.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Threading.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/TimeValue.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Valgrind.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Watchdog.cpp.o
+[100%] Linking CXX static library ../Debug/libLLVMSupport.a
+[100%] Built target LLVMSupport
+Scanning dependencies of target llvm-config
+[100%] Building CXX object tools/llvm-config/CMakeFiles/llvm-config.dir/llvm-config.cpp.o
+[100%] Linking CXX executable ../../bin/llvm-config
+[100%] Built target llvm-config
+-- Found PythonInterp: /usr/bin/python (found version "2.7.10") 
+-- Looking for include file pthread.h
+-- Looking for include file pthread.h - found
+-- Looking for pthread_create
+-- Looking for pthread_create - found
+-- Found Threads: TRUE  
+-- Looking for ceil in m;
+-- Looking for ceil in m; - found
+-- Looking for WSAStartup in ws2_32;m
+-- Looking for WSAStartup in ws2_32;m - not found
+-- Looking for gethostbyname in wsock32;m
+-- Looking for gethostbyname in wsock32;m - not found
+-- Looking for gethostname in ucb;m
+-- Looking for gethostname in ucb;m - not found
+-- Looking for connect in socket;m
+-- Looking for connect in socket;m - not found
+-- Looking for gethostbyname in c
+-- Looking for gethostbyname in c - found
+-- Performing Other Test STDC_HEADERS - Success
+-- Looking for include file sys/resource.h
+-- Looking for include file sys/resource.h - found
+-- Looking for include files sys/resource.h, sys/time.h
+-- Looking for include files sys/resource.h, sys/time.h - found
+-- Looking for 3 include files sys/resource.h, ..., unistd.h
+-- Looking for 3 include files sys/resource.h, ..., unistd.h - found
+-- Looking for 4 include files sys/resource.h, ..., sys/stat.h
+-- Looking for 4 include files sys/resource.h, ..., sys/stat.h - found
+-- Looking for 5 include files sys/resource.h, ..., sys/types.h
+-- Looking for 5 include files sys/resource.h, ..., sys/types.h - found
+-- Looking for 6 include files sys/resource.h, ..., stddef.h
+-- Looking for 6 include files sys/resource.h, ..., stddef.h - found
+-- Looking for 7 include files sys/resource.h, ..., setjmp.h
+-- Looking for 7 include files sys/resource.h, ..., setjmp.h - found
+-- Looking for 8 include files sys/resource.h, ..., stdint.h
+-- Looking for 8 include files sys/resource.h, ..., stdint.h - found
+-- Looking for C++ include stdint.h
+-- Looking for C++ include stdint.h - found
+-- Looking for 9 include files sys/resource.h, ..., io.h
+-- Looking for 9 include files sys/resource.h, ..., io.h - not found
+-- Looking for 9 include files sys/resource.h, ..., winsock2.h
+-- Looking for 9 include files sys/resource.h, ..., winsock2.h - not found
+-- Looking for 9 include files sys/resource.h, ..., pthread.h
+-- Looking for 9 include files sys/resource.h, ..., pthread.h - found
+-- Looking for 10 include files sys/resource.h, ..., string.h
+-- Looking for 10 include files sys/resource.h, ..., string.h - found
+-- Looking for 11 include files sys/resource.h, ..., strings.h
+-- Looking for 11 include files sys/resource.h, ..., strings.h - found
+-- Looking for 12 include files sys/resource.h, ..., time.h
+-- Looking for 12 include files sys/resource.h, ..., time.h - found
+-- Looking for 13 include files sys/resource.h, ..., stdlib.h
+-- Looking for 13 include files sys/resource.h, ..., stdlib.h - found
+-- Looking for 14 include files sys/resource.h, ..., memory.h
+-- Looking for 14 include files sys/resource.h, ..., memory.h - found
+-- Looking for 15 include files sys/resource.h, ..., dlfcn.h
+-- Looking for 15 include files sys/resource.h, ..., dlfcn.h - found
+-- Looking for 16 include files sys/resource.h, ..., fcntl.h
+-- Looking for 16 include files sys/resource.h, ..., fcntl.h - found
+-- Looking for 17 include files sys/resource.h, ..., inttypes.h
+-- Looking for 17 include files sys/resource.h, ..., inttypes.h - found
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for ftello
+-- Looking for ftello - found
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Looking for fstat64
+-- Looking for fstat64 - found
+-- Looking for stat64
+-- Looking for stat64 - found
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Looking for alarm
+-- Looking for alarm - found
+-- Looking for fork
+-- Looking for fork - found
+-- Looking for frexpf
+-- Looking for frexpf - found
+-- Looking for frexpl
+-- Looking for frexpl - found
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for getpwuid
+-- Looking for getpwuid - found
+-- Looking for getrusage
+-- Looking for getrusage - found
+-- Looking for lstat
+-- Looking for lstat - found
+-- Looking for rand_r
+-- Looking for rand_r - found
+-- Looking for random
+-- Looking for random - found
+-- Looking for setsysinfo
+-- Looking for setsysinfo - not found
+-- Looking for signal
+-- Looking for signal - found
+-- Looking for longjmp
+-- Looking for longjmp - found
+-- Looking for setjmp
+-- Looking for setjmp - found
+-- Looking for siglongjmp
+-- Looking for siglongjmp - found
+-- Looking for sigsetjmp
+-- Looking for sigsetjmp - found
+-- Looking for sigaction
+-- Looking for sigaction - found
+-- Looking for sigprocmask
+-- Looking for sigprocmask - found
+-- Looking for snprintf
+-- Looking for snprintf - found
+-- Looking for srandom
+-- Looking for srandom - found
+-- Looking for strdup
+-- Looking for strdup - found
+-- Looking for symlink
+-- Looking for symlink - found
+-- Looking for system
+-- Looking for system - found
+-- Looking for tmpfile
+-- Looking for tmpfile - found
+-- Looking for vasprintf
+-- Looking for vasprintf - found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+-- Performing Other Test STDC_HEADERS - Success
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+-- SOVERSION: 9.0.0
+-- Check for STD namespace
+-- Check for STD namespace - found
+-- Looking for ceil in m;
+-- Looking for ceil in m; - found
+-- Looking for dlopen in dl;m
+-- Looking for dlopen in dl;m - found
+-- Looking for WSAStartup in ws2_32;m;dl
+-- Looking for WSAStartup in ws2_32;m;dl - not found
+-- Looking for gethostbyname in wsock32;m;dl
+-- Looking for gethostbyname in wsock32;m;dl - not found
+-- Looking for gethostname in ucb;m;dl
+-- Looking for gethostname in ucb;m;dl - not found
+-- Looking for connect in socket;m;dl
+-- Looking for connect in socket;m;dl - not found
+-- Check if the system is big endian
+-- Searching 16 bit integer
+-- Check size of unsigned short
+-- Check size of unsigned short - done
+-- Using unsigned short
+-- Check if the system is big endian - little endian
+-- Performing Other Test STDC_HEADERS - Success
+-- Looking for include file sys/resource.h
+-- Looking for include file sys/resource.h - found
+-- Looking for include files sys/resource.h, sys/time.h
+-- Looking for include files sys/resource.h, sys/time.h - found
+-- Looking for 3 include files sys/resource.h, ..., unistd.h
+-- Looking for 3 include files sys/resource.h, ..., unistd.h - found
+-- Looking for 4 include files sys/resource.h, ..., sys/ioctl.h
+-- Looking for 4 include files sys/resource.h, ..., sys/ioctl.h - found
+-- Looking for 5 include files sys/resource.h, ..., sys/stat.h
+-- Looking for 5 include files sys/resource.h, ..., sys/stat.h - found
+-- Looking for 6 include files sys/resource.h, ..., sys/socket.h
+-- Looking for 6 include files sys/resource.h, ..., sys/socket.h - found
+-- Looking for 7 include files sys/resource.h, ..., sys/types.h
+-- Looking for 7 include files sys/resource.h, ..., sys/types.h - found
+-- Looking for 8 include files sys/resource.h, ..., stddef.h
+-- Looking for 8 include files sys/resource.h, ..., stddef.h - found
+-- Looking for 9 include files sys/resource.h, ..., setjmp.h
+-- Looking for 9 include files sys/resource.h, ..., setjmp.h - found
+-- Looking for 10 include files sys/resource.h, ..., features.h
+-- Looking for 10 include files sys/resource.h, ..., features.h - not found
+-- Looking for 10 include files sys/resource.h, ..., dirent.h
+-- Looking for 10 include files sys/resource.h, ..., dirent.h - found
+-- Looking for 11 include files sys/resource.h, ..., stdint.h
+-- Looking for 11 include files sys/resource.h, ..., stdint.h - found
+-- Looking for C++ include stdint.h
+-- Looking for C++ include stdint.h - found
+-- Looking for 12 include files sys/resource.h, ..., mach/mach_time.h
+-- Looking for 12 include files sys/resource.h, ..., mach/mach_time.h - found
+-- Looking for 13 include files sys/resource.h, ..., io.h
+-- Looking for 13 include files sys/resource.h, ..., io.h - not found
+-- Looking for 13 include files sys/resource.h, ..., winsock2.h
+-- Looking for 13 include files sys/resource.h, ..., winsock2.h - not found
+-- Looking for 13 include files sys/resource.h, ..., sys/timeb.h
+-- Looking for 13 include files sys/resource.h, ..., sys/timeb.h - found
+-- Looking for 14 include files sys/resource.h, ..., globus/common.h
+-- Looking for 14 include files sys/resource.h, ..., globus/common.h - not found
+-- Looking for 14 include files sys/resource.h, ..., pdb.h
+-- Looking for 14 include files sys/resource.h, ..., pdb.h - not found
+-- Looking for 14 include files sys/resource.h, ..., pthread.h
+-- Looking for 14 include files sys/resource.h, ..., pthread.h - found
+-- Looking for 15 include files sys/resource.h, ..., srbclient.h
+-- Looking for 15 include files sys/resource.h, ..., srbclient.h - not found
+-- Looking for 15 include files sys/resource.h, ..., string.h
+-- Looking for 15 include files sys/resource.h, ..., string.h - found
+-- Looking for 16 include files sys/resource.h, ..., strings.h
+-- Looking for 16 include files sys/resource.h, ..., strings.h - found
+-- Looking for 17 include files sys/resource.h, ..., time.h
+-- Looking for 17 include files sys/resource.h, ..., time.h - found
+-- Looking for 18 include files sys/resource.h, ..., stdlib.h
+-- Looking for 18 include files sys/resource.h, ..., stdlib.h - found
+-- Looking for 19 include files sys/resource.h, ..., memory.h
+-- Looking for 19 include files sys/resource.h, ..., memory.h - found
+-- Looking for 20 include files sys/resource.h, ..., dlfcn.h
+-- Looking for 20 include files sys/resource.h, ..., dlfcn.h - found
+-- Looking for 21 include files sys/resource.h, ..., inttypes.h
+-- Looking for 21 include files sys/resource.h, ..., inttypes.h - found
+-- Looking for 22 include files sys/resource.h, ..., netinet/in.h
+-- Looking for 22 include files sys/resource.h, ..., netinet/in.h - found
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for ftello
+-- Looking for ftello - found
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Looking for fstat64
+-- Looking for fstat64 - found
+-- Looking for stat64
+-- Looking for stat64 - found
+-- Check size of char
+-- Check size of char - done
+-- Check size of short
+-- Check size of short - done
+-- Check size of int
+-- Check size of int - done
+-- Check size of unsigned
+-- Check size of unsigned - done
+-- Check size of long long
+-- Check size of long long - done
+-- Check size of __int64
+-- Check size of __int64 - failed
+-- Check size of float
+-- Check size of float - done
+-- Check size of double
+-- Check size of double - done
+-- Check size of long double
+-- Check size of long double - done
+-- Check size of int8_t
+-- Check size of int8_t - done
+-- Check size of uint8_t
+-- Check size of uint8_t - done
+-- Check size of int_least8_t
+-- Check size of int_least8_t - done
+-- Check size of uint_least8_t
+-- Check size of uint_least8_t - done
+-- Check size of int_fast8_t
+-- Check size of int_fast8_t - done
+-- Check size of uint_fast8_t
+-- Check size of uint_fast8_t - done
+-- Check size of int16_t
+-- Check size of int16_t - done
+-- Check size of uint16_t
+-- Check size of uint16_t - done
+-- Check size of int_least16_t
+-- Check size of int_least16_t - done
+-- Check size of uint_least16_t
+-- Check size of uint_least16_t - done
+-- Check size of int_fast16_t
+-- Check size of int_fast16_t - done
+-- Check size of uint_fast16_t
+-- Check size of uint_fast16_t - done
+-- Check size of int32_t
+-- Check size of int32_t - done
+-- Check size of uint32_t
+-- Check size of uint32_t - done
+-- Check size of int_least32_t
+-- Check size of int_least32_t - done
+-- Check size of uint_least32_t
+-- Check size of uint_least32_t - done
+-- Check size of int_fast32_t
+-- Check size of int_fast32_t - done
+-- Check size of uint_fast32_t
+-- Check size of uint_fast32_t - done
+-- Check size of int64_t
+-- Check size of int64_t - done
+-- Check size of uint64_t
+-- Check size of uint64_t - done
+-- Check size of int_least64_t
+-- Check size of int_least64_t - done
+-- Check size of uint_least64_t
+-- Check size of uint_least64_t - done
+-- Check size of int_fast64_t
+-- Check size of int_fast64_t - done
+-- Check size of uint_fast64_t
+-- Check size of uint_fast64_t - done
+-- Check size of off_t
+-- Check size of off_t - done
+-- Check size of off64_t
+-- Check size of off64_t - failed
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Looking for CLOCK_MONOTONIC
+-- Looking for CLOCK_MONOTONIC - not found
+-- Performing Other Test HAVE_TM_GMTOFF - Success
+-- Performing Other Test HAVE___TM_GMTOFF - Failed
+-- Performing Other Test HAVE_STRUCT_TIMEZONE - Success
+-- Performing Other Test GETTIMEOFDAY_GIVES_TZ - Success
+-- Performing Other Test TIME_WITH_SYS_TIME - Success
+-- Performing Other Test HAVE_TM_ZONE - Success
+-- Performing Other Test HAVE_STRUCT_TM_TM_ZONE - Success
+-- Performing Other Test HAVE_TIMEZONE - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Looking for ioctl
+-- Looking for ioctl - found
+-- Performing Other Test HAVE_STRUCT_VIDEOCONFIG - Failed
+-- Performing Other Test HAVE_STRUCT_TEXT_INFO - Failed
+-- Looking for _getvideoconfig
+-- Looking for _getvideoconfig - not found
+-- Looking for gettextinfo
+-- Looking for gettextinfo - not found
+-- Looking for _scrsize
+-- Looking for _scrsize - not found
+-- Looking for GetConsoleScreenBufferInfo
+-- Looking for GetConsoleScreenBufferInfo - not found
+-- Looking for TIOCGWINSZ
+-- Looking for TIOCGWINSZ - found
+-- Looking for TIOCGETD
+-- Looking for TIOCGETD - found
+-- Looking for alarm
+-- Looking for alarm - found
+-- Looking for fork
+-- Looking for fork - found
+-- Looking for frexpf
+-- Looking for frexpf - found
+-- Looking for frexpl
+-- Looking for frexpl - found
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for getpwuid
+-- Looking for getpwuid - found
+-- Looking for getrusage
+-- Looking for getrusage - found
+-- Looking for lstat
+-- Looking for lstat - found
+-- Looking for rand_r
+-- Looking for rand_r - found
+-- Looking for random
+-- Looking for random - found
+-- Looking for setsysinfo
+-- Looking for setsysinfo - not found
+-- Looking for signal
+-- Looking for signal - found
+-- Looking for longjmp
+-- Looking for longjmp - found
+-- Looking for setjmp
+-- Looking for setjmp - found
+-- Looking for siglongjmp
+-- Looking for siglongjmp - found
+-- Looking for sigsetjmp
+-- Looking for sigsetjmp - found
+-- Looking for sigaction
+-- Looking for sigaction - found
+-- Looking for sigprocmask
+-- Looking for sigprocmask - found
+-- Looking for snprintf
+-- Looking for snprintf - found
+-- Looking for srandom
+-- Looking for srandom - found
+-- Looking for strdup
+-- Looking for strdup - found
+-- Looking for symlink
+-- Looking for symlink - found
+-- Looking for system
+-- Looking for system - found
+-- Looking for tmpfile
+-- Looking for tmpfile - found
+-- Looking for asprintf
+-- Looking for asprintf - found
+-- Looking for vasprintf
+-- Looking for vasprintf - found
+-- Looking for waitpid
+-- Looking for waitpid - found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Looking for tzname
+-- Looking for tzname - found
+-- Performing Other Test LONE_COLON - Failed
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test HAVE_SOCKLEN_T - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+CMake Warning (dev) at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:607 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "OLD_HEADER_FILENAME" will no longer be dereferenced
+  when the policy is set to NEW.  Since the policy is not set the OLD
+  behavior will be used.
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:632 (HDF_CXX_FUNCTION_TEST)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:5 (include)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/CMakeLists.txt:268 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing CXX Test OLD_HEADER_FILENAME - Failed
+-- Performing CXX Test H5_NO_NAMESPACE - Failed
+-- Performing CXX Test H5_NO_STD - Failed
+-- Performing CXX Test BOOL_NOTDEFINED - Failed
+-- Performing CXX Test NO_STATIC_CAST - Failed
+-- Performing Other Test INLINE_TEST_inline - Success
+-- Performing Other Test INLINE_TEST___inline__ - Success
+-- Performing Other Test INLINE_TEST___inline - Success
+-- Checking for appropriate format for 64 bit long:
+-- Checking for apropriate format for 64 bit long: found "ll"
+-- Looking for difftime
+-- Looking for difftime - found
+-- Looking for clock_gettime
+-- Looking for clock_gettime - not found
+-- Looking for clock_gettime in rt
+-- Looking for clock_gettime in rt - not found
+-- Looking for clock_gettime in posix4
+-- Looking for clock_gettime in posix4 - not found
+-- Performing TEST_DIRECT_VFD_WORKS... no
+-- checking IF converting from long double to integers is accurate... yes
+-- Checking IF converting from long double to integers works... yes
+-- checking IF accurately converting from integers to long double... yes
+-- Checking IF accurately converting unsigned long to float values... yes
+-- Checking IF accurately roundup converting floating-point to unsigned long long values... yes
+-- Checking IF right maximum converting floating-point to unsigned long long values... no
+-- Checking IF correctly converting long double to unsigned int values... yes
+-- Checking IF compiling unsigned long long to floating-point typecasts work... yes
+-- Checking IF compiling long long to floating-point typecasts work... yes
+-- Checking IF converting unsigned long long to long double with precision... yes
+-- Checking IF overflows normally converting floating-point to integer values... yes
+-- Checking IF your system converts long double to (unsigned) long values with special algorithm... no
+-- Checking IF your system can convert (unsigned) long to long double values with special algorithm... no
+-- Checking IF correctly converting long double to (unsigned) long long values... yes
+-- Checking IF correctly converting (unsigned) long long to long double values... yes
+-- Checking IF your system generates wrong code for log2 routine... no
+-- Checking IF alignment restrictions are strictly enforced... yes
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Devolvix/0.1.1/CMakeLists.txt:45 (message):
+  Devolvix 0.1.1 is not currently working with LLVM 3.6.2.  The target will
+  not be created.
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Evolvix_IntRep_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Evolvix_IntRep/0.1.0/CMakeLists.txt:98 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Evolvix_IntRep_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Evolvix_IntRep/0.2.0/CMakeLists.txt:97 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Generated_Parser_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Generated_Parser/0.1.0/CMakeLists.txt:110 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Generated_Parser_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Generated_Parser/0.2.0/CMakeLists.txt:109 (epm_target_add_tests)
+
+
+target_compile_options: -I/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/llvm/llvm-3.6.2/include -I/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/Dependencies/Build/llvm/Debug/include  -fPIC -fvisibility-inlines-hidden -Wall -W -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -pedantic -Wno-long-long -Wcovered-switch-default -Wnon-virtual-dtor -std=c++11 -g  -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  QuestProto_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/QuestProto/0.1.0/CMakeLists.txt:116 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  QuestProto_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/QuestProto/0.2.0/CMakeLists.txt:117 (epm_target_add_tests)
+
+
+-- Found Java: /Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home/bin/java (found version "1.8.0.51") 
+-- Attempting to provide ABCToolbox version 2.0.0 source.
+-- ABCToolbox version 2.0.0 is the current version.
+git clone args: 'https://github.com/sakeel/ABCtoolbox.git' '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0' 'dev-2.0.0'
+-- Attempting to clone https://github.com/sakeel/ABCtoolbox.git
+Cloning into '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0'...
+-- Cloning of commit dev-2.0.0 in git repository https://github.com/sakeel/ABCtoolbox.git to /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0.
+creating  icu_config.gypi
+{ 'target_defaults': { 'cflags': [],
+                       'default_configuration': 'Release',
+                       'defines': [],
+                       'include_dirs': [],
+                       'libraries': []},
+  'variables': { 'clang': 1,
+                 'host_arch': 'x64',
+                 'icu_small': 'false',
+                 'node_install_npm': 'true',
+                 'node_prefix': '',
+                 'node_shared_cares': 'false',
+                 'node_shared_http_parser': 'false',
+                 'node_shared_libuv': 'false',
+                 'node_shared_openssl': 'false',
+                 'node_shared_v8': 'false',
+                 'node_shared_zlib': 'false',
+                 'node_tag': '',
+                 'node_use_dtrace': 'true',
+                 'node_use_etw': 'false',
+                 'node_use_mdb': 'false',
+                 'node_use_openssl': 'true',
+                 'node_use_perfctr': 'false',
+                 'openssl_no_asm': 0,
+                 'python': '/usr/bin/python',
+                 'target_arch': 'x64',
+                 'uv_library': 'static_library',
+                 'uv_parent_path': '/deps/uv/',
+                 'uv_use_dtrace': 'true',
+                 'v8_enable_gdbjit': 0,
+                 'v8_enable_i18n_support': 0,
+                 'v8_no_strict_aliasing': 1,
+                 'v8_optimized_debug': 0,
+                 'v8_random_seed': 0,
+                 'v8_use_snapshot': 'true',
+                 'want_separate_host_toolset': 0}}
+creating  config.gypi
+creating  config.mk
+-- Attempting to provide Evolvix_ABCToolbox_Wrapper version 0.2.0 source.
+-- Evolvix_ABCToolbox_Wrapper version 0.2.0 is the current version.
+git clone args: 'https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git' '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0' '0.2.0'
+-- Attempting to clone https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git
+Cloning into '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0'...
+-- Cloning of commit 0.2.0 in git repository https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git to /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0.
+-- Trying to determine OS X version using uname
+-- OS X version successfully determined
+-- Platform and version string: OSX_10
+-- Configuring done
+WARNING: Target "Evolvix_IntRep_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+WARNING: Target "Evolvix_Parser_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+WARNING: Target "Generated_Parser_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+WARNING: Target "QuestProto_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+-- Generating done
+-- Build files have been written to: /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build
+LLMac2010-OSX10:Scripts LL$ ./EvolvixDevelopmentAutomation.py --help
+
+Found OS X operating system.
+
+usage: EvolvixDevelopmentAutomation.py [-h] [-v] [-c] [-b] [-t]
+                                       [--enabledepwarns] [-G GENERATOR] [-d]
+                                       [{Release,Debug}]
+
+Configure the Evolvix project. Also handles some build automation.
+
+positional arguments:
+  {Release,Debug}       Specifies the build type for make-like generators.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -v, --verbose         Give extra information during the script execution.
+  -c, --clean           Clean build directory prior to CMake meta-build.
+  -b, --build           Build the project after CMake meta-build is complete.
+  -t, --test            Run ctest after the build is complete.
+  --enabledepwarns      Have the compiler show all the warning from the
+                        external dependencies
+  -G GENERATOR, --Generator GENERATOR
+                        Manually select the generator for CMake to configure.
+  -d, --doc             Generate the HTML and PDF documentation.
+LLMac2010-OSX10:Scripts LL$ ./EvolvixDevelopmentAutomation.py --G Xcode
+
+Found OS X operating system.
+
+Using generator: Xcode
+Calling CMake to meta-build the project.
+Command: cmake -DCMAKE_BUILD_TYPE=Debug -G Xcode /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/CMake
+
+
+-- The C compiler identification is AppleClang 6.1.0.6020053
+-- The CXX compiler identification is AppleClang 6.1.0.6020053
+-- Check for working C compiler using: Xcode
+-- Check for working C compiler using: Xcode -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler using: Xcode
+-- Check for working CXX compiler using: Xcode -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test HAS_DISABLE_ALL_WARNINGS
+-- Performing Test HAS_DISABLE_ALL_WARNINGS - Success
+-- Performing Test HAS_MULTIPROCESSOR_COMPILATION
+-- Performing Test HAS_MULTIPROCESSOR_COMPILATION - Failed
+-- Performing Test HAS_NO_SHORTEN_64_TO_32_FLAGS
+-- Performing Test HAS_NO_SHORTEN_64_TO_32_FLAGS - Success
+-- Performing Test HAS_NO_UNDEF
+-- Performing Test HAS_NO_UNDEF - Success
+-- Performing Test HAS_NO_IMPLICIT_FUNCTION_DECLARATION
+-- Performing Test HAS_NO_IMPLICIT_FUNCTION_DECLARATION - Success
+-- Performing Test HAS_NO_SIGN_CONVERSION
+-- Performing Test HAS_NO_SIGN_CONVERSION - Success
+-- Performing Test HAS_NO_BAD_FUNCTION_CAST
+-- Performing Test HAS_NO_BAD_FUNCTION_CAST - Success
+-- Performing Test HAS_NO_CAST_ALIGN
+-- Performing Test HAS_NO_CAST_ALIGN - Success
+-- Performing Test HAS_NO_BITWISE_OP_PARENTHESES
+-- Performing Test HAS_NO_BITWISE_OP_PARENTHESES - Success
+-- Performing Test HAS_NO_EXTERN_INITIALIZER
+-- Performing Test HAS_NO_EXTERN_INITIALIZER - Success
+-- Performing Test HAS_NO_CONVERSION
+-- Performing Test HAS_NO_CONVERSION - Success
+-- Performing Test HAS_NO_INCOMPATIBLE_POINTER_TYPES_DISCARDS_QUALIFIERS
+-- Performing Test HAS_NO_INCOMPATIBLE_POINTER_TYPES_DISCARDS_QUALIFIERS - Success
+-- Performing Test HAS_NO_UNUSED_PARAMETER
+-- Performing Test HAS_NO_UNUSED_PARAMETER - Success
+-- Performing Test HAS_NO_UNUSED_FUNCTION
+-- Performing Test HAS_NO_UNUSED_FUNCTION - Success
+-- Performing Test HAS_NO_SWITCH
+-- Performing Test HAS_NO_SWITCH - Success
+-- Performing Test HAS_NO_TAUTOLOGICAL_CONSTANT_OUT_OF_RANGE_COMPARE
+-- Performing Test HAS_NO_TAUTOLOGICAL_CONSTANT_OUT_OF_RANGE_COMPARE - Success
+-- Performing Test HAS_NO_PARENTHESES_EQUALITY
+-- Performing Test HAS_NO_PARENTHESES_EQUALITY - Success
+-- Found Git: /usr/bin/git (found version "2.3.2 (Apple Git-55)") 
+-- The C compiler identification is AppleClang 6.1.0.6020053
+-- The CXX compiler identification is AppleClang 6.1.0.6020053
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++
+-- Check for working CXX compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for dirent.h
+-- Looking for dirent.h - found
+-- Looking for dlfcn.h
+-- Looking for dlfcn.h - found
+-- Looking for errno.h
+-- Looking for errno.h - found
+-- Looking for execinfo.h
+-- Looking for execinfo.h - found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for limits.h
+-- Looking for limits.h - found
+-- Looking for link.h
+-- Looking for link.h - not found
+-- Looking for malloc.h
+-- Looking for malloc.h - not found
+-- Looking for malloc/malloc.h
+-- Looking for malloc/malloc.h - found
+-- Looking for ndir.h
+-- Looking for ndir.h - not found
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Looking for signal.h
+-- Looking for signal.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for sys/dir.h
+-- Looking for sys/dir.h - found
+-- Looking for sys/ioctl.h
+-- Looking for sys/ioctl.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/ndir.h
+-- Looking for sys/ndir.h - not found
+-- Looking for sys/param.h
+-- Looking for sys/param.h - found
+-- Looking for sys/resource.h
+-- Looking for sys/resource.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for sys/time.h
+-- Looking for sys/time.h - found
+-- Looking for sys/uio.h
+-- Looking for sys/uio.h - found
+-- Looking for sys/wait.h
+-- Looking for sys/wait.h - found
+-- Looking for termios.h
+-- Looking for termios.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for utime.h
+-- Looking for utime.h - found
+-- Looking for valgrind/valgrind.h
+-- Looking for valgrind/valgrind.h - not found
+-- Looking for zlib.h
+-- Looking for zlib.h - found
+-- Looking for fenv.h
+-- Looking for fenv.h - found
+-- Looking for FE_ALL_EXCEPT
+-- Looking for FE_ALL_EXCEPT - found
+-- Looking for FE_INEXACT
+-- Looking for FE_INEXACT - found
+-- Looking for mach/mach.h
+-- Looking for mach/mach.h - found
+-- Looking for mach-o/dyld.h
+-- Looking for mach-o/dyld.h - found
+-- Performing Test HAVE_CXXABI_H
+-- Performing Test HAVE_CXXABI_H - Success
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Looking for pthread_getspecific in pthread
+-- Looking for pthread_getspecific in pthread - found
+-- Looking for pthread_rwlock_init in pthread
+-- Looking for pthread_rwlock_init in pthread - found
+-- Looking for pthread_mutex_lock in pthread
+-- Looking for pthread_mutex_lock in pthread - found
+-- Looking for dlopen in dl
+-- Looking for dlopen in dl - found
+-- Looking for clock_gettime in rt
+-- Looking for clock_gettime in rt - not found
+-- Looking for compress2 in z
+-- Looking for compress2 in z - found
+-- Looking for el_init in edit
+-- Looking for el_init in edit - found
+-- Looking for setupterm in tinfo
+-- Looking for setupterm in tinfo - not found
+-- Looking for setupterm in terminfo
+-- Looking for setupterm in terminfo - not found
+-- Looking for setupterm in curses
+-- Looking for setupterm in curses - found
+-- Looking for arc4random
+-- Looking for arc4random - found
+-- Looking for backtrace
+-- Looking for backtrace - found
+-- Looking for getpagesize
+-- Looking for getpagesize - found
+-- Looking for getrusage
+-- Looking for getrusage - found
+-- Looking for setrlimit
+-- Looking for setrlimit - found
+-- Looking for isatty
+-- Looking for isatty - found
+-- Looking for isinf
+-- Looking for isinf - not found
+-- Looking for isinf
+-- Looking for isinf - found
+-- Looking for finite
+-- Looking for finite - not found
+-- Looking for isnan
+-- Looking for isnan - not found
+-- Looking for isnan
+-- Looking for isnan - found
+-- Looking for ceilf
+-- Looking for ceilf - found
+-- Looking for floorf
+-- Looking for floorf - found
+-- Looking for fmodf
+-- Looking for fmodf - found
+-- Looking for log
+-- Looking for log - found
+-- Looking for log2
+-- Looking for log2 - found
+-- Looking for log10
+-- Looking for log10 - found
+-- Looking for exp
+-- Looking for exp - found
+-- Looking for exp2
+-- Looking for exp2 - found
+-- Looking for exp10
+-- Looking for exp10 - not found
+-- Looking for futimens
+-- Looking for futimens - not found
+-- Looking for futimes
+-- Looking for futimes - found
+-- Looking for writev
+-- Looking for writev - found
+-- Looking for nearbyintf
+-- Looking for nearbyintf - found
+-- Looking for mallinfo
+-- Looking for mallinfo - not found
+-- Looking for malloc_zone_statistics
+-- Looking for malloc_zone_statistics - found
+-- Looking for mkdtemp
+-- Looking for mkdtemp - found
+-- Looking for mkstemp
+-- Looking for mkstemp - found
+-- Looking for mktemp
+-- Looking for mktemp - found
+-- Looking for closedir
+-- Looking for closedir - found
+-- Looking for opendir
+-- Looking for opendir - found
+-- Looking for readdir
+-- Looking for readdir - found
+-- Looking for getcwd
+-- Looking for getcwd - found
+-- Looking for gettimeofday
+-- Looking for gettimeofday - found
+-- Looking for getrlimit
+-- Looking for getrlimit - found
+-- Looking for posix_spawn
+-- Looking for posix_spawn - found
+-- Looking for pread
+-- Looking for pread - found
+-- Looking for realpath
+-- Looking for realpath - found
+-- Looking for sbrk
+-- Looking for sbrk - found
+-- Looking for srand48
+-- Looking for srand48 - found
+-- Looking for lrand48
+-- Looking for lrand48 - found
+-- Looking for drand48
+-- Looking for drand48 - found
+-- Looking for strtoll
+-- Looking for strtoll - found
+-- Looking for strtoq
+-- Looking for strtoq - found
+-- Looking for strerror
+-- Looking for strerror - found
+-- Looking for strerror_r
+-- Looking for strerror_r - found
+-- Looking for strerror_s
+-- Looking for strerror_s - not found
+-- Looking for setenv
+-- Looking for setenv - found
+-- Looking for dlerror
+-- Looking for dlerror - found
+-- Looking for dlopen
+-- Looking for dlopen - found
+-- Looking for __GLIBC__
+-- Looking for __GLIBC__ - not found
+-- Performing Test HAVE_INT64_T
+-- Performing Test HAVE_INT64_T - Success
+-- Performing Test HAVE_UINT64_T
+-- Performing Test HAVE_UINT64_T - Success
+-- Performing Test HAVE_U_INT64_T
+-- Performing Test HAVE_U_INT64_T - Success
+-- Looking for __atomic_fetch_add_4 in atomic
+-- Looking for __atomic_fetch_add_4 in atomic - not found
+-- Performing Test LLVM_HAS_ATOMICS
+-- Performing Test LLVM_HAS_ATOMICS - Success
+-- Performing Test SUPPORTS_NO_VARIADIC_MACROS_FLAG
+-- Performing Test SUPPORTS_NO_VARIADIC_MACROS_FLAG - Success
+-- Target triple: x86_64-apple-darwin14.5.0
+-- Native target architecture is X86
+-- Threads enabled.
+-- Doxygen disabled.
+-- Sphinx disabled.
+-- Go bindings disabled.
+-- Could NOT find OCaml (missing:  OCAMLFIND OCAML_VERSION OCAML_STDLIB_PATH) 
+-- Could NOT find OCaml (missing:  OCAMLFIND OCAML_VERSION OCAML_STDLIB_PATH) 
+-- OCaml bindings disabled.
+-- Performing Test LLVM_NO_OLD_LIBSTDCXX
+-- Performing Test LLVM_NO_OLD_LIBSTDCXX - Success
+-- Performing Test C_SUPPORTS_FPIC
+-- Performing Test C_SUPPORTS_FPIC - Success
+-- Performing Test CXX_SUPPORTS_FPIC
+-- Performing Test CXX_SUPPORTS_FPIC - Success
+-- Building with -fPIC
+-- Performing Test SUPPORTS_FVISIBILITY_INLINES_HIDDEN_FLAG
+-- Performing Test SUPPORTS_FVISIBILITY_INLINES_HIDDEN_FLAG - Success
+-- Performing Test CXX_SUPPORTS_MISSING_FIELD_INITIALIZERS_FLAG
+-- Performing Test CXX_SUPPORTS_MISSING_FIELD_INITIALIZERS_FLAG - Success
+-- Performing Test C_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG
+-- Performing Test C_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG - Success
+-- Performing Test CXX_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG
+-- Performing Test CXX_SUPPORTS_COVERED_SWITCH_DEFAULT_FLAG - Success
+-- Performing Test CXX_WONT_WARN_ON_FINAL_NONVIRTUALDTOR
+-- Performing Test CXX_WONT_WARN_ON_FINAL_NONVIRTUALDTOR - Success
+-- Performing Test C_WCOMMENT_ALLOWS_LINE_WRAP
+-- Performing Test C_WCOMMENT_ALLOWS_LINE_WRAP - Success
+-- Performing Test CXX_SUPPORTS_CXX11
+-- Performing Test CXX_SUPPORTS_CXX11 - Success
+-- Found PythonInterp: /usr/bin/python2.7 (found version "2.7.10") 
+-- Constructing LLVMBuild project information
+-- Targeting X86
+-- Looking for unwind.h
+-- Looking for unwind.h - found
+-- Performing Test COMPILER_RT_HAS_FPIC_FLAG
+-- Performing Test COMPILER_RT_HAS_FPIC_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FPIE_FLAG
+-- Performing Test COMPILER_RT_HAS_FPIE_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_BUILTIN_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_BUILTIN_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_EXCEPTIONS_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_EXCEPTIONS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FOMIT_FRAME_POINTER_FLAG
+-- Performing Test COMPILER_RT_HAS_FOMIT_FRAME_POINTER_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FUNWIND_TABLES_FLAG
+-- Performing Test COMPILER_RT_HAS_FUNWIND_TABLES_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_STACK_PROTECTOR_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_STACK_PROTECTOR_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FVISIBILITY_HIDDEN_FLAG
+-- Performing Test COMPILER_RT_HAS_FVISIBILITY_HIDDEN_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FNO_RTTI_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_RTTI_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FFREESTANDING_FLAG
+-- Performing Test COMPILER_RT_HAS_FFREESTANDING_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_FNO_FUNCTION_SECTIONS_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_FUNCTION_SECTIONS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_STD_CXX11_FLAG
+-- Performing Test COMPILER_RT_HAS_STD_CXX11_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_FTLS_MODEL_INITIAL_EXEC
+-- Performing Test COMPILER_RT_HAS_FTLS_MODEL_INITIAL_EXEC - Success
+-- Performing Test COMPILER_RT_HAS_FNO_LTO_FLAG
+-- Performing Test COMPILER_RT_HAS_FNO_LTO_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_GR_FLAG
+-- Performing Test COMPILER_RT_HAS_GR_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_GS_FLAG
+-- Performing Test COMPILER_RT_HAS_GS_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_MT_FLAG
+-- Performing Test COMPILER_RT_HAS_MT_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_Oy_FLAG
+-- Performing Test COMPILER_RT_HAS_Oy_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_GLINE_TABLES_ONLY_FLAG
+-- Performing Test COMPILER_RT_HAS_GLINE_TABLES_ONLY_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_G_FLAG
+-- Performing Test COMPILER_RT_HAS_G_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_Zi_FLAG
+-- Performing Test COMPILER_RT_HAS_Zi_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WALL_FLAG
+-- Performing Test COMPILER_RT_HAS_WALL_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WERROR_FLAG
+-- Performing Test COMPILER_RT_HAS_WERROR_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WFRAME_LARGER_THAN_FLAG
+-- Performing Test COMPILER_RT_HAS_WFRAME_LARGER_THAN_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WGLOBAL_CONSTRUCTORS_FLAG
+-- Performing Test COMPILER_RT_HAS_WGLOBAL_CONSTRUCTORS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WC99_EXTENSIONS_FLAG
+-- Performing Test COMPILER_RT_HAS_WC99_EXTENSIONS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WGNU_FLAG
+-- Performing Test COMPILER_RT_HAS_WGNU_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WNON_VIRTUAL_DTOR_FLAG
+-- Performing Test COMPILER_RT_HAS_WNON_VIRTUAL_DTOR_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_WVARIADIC_MACROS_FLAG
+-- Performing Test COMPILER_RT_HAS_WVARIADIC_MACROS_FLAG - Success
+-- Performing Test COMPILER_RT_HAS_W3_FLAG
+-- Performing Test COMPILER_RT_HAS_W3_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WX_FLAG
+-- Performing Test COMPILER_RT_HAS_WX_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4146_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4146_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4291_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4291_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4391_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4391_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4722_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4722_FLAG - Failed
+-- Performing Test COMPILER_RT_HAS_WD4800_FLAG
+-- Performing Test COMPILER_RT_HAS_WD4800_FLAG - Failed
+-- Looking for __func__
+-- Looking for __func__ - found
+-- Looking for printf in c
+-- Looking for printf in c - found
+-- Looking for dlopen in dl
+-- Looking for dlopen in dl - found
+-- Looking for pow in m
+-- Looking for pow in m - found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Looking for __cxa_throw in stdc++
+-- Looking for __cxa_throw in stdc++ - found
+-- Compiler-RT supported architectures: x86_64;i386
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/Dependencies/Build/llvm/Debug
+Scanning dependencies of target LLVMSupport
+[  0%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/APFloat.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/APInt.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/APSInt.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ARMBuildAttrs.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ARMWinEH.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Allocator.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/BlockFrequency.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/BranchProbability.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/circular_raw_ostream.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/CommandLine.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Compression.cpp.o
+[ 16%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/ConvertUTF.c.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ConvertUTFWrapper.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/CrashRecoveryContext.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DataExtractor.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DataStream.cpp.o
+[ 16%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Debug.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DeltaAlgorithm.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DAGDeltaAlgorithm.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Dwarf.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ErrorHandling.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FileUtilities.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FileOutputBuffer.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FoldingSet.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/FormattedStream.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/GraphWriter.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Hashing.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IntEqClasses.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IntervalMap.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IntrusiveRefCntPtr.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IsInf.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/IsNAN.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/LEB128.cpp.o
+[ 33%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/LineIterator.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Locale.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/LockFileManager.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ManagedStatic.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MathExtras.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MemoryBuffer.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MemoryObject.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/MD5.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Options.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/PluginLoader.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/PrettyStackTrace.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/RandomNumberGenerator.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Regex.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ScaledNumber.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SmallPtrSet.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SmallVector.cpp.o
+[ 50%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SourceMgr.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SpecialCaseList.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Statistic.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StreamingMemoryObject.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringExtras.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringMap.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringPool.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/StringRef.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SystemUtils.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Timer.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ToolOutputFile.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Triple.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Twine.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Unicode.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/YAMLParser.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/YAMLTraits.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/raw_os_ostream.cpp.o
+[ 66%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/raw_ostream.cpp.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regcomp.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regerror.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regexec.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regfree.c.o
+[ 83%] Building C object lib/Support/CMakeFiles/LLVMSupport.dir/regstrlcpy.c.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Atomic.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/DynamicLibrary.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Errno.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Host.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Memory.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Mutex.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Path.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Process.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Program.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/RWMutex.cpp.o
+[ 83%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/SearchForAddressOfSpecialSymbol.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Signals.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/TargetRegistry.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/ThreadLocal.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Threading.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/TimeValue.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Valgrind.cpp.o
+[100%] Building CXX object lib/Support/CMakeFiles/LLVMSupport.dir/Watchdog.cpp.o
+[100%] Linking CXX static library ../Debug/libLLVMSupport.a
+[100%] Built target LLVMSupport
+Scanning dependencies of target llvm-config
+[100%] Building CXX object tools/llvm-config/CMakeFiles/llvm-config.dir/llvm-config.cpp.o
+[100%] Linking CXX executable ../../bin/llvm-config
+[100%] Built target llvm-config
+-- Found PythonInterp: /usr/bin/python (found version "2.7.10") 
+-- Looking for include file pthread.h
+-- Looking for include file pthread.h - found
+-- Looking for pthread_create
+-- Looking for pthread_create - found
+-- Found Threads: TRUE  
+-- Looking for ceil in m;
+-- Looking for ceil in m; - found
+-- Looking for WSAStartup in ws2_32;m
+-- Looking for WSAStartup in ws2_32;m - not found
+-- Looking for gethostbyname in wsock32;m
+-- Looking for gethostbyname in wsock32;m - not found
+-- Looking for gethostname in ucb;m
+-- Looking for gethostname in ucb;m - not found
+-- Looking for connect in socket;m
+-- Looking for connect in socket;m - not found
+-- Looking for gethostbyname in c
+-- Looking for gethostbyname in c - found
+-- Performing Other Test STDC_HEADERS - Success
+-- Looking for include file sys/resource.h
+-- Looking for include file sys/resource.h - found
+-- Looking for include files sys/resource.h, sys/time.h
+-- Looking for include files sys/resource.h, sys/time.h - found
+-- Looking for 3 include files sys/resource.h, ..., unistd.h
+-- Looking for 3 include files sys/resource.h, ..., unistd.h - found
+-- Looking for 4 include files sys/resource.h, ..., sys/stat.h
+-- Looking for 4 include files sys/resource.h, ..., sys/stat.h - found
+-- Looking for 5 include files sys/resource.h, ..., sys/types.h
+-- Looking for 5 include files sys/resource.h, ..., sys/types.h - found
+-- Looking for 6 include files sys/resource.h, ..., stddef.h
+-- Looking for 6 include files sys/resource.h, ..., stddef.h - found
+-- Looking for 7 include files sys/resource.h, ..., setjmp.h
+-- Looking for 7 include files sys/resource.h, ..., setjmp.h - found
+-- Looking for 8 include files sys/resource.h, ..., stdint.h
+-- Looking for 8 include files sys/resource.h, ..., stdint.h - found
+-- Looking for C++ include stdint.h
+-- Looking for C++ include stdint.h - found
+-- Looking for 9 include files sys/resource.h, ..., io.h
+-- Looking for 9 include files sys/resource.h, ..., io.h - not found
+-- Looking for 9 include files sys/resource.h, ..., winsock2.h
+-- Looking for 9 include files sys/resource.h, ..., winsock2.h - not found
+-- Looking for 9 include files sys/resource.h, ..., pthread.h
+-- Looking for 9 include files sys/resource.h, ..., pthread.h - found
+-- Looking for 10 include files sys/resource.h, ..., string.h
+-- Looking for 10 include files sys/resource.h, ..., string.h - found
+-- Looking for 11 include files sys/resource.h, ..., strings.h
+-- Looking for 11 include files sys/resource.h, ..., strings.h - found
+-- Looking for 12 include files sys/resource.h, ..., time.h
+-- Looking for 12 include files sys/resource.h, ..., time.h - found
+-- Looking for 13 include files sys/resource.h, ..., stdlib.h
+-- Looking for 13 include files sys/resource.h, ..., stdlib.h - found
+-- Looking for 14 include files sys/resource.h, ..., memory.h
+-- Looking for 14 include files sys/resource.h, ..., memory.h - found
+-- Looking for 15 include files sys/resource.h, ..., dlfcn.h
+-- Looking for 15 include files sys/resource.h, ..., dlfcn.h - found
+-- Looking for 16 include files sys/resource.h, ..., fcntl.h
+-- Looking for 16 include files sys/resource.h, ..., fcntl.h - found
+-- Looking for 17 include files sys/resource.h, ..., inttypes.h
+-- Looking for 17 include files sys/resource.h, ..., inttypes.h - found
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for ftello
+-- Looking for ftello - found
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Looking for fstat64
+-- Looking for fstat64 - found
+-- Looking for stat64
+-- Looking for stat64 - found
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Looking for alarm
+-- Looking for alarm - found
+-- Looking for fork
+-- Looking for fork - found
+-- Looking for frexpf
+-- Looking for frexpf - found
+-- Looking for frexpl
+-- Looking for frexpl - found
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for getpwuid
+-- Looking for getpwuid - found
+-- Looking for getrusage
+-- Looking for getrusage - found
+-- Looking for lstat
+-- Looking for lstat - found
+-- Looking for rand_r
+-- Looking for rand_r - found
+-- Looking for random
+-- Looking for random - found
+-- Looking for setsysinfo
+-- Looking for setsysinfo - not found
+-- Looking for signal
+-- Looking for signal - found
+-- Looking for longjmp
+-- Looking for longjmp - found
+-- Looking for setjmp
+-- Looking for setjmp - found
+-- Looking for siglongjmp
+-- Looking for siglongjmp - found
+-- Looking for sigsetjmp
+-- Looking for sigsetjmp - found
+-- Looking for sigaction
+-- Looking for sigaction - found
+-- Looking for sigprocmask
+-- Looking for sigprocmask - found
+-- Looking for snprintf
+-- Looking for snprintf - found
+-- Looking for srandom
+-- Looking for srandom - found
+-- Looking for strdup
+-- Looking for strdup - found
+-- Looking for symlink
+-- Looking for symlink - found
+-- Looking for system
+-- Looking for system - found
+-- Looking for tmpfile
+-- Looking for tmpfile - found
+-- Looking for vasprintf
+-- Looking for vasprintf - found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+-- Performing Other Test STDC_HEADERS - Success
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+-- SOVERSION: 9.0.0
+-- Check for STD namespace
+-- Check for STD namespace - found
+-- Looking for ceil in m;
+-- Looking for ceil in m; - found
+-- Looking for dlopen in dl;m
+-- Looking for dlopen in dl;m - found
+-- Looking for WSAStartup in ws2_32;m;dl
+-- Looking for WSAStartup in ws2_32;m;dl - not found
+-- Looking for gethostbyname in wsock32;m;dl
+-- Looking for gethostbyname in wsock32;m;dl - not found
+-- Looking for gethostname in ucb;m;dl
+-- Looking for gethostname in ucb;m;dl - not found
+-- Looking for connect in socket;m;dl
+-- Looking for connect in socket;m;dl - not found
+-- Check if the system is big endian
+-- Searching 16 bit integer
+-- Check size of unsigned short
+-- Check size of unsigned short - done
+-- Using unsigned short
+-- Check if the system is big endian - little endian
+-- Performing Other Test STDC_HEADERS - Success
+-- Looking for include file sys/resource.h
+-- Looking for include file sys/resource.h - found
+-- Looking for include files sys/resource.h, sys/time.h
+-- Looking for include files sys/resource.h, sys/time.h - found
+-- Looking for 3 include files sys/resource.h, ..., unistd.h
+-- Looking for 3 include files sys/resource.h, ..., unistd.h - found
+-- Looking for 4 include files sys/resource.h, ..., sys/ioctl.h
+-- Looking for 4 include files sys/resource.h, ..., sys/ioctl.h - found
+-- Looking for 5 include files sys/resource.h, ..., sys/stat.h
+-- Looking for 5 include files sys/resource.h, ..., sys/stat.h - found
+-- Looking for 6 include files sys/resource.h, ..., sys/socket.h
+-- Looking for 6 include files sys/resource.h, ..., sys/socket.h - found
+-- Looking for 7 include files sys/resource.h, ..., sys/types.h
+-- Looking for 7 include files sys/resource.h, ..., sys/types.h - found
+-- Looking for 8 include files sys/resource.h, ..., stddef.h
+-- Looking for 8 include files sys/resource.h, ..., stddef.h - found
+-- Looking for 9 include files sys/resource.h, ..., setjmp.h
+-- Looking for 9 include files sys/resource.h, ..., setjmp.h - found
+-- Looking for 10 include files sys/resource.h, ..., features.h
+-- Looking for 10 include files sys/resource.h, ..., features.h - not found
+-- Looking for 10 include files sys/resource.h, ..., dirent.h
+-- Looking for 10 include files sys/resource.h, ..., dirent.h - found
+-- Looking for 11 include files sys/resource.h, ..., stdint.h
+-- Looking for 11 include files sys/resource.h, ..., stdint.h - found
+-- Looking for C++ include stdint.h
+-- Looking for C++ include stdint.h - found
+-- Looking for 12 include files sys/resource.h, ..., mach/mach_time.h
+-- Looking for 12 include files sys/resource.h, ..., mach/mach_time.h - found
+-- Looking for 13 include files sys/resource.h, ..., io.h
+-- Looking for 13 include files sys/resource.h, ..., io.h - not found
+-- Looking for 13 include files sys/resource.h, ..., winsock2.h
+-- Looking for 13 include files sys/resource.h, ..., winsock2.h - not found
+-- Looking for 13 include files sys/resource.h, ..., sys/timeb.h
+-- Looking for 13 include files sys/resource.h, ..., sys/timeb.h - found
+-- Looking for 14 include files sys/resource.h, ..., globus/common.h
+-- Looking for 14 include files sys/resource.h, ..., globus/common.h - not found
+-- Looking for 14 include files sys/resource.h, ..., pdb.h
+-- Looking for 14 include files sys/resource.h, ..., pdb.h - not found
+-- Looking for 14 include files sys/resource.h, ..., pthread.h
+-- Looking for 14 include files sys/resource.h, ..., pthread.h - found
+-- Looking for 15 include files sys/resource.h, ..., srbclient.h
+-- Looking for 15 include files sys/resource.h, ..., srbclient.h - not found
+-- Looking for 15 include files sys/resource.h, ..., string.h
+-- Looking for 15 include files sys/resource.h, ..., string.h - found
+-- Looking for 16 include files sys/resource.h, ..., strings.h
+-- Looking for 16 include files sys/resource.h, ..., strings.h - found
+-- Looking for 17 include files sys/resource.h, ..., time.h
+-- Looking for 17 include files sys/resource.h, ..., time.h - found
+-- Looking for 18 include files sys/resource.h, ..., stdlib.h
+-- Looking for 18 include files sys/resource.h, ..., stdlib.h - found
+-- Looking for 19 include files sys/resource.h, ..., memory.h
+-- Looking for 19 include files sys/resource.h, ..., memory.h - found
+-- Looking for 20 include files sys/resource.h, ..., dlfcn.h
+-- Looking for 20 include files sys/resource.h, ..., dlfcn.h - found
+-- Looking for 21 include files sys/resource.h, ..., inttypes.h
+-- Looking for 21 include files sys/resource.h, ..., inttypes.h - found
+-- Looking for 22 include files sys/resource.h, ..., netinet/in.h
+-- Looking for 22 include files sys/resource.h, ..., netinet/in.h - found
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for ftello
+-- Looking for ftello - found
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Looking for fstat64
+-- Looking for fstat64 - found
+-- Looking for stat64
+-- Looking for stat64 - found
+-- Check size of char
+-- Check size of char - done
+-- Check size of short
+-- Check size of short - done
+-- Check size of int
+-- Check size of int - done
+-- Check size of unsigned
+-- Check size of unsigned - done
+-- Check size of long long
+-- Check size of long long - done
+-- Check size of __int64
+-- Check size of __int64 - failed
+-- Check size of float
+-- Check size of float - done
+-- Check size of double
+-- Check size of double - done
+-- Check size of long double
+-- Check size of long double - done
+-- Check size of int8_t
+-- Check size of int8_t - done
+-- Check size of uint8_t
+-- Check size of uint8_t - done
+-- Check size of int_least8_t
+-- Check size of int_least8_t - done
+-- Check size of uint_least8_t
+-- Check size of uint_least8_t - done
+-- Check size of int_fast8_t
+-- Check size of int_fast8_t - done
+-- Check size of uint_fast8_t
+-- Check size of uint_fast8_t - done
+-- Check size of int16_t
+-- Check size of int16_t - done
+-- Check size of uint16_t
+-- Check size of uint16_t - done
+-- Check size of int_least16_t
+-- Check size of int_least16_t - done
+-- Check size of uint_least16_t
+-- Check size of uint_least16_t - done
+-- Check size of int_fast16_t
+-- Check size of int_fast16_t - done
+-- Check size of uint_fast16_t
+-- Check size of uint_fast16_t - done
+-- Check size of int32_t
+-- Check size of int32_t - done
+-- Check size of uint32_t
+-- Check size of uint32_t - done
+-- Check size of int_least32_t
+-- Check size of int_least32_t - done
+-- Check size of uint_least32_t
+-- Check size of uint_least32_t - done
+-- Check size of int_fast32_t
+-- Check size of int_fast32_t - done
+-- Check size of uint_fast32_t
+-- Check size of uint_fast32_t - done
+-- Check size of int64_t
+-- Check size of int64_t - done
+-- Check size of uint64_t
+-- Check size of uint64_t - done
+-- Check size of int_least64_t
+-- Check size of int_least64_t - done
+-- Check size of uint_least64_t
+-- Check size of uint_least64_t - done
+-- Check size of int_fast64_t
+-- Check size of int_fast64_t - done
+-- Check size of uint_fast64_t
+-- Check size of uint_fast64_t - done
+-- Check size of off_t
+-- Check size of off_t - done
+-- Check size of off64_t
+-- Check size of off64_t - failed
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Looking for CLOCK_MONOTONIC
+-- Looking for CLOCK_MONOTONIC - not found
+-- Performing Other Test HAVE_TM_GMTOFF - Success
+-- Performing Other Test HAVE___TM_GMTOFF - Failed
+-- Performing Other Test HAVE_STRUCT_TIMEZONE - Success
+-- Performing Other Test GETTIMEOFDAY_GIVES_TZ - Success
+-- Performing Other Test TIME_WITH_SYS_TIME - Success
+-- Performing Other Test HAVE_TM_ZONE - Success
+-- Performing Other Test HAVE_STRUCT_TM_TM_ZONE - Success
+-- Performing Other Test HAVE_TIMEZONE - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Looking for ioctl
+-- Looking for ioctl - found
+-- Performing Other Test HAVE_STRUCT_VIDEOCONFIG - Failed
+-- Performing Other Test HAVE_STRUCT_TEXT_INFO - Failed
+-- Looking for _getvideoconfig
+-- Looking for _getvideoconfig - not found
+-- Looking for gettextinfo
+-- Looking for gettextinfo - not found
+-- Looking for _scrsize
+-- Looking for _scrsize - not found
+-- Looking for GetConsoleScreenBufferInfo
+-- Looking for GetConsoleScreenBufferInfo - not found
+-- Looking for TIOCGWINSZ
+-- Looking for TIOCGWINSZ - found
+-- Looking for TIOCGETD
+-- Looking for TIOCGETD - found
+-- Looking for alarm
+-- Looking for alarm - found
+-- Looking for fork
+-- Looking for fork - found
+-- Looking for frexpf
+-- Looking for frexpf - found
+-- Looking for frexpl
+-- Looking for frexpl - found
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for getpwuid
+-- Looking for getpwuid - found
+-- Looking for getrusage
+-- Looking for getrusage - found
+-- Looking for lstat
+-- Looking for lstat - found
+-- Looking for rand_r
+-- Looking for rand_r - found
+-- Looking for random
+-- Looking for random - found
+-- Looking for setsysinfo
+-- Looking for setsysinfo - not found
+-- Looking for signal
+-- Looking for signal - found
+-- Looking for longjmp
+-- Looking for longjmp - found
+-- Looking for setjmp
+-- Looking for setjmp - found
+-- Looking for siglongjmp
+-- Looking for siglongjmp - found
+-- Looking for sigsetjmp
+-- Looking for sigsetjmp - found
+-- Looking for sigaction
+-- Looking for sigaction - found
+-- Looking for sigprocmask
+-- Looking for sigprocmask - found
+-- Looking for snprintf
+-- Looking for snprintf - found
+-- Looking for srandom
+-- Looking for srandom - found
+-- Looking for strdup
+-- Looking for strdup - found
+-- Looking for symlink
+-- Looking for symlink - found
+-- Looking for system
+-- Looking for system - found
+-- Looking for tmpfile
+-- Looking for tmpfile - found
+-- Looking for asprintf
+-- Looking for asprintf - found
+-- Looking for vasprintf
+-- Looking for vasprintf - found
+-- Looking for waitpid
+-- Looking for waitpid - found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Looking for tzname
+-- Looking for tzname - found
+-- Performing Other Test LONE_COLON - Failed
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test HAVE_SOCKLEN_T - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+CMake Warning (dev) at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:607 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "OLD_HEADER_FILENAME" will no longer be dereferenced
+  when the policy is set to NEW.  Since the policy is not set the OLD
+  behavior will be used.
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:632 (HDF_CXX_FUNCTION_TEST)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:5 (include)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/CMakeLists.txt:268 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing CXX Test OLD_HEADER_FILENAME - Failed
+-- Performing CXX Test H5_NO_NAMESPACE - Failed
+-- Performing CXX Test H5_NO_STD - Failed
+-- Performing CXX Test BOOL_NOTDEFINED - Failed
+-- Performing CXX Test NO_STATIC_CAST - Failed
+-- Performing Other Test INLINE_TEST_inline - Success
+-- Performing Other Test INLINE_TEST___inline__ - Success
+-- Performing Other Test INLINE_TEST___inline - Success
+-- Checking for appropriate format for 64 bit long:
+-- Checking for apropriate format for 64 bit long: found "ll"
+-- Looking for difftime
+-- Looking for difftime - found
+-- Looking for clock_gettime
+-- Looking for clock_gettime - not found
+-- Looking for clock_gettime in rt
+-- Looking for clock_gettime in rt - not found
+-- Looking for clock_gettime in posix4
+-- Looking for clock_gettime in posix4 - not found
+-- Performing TEST_DIRECT_VFD_WORKS... no
+-- checking IF converting from long double to integers is accurate... yes
+-- Checking IF converting from long double to integers works... yes
+-- checking IF accurately converting from integers to long double... yes
+-- Checking IF accurately converting unsigned long to float values... yes
+-- Checking IF accurately roundup converting floating-point to unsigned long long values... yes
+-- Checking IF right maximum converting floating-point to unsigned long long values... no
+-- Checking IF correctly converting long double to unsigned int values... yes
+-- Checking IF compiling unsigned long long to floating-point typecasts work... yes
+-- Checking IF compiling long long to floating-point typecasts work... yes
+-- Checking IF converting unsigned long long to long double with precision... yes
+-- Checking IF overflows normally converting floating-point to integer values... yes
+-- Checking IF your system converts long double to (unsigned) long values with special algorithm... no
+-- Checking IF your system can convert (unsigned) long to long double values with special algorithm... no
+-- Checking IF correctly converting long double to (unsigned) long long values... yes
+-- Checking IF correctly converting (unsigned) long long to long double values... yes
+-- Checking IF your system generates wrong code for log2 routine... no
+-- Checking IF alignment restrictions are strictly enforced... yes
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Devolvix/0.1.1/CMakeLists.txt:45 (message):
+  Devolvix 0.1.1 is not currently working with LLVM 3.6.2.  The target will
+  not be created.
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Evolvix_IntRep_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Evolvix_IntRep/0.1.0/CMakeLists.txt:98 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Evolvix_IntRep_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Evolvix_IntRep/0.2.0/CMakeLists.txt:97 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Generated_Parser_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Generated_Parser/0.1.0/CMakeLists.txt:110 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Generated_Parser_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Generated_Parser/0.2.0/CMakeLists.txt:109 (epm_target_add_tests)
+
+
+target_compile_options: -I/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/llvm/llvm-3.6.2/include -I/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/Dependencies/Build/llvm/Debug/include  -fPIC -fvisibility-inlines-hidden -Wall -W -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -pedantic -Wno-long-long -Wcovered-switch-default -Wnon-virtual-dtor -std=c++11 -g  -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  QuestProto_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/QuestProto/0.1.0/CMakeLists.txt:116 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  QuestProto_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/QuestProto/0.2.0/CMakeLists.txt:117 (epm_target_add_tests)
+
+
+-- Found Java: /Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home/bin/java (found version "1.8.0.51") 
+-- Attempting to provide ABCToolbox version 2.0.0 source.
+-- ABCToolbox version 2.0.0 is the current version.
+git clone args: 'https://github.com/sakeel/ABCtoolbox.git' '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0' 'dev-2.0.0'
+-- A repository at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0 already exists.
+-- Attempting to update the repo located at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0
+Already on 'dev-2.0.0'
+Already up-to-date.
+-- Cloning of commit dev-2.0.0 in git repository https://github.com/sakeel/ABCtoolbox.git to /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0.
+creating  icu_config.gypi
+{ 'target_defaults': { 'cflags': [],
+                       'default_configuration': 'Release',
+                       'defines': [],
+                       'include_dirs': [],
+                       'libraries': []},
+  'variables': { 'clang': 1,
+                 'host_arch': 'x64',
+                 'icu_small': 'false',
+                 'node_install_npm': 'true',
+                 'node_prefix': '',
+                 'node_shared_cares': 'false',
+                 'node_shared_http_parser': 'false',
+                 'node_shared_libuv': 'false',
+                 'node_shared_openssl': 'false',
+                 'node_shared_v8': 'false',
+                 'node_shared_zlib': 'false',
+                 'node_tag': '',
+                 'node_use_dtrace': 'true',
+                 'node_use_etw': 'false',
+                 'node_use_mdb': 'false',
+                 'node_use_openssl': 'true',
+                 'node_use_perfctr': 'false',
+                 'openssl_no_asm': 0,
+                 'python': '/usr/bin/python',
+                 'target_arch': 'x64',
+                 'uv_library': 'static_library',
+                 'uv_parent_path': '/deps/uv/',
+                 'uv_use_dtrace': 'true',
+                 'v8_enable_gdbjit': 0,
+                 'v8_enable_i18n_support': 0,
+                 'v8_no_strict_aliasing': 1,
+                 'v8_optimized_debug': 0,
+                 'v8_random_seed': 0,
+                 'v8_use_snapshot': 'true',
+                 'want_separate_host_toolset': 0}}
+creating  config.gypi
+creating  config.mk
+-- Attempting to provide Evolvix_ABCToolbox_Wrapper version 0.2.0 source.
+-- Evolvix_ABCToolbox_Wrapper version 0.2.0 is the current version.
+git clone args: 'https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git' '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0' '0.2.0'
+-- A repository at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0 already exists.
+-- Attempting to update the repo located at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0
+Already on '0.2.0'
+Already up-to-date.
+-- Cloning of commit 0.2.0 in git repository https://github.com/sakeel/Evolvix_ABCToolbox_Wrapper.git to /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Pipelines/Evolvix_ABCToolbox_Wrapper/0.2.0.
+-- Trying to determine OS X version using uname
+-- OS X version successfully determined
+-- Platform and version string: OSX_10
+-- Configuring done
+WARNING: Target "Evolvix_IntRep_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+WARNING: Target "Evolvix_Parser_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+WARNING: Target "Generated_Parser_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+WARNING: Target "QuestProto_0_1_0" has EXCLUDE_FROM_ALL set and will not be built by default but an install rule has been provided for it.  CMake does not define behavior for this case.
+-- Generating done
+-- Build files have been written to: /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build
+LLMac2010-OSX10:Scripts LL$ 
+LLMac2010-OSX10:Scripts LL$ 
+LLMac2010-OSX10:Scripts LL$ 
+LLMac2010-OSX10:Scripts LL$ 
+LLMac2010-OSX10:Scripts LL$ 
+LLMac2010-OSX10:Scripts LL$ 
+LLMac2010-OSX10:Scripts LL$ ./EvolvixDevelopmentAutomation.py --G Xcode
+
+Found OS X operating system.
+
+Using generator: Xcode
+Calling CMake to meta-build the project.
+Command: cmake -DCMAKE_BUILD_TYPE=Debug -G Xcode /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/CMake
+
+
+-- LLVM appears to have already been built.  Skipping config and compile.
+-- Performing Other Test STDC_HEADERS - Success
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+-- Performing Other Test STDC_HEADERS - Success
+-- Performing TEST_LFS_WORKS... yes
+-- Performing Other Test HAVE_OFF64_T - Failed
+-- Performing Other Test HAVE_STAT64_STRUCT - Success
+-- Performing Other Test DEV_T_IS_SCALAR - Success
+-- Performing Other Test HAVE_STAT_ST_BLOCKS - Success
+-- Performing Other Test VSNPRINTF_WORKS - Success
+-- Performing Other Test HAVE_ATTRIBUTE - Success
+-- Performing Other Test HAVE_C99_FUNC - Success
+-- Performing Other Test HAVE_FUNCTION - Success
+-- Performing Other Test HAVE_C99_DESIGNATED_INITIALIZER - Success
+-- Performing Other Test SYSTEM_SCOPE_THREADS - Success
+-- Performing Other Test CXX_HAVE_OFFSETOF - Success
+-- SOVERSION: 9.0.0
+CMake Warning (dev) at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:157 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "H5_STDC_HEADERS" will no longer be dereferenced when
+  the policy is set to NEW.  Since the policy is not set the OLD behavior
+  will be used.
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:210 (HDF_FUNCTION_TEST)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:5 (include)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/CMakeLists.txt:268 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing TEST_LFS_WORKS... yes
+CMake Warning (dev) at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:571 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "OLD_HEADER_FILENAME" will no longer be dereferenced
+  when the policy is set to NEW.  Since the policy is not set the OLD
+  behavior will be used.
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake_ext_mod/ConfigureChecks.cmake:632 (HDF_CXX_FUNCTION_TEST)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:5 (include)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/CMakeLists.txt:268 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:140 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "H5_HAVE_SYS_TIME_GETTIMEOFDAY" will no longer be
+  dereferenced when the policy is set to NEW.  Since the policy is not set
+  the OLD behavior will be used.
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/CMakeLists.txt:268 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing TEST_DIRECT_VFD_WORKS... no
+CMake Warning (dev) at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:255 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "H5_LDOUBLE_TO_INTEGER_ACCURATE" will no longer be
+  dereferenced when the policy is set to NEW.  Since the policy is not set
+  the OLD behavior will be used.
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:277 (H5MiscConversionTest)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/CMakeLists.txt:268 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:221 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "H5_LDOUBLE_TO_INTEGER_WORKS" will no longer be
+  dereferenced when the policy is set to NEW.  Since the policy is not set
+  the OLD behavior will be used.
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/config/cmake/ConfigureChecks.cmake:286 (H5ConversionTests)
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/hdf5/hdf5-1.8.14/CMakeLists.txt:268 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Filter ZLIB is ON
+-- Filter SZIP is ON
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Devolvix/0.1.1/CMakeLists.txt:45 (message):
+  Devolvix 0.1.1 is not currently working with LLVM 3.6.2.  The target will
+  not be created.
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Evolvix_IntRep_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Evolvix_IntRep/0.1.0/CMakeLists.txt:98 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Evolvix_IntRep_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Evolvix_IntRep/0.2.0/CMakeLists.txt:97 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Generated_Parser_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Generated_Parser/0.1.0/CMakeLists.txt:110 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  Generated_Parser_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/Generated_Parser/0.2.0/CMakeLists.txt:109 (epm_target_add_tests)
+
+
+target_compile_options: -I/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/llvm/llvm-3.6.2/include -I/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/Dependencies/Build/llvm/Debug/include  -fPIC -fvisibility-inlines-hidden -Wall -W -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -pedantic -Wno-long-long -Wcovered-switch-default -Wnon-virtual-dtor -std=c++11 -g  -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  QuestProto_0_1_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/QuestProto/0.1.0/CMakeLists.txt:116 (epm_target_add_tests)
+
+
+CMake Warning at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Utilities.cmake:164 (message):
+  QuestProto_0_2_0 should have some tests associated with it, but it
+  doesn't...
+Call Stack (most recent call first):
+  /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/Core/QuestProto/0.2.0/CMakeLists.txt:117 (epm_target_add_tests)
+
+
+-- Attempting to provide ABCToolbox version 2.0.0 source.
+-- ABCToolbox version 2.0.0 is the current version.
+git clone args: 'https://github.com/sakeel/ABCtoolbox.git' '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0' 'dev-2.0.0'
+-- A repository at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0 already exists.
+-- Attempting to update the repo located at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0
+Already on 'dev-2.0.0'
+Already up-to-date.
+-- Cloning of commit dev-2.0.0 in git repository https://github.com/sakeel/ABCtoolbox.git to /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/ABCToolbox/2.0.0.
+creating  icu_config.gypi
+{ 'target_defaults': { 'cflags': [],
+                       'default_configuration': 'Release',
+                       'defines': [],
+                       'include_dirs': [],
+                       'libraries': []},
+  'variables': { 'clang': 1,
+                 'host_arch': 'x64',
+                 'icu_small': 'false',
+                 'node_install_npm': 'true',
+                 'node_prefix': '',
+                 'node_shared_cares': 'false',
+                 'node_shared_http_parser': 'false',
+                 'node_shared_libuv': 'false',
+                 'node_shared_openssl': 'false',
+                 'node_shared_v8': 'false',
+                 'node_shared_zlib': 'false',
+                 'node_tag': '',
+                 'node_use_dtrace': 'true',
+                 'node_use_etw': 'false',
+                 'node_use_mdb': 'false',
+                 'node_use_openssl': 'true',
+                 'node_use_perfctr': 'false',
+                 'openssl_no_asm': 0,
+                 'python': '/usr/bin/python',
+                 'target_arch': 'x64',
+                 'uv_library': 'static_library',
+                 'uv_parent_path': '/deps/uv/',
+                 'uv_use_dtrace': 'true',
+                 'v8_enable_gdbjit': 0,
+                 'v8_enable_i18n_support': 0,
+                 'v8_no_strict_aliasing': 1,
+                 'v8_optimized_debug': 0,
+                 'v8_random_seed': 0,
+                 'v8_use_snapshot': 'true',
+                 'want_separate_host_toolset': 0}}
+creating  config.gypi
+creating  config.mk
+CMake Error: Error in cmake code at
+/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/doxygen-1.8.10/version:1:
+Parse error.  Expected a command name, got unquoted argument with text "1.8.10".
+CMake Error at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/doxygen-1.8.10/CMakeLists.txt:29 (include):
+  include could not find load file:
+
+    version
+
+
+-- Found FLEX: /usr/bin/flex (found version "2.5.35") 
+-- Found BISON: /usr/bin/bison (found version "2.3") 
+CMake Error at /Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Packages/External/doxygen/doxygen-1.8.10/CMakeLists.txt:64 (find_package):
+  By not providing "FindIconv.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Iconv", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "Iconv" with any of
+  the following names:
+
+    IconvConfig.cmake
+    iconv-config.cmake
+
+  Add the installation prefix of "Iconv" to CMAKE_PREFIX_PATH or set
+  "Iconv_DIR" to a directory containing one of the above files.  If "Iconv"
+  provides a separate development package or SDK, be sure it has been
+  installed.
+
+
+-- Configuring incomplete, errors occurred!
+See also "/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/CMakeFiles/CMakeOutput.log".
+See also "/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/Build/CMakeFiles/CMakeError.log".
+Traceback (most recent call last):
+  File "./EvolvixDevelopmentAutomation.py", line 452, in <module>
+    main(sys.argv[1:])
+  File "./EvolvixDevelopmentAutomation.py", line 431, in main
+    if (not launchCMake()):
+  File "./EvolvixDevelopmentAutomation.py", line 272, in launchCMake
+    if (0 != subprocess.check_call(cmakeCmd, stderr=subprocess.STDOUT, shell=shellParams)):
+  File "/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/subprocess.py", line 540, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['cmake', '-DCMAKE_BUILD_TYPE=Debug', '-G', 'Xcode', '/Users/LL/LLRepositories/Evolvix-Team-Member-Latest-Code/Evolvix-working---2015-Latest-Vaibhav-LibImport/CMake']' returned non-zero exit status 1
+LLMac2010-OSX10:Scripts LL$ 

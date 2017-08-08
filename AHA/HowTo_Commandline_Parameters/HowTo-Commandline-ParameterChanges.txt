@@ -1,0 +1,109 @@
+
+
+
+
+General Evolvix Worker: 2016-10-11
+
+
+
+----------------------------------------------------------------------------------------------------
+
+Documentation for Command line paramtere snippets from source code of Worker.cpp:
+----------------------------------------------------------------------------------------------------
+
+
+
+
+void E::Worker::Set_Opts(int argc, char* argv[]) {
+    namespace BFS = ::boost::filesystem;
+    namespace PO = ::boost::program_options;
+    
+    Define_Basic_Opts(argc, argv);
+    
+    if(BFS::exists("Evolvix_Config.txt")) {
+        std::ifstream Config_stream("Evolvix_Config.txt");
+        if(!Config_stream) {
+            throw Worker_Exception("Could not open Evolvix_Config.txt");
+        }
+        PO::store(PO::parse_config_file(Config_stream, Opts_Desc), variables_map);
+    }
+    
+    PO::store(PO::command_line_parser(argc, argv)
+              .options(Opts_Desc).positional(Pos_Opts_Desc).run(),
+              variables_map);
+    PO::notify(variables_map);
+}
+
+void E::Worker::Define_Basic_Opts(int argc, char* argv[]) {
+    namespace PO = ::boost::program_options;
+    
+    Opts_Desc.add_options()
+    ("Help,h", "Produce help message.")
+    ("Mock_Run,m", "Run everything in the set up, just don't execute the analyzer simulation.")
+    ("Quest,q", PO::value<std::string>(), "Set path to Evolvix Quest file.")
+    ("Change_Model", PO::value<std::vector<Model_Change>>()->composing()->multitoken(),
+     "Change a field in the model. This overwrites data in the Quest file.");
+    
+    Pos_Opts_Desc.add("Quest", 1); //the "1" means max # of quests is 1
+}
+
+void E::Worker::loadQuest(){
+    
+    auto protobuf_msgs = openQuestProtobufFile(getQuestPath());    
+    internal_representation.loadInstructions(protobuf_msgs->expressionlistmemory(0));
+
+    Apply_Model_Changes();
+}
+
+std::string E::Worker::getQuestPath() {
+    BFS::path quest_path;
+    if(variables_map.count("Quest")) {
+        quest_path = BFS::current_path() / variables_map["Quest"].as<std::string>();
+    }
+    else {
+        quest_path = BFS::current_path();
+        if (BFS::exists(quest_path / "Debug" / "Default_Quest.Evolvix.epb")) {
+            quest_path = quest_path / "Debug" / "Default_Quest.Evolvix.epb";
+        }
+        else {
+            quest_path = BFS::current_path() / "Default_Quest.Evolvix.epb";
+        }
+    }
+
+    if (!BFS::exists(quest_path)) {
+        std::stringstream stream;
+        stream << "Could not find Quest file at " << quest_path.string();
+        throw Worker_Exception(stream.str());
+    }
+    ELOG(INFO) << "Using Quest file at " << quest_path.string();
+    
+    return quest_path.string();
+}
+
+void E::Worker::Apply_Model_Changes() {
+    if(variables_map.count("Change_Model") == 0) return;
+    
+    std::vector<Model_Change> Changes
+        = variables_map["Change_Model"].as<std::vector<Model_Change>>();
+    
+    // Check for bad things in the model change requests
+    Warn_If_Duplicates(Changes);
+    Warn_If_New_Parameters(Changes);
+
+    // Here we create a small quest that will contain the model change instructions
+    EPB::Quest* change_instructions = new EPB::Quest;
+    EIR::InterfaceInput interface_input;
+
+    // And here is where the change instructions are actually applied to the model
+    for(auto Change : std::move(Changes)) {
+        std::cout << "Change model parameter: " << Change.Get_Field() << "  Value: " << Change.Get_Value() << std::endl;
+        interface_input.call({ "setValue", Change.Get_Field(), Change.Get_Value()});        
+    }
+    interface_input.loadtoQuestFile(change_instructions);
+    internal_representation.loadInstructions(change_instructions->expressionlistmemory(0));
+}
+
+void E::Worker::Warn_If_Duplicates(const std::vector<Model_Change>& Changes_rpar) const {
+    //first we insert the Model_Change elements into a multimap
+
+----------------------------------------------------------------------------------------------------
