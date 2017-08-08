@@ -428,6 +428,9 @@ void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
     Internal_Rep_ptr->mutable_part((int)PT_ID)->
     mutable_specific()->mutable_does()->mutable_population()
     ->set_amount_initial_population(to_double(Init_Value));
+    
+    ELOG( ERROR_BY_CODER ) << "Log EIR::Interface_Input::Set_EIR__Part__Amount_Initial: EvolvixCalc_InitialAmount needs to be set!";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+    
 }
 
 void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,

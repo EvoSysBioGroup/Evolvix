@@ -30,7 +30,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
 
 options
 {
-    language = Cpp;		// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
+    language = Cpp ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
     
     backtrack=true;  	// helps resolve ambiguities, especially during protoyping
     memoize=true;		// makes backtrack more efficient at the cost of memory
@@ -742,7 +742,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 		( '+'  ws* i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )*
 		
 		// Activate later: ( '<' { $ i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
-		(( '--' ) ('-')+ )  // min 3 dashes: ------------------------------------------------------ 
+		(( '-' '-' ) ('-')+ )  // min 3 dashes: ------------------------------------------------------ 
 		 	('['  ws* 
 		 	(
 				( 
@@ -755,7 +755,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 				( '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
 			
 			)
-			']' (  ( '--' )('-')+  )
+			']' (  ( '-' '-' )('-')+  )
 			)? '>' ws* // ------------------------------------------------------ 
 //		(     i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
 //		( '+' i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
@@ -1506,99 +1506,138 @@ f_Fields_General	:	 'f_Fields_General not yet implemented for Rate...' ;
 
 
 
-c_Calc_Evolvix_ElementaryArithmeticExpression  // elementary Calculation is already in brackets outside of here! 
+c_Calc_Evolvix_ElementaryArithmeticExpression_ExplicitCalc___WhiteSpaceTailMin1_ProcessedBelow  // elementary Calculation is already in brackets outside of here! 
 // consuming all white space up to here. 
 // in brackets, do not search for parts here; 
 // must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
-	:	  ( '(' ws+ c_Calc_Evolvix_Sum                                ')' ws+ )   
-		| ( '(' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression     ')' ws+ )
+	:	  ( ( 'calc' ws* ) | ( 'Calc'  ws* )   )
+		  (  c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere    )
 	;
 
-c_Calc_Evolvix_Sum
-	:	c_Calc_Evolvix_AdditionToSum  ( '+' ws+  c_Calc_Evolvix_AdditionToSum  )*  
-	;
 
-c_Calc_Evolvix_AdditionToSum 
-	:	
-	
-	 	( '(' ws+  '-' ws+ c_Calc_Evolvix_AdditionToSum    ')' ws+ )
-	|	( '(' ws+  '+' ws* c_Calc_Evolvix_AdditionToSum    ')' ws+ )
+c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere returns [  const char *  Evolvix_ElementaryArithmeticExpression_Returned]  // const char *
+ // elementary Calculation is already in brackets outside of here! 
+	scope {       	 
+      		//  declaring this here clashes with ANTLRs auto generated code - std::string Evolvix_ ElementaryArithmeticExpression_Returned;
+      		std::string Evolvix_ElementaryArithmeticExpression; 
+    	}
+	@init
+	{		
+		$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression = ""; 
+		// $ Evolvix_ElementaryArithmetic Expression_Returned = "( 0 )"; 
 		
-	|	(                  c_Calc_Evolvix_Product        )
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Product    ')' ws+  )
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Product    ')' ws+ )
-	
-	|	(                  c_Calc_Evolvix_ElementaryArithmeticExpression       )
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression  ')' ws+ )
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression  ')' ws+ )
-	
+		// DEBUG: 
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			std::cout << "\n--- Found beginning of:   c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc \n";
+		}
+ 	}	@after
+	{	if ( $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.text != "") {
+		     $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression =
+		     $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.text ;
+			$Evolvix_ElementaryArithmeticExpression_Returned =   $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.text.c_str() ; // 
+		}
+		
+		
+		// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.text  ==  "<< $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression.c_str() << std::endl;
+					}
+	}	
+
+// consuming all white space up to here. 
+// in brackets, do not search for parts here; 
+// must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
+	:	  ( '(' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow                                ')' ws+ )   
+		// is below in sum too: | ( '(' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc     ')' ws+ )
 	;
-	
-c_Calc_Evolvix_Product
-	:	c_Calc_Evolvix_FactorInProduct  ( '*' ws+  c_Calc_Evolvix_FactorInProduct   )*
+
+c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow
+	:	(          c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  ( '+' ws+  c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  )*  )
+	     |  ( '-' ws+  c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  )	
 	;
-c_Calc_Evolvix_FactorInProduct 
+
+c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere 
 	:	
-	                      (           c_Calc_Evolvix_Number_Unsigned          ws+ )
-	|	( '(' ws*         '-' ws* c_Calc_Evolvix_Number_Unsigned  ws* ')' ws+ )
-//	|	( '(' ws* '1' ws* '/' ws* c_Calc_Evolvix_Number_Unsigned  ws* ')' ws+ )
-	|	( '(' ws*         '+' ws* c_Calc_Evolvix_Number_Unsigned  ws* ')' ws+ )
-
-	|	(                          c_Calc_Evolvix_IdentifierName          ws+ )
-	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_IdentifierName  ws+ ')' ws+ )
-//	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_IdentifierName  ws+ ')' ws+ )
-	|	( '(' ws+  	   '+' ws+ c_Calc_Evolvix_IdentifierName  ws+ ')' ws+ )
-
 	
-	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_Product   	   ')' ws+ )
-	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_Product   	   ')' ws+ )
-	|	( '(' ws+          '+' ws+ c_Calc_Evolvix_Product   	   ')' ws+ )
+	 	( '(' ws+  '-' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere   ws+   ')' ws+ )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere   ws+   ')' ws+ )
+		
+	|	(                  c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow        )
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow    ')' ws+  )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow    ')' ws+ )
 	
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Sum		           ')' ws+ )
-	|	( '(' ws+          c_Calc_Evolvix_Sum		 	   ')' ws+ )
+	|	(                  c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere       )
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere  ')' ws+ )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere  ')' ws+ )
 	
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs  ')' ws+  )
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_Factor_PowersRootsLogs  ')' ws+  )
 	;
 	
-c_Calc_Evolvix_Factor_PowersRootsLogs :
+c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow 
+	:	c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ( '*' ws+  c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   )*
+	;
+c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere 
+	:	
+	                      (           c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove          ws+ )
+	|	( '(' ws+         '-' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+//	|	( '(' ws* '1' ws* '/' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove ws* ')' ws+ )
+	|	( '(' ws+         '+' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
 
-		( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )	// Power
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct ws+ '^' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
+	|	(                          c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove          ws+ )
+	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+//	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+	|	( '(' ws+  	   '+' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
 
-
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )	// Roots
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
-
-
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )	// Logs
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct  ')' ws+  )
-
-
-	|	(  'Exp' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'Exp' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'Exp' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
 	
-//	|	(  'Log10' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'Log10' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'Log10' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
+	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
+	|	( '(' ws+          '+' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
 	
-//	|	(  'Log2' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'Log2' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'Log2' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		           ')' ws+ )
+	|	( '(' ws+          c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		 	   ')' ws+ )
+	
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	;
+	
+c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere :
+
+		( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  '^' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )	// Power
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  '^' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  '^' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+
+
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )	// Roots
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+
+
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )	// Logs
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+
+
+	|	(  'Exp' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'Exp' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'Exp' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	
+//	|	(  'Log10' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	|	(  'Log10' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'Log10' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	
+//	|	(  'Log2' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
+	|	(  'Log2' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'Log2' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
 	
 
-//	|	(  'LogE' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'LogE' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'LogE' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct   ')' ws+  )
+//	|	(  'LogE' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'LogE' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'LogE' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
 	
 
-//	|	(  'Log' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct   ')' ws+  )
-	|	(  'Log' ws* '(' ws+  '..Fill:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct   '..Base:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct ')' ws+  )
+//	|	(  'Log' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'Log' ws* '(' ws+  	'..Fill:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   
+					'..Base:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ')' ws+  )
 	
 
 
@@ -1607,8 +1646,8 @@ c_Calc_Evolvix_Factor_PowersRootsLogs :
 	
 
 
-c_Calc_Evolvix_IdentifierName  			:	 IDENTIFIER ;
-c_Calc_Evolvix_Number_Unsigned 			:	b_Number_Unsigned ;
+c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  			:	 IDENTIFIER ;
+c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove 			:	b_Number_Unsigned ;
 
 
 
@@ -2373,8 +2412,8 @@ i_Part_Initialize_Amount
 	@init
 	{		
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName = ""; 
-		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "";
-		$i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount = "";
+		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "0";
+		$i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount = "( 0 )";
 
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = -1;  // -1 indicates a deliberately invalid value
 		
@@ -2385,21 +2424,43 @@ i_Part_Initialize_Amount
  	}
 	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
 			('of' ws+)? 
-			(b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   
-				$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
+			(          b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	
+			 {   if ( $b_Part_Initialize_Amount_Part_IdentifierName.text != "") {
+			     
+				$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;  
+				  if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout << "\n--- Complete    b_Part_Initialize_Amount_Part_IdentifierName == "<< $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName << " \n";
+			          }
+ 				
+ 			     }
+			 }
 			 )	
 			 (('=' ws+) | ('is' ws+ ) )
 			 ( 	
 			 	( b_Part_Initialize_Amount_Amount  {   
 			 		 $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  = $b_Part_Initialize_Amount_Amount.text;   
 			 		} ) 
-			 | 	(  (('calc' ws*) | ('Calc' ws* ) ) c_Calc_Evolvix_ElementaryArithmeticExpression {   
-			 	      $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  = $c_Calc_Evolvix_ElementaryArithmeticExpression.text;   
+			 | 	(  (('calc' ws*) | ('Calc' ws* ) ) 
+			 			 b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc { 
+			 		std::cout << "PRE-IF: Debug b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc was here" << std::endl; 
+
+					
+					$i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount =
+						 $b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed;
+					
+					
+			 		if ( 	1 == 1 // $ b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.text != ""
+			 		) {
+			 	      		// $ i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  = "38.47538475"
+			 	      		// $ b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.text;  
+			 	      		 std::cout << "THEN: Debug b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc was here" << std::endl; 
+			 		}    else { std::cout << "ELSE: Debug b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc was here" << std::endl; }
 			 		}  ) 
 			 ) (ws* b_Units )? 		
 			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
  			
+ 	
  			
 
 	
@@ -2417,13 +2478,19 @@ i_Part_Initialize_Amount
 	                        
 	            ) ; 	// end cast Part_ID of Part to be initialized.
 			
-						 			
+			 if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+					std::cout 	<< " Quest_Input->Set_EIR__Part__Amount_Initial WILL  be set to   Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
+								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  
+								<< "   EvolvixCalc = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  
+							<< std::endl
+								; 
+			}			 			
  				// 2. Set the initial Amount for this Part
  			
 		        Quest_Input->Set_EIR__Part__Amount_Initial (	
 		        			
 		        			$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID ,  	// currently used name of the Part
-		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  , 		// Inititial Amount for simulation
+		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount   , 		// Inititial Amount for simulation
 		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount
 
 	                        
@@ -2433,9 +2500,10 @@ i_Part_Initialize_Amount
  			
  			// DEBUG:
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout 	<< "    Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
+					std::cout 	<< " Quest_Input->Set_EIR__Part__Amount_Initial   WAS  also set:  Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
 								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  
-								<< "   EvolvixCalc = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  << std::endl
+								<< "   EvolvixCalc = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  
+								 << std::endl
 								; 
 			}
 			} 
@@ -2447,6 +2515,36 @@ i_Part_Initialize_Amount
 	 
  b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
  b_Part_Initialize_Amount_Amount  				:	b_Number_Unsigned ;
+ 
+ 
+ 
+ 
+ b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc returns [  const char *   Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed]  // const char *
+ 	scope {
+      	// std::string 		Part_Initialize_Amount_   EvolvixCalc_InitialAmount_AsParsed ;      
+      	
+    	}
+	@init
+	{		
+		// $ Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed =  nullptr;
+
+		
+		// DEBUG:  
+        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				// std::cout << "\n--- Found beginning of:   i_Part_Initialize_Amount \n";
+		}
+ 	}
+ 	:	c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere
+ 	
+ 	{    
+ 		$Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed =
+			$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.Evolvix_ElementaryArithmeticExpression_Returned.c_str();
+			
+ 		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				  std::cout << "\n--- Parsed   c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere . Evolvix_ElementaryArithmeticExpression_Returned = \n" << $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.Evolvix_ElementaryArithmeticExpression_Returned << std::endl;
+		}					
+ 	}
+ 	;
 		
 /////////////////////////////////  *** implicit *** Part_Initialize_Amount Statement End //////////////////////////////////////////
 

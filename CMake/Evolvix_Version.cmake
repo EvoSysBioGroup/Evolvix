@@ -34,6 +34,19 @@
 #/////////////////////////////////////////////////////////////////////////////
 
 
+
+
+#   EVOLVIX_VERSION_MAJOR   "0"     version     # Signifies incompatabilities between version   // like TT (or so we thought....) in reality more RR
+#   EVOLVIX_VERSION_MINOR   "3"     release     # Signficant changes, enough for production release, but compatability is guaranteed
+#   EVOLVIX_VERSION_PATCH   "1"     patch       # Bug fixes and minor modifications to existing features
+#   EVOLVIX_VERSION_RELEASE "7"     # 0=DEV, 1-3=ALPHA1-3, 4-6=BETA1-3, 7=RC1, 8=RC2, 9=final production release
+set(EVOLVIX_VERSION_MERGE   "1") # Every time an issue branch is merged into a dev- branch this should be incremented or set to "999" for a public release (this value can be changed below)
+
+
+
+
+
+
 set(EVOLVIX_VERSION_MAJOR   "0") # Signifies incompatabilities between version
 set(EVOLVIX_VERSION_MINOR   "4") # Signficant changes, enough for production release, but compatability is guaranteed
 set(EVOLVIX_VERSION_PATCH   "0") # Bug fixes and minor modifications to existing features
