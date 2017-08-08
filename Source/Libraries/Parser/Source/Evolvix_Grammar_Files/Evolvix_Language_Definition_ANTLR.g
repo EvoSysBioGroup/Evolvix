@@ -730,49 +730,32 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 							std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts \n";
 					}
 	}
-	:	
+	@after
+	{	// DEBUG:
+					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     i_Action_Does_Transform_Parts.text  ==  "<< $i_Action_Does_Transform_Parts.text << std::endl;
+					}
+	}	
+:	
 
-		(     i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )? 
+		(          i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )? 
 		( '+'  ws* i_Action_Does_Transform_Parts_x_Event_Consuming_Part   ws* )*
 		
 		// Activate later: ( '<' { $ i_Action_Does_Transform_Parts::ActionIsReversible = true ; } )?   // TODO fully activate reversible.. needs more work
-		(( '-' '-' ) ('-')+)  // min 3 dashes: ------------------------------------------------------ 
+		(( '--' ) ('-')+ )  // min 3 dashes: ------------------------------------------------------ 
 		 	('['  ws* 
 		 	(
 				( 
 				    KC_Rate  ws* 
-											//						( ':'  ws* 	i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward  ws*  // cover arbitrary kinetics
-											//								( ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter ws*    )*
-											//						)?
-					  ( '='  ws* 	i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  // cover implicit MassAction, has only 1 rate parameter
-					  ) 
-				)?
+				    '='  ws* 	i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward  ws* (b_Units ws*)?  
+					    
+				)
 				
-		 		// ( ('+'  ws* )
-				//	(          i_Action_Does_Transform_Parts_x_Modifying_Interaction  ws*   )? 
 				
 				( '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
-								//					(          i_Action_Does_Transform_Parts_x_Modifying_Interaction   )? 
-								//					(  ws* '+'  ws* i_Action_Does_Transform_Parts_x_Modifying_Interaction   ws* )*
-				//	    ws*  // ------------------------------------------    
-				// )?
 			
-			
-				
-				 
-				
-				
-//				( 	'-'+  // ------------------------------------------ /// TODO fully activate reversible needs more work. Question: Do Fw & Rev Actions have the same parameter namespace??
-//					'Reverse' ws*  KC_RATE 
-//					( ':' 	i_Action_Does_Transform_Parts_Rate_Equation_Name_Reverse   // cover arbitrary kinetics
-//							( i_Action_Does_Transform_Parts_Rate_Equation_Input  )?
-//							(ws* ',' ws* i_Action_Does_Transform_Parts_Rate_Equation_Input )*
-//					)?
-//					( '=' 	i_Action_Does_Transform_Parts_Rate_MassAction_Constant_Forward   // cover implicit MassAction, has only 1 rate parameter
-//					)?
-//				)?
 			)
-			']' (( '-' '-' ) ('-')+)
+			']' (  ( '--' )('-')+  )
 			)? '>' ws* // ------------------------------------------------------ 
 //		(     i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )? 
 //		( '+' i_Action_Does_Transform_Parts_x_Event_Producing_Part   ws* )*
@@ -2401,15 +2384,16 @@ i_Part_Initialize_Amount
 		}
  	}
 	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
-			('of' ws+)? b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   
+			('of' ws+)? 
+			(b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	{   
 				$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;   }
-				
-			 ('=' | 'is') ws+ 
+			 )	
+			 (('=' ws+) | ('is' ws+ ) )
 			 ( 	
 			 	( b_Part_Initialize_Amount_Amount  {   
 			 		 $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  = $b_Part_Initialize_Amount_Amount.text;   
 			 		} ) 
-			 | 	(  c_Calc_Evolvix_ElementaryArithmeticExpression {   
+			 | 	(  (('calc' ws*) | ('Calc' ws* ) ) c_Calc_Evolvix_ElementaryArithmeticExpression {   
 			 	      $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  = $c_Calc_Evolvix_ElementaryArithmeticExpression.text;   
 			 		}  ) 
 			 ) (ws* b_Units )? 		
@@ -2450,7 +2434,7 @@ i_Part_Initialize_Amount
  			// DEBUG:
 	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 					std::cout 	<< "    Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
-								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  << std::endl
+								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  
 								<< "   EvolvixCalc = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  << std::endl
 								; 
 			}
